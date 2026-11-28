@@ -3188,12 +3188,13 @@ window.RumFasad = (() => {
     }
     return a * DEG;
   }
-  function ritaDelar(c, D, P, A, rand, kontur = false, z = 0, zBen = null) {
+  // form: bara formen i den färg som är vald, tät (för kantljuset); kontur: bara de fyllda delarnas form (speglingen)
+  function ritaDelar(c, D, P, A, form, kontur = false, z = 0, zBen = null) {
     const ans = P.ans || ANS0;
     for (const p of D) {
       // (ansiktets och händernas varianter: bara den som gäller i bilden, levande)
       if (p.om && !ans[p.om]) continue;
-      if ((rand || kontur) && p.inre) continue;
+      if ((form || kontur) && p.inre) continue;
       if (kontur && p.s) continue;
       c.save();
       const g = p.g;
@@ -3287,9 +3288,11 @@ window.RumFasad = (() => {
           if (p.hang) { c.translate(0.4, 31); c.rotate(-(p.rot + p.rot2) * DEG); }
         } else if (g === 'par') { c.translate(24, -110); c.rotate(P.par - P.lut); c.translate(-24, 110); }
       }
-      if (rand) {
-        c.lineWidth = (p.s ? p.w : 0) + rand;
-        c.stroke(p.d);
+      if (form) {
+        if (p.s) {
+          c.lineWidth = p.w;
+          c.stroke(p.d);
+        } else c.fill(p.d);
       } else if (p.s) {
         c.globalAlpha = A * (p.a == null ? 1 : p.a);
         c.strokeStyle = p.s;
@@ -3365,22 +3368,7 @@ window.RumFasad = (() => {
       c.restore();
       return;
     }
-    // Kantljuset bara där ljuset är bakom den som går (kantRuta): där den står framför skyltfönstrets och dörrens
-    // glas, och under lyktorna på huvudet och axlarna. Förut låg det runt hela figuren, också runt benen framför
-    // den mörka bröstningen och skorna, som en ljus kontur kring ett klistermärke.
-    const r = ut.rand;
-    if (r > 0.1) {
-      c.save();
-      kantRuta(c, x, y, f.k, ut.lykta);
-      c.translate(x, y - 1.4 * f.k);
-      c.scale(f.dir * f.k, f.k);
-      c.lineJoin = 'round';
-      c.lineCap = 'round';
-      c.strokeStyle = '#ffc98a';
-      c.globalAlpha = 0.34 * r * ut.A;
-      ritaDelar(c, D, P, 1, 2.4);
-      c.restore();
-    }
+    const varld = c.getTransform();
     c.translate(x, y);
     c.scale(f.dir * f.k, f.k);
     c.globalAlpha = 0.26 * ut.A;
@@ -3388,7 +3376,84 @@ window.RumFasad = (() => {
     c.beginPath();
     c.ellipse(f.sta ? 0 : 8, 1, f.sta ? 22 : 28, 3.6, 0, 0, 2 * Math.PI);
     c.fill();
-    ritaDelar(c, D, P, ut.A, 0, false, ut.z || 0, ut.zBen);
+    ritaDelar(c, D, P, ut.A, false, false, ut.z || 0, ut.zBen);
+    if (ut.rand > 0.1) kantljus(c, varld, D, P, ut.rand * ut.A, x, y, f.k, ut.lykta);
+    c.restore();
+  }
+
+  // Kantljuset: ljuset bakom den som går fångas innanför kanten, mest på mössan, håret och axlarna (uppifrån) och
+  // svagare längs ryggen och bröstet (från sidorna), bara där ljuset är bakom (kantRuta). Förut var det ett ljust
+  // streck utanför hela konturen, lika brett överallt, som en gloria eller ett klistermärke (2026-11-28, "Varför är det
+  // som en halo runt alla?"; användaren valde det mjuka av tre förslag). Formen ritas i halv upplösning i en egen
+  // duk (KANT[0]); det som finns kvar när formen flyttad ned och åt sidorna har tagits bort ur den (KANT[1]) är kanten,
+  // som får ljusets färg och läggs ovanpå med 'lighter'. Halv upplösning gör kanten mjuk och kostar inte mer än det
+  // gamla strecket gjorde (en extra omgång av formen per figur i ljuset, några utsnitt; ~0,3–0,5 ms per bild).
+  const KANT = [];
+  const KANT_H = 0.5;
+  function kantljus(c, varld, D, P, r, x, y, k, lykta) {
+    const m = c.getTransform();
+    const [ma, mb, mc, md, me, mf] = [m.a, m.b, m.c, m.d, m.e, m.f].map((v) => v * KANT_H);
+    // (rutan runt figuren med det den har med sig, hunden, cykeln och paraplyet, i den halva upplösningen)
+    const hor = [[-130, -250], [130, -250], [-130, 8], [130, 8]].map(([u, v]) => [ma * u + mc * v + me, mb * u + md * v + mf]);
+    const bx = Math.floor(Math.min(...hor.map((p) => p[0]))) - 2;
+    const by = Math.floor(Math.min(...hor.map((p) => p[1]))) - 2;
+    const bw = Math.ceil(Math.max(...hor.map((p) => p[0]))) + 2 - bx;
+    const bh = Math.ceil(Math.max(...hor.map((p) => p[1]))) + 2 - by;
+    if (!KANT.length) KANT.push(document.createElement('canvas'), document.createElement('canvas'));
+    for (const d of KANT) {
+      if (d.width < bw) d.width = bw;
+      if (d.height < bh) d.height = bh;
+    }
+    const [A, B] = KANT;
+    const a = A.getContext('2d');
+    const b = B.getContext('2d');
+    a.save();
+    a.clearRect(0, 0, bw, bh);
+    a.beginPath();
+    a.rect(0, 0, bw, bh);
+    a.clip();
+    a.setTransform(ma, mb, mc, md, me - bx, mf - by);
+    ritaDelar(a, D, P, 1, true);
+    a.restore();
+    // (formen urholkad: flyttad ned (dt) och åt sidorna (ds) och lagd med destination-in; under lyktan bara uppifrån)
+    const s = Math.hypot(mc, md);
+    const dt = Math.max(1, 1.25 * s);
+    const ds = lykta ? 0 : Math.max(0.7, 0.5 * s);
+    b.save();
+    b.beginPath();
+    b.rect(0, 0, bw, bh);
+    b.clip();
+    b.globalCompositeOperation = 'copy';
+    b.drawImage(A, 0, 0, bw, bh, 0, 0, bw, bh);
+    b.globalCompositeOperation = 'destination-in';
+    b.drawImage(A, 0, 0, bw, bh, 0, dt, bw, bh);
+    if (ds) {
+      b.drawImage(A, 0, 0, bw, bh, ds, 0, bw, bh);
+      b.drawImage(A, 0, 0, bw, bh, -ds, 0, bw, bh);
+    }
+    b.restore();
+    // (kanten = formen utan det urholkade, i ljusets färg: starkast vid huvudet, svag vid fötterna)
+    a.save();
+    a.beginPath();
+    a.rect(0, 0, bw, bh);
+    a.clip();
+    a.globalCompositeOperation = 'destination-out';
+    a.drawImage(B, 0, 0, bw, bh, 0, 0, bw, bh);
+    a.globalCompositeOperation = 'source-in';
+    const g = a.createLinearGradient(0, md * -185 + mf - by, 0, mf - by);
+    g.addColorStop(0, 'rgba(255,214,160,1)');
+    g.addColorStop(0.35, 'rgba(255,200,140,0.75)');
+    g.addColorStop(1, 'rgba(255,190,130,0.25)');
+    a.fillStyle = g;
+    a.fillRect(0, 0, bw, bh);
+    a.restore();
+    c.save();
+    c.setTransform(varld.a, varld.b, varld.c, varld.d, varld.e, varld.f);
+    kantRuta(c, x, y, k, lykta);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = Math.min(1, 0.85 * r);
+    c.drawImage(A, 0, 0, bw, bh, bx / KANT_H, by / KANT_H, bw / KANT_H, bh / KANT_H);
     c.restore();
   }
 
