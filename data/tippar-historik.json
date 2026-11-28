@@ -175,20 +175,21 @@
         { "id": "DJ", "namn": "Daniel Johansson" },
         { "id": "HB", "namn": "Hasse Backe" }
       ],
+      "klar": "2026-11-28T23:58:23.891Z",
       "matcher": [
-        { "id": "401879226", "match": "Manchester United – Brentford", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "1X2", "HB": "1" } },
-        { "id": "401879227", "match": "Leeds United – Coventry City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "1", "HB": "1" } },
-        { "id": "401880136", "match": "Birmingham City – Bolton Wanderers", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1", "DJ": "1", "HB": "1" } },
-        { "id": "401880134", "match": "Derby County – Watford", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "1X", "HB": "1X2" } },
-        { "id": "401880132", "match": "Millwall – Burnley", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "X2", "DT": "1X", "DJ": "1", "HB": "1X2" } },
-        { "id": "401880127", "match": "West Bromwich Albion – Bristol City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X", "DJ": "12", "HB": "1" } },
-        { "id": "401880130", "match": "Queens Park Rangers – Sheffield United", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "1X2", "HB": "12" } },
-        { "id": "401880126", "match": "West Ham United – Stoke City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "1", "HB": "1X2" } },
-        { "id": "401880125", "match": "Wrexham – Portsmouth", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "12", "HB": "1X2" } },
-        { "id": "401880726", "match": "Luton Town – Oxford United", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "1X2", "HB": "12" } },
-        { "id": "401880723", "match": "Sheffield Wednesday – Reading", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "12", "HB": "12" } },
-        { "id": "401880719", "match": "Wycombe Wanderers – Bradford City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X2", "HB": "12" } },
-        { "id": "401878752", "match": "Ipswich Town – Aston Villa", "avspark": "2026-11-28T17:30:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "X2", "HB": "12" } }
+        { "id": "401879226", "match": "Manchester United – Brentford", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "1X2", "HB": "1" }, "resultat": "0–4", "modell": [40, 24, 36] },
+        { "id": "401879227", "match": "Leeds United – Coventry City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "1", "HB": "1" }, "resultat": "3–0", "modell": [60, 22, 18] },
+        { "id": "401880136", "match": "Birmingham City – Bolton Wanderers", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1", "DJ": "1", "HB": "1" }, "resultat": "2–4", "modell": [64, 21, 15] },
+        { "id": "401880134", "match": "Derby County – Watford", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "1X", "HB": "1X2" }, "resultat": "0–0", "modell": [47, 27, 26] },
+        { "id": "401880132", "match": "Millwall – Burnley", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "X2", "DT": "1X", "DJ": "1", "HB": "1X2" }, "resultat": "0–1", "modell": [39, 27, 34] },
+        { "id": "401880127", "match": "West Bromwich Albion – Bristol City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X", "DJ": "12", "HB": "1" }, "resultat": "1–0", "modell": [51, 27, 22] },
+        { "id": "401880130", "match": "Queens Park Rangers – Sheffield United", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "1X2", "HB": "12" }, "resultat": "1–1", "modell": [38, 26, 36] },
+        { "id": "401880126", "match": "West Ham United – Stoke City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "1", "HB": "1X2" }, "resultat": "1–0", "modell": [60, 22, 18] },
+        { "id": "401880125", "match": "Wrexham – Portsmouth", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "12", "HB": "1X2" }, "resultat": "1–0", "modell": [47, 27, 26] },
+        { "id": "401880726", "match": "Luton Town – Oxford United", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "1X2", "HB": "12" }, "resultat": "2–2", "modell": [44, 26, 30] },
+        { "id": "401880723", "match": "Sheffield Wednesday – Reading", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "12", "HB": "12" }, "resultat": "1–4", "modell": [41, 27, 32] },
+        { "id": "401880719", "match": "Wycombe Wanderers – Bradford City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X2", "HB": "12" }, "resultat": "2–2", "modell": [38, 29, 33] },
+        { "id": "401878752", "match": "Ipswich Town – Aston Villa", "avspark": "2026-11-28T17:30:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "X2", "HB": "12" }, "resultat": "2–2", "modell": [26, 23, 51] }
       ]
     }
   ]
