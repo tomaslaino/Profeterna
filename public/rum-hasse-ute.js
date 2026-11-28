@@ -1197,7 +1197,8 @@ export function fordon(v, L, lage, typ, fil, T, av = null) {
   const { F, KH, ton, lampor } = C;
   const bort = FIL[fil].bort;
   const S = scen(v, L, C);
-  const fs = { i: 0, dir: bort ? -1 : 1 };
+  // (soder: de som åker bort kör söderut mot Kungsholmen, och bussarna har slutstationen åt det hållet på skylten)
+  const fs = { i: 0, dir: bort ? -1 : 1, soder: bort };
   // (av: ett fordon ur gatans tidtabell, RumFasadGatan.kommer: samma bil som strax kör förbi affären, i brons ljus)
   const bil = av && FG.fordon.som ? FG.fordon.som(S, av) : FG.fordon.nytt(S, Math.random, typ || FG.fordon.valj(S, Math.random, T, fs, 0), T, fs);
   const M = matt(bil);

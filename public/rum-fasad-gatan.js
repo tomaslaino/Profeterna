@@ -580,6 +580,13 @@ window.RumFasadGatan = (() => {
   const vagar = {};
   const vag = (s) => vagar[s] || (vagar[s] = new Path2D(s));
 
+  // Linjerna över S:t Eriksbron och vart de går: [norrut, söderut]. Fyran Gullmarsplan–Radiohuset, trean
+  // Södersjukhuset–Karolinska sjukhuset och 77:an Liljeholmen–Karolinska sjukhuset (dagens femma).
+  const MAL = {
+    3: ['KAROLINSKA SJUKHUSET', 'SÖDERSJUKHUSET'],
+    4: ['RADIOHUSET', 'GULLMARSPLAN'],
+    77: ['KAROLINSKA SJUKHUSET', 'LILJEHOLMEN'],
+  };
   // Bussens rutor: luckorna mellan dörrarna delade i rutor om ungefär en meter, med stolpar emellan.
   for (const B of Object.values(BUSS)) {
     B.rutor = [];
@@ -814,10 +821,12 @@ window.RumFasadGatan = (() => {
     const halt = v.snotackt || (v.fall === 'sno' && v.mangd > 0.3) ? 0.8 : 1;
     if (typ === 'buss' || typ === 'ledbuss') {
       b.F = BUSS[typ];
-      // de röda bussarna (trean och 77:an) och den blåa fyran, med slutstationen åt det håll den kör
+      // de röda bussarna (trean och 77:an) och den blåa fyran, med slutstationen åt det håll den kör (MAL): förbi
+      // affären kör alla norrut, från bron mot S:t Eriksplan, och bara på bron bakom Hasse Backe också söderut
+      // (f.soder, rum-hasse-ute.js). Inte efter f.dir: det är åt vilket håll den ritas, och det är olika i vyerna.
       b.nr = typ === 'ledbuss' ? '4' : pick(R, ['3', '77']);
       b.lack = typ === 'ledbuss' ? '#2468b8' : '#b8262a';
-      b.mal = typ === 'ledbuss' ? (f.dir > 0 ? 'RADIOHUSET' : 'GULLMARSPLAN') : '';
+      b.mal = MAL[b.nr][f.soder ? 1 : 0];
       b.folk = b.F.rutor.map(() => (R() < 0.55 ? 0.25 + R() * 0.5 : -1));
       b.fart = (1.8 + R() * 0.4) * halt;
     } else if (typ === 'plog') {
@@ -1344,8 +1353,9 @@ window.RumFasadGatan = (() => {
     c.globalAlpha = 1;
   }
 
-  // text som läses rätt också när fordonet kör åt vänster (duken är spegelvänd då)
-  function text(c, s, x, y, h, dir, farg) {
+  // text som läses rätt också när fordonet kör åt vänster (duken är spegelvänd då); bredd: trycks ihop om den
+  // blir bredare än så (bussens skylt, om typsnittet inte har hunnit läsas in)
+  function text(c, s, x, y, h, dir, farg, bredd) {
     c.save();
     c.translate(x, y);
     c.scale(dir, 1);
@@ -1353,7 +1363,8 @@ window.RumFasadGatan = (() => {
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillStyle = farg;
-    c.fillText(s, 0, 0);
+    if (bredd) c.fillText(s, 0, 0, bredd);
+    else c.fillText(s, 0, 0);
     c.restore();
   }
 
@@ -3023,7 +3034,7 @@ window.RumFasadGatan = (() => {
     const [s0, s1] = F.skylt;
     c.fillStyle = '#0c0a06';
     c.fillRect(s0, -298, s1 - s0, 22);
-    text(c, b.mal ? `${b.nr}  ${b.mal}` : b.nr, (s0 + s1) / 2, -286, 20, dir, '#ffaa2a');
+    text(c, b.mal ? `${b.nr}  ${b.mal}` : b.nr, (s0 + s1) / 2, -286, 20, dir, '#ffaa2a', s1 - s0 - 14);
     if (S.snoTak) {
       c.fillStyle = S.G.snoC(S.L);
       c.fillRect(-F.L / 2 + 20, -322, F.L - 40, 8);
