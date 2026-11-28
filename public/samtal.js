@@ -2525,27 +2525,22 @@
     },
     // Spara gängets kupong, som guldordet i uppgörelsen här (makeCoupon).
     // again: spara trots matcher utan tecken (eller över den som någon annan
-    // just sparade), anyway: som en kupong till för samma dag, adjust: i Ny
-    // kupong (eller Ändra) med tecknen ifyllda. → {ok} | {ask: matcher utan
+    // just sparade), anyway: som en kupong till för samma dag. → {ok} | {ask: matcher utan
     // tecken, fel: det som bryter mot regeln, late: låsta matcher som inte
-    // kommer med, text: allt det i ord – spara igen med again} | {via:
-    // adressen dit} | {error, over: någon annan hann före
+    // kommer med, text: allt det i ord – spara igen med again} | {error, over: någon annan hann före
     // med gängets kupong, igen: en annan kupong har samma dag, offline}.
-    async sparaGang({ again = false, anyway = false, adjust = false } = {}) {
+    async sparaGang({ again = false, anyway = false } = {}) {
       const s = SM.data;
       if (!s) return { ok: false, error: 'Omgången finns inte längre.' };
-      const { d, c, open, undecided, fel, late } = gangDraft(s);
+      const { d, open, undecided, fel, late } = gangDraft(s);
       if (!open.length) return { ok: false, error: 'Alla matcher har startat.' };
       const ctx = couponCtx(d);
       if (!ctx) return { ok: false, error: 'Kryssa i gängets tecken först.' };
       // Regeln, matcher utan tecken och låsta matcher stoppar inte, men först
       // frågas det.
       if ((undecided || fel || late) && !again) return { ok: false, ask: undecided, fel, late, text: askText({ fel, undecided, late }) };
-      if (adjust || !(KP.data && KP.data.save)) {
-        kpStore(KP_DRAFT, d);
-        KP.onlyPicked = true;
-        return { ok: false, via: c ? `kupong/andra/${c.id}` : 'kupong/ny' };
-      }
+      // (utan tjänsten som sparar gick det förut via Ny kupong på den vanliga sidan, som är borttagen)
+      if (!(KP.data && KP.data.save)) return { ok: false, error: 'Kupongen går inte att spara härifrån just nu.' };
       const r = await postCoupon(anyway ? { ...ctx, anyway: true } : ctx);
       if (r.ok) {
         klubba(s, null); // kupongen är sparad: det som inte hann klubbas är klubbat

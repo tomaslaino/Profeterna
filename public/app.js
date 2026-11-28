@@ -124,10 +124,7 @@ function showTab(sectionId) {
   for (const btn of document.querySelectorAll('.tablist [role="tab"]')) {
     btn.setAttribute('aria-selected', String(btn.dataset.tab === sectionId));
   }
-  if (sectionId === 'sources-section') loadSources();
   if (!same) window.scrollTo(0, 0);
-  // Modell-sidan: klar när både modellen och utvärderingen är ritade.
-  if (sectionId === 'model-section') return Promise.all([loadModel(), loadEvaluation()]);
 }
 
 // Matchrutan ligger ovanpå sidan man var på (#match/<id>); under den ligger
@@ -147,7 +144,7 @@ function route(e) {
   const old = e && e.oldURL ? new URL(e.oldURL).hash.replace(/^#/, '') : null;
   const m = /^match\/(\d+)$/.exec(h);
   if (m) {
-    if (!routed) showTab('matches-section');
+    if (!routed) visaRummet();
     // Hur många matcher bort sidan under ligger sparas i historiken, så att
     // bakåt och framåt mellan matcher i rutan räknas rätt.
     const saved = history.state && history.state.md;
@@ -169,34 +166,17 @@ function route(e) {
     // Tillbaka till sidan under rutan: den syns redan, inget ritas om.
     if (back) return;
   }
-  // Kupongen (kupong.js): #kupong, #kupong/<id>, #kupong/ny,
-  // #kupong/andra/<id> – och #kupong/historik, som leds till Olympen.
-  const k = /^kupong(?:\/(.+))?$/.exec(h);
-  if (k) {
-    showTab('coupon-section');
-    showCoupon(k[1] || '');
-    return;
-  }
-  // Olympen med Grupparbetena (kampen.js, historik.js): #olympen/kuponger
-  // och #olympen/kuponger/<id> – kampen.js bläddrar fram till kupongen.
-  if (/^(olympen|kampen)\//.test(h)) {
-    showTab('battle-section');
-    return;
-  }
-  // Förstasidan: utan eller med okänd adress. Utan adress står
-  // tobaksaffären (rum.js), i telefonen också; #hem är den vanliga förstasidan.
-  if (!TABS[h]) {
-    if (!h && window.Rum && Rum.fits()) {
-      Rum.show();
-      showTab('rum-section');
-      return;
-    }
-    showTab('home-section');
-    showHome();
-    return;
-  }
-  const loading = showTab(TABS[h]);
-  if (h === 'utvardering') loading.then(() => $('#eval-title').scrollIntoView());
+  // Bara tobaksaffären finns kvar (rum.js, 2026-11-28): den vanliga sidan är borttagen, och alla
+  // adresser utom matchrutan leder till affären. Gamla länkar (#kupong, #olympen, #matcher, #hem,
+  // #kallor, #modell …) städas ur adressraden.
+  if (location.hash || location.href.endsWith('#')) history.replaceState(history.state, '', location.pathname + location.search);
+  visaRummet();
+}
+
+function visaRummet() {
+  if (!window.Rum) return;
+  Rum.show();
+  showTab('rum-section');
 }
 
 for (const btn of document.querySelectorAll('.tablist [role="tab"]')) {
@@ -542,12 +522,12 @@ function closeMatch() {
   if (modal.closing) return;
   modal.closing = true;
   if (modal.under != null) history.go(-modal.depth);
-  else location.hash = 'matcher';
-  // Gick det inte att backa (ingen historik) hamnar man på matchlistan.
+  else location.hash = '';
+  // Gick det inte att backa (ingen historik) hamnar man i affären.
   setTimeout(() => {
     if (!modal.closing) return;
     modal.closing = false;
-    if (/^#match\//.test(location.hash)) location.hash = 'matcher';
+    if (/^#match\//.test(location.hash)) location.hash = '';
   }, 700);
 }
 
@@ -1097,14 +1077,12 @@ function leader(list, value) {
 
 // Lagkortet från Statistik (divisioner.js, inläst med import() som
 // spelarkorten i matchruta.js): från lagnamnet i rubriken på den flik man
-// senast valde, från Hela truppen på fliken Truppen. Utan kortet: lagen på
-// Statistik.
+// senast valde, från Hela truppen på fliken Truppen.
 async function openSquad(div, id, pick) {
   try {
     await import('./divisioner.js');
     if (window.Spelarkort && Spelarkort.team) return void Spelarkort.team(div, id, pick);
-  } catch { /* som utan kortet */ }
-  location.href = `statistik.html#${div}/lag`;
+  } catch { /* utan kortet händer inget (Statistik-sidan, dit man gick förut, är borttagen) */ }
 }
 
 document.addEventListener('click', (e) => {
@@ -1424,8 +1402,6 @@ $('#match-detail-view').addEventListener('keydown', (e) => {
   selectMatchTab(all[j].dataset.mtab, true);
 });
 
-// Utvärderingen, Källor och Modell ritas i kallor.js och modell.js.
-
 // ---------- spoilerskyddet ----------
 
 // Läget ändrades eller en match visades ändå: rita om det som syns (kupongen
@@ -1434,7 +1410,6 @@ if (window.Spoiler) {
   Spoiler.onChange(() => {
     renderMatchList();
     if ($('#match-modal').open && state.detail) drawDetail();
-    if (!$('#model-section').hidden) loadEvaluation();
   });
 }
 
@@ -1453,6 +1428,5 @@ if (window.Spoiler) {
   if (document.readyState === 'loading') await new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true }));
   renderChips();
   loadMatches();
-  loadSources();
   route();
 })();

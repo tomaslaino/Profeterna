@@ -3,9 +3,9 @@
 // ---------- Helgarderat ----------
 //
 // Tidningen Helgarderat: det supportrarna vet inför lördagens matcher. Det finns en enda tidning (2026-11-11,
-// användarens önskemål: "Det ska alltså bara finnas en tidning"), och den ritas här, av samma kod på sajtens sida
-// (helgarderat.html, helgarderat.js) och på pulten i tobaksaffären (tidningPult och tidningen i rum.js, och hos Hasse
-// Backe, pultPapper i rum-hasse.js). Utseendet står i helgarderat.css. Tidningen är fem delar, inget mer (bestämt del
+// användarens önskemål: "Det ska alltså bara finnas en tidning"), och den ritas här, på pulten i tobaksaffären
+// (tidningPult och tidningen i rum.js, och hos Hasse Backe, pultPapper i rum-hasse.js; sidan helgarderat.html togs
+// bort med resten av den vanliga sidan 2026-11-28). Utseendet står i helgarderat.css. Tidningen är fem delar, inget mer (bestämt del
 // för del samma dag, och familjesidan 2026-11-20):
 //
 //   Omslaget     på kupongens papper, utan bild (Kalenderbladet, 2026-11-13): numret och veckan, priset, namnet,
@@ -414,7 +414,7 @@
       },
     };
   }
-  // Tidningens storlek (pulten i rum.js och sajten, helgarderat.js): omslaget förstorat k gånger, och alla andra ark
+  // Tidningens storlek (pulten i rum.js): omslaget förstorat k gånger, och alla andra ark
   // lika breda och minst lika höga (--hg-k i helgarderat.css; 2026-11-11, användarens önskemål: "sidorna ska vara
   // konkordanta med varandra"). Så stort som ryms: högst bredden, och så högt att det mesta av omslaget syns på
   // skärmen, men inte smalare än 600 px, så att matchbladets två spalter får plats, och inte bredare än 760. Papperets

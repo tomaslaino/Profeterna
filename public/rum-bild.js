@@ -35,11 +35,9 @@
 //    Ett tryck på den (eller T, eller ett klick där den stod) bär tillbaka
 //    tv:n: kameran går fram till den och bilden flyger in i den. Krysset stänger
 //    den (kameran släcks) och tv:n står på väggen igen. Den går att dra till ett
-//    annat hörn, och står där sedan (profeterna.tv.horn). Till Tabeller,
-//    Statistik och Om oss, som är egna sidor, följer den med genom att koppla upp
-//    sig igen (sessionStorage profeterna.tv.foljer, tv-med.js laddar det som
-//    behövs där); text-tv:n finns bara på förstasidan, så där syns den lilla
-//    tv:n bara med AV.
+//    annat hörn, och står där sedan (profeterna.tv.horn). (Förut följde
+//    den med till Tabeller, Statistik och Om oss, som var egna sidor; de togs bort
+//    med resten av den vanliga sidan 2026-11-28.)
 //
 // Vem du är: den du har valt i rummet (Samtal.pult.du()), annars den enheten
 // minns från kupongen, annars frågar tv:n (Vem är du?, sparas för tv:n i

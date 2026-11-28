@@ -29,8 +29,8 @@
 // Det finns ingen meny: pekar man på ett föremål lyser det, och snabbvalet på
 // text-tv:n med samma ämne tänds.
 //
-// Vanlig sida (#hem) är den vanliga förstasidan. I telefonen står rummet
-// också: scenen fyller höjden, och man ser sig omkring med fingret (pan) –
+// Rummet är hela sajten (den vanliga sidan togs bort 2026-11-28). I telefonen
+// fyller scenen höjden, och man ser sig omkring med fingret (pan) –
 // scenen följer med och kameran vrids som med musen. På höjden är kupongen
 // smal och hög (.rum.smal), som en riktig stryktipskupong, så att den går
 // att fylla i; på bredden i telefonen står orden bredvid kupongen i handen
@@ -1926,7 +1926,7 @@ ${plane(0, tidningHtml() + paper() + hasseHtml())}
 </div>
 ${window.RumRegister ? RumRegister.nara() : ''}
 <div class="rum-hdr"><a class="rum-brand" href="#">Matchfixarna</a></div>
-<div class="rum-ft"><a class="rum-vanlig" href="#hem">Vanlig sida</a><a class="rum-tamed" ${KNAPP} hidden>Ta med tv:n</a><a class="rum-bildknapp" ${KNAPP} aria-pressed="false" hidden>Visa dig på tv:n</a><a class="rum-tillbaka" ${KNAPP} hidden>Tillbaka</a></div>`;
+<div class="rum-ft"><a class="rum-tamed" ${KNAPP} hidden>Ta med tv:n</a><a class="rum-bildknapp" ${KNAPP} aria-pressed="false" hidden>Visa dig på tv:n</a><a class="rum-tillbaka" ${KNAPP} hidden>Tillbaka</a></div>`;
     document.querySelector('main').prepend(el);
     // tv:n som byggdes utan rummet (tvUtan) flyttar in, med det den visar
     if (R.tvLada) {
@@ -1946,11 +1946,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // Ta med tv:n i foten
     if (window.RumBild && R.tv) RumBild.mount(el, { tv: R.tv });
     tangenter();
-    // Foten: Vanlig sida i rummet på håll, och Tillbaka så fort något ligger framme. Det enda ordet
-    // som syntes nära något var annars Vanlig sida, som leder ut ur rummet.
+    // Foten: Tillbaka så fort något ligger framme.
     if (window.RumBak && RumBak.vid) {
       const tb = el.querySelector('.rum-tillbaka');
-      const vs = el.querySelector('.rum-vanlig');
       tb.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -1958,7 +1956,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       });
       RumBak.vid((n) => {
         tb.hidden = !n;
-        vs.hidden = Boolean(n);
       });
     }
     R.video = window.RumVideo ? RumVideo.mount(el, { calm, sedan, short, kort: (n) => BOARD[n] || short(n), aim: (f) => { R.vf = f; aimVideo(calm() ? null : 'glid'); }, latt: () => { if (R.vnara) lattVideo(R.vniva); } }) : null;
@@ -6000,7 +5997,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const fin = [];
     let go = '';
     if (v.slag === 'fyll') {
-      if (p.matcher) fin.push('<a class="fin" href="#kupong/samtal/matcher">Ändra matcherna</a>');
       if (p.bort) fin.push('<button type="button" class="fin" data-bort>Ta bort</button>');
       go = sparaHtml(p) + '<button type="button" class="guld" data-lamna>Lämna in</button>';
     } else if (v.slag === 'din' && p.andra) {
@@ -6693,10 +6689,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (R.kup !== k) return;
     k.busy = false;
     k.next = null;
-    if (out.via) {
-      location.hash = out.via;
-      return;
-    }
     if (out.ok) {
       gangState('Sparad · syns för alla om några minuter.');
       // kupongen är sparad: det som inte hann klubbas är klubbat, och pennan lägger sig
@@ -6710,10 +6702,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const n = out.ask || 0;
     const ask = Boolean(out.text);
     if (n) k.el.classList.add('need');
-    k.next = ask || out.over ? { again: true } : out.igen ? { again: true, anyway: true } : out.offline ? { again: true, adjust: true } : null;
+    k.next = ask || out.over ? { again: true } : out.igen ? { again: true, anyway: true } : out.offline ? { again: true } : null;
     gangState(ask ? out.text : out.error || 'Det gick inte att spara.');
     if (k.next && k.go) {
-      k.go.textContent = ask || out.igen ? 'Spara ändå' : out.over ? 'Spara över den' : 'Spara via Ny kupong';
+      k.go.textContent = ask || out.igen ? 'Spara ändå' : out.over ? 'Spara över den' : 'Försök igen';
       k.go.disabled = false;
     }
   }
@@ -7378,11 +7370,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // ryms når man med fingret (pan).
   function fit() {
     if (!R.el || R.el.hidden) return;
-    // för litet för rummet: den vanliga förstasidan (route i app.js)
-    if (!fits()) {
-      dispatchEvent(new HashChangeEvent('hashchange'));
-      return;
-    }
     // i telefonen på höjden: den smala kupongen, och på bredden orden
     // bredvid kupongen i handen
     const smal = innerWidth < 600 && innerHeight > innerWidth;
@@ -7447,8 +7434,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     m.addEventListener('animationend', (e) => { if (e.animationName === 'rum-tands') m.classList.remove('tands'); });
   }
 
-  // i alla fönster utom de allra minsta – i telefonen också
-  const fits = () => R.q.has('rum-t') || matchMedia('(min-width: 280px) and (min-height: 260px)').matches;
+  // Affären är hela sajten (2026-11-28): den står i alla fönster. (Förut gick de allra minsta
+  // fönstren till den vanliga förstasidan.)
+  const fits = () => true;
 
   function show() {
     // ?rum-mat: mätningen i den riktiga telefonen (rum-mat.js)

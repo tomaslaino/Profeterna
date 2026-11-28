@@ -6,10 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Matchfixarna – en seriös verksamhet</title>
   <meta name="theme-color" content="#0e0d0b">
-  <!-- utan adress står tobaksaffären (rum.js): den vanliga förstasidan döljs
-       redan nu, så att den inte blinkar till innan rummet har byggts
+  <!-- bara tobaksaffären finns (rum.js): resten av sidan är dold tills rummet har byggts
        (rum-vantar i rum.css, tas bort av showTab i app.js) -->
-  <script>if (!location.hash && (/[?&]rum-t\b/.test(location.search) || matchMedia('(min-width: 280px) and (min-height: 260px)').matches)) document.documentElement.classList.add('rum-vantar');</script>
+  <script>document.documentElement.classList.add('rum-vantar');</script>
   <!-- three.js till gänget i rummet (rum-3d.js), hämtas först när rummet visas -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <!-- Står tobaksaffären (rum-vantar ovan) börjar rummets 3D-delar hämtas redan
@@ -47,17 +46,13 @@
   <link rel="stylesheet" href="betyg.css">
   <link rel="stylesheet" href="historik.css">
   <link rel="stylesheet" href="spoiler.css">
-  <link rel="stylesheet" href="sok.css">
   <link rel="stylesheet" href="matchruta.css">
   <link rel="stylesheet" href="matchblad.css">
   <link rel="stylesheet" href="artikel.css">
   <link rel="stylesheet" href="hojdpunkter.css">
   <link rel="stylesheet" href="enhet.css">
-  <link rel="stylesheet" href="hem.css">
   <link rel="stylesheet" href="systembild.css">
   <link rel="stylesheet" href="forklaring.css">
-  <link rel="stylesheet" href="kallor.css">
-  <link rel="stylesheet" href="modell.css">
   <link rel="stylesheet" href="slitage.css">
   <link rel="stylesheet" href="rum.css">
   <link rel="stylesheet" href="rum-tv.css">
@@ -75,31 +70,11 @@
   <link rel="stylesheet" href="rum-radio.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#" aria-label="Matchfixarna – till förstasidan">
-        <img class="logo" src="logo.svg" alt="" width="36" height="36">
-        <span class="brand-txt"><b id="brand-name">Matchfixarna</b></span>
-      </a>
-      <nav class="tabs" aria-label="Sektioner">
-        <div class="tablist" role="tablist">
-          <button type="button" role="tab" id="tab-coupon" data-tab="coupon-section"
-            aria-controls="coupon-section" aria-selected="false">Kupong</button>
-          <button type="button" role="tab" id="tab-battle" data-tab="battle-section"
-            aria-controls="battle-section" aria-selected="false">Olympen</button>
-          <button type="button" role="tab" id="tab-matches" data-tab="matches-section"
-            aria-controls="matches-section" aria-selected="false">Matcher</button>
-        </div>
-        <a class="tab-link" href="tabeller.html">Tabeller</a>
-        <a class="tab-link" href="statistik.html">Statistik</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
-    <!-- förstasidan: oraklet och Ikaros som polaroider (kronan.js, ritas av
-         tippare.js) och omgången bredvid (kupong.js, samtal.js) -->
-    <section id="home-section" aria-label="Förstasidan">
+    <!-- Den vanliga sidan är borttagen (2026-11-28): bara tobaksaffären finns, och rum.js lägger
+         den först här. De här tomma, dolda avsnitten står kvar bara för att delad kod (app.js,
+         kupong.js, samtal.js, kampen.js, tippare.js) fortfarande letar efter dem; de visas aldrig. -->
+    <section id="home-section" aria-label="Förstasidan" hidden>
       <h1 class="hem-vh">Matchfixarna</h1>
       <div class="hem">
         <div class="hem-bild">
@@ -134,22 +109,6 @@
       </div>
     </section>
 
-    <!-- Källor: läget, vad som kommer varifrån och ett kort per källa (kallor.js) -->
-    <section id="sources-section" aria-label="Källor" hidden>
-      <h2 class="page-title">Källor</h2>
-      <div id="sources">Laddar …</div>
-    </section>
-
-    <!-- Modell: hur prognoserna räknas och hur bra de är, prognosjournalen
-         rättad mot facit (#utvardering) och sist det som prövats och
-         detaljerna (modell.js) -->
-    <section id="model-section" aria-label="Modell" hidden>
-      <h2 class="page-title">Modell</h2>
-      <div id="model">Laddar …</div>
-      <h3 class="eval-title" id="eval-title">I skarpt läge</h3>
-      <div id="evaluation">Laddar …</div>
-      <div id="model-more"></div>
-    </section>
   </main>
 
   <!-- matchrutan: öppnas ovanpå sidan med #match/<id> (app.js, matchruta.js) -->
@@ -162,19 +121,15 @@
     <p>Matchfixarna</p>
     <!-- när datan byggdes, och varningar om något är fel (app.js) -->
     <p id="topline" class="topline" hidden></p>
-    <nav class="foot-links" aria-label="Mer"><a href="#kallor">Källor</a><a href="#modell">Modell</a><a href="om-oss.html">Om oss</a><a class="bara-webb" href="app/">Appen</a></nav>
   </footer>
 
   <script src="spoiler.js"></script>
-  <script src="sok.js"></script>
   <script src="skoldar.js"></script>
   <script src="historik.js"></script>
   <script src="elva.js"></script>
   <script src="matchruta.js"></script>
   <script src="hojdpunkter.js"></script>
   <script src="forklaring.js"></script>
-  <script src="kallor.js"></script>
-  <script src="modell.js"></script>
   <script src="app.js"></script>
   <script src="kupong.js"></script>
   <script src="systembild.js"></script>

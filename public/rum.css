@@ -1156,10 +1156,8 @@ canvas.rum-svag { opacity: 0.05; }
    namnet, i stället för över kupongen */
 .rum.smal .rum-ft { top: 18px; bottom: auto; height: 36px; align-items: center; }
 /* Gänget i bild (rum-bild.js): nära tv:n står Visa dig på tv:n och Tillbaka där uppe, och namnet viker
-   undan som med kupongen i handen; medan kameran är tänd står Stäng av kameran där Vanlig sida stod (det
-   ryms inte bredvid namnet), tills den är släckt. */
+   undan som med kupongen i handen; medan kameran är tänd står Stäng av kameran där uppe. */
 .rum.smal.tv-nara:has(.rum-bildknapp:not([hidden])) .rum-hdr { opacity: 0; pointer-events: none; }
-.rum.smal .rum-ft:has(.rum-bildknapp.pa:not([hidden])) .rum-vanlig { display: none; }
 /* Ta med tv:n står där uppe bredvid Visa dig på tv:n och Tillbaka, och de tre står lite tätare */
 .rum.smal.tv-nara .rum-ft:has(.rum-tamed:not([hidden])) { gap: 24px; }
 /* Rummet på höjden står längre bort än scenen är hög (fit i rum.js): taket och pulten fortsätter
