@@ -35,7 +35,6 @@ const LIVE_EVERY_MS = 60000;
 const PICK_DAYS = 14;
 // Så lång får en anteckning om en match vara (samma gräns som src/coupons.js).
 const NOTE_MAX = 140;
-const KP_DRAFT = 'profeterna.kupong.utkast';
 const KP_PENDING = 'profeterna.kupong.osparad';
 // ESPN:s ligakoder, om meta.json byggts före kupongen (annars därifrån).
 const ESPN_CODE = { pl: 'eng.1', ch: 'eng.2', l1: 'eng.3', l2: 'eng.4', fac: 'eng.fa', lc: 'eng.league_cup' };
@@ -357,11 +356,8 @@ async function liveTick() {
   try {
     const need = liveNeeded();
     if (need.length && !document.hidden) await fetchLive(need);
-    if (need.length || KP.wasLive) {
-      redraw();
-      // tobaksaffären: också kupongen i handen (levande i rum.js)
-      if (window.Rum && Rum.redraw) Rum.redraw();
-    }
+    // tobaksaffären: kupongen på pulten och i handen (levande i rum.js)
+    if ((need.length || KP.wasLive) && window.Rum && Rum.redraw) Rum.redraw();
     KP.wasLive = need.length > 0;
   } finally {
     KP.timer = setTimeout(liveTick, LIVE_EVERY_MS);
@@ -396,288 +392,20 @@ function scoreText(r) {
   return r.score ? `${r.score.home}–${r.score.away}` : '';
 }
 
-function pearlTitle(r) {
-  const what = r.state === 'final' ? scoreText(r) || 'spelad'
-    : r.state === 'live' ? `${scoreText(r)} ${r.clock || ''}`.trim()
-      : r.state === 'off' ? r.off : r.state === 'missing' ? 'okänd match' : r.state === 'hidden' ? 'dolt'
-        : r.m ? fWeekdayTime.format(new Date(r.m.kickoff)) : '';
-  return `${teamsOf(r)} · ${r.sign} · ${what}${r.note ? ` · ”${r.note}”` : ''}`;
-}
-
-function pearls(rows, size = '') {
-  return `<span class="kp-pearls ${size}">` + rows.map((r) => {
-    const cls = rowClass(r);
-    const icon = cls === 'ok' ? '✓' : cls === 'no' ? '✕' : '';
-    return `<span class="kp-dot ${cls}" title="${esc(pearlTitle(r))}">${icon}</span>`;
-  }).join('') + '</span>';
-}
-
-function bigNumber(g) {
-  if (!g.started) return `<span class="kp-big"><b>${g.n}</b><span>${g.n === 1 ? 'match' : 'matcher'}</span></span>`;
-  // Spoilerskyddet: rätt bland matcherna som syns, + ? för de dolda.
-  return `<span class="kp-big"><b>${g.hidden && !g.ok ? '?' : g.ok}</b>` +
-    (g.liveOk ? `<em title="Rätt om ställningen håller">+${g.liveOk}</em>` : '') +
-    (g.hidden && g.ok ? '<em class="sp-q" title="Dolt – du har valt att dölja resultat">+?</em>' : '') +
-    `<span>/ ${g.n} rätt</span></span>`;
-}
-
-function statusLine(g) {
-  if (!g.started) {
-    return `Startar ${esc(fWeekdayTime.format(new Date(g.first)))} · väntat <b>${kpNum(g.expected)}</b> rätt`;
-  }
-  if (g.done && g.hidden) return `Klar · ${Spoiler.chip(`${g.hidden} ${g.hidden === 1 ? 'dold' : 'dolda'}`)}`;
-  if (g.done) return `Klar · modellens tips gav <b>${g.modelOk}</b> rätt`;
-  return [
-    g.live ? `<span class="kp-livetxt">${g.live} pågår</span>` : null,
-    g.hidden ? Spoiler.chip(`${g.hidden} ${g.hidden === 1 ? 'dold' : 'dolda'}`) : null,
-    g.left ? `${g.left} kvar` : null,
-    `väntat <b>${kpNum(g.expected)}</b> rätt`,
-  ].filter(Boolean).join(' · ');
-}
-
 // ---------- kupongvyn ----------
-
-// Kupong: #kupong (omgången), #kupong/samtal… (samtal.js), #kupong/<id>,
-// #kupong/ny, #kupong/andra/<id> och #kupong/bort/<id>. De färdigspelade
-// ligger i Olympen (historik.js), dit gamla länkar till Historik leds.
-async function showCoupon(arg) {
-  const [mode, id] = (arg || '').split('/');
-  if (mode === 'historik') {
-    location.replace(`#olympen/kuponger${id ? `/${id}` : ''}`);
-    return;
-  }
-  const el = $('#coupon');
-  el.innerHTML = '<p class="empty">Laddar …</p>';
-  await Promise.all([whenMatches(), loadCoupons()]);
-  if (!state.all) {
-    el.innerHTML = '<p class="empty">Kunde inte läsa matcherna.</p>';
-    return;
-  }
-  if (mode === 'samtal' && window.Samtal) return Samtal.show(id || '');
-  // Medan omgångens kupong fylls i eller tipsen jämförs är det omgången
-  // (samtal.js).
-  if (!mode && hasSamtal()) {
-    await Samtal.load();
-    if (Samtal.active()) return Samtal.show('', true);
-  }
-  if (mode === 'ny') return renderCreate(null);
-  if (mode === 'andra' && id) return renderCreate(id);
-  if (mode === 'bort' && id) return renderRemove(id);
-  KP.view = { mode: 'show', id: mode || null };
-  renderCouponShow(KP.view.id);
-  window.scrollTo(0, 0);
-}
-
-// Omgångens gång i fyra steg överst på sidan, när gänget tippar var för sig
-// först (samtal.js). now: steget som pågår (5 = klar). info: en rad om läget
-// i stället för förklaringen under ett steg. go: adressen till steg man kan
-// gå till härifrån. here: steget som visas, om det inte är det som pågår –
-// strecket ovanför står där man är, den fyllda siffran hur långt omgången
-// har kommit.
-const STEPS = ['Välj matcher', 'Alla tippar', 'Uppgörelsen', 'Matcherna'];
-function roundSteps(now, info = {}, go = {}, here = now) {
-  if (!hasSamtal()) return '';
-  return '<ol class="kp-steps" aria-label="Omgångens gång">' + STEPS.map((name, i) => {
-    const n = i + 1;
-    const cls = [n < now ? 'done' : n === now ? 'now' : '', n === here ? 'here' : ''].filter(Boolean).join(' ');
-    const label = go[n] && n !== here ? `<a href="${go[n]}">${name}</a>` : name;
-    return `<li class="${cls}"${n === here ? ' aria-current="step"' : ''}>` +
-      `<span class="kp-step-n" aria-hidden="true">${n < now ? '✓' : n}</span>` +
-      `<span class="kp-step-t"><b>${label}</b>${info[n] ? `<span>${esc(info[n])}</span>` : ''}</span></li>`;
-  }).join('') + '</ol>';
-}
 
 // Ny kupong börjar med att någon väljer omgångens matcher, som var och en
 // sedan fyller i för sig inför samtalet (samtal.js). Utan samtalstjänsten
 // görs gängets kupong direkt.
 const hasSamtal = () => Boolean(window.Samtal && KP.data && KP.data.samtal);
-const newCouponHref = () => (hasSamtal() ? '#kupong/samtal/ny' : '#kupong/ny');
-// Omgången som fylls i inför samtalet, överst på förstasidan.
-const samtalTeaser = () => (hasSamtal() ? Samtal.teaser() : '');
-
-// En kupong per omgång: den som är först väljer matcherna, sedan fyller alla
-// i samma kupong. Systemet ni spelade går också att ladda upp som
-// skärmbild, på förstasidan och på kupongsidan (systembild.js). Samma ord och
-// samma ordning på knapparna som i förstasidans ruta (nextCard).
-function emptyCard() {
-  return '<div class="kp-empty card"><p class="kp-eyebrow">Nästa omgång</p><h2 class="page-title">Matcherna väljer inte sig själva</h2>' +
-    '<div class="kp-empty-go">' + (window.Systembild ? Systembild.button('kp-btn', true) : '') +
-    `<a class="kp-btn primary" href="${newCouponHref()}">Välj matcher</a></div></div>`;
-}
-
-// Förstasidan när ingen omgång pågår: nästa omgång i samma form som
-// omgångens ruta (samtal.js), med samma två vägar in. Förra omgången står
-// under (kronan.js).
-function nextCard() {
-  const href = newCouponHref();
-  return '<div class="card sm-teaser kp-nasta"><div><p class="kp-eyebrow">Nästa omgång</p>' +
-    `<h2 class="page-title"><a href="${href}">Matcherna väljer inte sig själva</a></h2></div>` +
-    '<div class="kp-nasta-go">' + (window.Systembild ? Systembild.button('kp-btn', true) : '') +
-    `<a class="kp-btn primary" href="${href}">Välj matcher</a></div></div>`;
-}
-
-// Utan id omgångens kupong, annars en viss kupong.
-function renderCouponShow(id) {
-  const el = $('#coupon');
-  const all = allCoupons();
-  const graded = all.map((c) => ({ c, g: gradeCoupon(c) })).sort((a, b) => (b.g.first || 0) - (a.g.first || 0));
-  if (!graded.length) {
-    // Omgångens tips finns kvar att titta på, också utan gängets kupong.
-    el.innerHTML = roundSteps(1) + emptyCard() +
-      (!id && hasSamtal() && Samtal.visible() ? '<p class="legend"><a href="#kupong/samtal">Förra omgångens tips</a></p>' : '') + couponErrors();
-    return;
-  }
-  const curId = id || (currentCoupon() || {}).id;
-  const cur = graded.find((x) => x.c.id === curId) || (id ? null : graded[0]);
-  if (!cur) {
-    el.innerHTML = `<p class="empty">Kupongen ${esc(id)} finns inte. <a href="#kupong">Till kupongen</a></p>`;
-    return;
-  }
-  const { c, g } = cur;
-  // Är omgångens kupong färdigspelad görs nästa med den stora knappen under.
-  const round = !id;
-  const canEdit = g.rows.some((r) => r.state === 'upcoming');
-  // Gängets kupong ur omgången som alla tippade: sista steget, på samma
-  // papper som när alla tippade, med allas porträtt i rutorna (samtal.js).
-  const fromTips = round && hasSamtal() && Samtal.covers(c) && Boolean(Samtal.paper);
-  // Allas tips går att se så länge omgången finns – också om gängets kupong
-  // inte gjordes ur den. Ur omgången står de på papperet, och uppgörelsen
-  // är ett steg bakåt.
-  const tipsLink = round && hasSamtal() && Samtal.visible();
-  // En kupong i taget: nästa görs först när den här är färdigspelad, med den
-  // stora knappen under kupongen.
-  const actions = '<div class="kp-actions">' +
-    (tipsLink && !fromTips ? '<a class="kp-btn" href="#kupong/samtal">Allas tips</a>' : '') +
-    (canEdit ? `<a class="kp-btn" href="#kupong/andra/${esc(c.id)}">Ändra</a>` : '') +
-    // En färdigspelad står kvar bland Grupparbetena i Olympen och tas inte
-    // bort.
-    (g.done ? '' : `<a class="kp-btn" href="#kupong/bort/${esc(c.id)}">Ta bort</a>`) +
-    (g.done && !c.pending && window.Historik ? `<a class="kp-btn" href="${esc(Historik.href(c.id))}">Betyg och kommentar</a>` : '') +
-    // En skärmbild av systemet: ändrar den här kupongen om det är samma
-    // matcher, annars blir det en ny (systembild.js).
-    (round && window.Systembild ? Systembild.button() : '') +
-    // Innan spelstoppet: gängets tecken ifyllda hos Svenska Spel (spela.js).
-    (window.Spela ? Spela.button(c) : '') + '</div>';
-  // Ur omgången: stegen, och rubriken med knapparna bredvid som i stegen
-  // före.
-  let html = fromTips
-    ? roundSteps(g.done ? 5 : 4, {}, tipsLink ? { 3: '#kupong/samtal' } : {}, 4) +
-      `<div class="kp-head">${Samtal.title(c)}${actions}</div>`
-    : `<div class="pp-top">${actions}</div>`;
-
-  if (KP.flash) {
-    html += `<p class="legend kp-flash" role="status">${esc(KP.flash)}</p>`;
-    KP.flash = null;
-  }
-  if (g.hidden) {
-    const ids = g.rows.filter((r) => r.state === 'hidden').map((r) => r.id);
-    html += Spoiler.card({
-      title: `${g.hidden} ${g.hidden === 1 ? 'match är dold' : 'matcher är dolda'}`,
-      text: 'Du har valt att dölja resultat.',
-      keys: ids,
-      button: 'Visa resultaten',
-    });
-  }
-  html += fromTips ? Samtal.paper(c, g) : Papper.coupon(c.name ? c : { ...c, name: couponName(c) }, g);
-  // Färdigspelad även om spoilerskyddet döljer resultaten (g.done).
-  if (round && g.done) html += `<a class="kp-next" href="${newCouponHref()}"><span aria-hidden="true">+</span> Skapa ny kupong</a>`;
-  html += moreSection(graded.filter((x) => x !== cur && !x.g.done));
-  html += couponErrors();
-  // Ur omgången: en kommentar som skrivs behåller fokus när liveställningen
-  // ritar om.
-  if (fromTips) Samtal.keep(() => { el.innerHTML = html; });
-  else el.innerHTML = html;
-  // Färdigspelad: rättas inför ögonen första gången, och klassföreståndaren
-  // skriver betyget under raderna (rattning.js).
-  if (window.Rattning) Rattning.after(el, c, g);
-}
 
 // ---------- förstasidan ----------
-
-// Förstasidan: hjälten och omgångens kupong i korthet (hela finns under
-// Kupong).
-async function showHome() {
-  const el = $('#home');
-  KP.view = { mode: 'home' };
-  if (!KP.data || !state.all) el.innerHTML = '<p class="empty">Laddar …</p>';
-  await Promise.all([whenMatches(), loadCoupons()]);
-  if (KP.view.mode !== 'home') return;
-  if (!state.all) {
-    el.innerHTML = '<p class="empty">Kunde inte läsa matcherna.</p>';
-    return;
-  }
-  renderHome();
-}
-
-function renderHome() {
-  const c = currentCoupon();
-  // Pågår en omgång inför samtalet står den överst (samtal.js), och rutan
-  // ritas om när någon lämnar in.
-  // En färdigspelad kupong står då bara bland Grupparbetena i Olympen.
-  const samtal = samtalTeaser();
-  if (samtal) Samtal.watch();
-  const g = c && gradeCoupon(c);
-  // Är kupongen färdigspelad står nästa omgång överst – den gamla nås från
-  // förra omgångens ruta under (kronan.js) och i Olympen.
-  $('#home').innerHTML = samtal + (c && !g.done ? teaser(c, g) : samtal ? '' : nextCard());
-}
-
-// Kupongens namn: det som sparades med den, annars omgångens namn om den
-// gjordes ur omgången som gänget tippade (samtal.js).
-const couponName = (c) => c.name || (hasSamtal() && Samtal.covers(c) && Samtal.name()) || null;
-
-// Omgångens kupong i korthet: siffran, en prick per match och vägen in.
-// Resten (väntat, modellens tips, GitHub) står på kupongsidan.
-function teaser(c, g) {
-  const name = couponName(c);
-  // Innan matcherna startar går systemet ni spelade att ladda upp direkt
-  // härifrån – är det samma matcher ändras kupongen (systembild.js).
-  // Innan spelstoppet är huvudknappen Spela hos Svenska Spel (spela.js) –
-  // rubriken och siffran leder fortfarande till kupongen.
-  const spela = !g.started && window.Spela ? Spela.button(c) : '';
-  const go = (spela || `<a class="kp-btn primary" href="#kupong">${g.started ? 'Följ kupongen' : 'Till kupongen'}</a>`) +
-    (!g.started && window.Systembild ? Systembild.button('kp-btn', true) : '');
-  return `<div class="card kp-teaser${g.live ? ' is-live' : ''}">` +
-    // Kupong 1 som rubrik med namnet bredvid, och datumen ovanför.
-    `<div class="kp-teaser-txt"><p class="kp-eyebrow">${esc(dateRange(g.first, g.last))}</p>` +
-    couponTitle(couponNumber(c.matches.map((x) => x.id)), name, { href: '#kupong' }) +
-    (g.started ? '' : `<span class="kp-line">Startar ${esc(fWeekdayTime.format(new Date(g.first)))}</span>`) + '</div>' +
-    // Siffran och pärlorna när matcherna har börjat.
-    (g.started ? `<a class="kp-teaser-num" href="#kupong" aria-label="Till kupongen">${bigNumber(g)}</a>${pearls(g.rows)}` : '') +
-    `<div class="kp-teaser-go">${go}</div></div>`;
-}
-
-// Liveställningen eller spoilerskyddet ändrades: rita om det som syns.
-function redraw() {
-  if (!KP.view) return;
-  if (KP.view.mode === 'home' && !$('#home-section').hidden) renderHome();
-  if (KP.view.mode === 'show' && !$('#coupon-section').hidden) renderCouponShow(KP.view.id);
-  if (KP.view.mode === 'samtal' && window.Samtal) Samtal.redraw();
-}
 
 function liveLine(g) {
   if (!KP.liveAt && !g.live) return '<p class="legend kp-src">Efter 90 minuter</p>';
   return '<p class="legend kp-src">Efter 90 minuter · ' +
     (KP.liveError ? '<span class="note">ESPN svarar inte – ställningen kan vara gammal</span>'
       : `aktuell ställning från ESPN, ${esc(fTime.format(new Date(KP.liveAt)))}`) + '</p>';
-}
-
-// Fler kuponger som inte är färdigspelade, t.ex. nästa omgångs medan den
-// här pågår. De färdiga finns i Olympen.
-const openCoupons = () => moreSection(allCoupons().map((c) => ({ c, g: gradeCoupon(c) }))
-  .filter((x) => x.g.first && !x.g.done).sort((a, b) => b.g.first - a.g.first));
-function moreSection(list) {
-  if (!list.length) return '';
-  return '<h3 class="kp-h">Fler kuponger</h3><div class="mlist">' + list.map(({ c, g }) =>
-    `<a class="kp-past" href="#kupong/${esc(c.id)}"><span class="kp-past-date">Kupong ${couponNumber(c.matches.map((x) => x.id))}` +
-    `${c.name ? ` <span class="kp-bi">${esc(c.name)}</span>` : ''}<span class="sub">${esc(dateRange(g.first, g.last))}</span></span>${pearls(g.rows, 'sm')}` +
-    `<span class="kp-past-num"><b>${g.hidden ? '?' : g.ok}</b>/${g.n}</span></a>`).join('') + '</div>';
-}
-
-function couponErrors() {
-  const errs = KP.data && KP.data.errors;
-  if (!errs || !errs.length) return '';
-  return '<p class="legend">' + errs.map((e) => `<span class="note">${esc(e.file)}: ${esc(e.errors.join(', '))}</span>`).join('<br>') + '</p>';
 }
 
 // ---------- ny kupong ----------
@@ -708,8 +436,6 @@ function newDraft(editId) {
   return d;
 }
 
-// Matchen har inte startat (och spelas).
-const isOpen = (m, now) => Boolean(m && !m.completed && !OFF.test(m.status || '') && new Date(m.kickoff).getTime() > now);
 // Matchen går att fylla i på gängets kupong: till efterAvspark minuter efter
 // avsparken (config/kupong.js, 30), så att kupongen kan föras in också när
 // den spelades hos Svenska Spel i sista stund. Var och ens egna tips i
@@ -737,169 +463,9 @@ function settleDraft(d, now = Date.now()) {
   return out;
 }
 
-function startedNote({ dropped, reverted }) {
-  return [
-    dropped ? `${dropped === 1 ? 'En match' : `${dropped} matcher`} som du valt har startat och togs bort.` : null,
-    reverted ? `${reverted === 1 ? 'En match' : `${reverted} matcher`} har startat – där gäller det som stod på kupongen.` : null,
-  ].filter(Boolean).join(' ');
-}
-
-function lockInfo() {
-  const el = $('#kp-lockinfo');
-  if (!el) return;
-  // Vilka som har startat står på papperet.
-  el.innerHTML = KP.draftNote ? `<span class="note">${esc(KP.draftNote)}</span>` : '';
-  el.hidden = !el.innerHTML;
-}
-
-// Programmet till vänster och kupongen på papper bredvid (Papper.builder i
-// papper.js): + i programmet lägger en rad på papperet, där tecknen kryssas
-// och anteckningen skrivs. En vald match utan kryss står i utkastet med
-// tomt tecken ('').
-function renderCreate(editId) {
-  const saved = kpLoad(KP_DRAFT);
-  // Ett sparat utkast till en kupong som ändrats sedan dess gäller inte – då
-  // börjar man om från den nya versionen.
-  const cur = editId ? allCoupons().find((x) => x.id === editId) : null;
-  const stale = Boolean(saved && editId && saved.edit === editId && cur && (saved.base || null) !== (cur.sha || null));
-  KP.draft = saved && saved.edit === editId && !stale ? saved : newDraft(editId);
-  KP.draft.notes = KP.draft.notes || {};
-  KP.draftNote = stale ? 'Kupongen har ändrats sedan ditt utkast – du börjar från den nya versionen.' : null;
-  KP.view = { mode: 'new', edit: editId };
-  KP.allDays = false;
-  const el = $('#coupon');
-  const comps = [{ id: 'all', short: 'Alla', name: 'Alla tävlingar' }, ...filterComps()];
-  // Efter Ladda upp system: vad som kom med från bilden (systembild.js).
-  const note = window.Systembild ? Systembild.note() : '';
-  const tools = '<div class="toolbar kp-tools">' +
-    `<input type="search" id="kp-q" class="kp-search" placeholder="Sök lag" autocomplete="off" value="${esc(KP.q)}">` +
-    '<div class="chips" id="kp-comps" role="group" aria-label="Tävling">' + comps.map((c) =>
-      `<button type="button" data-comp="${c.id}" title="${esc(c.name)}" aria-pressed="${c.id === KP.comp}">${esc(c.short)}</button>`).join('') + '</div></div>' +
-    '<p class="legend" id="kp-lockinfo" hidden></p>' + note;
-  el.innerHTML = '<div class="kp-head"><div>' +
-    `<p class="kp-eyebrow">${editId ? 'Ändra kupong' : 'Ny kupong'}</p><h2 class="page-title">Välj matcher</h2></div>` +
-    `<div class="kp-actions">${window.Systembild ? Systembild.button() : ''}<a class="kp-btn" href="#kupong${editId ? `/${esc(editId)}` : ''}">Avbryt</a></div></div>` +
-    Papper.builder({
-      id: 'kp-build',
-      list: 'kp-pick-list',
-      tools,
-      head: `<input type="text" id="kp-name" class="pb-name" maxlength="40" placeholder="Namn (valfritt)" aria-label="Kupongens namn" value="${esc(KP.draft.name)}">`,
-      foot: '<button type="button" id="kp-save" class="kp-btn primary">Spara kupong</button><p class="pb-msg" id="kp-pick-msg" role="status"></p>',
-    });
-
-  $('#kp-q').addEventListener('input', (e) => { KP.q = e.target.value; renderPickList(); });
-  for (const b of document.querySelectorAll('#kp-comps button')) {
-    b.addEventListener('click', () => {
-      KP.comp = b.dataset.comp;
-      for (const x of document.querySelectorAll('#kp-comps button')) x.setAttribute('aria-pressed', String(x === b));
-      renderPickList();
-    });
-  }
-  $('#kp-name').addEventListener('input', (e) => { KP.draft.name = e.target.value; kpStore(KP_DRAFT, KP.draft); });
-  $('#kp-save').addEventListener('click', saveCoupon);
-  const build = $('#kp-build');
-  // Anteckningen sparas i utkastet medan man skriver; papperet ritas inte
-  // om, så att fältet behåller fokus.
-  build.addEventListener('input', (e) => {
-    const f = e.target.closest('input[data-note]');
-    if (!f) return;
-    const v = f.value.slice(0, NOTE_MAX);
-    if (v.trim()) KP.draft.notes[f.dataset.note] = v;
-    else delete KP.draft.notes[f.dataset.note];
-    kpStore(KP_DRAFT, KP.draft);
-  });
-  build.addEventListener('click', (e) => {
-    if (e.target.closest('#kp-more')) {
-      KP.allDays = true;
-      renderPickList();
-      return;
-    }
-    const picks = KP.draft.picks;
-    // + och bock i programmet, × på kupongen.
-    const add = e.target.closest('button[data-add], button[data-drop]');
-    if (add) {
-      const id = add.dataset.add || add.dataset.drop;
-      if (add.dataset.drop || picks[id] != null) {
-        delete picks[id];
-        delete KP.draft.notes[id];
-      } else {
-        picks[id] = '';
-      }
-    } else {
-      // Kryssen på papperet: utan kryss står matchen kvar, med tomma rutor.
-      const b = e.target.closest('button[data-s]');
-      if (!b) return;
-      const id = b.closest('[data-id]').dataset.id;
-      const cur = picks[id] || '';
-      picks[id] = SIGNS.filter((x) => (x === b.dataset.s ? !cur.includes(x) : cur.includes(x))).join('');
-    }
-    $('#kp-pick-msg').innerHTML = '';
-    kpStore(KP_DRAFT, KP.draft);
-    renderPickList();
-  });
-  renderPickList();
-  // Från en skärmbild i telefonen: kupongen dras fram direkt, med raden om
-  // vad som kom med bredvid Spara – det är bara att se över och spara.
-  if (note && window.matchMedia('(max-width: 640px)').matches) {
-    const t = document.createElement('div');
-    t.innerHTML = note;
-    $('#kp-pick-msg').innerHTML = t.firstElementChild.innerHTML;
-    Papper.open('kp-build');
-  }
-  // Tecken som inte gick att läsa på bilden: rutorna röda direkt.
-  if (note && draftMatches().some((x) => !x.sign)) {
-    $('#kp-build').classList.add('need');
-    Papper.reveal('kp-build', '.pb-row.unsigned');
-  }
-  window.scrollTo(0, 0);
-}
-
 // Gemener utan accenter, så att "malmo" hittar "Malmö" och "wolves" inte
 // behöver stora bokstäver.
 const fold = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-
-function pickable(now = Date.now()) {
-  return state.all.matches.filter((m) => {
-    const t = new Date(m.kickoff).getTime();
-    return fillable(m, now) && t <= now + PICK_DAYS * 86400000;
-  });
-}
-
-// Närmaste omgången: till och med måndagen efter nästa lördag (svensk tid),
-// som dag på formen ÅÅÅÅ-MM-DD. På söndagen gäller nästa helg.
-function roundEnd(now = Date.now()) {
-  const [y, mo, d] = dayKey.format(new Date(now)).split('-').map(Number);
-  const today = Date.UTC(y, mo - 1, d);
-  const toSat = (6 - new Date(today).getUTCDay() + 7) % 7;
-  return new Date(today + (toSat + 2) * 86400000).toISOString().slice(0, 10);
-}
-
-function renderPickList() {
-  const el = $('#kp-pick-list');
-  if (!el) return;
-  const moved = settleDraft(KP.draft);
-  if (moved.dropped || moved.reverted) {
-    KP.draftNote = startedNote(moved);
-    kpStore(KP_DRAFT, KP.draft);
-  }
-  lockInfo();
-  const q = fold(KP.q.trim());
-  const picks = KP.draft.picks;
-  const all = pickable().filter((m) => {
-    if (!inComp(m, KP.comp)) return false;
-    return !q || fold(`${m.home} ${m.away}`).includes(q);
-  });
-  // Först bara närmaste omgången (och det som redan är valt); sökningen
-  // gäller alla dagar.
-  const end = roundEnd();
-  const list = KP.allDays || q ? all
-    : all.filter((m) => picks[m.id] != null || dayKey.format(new Date(m.kickoff)) <= end);
-  const later = all.length - list.length;
-  const more = later ? `<button type="button" class="earlier" id="kp-more">Visa fler dagar <span class="n">${later}</span></button>` : '';
-  el.innerHTML = (list.length ? Papper.program(list, (id) => picks[id] != null)
-    : `<p class="empty">${later ? 'Inga matcher den närmaste omgången.' : 'Inga matcher hittades.'}</p>`) + more;
-  drawSlip();
-}
 
 // Ordningen på kupongen: Stryktipsets (d.order) på en kupong för
 // Stryktipset – matcher som lagts till efteråt sist – annars avsparken.
@@ -914,75 +480,6 @@ function draftMatches(d = KP.draft) {
   return Object.entries(d.picks)
     .map(([id, sign]) => ({ id, sign, note: ((d.notes || {})[id] || '').trim().slice(0, NOTE_MAX), m: matchById(id) }))
     .filter((x) => x.m);
-}
-
-// Papperet: de valda matcherna och – vid ändring – de som har startat, som
-// står kvar som de var. I foten rader och väntat antal rätt; startade
-// matcher räknas som de gått, eller med prognosen.
-function drawSlip() {
-  const sel = draftMatches();
-  const now = Date.now();
-  const locked = KP.draft.locked.map((x) => ({ ...x, m: matchById(x.id), locked: true }));
-  const signed = sel.filter((x) => x.sign);
-  const fields = [];
-  if (signed.length || locked.length) {
-    const rows = [...signed, ...locked].reduce((a, x) => a * Math.max(1, x.sign.length), 1);
-    const exp = signed.reduce((a, x) => a + (x.m.f ? x.sign.split('').reduce((b, s) => b + x.m.f.p[SIGNS.indexOf(s)], 0) / 100 : 0), 0) +
-      KP.draft.locked.map((x) => gradeRow(x, now)).reduce((a, r) => a + (r.state === 'final' && r.hit != null ? (r.hit ? 1 : 0) : (r.p || 0) / 100), 0);
-    fields.push(window.Spela ? Spela.field(rows, KP.draft.spel, Spela.folk()) : ['Kombinationer', rows], ['Väntat', kpNum(exp), 'Väntat antal rätt enligt modellen']);
-  }
-  Papper.slip('kp-build', {
-    rows: draftSort(KP.draft, [...sel.map((x) => ({ ...x, note: KP.draft.notes[x.id] || '' })), ...locked], (x) => (x.m ? x.m.kickoff : '')),
-    signs: true,
-    fields,
-    ordered: Boolean(KP.draft.spel),
-  });
-  if (sel.length === signed.length) $('#kp-build').classList.remove('need');
-}
-
-// Filen med en match per rad, så att den går att läsa och ändra på GitHub.
-function couponJSON(file) {
-  const { matcher, ...head } = file;
-  const lines = Object.entries(head).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)},`);
-  const rows = matcher.map((r, i) => `    { "id": ${JSON.stringify(r.id)}, "match": ${JSON.stringify(r.match)}, "tecken": ${JSON.stringify(r.tecken)}` +
-    `${r.kommentar ? `, "kommentar": ${JSON.stringify(r.kommentar)}` : ''} }${i < matcher.length - 1 ? ',' : ''}`);
-  return ['{', ...lines, '  "matcher": [', ...rows, '  ]', '}', ''].join('\n');
-}
-
-// Kupongen blir en fil i repot. Med proxyn (KP.data.save) sparas den direkt
-// – proxyn committar filen (worker/kupong.mjs). Annars, eller om
-// proxyn inte kan spara, via GitHub: en ny fil öppnas ifylld; finns filen
-// redan öppnas den för redigering och innehållet kopieras, eftersom GitHub
-// inte kan fylla i en befintlig fil.
-async function saveCoupon() {
-  // Har en vald match hunnit starta visas det först, i stället för att
-  // kupongen sparas utan den.
-  const moved = settleDraft(KP.draft);
-  if (moved.dropped || moved.reverted) {
-    kpStore(KP_DRAFT, KP.draft);
-    KP.draftNote = startedNote(moved);
-    renderPickList();
-    return;
-  }
-  // En vald match utan kryss: rutorna blir röda och raden rullas fram – i
-  // telefonen dras papperet fram först.
-  const blank = draftMatches().filter((x) => !x.sign).length;
-  if (blank) {
-    $('#kp-build').classList.add('need');
-    Papper.open('kp-build');
-    Papper.reveal('kp-build', '.pb-row.unsigned');
-    $('#kp-pick-msg').innerHTML = `<span class="note">Kryssa i alla matcher – ${blank === 1 ? 'en saknar' : `${blank} saknar`} tecken.</span>`;
-    return;
-  }
-  const ctx = couponCtx(KP.draft);
-  if (!ctx) {
-    $('#kp-pick-msg').innerHTML = '<span class="note">Välj minst en match.</span>';
-    return;
-  }
-  KP.view = { mode: 'saved', id: ctx.id };
-  if (KP.data.save) renderDirect(ctx);
-  else renderViaGitHub(ctx);
-  window.scrollTo(0, 0);
 }
 
 // Utkastet → det som sparas: filen, raderna och kupongen som sidan visar
@@ -1019,23 +516,6 @@ function couponCtx(d) {
     range: dateRange(kicks[0] || null, kicks[kicks.length - 1] || null),
     coupon: { id, name: name || null, created: file.skapad, ...(d.spel ? { spel: d.spel } : {}), matches: rows.map((r) => ({ id: r.id, sign: r.tecken, label: r.match, ...(r.kommentar ? { note: r.kommentar } : {}) })) },
   };
-}
-
-function savedHead(eyebrow, ctx) {
-  return `<div class="kp-head"><div><p class="kp-eyebrow">${esc(eyebrow)}</p><h2 class="page-title">${esc(ctx.range)}</h2></div></div>`;
-}
-
-// Spara direkt: kupongen skickas med en gång; Spara står kvar om det inte gick.
-function renderDirect(ctx) {
-  $('#coupon').innerHTML = savedHead('Spara kupongen', ctx) +
-    '<form class="card kp-saved" id="kp-direct">' +
-    '<div class="kp-actions"><button type="submit" class="kp-btn primary" id="kp-send">Spara</button></div>' +
-    '<p class="kp-msg" id="kp-msg" role="status"></p>' +
-    `<p class="legend kp-alt"><a href="#kupong/${ctx.edit ? `andra/${esc(ctx.edit)}` : 'ny'}">Tillbaka</a> · ` +
-    '<button type="button" class="kp-linkbtn" id="kp-viagh">Spara via GitHub i stället</button></p></form>';
-  $('#kp-direct').addEventListener('submit', (e) => { e.preventDefault(); sendDirect(ctx); });
-  $('#kp-viagh').addEventListener('click', () => renderViaGitHub(ctx));
-  sendDirect(ctx);
 }
 
 // Skickar kupongen till tjänsten. Tillbaka:
@@ -1086,179 +566,10 @@ async function postCoupon(ctx) {
   return { offline: true, error: (body && body.error) || 'Ingen kontakt med servern.' };
 }
 
-async function sendDirect(ctx) {
-  const msg = (h) => { $('#kp-msg').innerHTML = h; };
-  const btn = $('#kp-send');
-  btn.disabled = true;
-  msg('Sparar …');
-  const r = await postCoupon(ctx);
-  btn.disabled = false;
-  if (r.ok) {
-    kpStore(KP_DRAFT, null);
-    KP.view = { mode: 'saved', id: r.coupon.id };
-    $('#coupon').innerHTML = savedHead('Sparad', ctx) +
-      '<div class="card kp-saved"><p>Syns för alla om några minuter.</p>' +
-      `<div class="kp-actions"><a class="kp-btn primary" href="#kupong/${esc(r.coupon.id)}">Visa kupongen</a>` +
-      (r.commit ? `<a class="kp-btn" href="${esc(r.commit)}" target="_blank" rel="noopener">Ändringen på GitHub</a>` : '') + '</div></div>';
-    return;
-  }
-  // Någon annan hann före: utkastet finns kvar, men sparas inte över den
-  // andra versionen utan att man sett den.
-  if (r.changed) {
-    msg(`<span class="note">${esc(r.error)}</span> ` +
-      `<button type="button" class="kp-linkbtn" id="kp-restart">Börja om från den nya versionen</button>`);
-    $('#kp-restart').addEventListener('click', () => {
-      kpStore(KP_DRAFT, null);
-      renderCreate(ctx.edit);
-    });
-    return;
-  }
-  if (r.taken) {
-    msg(`<span class="note">${esc(r.error)}</span> <a href="#kupong/${esc(r.other.id)}">Visa den</a> · ` +
-      '<button type="button" class="kp-linkbtn" id="kp-anyway">Spara ändå, som en kupong till</button>');
-    $('#kp-anyway').addEventListener('click', () => sendDirect({ ...ctx, anyway: true }));
-    return;
-  }
-  if (!r.offline) {
-    msg(`<span class="note">${esc(r.error)}</span>`);
-    return;
-  }
-  msg(`<span class="note">${esc(r.error)}</span> ` +
-    '<button type="button" class="kp-linkbtn" id="kp-viagh2">Spara via GitHub i stället</button>');
-  $('#kp-viagh2').addEventListener('click', () => renderViaGitHub(ctx));
-}
-
-function renderViaGitHub(ctx) {
-  const json = couponJSON(ctx.file);
-  setPending(ctx.coupon, ctx.edit ? ctx.base : null);
-  kpStore(KP_DRAFT, null);
-  const repo = KP.data.repo || 'tomaslaino/Profeterna';
-  const branch = KP.data.branch || 'main';
-  const path = `${KP.data.dir || 'data/kuponger'}/${ctx.id}.json`;
-  const exists = (KP.data.coupons || []).some((c) => c.id === ctx.id);
-  const url = exists
-    ? `https://github.com/${repo}/edit/${branch}/${path}`
-    : `https://github.com/${repo}/new/${branch}?filename=${encodeURIComponent(path)}&value=${encodeURIComponent(json)}`;
-  $('#coupon').innerHTML = savedHead('Kupongen är klar', ctx) +
-    '<div class="card kp-saved">' +
-    (exists
-      ? '<p>Öppna filen på GitHub, markera allt, klistra in och tryck <b>Commit changes</b>. Innehållet kopieras när du trycker på knappen.</p>'
-      : '<p>Tryck <b>Commit changes</b> på GitHub.</p>') +
-    `<div class="kp-actions"><a class="kp-btn primary" id="kp-gh" href="${esc(url)}" target="_blank" rel="noopener">Spara på GitHub</a>` +
-    '<button type="button" class="kp-btn" id="kp-copy">Kopiera</button>' +
-    `<a class="kp-btn" href="#kupong/${esc(ctx.id)}">Visa kupongen</a></div>` +
-    `<details class="kp-file"><summary>${esc(path)}</summary><pre>${esc(json)}</pre></details></div>`;
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(json); $('#kp-copy').textContent = 'Kopierad'; } catch { /* markera själv i filen nedan */ }
-  };
-  $('#kp-copy').addEventListener('click', copy);
-  if (exists) $('#kp-gh').addEventListener('click', copy);
-}
-
-// ---------- ta bort ----------
-
-function removeOnGitHub(id) {
-  const repo = KP.data.repo || 'tomaslaino/Profeterna';
-  return `https://github.com/${repo}/delete/${KP.data.branch || 'main'}/${KP.data.dir || 'data/kuponger'}/${id}.json`;
-}
-
-// Ta bort en kupong som inte är färdigspelad (en färdigspelad fryses in i
-// historiken och står kvar där). Med tjänsten tas filen bort med en commit
-// (worker/kupong.mjs) och kupongen är borta i den här webbläsaren tills
-// bygget publicerat det. Annars öppnas GitHubs sida för att ta bort filen.
-// Inget skickas förrän man tryckt – till skillnad från Spara.
-function renderRemove(id) {
-  const el = $('#coupon');
-  const c = allCoupons().find((x) => x.id === id);
-  KP.view = { mode: 'remove', id };
-  window.scrollTo(0, 0);
-  if (!c) {
-    el.innerHTML = `<p class="empty">Kupongen ${esc(id)} finns inte. <a href="#kupong">Till kupongen</a></p>`;
-    return;
-  }
-  const g = gradeCoupon(c);
-  const ctx = { c, range: dateRange(g.first, g.last) };
-  if (g.done) {
-    el.innerHTML = savedHead('Ta bort kupongen', ctx) +
-      '<div class="card kp-saved"><p>Kupongen är färdigspelad och står kvar i Olympen.</p>' +
-      `<div class="kp-actions"><a class="kp-btn" href="#kupong/${esc(id)}">Tillbaka</a></div></div>`;
-    return;
-  }
-  const gh = esc(removeOnGitHub(id));
-  const what = `<p>Hela kupongen${c.name ? ` ${esc(c.name)}` : ''} tas bort för alla, ${g.n === 1 ? 'med sin match' : `med alla ${g.n} matcher`}` +
-    `${g.started ? ' – också de som redan har spelats' : ''}.</p>`;
-  if (!KP.data.save) {
-    el.innerHTML = savedHead('Ta bort kupongen', ctx) + `<div class="card kp-saved">${what}` +
-      '<p>Tryck <b>Commit changes</b> på GitHub.</p>' +
-      `<div class="kp-actions"><a class="kp-btn kp-danger" href="${gh}" target="_blank" rel="noopener">Ta bort på GitHub</a>` +
-      `<a class="kp-btn" href="#kupong/${esc(id)}">Avbryt</a></div></div>`;
-    return;
-  }
-  el.innerHTML = savedHead('Ta bort kupongen', ctx) +
-    `<form class="card kp-saved" id="kp-remove">${what}` +
-    '<div class="kp-actions"><button type="submit" class="kp-btn kp-danger" id="kp-send">Ta bort kupongen</button></div>' +
-    '<p class="kp-msg" id="kp-msg" role="status"></p>' +
-    `<p class="legend kp-alt"><a href="#kupong/${esc(id)}">Avbryt</a> · ` +
-    `<a href="${gh}" target="_blank" rel="noopener">Ta bort via GitHub i stället</a></p></form>`;
-  $('#kp-remove').addEventListener('submit', (e) => { e.preventDefault(); sendRemove(ctx); });
-}
-
-async function sendRemove(ctx) {
-  const { c } = ctx;
-  const msg = (h) => { $('#kp-msg').innerHTML = h; };
-  const btn = $('#kp-send');
-  btn.disabled = true;
-  msg('Tar bort …');
-  let res;
-  let body = {};
-  try {
-    res = await fetch(KP.data.save, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bort: c.id, ...(c.sha ? { bas: c.sha } : {}) }),
-    });
-    body = await res.json().catch(() => ({}));
-  } catch {
-    res = null;
-  }
-  btn.disabled = false;
-  if (res && res.ok && body.ok) {
-    setPending(c, c.sha, true);
-    const d = kpLoad(KP_DRAFT);
-    if (d && d.edit === c.id) kpStore(KP_DRAFT, null);
-    KP.view = { mode: 'removed', id: c.id };
-    $('#coupon').innerHTML = savedHead('Borttagen', ctx) +
-      '<div class="card kp-saved"><p>Försvinner för alla om några minuter.</p>' +
-      '<div class="kp-actions"><a class="kp-btn primary" href="#kupong">Till kupongen</a>' +
-      (body.commit ? `<a class="kp-btn" href="${esc(body.commit)}" target="_blank" rel="noopener">Ändringen på GitHub</a>` : '') + '</div></div>';
-    return;
-  }
-  // Någon annan har ändrat kupongen: den versionen visas här tills bygget
-  // publicerat den, och tas inte bort utan att man sett den.
-  const other = res && res.status === 409 && body.changed ? fromStored(body.kupong) : null;
-  if (other) {
-    setPending(other, c.sha);
-    msg(`<span class="note">${esc(body.error)}</span> <a href="#kupong/${esc(other.id)}">Visa den nya versionen</a>`);
-    return;
-  }
-  if (res && [400, 409].includes(res.status)) {
-    msg(`<span class="note">${esc(body.error || 'Det gick inte att ta bort kupongen.')}</span>`);
-    return;
-  }
-  msg(`<span class="note">${esc((body && body.error) || 'Ingen kontakt med servern.')}</span> ` +
-    `<a href="${esc(removeOnGitHub(c.id))}" target="_blank" rel="noopener">Ta bort via GitHub i stället</a>`);
-}
-
 // ---------- start ----------
 
 (async function initCoupons() {
   await Promise.all([whenMatches(), loadCoupons()]);
   liveTick();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) liveTick(); });
-  // Spoilerskyddet ändrades: rätta om med det som får synas.
-  if (window.Spoiler) {
-    Spoiler.onChange(() => {
-      redraw();
-    });
-  }
 })();

@@ -19,16 +19,13 @@
 //    kolumner (1, X, 2) tas från raderna där alla tre syns.
 // 4. Vecka och system ("Vecka 42", "R0-7-16") blir kupongens namn.
 //
-// Resultatet blir ett utkast i Ny kupong – eller Ändra, om en kupong som inte
-// är färdigspelad redan har minst hälften av matcherna, så att det inte blir
-// två kuponger för samma omgång – med matcherna på papperskupongen. Där ser
-// man över det och sparar som vanligt. En skärmbild som delas till appen
-// öppnar i stället tobaksaffären, och där kryssas gängets kupong på pulten
-// (iRummet).
+// En skärmbild som delas till appen öppnar tobaksaffären (dela/sw.js), och
+// där kryssas gängets kupong på pulten (iRummet). Knappen Ladda upp system
+// och vägen via Ny kupong försvann med den vanliga sidan 2026-11-28.
 //
-// Läses efter kupong.js och använder dess hjälpare (KP, KP_DRAFT, kpStore,
-// newDraft, allCoupons, gradeCoupon, fillable, whenMatches, loadCoupons,
-// renderCreate, PICK_DAYS, SIGNS) och app.js (state, esc, fTime).
+// Läses efter kupong.js och använder dess hjälpare (KP, allCoupons,
+// gradeCoupon, fillable, whenMatches, loadCoupons, SIGNS) och app.js (state,
+// esc, fTime).
 
 window.Systembild = (() => {
   const TESSERACT = 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js';
@@ -375,22 +372,6 @@ window.Systembild = (() => {
     });
   }
 
-  // Textläsaren börjar hämtas när knappen trycks. Väljs ingen bild stängs
-  // den efter några minuter.
-  function warm() {
-    clearTimeout(S.idle);
-    if (!S.reader) {
-      const p = ocrWorker();
-      p.catch(() => { if (S.reader === p) S.reader = null; });
-      S.reader = p;
-    }
-    S.idle = setTimeout(() => {
-      const p = S.reader;
-      S.reader = null;
-      if (p) p.then((w) => w.terminate()).catch(() => {});
-    }, 3 * 60000);
-  }
-
   async function toCanvas(file) {
     const bmp = await createImageBitmap(file);
     const k = Math.min(1, MAX_W / bmp.width);
@@ -414,75 +395,6 @@ window.Systembild = (() => {
       missing: rows.filter((r, i) => !hit.has(i) && looksLikeMatch(r.text)).map((r) => rowLabel(r.text)).filter(Boolean),
       info: header(text || rows.map((r) => r.text).join('\n')),
     };
-  }
-
-  // ---------- utkastet ----------
-
-  // Kupongens namn med systemet: "Vecka 42 · R0-7-16", eller systemet efter
-  // ett namn som redan finns (ett tidigare system i namnet byts ut).
-  function nameWith(name, info) {
-    const own = [info.game, info.week ? `Vecka ${info.week}` : null, info.system].filter(Boolean).join(' · ');
-    if (!own) return name || '';
-    const cur = String(name || '').replace(/\s*·?\s*\b[RU]\d{1,2}-\d{1,2}-\d{1,4}\b/, '').trim();
-    if (!cur) return own.slice(0, 40);
-    return info.system && !cur.includes(info.system) ? `${cur} · ${info.system}`.slice(0, 40) : cur;
-  }
-
-  // Kupongen som bilden gäller: en som inte är färdigspelad och har minst
-  // hälften av bildens matcher ändras, annars blir det en ny.
-  function target(ids) {
-    let best = null;
-    let most = 0;
-    for (const c of allCoupons()) {
-      const n = c.matches.filter((x) => ids.has(x.id)).length;
-      if (n > most && !gradeCoupon(c).done) {
-        best = c;
-        most = n;
-      }
-    }
-    return best && most * 2 >= ids.size ? best : null;
-  }
-
-  function apply({ found, missing, info }) {
-    const now = Date.now();
-    const ids = new Set(found.map((x) => x.m.id));
-    const c = target(ids);
-    const editId = c ? c.id : null;
-    // Står man redan i samma kupong läggs bilden till det man har (t.ex. en
-    // andra skärmbild med resten av raderna), annars börjar man från kupongen.
-    const here = KP.view && KP.view.mode === 'new' && (KP.view.edit || null) === editId && KP.draft;
-    const d = here ? KP.draft : newDraft(editId);
-    d.notes = d.notes || {};
-    const started = [];
-    // Matcher vars tecken inte gick att läsa står på kupongen med tomma
-    // rutor (tomt tecken), så att man kan kryssa i dem där.
-    const blank = [];
-    for (const x of found) {
-      if (!fillable(x.m, now)) started.push(x.m);
-      else if (x.sign) d.picks[x.m.id] = x.sign;
-      else {
-        d.picks[x.m.id] = '';
-        blank.push(x.m);
-      }
-    }
-    d.name = nameWith(d.name, info);
-    kpStore(KP_DRAFT, d);
-    const added = found.length - started.length - blank.length;
-    const teams = (ms) => ms.map((m) => `${m.home} – ${m.away}`).join(', ');
-    S.note = [
-      `<b>${added}</b> ${added === 1 ? 'match' : 'matcher'} från bilden${info.system ? ` · ${esc(info.system)}` : ''}.`,
-      blank.length ? `<span class="note">Tryck i tecknen: ${esc(teams(blank))}.</span>` : null,
-      started.length ? `<span class="note">Har startat: ${esc(teams(started))}.</span>` : null,
-      missing.length ? `<span class="note">Hittades inte: ${esc(missing.join(', '))}.</span>` : null,
-    ].filter(Boolean).join(' ');
-    KP.q = '';
-    KP.comp = 'all';
-    const hash = editId ? `#kupong/andra/${editId}` : '#kupong/ny';
-    if (location.hash === hash) renderCreate(editId);
-    else location.hash = hash;
-    // Raden om vad som kom med står överst – också när knappen satt längre
-    // ned (gängets kupong i omgången).
-    window.scrollTo(0, 0);
   }
 
   // ---------- i tobaksaffären ----------
@@ -555,7 +467,7 @@ window.Systembild = (() => {
   }
 
   // rum: bilden delades till appen och öppnade tobaksaffären (delade).
-  async function run(files, { rum = false } = {}) {
+  async function run(files) {
     if (S.busy || !files.length) return;
     S.busy = true;
     clearTimeout(S.idle);
@@ -592,9 +504,7 @@ window.Systembild = (() => {
         return;
       }
       toast('');
-      // (rum.js läses efter den här filen: först nu vet vi att affären finns)
-      if (rum && window.Rum && Rum.fits && Rum.fits()) await iRummet(all);
-      else apply(all);
+      await iRummet(all);
     } catch (e) {
       toast(e && e.message === 'script' ? 'Textläsaren gick inte att hämta. Försök igen.' : 'Bilden gick inte att läsa.', { error: true });
     } finally {
@@ -603,28 +513,6 @@ window.Systembild = (() => {
       S.busy = false;
     }
   }
-
-  function picker() {
-    if (!S.input) {
-      S.input = document.createElement('input');
-      S.input.type = 'file';
-      S.input.accept = 'image/*';
-      S.input.multiple = true;
-      S.input.hidden = true;
-      S.input.addEventListener('change', () => {
-        const files = [...S.input.files];
-        S.input.value = '';
-        run(files);
-      });
-      document.body.appendChild(S.input);
-    }
-    S.input.click();
-    warm();
-  }
-
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('[data-systembild]')) picker();
-  });
 
   // ---------- delat till appen ----------
   //
@@ -660,24 +548,10 @@ window.Systembild = (() => {
         await lada.delete(req);
       }
     } catch (_) { /* ingen låda: inget att läsa */ }
-    const rum = !location.hash;
-    if (filer.length) run(filer, { rum });
-    else toast(rum ? 'Bilden kom inte fram. Dela den en gång till.' : 'Bilden kom inte fram. Tryck på Ladda upp system och välj den där.', { error: true });
+    if (filer.length) run(filer);
+    else toast('Bilden kom inte fram. Dela den en gång till.', { error: true });
   }
   delade();
 
-  // En bild, på knappen där den står för sig själv (omgångens tomma kupong).
-  const ICON = '<svg class="sb-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5L5.5 20"/></svg>';
-
-  return {
-    // Knappen, var den än står på sidan.
-    button: (cls = 'kp-btn', icon = false) => `<button type="button" class="${cls}${icon ? ' sb-btn' : ''}" data-systembild title="En skärmbild av systemet – matcherna och tecknen fylls i">${icon ? ICON : ''}Ladda upp system</button>`,
-    // Raden överst i Ny kupong efter inläsningen – en gång.
-    note() {
-      const n = S.note;
-      S.note = null;
-      return n ? `<p class="legend kp-flash" role="status">${n}</p>` : '';
-    },
-  };
+  return {};
 })();

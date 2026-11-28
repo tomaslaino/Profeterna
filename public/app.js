@@ -5,10 +5,6 @@
 const TZ = 'Europe/Stockholm';
 const $ = (s) => document.querySelector(s);
 const state = { comp: 'all', earlier: false, meta: null, comps: new Map(), all: null, detail: null };
-const LIST_DAYS = 14;
-// Ovanför nu-linjen syns först bara de senaste resultaten: den senaste
-// speldagen, högst så här många matcher. Resten ligger bakom en knapp.
-const RECENT_ROWS = 4;
 // Inbördes möten på matchsidan: så här många år bakåt.
 const PAST_YEARS = 5;
 
@@ -71,22 +67,11 @@ function fmtOdds(o) {
 function pctOdds(pctInt) {
   return pctInt ? fmtOdds(100 / pctInt) : '–';
 }
-// Odds ur en sannolikhet, avrundad till hela procent som på resten av sidan.
-function oddsP(x) {
-  return x == null ? '–' : pctOdds(pct(x));
-}
 function dec(x, d = 1) {
   return x == null ? '–' : x.toLocaleString('sv-SE', { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 function monthYear(iso) {
   return iso ? esc(fmt({ month: 'short', year: 'numeric' }).format(new Date(iso + 'T12:00:00Z'))) : '–';
-}
-
-// Nyckeltal som rutor: [etikett, tal, rad under, title]. Samma rutor som Statistik.
-function tiles(list) {
-  return '<div class="dv-tiles">' + list.filter(Boolean).map(([label, num, sub, what]) =>
-    `<div class="dv-tile"${what ? ` title="${esc(what)}"` : ' style="cursor:auto"'}><div class="dv-tile-label">${esc(label)}</div>` +
-    `<div class="dv-tile-num">${num}</div>${sub ? `<div class="dv-tile-sub">${sub}</div>` : ''}</div>`).join('') + '</div>';
 }
 
 // Metodtexten hopfälld, som ordlistan på Tabeller och Statistik: [term, html].
@@ -98,38 +83,23 @@ function defs(items) {
   return '<dl class="dv-defs">' + items.filter(Boolean).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('') + '</dl>';
 }
 
-// ---------- flikar och routning ----------
+// ---------- routning ----------
 
-const TABS = {
-  matcher: 'matches-section',
-  kupong: 'coupon-section',
-  olympen: 'battle-section',
-  // Fliken hette Kampen först; gamla länkar hamnar på Olympen.
-  kampen: 'battle-section',
-  kallor: 'sources-section',
-  modell: 'model-section',
-  // Utvärderingen ligger sist på Modell-sidan; gamla länkar hamnar där.
-  utvardering: 'model-section',
-};
-
-// Källor och Modell har ingen flik i toppbaren, bara länkar i sidfoten.
-// Förstasidan (home-section) har ingen flik heller – dit leder namnet.
+// Bara tobaksaffären finns (2026-11-28): rum.js lägger sitt avsnitt först i
+// main, och matchrutan (#match/<id>) öppnas ovanpå den.
 function showTab(sectionId) {
   // Samma sida som förut (till exempel när matchrutan stängs): ingen skroll till toppen.
   const same = !$(`#${sectionId}`).hidden;
-  // förstasidan döljs tills rummet har byggts (rum-vantar i index.html)
+  // sidan döljs tills rummet har byggts (rum-vantar i index.html)
   document.documentElement.classList.remove('rum-vantar');
   if (window.Rum && sectionId !== 'rum-section') Rum.hide();
   for (const sec of document.querySelectorAll('main > section')) sec.hidden = sec.id !== sectionId;
-  for (const btn of document.querySelectorAll('.tablist [role="tab"]')) {
-    btn.setAttribute('aria-selected', String(btn.dataset.tab === sectionId));
-  }
   if (!same) window.scrollTo(0, 0);
 }
 
 // Matchrutan ligger ovanpå sidan man var på (#match/<id>); under den ligger
 // adressen man kom ifrån, och stängs rutan går man tillbaka dit. Kom man
-// direkt till matchen ligger matchlistan under.
+// direkt till matchen ligger tobaksaffären under.
 const modal = { active: false, under: null, depth: 0, closing: false };
 let routed = false;
 
@@ -179,12 +149,6 @@ function visaRummet() {
   showTab('rum-section');
 }
 
-for (const btn of document.querySelectorAll('.tablist [role="tab"]')) {
-  btn.addEventListener('click', () => {
-    const name = Object.keys(TABS).find((k) => TABS[k] === btn.dataset.tab);
-    location.hash = name;
-  });
-}
 window.addEventListener('hashchange', route);
 
 // ---------- matchlista ----------
@@ -193,12 +157,6 @@ window.addEventListener('hashchange', route);
 // 'intl') står som en enda tävling i filtren – i matchlistan, Ny kupong och
 // Välj matcher – och bara när det finns landskamper i matcherna (2026-11-13).
 const INTL = { id: 'intl', name: 'Landskamper', short: 'Landskamper' };
-const isIntlComp = (id) => (state.comps.get(id) || {}).type === 'intl';
-function filterComps() {
-  const intl = !state.all || state.all.matches.some((m) => isIntlComp(m.comp));
-  return [...[...state.comps.values()].filter((c) => c.type !== 'intl'), ...(intl ? [INTL] : [])];
-}
-const inComp = (m, comp) => comp === 'all' || m.comp === comp || (comp === INTL.id && isIntlComp(m.comp));
 
 // Landskampernas prognos är marknadens, inte datorns (f.mk, src/forecast.js):
 // procenten står i kursiv med den här förklaringen när man pekar.
@@ -214,108 +172,17 @@ function oddsSmall(m, text, cls = '') {
 const mkLegend = (ms) => (ms.some(isMk)
   ? '<p class="mk-legend"><i>Kursiva odds</i> är marknadens: datorn räknar bara på de engelska ligorna, inte på landskamperna.</p>' : '');
 
-function renderChips() {
-  // hela namnen, som divisionerna på Tabeller och Statistik
-  const all = [{ id: 'all', name: 'Alla' }, ...filterComps()];
-  $('#comp-chips').innerHTML = all.map((c) =>
-    `<button type="button" data-comp="${c.id}" aria-pressed="${c.id === state.comp}">${esc(c.name)}</button>`).join('');
-  for (const b of document.querySelectorAll('#comp-chips button')) {
-    b.addEventListener('click', () => { state.comp = b.dataset.comp; renderChips(); renderMatchList(); });
-  }
-}
-
 async function loadMatches() {
-  const el = $('#match-list');
-  el.innerHTML = '<p class="empty">Laddar …</p>';
   try {
     // Sköldarnas index hämtas samtidigt, så att listan ritas med dem.
     [state.all] = await Promise.all([getJSON('data/matches.json'), window.Skoldar && Skoldar.ready]);
     if (window.Spoiler) Spoiler.useMatches(state.all.matches);
-    renderChips(); // Landskamper bara när det finns landskamper
-    renderMatchList();
   } catch (err) {
-    el.innerHTML = `<p class="empty">Kunde inte läsa matcherna: ${esc(err.message)}</p>`;
+    console.warn('Kunde inte läsa matcherna', err);
   }
   // Kupongen väntar på matcherna (kupong.js).
   state.matchesForsokt = true;
   document.dispatchEvent(new Event('matches-loaded'));
-}
-
-// Urvalet görs här, mot besökarens klocka – inte mot när sajten byggdes.
-// Spelade matcher hamnar ovanför nu-linjen, kommande under, båda i tidsordning.
-function selectMatches(comp, days) {
-  const now = Date.now();
-  const span = days * 86400000;
-  const t = (m) => new Date(m.kickoff).getTime();
-  return {
-    played: state.all.matches.filter((m) => inComp(m, comp) && m.completed && t(m) >= now - span),
-    upcoming: state.all.matches.filter((m) => inComp(m, comp) && !m.completed && t(m) >= now - 3 * 3600000 && t(m) <= now + span),
-  };
-}
-
-function renderMatchList() {
-  if (!state.all) return;
-  const el = $('#match-list');
-  const { played, upcoming } = selectMatches(state.comp, LIST_DAYS);
-  let shown = played;
-  if (!state.earlier && played.length) {
-    const last = dayKey.format(new Date(played[played.length - 1].kickoff));
-    shown = played.filter((m) => dayKey.format(new Date(m.kickoff)) === last).slice(-RECENT_ROWS);
-  }
-  el.innerHTML = renderList({ played: shown, more: played.length - shown.length, upcoming, days: LIST_DAYS });
-  for (const r of el.querySelectorAll('.mrow')) {
-    r.addEventListener('click', () => { location.hash = `match/${r.dataset.id}`; });
-  }
-  const more = el.querySelector('.earlier');
-  if (more) more.addEventListener('click', showEarlier);
-}
-
-// De tidigare matcherna läggs in ovanför och sidan hålls still, så att det
-// man tittade på inte hoppar iväg – man skrollar uppåt för att se dem.
-function showEarlier() {
-  const anchor = $('#match-list .day');
-  const top = anchor ? anchor.getBoundingClientRect().top : 0;
-  state.earlier = true;
-  renderMatchList();
-  const same = anchor && $(`#match-list .day[data-day="${anchor.dataset.day}"]`);
-  if (same) window.scrollBy(0, same.getBoundingClientRect().top - top);
-  const first = $('#match-list .mrow');
-  if (first) first.focus({ preventScroll: true });
-}
-
-function renderList(d) {
-  if (!d.played.length && !d.upcoming.length) {
-    return `<p class="empty">Inga matcher de senaste eller närmaste ${d.days} dagarna.</p>`;
-  }
-  let html = '';
-  if (d.more) {
-    html += `<button type="button" class="earlier"><span aria-hidden="true">↑</span> Tidigare matcher <span class="n">${d.more}</span></button>`;
-  }
-  html += renderDays(d.played);
-  if (d.played.length) html += '<div class="now-line" role="separator"><span>Nu</span></div>';
-  html += d.upcoming.length
-    ? renderDays(d.upcoming)
-    : `<p class="empty">Inga kommande matcher de närmaste ${d.days} dagarna.</p>`;
-  return html;
-}
-
-// En rubrik per dag. Dagens datum kan stå på båda sidor om nu-linjen.
-function renderDays(ms) {
-  const days = new Map();
-  for (const m of ms) {
-    const k = dayKey.format(new Date(m.kickoff));
-    if (!days.has(k)) days.set(k, []);
-    days.get(k).push(m);
-  }
-  const today = dayKey.format(new Date());
-  let html = '';
-  for (const [k, list] of days) {
-    const name = fDay.format(new Date(list[0].kickoff));
-    html += `<div class="day" data-day="${esc(k)}"><div class="day-head">${esc(k === today ? `I dag, ${name}` : cap(name))}</div><div class="mlist">`;
-    for (const m of list) html += matchRow(m);
-    html += '</div></div>';
-  }
-  return html;
 }
 
 function compOf(id) {
@@ -330,26 +197,6 @@ function listOdds(p) {
 // Spoilerskyddet (spoiler.js): ska matchens resultat döljas just nu?
 function isHidden(m) {
   return Boolean(window.Spoiler && Spoiler.hidden(m));
-}
-
-// Slog prognosens troligaste utfall in? Rättas mot ställningen efter 90
-// minuter, som utvärderingen; okänd ställning ger null.
-function tipHit(m) {
-  const s = m.score90 || (/^STATUS_(FULL_TIME|FINAL)$/.test(m.status) ? m.score : null);
-  if (!s) return null;
-  const res = s.home > s.away ? 0 : s.home < s.away ? 2 : 1;
-  return m.j.p.indexOf(Math.max(...m.j.p)) === res;
-}
-
-// Prognosen före avspark i resultatets tooltip – på raden står bara
-// resultatet. Journalens prognos rättas mot ställningen efter 90 minuter.
-function tipTitle(m) {
-  if (m.j && m.j.p) {
-    const hit = tipHit(m);
-    return `Prognosen före avspark ${listOdds(m.j.p).join(' · ')}${hit == null ? '' : hit ? ' – slog in' : ' – slog inte in'}`;
-  }
-  if (isMk(m)) return `Marknadens prognos ${listOdds(m.f.p).join(' · ')} (DraftKings utan marginal)`;
-  return m.f ? `Prognosen i efterhand ${listOdds(m.f.p).join(' · ')}` : '';
 }
 
 // Lagnamnet i listan med skölden in mot mitten (skoldar.js), i varianten för
@@ -405,36 +252,6 @@ new MutationObserver((rs) => {
     fitNames(l);
   }
 }).observe(document.body, { childList: true, subtree: true });
-
-// Matchraden som en liten biljett, som matchbladets huvud: hemmalaget till
-// höger om mitten, bortalaget till vänster om den och avsparken – resultatet
-// när matchen är spelad – mellan dem. Ytterst står tävlingen (och omgången i
-// cuperna) och oddsen eller spelikonen, i lika breda spalter (theme.css
-// .mrow), så att mitten står mitt i raden och rakt under nu-linjen.
-// Kommande matcher har inga odds på raden; högerspalten står tom, så att
-// lagen och avsparken står kvar mitt i raden.
-function matchRow(m) {
-  let mid;
-  let side = '';
-  if (m.completed && m.score) {
-    side = window.Hojdpunkter ? Hojdpunkter.row(m) : '';
-    if (isHidden(m)) mid = Spoiler.chip();
-    else {
-      const t = tipTitle(m);
-      mid = `<span class="score"${t ? ` title="${esc(t)}"` : ''}>${m.score.home}–${m.score.away}</span>`;
-      if (m.shootout) mid += `<span class="sub">str. ${m.shootout.home}–${m.shootout.away}</span>`;
-    }
-  } else {
-    mid = `<span class="kick">${esc(fTime.format(new Date(m.kickoff)))}</span>`;
-    if (m.status === 'STATUS_POSTPONED') mid += '<span class="sub">uppskjuten</span>';
-  }
-  const comp = compOf(m.comp);
-  return `<button type="button" class="mrow" data-id="${esc(m.id)}">` +
-    `<span class="mcomp"><span class="ctag" title="${esc(comp.name)}">${esc(comp.short)}</span>` +
-    `${m.round ? `<span class="sub">${esc(m.round)}</span>` : ''}</span>` +
-    `${listTeam(m.home, true)}<span class="mmid">${mid}</span>${listTeam(m.away, false)}` +
-    `<span class="mside">${side}</span></button>`;
-}
 
 // ---------- matchrutan ----------
 
@@ -1408,7 +1225,6 @@ $('#match-detail-view').addEventListener('keydown', (e) => {
 // ritar om sig själv, se kupong.js).
 if (window.Spoiler) {
   Spoiler.onChange(() => {
-    renderMatchList();
     if ($('#match-modal').open && state.detail) drawDetail();
   });
 }
@@ -1419,14 +1235,12 @@ if (window.Spoiler) {
   try {
     state.meta = await getJSON('data/meta.json');
     state.comps = new Map(state.meta.competitions.map((c) => [c.id, c]));
-  } catch {
-    $('#topline').textContent = 'Kunde inte läsa sajtens data.';
-    $('#topline').hidden = false;
+  } catch (err) {
+    console.warn('Kunde inte läsa sajtens data', err);
   }
   // meta.json kan komma ur cachen innan skripten efter app.js (kupong.js och
   // resten) har körts – route() och matchlistan anropar dem.
   if (document.readyState === 'loading') await new Promise((ok) => document.addEventListener('DOMContentLoaded', ok, { once: true }));
-  renderChips();
   loadMatches();
   route();
 })();

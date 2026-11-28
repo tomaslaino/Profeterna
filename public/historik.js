@@ -309,25 +309,6 @@
 
   const visible = () => Boolean(H.el && H.el.isConnected && !H.el.closest('[hidden]'));
 
-  function focus(id) {
-    const t = id && document.getElementById(id);
-    if (t) t.scrollIntoView();
-  }
-
-  // Ritar historiken i el och bläddrar till kupongen id (om den finns).
-  async function show(el, id) {
-    H.el = el;
-    try {
-      await load();
-    } catch (err) {
-      if (H.el === el) el.innerHTML = `<p class="empty">Historiken kunde inte läsas (${esc(err.message)}).</p>`;
-      return;
-    }
-    if (H.el !== el || !el.isConnected) return; // en annan vy hann visas
-    render();
-    focus(id);
-  }
-
   // De färdigspelade kupongerna (till tabellen Omgångarna i kampen.js), med
   // matchernas id i rows. Tom lista om historiken inte går att läsa.
   async function coupons() {
@@ -350,5 +331,5 @@
     return { label: c.label || null, text: (a && a.text) || null, model: (a && a.model) || null };
   }
 
-  window.Historik = { show, focus, entry, coupons, hidden: isHidden, href };
+  window.Historik = { entry, coupons, hidden: isHidden };
 })();

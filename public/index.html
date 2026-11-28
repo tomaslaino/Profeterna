@@ -39,12 +39,8 @@
   <link rel="stylesheet" href="papper.css">
   <link rel="stylesheet" href="samtal.css">
   <link rel="stylesheet" href="rattning.css">
-  <link rel="stylesheet" href="tippare.css">
   <link rel="stylesheet" href="kronan.css">
-  <link rel="stylesheet" href="utmarkelser.css">
-  <link rel="stylesheet" href="kampen.css">
   <link rel="stylesheet" href="betyg.css">
-  <link rel="stylesheet" href="historik.css">
   <link rel="stylesheet" href="spoiler.css">
   <link rel="stylesheet" href="matchruta.css">
   <link rel="stylesheet" href="matchblad.css">
@@ -71,44 +67,7 @@
 </head>
 <body>
   <main>
-    <!-- Den vanliga sidan är borttagen (2026-11-28): bara tobaksaffären finns, och rum.js lägger
-         den först här. De här tomma, dolda avsnitten står kvar bara för att delad kod (app.js,
-         kupong.js, samtal.js, kampen.js, tippare.js) fortfarande letar efter dem; de visas aldrig. -->
-    <section id="home-section" aria-label="Förstasidan" hidden>
-      <h1 class="hem-vh">Matchfixarna</h1>
-      <div class="hem">
-        <div class="hem-bild">
-          <div id="hem-kronan" class="hem-kronan"></div>
-          <p class="hem-motto">Engelsk fotboll, grekisk bokföring.</p>
-        </div>
-        <div id="home" class="hem-omg"></div>
-      </div>
-    </section>
-
-    <!-- kupongen: omgångens kupong och samtalet (kupong.js, samtal.js) -->
-    <section id="coupon-section" role="tabpanel" aria-labelledby="tab-coupon" hidden>
-      <div id="coupon"></div>
-    </section>
-
-    <!-- Olympen: gängets inbördes kamp om tipsen, säsongen igenom, och sist de
-         färdigspelade kupongerna (kampen.js, historik.js) -->
-    <section id="battle-section" role="tabpanel" aria-labelledby="tab-battle" hidden>
-      <div id="kampen"></div>
-      <!-- omgångens tippare ur gängets egna tips (tippare.js), flyttas upp
-           under rubriken av kampen.js -->
-      <div id="tippare"></div>
-    </section>
-
-    <section id="matches-section" role="tabpanel" aria-labelledby="tab-matches" hidden>
-      <div id="match-list-view">
-        <h2 class="page-title">Matcher</h2>
-        <div class="toolbar">
-          <div id="comp-chips" class="chips" role="group" aria-label="Tävling"></div>
-        </div>
-        <div id="match-list"></div>
-      </div>
-    </section>
-
+    <!-- Bara tobaksaffären finns (2026-11-28): rum.js lägger den här. -->
   </main>
 
   <!-- matchrutan: öppnas ovanpå sidan med #match/<id> (app.js, matchruta.js) -->
@@ -119,8 +78,6 @@
   <footer>
     <img class="logo-sm" src="logo.svg" alt="" width="20" height="20">
     <p>Matchfixarna</p>
-    <!-- när datan byggdes, och varningar om något är fel (app.js) -->
-    <p id="topline" class="topline" hidden></p>
   </footer>
 
   <script src="spoiler.js"></script>
@@ -141,7 +98,6 @@
   <script src="samtal.js"></script>
   <script src="rattning.js"></script>
   <script src="kronan.js"></script>
-  <script src="utmarkelser.js"></script>
   <script src="tippare.js"></script>
   <script src="betyg.js"></script>
   <script src="kampen.js"></script>
