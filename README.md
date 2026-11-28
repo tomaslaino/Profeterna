@@ -11870,7 +11870,9 @@ Samma omgång ger samma tidning på alla enheter: där texten kan variera välje
 iMacen, och resten är mallar i `TEXT` i rum-tidning.js, som `npm run repliker` kollar mot det som är underkänt (i
 krönikan säger Hasse ni och er). Med dolda resultat finns ingen sammanställning, och då är tidningen den före omgången.
 Esc, *Lägg tillbaka*, bakåt eller ett klick utanför lägger bort den, pilarna och mellanslag rullar, och medan den är
-framme står rummet still.
+framme står rummet still. *Lägg tillbaka* står kvar i fönstrets nederkant hur långt man än har läst (`.tn-fot` i
+rum-tidning.css, sticky): förut stod orden bara under sista arket, i telefonen 46 skärmar ner, och där fyller arken
+hela bredden, så att det inte fanns något bredvid att trycka på (2026-11-28).
 
 Provat i headless Chromium med en påhittad sida (omgången 2026-11-07 ur `data/tippar-historik.json`,
 `data/kupong-historik.json` och `data/analyser.json`, och påhittade notiser) i 1440 × 900 och 412 × 915, och

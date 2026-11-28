@@ -4796,8 +4796,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const el = document.createElement('div');
     el.className = 'rum-tidningen';
     el.tabIndex = -1;
+    // Lägg tillbaka står kvar i fönstrets nederkant medan man läser (.tn-fot i rum-tidning.css). Förut stod orden
+    // bara under sista arket, i telefonen 46 skärmar ner, och där fyller arken hela bredden, så att det inte fanns
+    // något bredvid att trycka på heller ("Jag fattar inte hur jag ska komma tillbaka", 2026-11-28).
     el.innerHTML = `<div class="hg" role="document" aria-label="Helgarderat">${RumTidning.tidning(hgNumret)}</div>` +
-      '<button type="button" class="tn-tillbaka">Lägg tillbaka</button>';
+      '<div class="tn-fot"><button type="button" class="tn-tillbaka">Lägg tillbaka</button></div>';
     for (const n of ['pointerdown', 'pointerup', 'pointermove', 'mouseover', 'wheel', 'touchstart', 'touchmove']) el.addEventListener(n, (e) => e.stopPropagation());
     el.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -4827,11 +4830,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     return true;
   }
   // Omslaget så stort som ryms med början av nästa ark under sig, så att det syns att tidningen fortsätter
-  // (RumTidning.passa, samma som på sajten).
+  // (RumTidning.passa, samma som på sajten). Raden med Lägg tillbaka ligger över nederkanten och räknas bort.
   function passaTidning() {
     const t = R.tidning;
     if (!t) return;
-    RumTidning.passa(t.querySelector('.hg'), t.clientWidth - (R.smal ? 20 : 24), t.clientHeight);
+    const fot = t.querySelector('.tn-fot');
+    RumTidning.passa(t.querySelector('.hg'), t.clientWidth - (R.smal ? 20 : 24), t.clientHeight - (fot ? fot.offsetHeight : 0));
   }
 
   // Gängets kupong med baksidan upp vänds på pulten: den lyfts och vänds

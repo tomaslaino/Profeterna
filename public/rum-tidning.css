@@ -3,13 +3,20 @@
    tidning (2026-11-11). Här står bara var den ligger. Medan den är framme står rummet still. */
 
 /* framme: ark för ark under varandra, som på sajten, med rummet mörkt bakom */
-.rum-tidningen { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 12px 10px; box-sizing: border-box; background: rgba(9, 6, 3, 0.76); animation: tn-in 0.22s ease-out; }
+.rum-tidningen { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 12px 0; scroll-padding-bottom: 60px; box-sizing: border-box; background: rgba(9, 6, 3, 0.76); animation: tn-in 0.22s ease-out; }
 @keyframes tn-in { from { opacity: 0; } to { opacity: 1; } }
-.rum.smal .rum-tidningen { padding: 8px 10px 6px; }
+.rum.smal .rum-tidningen { padding: 8px 10px 0; }
 .rum-tidningen .hg { flex: none; width: 100%; gap: 14px; cursor: default; animation: tn-upp 0.28s cubic-bezier(0.2, 0.7, 0.3, 1); }
 @keyframes tn-upp { from { transform: translateY(18px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rum-tidningen, .rum-tidningen .hg { animation: none; } }
-.tn-tillbaka { flex: none; margin-top: 8px; min-height: 40px; padding: 0 10px; border: 0; background: none; color: #bcd0f5; font: 500 17px/40px Fraunces, Georgia, serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+/* Lägg tillbaka står kvar i fönstrets nederkant hur långt man än har läst (sticky; under sista arket står raden där
+   den alltid stod). Arket går in under rummets mörker i nederkanten, med en kort skugga överst, och bara orden tar
+   emot tryck: bredvid dem går trycket till arket under. Mörkret är tätt, för genom ett halvgenomskinligt lyste
+   papperets korn och texten igenom bakom orden. Förut fanns orden bara under sista arket (2026-11-28, se tidningen
+   i rum.js). */
+.tn-fot { position: sticky; bottom: 0; z-index: 2; flex: none; align-self: stretch; display: flex; justify-content: center; margin: 0 -12px; padding: 14px 0 calc(2px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(9, 6, 3, 0), rgba(9, 6, 3, 0.7) 8px, #090603 14px); pointer-events: none; }
+.rum.smal .tn-fot { margin: 0 -10px; }
+.tn-tillbaka { flex: none; min-height: 44px; padding: 0 14px; border: 0; background: none; color: #bcd0f5; font: 500 17px/44px Fraunces, Georgia, serif; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; pointer-events: auto; }
 @media (hover: hover) { .tn-tillbaka:hover { color: #d3e3ff; } }
 
 /* ---------- på pulten (tidningPult i rum.js) ---------- */
