@@ -9,6 +9,11 @@ prognoser mot facit. Byggd efter samma principer och arbetssätt som Gräva guld
 **Principer:** ingen siffra utan källa och datum · "okänt" är ett giltigt värde ·
 ingen falsk precision · sidan kraschar aldrig av en död källa · endast fria källor.
 
+**Sajten är tobaksaffären (2026-11-28):** den vanliga sidan är borttagen, och alla adresser leder till
+[Tobaksaffären](#tobaksaffären). Avsnitt nedan som beskriver förstasidan, Kupong, Olympen, Matcher, Tabeller,
+Statistik, Källor, Modell och Om oss som egna sidor beskriver hur det var; koden bakom dem står delvis kvar
+för att affären använder den. Se *Bara tobaksaffären* under [Beslut](#beslut).
+
 ## Status
 
 - [x] **Fas 1 – Datapipeline:** källor verifierade per datatyp och tävling, hämtning med
@@ -2566,6 +2571,32 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   viss kupong `#olympen/kuponger/<id>`), och tabellen Omgångarna visar gängets kupong ur
   varje omgång med länk ner till den. Gamla länkar till `#kupong/historik/<id>` och
   `historik.html#<id>` leds dit.
+- **Bara tobaksaffären (2026-11-28, användarens önskemål):** "Ta bort allt som inte har med animationssidan att
+  göra så att det inte blir konfunderingar" och "Jag vill alltså bara ha den animerade sidan kvar". En session hade
+  ritat förslag för uppgörelsen på papperet under Kupong, när det var kupongen i affären som menades. Nu finns bara
+  affären:
+  - Alla adresser utom matchrutan (`#match/<id>`, som ligger ovanpå affären) leder till affären (`route` och
+    `visaRummet` i `public/app.js`), och gamla länkar (`#kupong`, `#olympen`, `#matcher`, `#hem`, `#kallor`,
+    `#modell`) städas ur adressraden. `Rum.fits()` är alltid sann: också de minsta fönstren får affären.
+  - Borttaget: toppraden med flikarna, sökningen (`sok.js`), länkarna i sidfoten och länken *Vanlig sida* i
+    affären; sidorna `tabeller.html`, `statistik.html`, `divisioner.html`, `historik.html`, `helgarderat.html` och
+    `om-oss.html`; Källor och Modell med utvärderingen (`kallor.js`, `modell.js`); förstasidans stilmall
+    (`hem.css`). `public/404.html` leder gamla sidadresser till affären. Appsidan (`/app`) och delningen (`/dela/`)
+    finns kvar och pekar på affären.
+  - Kvar för att affären använder det: `app.js` (datan, matchrutan), `kupong.js`, `samtal.js` (allt bakom
+    `Samtal.pult`), `tippare.js`, `kampen.js`, `kronan.js`, `historik.js`, `papper.js`, `matchruta.js`,
+    `divisioner.js` (spelarkorten), `spoiler.js` och stilmallarna de behöver. I `public/index.html` står fyra tomma,
+    dolda avsnitt (`#home-section`, `#coupon-section`, `#battle-section`, `#matches-section`) kvar bara för att den
+    delade koden letar efter dem. Pappersvyerna i `samtal.js` och `kupong.js` (uppgörelsen på papper, Ny kupong,
+    Ändra, välj matcher) går inte längre att nå och är död kod som återstår att rensa.
+  - Utan motsvarighet i affären, och därmed borta tills något annat bestäms: *Ändra matcherna* och att starta en
+    egen omgång (tjänsten startar Stryktipset och Europatipset själv), knappen *Dölj resultat* (läget på enheten
+    gäller fortfarande, och *Visa ändå* finns kvar), knappen *Ladda upp system* (delningen från telefonen till appen
+    finns kvar), att ta bort en sparad kupong, Olympens historiklista med kommentarer och betyg, och sidorna Källor,
+    Modell och Om oss. Går inte gängets kupong att spara (ingen kontakt) står *Försök igen* där det förut stod
+    *Spara via Ny kupong*.
+  - **Gäller framåt:** kupongen, uppgörelsen och allt annat är det som finns i affären (`public/rum*.js`). Bygg
+    inget nytt för de borttagna sidorna.
 
 ## Arkitektur
 
