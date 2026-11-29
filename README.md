@@ -2585,10 +2585,19 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
     finns kvar och pekar på affären.
   - Kvar för att affären använder det: `app.js` (datan, matchrutan), `kupong.js`, `samtal.js` (allt bakom
     `Samtal.pult`), `tippare.js`, `kampen.js`, `kronan.js`, `historik.js`, `papper.js`, `matchruta.js`,
-    `divisioner.js` (spelarkorten), `spoiler.js` och stilmallarna de behöver. I `public/index.html` står fyra tomma,
-    dolda avsnitt (`#home-section`, `#coupon-section`, `#battle-section`, `#matches-section`) kvar bara för att den
-    delade koden letar efter dem. Pappersvyerna i `samtal.js` och `kupong.js` (uppgörelsen på papper, Ny kupong,
-    Ändra, välj matcher) går inte längre att nå och är död kod som återstår att rensa.
+    `divisioner.js` (spelarkorten), `spoiler.js` och stilmallarna de behöver.
+  - **Död kod rensad (2026-11-29):** ett skript med parsern acorn letade upp deklarationer som ingenting längre når
+    och tog bort dem, omgång för omgång tills inget mer föll bort (drygt 5 600 rader). Borta: uppgörelsen, Välj
+    matcher, Ny kupong, Ändra och Ta bort på papper (`samtal.js`, `kupong.js`), matchlistan (`app.js`), Olympens och
+    tipparrutans ritning (`kampen.js`, `tippare.js`), kuponghistorikens lista (`historik.js` har bara
+    `Historik.coupons` och `hidden` kvar), rättningen på papperet (`rattning.js`/`.css`), utmärkelserna
+    (`utmarkelser.js`/`.css`), stilmallarna `kampen.css`, `tippare.css` och `historik.css`, skärmbildsläsarens väg
+    via Ny kupong (`systembild.js` går alltid till pulten) och de fyra tomma, dolda avsnitten i `index.html`.
+    `Samtal` har bara `load`, `covers`, `ids`, `made`, `pult`, `sparadKupong` och `name` kvar, `Kronan` bara
+    `holders`, `scene` och `names`. Provat i headless Chrome mot en lokal server med grenens filer: affären i
+    telefon och dator, en gammal adress (`#olympen`) och matchrutan, utan fel i konsolen, och pultens läge,
+    historiken, tipsdatan och matchrutan gav samma svar som sajten. Kvar som inte rensats: oanvända stilregler i
+    `samtal.css`, `kupong.css`, `kronan.css` och `theme.css`, och förstasidans bilder i `kronan.js`.
   - Utan motsvarighet i affären, och därmed borta tills något annat bestäms: *Ändra matcherna* och att starta en
     egen omgång (tjänsten startar Stryktipset och Europatipset själv), knappen *Dölj resultat* (läget på enheten
     gäller fortfarande, och *Visa ändå* finns kvar), knappen *Ladda upp system* (delningen från telefonen till appen
