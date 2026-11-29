@@ -43,9 +43,9 @@
     sending: new Set(), // matcher vars kommentar sparas just nu
     lyft: null, // vems tips som lyfts fram på papperet (ett tryck på porträttet överst)
     nyBock: null, // den omtvistade match som just klubbades: bocken dras när papperet ritas om
-    vald: undefined, // matchen vars lapp är framme i uppgörelsen; null = ingen, undefined = nästa omtvistade
-    valdAv: null, // vem som tog fram matchen på lappen, hos alla (null = du, eller ingen)
-    valdV: null, // den senaste matchen på lappen från tjänsten (omgång:valdV), så att den bara följs en gång
+    vald: undefined, // matchen ni pratar om i uppgörelsen, hos alla (pult.gang().vald, pult.valj); undefined = nästa omtvistade
+    valdAv: null, // vem som tog fram den matchen (null = du, eller ingen)
+    valdV: null, // den senaste matchen från tjänsten (omgång:valdV), så att den bara följs en gång
     rumVald: false, // du har sagt vem du är under besöket (bytVem): först då är du någon i tobaksaffären (me)
     iRum: false, // tobaksaffären frågar (Samtal.pult)
   };
@@ -482,14 +482,12 @@
       return;
     }
     if (lage.id !== s.id) return;
-    // Någon tog fram en match (valj): lappen följer med, en gång per gång – utom
-    // medan du skriver på lappen.
+    // Någon tog fram en match (pult.valj, pult.besluta): den följer med hit, en gång per gång.
     let lappNy = false;
     const vv = lage.valdV != null ? `${lage.id}:${lage.valdV}` : null;
     if (vv && vv !== SM.valdV) {
       SM.valdV = vv;
-      const skriver = document.activeElement && document.activeElement.closest && document.activeElement.closest('#sm-lapp input');
-      if (lage.vald !== SM.vald && !skriver) {
+      if (lage.vald !== SM.vald) {
         SM.vald = lage.vald;
         SM.valdAv = lage.valdAv && lage.valdAv !== me() ? lage.valdAv : null;
         lappNy = true;
@@ -509,8 +507,8 @@
     if (!kupong && !lappNy) return;
     const av = egen ? null : lage.av;
     if (kupong) SM.again = false;
-    // kupongen på pulten och i handen i tobaksaffären (rum.js)
-    if (kupong) dispatchEvent(new CustomEvent('gangets-kupong', { detail: { andrat, av: av && pnum(av) } }));
+    // kupongen på pulten och i handen i tobaksaffären (rum.js); vald: någon tog fram en annan match
+    dispatchEvent(new CustomEvent('gangets-kupong', { detail: { andrat, av: av && pnum(av), vald: lappNy } }));
   }
   // Gängets kupong har sparats härifrån (postCoupon i kupong.js, också från Ny
   // kupong, Ändra och Ladda upp system): kryssen blir kupongens, och knappen Sparad hos alla.
@@ -950,7 +948,10 @@
     // spik där två har helgarderat), i kupongens ordning, avvik: {matchens id:
     // de som avviker} i dem (tom när ingen ensam avviker), klar: de av dem
     // som är klubbade (klubbat), spela: länken till Svenska Spel när gängets
-    // kupong är sparad som den står (spela.js)}.
+    // kupong är sparad som den står (spela.js), vald: matchen ni pratar om,
+    // samma hos alla – den någon tog fram senast (valj, eller kryssade i,
+    // besluta), annars den första omtvistade som inte är klubbad (null: ingen
+    // sådan) –, valdAv: vem som tog fram den (null = du, eller ingen)}.
     gang() {
       const s = SM.data;
       if (!s || dolt(s) || !(s.tips && Object.keys(s.tips).length >= (s.visas ? 1 : 2))) return null;
@@ -968,10 +969,15 @@
         const med = new Set(r.cov.filter((c) => c.length === most).flat());
         return Object.keys(r.t).filter((k) => !med.has(k));
       };
+      const k = klar(s, rows);
+      const framme = SM.vald != null && rows.some((r) => r.x.id === SM.vald);
+      const forst = strid.find((r) => !k.has(r.x.id));
       return {
         strid: strid.map((r) => r.x.id),
         avvik: Object.fromEntries(strid.map((r) => [r.x.id, avvik(r)])),
-        klar: [...klar(s, rows)],
+        klar: [...k],
+        vald: framme ? SM.vald : forst ? forst.x.id : null,
+        valdAv: framme ? SM.valdAv : null,
         spela: same && direct && window.Spela ? Spela.href(made) : null,
         val: { ...val },
         who: Object.fromEntries(rows.map((r) => [r.x.id, r.cov])),
@@ -996,10 +1002,19 @@
       if (tecken) saved.val[id] = tecken;
       else delete saved.val[id];
       kpStore(DECIDE, saved);
-      // lappen på papperet följer med dit pennan är, också hos de andra
+      // matchen ni pratar om följer med dit pennan är, också hos de andra
       SM.vald = id;
       SM.valdAv = null;
       dela(s, { match: id, tecken, vald: id });
+    },
+    // Matchen ni pratar om (gang().vald) tas fram hos alla: ett tryck på raden på
+    // kupongen i handen i tobaksaffären, och nästa omtvistade när en har klubbats.
+    valj(id) {
+      const s = SM.data;
+      if (!s || SM.vald === id || !s.matcher.some((x) => x.id === id)) return;
+      SM.vald = id;
+      SM.valdAv = null;
+      dela(s, { vald: id });
     },
     // En omtvistad match är klubbad, som ett klick på raden här (klubba).
     klubba(id) {

@@ -2358,7 +2358,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const order = rd ? rd.ids.map((id) => rows.find((x) => x.id === id)).filter(Boolean) : rows;
     const slag = v ? v.slag : null;
     const signs = Object.fromEntries(order.map((x) => [x.id, (v ? v.tecken[x.id] : x.sign) || '']));
-    // gängets kryss med kulspetspenna, var och ens med blyerts
+    // gängets kryss med kulspetspenna, var och ens med blyerts (på gängets kupong i uppgörelsen är
+    // krysset i en omtvistad match blyerts tills den är klubbad, .row.gang i rum.css)
     const kula = !v || slag === 'gang';
     const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
     const ink = v && v.vem ? Math.max(0, gang.findIndex((g) => g.id === v.vem)) : 0;
@@ -2399,7 +2400,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // i handen är lagen en knapp: matchbladet läggs på kupongen (lagen, rum-matchblad.js)
       const tm = hand ? 'button' : 'span';
       const st = strid.has(x.id);
-      return `<div class="row${sign ? '' : ' tom'}${stangd && !lv ? ' stangd' : ''}${locked ? ' locked' : ''}${st ? ' strid' : ''}${st && klar.has(x.id) ? ' klubbad' : ''}${lv ? ' startad' : ''}${tal && Object.keys(v.spel.rader).length ? ' talrad' : ''}" data-id="${esc(x.id)}">` +
+      return `<div class="row${sign ? '' : ' tom'}${slag === 'gang' ? ' gang' : ''}${stangd && !lv ? ' stangd' : ''}${locked ? ' locked' : ''}${st ? ' strid' : ''}${st && klar.has(x.id) ? ' klubbad' : ''}${lv ? ' startad' : ''}${tal && Object.keys(v.spel.rader).length ? ' talrad' : ''}" data-id="${esc(x.id)}">` +
         `<span class="pp-nr">${i + 1}${st ? nrRing(x.id, klar.has(x.id)) : ''}</span>` +
         // på den smala kupongen (telefonen) de kortare namnen (short, .kort i rum.css)
         `<span class="m"><${tm} class="pp-tm"${hand ? ` type="button" data-lagen aria-label="${esc(`${label}: lagen`)}"` : ''}>` +
@@ -2485,19 +2486,19 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }).join('');
   }
 
-  // Uppgörelsen: de tre kupongerna lagda på varandra. Var och ens kryss står
-  // kvar i rutan, litet och i ens bläck, på sin plats (samma ordning som
-  // namnen överst), så att rutan blir mörkare ju fler som har med tecknet;
-  // gängets kryss med kulspetspennan står över dem. När man pekar på ett kryss
-  // motiveringen och kommentaren i efterhand – i telefonen med ett långt tryck
-  // på rutan (ordPa).
+  // Uppgörelsen: de tre kupongerna lagda på varandra. Var och ens tips står
+  // kvar i rutan som en prick i ens bläck i underkanten, på sin plats (samma
+  // ordning som namnen överst), så att gängets kryss står ensamt i rutan: i
+  // blyerts medan matchen är omtvistad, i bläck när den är klubbad eller vi var
+  // överens (.row.gang i rum.css). När man pekar på en prick motiveringen och
+  // kommentaren i efterhand – i telefonen med ett långt tryck på rutan (ordPa).
   function seats(v, id, j) {
     const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
     const who = (v.who && v.who[id] && v.who[id][j]) || [];
     return '<span class="sits">' + gang.map((g, i) => {
       if (!who.includes(g.id)) return '<b></b>';
       const { mot, eft } = said(v, id, g.id);
-      return `<b class="sm-k${i}" title="${esc(`${g.id}${mot ? `: ${mot}` : ''}${eft ? `\nEfteråt: ${eft}` : ''}`)}">${smaKryss(`${id}${SIGNS[j]}${g.id}`)}</b>`;
+      return `<b class="sm-k${i}" title="${esc(`${g.id}${mot ? `: ${mot}` : ''}${eft ? `\nEfteråt: ${eft}` : ''}`)}"></b>`;
     }).join('') + '</span>';
   }
   // Den som förklarar en omtvistad match, i sitt bläck – raden blir inte
@@ -2515,20 +2516,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const i = gang.findIndex((x) => x.id === vem);
     return `<span class="sk sm-k${i}" title="${esc(`${vem}: ${said(vem)}`)}">${esc(said(vem))}</span>`;
   }
-  // Ett litet kryss med blyerts (10 × 10), samma varje gång för samma match,
-  // tecken och person.
-  function smaKryss(key) {
-    const R0 = rng(seed(key));
-    const j = (n) => (R0() - 0.5) * 2 * n;
-    const d = [[1.6, 1.8, 8.6, 8.4], [8.4, 1.4, 1.8, 8.8]].map(([x1, y1, x2, y2]) => {
-      const a = [x1 + j(0.6), y1 + j(0.6)];
-      const b = [x2 + j(0.6), y2 + j(0.6)];
-      const c = [(a[0] + b[0]) / 2 + j(0.9), (a[1] + b[1]) / 2 + j(0.9)];
-      return `M${r1(a[0])} ${r1(a[1])}Q${r1(c[0])} ${r1(c[1])} ${r1(b[0])} ${r1(b[1])}`;
-    }).join('');
-    return `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="${d}"/></svg>`;
-  }
-
   // Uppgörelsen: numren på de omtvistade matcherna (v.g.strid) är inringade
   // med kulspetspennan, och en match som har klubbats – gängets tecken
   // ändrat, eller ett klick på matchen – har en bock vid ringen (v.g.klar).
@@ -5617,8 +5604,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   //   las   någon annans kupong ur högen, när du ser hens tips: hens kryss,
   //         motiveringar och kommentarer.
   //   gang  uppgörelsen, när du ser de andras tips: kupongen på pulten är
-  //         gängets, med allas porträtt i rutorna och gängets kryss med
-  //         kulspetspenna, och guldordet sparar den.
+  //         gängets, med allas tips som prickar i rutorna och gängets kryss med
+  //         kulspetspenna (blyerts där matchen är omtvistad), och guldordet sparar
+  //         den. I handen är matchen ni pratar om överstruken, och gänget håller
+  //         upp sina tips i den (skyltar).
 
   // Läget för kupongen på pulten, om det är omgången som rummet visar.
   function pult(rd) {
@@ -5636,16 +5625,44 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // (gängets kupong i handen kan vara högre än den på pulten, mattHand)
     const h = (R.kup && R.kup.hojd) || h0;
     const sida = R.lag ? 190 : 0;
-    const top = R.lag ? 14 : R.smal ? 58 : 84;
+    let top = R.lag ? 14 : R.smal ? 58 : 84;
     const foot = R.lag ? 14 : R.smal ? 96 : 78;
     const bredd = R.lag ? innerWidth - sida - 48 : innerWidth * (R.smal ? 0.94 : 0.8);
-    const z = Math.min(2.2, (innerHeight - top - foot) / (h * k), bredd / (w * k));
-    const cx = (innerWidth - sida) / 2;
+    const zoom = () => Math.min(2.2, (innerHeight - top - foot) / (h * k), bredd / (w * k));
+    // Skyltarna (skyltar) står ovanför kupongen där det finns höjd över – i telefonen på höjden alltid, och
+    // då så höga som det blir över när kupongen är så bred som den kan bli, minst SKYLT.min (då är kupongen
+    // lite mindre) – och annars till höger om den: i kanten när den är bred nog, annars står kupongen och
+    // skyltarna bredvid varandra mitt i fönstret. På bredden i telefonen står de bland orden bredvid kupongen.
+    const medSkylt = Boolean(R.kup && R.kup.skyltar);
+    const fritt = innerHeight - foot - h * k * Math.min(2.2, bredd / (w * k)) - SKYLT.luft - 6;
+    let over = 0;
+    let bredvid = 0;
+    if (medSkylt && !R.lag) {
+      if (R.smal) over = Math.max(Math.min(SKYLT.min, innerHeight * 0.15), Math.min(SKYLT.max, fritt));
+      else if (fritt >= SKYLT.hog) over = Math.min(SKYLT.bred / SKYLT.form, fritt);
+      else bredvid = Math.max(SKYLT.sida, Math.min(SKYLT.bred, innerWidth * 0.2));
+    }
+    if (over) top = Math.max(top, over + SKYLT.luft + 6);
+    let z = zoom();
+    let cx = (innerWidth - sida) / 2;
+    let skyltX = 0;
+    if (bredvid) {
+      z = Math.min(z, (innerWidth - bredvid - 3 * SKYLT.luft - 12) / (w * k));
+      const kant = (innerWidth - w * z * k) / 2;
+      // (i kanten: mitt i den; annars börjar de två tillsammans lika långt från fönstrets kanter)
+      if (kant < bredvid + 2 * SKYLT.luft) cx = (innerWidth - bredvid - 2 * SKYLT.luft) / 2;
+      skyltX = kant < bredvid + 2 * SKYLT.luft ? cx + (w / 2) * z * k + 2 * SKYLT.luft : cx + (w / 2) * z * k + (kant - bredvid) / 2;
+    }
     const cy = top + (innerHeight - top - foot) / 2;
-    return {
-      dx: (cx - (R.ox || 0)) / k - kupX(), dy: (cy - (R.oy || 0)) / k - kupY(), z,
-      box: { left: cx - (w / 2) * z * k, top: cy - (h / 2) * z * k, width: w * z * k, height: h * z * k },
-    };
+    const box = { left: cx - (w / 2) * z * k, top: cy - (h / 2) * z * k, width: w * z * k, height: h * z * k };
+    let skylt = null;
+    if (over) {
+      const b = Math.min(box.width, over * SKYLT.form);
+      skylt = { left: cx - b / 2, top: Math.max(6, box.top - SKYLT.luft - b / SKYLT.form), width: b };
+    } else if (bredvid) skylt = { left: skyltX, top: box.top + 6, width: bredvid };
+    else if (R.lag && medSkylt) skylt = { left: box.left + box.width + 28, top: box.top + box.height / 2 - 81 / SKYLT.form, width: 162 };
+    if (skylt) skylt.height = skylt.width / SKYLT.form;
+    return { dx: (cx - (R.ox || 0)) / k - kupX(), dy: (cy - (R.oy || 0)) / k - kupY(), z, box, skylt };
   }
 
   // Vägen från pulten till handen: kupongen lossnar och lyfter, vänds upp
@@ -5692,6 +5709,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
 
   // Orden under kupongen, i fönstrets mått.
   function placeRow(h) {
+    stallSkyltar(R.kup, h);
     const s = R.kup.rad.style;
     if (R.lag) {
       s.left = `${r1(h.box.left + h.box.width + 28)}px`;
@@ -5715,7 +5733,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // ---------- det som rör sig av sig självt medan kupongen ligger i handen ----------
 
   // Gängets kupong är så hög som siffrorna och kommentarerna kräver, med samma
-  // mitt (853) som kupongen på pulten, och pennan vilar i foten där den då är.
+  // mitt (kupY) som kupongen på pulten, och pennan vilar i foten där den då är.
   function mattHand(k) {
     if (k.slag !== 'gang') return;
     const [h0, vila] = R.smal ? [KUP.smal[1], PENNOR.smal[1]] : [KUP.bred[1], PENNOR.bred[1]];
@@ -5727,7 +5745,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.el.classList.add('tat');
       k.hojd = Math.max(h0, k.el.offsetHeight);
     }
-    k.el.style.top = `${853 - k.hojd / 2}px`;
+    k.el.style.top = `${kupY() - k.hojd / 2}px`;
     // (pennan som vilar följer med foten när kupongen blir högre)
     const vilar = !k.opening && k.pen && k.at && k.at.x === PEN_VILA.x && k.at.y === PEN_VILA.y;
     PEN_VILA.y = vila.y + k.hojd - h0;
@@ -5868,6 +5886,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // matcherna i kupongens ordning, till matchbladet (lagen)
       matcher: rd.ids.map((id) => rows.find((x) => x.id === id)).filter(Boolean).map((x) => x.m), kupong: nr ? `Kupong ${nr}` : 'Kupong' };
     lager('kupong', () => closeCoupon());
+    // gängets kupong medan den går att fylla i: matchen ni pratar om, och gänget med sina tips i den
+    if (slag === 'gang' && v.g.open) skyltar(k);
     mattHand(k);
     k.msg = k.rad.querySelector('.msg');
     // gängets kupong: guldordet och, när den är sparad, Spela hos Svenska Spel
@@ -5918,6 +5938,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.anim = el.animate(handFrames(h), { duration: 950, fill: 'both' });
       k.fade = k.dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'both' });
       k.show = k.rad.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 780, easing: 'ease-out', fill: 'both' });
+      if (k.skyltar) k.skyltar.show = k.skyltar.el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 700, easing: 'ease-out', fill: 'both' });
       // pennan följer med upp och rullar sedan undan till sidan
       penGo([{ ...PEN_PULT, l: 0.15, t: 420, e: 'ease-in' }, { ...PEN_VILA, l: 0.5, t: 380, e: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { ...PEN_VILA, t: 160, e: 'ease-in' }]);
       if (slag === 'gang') uppgorelse(k, rd.id);
@@ -5957,9 +5978,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         if (b || (e.target.closest('.row') && !e.target.closest('a'))) vemForst(k);
         return;
       }
-      // en omtvistad match som inte är klubbad: ett klick på raden – numret,
-      // tiden eller förklaringen – klubbar den
-      const row = !b && k.slag === 'gang' && !e.target.closest('input, label') && e.target.closest('.row.strid:not(.klubbad)');
+      // gängets kupong: ett klick på en match – numret, tiden eller förklaringen – tar fram den hos alla
+      // (taFram), och ett klick på den som är framme klubbar den, om den är omtvistad och inte klubbad
+      const rad = !b && k.slag === 'gang' && !e.target.closest('input, label') && e.target.closest('.row');
+      if (rad && k.skyltar && !rad.classList.contains('vald')) {
+        taFram(k, rad);
+        writeOn(e.target);
+        return;
+      }
+      const row = rad && rad.matches('.strid:not(.klubbad)') ? rad : null;
       if (row && !row.querySelector('.pen:not(.gom) input.pen-in')) klubba(row, true);
       // tiden och det som står efter den: man skriver på raden (writeOn)
       else if (!b) writeOn(e.target);
@@ -6061,6 +6088,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (f) f.blur();
     k.closing = true;
     clearTimeout(k.idle);
+    if (k.skyltar) {
+      clearTimeout(k.skyltar.t);
+      if (k.skyltar.show && !now && !calm()) k.skyltar.show.reverse();
+      else k.skyltar.el.style.visibility = 'hidden';
+    }
     R.el.classList.remove('i-handen');
     urFokus(false, now);
     const done = () => {
@@ -6073,6 +6105,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.el.remove();
       k.dim.remove();
       k.rad.remove();
+      if (k.skyltar) k.skyltar.el.remove();
       if (calm()) setCam(R.mx, R.my);
     };
     // Inlämnad (k.vem): till högen, och på pulten ligger en ny. Din plats i
@@ -6325,26 +6358,29 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     k.next = null;
     gangState();
     levande();
+    // matchen man kryssar i är den ni pratar om, hos alla
+    markera(k);
     // en omtvistad match är klubbad när gängets tecken ändras – den som nu
-    // blir utan förklarar – och pennan går sedan vidare till nästa
-    if (row.classList.contains('strid')) {
+    // blir utan förklarar – och sedan går det vidare till nästa (vidare)
+    const strid = row.classList.contains('strid');
+    if (strid) {
       const g = Samtal.pult.gang();
       const sk = row.querySelector('.skal');
       if (g && sk) sk.innerHTML = skal(g, row.dataset.id, g.val);
       klubba(row);
     }
     clearTimeout(k.idle);
-    k.idle = setTimeout(() => vanta(k, row), 1800);
+    k.idle = setTimeout(() => (strid ? vidare(k, row) : vanta(k)), 1800);
   }
 
   // ---------- uppgörelsen med pennan ----------
   //
   // Första gången gängets kupong tas i handen på enheten under omgången läggs
   // de tre kupongerna ur högen på den, en i taget, genomskinliga, och var och
-  // ens kryss stannar kvar i rutorna; sedan dras gängets kryss med
+  // ens prickar stannar kvar i rutorna; sedan dras gängets kryss med
   // kulspetspennan, och pennan ringar in numren på de omtvistade matcherna.
-  // Därefter står allt där direkt. Sedan väntar pennan vid den första
-  // omtvistade matchen som inte är klubbad, och efter ett beslut vid nästa.
+  // Därefter står allt där direkt. Sedan väntar pennan vid matchen ni pratar om
+  // (markera) när den är omtvistad och inte klubbad, och efter ett beslut vid nästa.
   const LAGDA = 'profeterna.rum.lagda';
   // var kupongerna kommer ifrån (högen ligger till höger om kupongen) och hur de är vridna
   const FAN = [[170, 80, 6], [205, 34, -5], [140, 120, 2]];
@@ -6430,18 +6466,36 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     return { x: o.x + b.offsetWidth + 8, y: o.y + b.offsetHeight * 0.55, a: -6 };
   }
 
-  // Pennan går till nästa omtvistade match som inte är klubbad (efter efter,
-  // annars den första), eller lägger sig vid sidan när alla är klubbade.
-  function vanta(k, efter = null) {
+  // Pennan väntar vid matchen ni pratar om (markera) när den är omtvistad och inte klubbad, och lägger sig
+  // annars vid sidan. Utan skyltarna: vid den första omtvistade som inte är klubbad.
+  function vanta(k) {
     if (R.kup !== k || k.closing || calm()) return;
     const a = document.activeElement;
     if (a && k.el.contains(a) && a.matches('input.pen-in')) return;
-    const all = [...k.el.querySelectorAll('.row')];
-    const open = all.filter((r) => r.matches('.strid:not(.klubbad)'));
-    const i = efter ? all.indexOf(efter) : -1;
-    const row = open.find((r) => all.indexOf(r) > i) || open[0] || null;
+    const row = k.el.querySelector(k.skyltar ? '.row.vald.strid:not(.klubbad)' : '.row.strid:not(.klubbad)');
     const to = row ? vidRad(row) : PEN_VILA;
     penGo([{ ...to, l: 0.45, t: 460, e: 'cubic-bezier(0.4, 0, 0.3, 1)' }, { ...to, l: row ? 0.18 : 0, t: 160, e: 'ease-in' }]);
+  }
+  // När en omtvistad match har klubbats går det vidare till nästa som inte är klubbad (efter den, annars
+  // den första): den tas fram hos alla, om ingen har hunnit ta fram en annan, och pennan väntar där.
+  function vidare(k, efter) {
+    if (R.kup !== k || k.closing) return;
+    const all = [...k.el.querySelectorAll('.row')];
+    const open = all.filter((r) => r.matches('.strid:not(.klubbad)'));
+    const i = all.indexOf(efter);
+    const row = open.find((r) => all.indexOf(r) > i) || open[0] || null;
+    if (row && k.skyltar && efter.classList.contains('vald')) {
+      Samtal.pult.valj(row.dataset.id);
+      markera(k);
+    }
+    vanta(k);
+  }
+  // En match tas fram: den ni pratar om, hos alla (Samtal.pult.valj), och pennan går dit om den är omtvistad.
+  function taFram(k, row) {
+    Samtal.pult.valj(row.dataset.id);
+    markera(k);
+    clearTimeout(k.idle);
+    k.idle = setTimeout(() => vanta(k), 220);
   }
 
   // En omtvistad match klubbas: bocken vid ringen, sparad på enheten som på
@@ -6454,7 +6508,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     row.classList.add('klubbad');
     const nr = row.querySelector('.pp-nr');
     nr.insertAdjacentHTML('beforeend', bockSvg(row.dataset.id));
-    if (calm()) return;
+    if (calm()) {
+      if (pen) vidare(k, row);
+      return;
+    }
     const bock = nr.lastElementChild;
     const delay = pen ? 300 : 0;
     bock.querySelector('path').animate([{ strokeDashoffset: 1.05 }, { strokeDashoffset: 0 }], { duration: 220, delay, easing: 'cubic-bezier(0.3, 0, 0.5, 1)', fill: 'backwards' });
@@ -6465,23 +6522,163 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     clearTimeout(k.idle);
     penGo([at([2.4, 8.6], 0.6, 260, 'cubic-bezier(0.4, 0, 0.2, 1)'), at([2.4, 8.6], 0, 40, 'ease-in'), at([6.3, 13], 0, 80, 'ease-out'),
       at([14, 2.4], 0, 140, 'ease-in'), at([16, 0], 0.5, 80, 'ease-out')]);
-    k.idle = setTimeout(() => vanta(k, row), 900);
+    k.idle = setTimeout(() => vidare(k, row), 900);
+  }
+
+  // ---------- skyltarna: vem vill vad i matchen ni pratar om ----------
+  //
+  // Med gängets kupong i handen, medan den går att fylla i, är matchen ni pratar om överstruken med
+  // märkpenna (.row.vald) – samma match hos alla (Samtal.pult.gang().vald: den någon tryckte på eller
+  // kryssade i senast, annars den första omtvistade som inte är klubbad) – och gänget håller upp sina tips
+  // i den: en stillbild av dem ur 3D-duken, tagen när kupongen tas upp (rummet bakom står ändå still så
+  // länge, stillaBakom, så det kostar inget medan man kryssar), med en lapp framför var och en i hens
+  // handstil och bläck. Utan gänget i 3D står porträtten där i stället. Ovanför kupongen på höjden, till
+  // höger om den där fönstret är brett (held).
+  //   form: bredd genom höjd, min–max: höjden ovanför kupongen i telefonen, hog: så mycket höjd över
+  //   krävs för att de ska stå ovanför annars, sida–bred: bredden bredvid kupongen, luft: mellan dem och kupongen
+  //   UT: hur mycket av duken som är med, räknat från platserna vid bordet (delar av dukens bredd och höjd)
+  const SKYLT = { form: 1.66, min: 116, max: 178, hog: 150, bred: 330, sida: 200, luft: 14, upp: 64, ut: { v: 0.088, h: 0.075, o: 0.47, u: 0.135 }, vrid: [-6, 3, 7] };
+  function skyltar(k) {
+    const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
+    const el = document.createElement('div');
+    el.className = 'rum-skyltar';
+    el.id = 'rum-skyltar';
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-label', 'Gängets tips i matchen ni pratar om');
+    el.innerHTML = '<canvas aria-hidden="true"></canvas>' + gang.map((g, i) => {
+      const src = photoOf(g.id);
+      return `<span class="lapp sm-k${i}" data-vem="${esc(g.id)}" hidden>${src ? `<img src="${esc(src)}" alt="" draggable="false">` : ''}<b></b></span>`;
+    }).join('');
+    R.el.append(el);
+    k.skyltar = { el, text: {} };
+    // (bilden tas när kupongen har lämnat pulten: då har kameran hunnit ställa sig rakt framför)
+    if (calm()) skyltBild(k);
+    else k.skyltar.t = setTimeout(() => skyltBild(k), 420);
+    markera(k, true);
+  }
+  // Skyltarna i fönstrets mått (held): lapparnas storlek följer bredden.
+  function stallSkyltar(k, h) {
+    const s = k && k.skyltar;
+    if (!s || !h.skylt) return;
+    Object.assign(s.el.style, { left: `${r1(h.skylt.left)}px`, top: `${r1(h.skylt.top)}px`, width: `${r1(h.skylt.width)}px`, height: `${r1(h.skylt.height)}px`, fontSize: `${r1(Math.max(7, h.skylt.width / 29))}px` });
+  }
+  // Stillbilden: gänget ritas en gång och biten runt bordet kopieras ur duken (i samma uppgift, innan
+  // grafikkortet släpper bilden), med kanterna tonade. Lapparna ställs framför var och ens plats.
+  function skyltBild(k) {
+    const s = k.skyltar;
+    if (R.kup !== k || k.closing || !s) return;
+    const lappar = [...s.el.querySelectorAll('.lapp')];
+    const duk = s.el.querySelector('canvas');
+    const d = document.getElementById('rum-3d');
+    let pl = null;
+    if (R.fig && R.fig.platser && d && d.width && !R.el.classList.contains('grafik-borta')) {
+      try {
+        const t = now();
+        R.fig.draw(t, ...synlig(), neonOn(t));
+        const p = R.fig.platser(SKYLT.upp);
+        const xs = Object.values(p).map((v) => v[0]);
+        const ys = Object.values(p).map((v) => v[1]);
+        const U = SKYLT.ut;
+        const x0 = Math.min(...xs) - U.v;
+        const y0 = Math.min(...ys) - U.o;
+        const b = Math.max(...xs) + U.h - x0;
+        const ho = Math.max(...ys) + U.u - y0;
+        const pr = Math.min(window.devicePixelRatio || 1, 2);
+        duk.width = Math.round(SKYLT.bred * pr);
+        duk.height = Math.round((SKYLT.bred / SKYLT.form) * pr);
+        const g = duk.getContext('2d');
+        // (biten har skyltarnas form: det som inte ryms på höjden skärs i underkanten, vid bordet)
+        const hojd = (b * d.width) / SKYLT.form / d.height;
+        g.drawImage(d, x0 * d.width, y0 * d.height, b * d.width, hojd * d.height, 0, 0, duk.width, duk.height);
+        // syns någon av dem? (annars är duken tom: grafiken borta eller gänget utlånat till skyltfönstret)
+        const syns = Object.values(p).some(([x, y]) => g.getImageData(Math.round(((x - x0) / b) * duk.width), Math.round(((y - y0) / hojd) * duk.height), 1, 1).data[3] > 0);
+        if (syns) {
+          // kanterna tonar bort: bordets ben och det som står bredvid gänget skärs inte tvärt
+          g.globalCompositeOperation = 'destination-in';
+          const ton = (x1, y1, x2, y2, stopp) => {
+            const gr = g.createLinearGradient(x1, y1, x2, y2);
+            for (const [o, a] of stopp) gr.addColorStop(o, `rgba(0, 0, 0, ${a})`);
+            g.fillStyle = gr;
+            g.fillRect(0, 0, duk.width, duk.height);
+          };
+          ton(0, 0, duk.width, 0, [[0, 0], [0.09, 1], [0.91, 1], [1, 0]]);
+          ton(0, 0, 0, duk.height, [[0, 1], [0.8, 1], [1, 0]]);
+          g.globalCompositeOperation = 'source-over';
+          pl = Object.fromEntries(Object.entries(p).map(([key, [x, y]]) => [key, [(x - x0) / b, (y - y0) / hojd]]));
+        }
+      } catch (e) { pl = null; }
+    }
+    s.el.classList.toggle('utan', !pl);
+    // (utan bilden står de i namnens ordning, jämnt fördelade)
+    const ordning = pl ? lappar.slice().sort((a, b) => pl[a.dataset.vem.toLowerCase()][0] - pl[b.dataset.vem.toLowerCase()][0]) : lappar;
+    ordning.forEach((l, i) => {
+      const [x, y] = pl ? pl[l.dataset.vem.toLowerCase()] : [(i + 0.5) / lappar.length, 0.6];
+      l.style.left = `${r1(x * 100)}%`;
+      l.style.top = `${r1(y * 100)}%`;
+      l.style.setProperty('--vrid', `${pl ? SKYLT.vrid[i % SKYLT.vrid.length] : 0}deg`);
+      l.dataset.i = i;
+    });
+  }
+  // Matchen ni pratar om: raden stryks över, och lapparna visar var och ens tips i den. Den som byter
+  // tips på lappen sänker den och håller upp den igen, en i taget från vänster. tyst: utan rörelser.
+  function markera(k, tyst = false) {
+    const s = k.skyltar;
+    if (!s) return;
+    const g = Samtal.pult.gang();
+    const id = g ? g.vald : null;
+    for (const row of k.el.querySelectorAll('.row')) row.classList.toggle('vald', row.dataset.id === id);
+    const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
+    const who = (g && id && g.who[id]) || [];
+    const nr = id ? k.rd.ids.indexOf(id) + 1 : 0;
+    let n = 0;
+    for (const l of s.el.querySelectorAll('.lapp')) {
+      const vem = l.dataset.vem;
+      const tips = SIGNS.filter((t, j) => (who[j] || []).includes(vem));
+      const text = tips.join(' ');
+      if (s.text[vem] === text && s.nr === nr) continue;
+      const forr = s.text[vem];
+      s.text[vem] = text;
+      const b = l.querySelector('b');
+      const namn = (gang.find((x) => x.id === vem) || {}).namn || vem;
+      const satt = () => {
+        b.textContent = text;
+        l.hidden = !text;
+        l.classList.toggle('tva', tips.length === 2);
+        l.classList.toggle('tre', tips.length === 3);
+        l.setAttribute('aria-label', text ? `${namn}: ${tips.join(', ')}` : '');
+      };
+      if (tyst || calm() || !forr || !text) {
+        satt();
+        if (!tyst && !calm() && text) l.animate([{ opacity: 0, translate: '0 0.5em' }, { opacity: 1, translate: '0 0' }], { duration: 200, delay: 70 * n, easing: 'ease-out', fill: 'backwards' });
+      } else {
+        const ner = l.animate([{ translate: '0 0', opacity: 1 }, { translate: '0 0.55em', opacity: 0 }], { duration: 130 + 15 * n, delay: 85 * (Number(l.dataset.i) || n), easing: 'ease-in', fill: 'forwards' });
+        ner.finished.then(() => {
+          satt();
+          ner.cancel();
+          l.animate([{ translate: '0 0.55em', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 190, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1.2)' });
+        }, satt);
+      }
+      n += 1;
+    }
+    s.nr = nr;
   }
 
   // Någon annan kryssade på gängets kupong (gängets kupong i realtid, samtal.js):
   // kryssen, bockarna och foten följer med, på kupongen i handen och den på pulten.
-  // I handen syns den som kryssade i sin färg en stund runt rutan, och pennan går
-  // vidare när en match har klubbats.
+  // I handen syns den som kryssade i sin färg en stund runt rutan, matchen ni pratar om
+  // följer den som tog fram en annan (markera), och pennan går dit.
   addEventListener('gangets-kupong', (e) => {
     if (!R.el || !R.on) return;
     const k = R.kup;
     if (k && k.slag === 'gang' && !k.closing) gangLive(k, e.detail);
     else if (!k) gangPult();
   });
-  function gangLive(k, { av }) {
+  function gangLive(k, { av, vald }) {
     const g = Samtal.pult.gang();
     if (!g) return;
     const andrade = setSigns(g.val, true);
+    // (någon tog fram en annan match, eller kryssade i en)
+    markera(k);
     let klubbat = false;
     for (const row of k.el.querySelectorAll('.row.strid')) {
       const id = row.dataset.id;
@@ -6508,9 +6705,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }
     k.next = null;
     if (!k.busy) gangState();
-    if (klubbat) {
+    if (klubbat || vald) {
       clearTimeout(k.idle);
-      k.idle = setTimeout(() => vanta(k), 1800);
+      k.idle = setTimeout(() => vanta(k), klubbat ? 1800 : 300);
     }
   }
   function gangPult() {
@@ -6618,6 +6815,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const b = row.querySelector('.rum-bock');
       if (b) b.remove();
     }
+    markera(k);
     clearTimeout(k.idle);
     k.idle = setTimeout(() => vanta(k), 1200);
   }
@@ -6760,7 +6958,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // ---------- långt tryck i telefonen ----------
   //
   // Med musen syns motiveringen och kommentaren i efterhand när man pekar på
-  // porträttet i rutan (seats). I telefonen finns ingen pekare och porträtten
+  // pricken i rutan (seats). I telefonen finns ingen pekare och prickarna
   // är för små för ett finger, så där visar ett långt tryck på rutan samma
   // rader för alla i den, på en lapp ovanför rutan: porträttet, namnet,
   // motiveringen med blyerts och kommentaren i bläck. Rutan kryssas inte av
@@ -7223,7 +7421,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (R.kup) {
         // klickets väg, inte var målet sitter nu: ett matchblad som klicket
         // tog bort (lagenUt, nästa blad) sitter inte längre i kupongen
-        if (e.composedPath().some((n) => n instanceof Element && n.matches('#rum-handen, #rum-hand, .rum-hdr'))) return;
+        if (e.composedPath().some((n) => n instanceof Element && n.matches('#rum-handen, #rum-hand, #rum-skyltar, .rum-hdr'))) return;
         e.preventDefault();
         // med matchbladet ovanpå tar klicket bort bladet först
         if (R.kup.lapp) lagenUt();

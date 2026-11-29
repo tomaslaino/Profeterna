@@ -2606,6 +2606,16 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
     *Spara via Ny kupong*.
   - **Gäller framåt:** kupongen, uppgörelsen och allt annat är det som finns i affären (`public/rum*.js`). Bygg
     inget nytt för de borttagna sidorna.
+- **Lättare att fylla i kupongen tillsammans i telefon (2026-11-29, användarens önskemål):** "Det är fortfarande
+  lite svårt att fylla i kupongen tillsammans när vi pratar i telefon och har framme kupongen." Två saker var
+  svåra: gängets stora kryss låg ovanpå allas små kryss i samma ruta, och det syntes inte vilken match de andra
+  pratade om. Tre skisser ritades i den riktiga scenen (A Skyltarna, B Blyerts och bläck, C Vem gjorde vad), och
+  användaren valde A och B. C (det senaste krysset i personens bläck med namnet vid raden, vilka som har
+  kupongen framme, och *Ångra*) byggdes inte: det kräver att tjänsten minns vem som satte varje kryss. Se
+  *Blyerts och bläck* och *Skyltarna* under [Kupongen i handen](#kupongen-i-handen). Provat i headless Chrome i
+  telefon- och datorstorlek, liggande telefon och utan 3D, och med tre telefoner mot en lokal ersättare för
+  realtidstjänsten (samma lägesräkning, `andra` i worker/kupongen.mjs): matchen som en tog fram, kryssen och
+  det klubbade stod likadant hos alla, också hos den som kom in sent. Inte provat i ett riktigt samtal.
 
 ## Arkitektur
 
@@ -8531,50 +8541,71 @@ kommentarer i efterhand, hens porträtt inringat och stämpeln *Inlämnad*, men 
 kupong på pulten, och innan matcherna har börjat står pingklockan bredvid. Klockan, kupongen
 eller K tar den i handen – klockan lyser när man pekar på
 den och plingar när kupongen tas upp (`bell` och `pling` i rum.js). Gängets kupong är de tre
-kupongerna lagda på varandra (2026-11-07): i varje ruta står var och ens kryss kvar, litet och
-i ens bläck (blått Laino, grönt Tejder, lila Johansson, som namnen överst), på sin plats i
-rutan, så att rutan blir mörkare ju fler som har med tecknet (`seats` och `smaKryss` i rum.js;
-förut stod porträtten där, 8 bildpunkter stora). När man pekar på ett kryss syns personens
-motivering och, på en rad under, kommentaren i efterhand (*Efteråt: …*, `efter` i
+kupongerna lagda på varandra (2026-11-07): i varje ruta står var och ens tips kvar som en prick
+i ens bläck (blått Laino, grönt Tejder, lila Johansson, som namnen överst) i rutans underkant, på
+sin plats, så att gängets kryss står ensamt i rutan (`seats` i rum.js, `.sits` i rum.css; förut
+små kryss i samma ruta som gängets, se *Blyerts och bläck* nedan). När man pekar på en prick syns
+personens motivering och, på en rad under, kommentaren i efterhand (*Efteråt: …*, `efter` i
 `Samtal.pult.gang`) – på pulten och i handen. Bara din egen kommentar står på raden, eftersom
-raden inte blir högre. I telefonen går det inte att peka, och kryssen är för små för ett
+raden inte blir högre. I telefonen går det inte att peka, och prickarna är för små för ett
 finger: där visar ett långt tryck på rutan i handen samma rader för alla i den, på en lapp
 ovanför rutan – porträttet, namnet, motiveringen med blyerts och kommentaren i bläck. Rutan
 kryssas inte av trycket, och nästa tryck tar bort lappen (`wireHold` och `ordPa` i rum.js).
-Gängets kryss dras med en svart kulspetspenna i stället för blyertspennan – förut blå, samma
-blå som Lainos bläck, så att gängets kryss såg ut som hans: förslaget – det som fler än
-hälften har med – står ikryssat från
+Förslaget – det som fler än hälften har med – står ikryssat från
 början, eller gängets kupong om den redan är sparad, och ett tryck kryssar i eller ur (`Samtal.pult.besluta`,
 sparat på enheten som på papperet).
+
+**Blyerts och bläck** (2026-11-29). Gängets kryss står i blyerts i en streckad ruta så länge
+matchen är omtvistad – det är ett förslag – och i blått bläck, med rutan ifylld och bläckkant, när
+matchen är klubbad eller vi var överens från början (`.row.gang` i rum.css). Bläcket är en aning
+mörkare än Lainos prick (`#1b3794` mot `#2146a6`), och krysset går ändå inte att förväxla med
+hans tips, som nu är en prick. Inga rader är nedtonade längre: det som återstår att prata om är det
+som står i blyerts.
+
+**Skyltarna** (2026-11-29). Med gängets kupong i handen, medan den går att fylla i, är matchen ni
+pratar om överstruken med gul märkpenna – samma match hos alla – och gänget håller upp sina tips i
+den: en stillbild av de tre ur 3D-duken med en lapp framför var och en, i hens handstil och bläck
+(`skyltar`, `skyltBild` och `markera` i rum.js, `.rum-skyltar` i rum.css). Stillbilden tas en
+gång när kupongen tas upp (`platser` i rum-3d.js säger var var och en sitter i duken); rummet bakom
+står ändå still så länge kupongen är i handen, så det kostar inget medan man kryssar – i en
+mätning 2 ms att rita gänget och 5 ms att kopiera biten, en gång. Utan gänget i 3D står porträtten
+ovanför lapparna i stället. I telefonen på höjden står skyltarna ovanför kupongen (som då är upp
+till en tiondel mindre i ett lågt fönster), i ett brett fönster till höger om den, och på bredden i
+telefonen bland orden bredvid (`held`). Matchen ni pratar om är den någon tog fram senast – ett
+tryck på raden (numret, tiden eller förklaringen; `taFram`, `Samtal.pult.valj`) eller ett kryss i
+den (`besluta`) – och annars den första omtvistade som inte är klubbad (`vald` i
+`Samtal.pult.gang`). Den delas genom samma tjänst som kryssen (`vald` i worker/kupongen.mjs, som
+redan fanns för lappen på papperet), så ingen ny tjänst behövdes. Ett tryck på den match som är
+framme klubbar den, och när en omtvistad match har klubbats tas nästa fram hos alla efter en
+stund (`vidare`), av den som klubbade.
 
 **Pennan visar vägen** (2026-11-07). Numren på de omtvistade matcherna är inringade med
 kulspetspennan: de som går att fylla i där vi inte har något tecken gemensamt (*Inget gemensamt*
 på papperet), där förslaget lämnar matchen tom eller där förslaget lämnar ett
 tecken som någon av oss har med utanför – till exempel en spik där två har helgarderat (`strid` i
 `Samtal.pult.gang`). Eniga matcher, och matcher där förslaget får med allt vi har tippat, är inte
-omtvistade. Tills en omtvistad match är klubbad står gängets kryss där blekt, som ett förslag,
-så att var och ens kryss syns; när den klubbas fylls de i. I handen träder resten av kupongen
-tillbaka – de matcher som inte är omtvistade – så länge någon omtvistad match återstår, så att
-det mörka är det vi ska prata om; en klubbad match står kvar mörk med sin bock, så att den går
-att kryssa färdigt (en halvgardering är två tryck), och när den sista är klubbad står hela
-kupongen fram igen (`.strid` och `.klubbad` i rum.css). Papperet under Kupong märker samma
+omtvistade. Tills en omtvistad match är klubbad står gängets kryss där i blyerts, som ett förslag;
+när den klubbas blir de bläck (*Blyerts och bläck* ovan; förut bleka kryss, och resten av kupongen
+nedtonad i handen). En klubbad match går att kryssa färdigt (en halvgardering är två tryck)
+(`.strid` och `.klubbad` i rum.css). Papperet under Kupong märker samma
 matcher på samma sätt (*Inför uppgörelsen*, punkt 4). På kupongen på pulten står efter tiden en
 förklaring i sitt bläck, med de korta lagnamnen och utan tiden så att den får plats: den som avviker,
 annars den vars tips gängets tecken just nu lämnar mest utanför, annars den första som har skrivit
 något (`avvik` i `Samtal.pult.gang`, `skal` i rum.js). I handen står i stället allas kommentarer under
 raden (*Talongen live* nedan). Pennan väntar till
-höger om rutorna vid den första omtvistade matchen som inte är klubbad. En match klubbas när
-gängets tecken i den ändras, eller med ett klick på raden – numret, tiden eller förklaringen,
-medan lagen lägger matchbladet på kupongen som förut – och pennan drar bocken; då får
-ringen en bock och pennan går vidare till nästa, och när alla är klubbade lägger den sig vid
-sidan. Klubbat sparas på enheten för omgången (`profeterna.rum.klubbat`, `klubba` och `klar` i
+höger om rutorna vid matchen ni pratar om (*Skyltarna* ovan) när den är omtvistad och inte
+klubbad. En match klubbas när
+gängets tecken i den ändras, eller med ett klick på raden när den är framme – numret, tiden eller
+förklaringen, medan lagen lägger matchbladet på kupongen som förut – och pennan drar bocken; då får
+ringen en bock och pennan går vidare till nästa, som tas fram hos alla, och när alla är klubbade
+lägger den sig vid sidan. Klubbat sparas på enheten för omgången (`profeterna.rum.klubbat`, `klubba` och `klar` i
 samtal.js) och delas med de andra, samma i rummet och på papperet, och *Börja om* tar bort bockarna.
 Kupongen i handen och på pulten följer med när någon annan kryssar (*Gängets kupong i realtid* under
 [Inför uppgörelsen](#inför-uppgörelsen)). Är gängets kupong
 redan sparad och inget klubbat på enheten är alla klubbade (`klar` i `Samtal.pult.gang`), och när
-gängets kupong sparas klubbas det som återstår – en sparad kupong står aldrig med bleka kryss. **Första gången** gängets kupong tas i handen på enheten under omgången
+gängets kupong sparas klubbas det som återstår – en sparad kupong står aldrig med kryss i blyerts. **Första gången** gängets kupong tas i handen på enheten under omgången
 (`profeterna.rum.lagda`) läggs de tre kupongerna ur högen på den, en i taget och
-genomskinliga, och var och ens kryss stannar kvar i rutorna; sedan dras gängets kryss, ett i
+genomskinliga, och var och ens prickar stannar kvar i rutorna; sedan dras gängets kryss, ett i
 taget, och pennan ringar in numren och väntar vid den första (`uppgorelse` i rum.js, ungefär
 fyra sekunder). Därefter står allt där direkt. Man kan kryssa medan det pågår.
 

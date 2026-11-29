@@ -139,7 +139,7 @@
 // nerver({ dl: { v, slag } }, t), slut({ dl: 1, dj: -1 }, t), senast(lage), uttryck(t),
 // prova(vem, påhitt, at), ga(vem, t, l), pekar(vem, [x, y, z] | null, t), spegel(vem | null, nx, ny, t),
 // hej(vem, t, ut), vald(vem, t), tecken(vem, t, namn), lappar(vem, t), lappVand(vem, ner, t), lappProva(vem, hållning, gör, at), natt(på, t), somn(på, t),
-// vakna(vem, t, sätt), efter({ lage, krona }), under(nx, ny), huvud(vem) }: neon säger om
+// vakna(vem, t, sätt), efter({ lage, krona }), under(nx, ny), huvud(vem), platser(upp) }: neon säger om
 // neonskylten lyser (false när den glappar), ute klär om gänget
 // efter vädret (dress) och sätter ljuset från fönstret, lage säger om
 // matcherna pågår (tv) och hur nära spelstoppet är (nag 0–1), mal ett mål
@@ -10059,6 +10059,16 @@ export async function figurer(canvas, opt = {}) {
     const o = figs.find((f) => f.F.key === String(vem).toLowerCase());
     return o ? headIn(o).toArray() : null;
   }
+  // Var var och en har sin plats vid bordet, i duken (0–1 från vänster och uppifrån) som kameran står nu:
+  // en punkt mitt på den som sitter där (upp enheter över sitsen). Till skyltarna vid gängets kupong i
+  // handen (skyltar i rum.js), som ställs framför var och en i en stillbild av duken.
+  const platsP = new THREE.Vector3();
+  function platser(upp = 60) {
+    return Object.fromEntries(figs.map((o) => {
+      platsP.set(o.F.x, SILL + upp, o.F.z).project(cam);
+      return [o.F.key, [(platsP.x + 1) / 2, (1 - platsP.y) / 2]];
+    }));
+  }
 
   if (opt.enkel) enkelMaterial(scene);
   // Grafikprogrammen byggs i bakgrunden innan gänget ritas första gången: annars
@@ -10071,5 +10081,5 @@ export async function figurer(canvas, opt = {}) {
   // syns de som de är ritade och glider sedan över
   await Promise.race([kanKlar(opt.nu ? opt.nu() : 0), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {});
   ANS.ute = true;
-  return { draw, utifran, lana, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, kval };
+  return { draw, utifran, lana, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
 }

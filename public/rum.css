@@ -710,14 +710,20 @@ canvas.rum-neonhalo { opacity: var(--sken, 0.28); }
 .rum-handen .row:has(.pen:focus-within) :is(.pp-small, .mot, .pp-tm .lang) { display: none; }
 .rum-handen .row:has(.pen:focus-within) .pp-tm .kort { display: inline; }
 
-/* uppgörelsen: de tre kupongerna lagda på varandra – var och ens kryss litet
-   och i ens bläck, på sin plats i rutan (rum.js, seats) */
-.rum-kup .box:has(.sits) { display: flex; align-items: center; justify-content: center; gap: 2px; }
-.rum-kup .box .sits { display: flex; gap: 1px; }
-.rum-kup .sits b { flex: none; width: 9px; height: 9px; }
-.rum-kup .sits svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.rum-kup .sits path { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; opacity: 0.85; }
-.rum.smal .rum-kup .sits b { width: 10px; height: 10px; }
+/* uppgörelsen: de tre kupongerna lagda på varandra – var och ens tips är en
+   prick i ens bläck i rutans underkant, på sin plats (samma ordning som namnen
+   överst), så att gängets kryss står ensamt i rutan (rum.js, seats) */
+.rum-kup .row.gang .box i { position: absolute; left: 3px; top: 0; line-height: 13px; }
+.rum-kup .box .sits { position: absolute; left: 0; right: 0; bottom: 1.6px; display: flex; justify-content: center; gap: 3.5px; }
+.rum-kup .sits b { position: relative; flex: none; width: 4.4px; height: 4.4px; border-radius: 50%; }
+.rum-kup .sits b[class] { background: var(--ink); opacity: 0.92; }
+/* (pricken är liten: det går att peka en bit utanför den) */
+.rum-kup .sits b[class]::after { content: ""; position: absolute; inset: -5px -2px -3px; }
+.rum-kup .row.gang .kryss { top: -2.4px; height: 16px; }
+.rum.smal .rum-kup .row.gang .box i { line-height: 16px; }
+.rum.smal .rum-kup .box .sits { bottom: 2.5px; gap: 4px; }
+.rum.smal .rum-kup .sits b { width: 5.5px; height: 5.5px; }
+.rum.smal .rum-kup .row.gang .kryss { top: -2px; height: 21px; }
 /* kupongerna ur högen på väg in, genomskinliga (rum.js, uppgorelse) */
 .rum-kup .rum-genom { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: color-mix(in srgb, var(--pp-paper) 82%, var(--ink)); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3); }
 /* de omtvistade matcherna: numret inringat med kulspetspennan, en bock när
@@ -731,16 +737,19 @@ canvas.rum-neonhalo { opacity: var(--sken, 0.28); }
 /* där får förklaringen raden: lagen med de korta namnen och utan tiden, som när man skriver */
 .rum-kup .row.strid:has(.sk) :is(.pp-small, .pp-tm .lang) { display: none; }
 .rum-kup .row.strid:has(.sk) .pp-tm .kort { display: inline; }
-.rum-handen .row.strid:not(.klubbad) .m, .rum-handen .row.strid:not(.klubbad) .pp-nr { cursor: pointer; }
-/* tills en omtvistad match är klubbad är gängets kryss där bara ett förslag,
-   blekt, så att var och ens kryss syns; när den klubbas fylls de i */
-.rum-kup .row.strid .kryss.kula { transition: opacity 0.5s ease; }
-.rum-kup .row.strid:not(.klubbad) .kryss.kula { opacity: 0.32; }
-/* i handen träder de matcher som inte är omtvistade tillbaka så länge någon
-   omtvistad match återstår – det mörka är det vi ska prata om; en klubbad
-   match står kvar mörk med sin bock, så att den går att kryssa färdigt */
-.rum-handen .row > *, .rum-handen .kom { transition: opacity 0.5s ease; }
-.rum-handen:has(.row.strid:not(.klubbad)) .row:not(.strid) > *, .rum-handen:has(.row.strid:not(.klubbad)) .row:not(.strid) + .kom { opacity: 0.4; }
+/* gängets kryss: i bläck och med rutan ifylld när vi är överens eller matchen
+   är klubbad; tills en omtvistad match är klubbad är krysset där bara ett
+   förslag – blyerts i en streckad ruta. (Blått som kulspetspennans bläck, lite
+   mörkare än Lainos prick.) */
+.rum-kup .row.gang .kryss.kula path { stroke: #1b3794; stroke-width: 2.5; opacity: 0.95; transition: stroke 0.4s ease, stroke-width 0.4s ease; }
+.rum-kup .row.gang .box.x { border-color: #1b3794; background: #fffdf6; box-shadow: inset 0 0 0 0.6px #1b3794; }
+.rum-kup .row.gang.strid:not(.klubbad) .kryss.kula path { stroke: #8a8681; stroke-width: 1.5; opacity: 0.9; }
+.rum-kup .row.gang.strid:not(.klubbad) .box.x { border-style: dashed; border-color: #9a958e; background: color-mix(in srgb, var(--pp-box) 45%, transparent); box-shadow: none; }
+/* matchen ni pratar om, samma hos alla (rum.js, markera): överstruken med
+   märkpenna, och gänget håller upp sina tips i den (.rum-skyltar) */
+.rum-handen .row.gang { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+.rum-handen .row.gang.vald, .rum-handen .row.gang.vald + .kom { background: rgba(255, 214, 10, 0.34); box-shadow: 0 0 0 2px rgba(255, 214, 10, 0.34); }
+.rum-handen .row.gang { cursor: pointer; }
 /* utfallet: en ring runt rutan – grön när kupongen hade det, annars röd,
    streckad i blyerts medan matchen pågår */
 .rum-kup .rum-ring { position: absolute; left: -7px; top: -5px; width: calc(100% + 14px); height: calc(100% + 10px); overflow: visible; fill: none; stroke: var(--pp-no); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
@@ -823,6 +832,21 @@ canvas.rum-neonhalo { opacity: var(--sken, 0.28); }
 .rum-hand .fin { font-size: 15px; color: #a9c8fb; opacity: 0.75; text-decoration-thickness: 1px; }
 .rum-hand .fin:hover { opacity: 1; }
 .rum-hand .msg { flex: 1; margin: 0; text-align: center; font-size: 16px; color: #f3ede3; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95); }
+/* skyltarna vid gängets kupong i handen (rum.js, skyltar): en stillbild av gänget ur 3D-duken, och framför
+   var och en en lapp med hens tips i matchen ni pratar om, i hens handstil och bläck. Måtten är em av
+   skyltarnas bredd (1 em = en 29-del, stallSkyltar), så att lapparna följer bilden. */
+.rum-skyltar { position: absolute; z-index: 2; }
+.rum-skyltar canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.rum-skyltar .lapp { position: absolute; box-sizing: border-box; display: grid; place-items: center; min-width: 3.8em; height: 3.1em; margin-top: -0.4em; padding: 0 0.8em; transform: translateX(-50%) rotate(var(--vrid, 0deg)); color: var(--ink); white-space: nowrap; background: #fbf7ec; border: 1px solid rgba(90, 70, 40, 0.55); border-radius: 1px; box-shadow: 0 0.3em 0.7em rgba(0, 0, 0, 0.55); }
+.rum-skyltar .lapp[hidden] { display: none; }
+.rum-skyltar .lapp b { font-weight: 700; line-height: 1; }
+.rum-skyltar .lapp.sm-k0 b { font: 700 1.7em/1 "Cedarville Cursive", Caveat, cursive; letter-spacing: 0.16em; -webkit-text-stroke: 0.03em currentColor; }
+.rum-skyltar .lapp.sm-k1 b { font: 400 2.7em/1 "Mr Dafoe", Caveat, cursive; }
+.rum-skyltar .lapp.sm-k2 b { font: 700 3.1em/1 "Reenie Beanie", Caveat, cursive; }
+.rum-skyltar .lapp img { display: none; }
+/* utan gänget i 3D (grafiken borta): porträtten ovanför lapparna */
+.rum-skyltar.utan canvas { display: none; }
+.rum-skyltar.utan .lapp img { display: block; position: absolute; left: 50%; bottom: calc(100% + 0.7em); width: 4.4em; height: 4.4em; margin-left: -2.2em; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 0.2em var(--ink), 0 0.3em 0.8em rgba(0, 0, 0, 0.5); }
 .rum-hdr, .rum-ft, .rum-warm, .rum-vign { transition: opacity 0.6s; }
 .rum.i-handen .rum-hdr { opacity: 0.35; }
 .rum.i-handen .rum-ft { opacity: 0; pointer-events: none; }
