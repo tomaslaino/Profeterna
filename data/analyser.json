@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T17:04:46.901Z",
+ "uppdaterad": "2026-11-30T17:06:17.982Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -3358,6 +3358,108 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T17:04:40.422Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880113",
+   "match": "Wolverhampton Wanderers – Southampton",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T17:05:50.616Z",
+   "text": "Southampton spelar med fyra poäng i ryggsäcken\n\nSouthampton bär fortfarande på våren och spionaffären. Laget började säsongen fyra poäng back och har ändå tagit sig upp i toppen. På lördag väntar Wolves på Molineux, ett lag som spelar hellre än det gör mål.\n\nI maj stängdes Southampton av från playoff i Championship sedan klubben erkänt att den filmat andra lags träningar utan lov. Det gällde matcherna mot Oxford, Ipswich och Middlesbrough, enligt NBC Sports [1]. Klubben fick också fyra poängs avdrag för den här säsongen och förlorade sitt överklagande. Ändå skrev den att ”we accept that there should be a sanction” [1]. Avdraget syns i tabellen än i dag. Southampton har den bästa målskillnaden av de två lagen men ligger fyra poäng efter Wolves.\n\nHur mycket det fortfarande svider märktes i fredags mot just Middlesbrough. Ryan Manning och Finn Azaz gjorde målen i segern med 2–0, och Azaz gjorde en gråtgest mot bortaläktaren mitt i alla hånrop om spionaffären, enligt sammanställningen hos Daily Digest [2]. Manning menade att hans lag ”managed their emotions better than Middlesbrough” [2]. Hemma har Southampton inte förlorat på nio matcher, men borta har det bara blivit två segrar. Sådant syns redan på uppvärmningen, när man ser hur ett lag kliver ut på en främmande plan.\n\nWolves har ett annat problem. I lördags sköt laget 19 gånger i Lincoln utan att göra mål. Tränaren Cesar Peixoto sa till Express & Star att ”we wanted the nine points from nine” [3]. Sett över säsongen har Wolves gjort nästan två mål färre än chanserna borde ha gett.\n\nTipset: 1X (Kryss som skydd)\n\nSajtens prognos ger Wolves störst chans, men inte så stor som spelbolaget ger dem. Southampton har klarat sig undan med betydligt färre insläppta mål än chanserna mot dem borde ha gett, och sådant brukar jämna ut sig. Ändå gick de starkt i segern mot Middlesbrough [1]. Wolves skapar mycket men satte inte ett enda av sina 19 skott i Lincoln [2]. Det troligaste resultatet i prognosen är 1–1, och Southampton har spelat oavgjort fyra gånger på bortaplan. Jag ringar in etta och kryss. Bollen har aldrig läst en tabell.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Southampton spelar med fyra poäng i ryggsäcken",
+   "lead": "Southampton bär fortfarande på våren och spionaffären. Laget började säsongen fyra poäng back och har ändå tagit sig upp i toppen. På lördag väntar Wolves på Molineux, ett lag som spelar hellre än det gör mål.",
+   "paragraphs": [
+    "I maj stängdes Southampton av från playoff i Championship sedan klubben erkänt att den filmat andra lags träningar utan lov. Det gällde matcherna mot Oxford, Ipswich och Middlesbrough, enligt NBC Sports [1]. Klubben fick också fyra poängs avdrag för den här säsongen och förlorade sitt överklagande. Ändå skrev den att ”we accept that there should be a sanction” [1]. Avdraget syns i tabellen än i dag. Southampton har den bästa målskillnaden av de två lagen men ligger fyra poäng efter Wolves.",
+    "Hur mycket det fortfarande svider märktes i fredags mot just Middlesbrough. Ryan Manning och Finn Azaz gjorde målen i segern med 2–0, och Azaz gjorde en gråtgest mot bortaläktaren mitt i alla hånrop om spionaffären, enligt sammanställningen hos Daily Digest [2]. Manning menade att hans lag ”managed their emotions better than Middlesbrough” [2]. Hemma har Southampton inte förlorat på nio matcher, men borta har det bara blivit två segrar. Sådant syns redan på uppvärmningen, när man ser hur ett lag kliver ut på en främmande plan.",
+    "Wolves har ett annat problem. I lördags sköt laget 19 gånger i Lincoln utan att göra mål. Tränaren Cesar Peixoto sa till Express & Star att ”we wanted the nine points from nine” [3]. Sett över säsongen har Wolves gjort nästan två mål färre än chanserna borde ha gett."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "NBC Sports",
+     "title": "southampton expelled from championship playoffs middlesbrough reinstated to playoff final",
+     "url": "https://www.nbcsports.com/soccer/news/southampton-expelled-from-championship-playoffs-middlesbrough-reinstated-to-playoff-final",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Daily Digest",
+     "title": "Southampton defeat Middlesbrough as Hellberg reflects on the match",
+     "url": "https://dailydigest.com/story/a-big-win-saints-beat-middlesbrough-in-classic-night-at-st-marys-799819/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Express & Star",
+     "title": "Lincoln hold high-flying Wolves to draw to end run of five straight defeats",
+     "url": "https://www.expressandstar.com/uk-sports/lincoln-hold-high-flying-wolves-to-draw-to-end-run-of-five-straight-defeats-9380167",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Sajtens prognos ger Wolves störst chans, men inte så stor som spelbolaget ger dem. Southampton har klarat sig undan med betydligt färre insläppta mål än chanserna mot dem borde ha gett, och sådant brukar jämna ut sig. Ändå gick de starkt i segern mot Middlesbrough [1]. Wolves skapar mycket men satte inte ett enda av sina 19 skott i Lincoln [2]. Det troligaste resultatet i prognosen är 1–1, och Southampton har spelat oavgjort fyra gånger på bortaplan. Jag ringar in etta och kryss. Bollen har aldrig läst en tabell.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Kryss som skydd",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Daily Digest",
+      "title": "Southampton defeat Middlesbrough as Hellberg reflects on the match",
+      "url": "https://dailydigest.com/story/a-big-win-saints-beat-middlesbrough-in-classic-night-at-st-marys-799819/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Express & Star",
+      "title": "Lincoln hold high-flying Wolves to draw to end run of five straight defeats",
+      "url": "https://www.expressandstar.com/uk-sports/lincoln-hold-high-flying-wolves-to-draw-to-end-run-of-five-straight-defeats-9380167",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T17:05:50.616Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Wolves skapar chanser i massor men sätter dem inte. Senast sköt de 19 gånger utan att göra mål, och över säsongen har de gjort nästan två mål färre än chanserna borde ha gett. Ett lag som inte gör mål vinner inga matcher. Orsak och verkan.",
+     "Southampton började säsongen med fyra poängs avdrag och har ändå bättre målskillnad än Wolves. Mot Middlesbrough vann de med 2–0 och höll huvudet kallt när läktaren hånade dem. Ett lag med något att bevisa håller ihop bakåt och väntar på sitt läge.",
+     "Alla andra ringar in ettan. En kupong full av favoriter ger ingen utdelning att tala om. Jag spelar tvåan, och den står ensam."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–1",
+    "tips": "2026-11-30T17:05:50.616Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är jag jävligt snäll",
+      "Orsak och verkan"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 2,
+      "favorit": 0,
+      "lag": "Southampton",
+      "mot": "Wolverhampton Wanderers",
+      "odds": 4.5,
+      "favoritOdds": 1.714,
+      "rad": "En kupong full av favoriter ger ingen utdelning att tala om."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T17:06:09.980Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
