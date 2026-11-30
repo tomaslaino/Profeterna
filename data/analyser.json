@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T16:51:20.723Z",
+ "uppdaterad": "2026-11-30T16:52:35.138Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2643,6 +2643,99 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 2
+  },
+  {
+   "id": "401879215",
+   "match": "Aston Villa – Crystal Palace",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T16:52:21.745Z",
+   "text": "Två lag som har svårt att hålla emot\n\nAston Villa har inte vunnit på sju matcher och tappar ledningar. Crystal Palace har förlorat sex ligamatcher i rad och ligger sist. På Villa Park möts två lag som båda måste lära sig att försvara det de har, och där har ingen av dem kommit långt.\n\nCrystal Palace kommer till Birmingham efter 2–3 hemma mot Hull. Enligt Sky Sports [1] kom lagets första skott på mål efter 85 minuter, och Palace har släppt in 30 mål på tolv ligamatcher, flest i serien. Thomas Frank ber om tid: ”Fråga mig om det om tio matcher, då har det blivit bättre” [1]. Han säger också att truppen behöver förstärkas sedan Marc Guehi och Maxence Lacroix har lämnat klubben. Supportrarna på Yahoo Sports [2] har redan dragit sina slutsatser. ”Vi sålde vårt stabila försvar”, skriver Colin, och Steve varnar för att Championship väntar om inte Frank vänder det snabbt. Jag håller med Colin. Ett lag utan mittbackar blir aldrig bättre än sin sämsta hörna.\n\nAston Villa är inte i mycket bättre skick. Mot Ipswich gjorde Alysson och João Gomes mål i första halvlek, men Ipswich kvitterade till 2–2, och enligt ESPN [3] har Villa nu tappat ledningar även mot Fulham och Manchester United. Unai Emery säger att han är ”lite oroad, men det ändrar inte min syn på hur vi är” [3]. Han nämner också de individuella misstagen som laget lär sig av. Det där löser man med en hink bollar och en ordentlig genomgång av hur man står när man leder.\n\nHistorien gör det hela lite udda. Palace har varit Villas plågoande på senare år, med 5–0, 4–1 och 3–0 två gånger. Nu är det Palace som ligger sist i tabellen, och dessutom har Villa en Champions League-match bara tre dagar senare.\n\nTipset: 1X (Villa tappar gärna)\n\nPrognosen ger Villa oddset 1,79, och Palace försvar ger ingen anledning att tvivla på det. Sex raka förluster och flest insläppta mål i serien [1] säger tillräckligt. Men Villa har inte vunnit på sju matcher och tappar ledningar gång på gång [2], och sex av lagets tolv ligamatcher har slutat oavgjort. Palace gjorde dessutom två mål på slutet mot Hull [1], så laget ger inte upp. Jag ringar in etta och kryss. Bollen har aldrig läst en tabell, och Villa har för vana att släppa in ett kvitteringsmål.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Två lag som har svårt att hålla emot",
+   "lead": "Aston Villa har inte vunnit på sju matcher och tappar ledningar. Crystal Palace har förlorat sex ligamatcher i rad och ligger sist. På Villa Park möts två lag som båda måste lära sig att försvara det de har, och där har ingen av dem kommit långt.",
+   "paragraphs": [
+    "Crystal Palace kommer till Birmingham efter 2–3 hemma mot Hull. Enligt Sky Sports [1] kom lagets första skott på mål efter 85 minuter, och Palace har släppt in 30 mål på tolv ligamatcher, flest i serien. Thomas Frank ber om tid: ”Fråga mig om det om tio matcher, då har det blivit bättre” [1]. Han säger också att truppen behöver förstärkas sedan Marc Guehi och Maxence Lacroix har lämnat klubben. Supportrarna på Yahoo Sports [2] har redan dragit sina slutsatser. ”Vi sålde vårt stabila försvar”, skriver Colin, och Steve varnar för att Championship väntar om inte Frank vänder det snabbt. Jag håller med Colin. Ett lag utan mittbackar blir aldrig bättre än sin sämsta hörna.",
+    "Aston Villa är inte i mycket bättre skick. Mot Ipswich gjorde Alysson och João Gomes mål i första halvlek, men Ipswich kvitterade till 2–2, och enligt ESPN [3] har Villa nu tappat ledningar även mot Fulham och Manchester United. Unai Emery säger att han är ”lite oroad, men det ändrar inte min syn på hur vi är” [3]. Han nämner också de individuella misstagen som laget lär sig av. Det där löser man med en hink bollar och en ordentlig genomgång av hur man står när man leder.",
+    "Historien gör det hela lite udda. Palace har varit Villas plågoande på senare år, med 5–0, 4–1 och 3–0 två gånger. Nu är det Palace som ligger sist i tabellen, och dessutom har Villa en Champions League-match bara tre dagar senare."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sky Sports",
+     "title": "Crystal Palace 2-3 Hull City: Oli McBurnie stars as Tigers pile misery on Thomas Frank's bottom-of-the-table Eagles",
+     "url": "https://www.skysports.com/football/news/13613228/crystal-palace-2-3-hull-city-oli-mcburnie-stars-as-tigers-pile-misery-on-thomas-franks-bottom-of-the-table-eagles",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Yahoo Sports",
+     "title": "Crystal Palace 2-3 Hull City - the fans' verdict",
+     "url": "https://sports.yahoo.com/soccer/articles/crystal-palace-2-3-hull-130136301.html",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "ESPN",
+     "title": "Unai Emery 'a little bit worried' after Aston Villa winless run stretches to seven",
+     "url": "https://www.espn.com/soccer/story/_/id/50624953/unai-emery-aston-villa-ipswich",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Villa oddset 1,79, och Palace försvar ger ingen anledning att tvivla på det. Sex raka förluster och flest insläppta mål i serien [1] säger tillräckligt. Men Villa har inte vunnit på sju matcher och tappar ledningar gång på gång [2], och sex av lagets tolv ligamatcher har slutat oavgjort. Palace gjorde dessutom två mål på slutet mot Hull [1], så laget ger inte upp. Jag ringar in etta och kryss. Bollen har aldrig läst en tabell, och Villa har för vana att släppa in ett kvitteringsmål.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Villa tappar gärna",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sky Sports",
+      "title": "Crystal Palace 2-3 Hull City: Oli McBurnie stars as Tigers pile misery on Thomas Frank's bottom-of-the-table Eagles",
+      "url": "https://www.skysports.com/football/news/13613228/crystal-palace-2-3-hull-city-oli-mcburnie-stars-as-tigers-pile-misery-on-thomas-franks-bottom-of-the-table-eagles",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "ESPN",
+      "title": "Unai Emery 'a little bit worried' after Aston Villa winless run stretches to seven",
+      "url": "https://www.espn.com/soccer/story/_/id/50624953/unai-emery-aston-villa-ipswich",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T16:52:21.745Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Crystal Palace har sålt sina två mittbackar Guehi och Lacroix och har sedan dess släppt in 30 mål på tolv ligamatcher. Ett lag som står utan folk i mitten bakåt förlorar sex matcher i rad av en enda orsak, och den orsaken följer med till Birmingham. Mot Hull kom deras första skott på mål efter 85 minuter.",
+     "Visst tappar Villa ledningar, och visst har de en Champions League-match tre dagar senare. Men de har tappat mot lag som kan hålla bollen och trycka på. Palace har gjort sina mål när matchen redan var förlorad, och det köper jag aldrig som ett skäl att gardera. Villa gör tre mål på den här backlinjen och släpper in ett sent. Etta, rakt av."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–1",
+    "tips": "2026-11-30T16:52:21.745Z",
+    "uppdrag": {
+     "fraser": [
+      "Solklart",
+      "Det köper jag aldrig"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T16:52:29.351Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
   },
   {
    "id": "401879210",
