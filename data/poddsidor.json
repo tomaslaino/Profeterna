@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T18:12:07.050Z",
+ "uppdaterad": "2026-11-30T18:24:50.261Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -403,14 +403,21 @@
     "Coventry City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:47:34.327Z",
-   "rubrik": "Nedflyttning som räddning: United-läktaren vill bli av med ägarna",
+   "skriven": "2026-11-30T18:24:50.261Z",
+   "rubrik": "Coventry tröttnar på att gräva ner sig borta",
    "ingress": null,
-   "summering": "I United riktas ilskan mot Glazers och Ineos snarare än mot motståndaren. I Coventry är man rädd för att bli statister i Pochettinos första seger och oense om Lampards försiktighet.",
+   "summering": "United skapar men sätter inget, och ilskan på läktaren riktas mot ägarna. I Coventry grälar man om Lampards försiktighet borta och undrar varför Simms petas.",
    "delar": [
     {
      "lag": "Manchester United",
      "kallor": [
+      {
+       "podd": "United We Stand Podcast",
+       "avsnitt": "United We Stand podcast 751. Brentford at home",
+       "datum": "2026-11-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/united-we-stand-podcast/id1096678620?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "United v Whoever - match thread.",
@@ -428,34 +435,18 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "En Coventrysupporter som har läst på inför matchen tror inte att Carlos Baleba är tillbaka förrän i början av februari. Han räknar dessutom med att Baleba behöver tid för att komma i form.",
-         "s": "h",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "elva",
        "punkter": [
         {
-         "t": "Supportrarna förstår inte varför Mbeumo, Cunha och Lacey sitter på bänken medan Amad Diallo får spela. De anser att Diallo inte hör hemma på planen.",
+         "t": "Ben Thornley håller inte med om att miljön är fel för unga spelare. Han skulle utan tvekan starta Shea Lacey, som hade ett par bra skott, eftersom man inte kan fortsätta göra samma sak gång på gång.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "United We Stand Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -463,15 +454,37 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Efter förlusten mot Brentford beskrivs backlinjen och målvakten som helt utan självförtroende och organisation, utan något skydd från mittfältet. Inte ens Yoro, den ende försvararen som anses hålla måttet, klarade sig.",
+         "t": "Ben Thornley tycker att 0–4 ger en falsk bild. United skapade fler och bättre chanser än i den usla hemmamatchen mot Bournemouth men satte dem inte, medan Brentford gjorde mål på nästan varje skott på mål.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "United We Stand Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Efter 25 skott och inga mål menar Ben Thornley att det inte räcker att skylla på backarna och målvakten. Nu måste också de offensiva spelarna, som ska göra målen, ställas till svars.",
+         "s": "o",
+         "podd": [
+          "United We Stand Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna upprepar sig samma mönster hela tiden: United börjar bra men hamnar ändå i underläge. De räknar till nio matcher i rad där laget legat under.",
+         "s": "h",
+         "podd": [
+          "United We Stand Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -490,72 +503,75 @@
          "typ": "forum"
         },
         {
-         "t": "Förra säsongens tredjeplats ses inte som något bevis på styrka. Supportrarna påpekar att laget då ofta bara spelade varannan vecka.",
-         "s": "o",
+         "t": "Andy Mitten säger att flera källor inne i klubben bekräftar det han själv ser: självförtroendet är skört och miljön är fel för att släppa fram unga spelare just nu.",
+         "s": "h",
          "podd": [
-          "NOT606"
+          "United We Stand Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna tror att Ratcliffe kan vända det om han slutar driva en ny arena som ingen vill ha, satsar på truppen och stöttar tränaren. De vill också att Wilcox sparkas.",
+         "t": "Andy Mitten menar att sommarens värvningar visar sig vara sämre än man hoppats. Självförtroendet har varit skört, och han gick till matchen utan att tro på vinst.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "United We Stand Podcast"
          ],
          "datum": [
-          "2026-11-29"
+          "2026-11-30"
          ],
-         "typ": "forum"
-        },
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Diogo Dalot och Luke Shaw har överlevt nio tränare. Supportrarna förstår inte att Dalot spelar varje match, och en av dem skulle bara behålla sex av de tjugo i matchtruppen.",
-         "s": "o",
+         "t": "En Coventry-supporter i värdarnas bekantskapskrets trodde först att han inte ens ville gå på matchen av rädsla för storstryk. Efter Uniteds form längtar han nu till Old Trafford och tror på allvar att Coventry kan vinna.",
+         "s": "h",
          "podd": [
-          "NOT606"
+          "United We Stand Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna fruktar ett förfall som Leicesters, eftersom skulderna och de djupa strukturella obalanserna har blivit en del av klubbens grund.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På forumet NOT606 skriver en supporter att nedflyttning ”kanske är det bästa som kan hända”, om det får Glazers och Ineos att sticka. Under förlusten mot Brentford sjöng läktaren mot Jim Ratcliffe och familjen Glazer, och efter slutsignalen fick spelarna höra ”ni är inte värda tröjan”.",
-      "På planen ser man ett lag utan skydd. Backlinjen och målvakten beskrivs som helt utan självförtroende och organisation, och mittfältet hjälper inte till. Inte ens Yoro, den ende försvararen som anses hålla måttet, klarade sig."
+      "Ben Thornley i podden United We Stand räknar 25 skott utan mål och menar att förlusten mot Brentford var bättre än den ser ut, och att det nu är anfallarnas tur att ställas till svars.",
+      "Läktarens ilska pekar annars uppåt. Under matchen sjöng supportrarna mot Jim Ratcliffe och familjen Glazer, och på forumet NOT606 skriver en del att nedflyttning vore värd priset om ägarna då lämnar.",
+      "Mot Pochettino vänder sig publiken däremot inte, tror man i podden. Han har ju samma spelare som under Michael Carrick tog laget till Champions League i våras."
      ],
      "citat": {
-      "sagt": "Diogo Dalot har nu överlevt nio tränare. Det har Luke Shaw också.",
-      "vem": "Chief",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-11-28"
+      "sagt": "De verkar verkligen gilla honom. Han lägger armen om alla, och det tror jag faktiskt att de behöver. De behöver lite omvårdnad.",
+      "vem": "Anthony",
+      "podd": "United We Stand Podcast",
+      "typ": "podd",
+      "datum": "2026-11-30"
      },
      "namn": [
-      "Jim Ratcliffe",
-      "Yoro"
+      "Ben Thornley",
+      "Pochettino",
+      "Michael Carrick"
      ],
-     "paSpel": "Lite på planen: för många är kampen mot Glazers och Ineos viktigare."
+     "paSpel": "Pochettinos första seger, och en paus i läktarens ilska mot ägarna."
     },
     {
      "lag": "Coventry City",
      "kallor": [
+      {
+       "podd": "Sky Blue Fans TV",
+       "avsnitt": "Coventry City FC LIVE Podcast - Leeds, Ipswich and the start of CovMaster",
+       "datum": "2026-11-30",
+       "adress": "https://podcasters.spotify.com/pod/show/skybluefanstv/episodes/Coventry-City-FC-LIVE-Podcast---Leeds--Ipswich-and-the-start-of-CovMaster-e3t8k32",
+       "typ": "podd"
+      },
       {
        "podd": "Sky Blues Talk",
        "avsnitt": "Manchester United vs Coventry City (A) - Old Trafford - Sat 5th December (3pm KO) · Leeds United vs Coventry City (A) - Elland Road - Sat 28th November (3pm KO) · Injuries",
@@ -576,31 +592,15 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "Tränaren Frank Lampard sa på presskonferensen att Aurèle Amenda, Caleb Yirenkyi och nu även Taiwo Awoniyi är skadade. Han kallar dem viktiga spelare som klubben värvat för att kunna konkurrera.",
-         "s": "b",
+         "t": "Tittare på plats såg Bobby Thomas hålla sig om vaden i slutet av matchen och gå av pekande på den. Det oroar i en vecka med tre matcher.",
+         "s": "h",
          "podd": [
-          "Coventry Telegraph"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Lokaltidningen skriver att Lampard de senaste veckorna har gått över till en fembackslinje. Lampard säger att systemet är flexibelt och väljs efter motståndaren och de egna styrkorna.",
-         "s": "b",
-         "podd": [
-          "Coventry Telegraph"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -608,26 +608,59 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Att ligga djupt och försöka hålla ut fungerar inte, menar supportrarna, eftersom laget inte är bra nog för det. Cherif blev isolerad på topp, och de vill att laget stänger ner i flock och får upp folk som stöttar anfallen.",
+         "t": "Enligt värdarna ställde Lampard upp för att inte förlora snarare än för att vinna. När Coventry gör så blir det aldrig något: laget håller inte bollen där framme, och trycket studsar tillbaka på försvaret.",
          "s": "o",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
-          "2026-11-29"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Kanterna läcker. Ingen av ytterbackarna kan försvara, och Sakamoto låg hela tiden djupare än van Ewijk när han skulle täcka upp.",
+         "t": "Chris har sett ett mönster med Ellis Simms: Lampard ger honom en chans, Simms får självförtroende och gör mål och petas sedan till nästa match. Chris menar att Simms behöver en rad matcher i följd för att komma igång.",
          "s": "o",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
-          "2026-11-29"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är eniga om att unge Sidiki Cherif inte borde ha startat ensam på topp i en tuff bortamatch. Han kan inte hålla i bollen, och sådana matcher kräver en spelare som Ellis Simms.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Gustavo Hamer utsågs till bäst på planen av hela panelen, trots att han sågas på forumen. Chris menar att Hamer slår djupledsbollar som de andra mittfältarna inte gör, och han vill se honom bredvid Victor Torp centralt.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Försvaret läcker på fasta situationer. Mot Leeds stod tre mittbackar och tittade på när Calvert-Lewin nickade in, och tittarna kallar zonmarkeringen usel.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -635,26 +668,15 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna ser en mental svaghet borta: flera spelare stelnar som kaniner i strålkastarljuset. De förstår inte varför klubben inte anställde en försvarstränare i somras och vill att det sker nu.",
+         "t": "Värdarna tycker att Coventry ännu är långt från Premier League-nivån. Laget kan inte matcha motståndarna i skicklighet och måste därför vinna på arbetsinsats, vilket det inte gjorde mot Leeds.",
          "s": "o",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att laget saknar sin ryggrad när Amenda, Yirenkyi och Awoniyi är borta samtidigt. Säsongen hänger på att Yirenkyi och Awoniyi hålls friska, om inte klubben gör starka värvningar i januari.",
-         "s": "o",
-         "podd": [
-          "Sky Blues Talk"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -671,37 +693,28 @@
           "2026-11-30"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Flera vill inte att Lampard gräver ner sig på Old Trafford som i Leeds. De menar att passivt försvarsspel bara ger ännu en omgång stryk och att laget i stället måste ta initiativet och gå på United.",
-         "s": "o",
-         "podd": [
-          "Sky Blues Talk"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På Sky Blues Talk har man redan skrivit manuset: Coventry kommer att ”få United att se bra ut” och ge Pochettino en bekväm första seger. Bortaformen gör supportrarna pessimistiska, eftersom laget antingen har fallit med flaggan i topp eller aldrig kommit in i matcherna.",
-      "Lampard har de senaste veckorna gått över till en fembackslinje, skriver lokaltidningen, och mot Leeds grävde laget ner sig. Flera supportrar menar att det bara ger ännu en omgång stryk och vill att laget går på United. Andra försvarar honom: anfaller han och förlorar stort kallas han naiv."
+      "I podden Sky Blue Fans TV sammanfattar man förlusten i Leeds enkelt: Lampard ställde upp för att inte förlora, och då blir det aldrig något.",
+      "På forumet Sky Blues Talk vill flera att laget går på United i stället för att gräva ner sig. Andra försvarar Lampard: anfaller han borta och åker på stryk kallas han ändå naiv.",
+      "Ellis Simms har blivit ett eget ämne i podden, eftersom han får chansen, gör mål och petas till nästa match. Mot Leeds startade unge Sidiki Cherif ensam på topp och kunde inte hålla i bollen."
      ],
      "citat": {
-      "sagt": "Jag har sagt det förut: det finns en riktig kanin-i-strålkastarljuset-mentalitet på bortaplan hos en del av de här spelarna.",
-      "vem": "Brighton Sky Blue",
-      "podd": "Sky Blues Talk",
-      "typ": "forum",
+      "sagt": "Jag vet inte vad Simms har gjort Lampard. Den matchen skrek efter en spelare som honom.",
+      "vem": "Vicky",
+      "podd": "Sky Blue Fans TV",
+      "typ": "podd",
       "datum": "2026-11-30"
      },
      "namn": [
-      "Pochettino",
-      "Lampard"
+      "Lampard",
+      "Ellis Simms",
+      "Sidiki Cherif"
      ],
-     "paSpel": "Mest att slippa bli Pochettinos bekväma första seger, som supportrarna befarar."
+     "paSpel": "Att inte bli den bekväma första segern för Pochettino."
     }
    ]
   },
