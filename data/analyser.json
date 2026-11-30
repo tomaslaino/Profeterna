@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T17:07:37.541Z",
+ "uppdaterad": "2026-11-30T18:13:15.890Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2820,6 +2820,79 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T16:52:29.351Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880121",
+   "match": "Cardiff City – Lincoln City",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T18:12:57.352Z",
+   "text": "Förra vårens toppduell spelas nu längre ner i tabellen\n\nI mars i år möttes Cardiff och Lincoln som etta och tvåa i League One. Nu har båda gått upp och står nära strecket i Championship. Cardiff släpper in mål i parti och minut, och Lincoln får inte in bollen.\n\nInför mötet på Cardiff City Stadium den 7 mars i år toppade Cardiff League One med 72 poäng på 34 matcher, en poäng före Lincoln och med samma målskillnad. Det skrev Sports Mole [1]. Lincoln hade då gått 17 matcher utan förlust och hade tio poäng ner till Bolton på tredjeplatsen. Lincoln vann den matchen med 2–0 efter mål av Robert Street och Dom Jefferies [1], och i december hade det slutat 2–1 i Lincoln. Lincoln vann alltså båda mötena förra säsongen.\n\nNu är det trängre. Cardiff ligger på nittonde plats och Lincoln två placeringar längre ner. Cardiff har släppt in 36 mål på 18 matcher och hållit nollan en enda gång. Den senaste veckan förlorade laget med 0–4 hemma mot Preston och med 0–3 i derbyt mot Swansea. Det ser du redan på uppvärmningen: ett lag som släpper in så många mål står fel när motståndaren slår in bollen. Det där löser man med en hink bollar och en lång torsdag.\n\nLincoln har det motsatta problemet. Laget har gjort 15 mål på 18 matcher och blivit utan mål sju gånger, och på de fem senaste matcherna har det blivit ett mål. Ändå höll man nollan mot Wolverhampton i lördags, och borta har Lincoln tagit tre segrar. Cardiff har ingen seger alls på bortaplan. Hemma har Cardiff bara förlorat en gång på nio matcher.\n\nTipset: 1X (hemmaplan, försiktigt)\n\nPrognosen ger Cardiff 2,22. Säsongens mål ger hemmalaget ännu mer, och spelbolaget ligger på 1,71. Cardiff är svårslaget hemma men har förlorat med siffror två gånger den senaste veckan. Lincoln står bättre borta än hemma och vann båda mötena förra våren [1]. Jag har varit med om värre, och då hade vi ingen målvakt. Lincoln gör för få mål för att jag ska tro på en bortaseger, så jag ringar in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Förra vårens toppduell spelas nu längre ner i tabellen",
+   "lead": "I mars i år möttes Cardiff och Lincoln som etta och tvåa i League One. Nu har båda gått upp och står nära strecket i Championship. Cardiff släpper in mål i parti och minut, och Lincoln får inte in bollen.",
+   "paragraphs": [
+    "Inför mötet på Cardiff City Stadium den 7 mars i år toppade Cardiff League One med 72 poäng på 34 matcher, en poäng före Lincoln och med samma målskillnad. Det skrev Sports Mole [1]. Lincoln hade då gått 17 matcher utan förlust och hade tio poäng ner till Bolton på tredjeplatsen. Lincoln vann den matchen med 2–0 efter mål av Robert Street och Dom Jefferies [1], och i december hade det slutat 2–1 i Lincoln. Lincoln vann alltså båda mötena förra säsongen.",
+    "Nu är det trängre. Cardiff ligger på nittonde plats och Lincoln två placeringar längre ner. Cardiff har släppt in 36 mål på 18 matcher och hållit nollan en enda gång. Den senaste veckan förlorade laget med 0–4 hemma mot Preston och med 0–3 i derbyt mot Swansea. Det ser du redan på uppvärmningen: ett lag som släpper in så många mål står fel när motståndaren slår in bollen. Det där löser man med en hink bollar och en lång torsdag.",
+    "Lincoln har det motsatta problemet. Laget har gjort 15 mål på 18 matcher och blivit utan mål sju gånger, och på de fem senaste matcherna har det blivit ett mål. Ändå höll man nollan mot Wolverhampton i lördags, och borta har Lincoln tagit tre segrar. Cardiff har ingen seger alls på bortaplan. Hemma har Cardiff bara förlorat en gång på nio matcher."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sports Mole",
+     "title": "League One Gameweek 36",
+     "url": "https://www.sportsmole.co.uk/football/cardiff-city/league-one-promotion-race/preview/cardiff-vs-lincoln-prediction-team-news-lineups_593225.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Cardiff 2,22. Säsongens mål ger hemmalaget ännu mer, och spelbolaget ligger på 1,71. Cardiff är svårslaget hemma men har förlorat med siffror två gånger den senaste veckan. Lincoln står bättre borta än hemma och vann båda mötena förra våren [1]. Jag har varit med om värre, och då hade vi ingen målvakt. Lincoln gör för få mål för att jag ska tro på en bortaseger, så jag ringar in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "hemmaplan, försiktigt",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sports Mole",
+      "title": "League One Gameweek 36",
+      "url": "https://www.sportsmole.co.uk/football/cardiff-city/league-one-promotion-race/preview/cardiff-vs-lincoln-prediction-team-news-lineups_593225.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T18:12:57.352Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Cardiff har släppt in sju mål på en vecka, fyra hemma mot Preston och tre i derbyt mot Swansea. Det ser för jävligt ut. Lugn nu. Ett lag som läcker behöver ett motstånd som kan straffa det, och Lincoln har gjort ett enda mål på sina fem senaste matcher.",
+     "Lincoln vann båda mötena när lagen slogs om toppen i League One, men det var en annan säsong och ett annat Lincoln. Cardiff har bara förlorat en gång på nio hemmamatcher. Hemma står de sig, hur slarviga de än är bakåt.",
+     "Jag har sett det förr, i Manchester. Det gick bra då också. Ett lag som inte gör mål vinner inte borta mot ett lag som gör det. Jag ringar in ettan, bara ettan."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–0",
+    "tips": "2026-11-30T18:12:57.352Z",
+    "uppdrag": {
+     "fraser": [
+      "Nej nej nej",
+      "Lugn nu"
+     ],
+     "krydda": "Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T18:13:09.993Z",
     "attempts": 1
    },
    "model": "claude-opus-5-5",
