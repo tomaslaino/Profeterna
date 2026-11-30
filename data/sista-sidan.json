@@ -1,70 +1,74 @@
 {
- "omgang": "2026-11-28-st4981",
+ "omgang": "2026-12-05-st4982",
  "matcher": [
-  "401878752",
-  "401879226",
-  "401879227",
-  "401880136",
-  "401880134",
-  "401880132",
-  "401880127",
-  "401880130",
-  "401880126",
-  "401880125",
-  "401880726",
-  "401880723",
-  "401880719"
+  "401879214",
+  "401879210",
+  "401879215",
+  "401879211",
+  "401878747",
+  "401879216",
+  "401880121",
+  "401880120",
+  "401880118",
+  "401880117",
+  "401880115",
+  "401880113",
+  "401880748"
  ],
- "skriven": "2026-11-23T16:26:04.523Z",
+ "skriven": "2026-11-30T17:56:30.395Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "När klockan tickar ska tränaren ändra ingenting",
+  "rubrik": "Matchen avgörs i omklädningsrummet i paus",
   "stycken": [
-   "Den här lördagen står flera tränare med en klocka som tickar. O'Neil i Ipswich har fått två matcher på sig. Alex Neil i Millwall har en läktare som inte kan enas om honom, och Skubala i Bristol vet att tisdagen mot Wrexham avgör. Jag har stått där fler gånger än jag har stått på en prispall, och jag vet precis vad som ska göras. Ingenting nytt.",
-   "En tränare under press vill visa handlingskraft. Han byter system på torsdagen, flyttar en ytterback in till mitten och håller ett långt möte i videorummet. Sedan går spelarna ut på lördagen och tänker på mötet. Det syns direkt på andrabollarna.",
-   "Ta Millwall. Laget passar bakåt, står det i matchbladet. Det är en följd av något annat. Ingen vet vem som ska ta emot bollen framåt, och det löser man på träningsplanen i lugn och ro och inte på en presskonferens.",
-   "I Ipswich har pressen försvunnit, och då har avstånden blivit fel. Ett par meter för mycket mellan backlinjen och mittfältet räcker. Sådant mäter man och rättar till. Jag har mätt avstånd hela mitt yrkesliv och har aldrig behövt ett krismöte för det.",
-   "Samma sak gäller er som tippar. Ni har ett system. Håll fast vid det på lördag, även om det regnar i Wrexham."
+   "En fotbollsmatch består av två halvlekar och en paus. De flesta tittar på halvlekarna. Jag har alltid tittat på pausen, eftersom det är där någon faktiskt bestämmer något.",
+   "Ta Queens Park Rangers. Där hittade anfallet sig självt först efter paus, och på läktaren verkar man förvånad. Jag är inte förvånad. Femton minuter med en whiteboard och en termos kaffe är det bästa träningspass som finns, och det ingår dessutom i biljettpriset.",
+   "Ipswich visar samma sak från andra hållet. Laget spelar öppet med flit och tappar orken runt timmen, nu i veckans tredje match. Den som springer mycket före paus har mindre att säga till om efter. Det är ingen otur. Det är en följd av hur man har bestämt sig för att spela.",
+   "Därför tippar jag med halvtiden i huvudet. Kupongen frågar efter slutresultatet, men det bestäms vid femtiden svensk tid, i ett rum utan publik. Jag har föreslagit för Svenska Spel att de inför en ruta för halvtidstalet. De har inte svarat ännu, och det tar jag som att de funderar.",
+   "Själv var jag aldrig bättre än i paus. Jag har förlorat en hel del matcher, men aldrig en halvtidsgenomgång."
   ]
  },
  "sidan": [
   {
-   "lag": "Luton Town",
-   "text": "Luton har spelat på Kenilworth Road sedan 1905. Bortaläktaren Oak Road är byggd runt ett kvarter med bostadshus, och den enda ingången går under några av husen och genom en grannes trädgård på baksidan. Bortafansen brukar gärna ta bilder där.",
+   "lag": "Brentford",
+   "text": "Brentford har lämnat Griffin Park, men puben The Griffin står kvar på Brook Road South. Den byggdes på 1890-talet och är en av krogarna i hörnen runt den gamla arenan som finns kvar. Puben syns också i huliganfilmen Green Street.",
    "kalla": {
-    "source": "Premier League",
-    "title": "Luton's Kenilworth Road stadium ready for Premier League action",
-    "url": "https://www.premierleague.com/en/news/3659886",
+    "source": "CAMRA",
+    "title": "griffin brentford 121709",
+    "url": "https://camra.org.uk/pubs/griffin-brentford-121709",
     "publishedAt": null
    }
   },
   {
-   "lag": "Sheffield Wednesday",
-   "text": "Namnet kommer från The Wednesday Cricket Club, vars grundare var ledig på onsdagseftermiddagarna. Fotbollslaget bildades 1867 som en sidogren till cricketklubben, så att medlemmarna hade något att göra på vintern. Fram till 1929 hette klubben bara The Wednesday.",
+   "lag": "Lincoln City",
+   "text": "Lincoln City kallas the Imps efter en liten stenfigur, en imp, i Änglakören i stadens katedral, en figur som är omspunnen av myter och legender. I augusti förra året fick katedralens besökscentrum en röd skylt om sambandet. Den hade tagits fram av klubbens stiftelse Red Imps Community Trust.",
    "kalla": {
-    "source": "Wikipedia",
-    "title": "Sheffield Wednesday F.C.",
-    "url": "https://en.wikipedia.org/wiki/Sheffield_Wednesday_F.C.",
+    "source": "Lincoln City FC",
+    "title": "Cathedral plaque to mark Imp history",
+    "url": "https://www.weareimps.com/news/cathedral-plaque-mark-imp-history",
     "publishedAt": null
    }
   }
  ],
  "kaseri": {
-  "av": "Henrik Åström",
-  "om": "pappaledig, Luleå",
-  "rubrik": "Direkt från parkeringen utanför simhallen",
+  "av": "Lennart Sjöberg",
+  "om": "pensionerad lantbrukare, Mjölby",
+  "rubrik": "Pappa, snön och Stoke i svartvitt",
   "stycken": [
-   "Klockan är 15.52. Vi befinner oss på parkeringen utanför simhallen. Det är fyra grader kallt, och motorn har varit avstängd i sex minuter. Inne i byggnaden har nybörjargruppen just gått ner i vattnet. Min dotter är med, i rosa badmössa.",
-   "15.58. Radion står på. I telefonen ligger veckans tretton rader. Lampan över entrén blinkar. Ingen har kommenterat det.",
-   "16.00. Avspark på elva arenor i England. Här är läget oförändrat. En Volvo backar ut två platser bort, försiktigt och utan problem.",
-   "16.09. Det har börjat snöa. Vindrutan täcks långsamt. Jag låter torkarna vara, av hänsyn till batteriet och till stämningen.",
-   "16.21. Radion nämner Elland Road. Jag sätter mig rakare i sätet. Sedan kommer vädret. 16.30. Dörren öppnas, och hon kommer ut med blött hår. Hon har simmat utan platta. Det är dagens största händelse, och då har jag räknat med Elland Road."
+   "Det var en lördag i början av sjuttiotalet, strax före jul, och snön låg så djup över gården att pappa gav upp skottningen före lunch. I stället ställde han teven på symaskinsbordet, där bilden blev bäst om ingen rörde sig, och slog på Tipsextra.",
+   "Han höll på Stoke City. Skälet var att Gordon Banks stod i deras mål och att en karl som kunde fånga sådana bollar knappast hade fel om något annat heller. Mamma tyckte att det var ett tunt underlag för ett livslångt engagemang, men hon satt kvar i soffan till slutsignalen.",
+   "Hur matchen slutade minns jag inte. Jag minns bara att pappa efteråt gick ut och skottade hela gården en gång till, mycket noggrant och utan att säga något, och att det var så vi fick veta.",
+   "Nu ser jag Stoke i telefonen, och bilden är mycket bättre. Jag sitter ändå helst stilla."
   ],
-  "form": "referat"
+  "form": "minne"
  },
  "kasorer": [
+  {
+   "av": "Lennart Sjöberg",
+   "om": "pensionerad lantbrukare, Mjölby",
+   "form": "minne"
+  },
   {
    "av": "Henrik Åström",
    "om": "pappaledig, Luleå",
