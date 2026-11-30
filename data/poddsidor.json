@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T19:07:48.479Z",
+ "uppdaterad": "2026-11-30T19:40:05.162Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1704,14 +1704,21 @@
     "Hull City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:49:47.605Z",
-   "rubrik": "Topp sex räcker inte längre i Bournemouth",
+   "skriven": "2026-11-30T19:29:01.848Z",
+   "rubrik": "Hulls supportrar vill vila sig igenom Bournemouth",
    "ingress": null,
-   "summering": "Bournemouth bärs av Evanilson och en läktare som drömmer stort, fast försvaret har haft flyt. Hull har McBurnie i form och utsparkar riktade bakom backlinjen, men kommer efter en tät vecka.",
+   "summering": "Bournemouth har en bänk som avgör matcher och supportrar som siktar mot Champions League. Hull spelar sin tredje match på en vecka, och supportrarna vill helst spara krafterna till annat.",
    "delar": [
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
+       "avsnitt": "WE WILL ROCK YOU! - ON THE SIDELINES WITH MATT AND PAUL LIVE!",
+       "datum": "2026-11-28",
+       "adress": "https://youtube.com/live/vCWt73Bqp5U",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Bournemouth",
        "avsnitt": "Vitals First Goal Scorer 2026/27 · VAR · Fulham v AFC Bournemouth - Sunday 2.05 PM",
@@ -1748,6 +1755,39 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Värdarna menar att Marco Rose klokt fördelar speltiden i det täta matchschemat och vet exakt vilka byten som kan vända en match. Segern mot Celta Vigo avgjordes av inhopparna.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Evanilson ses som en modern target man. Hans värde ligger mer i hur han öppnar ytor och tar in andra spelare i spelet än i antalet mål, och det är svårt att uppskatta på tv.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Anfallskvartetten Tavernier, Rayan, Evanilson och Kluivert som tia beskrivs som livsfarlig just nu. De vet var de andra finns, och Kluiverts självförtroende sägs ha skjutit i höjden.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Evanilson bär anfallet. Efter 15 ligamatcher utan mål har han gjort 6 mål på 6 ligamatcher och 8 mål på 9 matcher i Europa League. Skribenten kallar honom troligen ligans formstarkaste spelare.",
          "s": "h",
          "podd": [
@@ -1759,65 +1799,32 @@
          "typ": "media"
         },
         {
-         "t": "Kluivert ses som en fantastisk spelare när han är i balans och får speltid regelbundet. Supportrarna känner också till hans humör, som gång på gång leder till onödiga regelbrott när han blir frustrerad.",
+         "t": "Álvaro Rodríguez har fått kritik, och i halvtid mot Celta dömdes han ut. Nu anser värdarna att han har landat i klubben, och en av dem tror att han kan bli lika bra som Evanilson.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Mittbackarna Silva och Hill anses vara lagets stabilaste spelare match efter match. Adams och Tavernier lyfts också fram efter Fulham.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Tränaren Rose får beröm för sina byten under matchen. När Fulham satte in Robinson tog han av Smith och lät Diakité ta hand om honom med fysik och fart.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Evanilson såg nedstämd ut när han gick av planen mot Fulham. Supportrarna hoppas att han snart kommer tillbaka med mål.",
-         "s": "h",
-         "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Enligt Matt Stevensons statistik har Bournemouth släppt in klart färre mål än motståndarnas chanser motsvarar (xG) de senaste fyra matcherna. Försvaret har alltså haft lite tur.",
-         "s": "h",
-         "podd": [
-          "Vital Football"
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
           "2026-11-28"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Supportrarna lyfter fram att laget vinner även när det spelar dåligt, som i den svaga första halvleken mot Celta. Det ser de som ett tecken på styrka.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Efter elva raka segrar sätter supportrarna inte längre topp sex som tak. De talar öppet om Champions League och vill ge laget en extra hyllning under strålkastarna på hemmaplan.",
          "s": "o",
@@ -1833,27 +1840,36 @@
       }
      ],
      "text": [
-      "På forumet Vital Bournemouth är topp sex inte längre taket: efter elva raka segrar talar supportrarna öppet om Champions League och vill hylla laget extra under strålkastarna.",
-      "Evanilson bär anfallet efter en lång måltorka, och de insatta kallar honom troligen ligans formstarkaste spelare. Ändå gick han nedstämd av planen mot Fulham, och forumet hoppas att han snart svarar med mål.",
-      "Bakåt räknas Silva och Hill som lagets stabilaste spelare. Men enligt Matt Stevensons statistik har försvaret i de fyra senaste matcherna släppt in klart färre mål än motståndarnas chanser motsvarar, och en del av det är tur."
+      "På forumet Vital Bournemouth är topp sex inte längre något tak: efter elva raka segrar talar man öppet om Champions League och vill hylla laget extra under strålkastarna.",
+      "I podden ger man Marco Rose en stor del av äran. Han vet ”vilka vapen han har på bänken”, och segern mot Celta Vigo avgjordes av inhopparna.",
+      "Framåt beskrivs Tavernier, Rayan, Evanilson och Kluivert som en livsfarlig kvartett, och Kluiverts självförtroende har skjutit i höjden. Supportrarna känner ändå till hans humör, som ger onödiga regelbrott när han blir frustrerad."
      ],
      "citat": {
-      "sagt": "Vi undrar ofta vart vi kan gå härnäst … ja, Champions League är svaret!",
-      "vem": "Garbo",
-      "podd": "Vital Bournemouth",
-      "typ": "forum",
-      "datum": "2026-11-30"
+      "sagt": "Fast vi inte spelade bra i första halvlek tar vi ändå resultat.",
+      "vem": null,
+      "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
+      "typ": "podd",
+      "datum": "2026-11-28"
      },
      "namn": [
+      "Marco Rose",
+      "Tavernier",
+      "Rayan",
       "Evanilson",
-      "Silva",
-      "Hill"
+      "Kluivert"
      ],
-     "paSpel": "Ännu en kväll att hylla laget och mata drömmen om Champions League."
+     "paSpel": "En hyllning under strålkastarna för ett lag som börjat drömma om Champions League."
     },
     {
      "lag": "Hull City",
      "kallor": [
+      {
+       "podd": "To Hull and Back: A Hull City Podcast",
+       "avsnitt": "Where Eagles Dare",
+       "datum": "2026-11-29",
+       "adress": "https://podcasts.apple.com/gb/podcast/to-hull-and-back-a-hull-city-podcast/id1541784769?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Crystal Palace v Hull City · Hull City v Notts Forest · Loan Watch 26/27",
@@ -1871,60 +1887,33 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Lagkaptenen Lewie Coyle saknades i segern mot Crystal Palace. Lokaltidningen har en separat artikel om orsaken, men orsaken framgår inte här.",
-         "s": "b",
-         "podd": [
-          "Hull Live"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "En supporter som stått bakom målvakten säger att utsparkarna är bättre än de ser ut. Han har order att slå låga, snabba bollar bakom backlinjen till kontringarna. De missar oftare men ger farligare lägen när de lyckas.",
+         "t": "Mot Palace klev de två centrala mittfältarna betydligt högre än vanligt när Hull spelade med fem backar. Laget försvarade i ett mittblock i stället för att ligga lågt, och backlinjen kunde gå upp i banan.",
          "s": "h",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Anfallaren Oliver McBurnie har gjort mål i fem raka Premier League-matcher. Enligt lokaltidningen har han bäst skotteffektivitet (83 procent) av alla anfallare i Europas fem toppligor.",
-         "s": "b",
-         "podd": [
-          "Hull Live"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "John Egan kan inte spela till höger eftersom han saknar fart för att hinna tillbaka. Han passar bara som mittersta mittback i en trebackslinje. Laget skulle sakna Semi Ajayi om han roterades bort.",
+         "t": "Supportrarna oroar sig för Semi Ajayi inför tre matcher på en vecka. De tror att han har kunnat hålla så hög nivå delvis för att Hull nästan inte har spelat några mittveckomatcher.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Nyförvärvet Ilyas Ansah ser ut att kunna tillföra något fysiskt men är inte matchfit än. Supportrarna tror att han får mer speltid framöver, eftersom laget behöver två spelbara anfallare över julen.",
-         "s": "o",
+         "t": "En supporter som stått bakom målvakten säger att utsparkarna är bättre än de ser ut. Han har order att slå låga, snabba bollar bakom backlinjen till kontringarna. De missar oftare men ger farligare lägen när de lyckas.",
+         "s": "h",
          "podd": [
           "NOT606"
          ],
@@ -1939,21 +1928,54 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Tränaren syntes på tv flytta runt spelare på en taktiktavla mitt under förlusten mot Palace. En del tycker att han borde ha tittat på matchen i stället, andra menar att de flesta tränare gör så.",
+         "t": "Hull har enligt supportrarna ligans svagaste trupp på pappret. De tror ändå att sammanhållningen bär så långt att kvaliteten nästan inte spelar någon roll, och de menar att framför allt nätets experter fortfarande dömer laget efter vad spelarna har kostat.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Under glädjen finns en rädsla för att bubblan ska spricka och laget tappa farten. Samtidigt vill en av värdarna se Hull i Europa, även om det skulle kosta nedflyttning.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Värdarna vill att Hull går för fullt hemma mot Forest på onsdagen och sedan vilar spelare borta mot Bournemouth. Vinner Hull mot Forest bryr de sig inte ens om en storförlust i Bournemouth.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna ser inte Bournemouths segersvit som någon slump. Laget spelade aldrig dåligt under den svaga resultatstarten utan byggde vidare på det Iraola påbörjade, och Bournemouth är just den sortens klubb värdarna hoppas att Hull kan bli.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Lokaltidningen skriver att Hull spelar tre Premier League-matcher på en vecka. Matchen mot Bournemouth är den tredje, efter Forest hemma, och kräver en lång bortaresa. Tidigare under säsongen har laget bara spelat en match i veckan.",
          "s": "b",
@@ -1969,21 +1991,23 @@
       }
      ],
      "text": [
-      "Målvaktens utsparkar är bättre än de ser ut, intygar en supporter på forumet NOT606 som stått bakom målet.",
-      "Han har order att slå låga, snabba bollar in bakom backlinjen till kontringarna: de missar oftare, men när de sitter blir lägena farligare.",
-      "Längst fram står Oliver McBurnie, som enligt Hull Live har gjort mål i fem raka Premier League-matcher. Den långa resan kommer efter Forest hemma, i slutet av en ovant tät vecka för ett lag som hittills bara spelat en gång i veckan."
+      "I podden To Hull and Back är planen klar: allt på Forest hemma på onsdagen, och sedan vila spelare i Bournemouth. Vinner Hull mot Forest bryr sig värdarna inte ens om en storförlust på lördag.",
+      "Oron gäller Semi Ajayi. Han tros ha hållit sin höga nivå delvis för att laget knappt har spelat några mittveckomatcher, och nu väntar tre matcher på en vecka.",
+      "Oliver McBurnie däremot ses som Hull City personifierat, med sin vilja att pressa och sin arbetsmoral. En av värdarna skulle inte ens byta honom mot Erling Haaland."
      ],
      "citat": {
-      "sagt": "Det var bara hans andra bortamål någonsin i Premier League, och hans femte på de fem senaste matcherna.",
-      "vem": "Barry Cooper",
-      "podd": "Hull Live",
-      "typ": "lokal",
-      "datum": "2026-11-30"
+      "sagt": "Jag tror att alla fortfarande bär på den där rädslan att något snart kommer att förändras.",
+      "vem": null,
+      "podd": "To Hull and Back: A Hull City Podcast",
+      "typ": "podd",
+      "datum": "2026-11-29"
      },
      "namn": [
-      "Oliver McBurnie"
+      "Semi Ajayi",
+      "Oliver McBurnie",
+      "Erling Haaland"
      ],
-     "paSpel": "Slutet på en ovant tät vecka, med en lång bortaresa i benen."
+     "paSpel": "Inte mycket: Forest på onsdagen är matchen, lördagen en chans att vila."
     }
    ]
   },
@@ -1996,10 +2020,10 @@
     "Lincoln City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:50:18.548Z",
-   "rubrik": "Barry-Murphy ser kontroll där forumet ser kontringsytor",
+   "skriven": "2026-11-30T19:40:05.162Z",
+   "rubrik": "Barry-Murphy såg kontroll, läktaren såg öppna dörrar",
    "ingress": null,
-   "summering": "Cardiff tvivlar både på tränarens bild av spelet och på förmågan att stänga ytorna bakåt. Lincoln står utan tränare men har hittat tillbaka till ett pressande lag som supportrarna tror på.",
+   "summering": "Cardiffs supportrar tror inte på tränarens bild av spelet och anar ett känt slut. Lincoln saknar fortfarande tränare men har hittat en elva som får läktaren att tro igen.",
    "delar": [
     {
      "lag": "Cardiff City",
@@ -2123,9 +2147,9 @@
       }
      ],
      "text": [
-      "Barry-Murphy menar att Cardiff kontrollerade matchen mot Preston, och det är just det som oroar forumet mest. Där ser man i stället motståndare som medvetet släpper fram laget, eftersom det står vidöppet för kontringar.",
-      "Den starka anfallslinjen kallas tandlös, eftersom bollen tar en evighet på sig fram när allt ska gå via spelare på egen planhalva.",
-      "Många känner igen mönstret från Mick McCarthys sista tid, och utan en reaktion väntas trycket mot tränaren öka. Tröst finns i Jack Moylan, Lincolns förre nyckelspelare och nu Cardiffs bästa."
+      "Barry-Murphy menar att Cardiff kontrollerade matchen mot Preston, och just det oroar mest på Cardiff City Forum. Där ser man motståndare som gärna släpper fram laget, eftersom det står ”vidöppet för kontringar”.",
+      "Flera känner igen sig från Mick McCarthys sista tid, då en liknande resultatsvit slutade med sparken. Uteblir både reaktion och förändring väntas trycket på tränaren växa.",
+      "En tröst finns ändå: Jack Moylan, som var Lincolns viktigaste spelare, räknas nu som Cardiffs bästa."
      ],
      "citat": {
       "sagt": "Det betyder ingenting att de inte vunnit. Preston låg sist och krossade oss, och jag väntar mig tyvärr samma sak från Lincoln.",
@@ -2139,11 +2163,18 @@
       "Mick McCarthy",
       "Jack Moylan"
      ],
-     "paSpel": "Moralen mer än tabellen, och Barry-Murphys arbetsro när McCarthy-minnena väcks."
+     "paSpel": "Moralen snarare än tabellen, och läktarens tålamod med tränaren."
     },
     {
      "lag": "Lincoln City",
      "kallor": [
+      {
+       "podd": "The Stacey West Podcast",
+       "avsnitt": "514 - Wolves Debrief and Management Latest",
+       "datum": "2026-11-29",
+       "adress": "https://shows.acast.com/staceywest/episodes/514-wolves-debrief-and-management-latest",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Imps",
        "avsnitt": "Predict the Attendance - Cardiff City (A) · Average Player Ratings vs Charlton (A) · Wolves (h): Score Predictions, Starting XI & Match Thread",
@@ -2168,59 +2199,54 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Supportrarna tycker att det är fel att Recco Hackett-Fairchild spelar till höger. Han är farlig bara på vänsterkanten, där hans tidiga inlägg kommer till sin rätt, och de vill se honom få en rad matcher där.",
-         "s": "o",
-         "podd": [
-          "Vital Imps"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Även segrarna mot Bolton, Preston och Bristol City var enligt en supporter mest att hänga kvar med långa inkast. Mot Wolves såg han säsongens stabilaste insats, med kontroll utan boll, hård press och en ihoptryckt plan.",
+         "t": "Under interimstränaren Sean Pearson spelade laget en tydlig 4-2-3-1 med alla på sina naturliga positioner. Värdarna menar att det var de ständiga ändringarna i laguttagningen de senaste veckorna som drog ned prestationerna, mer än själva spelet.",
          "s": "o",
          "podd": [
-          "Vital Imps"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Hackett-Fairchild har enligt en supporter blivit långsammare, och hans inlägg och skott har tappat skärpan. Till skillnad från Ben House går han inte in i närkamperna på väg framåt.",
-         "s": "o",
-         "podd": [
-          "Vital Imps"
+          "The Stacey West Podcast"
          ],
          "datum": [
           "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Ben House bar laget med sin press mot Wolves, i ett lag där alla äntligen spelade på sina rätta platser och gav allt.",
+         "t": "Laget höll Wolves på avstånd igen: många skott men bara långskott och inga riktigt stora chanser. Enligt värdarna spelade Lincoln bättre mot Wolves än i segrarna mot Bolton och Preston, och skillnaden ligger i små marginaler.",
          "s": "o",
          "podd": [
-          "Vital Imps"
+          "The Stacey West Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Det som fortfarande skaver är fasta situationer: Lincolns inlägg tar sig inte förbi den första försvararen.",
+         "t": "Ben House var värdarnas givna lirare med tacklingar och bollvinster ända in på slutet. Utomstående säger att han inte håller för den här divisionen, men supportrarna älskar honom för att han visar att han bryr sig.",
+         "s": "o",
+         "podd": [
+          "The Stacey West Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kanterna är fortfarande lagets svaga punkt. Recco Hackett-Fairchild har inget självförtroende och vänder hellre inåt än går på sin back. Chiedozie Ogbene ser inte ut som den dyra Ipswich-spelare han är, även om båda slet hårt.",
+         "s": "o",
+         "podd": [
+          "The Stacey West Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Även segrarna mot Bolton, Preston och Bristol City var enligt en supporter mest att hänga kvar med långa inkast. Mot Wolves såg han säsongens stabilaste insats, med kontroll utan boll, hård press och en ihoptryckt plan.",
          "s": "o",
          "podd": [
           "Vital Imps"
@@ -2235,6 +2261,17 @@
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Värdarna anser att samma elva och samma upplägg hade slagit både Wrexham och Watford. Att de matcherna gick förlorade var enligt dem enda skälet till att Chris och Tom fick sparken.",
+         "s": "o",
+         "podd": [
+          "The Stacey West Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna menar att de sparkade tränarna Cohen och Shaw hade suttit kvar om de hade spelat med samma lag som de tillfälliga tränarna ställde upp mot Wolves. Med spelarna på sina rätta positioner fick fansen tron på laget tillbaka.",
          "s": "o",
@@ -2256,41 +2293,29 @@
           "2026-11-29"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Lincoln saknar ordinarie huvudtränare. Klubben meddelar att den har en kortlista och träffar kandidater hela veckan. Under tiden leder Shaun Pearson träningen tillsammans med Paul McShane och David Preece, och nästa besked kommer torsdag 3 december.",
-         "s": "b",
-         "podd": [
-          "Lincoln City FC"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "lokal"
         }
        ]
       }
      ],
      "text": [
-      "På Vital Imps är man övertygad om att Cohen och Shaw hade suttit kvar om de spelat med elvan som de tillfälliga tränarna ställde upp mot Wolves. Med alla på sina rätta platser fick supportrarna tillbaka tron på laget, och Ben House var ”enorm i sin press”.",
-      "Recco Hackett-Fairchild vill man däremot se på vänsterkanten en tid, där hans tidiga inlägg kommer till sin rätt.",
-      "Klubben träffar kandidater från en kortlista hela veckan, och Shaun Pearson leder träningen tills nästa besked på torsdag."
+      "På Vital Imps är man säker på att Cohen och Shaw hade suttit kvar om de hade spelat med elvan som de tillfälliga tränarna ställde mot Wolves. I podden pekar man på samma sak: alla på sina naturliga platser, och plötsligt fanns tron tillbaka.",
+      "Ben House var den givna gestalten, med tacklingar och bollvinster ända in på slutet. Utomstående tvivlar på honom i den här serien, men supportrarna älskar honom för att han visar att han bryr sig.",
+      "Klubben bekräftar att Shaun Pearson leder träningen och att nästa besked kommer på torsdag."
      ],
      "citat": {
-      "sagt": "Det är bara två år sedan han var en av seriens bästa vänsterforwards. Till höger är han helt verkningslös.",
-      "vem": "mikeosullivan",
-      "podd": "Vital Imps",
-      "typ": "forum",
-      "datum": "2026-11-28"
+      "sagt": "Typ: högerback på högerback och vänsterback på vänsterback. Och vi hade två centrala mittfältare, och de spelade centralt på mittfältet.",
+      "vem": null,
+      "podd": "The Stacey West Podcast",
+      "typ": "podd",
+      "datum": "2026-11-29"
      },
      "namn": [
       "Cohen",
       "Shaw",
       "Ben House",
-      "Recco Hackett-Fairchild",
       "Shaun Pearson"
      ],
-     "paSpel": "Ett kvitto på att elvan och pressen från Wolves-matchen håller även borta."
+     "paSpel": "Att visa att Wolves-elvan håller, medan klubben fortfarande söker tränare."
     }
    ]
   },
