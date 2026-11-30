@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T16:57:45.201Z",
+ "uppdaterad": "2026-11-30T17:00:32.899Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2821,6 +2821,99 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T16:52:29.351Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880120",
+   "match": "Charlton Athletic – Birmingham City",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T17:00:04.548Z",
+   "text": "Birmingham kommer till The Valley med blåmärken\n\nCharlton är starka hemma men kan knappt vinna borta. Birmingham har varit bra hela hösten men förlorade senast med tio man och en målvakt som fick gå tidigt. På The Valley har Birmingham inte vunnit på flera år, och båda tränarna har något att reda ut.\n\nCharlton gick hem från Ewood Park med en förlust med 0–1, och Nathan Jones var inte nöjd. ”Jag tyckte att vi spelade ryckigt ibland”, sa han till klubbens sajt, och han tillade torrt att ”vår bortaform är dålig och den måste vi ändra på” [1]. Han har rätt. På nio bortamatcher har Charlton en enda seger, men hemma har de bara förlorat två gånger. Bara några dagar före Blackburn slog de Lincoln med 4–0 på The Valley, och Jones sa själv att laget inte kom upp i samma nivå som den tisdagen [1]. Ett lag som byter skepnad beroende på vilken buss det åker är något man tar på torsdagsträningen.\n\nBirmingham gick in i förra helgen som ett av de lag som släppt in minst mål i serien. Ut kom de med 2–4 hemma mot Bolton. Christoph Klarer gav laget ledningen efter åtta minuter, men i den 28:e minuten blev målvakten James Beadle utvisad för att ha tagit bollen med handen utanför straffområdet när han gick ut mot Samuel Iling-Junior [2]. Chris Davies medgav att Beadle tog bollen med handen, men han tyckte att Iling-Junior ändå fick sin chans och missade. Själv sa Davies att han ”fortfarande försöker förstå reglerna” [2]. Jag har varit med om värre, och då hade vi ingen målvakt alls.\n\nDet som skaver för Birmingham är The Valley. Där har de förlorat med 1–0 båda de två senaste säsongerna. Klubbarna har mötts 69 gånger, och Charlton har vunnit 24 av dem, Birmingham 23 [3].\n\nTipset: X2 (Krysset håller emot)\n\nPrognosen ger Birmingham störst chans och gör 1–1 till det troligaste enskilda resultatet. Men det Birmingham visade mot Bolton kom efter en utvisning och säger lite om laget med elva man [1]. Charltons hemmaform är något helt annat än deras bortaform, och Jones var mest missnöjd med lagets energi borta [2]. Birmingham har inte gjort mål på The Valley de två senaste säsongerna. Därför tar jag inte bort krysset. Birmingham skapar mer, så tvåan får stå kvar, men Charlton hemma är för starka för att jag ska tro på en ren bortaseger.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Birmingham kommer till The Valley med blåmärken",
+   "lead": "Charlton är starka hemma men kan knappt vinna borta. Birmingham har varit bra hela hösten men förlorade senast med tio man och en målvakt som fick gå tidigt. På The Valley har Birmingham inte vunnit på flera år, och båda tränarna har något att reda ut.",
+   "paragraphs": [
+    "Charlton gick hem från Ewood Park med en förlust med 0–1, och Nathan Jones var inte nöjd. ”Jag tyckte att vi spelade ryckigt ibland”, sa han till klubbens sajt, och han tillade torrt att ”vår bortaform är dålig och den måste vi ändra på” [1]. Han har rätt. På nio bortamatcher har Charlton en enda seger, men hemma har de bara förlorat två gånger. Bara några dagar före Blackburn slog de Lincoln med 4–0 på The Valley, och Jones sa själv att laget inte kom upp i samma nivå som den tisdagen [1]. Ett lag som byter skepnad beroende på vilken buss det åker är något man tar på torsdagsträningen.",
+    "Birmingham gick in i förra helgen som ett av de lag som släppt in minst mål i serien. Ut kom de med 2–4 hemma mot Bolton. Christoph Klarer gav laget ledningen efter åtta minuter, men i den 28:e minuten blev målvakten James Beadle utvisad för att ha tagit bollen med handen utanför straffområdet när han gick ut mot Samuel Iling-Junior [2]. Chris Davies medgav att Beadle tog bollen med handen, men han tyckte att Iling-Junior ändå fick sin chans och missade. Själv sa Davies att han ”fortfarande försöker förstå reglerna” [2]. Jag har varit med om värre, och då hade vi ingen målvakt alls.",
+    "Det som skaver för Birmingham är The Valley. Där har de förlorat med 1–0 båda de två senaste säsongerna. Klubbarna har mötts 69 gånger, och Charlton har vunnit 24 av dem, Birmingham 23 [3]."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Charlton Athletic",
+     "title": "Jones: \"We played in fits and starts\"",
+     "url": "https://www.cafc.co.uk/news/jones-we-played-fits-and-starts",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The Irish News",
+     "title": "Chris Davies unhappy at James Beadle red card in Birmigham defeat against Bolton",
+     "url": "https://www.irishnews.com/sport/soccer/chris-davies-unhappy-at-james-beadle-red-card-in-birmigham-defeat-against-bolton-G4L4KUTO35J5BECGQMWBM4RZLI/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Charlton Athletic",
+     "title": "MATCH PREVIEW | Charlton v Birmingham City",
+     "url": "https://www.cafc.co.uk/news/match-preview-charlton-v-birmingham-city-3",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Birmingham störst chans och gör 1–1 till det troligaste enskilda resultatet. Men det Birmingham visade mot Bolton kom efter en utvisning och säger lite om laget med elva man [1]. Charltons hemmaform är något helt annat än deras bortaform, och Jones var mest missnöjd med lagets energi borta [2]. Birmingham har inte gjort mål på The Valley de två senaste säsongerna. Därför tar jag inte bort krysset. Birmingham skapar mer, så tvåan får stå kvar, men Charlton hemma är för starka för att jag ska tro på en ren bortaseger.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Krysset håller emot",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Irish News",
+      "title": "Chris Davies unhappy at James Beadle red card in Birmigham defeat against Bolton",
+      "url": "https://www.irishnews.com/sport/soccer/chris-davies-unhappy-at-james-beadle-red-card-in-birmigham-defeat-against-bolton-G4L4KUTO35J5BECGQMWBM4RZLI/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Charlton Athletic",
+      "title": "Jones: \"We played in fits and starts\"",
+      "url": "https://www.cafc.co.uk/news/jones-we-played-fits-and-starts",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T17:00:04.548Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Spelbolagen har Birmingham som klar favorit, och jag förstår varför. De har varit bra hela hösten och släppte in väldigt lite fram till förra helgen. Men 2–4 mot Bolton kom efter att målvakten blev utvisad i 28:e minuten, och det säger mig ingenting om hur laget ser ut med elva man.",
+     "Det som avgör är The Valley. Charlton har bara förlorat två gånger hemma och slog Lincoln med 4–0 där. Birmingham har förlorat med 1–0 där båda de två senaste säsongerna och inte gjort ett enda mål. Charlton är dåliga borta, men den här matchen spelas inte borta. Alla tittar på hur bra Birmingham har varit i höst och glömmer var matchen spelas. Jag tar hemmaseger rakt av, en etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "1–0",
+    "tips": "2026-11-30T17:00:04.548Z",
+    "uppdrag": {
+     "fraser": [
+      "Äsch",
+      "Glöm det"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T17:00:32.357Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
