@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T16:52:35.138Z",
+ "uppdaterad": "2026-11-30T16:54:02.105Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2731,6 +2731,99 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T16:52:29.351Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879211",
+   "match": "Leeds United – Ipswich Town",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T16:53:44.669Z",
+   "text": "Ipswich släpper in mål, och Leeds släpper inte\n\nLeeds kommer till Elland Road med tre raka segrar och nio insläppta mål på tolv matcher. Ipswich har inte hållit nollan på 31 ligamatcher men vägrar ge upp när de ligger under. Lördagens match handlar om ett försvar som håller tätt och ett som inte gör det.\n\nIpswich har ett märkligt anlag. Laget har inte vunnit på sex ligamatcher, men enligt Sky Sports har ingen annan klubb i Premier League tagit så många poäng från underläge, nio stycken [1]. Mot Aston Villa i lördags låg de under två gånger och kom ikapp båda gångerna. Emersonn kvitterade två minuter efter Alyssons ledningsmål, och Leif Davis nickade in 2–2 efter en framstöt av Julio Enciso på vänsterkanten [1]. Det är en fin egenskap, men det är en egenskap man inte skulle behöva.\n\nSjälva grundproblemet tog Davis upp själv. ”Jag tar på mig det första, jag stod helt enkelt inte rätt”, sa han, och la till att laget inte kan fortsätta släppa in dumma mål [2]. Ipswich har nu inte hållit nollan på 31 raka Premier League-matcher [2], och Villas andra mål kom på en hörna [1]. Det där löser man med en hink bollar och en eftermiddag där varje spelare får lära sig vem han ska ta. I Tjäderfors stod vi en hel höst på fel ställe vid hörnorna, tills materialförvaltaren ritade kryss i gruset.\n\nLeeds är raka motsatsen. Laget har bara släppt in nio mål på tolv matcher och har hållit nollan fem gånger, varav tre av dem i de senaste fyra matcherna. På Elland Road har Leeds inte förlorat än i år. Jayden Bogle har avtjänat sin avstängning, och Mateo Joseph är den ende som saknas på grund av sin knäskada från i somras.\n\nTipset: 1 (Ganska säkert)\n\nEnligt prognosen vinner Leeds i nära två fall av tre, och det jag har läst drar åt samma håll. Ipswich har inte hållit nollan på 31 matcher [1] och har sex raka matcher utan seger [2], medan Leeds är obesegrat hemma. Det som talar emot är att Ipswich ofta tar sig tillbaka från underläge [2]. Dessutom pekar xG på att Leeds har släppt in färre mål än chanserna motiverar, och sådant brukar jämna ut sig. Men en poäng på bortaplan räcker inte för att jag ska ringa in krysset. Jag stannar vid ettan.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Ipswich släpper in mål, och Leeds släpper inte",
+   "lead": "Leeds kommer till Elland Road med tre raka segrar och nio insläppta mål på tolv matcher. Ipswich har inte hållit nollan på 31 ligamatcher men vägrar ge upp när de ligger under. Lördagens match handlar om ett försvar som håller tätt och ett som inte gör det.",
+   "paragraphs": [
+    "Ipswich har ett märkligt anlag. Laget har inte vunnit på sex ligamatcher, men enligt Sky Sports har ingen annan klubb i Premier League tagit så många poäng från underläge, nio stycken [1]. Mot Aston Villa i lördags låg de under två gånger och kom ikapp båda gångerna. Emersonn kvitterade två minuter efter Alyssons ledningsmål, och Leif Davis nickade in 2–2 efter en framstöt av Julio Enciso på vänsterkanten [1]. Det är en fin egenskap, men det är en egenskap man inte skulle behöva.",
+    "Själva grundproblemet tog Davis upp själv. ”Jag tar på mig det första, jag stod helt enkelt inte rätt”, sa han, och la till att laget inte kan fortsätta släppa in dumma mål [2]. Ipswich har nu inte hållit nollan på 31 raka Premier League-matcher [2], och Villas andra mål kom på en hörna [1]. Det där löser man med en hink bollar och en eftermiddag där varje spelare får lära sig vem han ska ta. I Tjäderfors stod vi en hel höst på fel ställe vid hörnorna, tills materialförvaltaren ritade kryss i gruset.",
+    "Leeds är raka motsatsen. Laget har bara släppt in nio mål på tolv matcher och har hållit nollan fem gånger, varav tre av dem i de senaste fyra matcherna. På Elland Road har Leeds inte förlorat än i år. Jayden Bogle har avtjänat sin avstängning, och Mateo Joseph är den ende som saknas på grund av sin knäskada från i somras."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sky Sports",
+     "title": "Ipswich 2-2 Aston Villa: Leif Davis grabs equaliser as Town show powers of recovery",
+     "url": "https://www.skysports.com/football/news/13613218/ipswich-2-2-aston-villa-leif-davis-grabs-equaliser-as-town-show-powers-of-recovery",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The False 9",
+     "title": "Ipswich Town News Today (30 November): Villa 2-2 Draw",
+     "url": "https://thefalse9.com/2026/11/ipswich-news-today-30-november-2026.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Enligt prognosen vinner Leeds i nära två fall av tre, och det jag har läst drar åt samma håll. Ipswich har inte hållit nollan på 31 matcher [1] och har sex raka matcher utan seger [2], medan Leeds är obesegrat hemma. Det som talar emot är att Ipswich ofta tar sig tillbaka från underläge [2]. Dessutom pekar xG på att Leeds har släppt in färre mål än chanserna motiverar, och sådant brukar jämna ut sig. Men en poäng på bortaplan räcker inte för att jag ska ringa in krysset. Jag stannar vid ettan.",
+    "signs": [
+     0
+    ],
+    "note": "Ganska säkert",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The False 9",
+      "title": "Ipswich Town News Today (30 November): Villa 2-2 Draw",
+      "url": "https://thefalse9.com/2026/11/ipswich-news-today-30-november-2026.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Sky Sports",
+      "title": "Ipswich 2-2 Aston Villa: Leif Davis grabs equaliser as Town show powers of recovery",
+      "url": "https://www.skysports.com/football/news/13613218/ipswich-2-2-aston-villa-leif-davis-grabs-equaliser-as-town-show-powers-of-recovery",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T16:53:44.669Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Alla ser Leeds med tre raka segrar och bara nio insläppta mål på tolv matcher, och alla tycker att saken är klar. Lugn nu. Chanserna som Leeds har släppt till säger att de borde ha släppt in fler, och sådan tur tar slut förr eller senare. Jag har sett större skrällar än den här.",
+     "Ipswich har inte hållit nollan på 31 matcher, så de kommer att släppa in ett mål. Men inget annat lag i ligan har tagit så många poäng från underläge, nio stycken, och mot Aston Villa kom de ikapp två gånger. Ett lag som vet att det kommer tillbaka blir inte nervöst av ett baklängesmål. Leeds kommer att tro att matchen är vunnen när de leder, och då vänder Ipswich på den. Jag ringar in tvåan och bara tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-11-30T16:53:44.669Z",
+    "uppdrag": {
+     "fraser": [
+      "Lugn nu",
+      "Nej nej nej"
+     ],
+     "krydda": "Ikke noget at tale om, som man säger i Aalborg.",
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 2,
+      "favorit": 0,
+      "lag": "Ipswich Town",
+      "mot": "Leeds United",
+      "odds": 6,
+      "favoritOdds": 1.5,
+      "rad": "Jag har sett större skrällar än den här."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T16:53:55.141Z",
     "attempts": 1
    },
    "model": "claude-opus-5-5",
