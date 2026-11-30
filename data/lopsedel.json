@@ -15,29 +15,33 @@
   "401880113",
   "401880748"
  ],
- "skriven": "2026-11-30T17:56:47.519Z",
+ "skriven": "2026-11-30T22:44:41.220Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-11-30T17:52:26.023Z",
+ "underlag": "2026-11-30T20:19:45.549Z",
  "rubrik": {
   "id": "401879210",
   "kick": "MANCHESTER UNITED",
   "rad": [
    [
-    "UNITED-FAN",
-    0
-   ],
-   [
-    "HOPPAS PÅ",
-    0
-   ],
-   [
     "NEDFLYTTNING",
+    0
+   ],
+   [
+    "VÄRD PRISET",
     1
+   ],
+   [
+    "OM ÄGARNA",
+    0
+   ],
+   [
+    "STICKER",
+    0
    ]
   ],
-  "under": "”Kanske är det bästa som kan hända”, om det får Glazers och Ineos att sticka. Supporter på NOT606",
-  "plus": "IPSWICH UTAN NOLLA I 31 RAKA",
+  "under": "Supportrar på NOT606 om Ratcliffe och Glazer. Pochettino har förlorat båda matcherna med 0–4",
+  "plus": "IPSWICH: 31 RAKA UTAN NOLLA",
   "plusId": "401879211"
  }
 }
