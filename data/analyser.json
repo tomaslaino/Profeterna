@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T16:50:00.256Z",
+ "uppdaterad": "2026-11-30T16:51:20.723Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2643,6 +2643,84 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 2
+  },
+  {
+   "id": "401879210",
+   "match": "Manchester United – Coventry City",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T16:50:59.798Z",
+   "text": "Pochettinos första vecka har inte gått som tänkt\n\nMauricio Pochettino har haft hand om Manchester United i drygt en vecka och har redan hunnit förlora två ligamatcher med 0–4. Nu kommer Coventry till Old Trafford, och Uniteds försvar blir utan Harry Maguire, som är avstängd.\n\nSiffrorna säger det mesta. När NBC Sports [1] skrev om förlusten mot Brentford hade Pochettino varit i klubben i nio dagar och tre matcher, och två av dem slutade 0–4. Han lät lugn efteråt: ”Det ser inte bra ut när man förlorar med 4–0” och ”det är bara en tidsfråga innan vi blir bättre” [1]. Under de första tjugo minuterna sköt United sju gånger mot Brentfords två och hade nio bollkontakter i motståndarnas straffområde mot två [1]. Sedan kom första målet, och laget föll ihop. Youri Tielemans sammanfattade det med orden ”vi fortsätter släppa in mål” [1]. Det ser du redan på uppvärmningen om ett lag tror på sig själva, och det här laget har inte hållit nollan en enda gång på tolv ligamatcher.\n\nMed Maguire avstängd får Pochettino bygga om sitt mittförsvar till en match som han egentligen inte har råd att tappa. United ligger nittonde i tabellen och har fyra poäng mindre än Coventry. Coventry kommer själva från en 0–3-förlust mot Leeds och ligger tre poäng ovanför nedflyttningsstrecket [2]. På bortaplan har de bara vunnit en av sex matcher. Lagen möttes senast i FA-cupens semifinal 2024 och då slutade det 3–3. Det var den sortens match där ingen visste var bakre linjen skulle stå. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nTipset: 1X (skakig hemmaetta)\n\nPrognosen ger United ungefär sextio procent, och det bygger mest på att Coventry släpper in mycket på bortaplan. Det håller jag med om. Men prognosen vet inte att United har släppt in fyra mål i två raka matcher under en tränare som har varit på plats i nio dagar [1], och inte heller att Maguire är borta. United skapar mycket i början av matcherna men faller ihop när de släpper in ett mål [1]. Tre dagar senare väntar dessutom Champions League. Bollen har aldrig läst en tabell. Jag ringar in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Pochettinos första vecka har inte gått som tänkt",
+   "lead": "Mauricio Pochettino har haft hand om Manchester United i drygt en vecka och har redan hunnit förlora två ligamatcher med 0–4. Nu kommer Coventry till Old Trafford, och Uniteds försvar blir utan Harry Maguire, som är avstängd.",
+   "paragraphs": [
+    "Siffrorna säger det mesta. När NBC Sports [1] skrev om förlusten mot Brentford hade Pochettino varit i klubben i nio dagar och tre matcher, och två av dem slutade 0–4. Han lät lugn efteråt: ”Det ser inte bra ut när man förlorar med 4–0” och ”det är bara en tidsfråga innan vi blir bättre” [1]. Under de första tjugo minuterna sköt United sju gånger mot Brentfords två och hade nio bollkontakter i motståndarnas straffområde mot två [1]. Sedan kom första målet, och laget föll ihop. Youri Tielemans sammanfattade det med orden ”vi fortsätter släppa in mål” [1]. Det ser du redan på uppvärmningen om ett lag tror på sig själva, och det här laget har inte hållit nollan en enda gång på tolv ligamatcher.",
+    "Med Maguire avstängd får Pochettino bygga om sitt mittförsvar till en match som han egentligen inte har råd att tappa. United ligger nittonde i tabellen och har fyra poäng mindre än Coventry. Coventry kommer själva från en 0–3-förlust mot Leeds och ligger tre poäng ovanför nedflyttningsstrecket [2]. På bortaplan har de bara vunnit en av sex matcher. Lagen möttes senast i FA-cupens semifinal 2024 och då slutade det 3–3. Det var den sortens match där ingen visste var bakre linjen skulle stå. Så gjorde vi i Tjäderfors, och där regnade det in."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "NBC Sports",
+     "title": "Mauricio Pochettino quotes: What did Man United boss say in interview, press conference after Brentford loss?",
+     "url": "https://www.nbcsports.com/soccer/news/mauricio-pochettino-reaction-what-did-man-united-boss-say-after-first-home-defeat-to-brentford",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The Coventry Observer",
+     "title": "FOOTBALL - Frank Lampard calls for Coventry City to show resilience after Leeds United defeat",
+     "url": "https://coventryobserver.co.uk/sport/football-frank-lampard-calls-for-coventry-city-to-show-resilience-after-leeds-united-defeat/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger United ungefär sextio procent, och det bygger mest på att Coventry släpper in mycket på bortaplan. Det håller jag med om. Men prognosen vet inte att United har släppt in fyra mål i två raka matcher under en tränare som har varit på plats i nio dagar [1], och inte heller att Maguire är borta. United skapar mycket i början av matcherna men faller ihop när de släpper in ett mål [1]. Tre dagar senare väntar dessutom Champions League. Bollen har aldrig läst en tabell. Jag ringar in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "skakig hemmaetta",
+    "sources": [
+     {
+      "n": 1,
+      "source": "NBC Sports",
+      "title": "Mauricio Pochettino quotes: What did Man United boss say in interview, press conference after Brentford loss?",
+      "url": "https://www.nbcsports.com/soccer/news/mauricio-pochettino-reaction-what-did-man-united-boss-say-after-first-home-defeat-to-brentford",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T16:50:59.798Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Pochettino har haft Manchester United i drygt en vecka och har redan hunnit förlora två ligamatcher med 0–4. Nu är Maguire avstängd, och det här laget har inte hållit nollan på tolv ligamatcher. Coventry kommer att göra mål, det är lugnt.",
+     "Men United börjar matcherna bra. Mot Brentford sköt de sju gånger mot två under de första tjugo minuterna, och det föll ihop först när första målet kom. Coventry har vunnit en av sex matcher på bortaplan och kommer från 0–3 mot Leeds. Ett lag som släpper in så mycket borta klarar inte den första stöten på Old Trafford. United gör två mål tidigt, släpper in, skakar en stund och gör sedan ett till. Orsak och verkan. Jag ringar in ettan."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–2",
+    "tips": "2026-11-30T16:50:59.798Z",
+    "uppdrag": {
+     "fraser": [
+      "Det är lugnt",
+      "Orsak och verkan"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T16:51:10.984Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
   },
   {
    "id": "401879214",
