@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T18:24:50.261Z",
+ "uppdaterad": "2026-11-30T18:40:56.941Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -727,14 +727,21 @@
     "Crystal Palace"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:48:07.641Z",
-   "rubrik": "Guessand-notan svider inför resan till Villa Park",
+   "skriven": "2026-11-30T18:29:57.799Z",
+   "rubrik": "Villas största fara: att ta ledningen",
    "ingress": null,
-   "summering": "Villa rullar bollen i sidled och blir nervöst så fort laget leder. Hos Palace står ordföranden under läktarens eld, två anfallare vill bort och affären med just Villa skaver.",
+   "summering": "Villa blir skörast när laget leder och har ändå inte slagit någon under sig. Palace slits mellan en såpa om anfallare som vill bort och en ilska som riktas mot ordföranden.",
    "delar": [
     {
      "lag": "Aston Villa",
      "kallor": [
+      {
+       "podd": "My Old Man Said — An Aston Villa Podcast",
+       "avsnitt": "Ipswich Town 2-2 Aston Villa: Eight Unbeaten, Seven Without a Win",
+       "datum": "2026-11-29",
+       "adress": "https://shows.acast.com/myoldmansaid/episodes/ipswich-2-2-aston-villa-eight-unbeaten-seven-without-win",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Villa",
        "avsnitt": "Ipswich Town v Aston Villa Saturday 28th November 17.30 hrs K.O · Other Clubs News Discussion Thread · The Alejandro Garnacho Thread",
@@ -745,24 +752,46 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "elva",
        "punkter": [
         {
-         "t": "Supportrarna har gett upp om Tammy Abraham. De menar att han inte hör hemma i Villa och tvivlar på att han ens håller Premier League-klass.",
+         "t": "Taylor Harwood-Bellis som högerback ses som en svaghet som motståndarna utnyttjar så fort de upptäcker den, som United och Ipswich gjorde. Värdarna är oense om lösningen: en vill flytta João Gomes dit, en annan tycker att Matty Cash borde ha startat.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "My Old Man Said — An Aston Villa Podcast"
          ],
          "datum": [
           "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Enligt värdarna har mönstret i åtta veckor varit att Villa tappar efter paus. Laget går ut och försöker kontrollera matchen med långsamma passningar i backlinjen och förlorar sitt fartfyllda spel. Alla skott över 0,12 i förväntade mål mot Ipswich kom i första halvlek.",
+         "s": "h",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Villa klarar inte att hålla ledningar. Mot Ipswich kvitterade motståndarna två minuter efter Villas mål, och supportrarna drar en linje från de sena insläppta målen mot Spurs till Old Trafford. Laget kan fortfarande inte stänga en match.",
+         "s": "o",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "I den smala 4-2-2-2:an saknar mittfältet ork att täcka bakåt, och det finns ingen som slår passningen genom lagdelarna till de snabba forwardsen. Laget rullar bollen i sidled i stället.",
          "s": "o",
@@ -775,26 +804,15 @@
          "typ": "forum"
         },
         {
-         "t": "Enligt supportrarna har Villa ett mönster: när laget tar ledningen blir det sårbart och slarvigt, som förr i tiden. När det står oavgjort försvarar det sig däremot bra.",
+         "t": "Värdarna menar att motståndarna har genomskådat Emerys kontrollfotboll. När Villa tar ledningen vet de att laget backar och slutar jaga fler mål, och då går de själva till anfall.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "My Old Man Said — An Aston Villa Podcast"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter menar att Villa lever på tempoväxlingar och att John McGinn är så viktig för att han vet var passningen ska gå innan han får bollen.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -802,35 +820,62 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna tror att Emerys detaljstyrning inte passar alla. Han lyckades med Lindelöf men tog fel på Garnacho, Guessand och andra som inte har klarat det och fått gå.",
+         "t": "Supportrarna ser inte åtta obesegrade ligamatcher som en styrka. Kryssen gör att laget sakta sjunker i tabellen, som en ballong med ett litet hål, och de varnar för att Villa kan hamna nere i botten trots en lång obesegrad svit.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "My Old Man Said — An Aston Villa Podcast"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Förr trodde supportrarna alltid att Villa skulle få en chans till i slutet av en match. Med det här laget tror de inte längre att det kommer något avgörande slag de sista tio–femton minuterna.",
+         "s": "o",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Villa har ännu inte slagit något lag under sig i tabellen och har Palace och Coventry kvar att möta. Supportrarna ser det som ett problem som växer för varje sådan match som inte vinns.",
+         "s": "h",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Vital Villa ser man ett lag som rullar bollen i sidled. I den smala 4-2-2-2:an finns ingen som slår passningen genom lagdelarna till de snabba anfallarna, och mittfältet orkar inte täcka bakåt.",
-      "Supportrarna har också sett ett mönster. När det står oavgjort försvarar sig Villa bra, men så fort laget gör mål blir det sårbart och slarvigt.",
-      "Evann Guessand nämns som ett exempel på att Unai Emerys detaljstyrning inte passar alla. Han klarade det inte och fick gå, nu till lördagens motståndare."
+      "För motståndarna har ett Villamål blivit en signal att gå till anfall.",
+      "I podden My Old Man Said menar man att lagen har genomskådat Emery: leder Villa så backar laget och jagar aldrig matchens andra mål. På Vital Villa känner man igen mönstret från förr, med ett lag som försvarar sig bra vid oavgjort men blir slarvigt så fort det leder.",
+      "Den obesegrade sviten tröstar ingen, för kryssen får laget att sakta sjunka ”som en ballong med ett litet hål”. Villa har inte heller slagit något lag under sig, och Palace är ett av de få som är kvar."
      ],
      "citat": {
-      "sagt": "Vi är som Villa förr i tiden just nu: vi gör ett mål och blir sedan extra sårbara och felbenägna.",
-      "vem": "Pangloss",
-      "podd": "Vital Villa",
-      "typ": "forum",
-      "datum": "2026-11-30"
+      "sagt": "När det var tio–femton minuter kvar trodde jag inte att vi skulle kasta all försiktighet överbord.",
+      "vem": null,
+      "podd": "My Old Man Said — An Aston Villa Podcast",
+      "typ": "podd",
+      "datum": "2026-11-29"
      },
      "namn": [
-      "Evann Guessand",
-      "Unai Emery"
-     ]
+      "Emery"
+     ],
+     "paSpel": "Chansen att äntligen slå ett lag under sig, innan listan krymper ytterligare."
     },
     {
      "lag": "Crystal Palace",
@@ -965,9 +1010,9 @@
       }
      ],
      "text": [
-      "På Holmesdale Online kallar man det en såpa. Enligt en supporter vill Jean-Philippe Mateta och Ismaïla Sarr bort och säger att de är skadade, eftersom Steve Parish försöker behålla dem.",
-      "Parish fick själv ta emot en rejäl omgång svordomar från huvudläktaren, även om flera supportrar tycker att personangreppen går för långt.",
-      "Inför lördagen svider Guessand-affären. En del menar att Palace måste köpa honom från Villa för 28 miljoner pund oavsett division, andra att det bara är en option."
+      "På Holmesdale Online pratar man mindre om formen än om en såpa: enligt en supporter vill Jean-Philippe Mateta och Ismaïla Sarr bort och säger sig vara skadade när Steve Parish vägrar släppa dem.",
+      "Parish fick ta emot svordomar från huvudläktaren, även om flera undrar vem som annars skulle ta över.",
+      "Mot Villa svider också Evann Guessand. Vissa menar att Palace måste köpa honom för 28 miljoner pund oavsett division, medan andra hävdar att det bara är en option."
      ],
      "citat": {
       "sagt": "En av mina favoritspelare, Richards, får totala sammanbrott när det är hans uppgift att spela bollen framåt. Han sänker tempot i hela laget.",
@@ -979,9 +1024,10 @@
      "namn": [
       "Jean-Philippe Mateta",
       "Ismaïla Sarr",
-      "Steve Parish"
+      "Steve Parish",
+      "Evann Guessand"
      ],
-     "paSpel": "Thomas Franks första ligaseger, mot klubben bakom Guessand-affären."
+     "paSpel": "Ett möte med klubben bakom Guessand-affären, som fortfarande svider på läktaren."
     }
    ]
   },
