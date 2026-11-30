@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T18:48:24.275Z",
+ "uppdaterad": "2026-11-30T19:07:48.479Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1373,14 +1373,21 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-05T17:30:00.000Z",
-   "skriven": "2026-11-30T17:49:13.840Z",
-   "rubrik": "Forest oroar sig för ett lag utan dragningskraft",
+   "skriven": "2026-11-30T19:07:48.479Z",
+   "rubrik": "Brighton väcker för lite känslor på City Ground",
    "ingress": null,
-   "summering": "Forest tvivlar på att glöden från Chelsea-matchen räcker mot ett mindre laddat motstånd. Brightons press hänger på Ayari, Gross ser sliten ut och på läktaren har tvivlet redan börjat gnaga.",
+   "summering": "Forest fruktar en ljum stämning och ännu ett bakslag efter Chelsea. Brighton hänger på Ayaris press och en sliten Gross, och anfallet saknar fortfarande en självklar centertopp.",
    "delar": [
     {
      "lag": "Nottingham Forest",
      "kallor": [
+      {
+       "podd": "Forest Focus",
+       "avsnitt": "Can Forest shift the narrative after Chelsea win and end relegation battle talk?",
+       "datum": "2026-11-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/forest-focus/id1718916536?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Forest Forum",
        "avsnitt": "Official Premier League Matchday Thread #13 - Hull City v Nottingham Forest, 02/12/26, KO 19:30 GMT · January Transfer Window 2027 · Official Matchday Thread #12 - Nottingham Forest vs Chelsea, 27/11/26, KO 20:00 GMT",
@@ -1405,18 +1412,18 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "elva",
        "punkter": [
         {
-         "t": "Tränaren Oliver Glasner sa inför onsdagens match mot Hull att Nicolás Domínguez (baksida lår) och Nicolò Savona (knä) fortfarande inte kan spela. Savona har dock börjat träna med laget igen.",
-         "s": "b",
+         "t": "Supportrarna hade länge velat se Igor Jesus i stället för Dan Ndoye, som inte har levererat. Med Jesus på planen spelade anfallstrion tätare ihop och Liam Delap fick hjälp att hålla i bollen.",
+         "s": "o",
          "podd": [
-          "Nottingham Post"
+          "Forest Focus"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -1424,37 +1431,48 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Supportrarna tycker att spelet i stort håller hög klass. Men laget släpper in för lätta mål och slarvar bort bollen, och de menar att det håller Forest kvar i nedre halvan.",
+         "t": "Franz Carr ser Xaver Schlager som en av lagets viktigaste spelare, högre än Sangaré och Yates. Mycket av det han gör syns inte, men James McAtee växer bredvid honom.",
          "s": "o",
          "podd": [
-          "Forest Forum"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna tycker att Matz Sels är för passiv och sällan vågar gå ut ur straffområdet, och att det blir ett problem mot lag som slår långa bollar.",
-         "s": "o",
-         "podd": [
-          "Forest Forum"
+          "Forest Focus"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna vill helst se rejäla förstärkningar på Dan Ndoyes och Chris Woods platser. En påpekar att Ndoye bara har två assist på femtio matcher för Forest.",
+         "t": "James McAtee gör numera allt det slitiga, men avsluten saknas. Emily Williamson tycker att han nästan passar bollen till målvakten i lägen där han borde dra till. Franz Carr menar att han är för mycket perfektionist.",
          "s": "o",
          "podd": [
-          "Forest Forum"
+          "Forest Focus"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Inhopparna gör ingen skillnad. Chris Wood är för orörlig för Oliver Glasners löpintensiva spel, och Franz Carr tycker att laget behöver en anfallare till som orkar springa.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Fasta situationer är urusla. En hörna går rakt tillbaka ut, och vid frisparkar kan man gå och koka te. Värdarna vill att någon annan slår dem, till exempel Daniel Muñoz eller Neco Williams.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1462,37 +1480,26 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna ser ett mönster: Forest höjer sig mot de stora lagen men tappar mot dem man borde slå. Därför går det inte att veta vilket lag som dyker upp.",
+         "t": "Emily Williamson menar att Forest av tradition spelar bättre mot storlagen, eftersom laget då kan kontra med lite boll. Mot lag som Ipswich och Coventry kommer det inte igenom.",
          "s": "o",
          "podd": [
-          "Forest Forum"
+          "Forest Focus"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En supporter med femtio år på läktaren varnar för euforin efter Chelsea. Efter segrarna mot Villa och Manchester City kom bakslagen direkt, och laget har aldrig lyckats bygga upp något momentum.",
+         "t": "Dan Ndoye buades när han kom in och är läktarens nya syndabock. Värdarna tycker att det är orättvist: inte en enda inhoppare gjorde något, och Chris Wood var snarast sämre.",
          "s": "o",
          "podd": [
-          "Vital Forest"
+          "Forest Focus"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att prestationerna hör hemma i övre halvan, inte i den nedre. Laget har gått från att springa minst i ligan till att ligga i mitten, och de ser det som ett tecken på att Glasner får ut mer av truppen.",
-         "s": "o",
-         "podd": [
-          "Vital Forest"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -1514,18 +1521,22 @@
       }
      ],
      "text": [
-      "På Vital Forest är man mer orolig för Brighton än man var för Chelsea. Kan laget och City Ground skruva upp samma intensitet mot ett motstånd som inte väcker samma känslor? ”Knappast”, svarar man där, och nöjer sig gärna med oavgjort.",
-      "En supporter med femtio år på läktaren påminner om att segrarna mot Villa och Manchester City följdes av bakslag direkt, och att laget aldrig fick upp farten.",
-      "På Forest Forum har man slutat förutsäga något alls: laget slår dem man inte ska slå och tappar mot dem man borde slå."
+      "På Vital Forest tror man att Brighton blir svårare än Chelsea, eftersom ingen kan skruva upp City Ground till samma intensitet mot ett lag som väcker mindre känslor. Många skulle nöja sig med en poäng.",
+      "En supporter med femtio år på läktaren påminner om att segrarna mot Villa och Manchester City direkt följdes av bakslag.",
+      "Läktaren har dessutom en ny syndabock i Dan Ndoye, som buades när han byttes in. I podden Forest Focus kallar man det orättvist: ingen inhoppare gjorde något, och Chris Wood var snarast sämre."
      ],
      "citat": {
-      "sagt": "Vi vet att vi utifrån prestationerna borde ligga i övre halvan. Inte i den nedre.",
-      "vem": "Thewolf/jimmygordon",
-      "podd": "Vital Forest",
-      "typ": "forum",
-      "datum": "2026-11-28"
+      "sagt": "Det måste alltid finnas någon som man inte gillar. Oftast är det Ryan Yates, och just nu är det Dan Ndoye.",
+      "vem": null,
+      "podd": "Forest Focus",
+      "typ": "podd",
+      "datum": "2026-11-30"
      },
-     "paSpel": "Att för en gångs skull följa upp en skalp, och inte falla platt igen."
+     "namn": [
+      "Dan Ndoye",
+      "Chris Wood"
+     ],
+     "paSpel": "Att euforin efter Chelsea inte följs av bakslag; oavgjort duger för många."
     },
     {
      "lag": "Brighton & Hove Albion",
@@ -1663,9 +1674,9 @@
       }
      ],
      "text": [
-      "Den höga pressen står och faller med Yasin Ayari, skriver WeAreBrighton.com. När han hade en dålig dag mot Newcastle tappade hela laget intensiteten.",
-      "Samma sajt tycker att Pascal Gross ser slutkörd ut, 35 år gammal och med start i varenda match. Bakom dem är mittlåset tunt.",
-      "På North Stand Chat grälar man om hur mycket en svag insats ska få väga. En supporter kallar det vansinne att låta den ”punktera tre och en halv månad av storspel”, medan andra redan har sänkt drömmarna till topp tio."
+      "Brightons höga press står och faller med Yasin Ayari, skriver WeAreBrighton.com. Mot Newcastle hade han en dålig dag, och pressen blev aldrig sig lik.",
+      "Samma sajt tycker att Pascal Gross ser slutkörd ut efter att ha startat varenda match den här säsongen.",
+      "På North Stand Chat bråkar man om Georginio Rutter, som har ersatt Charalambos Kostoulas som centertopp utan att laget har gjort mål. En supporter menar att hans uppspelsspel låg bakom flera av de bästa chanserna. En annan tycker att det är ”vansinne” att låta en enda svag insats punktera en lysande höst."
      ],
      "citat": {
       "sagt": "Att vi slarvar bort det precis när äran är inom räckhåll, det är ju vår grej.",
@@ -1676,8 +1687,11 @@
      },
      "namn": [
       "Yasin Ayari",
-      "Pascal Gross"
-     ]
+      "Pascal Gross",
+      "Georginio Rutter",
+      "Charalambos Kostoulas"
+     ],
+     "paSpel": "Att visa att en svag insats inte punkterar en lysande höst."
     }
    ]
   },
