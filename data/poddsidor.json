@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T23:40:49.789Z",
+ "uppdaterad": "2026-11-30T23:56:43.027Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,10 +103,10 @@
     "Manchester City"
    ],
    "avspark": "2026-12-05T20:00:00.000Z",
-   "skriven": "2026-11-30T23:34:10.237Z",
-   "rubrik": "Fyra mål, och ändå vill Andrews släppa handbromsen",
+   "skriven": "2026-11-30T23:56:43.027Z",
+   "rubrik": "City spelar mot domarna – och mot sin egen målvakt",
    "ingress": null,
-   "summering": "Brentford kommer med fart men en tränare som vill ha mer, och har Arsenal i benen. City har fått tillbaka självförtroendet men har en målvakt i blåsväder och en missnöjd Cherki.",
+   "summering": "Brentford trivs med Wilson på topp men erkänner att turen har spelat med. City pendlar mellan ny tro på titeln, misstro mot målvakten och ett tyst bråk om Cherki.",
    "delar": [
     {
      "lag": "Brentford",
@@ -116,6 +116,13 @@
        "avsnitt": "AFTV Chat To Beesotted: Gunners Nervous Ahead Of Bees Clash | Brentford v Arsenal Preview Podcast Part 1",
        "datum": "2026-11-30",
        "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/aftv-chat-to-beesotted-gunners-nervous-ahead-of-bees-clash-b",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "Manchester United 0 Brentford 4 - Post-Match Podcast From The Stands",
+       "datum": "2026-11-28",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/manchester-united-0-brentford-4-post-match-podcast-from-the",
        "typ": "podd"
       },
       {
@@ -154,61 +161,23 @@
           "2026-11-28"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Yehor Yarmoliuk var skadad mot United. Mamadou Sangare tog hans plats på mittfältet bredvid Janelt och Damsgaard och skötte sig som om han spelat där hela säsongen.",
-         "s": "b",
-         "podd": [
-          "Beesotted"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Igor Thiago har varit avstängd, och Callum Wilson har ersatt honom på topp. Wilson gjorde två mål mot Manchester United, men det framgår inte om avstängningen fortsätter.",
-         "s": "b",
-         "podd": [
-          "The Brentford Way"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Yehor Yarmoliuk var inte med i truppen mot Manchester United efter en smäll, och Mamadou Sangare startade i hans ställe. Tränaren Keith Andrews säger att man trodde att han skulle hinna bli klar men att det inte räckte.",
-         "s": "b",
-         "podd": [
-          "Brentford FC"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Igor Thiago är avstängd, och Callum Wilson har tagit hans plats på topp. Wilson gjorde två mål mot United och har nu 97 Premier League-mål. Tränaren Keith Andrews säger att han litar fullt på honom. Det framgår inte om avstängningen gäller även mot City.",
-         "s": "b",
-         "podd": [
-          "Beesotted"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "media"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna tycker att laget ser bättre ut med Callum Wilson på topp. Med Igor Thiago blev spelet statiskt och för mycket långbollar, medan Wilson håller upp bollen, tar in lagkamraterna och gör löpningar som Damsgaard trivs med. Thiago anses behöva vila och mer träning.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Enligt Brentfordvärden skjuter laget nästan aldrig utifrån. Målen kommer från lägen inne i straffområdet och i målområdet, som laget skapar många av.",
          "s": "h",
@@ -232,13 +201,56 @@
          "typ": "podd"
         },
         {
-         "t": "Arsenalsupportern ser Brentford som ett lag utan stjärnor där alla jobbar för varandra. Laget spelar fritt och självsäkert och gör mål över sitt xG, så det kan skapa mål ur ingenting.",
+         "t": "Efter landslagsuppehållet i oktober tyckte supportrarna inte att laget gjorde sig rättvisa, och spelet var slarvigt. Deras bild är att laget kan gneta till sig resultat när det inte flyter, och att det verkligen brinner när det väl stämmer.",
          "s": "o",
          "podd": [
           "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En del supportrar har kallat fotbollen tråkig och ifrågasatt Keith Andrews. Värdarna tar honom i försvar: han hade aldrig tränat ett lag när han ersatte Thomas Frank, och misstag hör till när något ska byggas upp.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "En supporter menar att laget bara har förlorat ligamatcher när det fått ett rött kort, två gånger, och kallar det ett starkt och motståndskraftigt lag som straffar varje svaghet.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Inför en tuff följd med bland annat Manchester City hemma fruktade värdarna att laget skulle tappa sin fina tabellplacering om poängen uteblev. Det är just den perioden laget nu är inne i.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
          ],
          "typ": "podd"
         }
@@ -246,9 +258,9 @@
       }
      ],
      "text": [
-      "Keith Andrews var inte nöjd efter storsegern mot United och undrade om laget kunde ”släppa handbromsen lite mer”.",
-      "Beesotted påpekar att siffrorna smickrar: United träffade ribban och fick flera bollar rensade på mållinjen, medan Kelleher fick göra starka räddningar.",
-      "Med Igor Thiago avstängd har Callum Wilson tagit platsen på topp, och Mikkel Damsgaard verkar trivas med hans djupledslöpningar framför sig. Wilson fick dock en smäll mot United, och tränaren vill se hur han mår de närmaste dagarna."
+      "I podden Beesotted är man överens om att laget ser bättre ut med Callum Wilson på topp än med Igor Thiago.",
+      "Med Thiago blev spelet ”lite statiskt” med för många långbollar. Wilson håller i stället upp bollen och gör de löpningar som Mikkel Damsgaard trivs med. Därför oroar smällen han fick mot United, och Keith Andrews får se hur han mår.",
+      "Samtidigt är man ärlig om turen. Mot Sunderland och Bournemouth kom laget undan, och de insatta påpekar att även storsegern mot United smickrar laget: United träffade ribban och fick bollar räddade på mållinjen."
      ],
      "citat": {
       "sagt": "Vi är bokstavligen ett lag som lever på lägen inne i straffområdet, till och med i målområdet. Det är det vi gör.",
@@ -258,13 +270,14 @@
       "datum": "2026-11-30"
      },
      "namn": [
-      "Keith Andrews",
-      "Kelleher",
-      "Igor Thiago",
       "Callum Wilson",
-      "Mikkel Damsgaard"
+      "Igor Thiago",
+      "Thiago",
+      "Wilson",
+      "Mikkel Damsgaard",
+      "Keith Andrews"
      ],
-     "paSpel": "Den tredje tunga matchen på en vecka, tre dagar efter Arsenal hemma."
+     "paSpel": "Att inte glida bort från finrummet, bara tre dagar efter Arsenal."
     },
     {
      "lag": "Manchester City",
@@ -399,16 +412,16 @@
       }
      ],
      "text": [
-      "I The City Ramble ses Donnarummas misstag inte längre som enstaka utan som ett mönster som kostar poäng, och man tycker att klubben sålde fel målvakt när James Trafford fick gå till Leeds.",
-      "Rayan Cherki var enligt uppgifter inte med i truppen mot Arsenal sedan han blivit missnöjd med att Enzo Maresca petat honom. På forumet Vital City Chat kallas han en lyxspelare som mest gör avtryck ”mot trötta motståndare”.",
-      "Ändå har tron återvänt: huvudena sjönk inte vid kvitteringarna mot Arsenal."
+      "I The City Ramble ses Donnarummas misstag inte längre som olyckor utan som ett mönster som kostar poäng. Där menar man att klubben behöll fel målvakt och sålde James Trafford, som nu håller nollor i Leeds.",
+      "Kring Rayan Cherki går ryktet att han saknades mot Arsenal för att han var missnöjd med att Enzo Maresca hade petat honom. På forumet älskas hans magi nära straffområdet, men han kallas också en lyxspelare som mest syns mot trötta motståndare i slutet av matcherna.",
+      "Ljuspunkten var att inga huvuden sjönk när Arsenal kvitterade."
      ],
      "citat": {
-      "sagt": "Jag kanske måste ge mig och tro att det finns en konspiration mot City nu.",
-      "vem": null,
-      "podd": "The City Ramble",
-      "typ": "podd",
-      "datum": "2026-11-29"
+      "sagt": "Handsen vid straffen var helt patetisk. Rent fegt. Agendan lever och frodas, och spelarna vet om det.",
+      "vem": "Skoorb",
+      "podd": "Vital City Chat",
+      "typ": "forum",
+      "datum": "2026-11-30"
      },
      "namn": [
       "Donnarumma",
@@ -416,7 +429,7 @@
       "Rayan Cherki",
       "Enzo Maresca"
      ],
-     "paSpel": "Ett kvitto på att Arsenalmatchen inte var en engångsföreteelse, efter Leeds på onsdagen."
+     "paSpel": "Ett kvitto på att Arsenalmatchen var en vändning, med Leeds redan på onsdagen."
     }
    ]
   },
