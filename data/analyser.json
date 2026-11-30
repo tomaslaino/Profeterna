@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T16:54:02.105Z",
+ "uppdaterad": "2026-11-30T16:55:45.361Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2902,6 +2902,93 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T16:51:10.984Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401878747",
+   "match": "Nottingham Forest – Brighton & Hove Albion",
+   "avspark": "2026-12-05T17:30Z",
+   "writtenAt": "2026-11-30T16:55:26.850Z",
+   "text": "Brighton sköt tjugofem gånger och fick inget betalt\n\nNottingham Forest har slagit både Manchester City och Chelsea på City Ground den här hösten. Nu kommer Brighton, som är trea i tabellen men inte har gjort mål på två ligamatcher. Däremellan ska Brighton dessutom hinna med en bortamatch mot Bournemouth på onsdag.\n\nOliver Glasner är inte nöjd, och det är han som tränar laget. Forest slog Chelsea med 3–2 i fredags inför 30 851 åskådare. Igor Jesus gjorde mål efter fem minuter, och Morgan Gibbs-White gjorde de två andra, det första på straff. Ändå sa Glasner att ”12 points after 12 games is not enough”, enligt Sky Sports [1]. Jag förstår honom. Forest skapar mer än laget får betalt för, och sju mål har uteblivit mot vad chanserna brukar ge. Hemma på City Ground har de ändå bitit ifrån sig, först mot City och sedan mot Chelsea. Det ser du redan på uppvärmningen.\n\nBrighton har motsatt bekymmer. Laget har gjort 26 mål på tolv matcher, men de två senaste ligamatcherna har slutat 0–2 mot Hull och 0–1 mot Newcastle. Mot Newcastle sköt Brighton 25 gånger utan att få in bollen, och Newcastles målvakt Lukas Hornicek gjorde åtta räddningar, enligt The Football Faithful [2]. Matchens enda mål kom efter åtta minuter, när Harvey Barnes satte en straff som Luka Vuskovic hade orsakat. Fabian Hürzeler tror att ”the luck will come back” [2]. Tur är bra, men det där löser man med en hink bollar.\n\nDet som avgör blir nog benen. Brighton spelar mot Bournemouth på onsdag [2], och på skadelistan står bland andra Vuskovic, Wieffer, Dunk och O’Riley som tveksamma. Forest har haft en hel vecka på sig.\n\nTipset: 12 (Brighton knappt före)\n\nPrognosen ger Brighton bäst chans. Men den vet inget om att Brighton spelar borta mot Bournemouth tre dagar före den här matchen [1], och inte heller om alla tveksamma backar. Forest har vunnit två av de tre senaste matcherna på City Ground och skapar mer än resultaten visar [2]. Brighton skjuter mycket och borde snart få in bollen igen [1]. Båda lagen har skäl att gå framåt, så jag tror minst på oavgjort och ringar in ettan och tvåan.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Brighton sköt tjugofem gånger och fick inget betalt",
+   "lead": "Nottingham Forest har slagit både Manchester City och Chelsea på City Ground den här hösten. Nu kommer Brighton, som är trea i tabellen men inte har gjort mål på två ligamatcher. Däremellan ska Brighton dessutom hinna med en bortamatch mot Bournemouth på onsdag.",
+   "paragraphs": [
+    "Oliver Glasner är inte nöjd, och det är han som tränar laget. Forest slog Chelsea med 3–2 i fredags inför 30 851 åskådare. Igor Jesus gjorde mål efter fem minuter, och Morgan Gibbs-White gjorde de två andra, det första på straff. Ändå sa Glasner att ”12 points after 12 games is not enough”, enligt Sky Sports [1]. Jag förstår honom. Forest skapar mer än laget får betalt för, och sju mål har uteblivit mot vad chanserna brukar ge. Hemma på City Ground har de ändå bitit ifrån sig, först mot City och sedan mot Chelsea. Det ser du redan på uppvärmningen.",
+    "Brighton har motsatt bekymmer. Laget har gjort 26 mål på tolv matcher, men de två senaste ligamatcherna har slutat 0–2 mot Hull och 0–1 mot Newcastle. Mot Newcastle sköt Brighton 25 gånger utan att få in bollen, och Newcastles målvakt Lukas Hornicek gjorde åtta räddningar, enligt The Football Faithful [2]. Matchens enda mål kom efter åtta minuter, när Harvey Barnes satte en straff som Luka Vuskovic hade orsakat. Fabian Hürzeler tror att ”the luck will come back” [2]. Tur är bra, men det där löser man med en hink bollar.",
+    "Det som avgör blir nog benen. Brighton spelar mot Bournemouth på onsdag [2], och på skadelistan står bland andra Vuskovic, Wieffer, Dunk och O’Riley som tveksamma. Forest har haft en hel vecka på sig."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sky Sports",
+     "title": "Nottingham Forest 3-2 Chelsea: Morgan Gibbs-White brace heaps pressure on Xabi Alonso as Wesley Fofana is booed",
+     "url": "https://www.skysports.com/football/nottingham-forest-vs-chelsea/report/559562",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The Football Faithful",
+     "title": "Hurzeler backs Brighton to bounce back after second straight defeat",
+     "url": "https://thefootballfaithful.com/hurzeler-brighton-newcastle-defeat-reaction/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Brighton bäst chans. Men den vet inget om att Brighton spelar borta mot Bournemouth tre dagar före den här matchen [1], och inte heller om alla tveksamma backar. Forest har vunnit två av de tre senaste matcherna på City Ground och skapar mer än resultaten visar [2]. Brighton skjuter mycket och borde snart få in bollen igen [1]. Båda lagen har skäl att gå framåt, så jag tror minst på oavgjort och ringar in ettan och tvåan.",
+    "signs": [
+     0,
+     2
+    ],
+    "note": "Brighton knappt före",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Football Faithful",
+      "title": "Hurzeler backs Brighton to bounce back after second straight defeat",
+      "url": "https://thefootballfaithful.com/hurzeler-brighton-newcastle-defeat-reaction/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Sky Sports",
+      "title": "Nottingham Forest 3-2 Chelsea: Morgan Gibbs-White brace heaps pressure on Xabi Alonso as Wesley Fofana is booed",
+      "url": "https://www.skysports.com/football/nottingham-forest-vs-chelsea/report/559562",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T16:55:26.850Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Spelbolagen har Brighton som favorit, och det köper jag aldrig. Forest har slagit både City och Chelsea på City Ground i höst, och laget skapar mer än det får betalt för. Hemma vet de vad de ska göra, och det märks.",
+     "Brighton sköt 25 gånger mot Newcastle utan att göra mål och har inte gjort mål på två ligamatcher. Nu ska de dessutom spela borta mot Bournemouth några dagar före den här matchen, och bakåt står bland andra Dunk och Vuskovic som tveksamma. Ett trött lag med en halv backlinje som inte hittar målet ska inte vara favorit på City Ground.",
+     "Forest har haft en hel vecka på sig att ladda. Jag ringar in en etta och står för den."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–0",
+    "tips": "2026-11-30T16:55:26.850Z",
+    "uppdrag": {
+     "fraser": [
+      "Solklart",
+      "Det köper jag aldrig"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T16:55:38.023Z",
     "attempts": 1
    },
    "model": "claude-opus-5-5",
