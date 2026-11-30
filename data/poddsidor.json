@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T17:52:26.023Z",
+ "uppdaterad": "2026-11-30T18:12:07.050Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,14 +103,21 @@
     "Manchester City"
    ],
    "avspark": "2026-12-05T20:00:00.000Z",
-   "skriven": "2026-11-30T17:46:55.970Z",
-   "rubrik": "För Citysupportrarna heter motståndaren också VAR",
+   "skriven": "2026-11-30T18:06:50.204Z",
+   "rubrik": "Brentford lever i målområdet, City läcker vid bortre stolpen",
    "ingress": null,
-   "summering": "Brentford väntar på besked om Wilson, nödlösningen som blev anfallets ledare. I City handlar snacket mer om domare och överklagandet än om Cherkis försvarsarbete.",
+   "summering": "Brentford vill in i målområdet med ett anfall som haltar. City kommer med nyvunnen tro men med en målvakt och en bortre stolpe som supportrarna inte litar på.",
    "delar": [
     {
      "lag": "Brentford",
      "kallor": [
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "AFTV Chat To Beesotted: Gunners Nervous Ahead Of Bees Clash | Brentford v Arsenal Preview Podcast Part 1",
+       "datum": "2026-11-30",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/aftv-chat-to-beesotted-gunners-nervous-ahead-of-bees-clash-b",
+       "typ": "podd"
+      },
       {
        "podd": "The Brentford Way",
        "avsnitt": "Brentford beat Manchester United 4-0, again",
@@ -169,32 +176,96 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Tränaren Keith Andrews hyllar Callum Wilson, som gjorde två mål mot Manchester United. Han säger att Wilson ledde anfallet briljant, precis som mot Everton tidigare i veckan.",
-         "s": "b",
+         "t": "Enligt Brentfordvärden skjuter laget nästan aldrig utifrån. Målen kommer från lägen inne i straffområdet och i målområdet, som laget skapar många av.",
+         "s": "h",
          "podd": [
-          "Brentford FC"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "lokal"
+         "typ": "podd"
+        },
+        {
+         "t": "Värden ser mittfältet som lagets motor: Yarmoliuk, som kostade 1,5 miljoner pund, och Janelt, som kostade 500 000, styr mittfältet med Damsgaard framför sig. Han säger ”om Yarmoliuk är tillbaka”, vilket antyder att det är osäkert om han spelar.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Arsenalsupportern ser Brentford som ett lag utan stjärnor där alla jobbar för varandra. Laget spelar fritt och självsäkert och gör mål över sitt xG, så det kan skapa mål ur ingenting.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Igor Thiago har varit avstängd och har inte gjort mål på sistone. Enligt gästen är det Ouattara och Schade som har burit anfallet.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kevin Schade kan se lat ut för en del supportrar, men gästen ser en mångsidig kvalitetsspelare. Han driver en kampanj för att Arsenal ska värva honom i januari.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Callum Wilson skulle bara fylla luckan efter den avstängde Igor Thiago, men tränaren Keith Andrews tycker att han har lett anfallet ”briljant”, både mot Everton och mot Manchester United. Mot United blev det dessutom två mål.",
-      "Glädjen har en hake. Wilson fick en smäll tidigt i andra halvlek och byttes ut, och Andrews vill se hur han mår de närmaste dagarna. Hos The Brentford Way framgår det inte om Thiagos avstängning fortsätter, så det är oklart vem som leder anfallet på lördag."
+      "I podden Beesotted beskriver värden ett lag som nästan aldrig skjuter utifrån utan lever på lägen inne i straffområdet, ända in i målområdet.",
+      "Motorn är mittfältet, där Yarmoliuk och Janelt styr med Damsgaard framför sig. Men Yarmoliuk missade senaste matchen efter en smäll, och det är oklart om han är tillbaka.",
+      "På topp har Callum Wilson ersatt den avstängde Igor Thiago, och Keith Andrews tycker att han ledde anfallet briljant. Även Wilson fick dock en smäll och byttes ut. Poddens gäst, en Arsenalsupporter, menar att det är Ouattara som har burit anfallet."
      ],
+     "citat": {
+      "sagt": "När Brentford tror att de kan nå en viss nivå säljer de inte. De säger till spelaren: nej, vi säljer inte dig.",
+      "vem": "Billy",
+      "podd": "The Beesotted Brentford Pride of West London Podcast",
+      "typ": "podd",
+      "datum": "2026-11-30"
+     },
      "namn": [
+      "Yarmoliuk",
+      "Janelt",
+      "Damsgaard",
       "Callum Wilson",
       "Igor Thiago",
-      "Keith Andrews"
+      "Keith Andrews",
+      "Wilson",
+      "Ouattara"
      ]
     },
     {
      "lag": "Manchester City",
      "kallor": [
+      {
+       "podd": "The City Ramble",
+       "avsnitt": "Arsenal Review | City earn a point amid scandalous referee decisions",
+       "datum": "2026-11-29",
+       "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/arsenal-review-city-earn-a-point-amid-scandalous-referee-dec",
+       "typ": "podd"
+      },
       {
        "podd": "Vital City Chat",
        "avsnitt": "Manchester City v Leeds United - Premier League - Wednesday 2nd December 2026 - 19:30 GMT - Match Preview and MDT · Arsenal v Manchester City - Premier League - Sunday 29th November 2026 - 16:30 GMT- Match Preview & Match Day Thread · City News, Specubollox, Dressing Room and Tactics 26/27",
@@ -207,6 +278,61 @@
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna ser inte längre Donnarummas misstag som enstaka. De menar att felen har blivit ett mönster som kostar poäng och att klubben valde fel när den behöll honom och sålde James Trafford, som nu håller nollor i Leeds.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Det som gladde mest var mentaliteten. Under den senaste svackan, bland annat mot Napoli, har huvudena sjunkit när motståndarna kvitterat. Mot Arsenal kom City i stället tillbaka efter båda kvitteringarna.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna menar att City har gjort mål åt sig själva hela säsongen. Mönstret går igen vecka efter vecka: läckage på kanterna och bollar till bortre stolpen, där laget är dåligt på att försvara inlägg.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna gillar att Maresca höll fast vid mittfältsparet Anderson–Bouaddi i en stor match i stället för att gå tillbaka till Anderson–Fernández. De tycker att paret har börjat sätta sig, och Anderson har talat varmt om Bouaddi.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "En av värdarna tycker att bytena kostade segern. När Doku och Ndiaye togs av försvann utlöpet på kontringar och Haaland fick dra allt ensam. Foden ger kontroll men är ingen spelare som springer med bollen.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Rayan Cherki älskas för sin magi med bollen nära straffområdet. Supportrarna tycker ändå att han är en lyxspelare som inte hjälper till försvarsmässigt när laget är pressat och som mest gör avtryck mot trötta motståndare i slutet av matcherna.",
          "s": "o",
@@ -224,18 +350,18 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Efter 2–2 mot Arsenal är stämningen att domarna och VAR medvetet missgynnar City. Supportrarna menar att spelarna också vet om det, och att laget i år spelar mot både motståndarna och domarna.",
+         "t": "Värdarna är oense om bytena. En av dem tror att mycket av kritiken mot Maresca bara är svärmeri för Rayan Cherki, som inte var med i truppen, och att folk skyller på tränaren i stället för att diskutera spelarna sansat.",
          "s": "o",
          "podd": [
-          "Vital City Chat"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En supporter väntar sig att utslaget i klubbens överklagande snart kommer att användas för att vända bilden tillbaka till att City är de onda, efter att domsluten mot Arsenal fått även neutrala att reagera.",
+         "t": "Efter 2–2 mot Arsenal är stämningen att domarna och VAR medvetet missgynnar City. Supportrarna menar att spelarna också vet om det, och att laget i år spelar mot både motståndarna och domarna.",
          "s": "o",
          "podd": [
           "Vital City Chat"
@@ -249,20 +375,22 @@
       }
      ],
      "text": [
-      "På forumet Vital City Chat är man efter 2–2 mot Arsenal övertygad om att domarna och VAR medvetet missgynnar City. Laget spelar i år mot både motståndarna och domarna, och enligt en supporter är det så att ”agendan lever och frodas, och spelarna vet om det”.",
-      "En annan väntar sig redan att utslaget i klubbens överklagande ska vända bilden tillbaka till att City är de onda, nu när även neutrala har reagerat.",
-      "Rayan Cherki älskas för magin nära straffområdet, men många ser honom som en lyxspelare som inte hjälper till bakåt när laget är pressat."
+      "I podden The City Ramble ser man inte längre Donnarummas misstag som olyckshändelser. Man ser ett mönster som kostar poäng, och man undrar varför klubben sålde James Trafford, som nu håller nollor i Leeds.",
+      "Samma podd pekar ut en svaghet som har gått igen hela säsongen: läckage på kanterna och inlägg till bortre stolpen.",
+      "Ljuspunkten mot Arsenal var mentaliteten. Mot Napoli sjönk huvudena när motståndarna kvitterade, men nu kom laget tillbaka efter båda kvitteringarna, och supportrarna tror igen på titelstriden."
      ],
      "citat": {
-      "sagt": "Han måste kunna bidra både i försvaret och i anfallet hela matchen, inte bara de sista 20 minuterna mot trötta motståndare.",
+      "sagt": "Handsen vid straffen var helt patetisk. Rent fegt. Agendan lever och frodas, och spelarna vet om det.",
       "vem": "Skoorb",
       "podd": "Vital City Chat",
       "typ": "forum",
       "datum": "2026-11-30"
      },
      "namn": [
-      "Rayan Cherki"
-     ]
+      "Donnarumma",
+      "James Trafford"
+     ],
+     "paSpel": "Att visa att Arsenalmatchen var en vändning och inte ett undantag."
     }
    ]
   },
