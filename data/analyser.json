@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T17:00:32.899Z",
+ "uppdaterad": "2026-11-30T17:01:51.362Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -3084,6 +3084,106 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T16:51:10.984Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880118",
+   "match": "Norwich City – Wrexham",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T17:01:36.537Z",
+   "text": "Clement på läktaren, Wrexham fortfarande obesegrade i ligan\n\nNorwich kommer från en eftermiddag i Preston där domaren rörde bollen, ett mål dömdes bort och huvudtränaren blev utvisad. Wrexham kommer hem från fem raka ligamatcher utan förlust, och Callum Doyles frispark mot Portsmouth avgjorde den senaste. På lördag möts de på Carrow Road.\n\nNorwich hade allt utom tur på Deepdale i lördags. Enligt Sky Sports [1] gjorde Alfie Devine mål strax efter timmen, men domaren Tom Reeves dömde bort det efter en lång paus eftersom han själv hade rört bollen i uppspelet. Preston tog ledningen på straff i 74:e minuten och inhopparen Sam Field kvitterade i 86:e. Norwichs Ryan Garry räknade till 30 skott och två ribbträffar, och ett bråk i det egna tekniska området slutade med två röda kort, ett av dem för Philippe Clement [1]. Något om avstängning stod inte i rapporten. Jag har varit med om värre, och då hade vi ingen målvakt.\n\nWrexham har hittat ett sätt att vinna med uddamål. Mot Portsmouth räckte Callum Doyles mål i åttonde minuten, och Vavel [2] skriver att de ställde upp i 3-5-1-1 med Anthony Patterson i mål och Kieffer Moore ensam längst fram. Enligt Roundtable [3] var det femte ligamatchen i rad utan förlust. De har släppt in 21 mål på 18 matcher, och hållit nollan fem gånger, medan Norwich bara har gjort det två gånger.\n\nDe två mötena förra säsongen slutade båda med uddamålsseger för bortalaget: 3–2 till Wrexham på Carrow Road och 2–1 till Norwich i Wales. Ett fast lag på besök mot ett hemmalag som skjuter och skjuter, och då avgörs det ofta på en fast situation. Det ser du redan på uppvärmningen.\n\nTipset: 1X (etta före krysset)\n\nPrognosen ger Norwich ungefär varannan seger hemma, och spelbolaget tror ännu mer på dem. Det jag läst drar åt samma håll: 30 skott och två ribbträffar i Preston [1] tyder på ett lag som skapar mycket mer än det får betalt för. Men Wrexham har gått fem ligamatcher utan förlust [2], de vinner med uddamål och står kompakt med fem på mitten [3], och sju oavgjorda på arton matcher säger sitt. Det kan också bli så att Clement inte får stå vid sidlinjen. Jag ringar in etta och kryss och låter Wrexham vara.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Clement på läktaren, Wrexham fortfarande obesegrade i ligan",
+   "lead": "Norwich kommer från en eftermiddag i Preston där domaren rörde bollen, ett mål dömdes bort och huvudtränaren blev utvisad. Wrexham kommer hem från fem raka ligamatcher utan förlust, och Callum Doyles frispark mot Portsmouth avgjorde den senaste. På lördag möts de på Carrow Road.",
+   "paragraphs": [
+    "Norwich hade allt utom tur på Deepdale i lördags. Enligt Sky Sports [1] gjorde Alfie Devine mål strax efter timmen, men domaren Tom Reeves dömde bort det efter en lång paus eftersom han själv hade rört bollen i uppspelet. Preston tog ledningen på straff i 74:e minuten och inhopparen Sam Field kvitterade i 86:e. Norwichs Ryan Garry räknade till 30 skott och två ribbträffar, och ett bråk i det egna tekniska området slutade med två röda kort, ett av dem för Philippe Clement [1]. Något om avstängning stod inte i rapporten. Jag har varit med om värre, och då hade vi ingen målvakt.",
+    "Wrexham har hittat ett sätt att vinna med uddamål. Mot Portsmouth räckte Callum Doyles mål i åttonde minuten, och Vavel [2] skriver att de ställde upp i 3-5-1-1 med Anthony Patterson i mål och Kieffer Moore ensam längst fram. Enligt Roundtable [3] var det femte ligamatchen i rad utan förlust. De har släppt in 21 mål på 18 matcher, och hållit nollan fem gånger, medan Norwich bara har gjort det två gånger.",
+    "De två mötena förra säsongen slutade båda med uddamålsseger för bortalaget: 3–2 till Wrexham på Carrow Road och 2–1 till Norwich i Wales. Ett fast lag på besök mot ett hemmalag som skjuter och skjuter, och då avgörs det ofta på en fast situation. Det ser du redan på uppvärmningen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sky Sports",
+     "title": "Preston 1-1 Norwich: Sam Field rescues point for Canaries as Philippe Clement sent off in game with referee drama",
+     "url": "https://www.skysports.com/football/news/13616450/preston-1-1-norwich-sam-field-rescues-point-for-canaries-as-philippe-clement-sent-off-in-game-with-referee-drama",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "VAVEL USA",
+     "title": "Wrexham 1-0 Portsmouth, Callum Doyle's early strike seals EFL Championship win",
+     "url": "https://www.vavel.com/en-us/soccer/2026/11/28/1281117-wrexham-vs-portsmouth-live-latest-score-goals-and-efl-championship-updates.html",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Roundtable",
+     "title": "Wrexham 1–0 Portsmouth: Doyle Free-Kick Extends Unbeaten Run To Five",
+     "url": "https://roundtable.io/sports/soccer/efl/wrexham/match-day/wrexham-1-0-portsmouth-doyle-free-kick-extends-unbeaten-run-to-five",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Norwich ungefär varannan seger hemma, och spelbolaget tror ännu mer på dem. Det jag läst drar åt samma håll: 30 skott och två ribbträffar i Preston [1] tyder på ett lag som skapar mycket mer än det får betalt för. Men Wrexham har gått fem ligamatcher utan förlust [2], de vinner med uddamål och står kompakt med fem på mitten [3], och sju oavgjorda på arton matcher säger sitt. Det kan också bli så att Clement inte får stå vid sidlinjen. Jag ringar in etta och kryss och låter Wrexham vara.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "etta före krysset",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sky Sports",
+      "title": "Preston 1-1 Norwich: Sam Field rescues point for Canaries as Philippe Clement sent off in game with referee drama",
+      "url": "https://www.skysports.com/football/news/13616450/preston-1-1-norwich-sam-field-rescues-point-for-canaries-as-philippe-clement-sent-off-in-game-with-referee-drama",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Roundtable",
+      "title": "Wrexham 1–0 Portsmouth: Doyle Free-Kick Extends Unbeaten Run To Five",
+      "url": "https://roundtable.io/sports/soccer/efl/wrexham/match-day/wrexham-1-0-portsmouth-doyle-free-kick-extends-unbeaten-run-to-five",
+      "publishedAt": null
+     },
+     {
+      "n": 3,
+      "source": "VAVEL USA",
+      "title": "Wrexham 1-0 Portsmouth, Callum Doyle's early strike seals EFL Championship win",
+      "url": "https://www.vavel.com/en-us/soccer/2026/11/28/1281117-wrexham-vs-portsmouth-live-latest-score-goals-and-efl-championship-updates.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T17:01:36.537Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Norwich sköt 30 gånger i Preston, träffade ribban två gånger och fick ändå bara 1–1. Det säger mig att de skapar mycket men har svårt att göra mål av det. Bakåt har de dessutom bara hållit nollan två gånger hela säsongen.",
+     "Wrexham kommer med fem ligamatcher utan förlust och ställer upp med fem på mitten och Kieffer Moore ensam längst fram. De står kompakt, låter motståndaren skjuta och väntar på en fast situation. Så slog de Portsmouth med en frispark tidigt. Ett lag som vet vad det ska göra tar poäng på bortaplan. Här höjer jag ett varningens finger mot alla som tror att Norwich bara ska gå ut och vinna. Jag ringar in krysset och står för det."
+    ],
+    "tecken": [
+     1
+    ],
+    "resultat": "1–1",
+    "tips": "2026-11-30T17:01:36.537Z",
+    "uppdrag": {
+     "fraser": [
+      "Här höjer jag ett varningens finger",
+      "Solklart"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T17:01:45.144Z",
     "attempts": 1
    },
    "model": "claude-opus-5-5",
