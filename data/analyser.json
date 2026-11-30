@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-30T17:06:17.982Z",
+ "uppdaterad": "2026-11-30T17:07:37.541Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -3185,6 +3185,79 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-11-30T17:01:45.144Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880748",
+   "match": "Peterborough United – Oxford United",
+   "avspark": "2026-12-05T15:00Z",
+   "writtenAt": "2026-11-30T17:07:10.446Z",
+   "text": "Uppskjuten match spelas till slut, landslagen är nöjda\n\nOxford skulle ha kommit till London Road den 14 november, men landslagen tog spelarna och matchen sköts upp. På lördag spelas den. Ett Peterborough som gör för få mål möter ett Oxford som gör fler mål än chanserna ger.\n\nMatchen skulle ha spelats på London Road lördagen den 14 november. Den sköts upp eftersom minst tre av Oxfords spelare väntades bli uttagna till sina landslag under uppehållet i november, enligt Dongqiudi [1]. Nu blir det lördag den 5 december i stället. Under tiden har båda lagen hunnit spela tre matcher på två veckor, så ingen av dem har haft det lugnare än den andra. Jag har sett matcher flyttas för mindre. I Tjäderfors sköt vi en gång upp en match för att planen hade frusit i ena straffområdet och inte i det andra.\n\nPeterborough ligger tjugoandra i tabellen och står utan mål i sex av femton ligamatcher. Det som stör mig är att chanserna finns. De har gjort nästan åtta mål färre än deras xG säger, och då handlar det om avslut och inte om spelidéer. Det där löser man med en hink bollar. Hemma har de bara en seger på sju matcher, och den senaste förlusten var 1–2 mot Cambridge i lördags, mot just det lag man helst vill slå.\n\nOxford har gått åt andra hållet. De ligger trea och har bara förlorat en ligamatch, men de har också gjort fyra mål fler än xG säger och släppt in sju färre. Den senaste veckan har de spelat 4–3 mot Wycombe och 2–2 mot Luton. Sådant håller sällan en hel vinter, och det ser man redan på uppvärmningen. Senast lagen möttes i ligan vann Oxford med 5–0, men det var i april 2024.\n\nTipset: X2 (Kryss som skydd)\n\nPrognosen ger Oxford klart bäst chans med 2,13, och Peterborough står på 3,57. Jag tycker ändå att Oxfords siffror är uppblåsta. De gör fler mål och släpper in färre än chanserna säger, och de har släppt in fem mål på två matcher. Peterborough skapar chanser men gör inga mål. Det är ett lag som kan ta poäng när bollen till slut går in. Uppskjutningen [1] påverkar inget av det, eftersom båda lagen har spelat lika mycket sedan dess. Matchens enda löpta antalsmål kan försvinna, och oavgjort har 4,00 i prognosen, vilket ligger nära 1–1 som troligaste resultat. Jag ringar in bortaseger och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Uppskjuten match spelas till slut, landslagen är nöjda",
+   "lead": "Oxford skulle ha kommit till London Road den 14 november, men landslagen tog spelarna och matchen sköts upp. På lördag spelas den. Ett Peterborough som gör för få mål möter ett Oxford som gör fler mål än chanserna ger.",
+   "paragraphs": [
+    "Matchen skulle ha spelats på London Road lördagen den 14 november. Den sköts upp eftersom minst tre av Oxfords spelare väntades bli uttagna till sina landslag under uppehållet i november, enligt Dongqiudi [1]. Nu blir det lördag den 5 december i stället. Under tiden har båda lagen hunnit spela tre matcher på två veckor, så ingen av dem har haft det lugnare än den andra. Jag har sett matcher flyttas för mindre. I Tjäderfors sköt vi en gång upp en match för att planen hade frusit i ena straffområdet och inte i det andra.",
+    "Peterborough ligger tjugoandra i tabellen och står utan mål i sex av femton ligamatcher. Det som stör mig är att chanserna finns. De har gjort nästan åtta mål färre än deras xG säger, och då handlar det om avslut och inte om spelidéer. Det där löser man med en hink bollar. Hemma har de bara en seger på sju matcher, och den senaste förlusten var 1–2 mot Cambridge i lördags, mot just det lag man helst vill slå.",
+    "Oxford har gått åt andra hållet. De ligger trea och har bara förlorat en ligamatch, men de har också gjort fyra mål fler än xG säger och släppt in sju färre. Den senaste veckan har de spelat 4–3 mot Wycombe och 2–2 mot Luton. Sådant håller sällan en hel vinter, och det ser man redan på uppvärmningen. Senast lagen möttes i ligan vann Oxford med 5–0, men det var i april 2024."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Dongqiudi",
+     "title": "Oxford United's League One trip to Peterborough postponed over international call-ups",
+     "url": "https://m.dongqiudi.com/en/news/92441",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Oxford klart bäst chans med 2,13, och Peterborough står på 3,57. Jag tycker ändå att Oxfords siffror är uppblåsta. De gör fler mål och släpper in färre än chanserna säger, och de har släppt in fem mål på två matcher. Peterborough skapar chanser men gör inga mål. Det är ett lag som kan ta poäng när bollen till slut går in. Uppskjutningen [1] påverkar inget av det, eftersom båda lagen har spelat lika mycket sedan dess. Matchens enda löpta antalsmål kan försvinna, och oavgjort har 4,00 i prognosen, vilket ligger nära 1–1 som troligaste resultat. Jag ringar in bortaseger och kryss.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Kryss som skydd",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Dongqiudi",
+      "title": "Oxford United's League One trip to Peterborough postponed over international call-ups",
+      "url": "https://m.dongqiudi.com/en/news/92441",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T17:07:10.446Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Oxford ligger trea och har bara förlorat en ligamatch, och alla tycker att de är favoriter. Men de har gjort fyra mål fler än chanserna säger och släppt in sju färre. Den senaste veckan har de släppt in fem mål på två matcher. Sådant håller inte en hel vinter. Orsak och verkan.",
+     "Peterborough ligger tjugoandra och har inte gjort mål i sex av femton ligamatcher, men de skapar chanserna. De har gjort nästan åtta mål färre än de borde, och sådant jämnar ut sig när motståndaren börjar läcka. Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "Oxford får inte med sig turen till London Road den här gången. Så är det bara. Jag ringar in ett kryss och inget annat."
+    ],
+    "tecken": [
+     1
+    ],
+    "resultat": "1–1",
+    "tips": "2026-11-30T17:07:10.446Z",
+    "uppdrag": {
+     "fraser": [
+      "Så är det bara",
+      "Orsak och verkan"
+     ],
+     "krydda": "Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T17:07:30.479Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
