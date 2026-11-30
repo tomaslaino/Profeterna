@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T16:47:39.939Z",
+ "uppdaterad": "2026-11-30T17:52:26.023Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -93,5 +93,2920 @@
    "avspark": "2026-12-05T15:00:00.000Z"
   }
  ],
- "sidor": []
+ "sidor": [
+  {
+   "id": "401879214",
+   "nr": 1,
+   "match": "Brentford – Manchester City",
+   "lag": [
+    "Brentford",
+    "Manchester City"
+   ],
+   "avspark": "2026-12-05T20:00:00.000Z",
+   "skriven": "2026-11-30T17:46:55.970Z",
+   "rubrik": "För Citysupportrarna heter motståndaren också VAR",
+   "ingress": null,
+   "summering": "Brentford väntar på besked om Wilson, nödlösningen som blev anfallets ledare. I City handlar snacket mer om domare och överklagandet än om Cherkis försvarsarbete.",
+   "delar": [
+    {
+     "lag": "Brentford",
+     "kallor": [
+      {
+       "podd": "The Brentford Way",
+       "avsnitt": "Brentford beat Manchester United 4-0, again",
+       "datum": "2026-11-28",
+       "adress": "https://thebrentfordway.substack.com/p/brentford-beat-manchester-united",
+       "typ": "media"
+      },
+      {
+       "podd": "Brentford FC",
+       "avsnitt": "Keith Andrews provides Wilson and Yarmoliuk injury update | Brentford FC",
+       "datum": "2026-11-28",
+       "adress": "https://www.brentfordfc.com/en/news/first-team-keith-andrews-callum-wislon-yehor-yarmoliuk-injury-update",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Anfallaren Callum Wilson fick en smäll tidigt i andra halvlek mot Manchester United och byttes ut. Tränaren Keith Andrews säger att man får se hur han mår de närmaste dagarna.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Igor Thiago har varit avstängd, och Callum Wilson har ersatt honom på topp. Wilson gjorde två mål mot Manchester United, men det framgår inte om avstängningen fortsätter.",
+         "s": "b",
+         "podd": [
+          "The Brentford Way"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Yehor Yarmoliuk var inte med i truppen mot Manchester United efter en smäll, och Mamadou Sangare startade i hans ställe. Tränaren Keith Andrews säger att man trodde att han skulle hinna bli klar men att det inte räckte.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Tränaren Keith Andrews hyllar Callum Wilson, som gjorde två mål mot Manchester United. Han säger att Wilson ledde anfallet briljant, precis som mot Everton tidigare i veckan.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Callum Wilson skulle bara fylla luckan efter den avstängde Igor Thiago, men tränaren Keith Andrews tycker att han har lett anfallet ”briljant”, både mot Everton och mot Manchester United. Mot United blev det dessutom två mål.",
+      "Glädjen har en hake. Wilson fick en smäll tidigt i andra halvlek och byttes ut, och Andrews vill se hur han mår de närmaste dagarna. Hos The Brentford Way framgår det inte om Thiagos avstängning fortsätter, så det är oklart vem som leder anfallet på lördag."
+     ],
+     "namn": [
+      "Callum Wilson",
+      "Igor Thiago",
+      "Keith Andrews"
+     ]
+    },
+    {
+     "lag": "Manchester City",
+     "kallor": [
+      {
+       "podd": "Vital City Chat",
+       "avsnitt": "Manchester City v Leeds United - Premier League - Wednesday 2nd December 2026 - 19:30 GMT - Match Preview and MDT · Arsenal v Manchester City - Premier League - Sunday 29th November 2026 - 16:30 GMT- Match Preview & Match Day Thread · City News, Specubollox, Dressing Room and Tactics 26/27",
+       "datum": "2026-11-30",
+       "adress": "https://forums.vitalfootball.co.uk/threads/manchester-city-v-leeds-united-premier-league-wednesday-2nd-december-2026-19-30-gmt-match-preview-and-mdt.152495/",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Rayan Cherki älskas för sin magi med bollen nära straffområdet. Supportrarna tycker ändå att han är en lyxspelare som inte hjälper till försvarsmässigt när laget är pressat och som mest gör avtryck mot trötta motståndare i slutet av matcherna.",
+         "s": "o",
+         "podd": [
+          "Vital City Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Efter 2–2 mot Arsenal är stämningen att domarna och VAR medvetet missgynnar City. Supportrarna menar att spelarna också vet om det, och att laget i år spelar mot både motståndarna och domarna.",
+         "s": "o",
+         "podd": [
+          "Vital City Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter väntar sig att utslaget i klubbens överklagande snart kommer att användas för att vända bilden tillbaka till att City är de onda, efter att domsluten mot Arsenal fått även neutrala att reagera.",
+         "s": "o",
+         "podd": [
+          "Vital City Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På forumet Vital City Chat är man efter 2–2 mot Arsenal övertygad om att domarna och VAR medvetet missgynnar City. Laget spelar i år mot både motståndarna och domarna, och enligt en supporter är det så att ”agendan lever och frodas, och spelarna vet om det”.",
+      "En annan väntar sig redan att utslaget i klubbens överklagande ska vända bilden tillbaka till att City är de onda, nu när även neutrala har reagerat.",
+      "Rayan Cherki älskas för magin nära straffområdet, men många ser honom som en lyxspelare som inte hjälper till bakåt när laget är pressat."
+     ],
+     "citat": {
+      "sagt": "Han måste kunna bidra både i försvaret och i anfallet hela matchen, inte bara de sista 20 minuterna mot trötta motståndare.",
+      "vem": "Skoorb",
+      "podd": "Vital City Chat",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Rayan Cherki"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401879210",
+   "nr": 2,
+   "match": "Manchester United – Coventry City",
+   "lag": [
+    "Manchester United",
+    "Coventry City"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:47:34.327Z",
+   "rubrik": "Nedflyttning som räddning: United-läktaren vill bli av med ägarna",
+   "ingress": null,
+   "summering": "I United riktas ilskan mot Glazers och Ineos snarare än mot motståndaren. I Coventry är man rädd för att bli statister i Pochettinos första seger och oense om Lampards försiktighet.",
+   "delar": [
+    {
+     "lag": "Manchester United",
+     "kallor": [
+      {
+       "podd": "NOT606",
+       "avsnitt": "United v Whoever - match thread.",
+       "datum": "2026-11-29",
+       "adress": "https://not606.com/threads/united-v-whoever-match-thread.424811/",
+       "typ": "forum"
+      },
+      {
+       "podd": "The Peoples Person",
+       "avsnitt": "Man United plunged into fresh chaos as shocking incident unfolds after Brentford rout",
+       "datum": "2026-11-29",
+       "adress": "https://thepeoplesperson.com/2026/11/29/police-called-to-man-united-carrington-training-ground-after-brentford-defeat-323838/",
+       "typ": "media"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "En Coventrysupporter som har läst på inför matchen tror inte att Carlos Baleba är tillbaka förrän i början av februari. Han räknar dessutom med att Baleba behöver tid för att komma i form.",
+         "s": "h",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Supportrarna förstår inte varför Mbeumo, Cunha och Lacey sitter på bänken medan Amad Diallo får spela. De anser att Diallo inte hör hemma på planen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Efter förlusten mot Brentford beskrivs backlinjen och målvakten som helt utan självförtroende och organisation, utan något skydd från mittfältet. Inte ens Yoro, den ende försvararen som anses hålla måttet, klarade sig.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna ser krisen som slutet på tretton års utarmning under ägarfamiljen Glazer. En del menar att nedflyttning kunde vara det bästa som kunde hända, om det får Glazers och Ineos att lämna klubben.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Förra säsongens tredjeplats ses inte som något bevis på styrka. Supportrarna påpekar att laget då ofta bara spelade varannan vecka.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna tror att Ratcliffe kan vända det om han slutar driva en ny arena som ingen vill ha, satsar på truppen och stöttar tränaren. De vill också att Wilcox sparkas.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Diogo Dalot och Luke Shaw har överlevt nio tränare. Supportrarna förstår inte att Dalot spelar varje match, och en av dem skulle bara behålla sex av de tjugo i matchtruppen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna fruktar ett förfall som Leicesters, eftersom skulderna och de djupa strukturella obalanserna har blivit en del av klubbens grund.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På forumet NOT606 skriver en supporter att nedflyttning ”kanske är det bästa som kan hända”, om det får Glazers och Ineos att sticka. Under förlusten mot Brentford sjöng läktaren mot Jim Ratcliffe och familjen Glazer, och efter slutsignalen fick spelarna höra ”ni är inte värda tröjan”.",
+      "På planen ser man ett lag utan skydd. Backlinjen och målvakten beskrivs som helt utan självförtroende och organisation, och mittfältet hjälper inte till. Inte ens Yoro, den ende försvararen som anses hålla måttet, klarade sig."
+     ],
+     "citat": {
+      "sagt": "Diogo Dalot har nu överlevt nio tränare. Det har Luke Shaw också.",
+      "vem": "Chief",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-11-28"
+     },
+     "namn": [
+      "Jim Ratcliffe",
+      "Yoro"
+     ],
+     "paSpel": "Lite på planen: för många är kampen mot Glazers och Ineos viktigare."
+    },
+    {
+     "lag": "Coventry City",
+     "kallor": [
+      {
+       "podd": "Sky Blues Talk",
+       "avsnitt": "Manchester United vs Coventry City (A) - Old Trafford - Sat 5th December (3pm KO) · Leeds United vs Coventry City (A) - Elland Road - Sat 28th November (3pm KO) · Injuries",
+       "datum": "2026-11-30",
+       "adress": "https://www.skybluestalk.co.uk/threads/manchester-united-vs-coventry-city-a-old-trafford-sat-5th-december-3pm-ko.182070/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Coventry Telegraph",
+       "avsnitt": "Inside Lampard's press conference as boss discusses transfers, VAR and schedule",
+       "datum": "2026-11-30",
+       "adress": "https://www.coventrytelegraph.net/sport/football/football-news/frank-lampard-press-conference-ipswich-34987612",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Tränaren Frank Lampard sa på presskonferensen att Aurèle Amenda, Caleb Yirenkyi och nu även Taiwo Awoniyi är skadade. Han kallar dem viktiga spelare som klubben värvat för att kunna konkurrera.",
+         "s": "b",
+         "podd": [
+          "Coventry Telegraph"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Lokaltidningen skriver att Lampard de senaste veckorna har gått över till en fembackslinje. Lampard säger att systemet är flexibelt och väljs efter motståndaren och de egna styrkorna.",
+         "s": "b",
+         "podd": [
+          "Coventry Telegraph"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Att ligga djupt och försöka hålla ut fungerar inte, menar supportrarna, eftersom laget inte är bra nog för det. Cherif blev isolerad på topp, och de vill att laget stänger ner i flock och får upp folk som stöttar anfallen.",
+         "s": "o",
+         "podd": [
+          "Sky Blues Talk"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Kanterna läcker. Ingen av ytterbackarna kan försvara, och Sakamoto låg hela tiden djupare än van Ewijk när han skulle täcka upp.",
+         "s": "o",
+         "podd": [
+          "Sky Blues Talk"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna ser en mental svaghet borta: flera spelare stelnar som kaniner i strålkastarljuset. De förstår inte varför klubben inte anställde en försvarstränare i somras och vill att det sker nu.",
+         "s": "o",
+         "podd": [
+          "Sky Blues Talk"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna menar att laget saknar sin ryggrad när Amenda, Yirenkyi och Awoniyi är borta samtidigt. Säsongen hänger på att Yirenkyi och Awoniyi hålls friska, om inte klubben gör starka värvningar i januari.",
+         "s": "o",
+         "podd": [
+          "Sky Blues Talk"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Bortaformen gör supportrarna pessimistiska. Laget har antingen fallit med flaggan i topp eller aldrig kommit in i matcherna, och de befarar att Coventry får United att se bra ut och ger Pochettino en enkel första seger.",
+         "s": "o",
+         "podd": [
+          "Sky Blues Talk"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Flera vill inte att Lampard gräver ner sig på Old Trafford som i Leeds. De menar att passivt försvarsspel bara ger ännu en omgång stryk och att laget i stället måste ta initiativet och gå på United.",
+         "s": "o",
+         "podd": [
+          "Sky Blues Talk"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Sky Blues Talk har man redan skrivit manuset: Coventry kommer att ”få United att se bra ut” och ge Pochettino en bekväm första seger. Bortaformen gör supportrarna pessimistiska, eftersom laget antingen har fallit med flaggan i topp eller aldrig kommit in i matcherna.",
+      "Lampard har de senaste veckorna gått över till en fembackslinje, skriver lokaltidningen, och mot Leeds grävde laget ner sig. Flera supportrar menar att det bara ger ännu en omgång stryk och vill att laget går på United. Andra försvarar honom: anfaller han och förlorar stort kallas han naiv."
+     ],
+     "citat": {
+      "sagt": "Jag har sagt det förut: det finns en riktig kanin-i-strålkastarljuset-mentalitet på bortaplan hos en del av de här spelarna.",
+      "vem": "Brighton Sky Blue",
+      "podd": "Sky Blues Talk",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Pochettino",
+      "Lampard"
+     ],
+     "paSpel": "Mest att slippa bli Pochettinos bekväma första seger, som supportrarna befarar."
+    }
+   ]
+  },
+  {
+   "id": "401879215",
+   "nr": 3,
+   "match": "Aston Villa – Crystal Palace",
+   "lag": [
+    "Aston Villa",
+    "Crystal Palace"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:48:07.641Z",
+   "rubrik": "Guessand-notan svider inför resan till Villa Park",
+   "ingress": null,
+   "summering": "Villa rullar bollen i sidled och blir nervöst så fort laget leder. Hos Palace står ordföranden under läktarens eld, två anfallare vill bort och affären med just Villa skaver.",
+   "delar": [
+    {
+     "lag": "Aston Villa",
+     "kallor": [
+      {
+       "podd": "Vital Villa",
+       "avsnitt": "Ipswich Town v Aston Villa Saturday 28th November 17.30 hrs K.O · Other Clubs News Discussion Thread · The Alejandro Garnacho Thread",
+       "datum": "2026-11-30",
+       "adress": "https://forums.vitalfootball.co.uk/threads/ipswich-town-v-aston-villa-saturday-28th-november-17-30-hrs-k-o.152446/",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Supportrarna har gett upp om Tammy Abraham. De menar att han inte hör hemma i Villa och tvivlar på att han ens håller Premier League-klass.",
+         "s": "o",
+         "podd": [
+          "Vital Villa"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "I den smala 4-2-2-2:an saknar mittfältet ork att täcka bakåt, och det finns ingen som slår passningen genom lagdelarna till de snabba forwardsen. Laget rullar bollen i sidled i stället.",
+         "s": "o",
+         "podd": [
+          "Vital Villa"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Enligt supportrarna har Villa ett mönster: när laget tar ledningen blir det sårbart och slarvigt, som förr i tiden. När det står oavgjort försvarar det sig däremot bra.",
+         "s": "o",
+         "podd": [
+          "Vital Villa"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter menar att Villa lever på tempoväxlingar och att John McGinn är så viktig för att han vet var passningen ska gå innan han får bollen.",
+         "s": "o",
+         "podd": [
+          "Vital Villa"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna tror att Emerys detaljstyrning inte passar alla. Han lyckades med Lindelöf men tog fel på Garnacho, Guessand och andra som inte har klarat det och fått gå.",
+         "s": "o",
+         "podd": [
+          "Vital Villa"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Vital Villa ser man ett lag som rullar bollen i sidled. I den smala 4-2-2-2:an finns ingen som slår passningen genom lagdelarna till de snabba anfallarna, och mittfältet orkar inte täcka bakåt.",
+      "Supportrarna har också sett ett mönster. När det står oavgjort försvarar sig Villa bra, men så fort laget gör mål blir det sårbart och slarvigt.",
+      "Evann Guessand nämns som ett exempel på att Unai Emerys detaljstyrning inte passar alla. Han klarade det inte och fick gå, nu till lördagens motståndare."
+     ],
+     "citat": {
+      "sagt": "Vi är som Villa förr i tiden just nu: vi gör ett mål och blir sedan extra sårbara och felbenägna.",
+      "vem": "Pangloss",
+      "podd": "Vital Villa",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Evann Guessand",
+      "Unai Emery"
+     ]
+    },
+    {
+     "lag": "Crystal Palace",
+     "kallor": [
+      {
+       "podd": "Holmesdale Online",
+       "avsnitt": "Crystal Palace vs. Hull match thread · Parish Out · Parish looks gutted on sky",
+       "datum": "2026-11-30",
+       "adress": "https://forum.holmesdale.net/threads/crystal-palace-vs-hull-match-thread.4011/",
+       "typ": "forum"
+      },
+      {
+       "podd": "The Holmesdale Online",
+       "avsnitt": "McNeil seals comeback as Palace sink Sociedad",
+       "datum": "2026-11-30",
+       "adress": "https://www.holmesdale.net/page.php?id=82&story=8284",
+       "typ": "media"
+      },
+      {
+       "podd": "The Holmesdale Online",
+       "avsnitt": "Palace slump to sixth successive league defeat",
+       "datum": "2026-11-29",
+       "adress": "https://www.holmesdale.net/page.php?id=82&story=8285",
+       "typ": "media"
+      },
+      {
+       "podd": "Crystal Palace F.C.",
+       "avsnitt": "Frank on Tomiyasu fitness & Mateta return",
+       "datum": "2026-11-30",
+       "adress": "https://www.cpfc.co.uk/news/first-team/frank-on-tomiyasu-fitness-mateta-return/",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Den platta, avvaktande backlinjen med fyra backar är ingen lösning, anser en del supportrar. Med den har Palace släppt in sex mål på två matcher mot nykomlingar.",
+         "s": "o",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Uppspelet går för långsamt. Mittbackarna väntar tills motståndarna har hunnit tillbaka och spelar sedan i sidled. Chris Richards får panik när han ska spela framåt, och Axel Disasis långa bollar går nästan alltid ut åt höger, så de är lätta att läsa.",
+         "s": "o",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna förstår inte varför Frank tog av Jefferson Lerma i halvtid. Tränaren hade själv sagt att han var nöjd med hur kompakt laget stod i första halvlek, och efter bytet försvann stabiliteten.",
+         "s": "o",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Jean-Philippe Mateta och Ismaïla Sarr vill bort från klubben. Enligt en supporter säger de att de är skadade, eftersom Parish försöker behålla dem.",
+         "s": "h",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter pratade med Brighty före Hull-matchen och berättar att han var dyster inför laget. Spelarna har samtidigt fått order att lyfta fram den nya tränaren och sammanhållningen när de pratar med medierna.",
+         "s": "h",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Steve Parish fick ta emot mycket svordomar från huvudläktaren. Flera supportrar tycker ändå att han inte förtjänar några personangrepp, och de undrar vem som i så fall skulle ta över.",
+         "s": "h",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Pengarna saknas högre upp, menar supportrarna. Två av de stora delägarna har i flera år försökt sälja sina aktier och vill bara satsa det som är absolut nödvändigt.",
+         "s": "h",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Alla har inte gett upp. Laget ligger bara fyra poäng från säker mark, de två främsta målskyttarna är snart tillbaka, Frank väntas få ordning på försvaret och truppen väntas förstärkas i januari.",
+         "s": "o",
+         "podd": [
+          "Holmesdale Online"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Holmesdale Online kallar man det en såpa. Enligt en supporter vill Jean-Philippe Mateta och Ismaïla Sarr bort och säger att de är skadade, eftersom Steve Parish försöker behålla dem.",
+      "Parish fick själv ta emot en rejäl omgång svordomar från huvudläktaren, även om flera supportrar tycker att personangreppen går för långt.",
+      "Inför lördagen svider Guessand-affären. En del menar att Palace måste köpa honom från Villa för 28 miljoner pund oavsett division, andra att det bara är en option."
+     ],
+     "citat": {
+      "sagt": "En av mina favoritspelare, Richards, får totala sammanbrott när det är hans uppgift att spela bollen framåt. Han sänker tempot i hela laget.",
+      "vem": "Norbury Old Git",
+      "podd": "Holmesdale Online",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Jean-Philippe Mateta",
+      "Ismaïla Sarr",
+      "Steve Parish"
+     ],
+     "paSpel": "Thomas Franks första ligaseger, mot klubben bakom Guessand-affären."
+    }
+   ]
+  },
+  {
+   "id": "401879211",
+   "nr": 4,
+   "match": "Leeds United – Ipswich Town",
+   "lag": [
+    "Leeds United",
+    "Ipswich Town"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:48:44.798Z",
+   "rubrik": "Sexa i tabellen, men blicken fastnar på strecket",
+   "ingress": null,
+   "summering": "Leeds-supportrarna är nöjda med klubben men tänker fortfarande nedåt, och Farke belönar den som kliver in. Ipswich spelar öppet med flit och tappar orken runt timmen, nu i veckans tredje match.",
+   "delar": [
+    {
+     "lag": "Leeds United",
+     "kallor": [
+      {
+       "podd": "Marching On Together",
+       "avsnitt": "Rate our team performance vs Coventry. Poll of the Day (29th Nov) · Excluding the goals - YOUR FAVOURITE MOMENTS v Coventry - Poll of the Day (30th Nov) · Player Ratings vs Coventry (h) - Where are our usual raters?",
+       "datum": "2026-11-30",
+       "adress": "https://www.motforum.com/phpbb/viewtopic.php?t=50544",
+       "typ": "forum"
+      },
+      {
+       "podd": "NOT606",
+       "avsnitt": "Leeds Utd v Coventry City Match Thread · Predict 6 - Premier League 2026-27 · The #LUFC Breakfast Debate (Monday 30th November)",
+       "datum": "2026-11-30",
+       "adress": "https://not606.com/threads/leeds-utd-v-coventry-city-match-thread.425681/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Leeds Live",
+       "avsnitt": "What Daniel Farke said on Man City, VAR and Calvert-Lewin's Leeds United form",
+       "datum": "2026-11-30",
+       "adress": "https://www.leeds-live.co.uk/sport/leeds-united/daniel-farke-live-leeds-united-34985135",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Tränaren Daniel Farke sa på presskonferensen i måndags att han inte har några skador eller sjukdomar att rapportera. Den enda som saknas är Jayden Bogle, som är avstängd.",
+         "s": "b",
+         "podd": [
+          "Leeds Live"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna ser att Leeds har slipat på sin uppställning i ett år och har bättre kondition än motståndarna. Det märktes när Coventry försökte spela med samma formation men inte orkade hela matchen.",
+         "s": "o",
+         "podd": [
+          "Marching On Together"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna menar att Farke låter den som kommer in och gör det bra behålla tröjan. Så har Elvedi gått före Bijol, Justin före Rodon och Longstaff före Stach, utan att nivån har sjunkit.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter går emot hyllningarna. Han tycker att spelet mot Coventry, sett för sig och med hänsyn till motståndet, bara var värt en sjua: under långa perioder handlade det om att hålla resultatet.",
+         "s": "o",
+         "podd": [
+          "Marching On Together"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En kritisk supporter tycker att Bijol är för långsam för en backlinje med fyra. Han menar också att Elvedi, som läser spelet och bryter passningar, skulle passa bäst till höger i en trebackslinje, där Rodon och Justin redan slåss om platsen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Trots sjätteplatsen tänker flera supportrar fortfarande nedåt i tabellen. De räknar avståndet ner till nedflyttningsstrecket hellre än att drömma om Europa.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Många supportrar vill hellre se Manchester United åka ur än att Leeds når Europa. De tycker inte att truppen är redo för Europaspel och tycker att de mindre turneringarna är meningslösa: Champions League eller ingenting.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Den gamla kritiken mot klubben har tystnat. Supportrar som tidigare klagade på ägarna och sportcheferna säger att de nu är där de alltid ville vara.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Leeds är sexa, men på NOT606 räknar man hellre avståndet ner till nedflyttningsstrecket än drömmer om Europa. Truppen anses inte redo, och för många gäller ”Champions League eller ingenting”. Hellre ser de Manchester United åka ur.",
+      "Under Daniel Farke får den som kliver in och gör det bra behålla tröjan. Så har Sean Longstaff gått före Stach, och tränaren berömmer honom för att han ”springer och springer”. Med Bogle avstängd mot Manchester City på onsdag tror lokaltidningen att Joe Rodon får starta och därmed chansen att ta en plats."
+     ],
+     "citat": {
+      "sagt": "Allt mitt gnäll riktade sig mot odugliga ägare och sportchefer som höll oss tillbaka. Nu är vi på en väldigt lycklig plats.",
+      "vem": "Eireleeds1",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-11-29"
+     },
+     "namn": [
+      "Daniel Farke",
+      "Sean Longstaff",
+      "Stach",
+      "Bogle",
+      "Joe Rodon"
+     ],
+     "paSpel": "Mer marginal ner mot strecket, inte ett steg närmare någon Europadröm."
+    },
+    {
+     "lag": "Ipswich Town",
+     "kallor": [
+      {
+       "podd": "NOT606",
+       "avsnitt": "Coventry City vs Ipswich Town · Villa at home. · Todays match!",
+       "datum": "2026-11-30",
+       "adress": "https://not606.com/threads/coventry-city-vs-ipswich-town.425727/",
+       "typ": "forum"
+      },
+      {
+       "podd": "TWTD",
+       "avsnitt": "Davis: We Need To Get The First Clean Sheet - Ipswich Town News",
+       "datum": "2026-11-30",
+       "adress": "https://www.twtd.co.uk/ipswich-town-news/53285",
+       "typ": "media"
+      },
+      {
+       "podd": "TWTD",
+       "avsnitt": "O'Neil: We've Given Ourselves Too Many Opportunities to Come From Behind - Ipswich Town News",
+       "datum": "2026-11-30",
+       "adress": "https://www.twtd.co.uk/ipswich-town-news/53290",
+       "typ": "media"
+      },
+      {
+       "podd": "TWTD",
+       "avsnitt": "O'Neil: A Big Improvement From Emersonn, Delighted With Davis - Ipswich Town News",
+       "datum": "2026-11-28",
+       "adress": "https://www.twtd.co.uk/ipswich-town-news/53280/oneil-a-big-improvement-from-emersonn-delighted-with-davis",
+       "typ": "media"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "En supporter ser ett mönster vecka efter vecka: laget släpper in mål runt timmen när spelarna tröttnar, och tränaren byter för sent. Emersonn såg slut ut långt innan han byttes ut mot Villa.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Palacios och Lukic räcker inte som mittfältspar bakom tre anfallare och två offensiva ytterbackar. Motståndarna hittar för lätt ytor mellan lagdelarna, och flera vill se Matusiwa som skydd framför backlinjen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna menar att Ipswich är på väg mot Premier League-rekordet för flest matcher i rad utan att hålla nollan, om man räknar in förra sejouren i högsta serien.",
+         "s": "h",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Mittbacksparet O'Shea och Diop fungerar inte ihop, menar supportrarna, eftersom båda är högerfotade backar. Fortsätter laget att släppa in två mål per match väntar nedflyttning.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Christian Walton delar supportrarna. Han är osäker med fötterna och vågar inte spela ut bakifrån, men gör stora räddningar som håller laget kvar i matcherna. Mot Villa räddade han en poäng.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Anfallet hänger på Enciso, menar supportrarna: det är han som måste trolla fram något i varje match.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Laget hamnar ständigt i underläge tidigt och tvingas jaga. Supportrarna gläds åt karaktären i upphämtningarna men vill att laget gör första målet någon gång.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Ipswich har inte hållit nollan på 31 Premier League-matcher i rad, sedan 2–0 mot Chelsea i december 2024. Bara Manchester United väntar också på sin första nolla den här säsongen.",
+         "s": "h",
+         "podd": [
+          "TWTD"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "media"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Ipswich har gått 31 Premier League-matcher utan att hålla nollan, och på NOT606 tror man att rekordet snart är deras. Gary O'Neil medger att laget är för öppet, men vill inte ”bara stänga butiken” med spelare som Enciso och Fatawu.",
+      "Supportrarna ser samma mönster vecka efter vecka: runt timmen tröttnar benen, målen kommer och bytena dröjer. Mot Villa såg Emersonn slut ut långt innan han byttes. Och Leeds blir den tredje matchen på en vecka."
+     ],
+     "citat": {
+      "sagt": "Det är bra att vi kämpar oss tillbaka i matcherna, men vi skulle verkligen behöva göra första målet någon gång.",
+      "vem": "Roystonblue",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-11-29"
+     },
+     "namn": [
+      "Gary O'Neil",
+      "Enciso",
+      "Fatawu",
+      "Emersonn"
+     ],
+     "paSpel": "Att ta sig helskinnad fram till januari, då det sköra försvaret ska förstärkas."
+    }
+   ]
+  },
+  {
+   "id": "401878747",
+   "nr": 5,
+   "match": "Nottingham Forest – Brighton & Hove Albion",
+   "lag": [
+    "Nottingham Forest",
+    "Brighton & Hove Albion"
+   ],
+   "avspark": "2026-12-05T17:30:00.000Z",
+   "skriven": "2026-11-30T17:49:13.840Z",
+   "rubrik": "Forest oroar sig för ett lag utan dragningskraft",
+   "ingress": null,
+   "summering": "Forest tvivlar på att glöden från Chelsea-matchen räcker mot ett mindre laddat motstånd. Brightons press hänger på Ayari, Gross ser sliten ut och på läktaren har tvivlet redan börjat gnaga.",
+   "delar": [
+    {
+     "lag": "Nottingham Forest",
+     "kallor": [
+      {
+       "podd": "Forest Forum",
+       "avsnitt": "Official Premier League Matchday Thread #13 - Hull City v Nottingham Forest, 02/12/26, KO 19:30 GMT · January Transfer Window 2027 · Official Matchday Thread #12 - Nottingham Forest vs Chelsea, 27/11/26, KO 20:00 GMT",
+       "datum": "2026-11-30",
+       "adress": "https://www.forestforum.co.uk/index.php?threads/official-premier-league-matchday-thread-13-hull-city-v-nottingham-forest-02-12-26-ko-19-30-gmt.54896/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Vital Forest",
+       "avsnitt": "Chelsea fans comments · General NFFC thread · When I 1st joined vital.",
+       "datum": "2026-11-30",
+       "adress": "https://forums.vitalfootball.co.uk/threads/chelsea-fans-comments.152463/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Nottingham Post",
+       "avsnitt": "Nottingham Forest injury latest as Oliver Glasner gives update for Hull City clash",
+       "datum": "2026-11-30",
+       "adress": "https://uk.sports.yahoo.com/news/nottingham-forest-injury-latest-oliver-163258096.html",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Tränaren Oliver Glasner sa inför onsdagens match mot Hull att Nicolás Domínguez (baksida lår) och Nicolò Savona (knä) fortfarande inte kan spela. Savona har dock börjat träna med laget igen.",
+         "s": "b",
+         "podd": [
+          "Nottingham Post"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna tycker att spelet i stort håller hög klass. Men laget släpper in för lätta mål och slarvar bort bollen, och de menar att det håller Forest kvar i nedre halvan.",
+         "s": "o",
+         "podd": [
+          "Forest Forum"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna tycker att Matz Sels är för passiv och sällan vågar gå ut ur straffområdet, och att det blir ett problem mot lag som slår långa bollar.",
+         "s": "o",
+         "podd": [
+          "Forest Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna vill helst se rejäla förstärkningar på Dan Ndoyes och Chris Woods platser. En påpekar att Ndoye bara har två assist på femtio matcher för Forest.",
+         "s": "o",
+         "podd": [
+          "Forest Forum"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna ser ett mönster: Forest höjer sig mot de stora lagen men tappar mot dem man borde slå. Därför går det inte att veta vilket lag som dyker upp.",
+         "s": "o",
+         "podd": [
+          "Forest Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter med femtio år på läktaren varnar för euforin efter Chelsea. Efter segrarna mot Villa och Manchester City kom bakslagen direkt, och laget har aldrig lyckats bygga upp något momentum.",
+         "s": "o",
+         "podd": [
+          "Vital Forest"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna menar att prestationerna hör hemma i övre halvan, inte i den nedre. Laget har gått från att springa minst i ligan till att ligga i mitten, och de ser det som ett tecken på att Glasner får ut mer av truppen.",
+         "s": "o",
+         "podd": [
+          "Vital Forest"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna tror att Brighton blir svårare än Chelsea. De tvivlar på att laget och läktaren kan skruva upp samma intensitet på City Ground mot ett lag som inte väcker lika mycket känslor. De skulle nöja sig med oavgjort.",
+         "s": "o",
+         "podd": [
+          "Vital Forest"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Vital Forest är man mer orolig för Brighton än man var för Chelsea. Kan laget och City Ground skruva upp samma intensitet mot ett motstånd som inte väcker samma känslor? ”Knappast”, svarar man där, och nöjer sig gärna med oavgjort.",
+      "En supporter med femtio år på läktaren påminner om att segrarna mot Villa och Manchester City följdes av bakslag direkt, och att laget aldrig fick upp farten.",
+      "På Forest Forum har man slutat förutsäga något alls: laget slår dem man inte ska slå och tappar mot dem man borde slå."
+     ],
+     "citat": {
+      "sagt": "Vi vet att vi utifrån prestationerna borde ligga i övre halvan. Inte i den nedre.",
+      "vem": "Thewolf/jimmygordon",
+      "podd": "Vital Forest",
+      "typ": "forum",
+      "datum": "2026-11-28"
+     },
+     "paSpel": "Att för en gångs skull följa upp en skalp, och inte falla platt igen."
+    },
+    {
+     "lag": "Brighton & Hove Albion",
+     "kallor": [
+      {
+       "podd": "North Stand Chat",
+       "avsnitt": "Think we got a bit over excited · Artificial Intelligence · Russia invades Ukraine (24/02/2022)",
+       "datum": "2026-11-30",
+       "adress": "https://www.northstandchat.com/threads/think-we-got-a-bit-over-excited.420942/",
+       "typ": "forum"
+      },
+      {
+       "podd": "WeAreBrighton.com",
+       "avsnitt": "Brighton 0-1 Newcastle Player Ratings: Minteh leads the way for 23 minutes work",
+       "datum": "2026-11-30",
+       "adress": "https://www.wearebrighton.com/matchday/brighton-0-1-newcastle-player-ratings-minteh-leads-the-way-for-23-minutes-work/",
+       "typ": "media"
+      },
+      {
+       "podd": "WeAreBrighton.com",
+       "avsnitt": "Brighton 0-1 Newcastle: It wasn't broke, so why did Hurzeler try and fix it?",
+       "datum": "2026-11-30",
+       "adress": "https://www.wearebrighton.com/matchday/brighton-0-1-newcastle-it-wasnt-broke-so-why-did-hurzeler-try-and-fix-it/",
+       "typ": "media"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Luka Vuskovic och Mats Wieffer fick båda lämna planen med fotledsskador mot Newcastle. Hurzeler sa efteråt att Wieffers fotled var full av blod och att ingen av skadorna såg bra ut.",
+         "s": "b",
+         "podd": [
+          "WeAreBrighton.com"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Mittlåset är tunt. Lewis Dunk är skadad och Pascal Struijk har nyss kommit tillbaka från skada. Att Michael Svoboda fick starta tyder på att Struijk ännu inte orkar 90 minuter.",
+         "s": "h",
+         "podd": [
+          "WeAreBrighton.com"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Hurzeler har de två senaste ligamatcherna spelat Georginio Rutter som centertopp i stället för Charalambos Kostoulas, och Brighton har inte gjort mål i någon av dem. Mot Newcastle hamnade Kostoulas på kanten när han byttes in.",
+         "s": "b",
+         "podd": [
+          "WeAreBrighton.com"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Mot den gängse bilden på forumet att Georginio Rutter inte kan hålla i bollen hävdar en supporter att hans uppspelsspel låg bakom flera av lagets bästa chanser i förra matchen.",
+         "s": "o",
+         "podd": [
+          "North Stand Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Flera supportrar menar att tränaren inte höll fast vid det som fungerade. De tycker att Diego Gómez borde ha fått stanna kvar på kanten i stället för att Yankuba Minteh kom in.",
+         "s": "o",
+         "podd": [
+          "North Stand Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En supporter tycker att det är vansinnigt att låta en enda svag insats förstöra en lysande höst. Laget är byggt med list snarare än pengar, och tränaren håller på att mogna.",
+         "s": "o",
+         "podd": [
+          "North Stand Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Truppen har blivit så bred att landslagsspelare inte ens kommer med i matchtruppen. Därför ser supportrarna nytt Europaspel, vilken turnering som helst, som nödvändigt för att hålla alla nöjda.",
+         "s": "o",
+         "podd": [
+          "North Stand Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Bland en del supportrar är förväntningarna nedskruvade igen efter den yra hösten. De hoppas bara på en topp tio-placering och menar att det ligger i klubbens natur att snubbla precis före äran.",
+         "s": "o",
+         "podd": [
+          "North Stand Chat"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Den höga pressen står och faller med Yasin Ayari, skriver WeAreBrighton.com. När han hade en dålig dag mot Newcastle tappade hela laget intensiteten.",
+      "Samma sajt tycker att Pascal Gross ser slutkörd ut, 35 år gammal och med start i varenda match. Bakom dem är mittlåset tunt.",
+      "På North Stand Chat grälar man om hur mycket en svag insats ska få väga. En supporter kallar det vansinne att låta den ”punktera tre och en halv månad av storspel”, medan andra redan har sänkt drömmarna till topp tio."
+     ],
+     "citat": {
+      "sagt": "Att vi slarvar bort det precis när äran är inom räckhåll, det är ju vår grej.",
+      "vem": "portlock seagull",
+      "podd": "North Stand Chat",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Yasin Ayari",
+      "Pascal Gross"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401879216",
+   "nr": 6,
+   "match": "AFC Bournemouth – Hull City",
+   "lag": [
+    "AFC Bournemouth",
+    "Hull City"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:49:47.605Z",
+   "rubrik": "Topp sex räcker inte längre i Bournemouth",
+   "ingress": null,
+   "summering": "Bournemouth bärs av Evanilson och en läktare som drömmer stort, fast försvaret har haft flyt. Hull har McBurnie i form och utsparkar riktade bakom backlinjen, men kommer efter en tät vecka.",
+   "delar": [
+    {
+     "lag": "AFC Bournemouth",
+     "kallor": [
+      {
+       "podd": "Vital Bournemouth",
+       "avsnitt": "Vitals First Goal Scorer 2026/27 · VAR · Fulham v AFC Bournemouth - Sunday 2.05 PM",
+       "datum": "2026-11-30",
+       "adress": "https://bournemouth-forum.vitalfootball.co.uk/threads/vitals-first-goal-scorer-2026-27.22493/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Vital Football",
+       "avsnitt": "Can Bournemouth make it eleven wins in a row at Fulham?",
+       "datum": "2026-11-28",
+       "adress": "https://vitalfootball.co.uk/can-bournemouth-make-it-eleven-wins-in-a-row-at-fulham-2627/",
+       "typ": "media"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Junior Kroupi och Ben Gannon-Doak saknades i truppen mot Celta Vigo i Europa League. Det uppgavs bero på sjukdom, och skribenten hoppas att båda är tillbaka snart.",
+         "s": "b",
+         "podd": [
+          "Vital Football"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Evanilson bär anfallet. Efter 15 ligamatcher utan mål har han gjort 6 mål på 6 ligamatcher och 8 mål på 9 matcher i Europa League. Skribenten kallar honom troligen ligans formstarkaste spelare.",
+         "s": "h",
+         "podd": [
+          "Vital Football"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Kluivert ses som en fantastisk spelare när han är i balans och får speltid regelbundet. Supportrarna känner också till hans humör, som gång på gång leder till onödiga regelbrott när han blir frustrerad.",
+         "s": "o",
+         "podd": [
+          "Vital Bournemouth"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Mittbackarna Silva och Hill anses vara lagets stabilaste spelare match efter match. Adams och Tavernier lyfts också fram efter Fulham.",
+         "s": "o",
+         "podd": [
+          "Vital Bournemouth"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Tränaren Rose får beröm för sina byten under matchen. När Fulham satte in Robinson tog han av Smith och lät Diakité ta hand om honom med fysik och fart.",
+         "s": "o",
+         "podd": [
+          "Vital Bournemouth"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Evanilson såg nedstämd ut när han gick av planen mot Fulham. Supportrarna hoppas att han snart kommer tillbaka med mål.",
+         "s": "h",
+         "podd": [
+          "Vital Bournemouth"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Enligt Matt Stevensons statistik har Bournemouth släppt in klart färre mål än motståndarnas chanser motsvarar (xG) de senaste fyra matcherna. Försvaret har alltså haft lite tur.",
+         "s": "h",
+         "podd": [
+          "Vital Football"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Efter elva raka segrar sätter supportrarna inte längre topp sex som tak. De talar öppet om Champions League och vill ge laget en extra hyllning under strålkastarna på hemmaplan.",
+         "s": "o",
+         "podd": [
+          "Vital Bournemouth"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På forumet Vital Bournemouth är topp sex inte längre taket: efter elva raka segrar talar supportrarna öppet om Champions League och vill hylla laget extra under strålkastarna.",
+      "Evanilson bär anfallet efter en lång måltorka, och de insatta kallar honom troligen ligans formstarkaste spelare. Ändå gick han nedstämd av planen mot Fulham, och forumet hoppas att han snart svarar med mål.",
+      "Bakåt räknas Silva och Hill som lagets stabilaste spelare. Men enligt Matt Stevensons statistik har försvaret i de fyra senaste matcherna släppt in klart färre mål än motståndarnas chanser motsvarar, och en del av det är tur."
+     ],
+     "citat": {
+      "sagt": "Vi undrar ofta vart vi kan gå härnäst … ja, Champions League är svaret!",
+      "vem": "Garbo",
+      "podd": "Vital Bournemouth",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Evanilson",
+      "Silva",
+      "Hill"
+     ],
+     "paSpel": "Ännu en kväll att hylla laget och mata drömmen om Champions League."
+    },
+    {
+     "lag": "Hull City",
+     "kallor": [
+      {
+       "podd": "NOT606",
+       "avsnitt": "Crystal Palace v Hull City · Hull City v Notts Forest · Loan Watch 26/27",
+       "datum": "2026-11-30",
+       "adress": "https://not606.com/threads/crystal-palace-v-hull-city.425619/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Hull Live",
+       "avsnitt": "Six more needed for Hull City as biggest week of the season arrives",
+       "datum": "2026-11-30",
+       "adress": "https://www.hulldailymail.co.uk/sport/football/football-news/six-more-needed-hull-city-11258081",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Lagkaptenen Lewie Coyle saknades i segern mot Crystal Palace. Lokaltidningen har en separat artikel om orsaken, men orsaken framgår inte här.",
+         "s": "b",
+         "podd": [
+          "Hull Live"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "En supporter som stått bakom målvakten säger att utsparkarna är bättre än de ser ut. Han har order att slå låga, snabba bollar bakom backlinjen till kontringarna. De missar oftare men ger farligare lägen när de lyckas.",
+         "s": "h",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Anfallaren Oliver McBurnie har gjort mål i fem raka Premier League-matcher. Enligt lokaltidningen har han bäst skotteffektivitet (83 procent) av alla anfallare i Europas fem toppligor.",
+         "s": "b",
+         "podd": [
+          "Hull Live"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "John Egan kan inte spela till höger eftersom han saknar fart för att hinna tillbaka. Han passar bara som mittersta mittback i en trebackslinje. Laget skulle sakna Semi Ajayi om han roterades bort.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Nyförvärvet Ilyas Ansah ser ut att kunna tillföra något fysiskt men är inte matchfit än. Supportrarna tror att han får mer speltid framöver, eftersom laget behöver två spelbara anfallare över julen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Tränaren syntes på tv flytta runt spelare på en taktiktavla mitt under förlusten mot Palace. En del tycker att han borde ha tittat på matchen i stället, andra menar att de flesta tränare gör så.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Lokaltidningen skriver att Hull spelar tre Premier League-matcher på en vecka. Matchen mot Bournemouth är den tredje, efter Forest hemma, och kräver en lång bortaresa. Tidigare under säsongen har laget bara spelat en match i veckan.",
+         "s": "b",
+         "podd": [
+          "Hull Live"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Målvaktens utsparkar är bättre än de ser ut, intygar en supporter på forumet NOT606 som stått bakom målet.",
+      "Han har order att slå låga, snabba bollar in bakom backlinjen till kontringarna: de missar oftare, men när de sitter blir lägena farligare.",
+      "Längst fram står Oliver McBurnie, som enligt Hull Live har gjort mål i fem raka Premier League-matcher. Den långa resan kommer efter Forest hemma, i slutet av en ovant tät vecka för ett lag som hittills bara spelat en gång i veckan."
+     ],
+     "citat": {
+      "sagt": "Det var bara hans andra bortamål någonsin i Premier League, och hans femte på de fem senaste matcherna.",
+      "vem": "Barry Cooper",
+      "podd": "Hull Live",
+      "typ": "lokal",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Oliver McBurnie"
+     ],
+     "paSpel": "Slutet på en ovant tät vecka, med en lång bortaresa i benen."
+    }
+   ]
+  },
+  {
+   "id": "401880121",
+   "nr": 7,
+   "match": "Cardiff City – Lincoln City",
+   "lag": [
+    "Cardiff City",
+    "Lincoln City"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:50:18.548Z",
+   "rubrik": "Barry-Murphy ser kontroll där forumet ser kontringsytor",
+   "ingress": null,
+   "summering": "Cardiff tvivlar både på tränarens bild av spelet och på förmågan att stänga ytorna bakåt. Lincoln står utan tränare men har hittat tillbaka till ett pressande lag som supportrarna tror på.",
+   "delar": [
+    {
+     "lag": "Cardiff City",
+     "kallor": [
+      {
+       "podd": "Cardiff City Forum",
+       "avsnitt": "Lincoln Game · BBM admits when his team are not 'at it' they are very vulne · “ THE GOOD NEWS / BBM / CITY PLAYERS “",
+       "datum": "2026-11-30",
+       "adress": "https://www.cardiffcityforum.co.uk/viewtopic.php?f=2&t=251760",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Enligt en supporter har Osho inte varit avstängd utan skadad, och han ska vara tillbaka i träning den här veckan.",
+         "s": "h",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Anfallslinjen räknas som stark, men supportrarna kallar den tandlös eftersom bollen tar för lång tid fram. Det beror på besattheten av att hitta spelare på egen planhalva till varje pris.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Med hög backlinje och ytor som öppnar sig på mitten saknas Gabriel Oshos snabbhet bakåt. Mittbacksparet William Fish och Krystian Bielik har enligt supportrarna inte fungerat ihop.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna oroas av att Barry-Murphy menar att laget kontrollerade matchen mot Preston. De menar att motståndarna medvetet släpper fram Cardiff eftersom laget står vidöppet för kontringar.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna känner igen mönstret från Mick McCarthys sista tid, med en resultatsvit som slutade i sparken. Kommer varken reaktion eller förändring nu väntas trycket mot Barry-Murphy öka.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Segern behövs inte för tabellens skull utan för moralen. Oron i laget och på läktaren släpper inte förrän Cardiff vinner igen.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Lincolns svaga form tröstar inte. Preston låg sist och körde ändå över Cardiff, och supportrarna befarar samma sak nu.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Hemmaformen anses vara det enda som håller Cardiff kvar. En utebliven seger mot Lincoln skulle därför väcka verklig oro.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Barry-Murphy menar att Cardiff kontrollerade matchen mot Preston, och det är just det som oroar forumet mest. Där ser man i stället motståndare som medvetet släpper fram laget, eftersom det står vidöppet för kontringar.",
+      "Den starka anfallslinjen kallas tandlös, eftersom bollen tar en evighet på sig fram när allt ska gå via spelare på egen planhalva.",
+      "Många känner igen mönstret från Mick McCarthys sista tid, och utan en reaktion väntas trycket mot tränaren öka. Tröst finns i Jack Moylan, Lincolns förre nyckelspelare och nu Cardiffs bästa."
+     ],
+     "citat": {
+      "sagt": "Det betyder ingenting att de inte vunnit. Preston låg sist och krossade oss, och jag väntar mig tyvärr samma sak från Lincoln.",
+      "vem": null,
+      "podd": "Cardiff City Forum",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Barry-Murphy",
+      "Mick McCarthy",
+      "Jack Moylan"
+     ],
+     "paSpel": "Moralen mer än tabellen, och Barry-Murphys arbetsro när McCarthy-minnena väcks."
+    },
+    {
+     "lag": "Lincoln City",
+     "kallor": [
+      {
+       "podd": "Vital Imps",
+       "avsnitt": "Predict the Attendance - Cardiff City (A) · Average Player Ratings vs Charlton (A) · Wolves (h): Score Predictions, Starting XI & Match Thread",
+       "datum": "2026-11-30",
+       "adress": "https://forums.vitalfootball.co.uk/threads/predict-the-attendance-cardiff-city-a.152489/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Lincoln City FC",
+       "avsnitt": "Update on head coach recruitment | Lincoln City Football Club",
+       "datum": "2026-11-30",
+       "adress": "https://www.weareimps.com/news/update-head-coach-recruitment",
+       "typ": "lokal"
+      },
+      {
+       "podd": "The Linc",
+       "avsnitt": "Shaun Pearson: “I felt like we could win the game.”",
+       "datum": "2026-11-29",
+       "adress": "https://thelinc.co.uk/2026/11/shaun-pearson-i-felt-like-we-could-win-the-game/",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Supportrarna tycker att det är fel att Recco Hackett-Fairchild spelar till höger. Han är farlig bara på vänsterkanten, där hans tidiga inlägg kommer till sin rätt, och de vill se honom få en rad matcher där.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Även segrarna mot Bolton, Preston och Bristol City var enligt en supporter mest att hänga kvar med långa inkast. Mot Wolves såg han säsongens stabilaste insats, med kontroll utan boll, hård press och en ihoptryckt plan.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Hackett-Fairchild har enligt en supporter blivit långsammare, och hans inlägg och skott har tappat skärpan. Till skillnad från Ben House går han inte in i närkamperna på väg framåt.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Ben House bar laget med sin press mot Wolves, i ett lag där alla äntligen spelade på sina rätta platser och gav allt.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Det som fortfarande skaver är fasta situationer: Lincolns inlägg tar sig inte förbi den första försvararen.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna menar att de sparkade tränarna Cohen och Shaw hade suttit kvar om de hade spelat med samma lag som de tillfälliga tränarna ställde upp mot Wolves. Med spelarna på sina rätta positioner fick fansen tron på laget tillbaka.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter anser att den förra tränarstaben köpte bilden av att Lincoln inte räcker till på den här nivån och att det knäckte spelarnas självförtroende. Hellre en säsong där laget försöker vinna, vad det än leder till.",
+         "s": "o",
+         "podd": [
+          "Vital Imps"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Lincoln saknar ordinarie huvudtränare. Klubben meddelar att den har en kortlista och träffar kandidater hela veckan. Under tiden leder Shaun Pearson träningen tillsammans med Paul McShane och David Preece, och nästa besked kommer torsdag 3 december.",
+         "s": "b",
+         "podd": [
+          "Lincoln City FC"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Vital Imps är man övertygad om att Cohen och Shaw hade suttit kvar om de spelat med elvan som de tillfälliga tränarna ställde upp mot Wolves. Med alla på sina rätta platser fick supportrarna tillbaka tron på laget, och Ben House var ”enorm i sin press”.",
+      "Recco Hackett-Fairchild vill man däremot se på vänsterkanten en tid, där hans tidiga inlägg kommer till sin rätt.",
+      "Klubben träffar kandidater från en kortlista hela veckan, och Shaun Pearson leder träningen tills nästa besked på torsdag."
+     ],
+     "citat": {
+      "sagt": "Det är bara två år sedan han var en av seriens bästa vänsterforwards. Till höger är han helt verkningslös.",
+      "vem": "mikeosullivan",
+      "podd": "Vital Imps",
+      "typ": "forum",
+      "datum": "2026-11-28"
+     },
+     "namn": [
+      "Cohen",
+      "Shaw",
+      "Ben House",
+      "Recco Hackett-Fairchild",
+      "Shaun Pearson"
+     ],
+     "paSpel": "Ett kvitto på att elvan och pressen från Wolves-matchen håller även borta."
+    }
+   ]
+  },
+  {
+   "id": "401880120",
+   "nr": 8,
+   "match": "Charlton Athletic – Birmingham City",
+   "lag": [
+    "Charlton Athletic",
+    "Birmingham City"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:50:53.496Z",
+   "rubrik": "Davies två förluster från att bli gympalärare igen",
+   "ingress": null,
+   "summering": "Charltons supportrar förstår inte varför laget slår långbollar mot en anfallare som inte är byggd för dem. Birminghams supportrar ifrågasätter Davies byte efter utvisningen mot Bolton och oroar sig för andrabollarna vid fasta situationer.",
+   "delar": [
+    {
+     "lag": "Charlton Athletic",
+     "kallor": [
+      {
+       "podd": "NOT606",
+       "avsnitt": "All Charlton first team matches from 1905 onwards · Blackburn Rovers v Charlton Athletic Match Thread · Climate Change & Nature thread",
+       "datum": "2026-11-30",
+       "adress": "https://not606.com/threads/all-charlton-first-team-matches-from-1905-onwards.409645/",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Mot Blackburn spelade Charlton långboll efter långboll mot Charlie Kelman, som supportrarna inte ser som en target. Var det planen borde Miles Leaburn ha startat i stället.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna vägrar skylla förlusten mot Blackburn på vädret. Laget låg efter i tempo, slarvade med passningarna och var svagt i närkamperna, raka motsatsen till tisdagens match.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna varnar för att läsa för mycket i segern mot Lincoln. Laget kan prestera som i tisdags men gör det sällan, och de två senaste lördagarna har det inte blivit några mål alls.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "I en svag lagprestation var målvakten Arthur Okonkwo och Conor Coventry de enda som slapp kritik. Coventry kämpade hela matchen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Storsegern mot Lincoln gav lite optimism, men den försvann i Blackburn. Supportrarna känner att laget blir överkört på bortaplan.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Förväntningarna är måttliga. Supportrarna räknar med en säsong av upp- och nedgångar och är nöjda om laget slutar högre än förra säsongen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Supportrarna på forumet NOT606 minns förlusten i Blackburn som långboll efter långboll mot Charlie Kelman. Han är ingen target, menar de, och var det planen borde Miles Leaburn ha startat.",
+      "Krossen mot Lincoln väckte lite optimism, men den försvann lika fort. Känslan är att laget blir ”överkörda på bortaplan”, och två lördagar i rad har det inte blivit ett enda mål.",
+      "Förväntningarna är ändå måttliga: slutar laget högre än förra säsongen räcker det för många."
+     ],
+     "citat": {
+      "sagt": "För att vara rättvis gjorde Okonkwo en bra match. Han och Coventry går fria från kritik hos mig.",
+      "vem": "Ponders Revisited",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-11-28"
+     },
+     "namn": [
+      "Charlie Kelman",
+      "Miles Leaburn"
+     ],
+     "paSpel": "Beviset att insatsen mot Lincoln inte var en engångsföreteelse."
+    },
+    {
+     "lag": "Birmingham City",
+     "kallor": [
+      {
+       "podd": "Small Heath Alliance",
+       "avsnitt": "VAR in the Championship · West Ham rocked by key injury blow before Birmingham City clash · Buchanan and subs made",
+       "datum": "2026-11-30",
+       "adress": "https://www.smallheathalliance.com/read.php?1,4129634",
+       "typ": "forum"
+      },
+      {
+       "podd": "Expected Birmingham (xB) – Substack",
+       "avsnitt": "Birmingham Have Fixed Half Their Set Pieces. The Other Half Has Fallen Over.",
+       "datum": "2026-11-29",
+       "adress": "https://xbirmingham.substack.com/p/birmingham-have-fixed-half-their",
+       "typ": "media"
+      },
+      {
+       "podd": "Birmingham Live",
+       "avsnitt": "Chris Davies explains changes as Birmingham City duo put on transfer notice",
+       "datum": "2026-11-29",
+       "adress": "https://www.birminghammail.co.uk/sport/football/football-news/chris-davies-explains-tactical-switches-34981640",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Förstemålvakten James Beadle fick rött kort mot Bolton och är avstängd mot Charlton, skriver lokaltidningen. Ryan Allsop byttes in efter utvisningen.",
+         "s": "b",
+         "podd": [
+          "Birmingham Live"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Bakåt har det gått åt andra hållet. Birmingham släpper till 0,44 xG per match på fasta situationer, och bara tre lag släpper till mer. Motståndarnas chanser är mycket bättre än förra säsongen.",
+         "s": "h",
+         "podd": [
+          "Expected Birmingham (xB) – Substack"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Supportrarna tycker att försvaret blev sämre när Davies gick över till tre mittbackar efter utvisningen. De menar att han i stället borde ha hållit fast vid fyrbackslinjen som burit laget hela säsongen.",
+         "s": "o",
+         "podd": [
+          "Small Heath Alliance"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Trots fem försvarare på planen fick Bolton slå in inlägg hela tiden. Den diagonala bollen mot Kristoffer Lunds kant kom gång på gång utan att laget gjorde något åt det.",
+         "s": "o",
+         "podd": [
+          "Small Heath Alliance"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Birmingham skapar nu 0,51 xG per match på fasta situationer, upp från 0,36. Det är trean i serien. Främst är det fler inkast in i straffområdet med August Priske som mål, och över hälften av hans skott är nickar.",
+         "s": "h",
+         "podd": [
+          "Expected Birmingham (xB) – Substack"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Birmingham har seriens bästa försvar räknat i insläppta mål men bara det nionde bästa räknat i xG. Skillnaden är nästan åtta mål, den största i serien. Skribenten tror att motståndarnas avslut kommer att bli bättre.",
+         "s": "h",
+         "podd": [
+          "Expected Birmingham (xB) – Substack"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Många tycker att det var fel att byta ut Liam Millar, eftersom ett lag med tio man behöver hans fart. Andra påpekar att Millar har varit blek i de senaste matcherna och kanske behöver vila.",
+         "s": "o",
+         "podd": [
+          "Small Heath Alliance"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Davies får mycket beröm för både resultaten och spelstilen. Supportrarna befarar ändå att stämningen snabbt vänder om laget förlorar de två närmaste matcherna och att han då åter stämplas som oerfaren och naiv.",
+         "s": "o",
+         "podd": [
+          "Small Heath Alliance"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På forumet Small Heath Alliance hyllas Chris Davies för både resultaten och spelstilen. Supportrarna vet ändå hur fort det kan vända: förlorar laget de två närmaste matcherna blir han åter oerfaren, naiv och ”lite av en gympalärare”.",
+      "Mot Bolton blev James Beadle utvisad, och Davies bytte då till tre mittbackar. Det kritiseras nu, eftersom Bolton ändå fick slå in inlägg efter inlägg trots fem försvarare på planen.",
+      "Bloggen Expected Birmingham pekar på de fasta situationerna, där bara tre lag släpper till mer. Laget vinner den första nicken men förlorar andrabollen."
+     ],
+     "citat": {
+      "sagt": "Räknat i insläppta mål har Birmingham Championships bästa försvar. Räknat i insläppt xG har de det nionde bästa.",
+      "vem": null,
+      "podd": "Expected Birmingham (xB) – Substack",
+      "typ": "media",
+      "datum": "2026-11-29"
+     },
+     "namn": [
+      "Chris Davies",
+      "James Beadle"
+     ],
+     "paSpel": "Davies rykte: en förlust till och han är halvvägs till gympalärare igen."
+    }
+   ]
+  },
+  {
+   "id": "401880118",
+   "nr": 9,
+   "match": "Norwich City – Wrexham",
+   "lag": [
+    "Norwich City",
+    "Wrexham"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:51:11.236Z",
+   "rubrik": "Norwich trivs bäst långt hemifrån",
+   "ingress": null,
+   "summering": "Hos Norwich är oron störst på hemmaplan, där ett trögt uppspel och Clements byten får skulden för de tappade poängen.",
+   "delar": [
+    {
+     "lag": "Norwich City",
+     "kallor": [
+      {
+       "podd": "Vital Norwich",
+       "avsnitt": "Team Vs PNE · Injury watch 2026 - 2027 · Team Vs QPR",
+       "datum": "2026-11-30",
+       "adress": "https://forums.vitalfootball.co.uk/threads/team-vs-pne.152452/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Norwich Talk",
+       "avsnitt": "Norwich City vs Preston North End (Away) Saturday 28th November. · Norwich City vs QPR (Home) Tuesday 24th November. · Change the Starting Line up?",
+       "datum": "2026-11-30",
+       "adress": "https://www.norwichtalk.com/threads/norwich-city-vs-preston-north-end-away-saturday-28th-november.3625/",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Oscar Schwartau ska enligt uppgift bli borta ett tag med en lårskada, men den som skriver saknar honom knappast.",
+         "s": "h",
+         "podd": [
+          "Vital Norwich"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Flera vill se Jovon Makama i startelvan för att fräscha upp laget. Han behöver en svit av matcher för att hitta formen, och mötet med hans förra klubb står på tur.",
+         "s": "o",
+         "podd": [
+          "Norwich Talk"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter vill bänka Kenny McLean till förmån för Jacob Wright och sätta Jack Stacey före Kellen Fisher. Skälet är att Wright och Sam Field har fungerat bra ihop på mitten.",
+         "s": "o",
+         "podd": [
+          "Norwich Talk"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Uppspelet är för långsamt. När Norwich vinner bollen hålls den kvar i stället för att man går rakt på, och motståndarna hinner tillbaka och organisera sig.",
+         "s": "o",
+         "podd": [
+          "Vital Norwich"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Clements byten har stört laget mer än hjälpt det i båda de senaste matcherna, och trippelbytet mot Preston tog udden av spelet.",
+         "s": "o",
+         "podd": [
+          "Norwich Talk"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Alla är inte övertygade om Makama. Han är just tillbaka efter frånvaro och springer mest in i försvarare utan att något kommer ut av det.",
+         "s": "o",
+         "podd": [
+          "Norwich Talk"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Norwich är starkast på bortaplan. Det är hemma laget inte har råd att tappa fler poäng som mot Preston.",
+         "s": "o",
+         "podd": [
+          "Norwich Talk"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Alla köper inte bortförklaringarna om domaren. När Norwich inte vinner skyller supportrarna på domare och linjemän i stället för att erkänna att laget inte var bra nog att slå tabelljumbon.",
+         "s": "o",
+         "podd": [
+          "Norwich Talk"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Norwich Talk konstaterar man torrt att lagets styrka ”helt klart” ligger på bortaplan. Poäng som de som rann iväg hemma mot Preston har man helt enkelt inte råd att tappa fler av.",
+      "På Vital Norwich pekar man på uppspelet: när bollen vinns hålls den kvar i stället för att laget går rakt på, och motståndarna hinner hem och ställa upp sig. Det är ett fel som Clement måste se över, skriver man.",
+      "Tränaren får också kritik för sina byten, som flera tycker har stört mer än hjälpt i de två senaste matcherna. Trippelbytet mot Preston anses ha tagit udden av spelet."
+     ],
+     "citat": {
+      "sagt": "Vinner vi inte är det oftast domaren eller linjemannen, aldrig att vi inte är tillräckligt bra för att slå ett bottenlag.",
+      "vem": "Daly",
+      "podd": "Norwich Talk",
+      "typ": "forum",
+      "datum": "2026-11-28"
+     },
+     "namn": [
+      "Clement"
+     ],
+     "paSpel": "Att sluta tappa poäng hemma, där laget är som svagast."
+    },
+    {
+     "lag": "Wrexham",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    }
+   ]
+  },
+  {
+   "id": "401880115",
+   "nr": 11,
+   "match": "Stoke City – Queens Park Rangers",
+   "lag": [
+    "Stoke City",
+    "Queens Park Rangers"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:51:35.083Z",
+   "rubrik": "QPR hittade sitt anfall först i halvtid",
+   "ingress": null,
+   "summering": "Hos QPR gnisslar det kring rotationen och ett anfall som vaknade först efter paus. Supportrarna har ändå respekt för Mark Robins Stoke och nöjer sig gärna med en poäng.",
+   "delar": [
+    {
+     "lag": "Stoke City",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    },
+    {
+     "lag": "Queens Park Rangers",
+     "kallor": [
+      {
+       "podd": "NOT606",
+       "avsnitt": "QPR vs Sheffield United · Norwich City vs QPR · The Medical Thread",
+       "datum": "2026-11-30",
+       "adress": "https://not606.com/threads/qpr-vs-sheffield-united.425666/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Loft For Words",
+       "avsnitt": "Burrell to the rescue as Stéphan finds remedy from the bench – Report · Rare QPR Footage · Stewarding in the lower loft",
+       "datum": "2026-11-30",
+       "adress": "https://www.fansnetwork.co.uk/football/queensparkrangers/forum/335693/burrell-to-the-rescue-as-st%C3%A9phan-finds-remedy-from-the-bench-%E2%80%93-report/#20",
+       "typ": "forum"
+      },
+      {
+       "podd": "LoftforWords",
+       "avsnitt": "Burrell to the rescue as Stéphan finds remedy from the bench – Report - Queens Park Rangers News",
+       "datum": "2026-11-30",
+       "adress": "https://www.fansnetwork.co.uk/football/queensparkrangers/news/67344/burrell-to-the-rescue-as-st%C3%A9phan-finds-remedy-from-the-bench-%E2%80%93-report",
+       "typ": "media"
+      },
+      {
+       "podd": "West London Sport",
+       "avsnitt": "Stephan hails QPR personality and character after Sheffield United draw",
+       "datum": "2026-11-28",
+       "adress": "https://www.westlondonsport.com/qpr/stephan-hails-qprs-personality-and-character-after-draw-with-blades",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Enligt supportrarna antydde Stéphan efter matchen att han inte kunde ge Burrell, Smyth och Poku fler minuter. Därför saknades fart och djupledslöpningar i första halvlek.",
+         "s": "b",
+         "podd": [
+          "Loft For Words"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Jimmy Dunne saknades mot Sheffield United. Utan honom hade mittbackarna Jake Clark-Salter och Ronnie Edwards det tungt och blev upprepade gånger överkörda fysiskt av Patrick Bamford.",
+         "s": "h",
+         "podd": [
+          "LoftforWords"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Rotationen irriterar. Supportrarna förstår inte att Paul Smyth fick börja på bänken och att Kone byttes ut, och vill att de bästa elva startar.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Skribenten anser att Stéphan valde fel elva när han roterade inför tredje matchen på en vecka. Karamoko Dembele och Harvey Vale var svaga, och Vale, Dembele och Richard Kone byttes ut redan i paus.",
+         "s": "o",
+         "podd": [
+          "LoftforWords"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Sheffield United brydde sig inte om att pressa QPR:s målvakt. I stället markerade de ut mittfältstrion Chair, Kamara och Madsen, och då kunde QPR varken styra tempot eller spela sig igenom mitten.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Richard Kone gjorde löpning på löpning i första halvlek utan att få en enda djupledsboll. Supportrarna menar att han hade kunnat göra ett par mål om passningarna hade kommit.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Trots poängtappen hemma är supportrarna optimistiska. Laget förlorar inte och kontrollerar matcher även när spelet är dåligt, något det inte klarade mot samma motstånd förra säsongen.",
+         "s": "o",
+         "podd": [
+          "Loft For Words"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna har respekt för Stoke och menar att Mark Robins har fått ordning på ett lag som tidigare var i upplösning. En bortaseger vore fin, men en poäng räcker gott.",
+         "s": "o",
+         "podd": [
+          "Loft For Words"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Rotationen är veckans stora irritationsmoment bland QPR:s supportrar. Mot Sheffield United bytte Julien Stéphan hela anfallet i paus, och först med Kwame Poku, Paul Smyth och Rumarn Burrell på planen fanns det ett anfall, skriver Loft For Words. Själv antydde tränaren att han var bunden och inte kunde ge de tre fler minuter.",
+      "Inför Stoke är tonen på forumet ödmjuk: Mark Robins har fått ordning på ett lag som var i upplösning, och en poäng duger gott. Och en detalj gör folk galna: vid egen avspark slås bollen rakt ut över sidlinjen."
+     ],
+     "citat": {
+      "sagt": "De försökte markera bort vårt mittfält ur matchen. Det gjorde att vi aldrig riktigt kunde styra tempot i matchen.",
+      "vem": "awjm",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-11-29"
+     },
+     "namn": [
+      "Julien Stéphan",
+      "Kwame Poku",
+      "Paul Smyth",
+      "Rumarn Burrell",
+      "Mark Robins"
+     ],
+     "paSpel": "Ingen prestige: borta mot Mark Robins Stoke duger en poäng gott."
+    }
+   ]
+  },
+  {
+   "id": "401880113",
+   "nr": 12,
+   "match": "Wolverhampton Wanderers – Southampton",
+   "lag": [
+    "Wolverhampton Wanderers",
+    "Southampton"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:52:04.754Z",
+   "rubrik": "Southamptons recept mot Armstrong: låt Wolves slå inlägg",
+   "ingress": null,
+   "summering": "Hos Southampton blandas en ovanlig optimism efter fredagens seger med oro för baksmällan, och på forumet litar man på att Schlotterbeck stänger ytorna för den gamle Saintsanfallaren Armstrong.",
+   "delar": [
+    {
+     "lag": "Wolverhampton Wanderers",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    },
+    {
+     "lag": "Southampton",
+     "kallor": [
+      {
+       "podd": "SaintsWeb",
+       "avsnitt": "Wolves vs Saints - Saturday 3pm · Saints and social media - re last Friday · Southampton 2-0 Middlesbrough - Match Thread",
+       "datum": "2026-11-30",
+       "adress": "https://www.saintsweb.co.uk/topic/62363-wolves-vs-saints-saturday-3pm/",
+       "typ": "forum"
+      },
+      {
+       "podd": "The Ugly Inside",
+       "avsnitt": "Southampton V Middlesbrough The Verdict · Football Specials · Sharon Jones And The Dap Kings",
+       "datum": "2026-11-30",
+       "adress": "https://www.fansnetwork.co.uk/football/southampton/forum/335696/southampton-v-middlesbrough-the-verdict/#3",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Wolves mittback Nasser Djiga väntas missa matchen efter att ha utgått i lördags.",
+         "s": "h",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "En supporter tror att Tonda går över till tre centrala mittfältare, med Cameron Bragg in i stället för Lewis Dobbin, eftersom Wolves är ett lag som vill ha bollen.",
+         "s": "o",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Mot Middlesbrough var Cyle Larin den ende som inte levererade, enligt en supporter, och laget saknar fart och närvaro längst fram. Keven Schlotterbeck hyllas däremot för en briljant insats trots en axel som hoppat ur led.",
+         "s": "o",
+         "podd": [
+          "The Ugly Inside"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Flera supportrar säger sig vara konstigt optimistiska inför matchen, trots ett dåligt facit mot Wolves. De hoppas att segern i fredags visar att laget under tränaren Tonda har fått fart.",
+         "s": "o",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna menar att Adam Armstrongs mål har kommit mot lag från nedre halvan och mest från omarkerade lägen. Med Keven Schlotterbeck tillbaka i backlinjen tror de inte att han får samma utrymme.",
+         "s": "o",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter har ett recept mot Wolves med Armstrong på topp: täta till i mitten, tvinga ut spelet på kanterna mot en kortväxt anfallare och pressa högt på deras inspark. Så nollställde motståndarna honom när han spelade i Southampton.",
+         "s": "o",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter har läst Wolves-supportrarnas forum och fått bilden att de har låg tilltro till sin tränare, ser Marshall Munetsi som en svag länk och tycker att José Sá gör bort sig ofta. Trots att laget går bra är stämningen där inte positiv.",
+         "s": "h",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna oroar sig för att Flynn Downes saknas och att laget ska tappa efter den laddade segern mot Middlesbrough. De påpekar också att Wolves släpper till väldigt få chanser.",
+         "s": "o",
+         "podd": [
+          "SaintsWeb"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På SaintsWeb finns redan ett recept mot den förre Saintsanfallaren Adam Armstrong: täta till i mitten och låt Wolves slå inlägg mot ”en anfallare på 170 centimeter”. Supportrarna menar att hans mål mest har kommit ur omarkerade lägen mot svagare lag, och nu är Keven Schlotterbeck tillbaka i backlinjen. Mot Middlesbrough var han briljant trots en axel som hoppat ur led.",
+      "Trots ett dåligt facit mot Wolves är många konstigt optimistiska och hoppas att ”Tonda-expressen” har fått upp farten. Oron gäller baksmällan efter den laddade segern och att Flynn Downes saknas."
+     ],
+     "citat": {
+      "sagt": "Bara Larin dök inte upp, och det är synd, för jag ville att han skulle visa att han är bättre än Lankshear.",
+      "vem": "SonicBoom",
+      "podd": "The Ugly Inside",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Adam Armstrong",
+      "Keven Schlotterbeck",
+      "Flynn Downes"
+     ],
+     "paSpel": "Ett kvitto på att Tonda-expressen verkligen har fått upp farten."
+    }
+   ]
+  },
+  {
+   "id": "401880748",
+   "nr": 13,
+   "match": "Peterborough United – Oxford United",
+   "lag": [
+    "Peterborough United",
+    "Oxford United"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T17:52:26.023Z",
+   "rubrik": "Oxfords supportrar har räknat ut vem de saknar mest",
+   "ingress": null,
+   "summering": "I Oxford tvistar man om vilken frånvaro som svider mest, Heliks eller McDonnells. Samtidigt påstår ett rykte att omklädningsrummet andas ut efter De Keersmaeckers sorti.",
+   "delar": [
+    {
+     "lag": "Peterborough United",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    },
+    {
+     "lag": "Oxford United",
+     "kallor": [
+      {
+       "podd": "Yellows Forum",
+       "avsnitt": "Brian De Keersmaecker · Jamie McDonnell · Jeon Jin-Woo",
+       "datum": "2026-11-30",
+       "adress": "https://yellowsforum.co.uk/threads/brian-de-keersmaecker.13064/",
+       "typ": "forum"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Brannagan och McDonnell saknas i tisdagens match, men Brannagan väntas komma tillbaka utvilad till lördagen. Supportrarna oroar sig ändå för hur mittfältet orkar med tätt spelade matcher och undrar om Harrison Bradney får chansen i ligan.",
+         "s": "o",
+         "podd": [
+          "Yellows Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Aidomo Emakhu har varit lysande i sina inhopp sedan han kom tillbaka från försäsongsskadan, och det kom lägligt när Siriki Dembele är borta länge. Supportrarna längtar efter att se honom från start.",
+         "s": "o",
+         "podd": [
+          "Yellows Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Flera supportrar menar att det är Michal Helik som saknas mest. En räknar fram att laget släppt in 5 mål på cirka 1000 minuter med Helik i ligan och 11 mål på 400 minuter med Sam Long.",
+         "s": "o",
+         "podd": [
+          "Yellows Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Utan Jamie McDonnell är laget lätt att kontra sönder. Det saknas någon som bryter spelet, och Cameron Brannagan kan inte gå framåt eftersom han saknar ett skyddsnät bakom sig.",
+         "s": "o",
+         "podd": [
+          "Yellows Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Alla håller inte med om att McDonnell är omistlig. Några påpekar att laget har klarat sig bra utan honom och har en lång svit utan förlust bakom sig.",
+         "s": "o",
+         "podd": [
+          "Yellows Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En supporter som säger sig känna folk i klubben berättar att Brian De Keersmaecker vägrade vara delaktig innan han lämnade. Spelarna och ledningen är enligt honom glada att slippa honom.",
+         "s": "h",
+         "podd": [
+          "Yellows Forum"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Yellows Forum är man överens om att Oxford saknar någon bakåt, men inte om vem. Flest pekar på Michal Helik och har räknat insläppta mål med honom och med Sam Long i laget.",
+      "Andra menar att laget utan Jamie McDonnell är ”lätt att skära upp på kontringar”, och att Cameron Brannagan då inte vågar gå framåt.",
+      "En supporter som säger sig ha kontakter i klubben påstår att Brian De Keersmaecker vägrade vara delaktig innan han lämnade. Spelare och ledning ska vara glada att slippa honom."
+     ],
+     "citat": {
+      "sagt": "Helik: runt 1000 minuter och 5 insläppta. Long: 400 minuter och 11 insläppta. Jag tror att vi saknar Helik enormt.",
+      "vem": "Coffin Dodger",
+      "podd": "Yellows Forum",
+      "typ": "forum",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Michal Helik",
+      "Sam Long",
+      "Jamie McDonnell",
+      "Cameron Brannagan",
+      "Brian De Keersmaecker"
+     ]
+    }
+   ]
+  }
+ ]
 }
