@@ -77,6 +77,22 @@
    ],
    "model": "claude-opus-5-5",
    "generatedAt": "2026-11-23T15:02:02.417Z"
+  },
+  {
+   "key": "2026-12-05-st4982:401878747,401879210,401879211,401879214,401879215,401879216,401880113,401880115,401880117,401880118,401880120,401880121,401880748",
+   "id": "2026-12-05-st4982",
+   "namn": "Brentford tar ett Manchester i taget",
+   "syftar": "Brentford vann senast med 4–0 borta mot Manchester United och tar nu emot Manchester City hemma.",
+   "forslag": [
+    "Brentford tar ett Manchester i taget",
+    "United sparar sig till tisdag",
+    "Old Trafford väntar finare besök",
+    "Hull har utsikt över Manchester",
+    "Palace känner sig hemma på Villa Park",
+    "Thomas Frank följer Brentford på avstånd"
+   ],
+   "model": "claude-opus-5-5",
+   "generatedAt": "2026-11-30T16:48:33.187Z"
   }
  ]
 }
