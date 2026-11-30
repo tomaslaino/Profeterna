@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T19:50:22.176Z",
+ "uppdaterad": "2026-11-30T20:08:46.469Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2637,14 +2637,21 @@
     "Wrexham"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:51:11.236Z",
-   "rubrik": "Norwich trivs bäst långt hemifrån",
+   "skriven": "2026-11-30T20:07:50.723Z",
+   "rubrik": "Hårdare Norwich, men det är något med Wrexham",
    "ingress": null,
-   "summering": "Hos Norwich är oron störst på hemmaplan, där ett trögt uppspel och Clements byten får skulden för de tappade poängen.",
+   "summering": "Norwich har lärt sig vinna de jämna matcherna, men en orolig röst i podden anar något hos Wrexham. Gästerna står stadigt bakåt, men frågan är vad spelsättet kostar i ben och lungor.",
    "delar": [
     {
      "lag": "Norwich City",
      "kallor": [
+      {
+       "podd": "The TNC Podcast | A Norwich City Podcast",
+       "avsnitt": "The most chaotic game ever! Ft. Sam Bird",
+       "datum": "2026-11-30",
+       "adress": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/The-most-chaotic-game-ever--Ft--Sam-Bird-e3t99hj",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Norwich",
        "avsnitt": "Team Vs PNE · Injury watch 2026 - 2027 · Team Vs QPR",
@@ -2662,45 +2669,18 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Oscar Schwartau ska enligt uppgift bli borta ett tag med en lårskada, men den som skriver saknar honom knappast.",
-         "s": "h",
-         "podd": [
-          "Vital Norwich"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "elva",
        "punkter": [
         {
-         "t": "Flera vill se Jovon Makama i startelvan för att fräscha upp laget. Han behöver en svit av matcher för att hitta formen, och mötet med hans förra klubb står på tur.",
+         "t": "Jack Reeve vill se Jovon Makama starta ute på högerkanten när Andre Brooks behöver vila, eftersom Brooks har spelat så mycket och Makama måste in på planen någonstans.",
          "s": "o",
          "podd": [
-          "Norwich Talk"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter vill bänka Kenny McLean till förmån för Jacob Wright och sätta Jack Stacey före Kellen Fisher. Skälet är att Wright och Sam Field har fungerat bra ihop på mitten.",
-         "s": "o",
-         "podd": [
-          "Norwich Talk"
+          "The TNC Podcast | A Norwich City Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2708,37 +2688,48 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Uppspelet är för långsamt. När Norwich vinner bollen hålls den kvar i stället för att man går rakt på, och motståndarna hinner tillbaka och organisera sig.",
+         "t": "Mot Preston gick Norwich i samma fälla som alla andra lag mot ett lågt försvar. Värdarna anser att Philippe Clement, annars stark på att styra under matcherna, bytte in Jovon Makama och en extra mittfältare tio minuter för sent.",
          "s": "o",
          "podd": [
-          "Vital Norwich"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Clements byten har stört laget mer än hjälpt det i båda de senaste matcherna, och trippelbytet mot Preston tog udden av spelet.",
-         "s": "o",
-         "podd": [
-          "Norwich Talk"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Alla är inte övertygade om Makama. Han är just tillbaka efter frånvaro och springer mest in i försvarare utan att något kommer ut av det.",
-         "s": "o",
-         "podd": [
-          "Norwich Talk"
+          "The TNC Podcast | A Norwich City Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Sam Field, som värvades som breddspelare och fick kritik i början av säsongen, kan nu vara ett av de första namnen i elvan. Från sin djupa roll skapar han chanser och ger mittfältet stabilitet, och Kenny McLean har fått riktig konkurrens.",
+         "s": "h",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Vänsterkanten oroar. Oscar Schwartau drog upp baksida lår mot Preston och Pape Diallo beskrivs som evigt två veckor bort. Ante Crnac har ännu inte kommit igång efter sin skada, så supportrarna diskuterar ett lån i januari.",
+         "s": "o",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Daniel Grimshaw räddar de stora chanserna. Under förlustsviten avgjordes matcher av Vladan Kovacevics misstag, och Grimshaws räddning i slutet mot Preston kan ha räddat poängen. Sam Bird menar ändå att förbättringen sitter i hela laget, särskilt försvaret.",
+         "s": "o",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2746,34 +2737,50 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Norwich är starkast på bortaplan. Det är hemma laget inte har råd att tappa fler poäng som mot Preston.",
+         "t": "Supportrarna tycker att laget har fått en ny hårdhet. En match som den mot Preston hade Norwich förlorat för en månad sedan. Nu hittar laget vägar och kan både spela fint och slåss.",
          "s": "o",
          "podd": [
-          "Norwich Talk"
+          "The TNC Podcast | A Norwich City Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Alla köper inte bortförklaringarna om domaren. När Norwich inte vinner skyller supportrarna på domare och linjemän i stället för att erkänna att laget inte var bra nog att slå tabelljumbon.",
+         "t": "Sam Bird är optimistisk just för att klubben har Philippe Clement. En av värdarna oroar sig för att tränaren är större än klubben och att Norwich får börja om från noll om laget missar playoff i år.",
          "s": "o",
          "podd": [
-          "Norwich Talk"
+          "The TNC Podcast | A Norwich City Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Inför Wrexham manar en av värdarna till försiktighet. Callum Doyle är tillbaka hos motståndarna, Norwich har spelat två raka oavgjorda och det är något med ”Hollywood FC” som gör honom orolig.",
+         "s": "o",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Norwich Talk konstaterar man torrt att lagets styrka ”helt klart” ligger på bortaplan. Poäng som de som rann iväg hemma mot Preston har man helt enkelt inte råd att tappa fler av.",
-      "På Vital Norwich pekar man på uppspelet: när bollen vinns hålls den kvar i stället för att laget går rakt på, och motståndarna hinner hem och ställa upp sig. Det är ett fel som Clement måste se över, skriver man.",
-      "Tränaren får också kritik för sina byten, som flera tycker har stört mer än hjälpt i de två senaste matcherna. Trippelbytet mot Preston anses ha tagit udden av spelet."
+      "Norwich har fått en ny hårdhet, tror man i podden The TNC Podcast: en match som den mot Preston hade laget förlorat för en månad sedan, och nu kan det både spela fint och slåss. En stor del av förklaringen heter Sam Field, värvad som breddspelare och kritiserad i början av säsongen.",
+      "Nu kan han vara ett av de första namnen i elvan, med chansskapande och stabilitet från sin djupa roll, och Kenny McLean har fått riktig konkurrens. Ändå manar en av värdarna till försiktighet inför lördagen.",
+      "Två raka oavgjorda och något svårfångat med ”Hollywood FC” gör honom orolig."
      ],
      "citat": {
       "sagt": "Vinner vi inte är det oftast domaren eller linjemannen, aldrig att vi inte är tillräckligt bra för att slå ett bottenlag.",
@@ -2783,15 +2790,141 @@
       "datum": "2026-11-28"
      },
      "namn": [
-      "Clement"
+      "Sam Field",
+      "Kenny McLean"
      ],
-     "paSpel": "Att sluta tappa poäng hemma, där laget är som svagast."
+     "paSpel": "Hemmaformen: styrkan sitter borta, och hemma tål laget inga fler tappade poäng."
     },
     {
      "lag": "Wrexham",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Fearless in Devotion",
+       "avsnitt": "Episode 383 - Post Pompey Positivity",
+       "datum": "2026-11-30",
+       "adress": "https://fidpodcast.com/",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Värdarna tycker att backlinjen har börjat sitta. Max Cleworths återkomst kan inte överskattas, och Joe Worrall beskrivs som ledaren som vinner allt och fick en minut lång applåd för en tackling.",
+         "s": "h",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna undrar om Parkinsons försiktiga spelsätt har ett pris: när laget låter motståndaren ha bollen måste alla springa mer, och det kan förklara en del av de många skadorna.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Tim krävde nyligen att Anthony Patterson skulle petas. Sedan dess har laget släppt in två mål på fem matcher, och nu tror Tim att självförtroendet har vuxit hos målvakten.",
+         "s": "h",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om de knappa segrarna. Liam tycker om att vinna fult, medan andra hatade andra halvlek, när laget föll djupt och knappt fick ihop en passning på sista tredjedelen.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kieffer Moore såg slutkörd ut redan efter 50 minuter, eftersom han får jaga ensam när laget inte håller bollen.",
+         "s": "h",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ben Sheaf och Matty James ses som avgörande längst bak på mittfältet, men det är en ständig kamp att hålla dem friska. Liam undrar om Sheaf hade spelat på en högre nivå om han varit hel.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna ser likheter med förra säsongen, då laget låg 14:e–15:e fram till jul och sedan lyfte efter en stark helgperiod. De tror att ett nytt ryck är på väg.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Andy dämpar förväntningarna: laget är fortfarande inte bra, och när Josh Windass, Callum O'Hare och Nathan Broadhead kommer tillbaka blir det bara lite mer kreativt, inte briljant.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I podden Fearless in Devotion har backlinjen börjat sitta: Max Cleworths återkomst ”går inte att överskatta”, och Joe Worrall fick en lång applåd för en enda tackling. Men värdarna undrar vad Parkinsons försiktiga spel kostar.",
+      "När laget låter motståndaren ha bollen måste alla springa mer, och Kieffer Moore såg slutkörd ut redan efter 50 minuter av ensamt jagande. Hoppet hämtar de från förra säsongen, då laget lyfte först efter en stark helgperiod kring jul.",
+      "Allt speglar det året, menar de, och ett nytt ryck är på väg."
+     ],
+     "citat": {
+      "sagt": "Hur många fler skador får vi för att vi ställer upp laget för att trivas utan boll?",
+      "vem": null,
+      "podd": "Fearless in Devotion",
+      "typ": "podd",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "Max Cleworth",
+      "Joe Worrall",
+      "Parkinson",
+      "Kieffer Moore"
+     ],
+     "paSpel": "En sexpoängsmatch i mittskiktet, och ett test av tron på ett nytt julryck."
     }
    ]
   },
