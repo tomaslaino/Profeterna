@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-11-27T17:18:23.007Z",
+ "uppdaterad": "2026-11-30T16:50:00.256Z",
  "omgang": {
   "id": "2026-12-05-st4982",
   "matcher": [
@@ -2643,6 +2643,91 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 2
+  },
+  {
+   "id": "401879214",
+   "match": "Brentford – Manchester City",
+   "avspark": "2026-12-05T20:00Z",
+   "writtenAt": "2026-11-30T16:49:31.758Z",
+   "text": "Brentford tar emot ett City som inte vinner längre\n\nBrentford kommer från sin första seger på Old Trafford sedan 1937. Manchester City har spelat fem ligamatcher utan seger under Enzo Maresca. På lördag kväll möts de på Gtech Community Stadium, och hemmalaget saknar både sin målskytt och sin skadade anfallare.\n\nBrentford vann med 4–0 i Manchester i lördags, och klubbens egen matchrapport kallar det den första segern på Old Trafford sedan den 13 februari 1937 [1]. Keith Andrews tog det med ro: ”Harry Curtis was the last one, so I'm in pretty good company!” [1]. Callum Wilson gjorde båda målen i första halvlek och har nu 97 i Premier League. Han haltade sedan av efter 53 minuter [1], och hur allvarligt det är framgår inte. Wilson står som tveksam, och Thiago är avstängd. Därmed kan Brentford stå utan båda sina centrala anfallare. Kristoffer Ajer nickade in det tredje målet på en fast situation [1]. Det säger mer om ett lag än det mesta. Det ser du redan på uppvärmningen, på vem som står kvar och slår inlägg när de andra har gått in.\n\nCity spelade 2–2 mot serieledande Arsenal på söndagen. Enligt ESPN var det femte ligamatchen i rad utan seger [2]. Erling Haaland gjorde sitt tionde ligamål för säsongen och Enzo Fernández det andra, men Arsenal kvitterade två gånger. Den andra kvitteringen kom när Gianluigi Donnarumma missade en utboxning och bollen studsade in via Jurriën Timber [2]. I slutminuten blockerade Viktor Gyökeres en nick från Gvardiol, men någon straff blev det inte [2]. Ett lag som släpper in på det sättet borde ägna en torsdagsträning åt höga bollar. Till Brentford kommer City med tre dagar mellan matcherna och ett Champions League-möte direkt efteråt, medan Brentford har haft en hel vecka på sig. Brentford har hållit nollan i fem av tolv ligamatcher.\n\nTipset: X2 (City, men knappt)\n\nPrognosen ger City drygt hälften av chansen, men den vet inte att City har spelat fem ligamatcher utan seger [1] och att Donnarumma just tappade en enkel boll [1]. Den vet inte heller att Brentford kan stå utan både Thiago och Wilson [2]. Det drar åt båda hållen. City har Haaland i målform [1] och Brentford har fått in sina mål på få skott, så hemmalaget släpper nog in mer än tidigare. Jag ringar in tvåan och krysset. Ettan lämnar jag, eftersom anfallet är för tunt utan sina två nior.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Brentford tar emot ett City som inte vinner längre",
+   "lead": "Brentford kommer från sin första seger på Old Trafford sedan 1937. Manchester City har spelat fem ligamatcher utan seger under Enzo Maresca. På lördag kväll möts de på Gtech Community Stadium, och hemmalaget saknar både sin målskytt och sin skadade anfallare.",
+   "paragraphs": [
+    "Brentford vann med 4–0 i Manchester i lördags, och klubbens egen matchrapport kallar det den första segern på Old Trafford sedan den 13 februari 1937 [1]. Keith Andrews tog det med ro: ”Harry Curtis was the last one, so I'm in pretty good company!” [1]. Callum Wilson gjorde båda målen i första halvlek och har nu 97 i Premier League. Han haltade sedan av efter 53 minuter [1], och hur allvarligt det är framgår inte. Wilson står som tveksam, och Thiago är avstängd. Därmed kan Brentford stå utan båda sina centrala anfallare. Kristoffer Ajer nickade in det tredje målet på en fast situation [1]. Det säger mer om ett lag än det mesta. Det ser du redan på uppvärmningen, på vem som står kvar och slår inlägg när de andra har gått in.",
+    "City spelade 2–2 mot serieledande Arsenal på söndagen. Enligt ESPN var det femte ligamatchen i rad utan seger [2]. Erling Haaland gjorde sitt tionde ligamål för säsongen och Enzo Fernández det andra, men Arsenal kvitterade två gånger. Den andra kvitteringen kom när Gianluigi Donnarumma missade en utboxning och bollen studsade in via Jurriën Timber [2]. I slutminuten blockerade Viktor Gyökeres en nick från Gvardiol, men någon straff blev det inte [2]. Ett lag som släpper in på det sättet borde ägna en torsdagsträning åt höga bollar. Till Brentford kommer City med tre dagar mellan matcherna och ett Champions League-möte direkt efteråt, medan Brentford har haft en hel vecka på sig. Brentford har hållit nollan i fem av tolv ligamatcher."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Brentford FC",
+     "title": "Manchester United 0 Brentford 4: Bees end 89-year wait for victory at Old Trafford",
+     "url": "https://www.brentfordfc.com/en/news/match-reports-manchester-united-0-brentford-4-premier-league-28-11-2026-callum-wilson-kristoffer-ajer-kevin-schade",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "ESPN",
+     "title": "Arsenal 2-2 Man City (Nov 29, 2026) Game Analysis",
+     "url": "https://www.espn.com/soccer/report/_/gameId/401878753",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger City drygt hälften av chansen, men den vet inte att City har spelat fem ligamatcher utan seger [1] och att Donnarumma just tappade en enkel boll [1]. Den vet inte heller att Brentford kan stå utan både Thiago och Wilson [2]. Det drar åt båda hållen. City har Haaland i målform [1] och Brentford har fått in sina mål på få skott, så hemmalaget släpper nog in mer än tidigare. Jag ringar in tvåan och krysset. Ettan lämnar jag, eftersom anfallet är för tunt utan sina två nior.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "City, men knappt",
+    "sources": [
+     {
+      "n": 1,
+      "source": "ESPN",
+      "title": "Arsenal 2-2 Man City (Nov 29, 2026) Game Analysis",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401878753",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Brentford FC",
+      "title": "Manchester United 0 Brentford 4: Bees end 89-year wait for victory at Old Trafford",
+      "url": "https://www.brentfordfc.com/en/news/match-reports-manchester-united-0-brentford-4-premier-league-28-11-2026-callum-wilson-kristoffer-ajer-kevin-schade",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-11-30T16:49:31.758Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Brentford står utan sin avstängda anfallare och kanske utan målskytten som haltade av i förra matchen. Då blir det tunt framåt, och det vet de om. Men de har haft en hel vecka på sig och har hållit nollan i fem av tolv ligamatcher, så de vet precis vad de ska göra utan boll.",
+     "City har gått fem ligamatcher utan seger. De spelar här på tre dagars vila och med Champions League direkt efteråt, och målvakten missade nyss en enkel utboxning. Haaland gör sitt, så är det bara. Men Brentford nickar in mål på fasta situationer, och mot en målvakt som tvekar i luften räcker det med en hörna. Kryss och ingenting annat."
+    ],
+    "tecken": [
+     1
+    ],
+    "resultat": "1–1",
+    "tips": "2026-11-30T16:49:31.758Z",
+    "uppdrag": {
+     "fraser": [
+      "Så är det bara",
+      "Äsch"
+     ],
+     "krydda": "Ikke noget at tale om, som man säger i Aalborg.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-11-30T16:49:52.551Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
   }
  ]
 }
