@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T20:08:46.469Z",
+ "uppdaterad": "2026-11-30T20:19:45.549Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2925,6 +2925,158 @@
       "Kieffer Moore"
      ],
      "paSpel": "En sexpoängsmatch i mittskiktet, och ett test av tron på ett nytt julryck."
+    }
+   ]
+  },
+  {
+   "id": "401880117",
+   "nr": 10,
+   "match": "Portsmouth – West Bromwich Albion",
+   "lag": [
+    "Portsmouth",
+    "West Bromwich Albion"
+   ],
+   "avspark": "2026-12-05T15:00:00.000Z",
+   "skriven": "2026-11-30T20:19:45.549Z",
+   "rubrik": "West Brom sparar det bästa till sist",
+   "ingress": null,
+   "summering": "West Brom har en tränare som inte tar emot ursäkter och ett lag som avgör sent, men ett mittförsvar som inte tål en enda skada till.",
+   "delar": [
+    {
+     "lag": "Portsmouth",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    },
+    {
+     "lag": "West Bromwich Albion",
+     "kallor": [
+      {
+       "podd": "Albion Analysis",
+       "avsnitt": "Bolton (a) & Bristol C (h): Mozza's Mentality Monsters",
+       "datum": "2026-11-29",
+       "adress": "https://albionanalysis.substack.com/",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Nat Phillips spelade mot Bristol City på grund av motståndarens fasta situationer och var lagets bästa försvarare. Värdarna ser honom och George Campbell som val för olika motstånd: Phillips för luftdueller, Campbell för passningar som bryter linjer.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Callum Styles på mitten fungerade inte mot Bristol City, och laget blev för öppet. Värdarna tror inte att han spelar centralt igen så länge det finns andra alternativ, utan att han återgår till vänsterbacken.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Tidigt under säsongen vann West Brom på att Jimmy Morgan satte nästan varje chans och Max O'Leary räddade allt. Nu skapar laget över två förväntade mål per match och släpper till nästan ingenting, och supportrarna ser det som en sundare grund.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Laget har gjort nio mål de sista femton minuterna under de nio senaste matcherna. Inget lag i övre halvan har lett sina matcher kortare tid. West Brom håller matcherna jämna länge och avgör dem sent.",
+         "s": "h",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Connor Townsend skapade flest chanser mot Bristol City men får ingen uppskattning, eftersom vändningen kom efter att han byttes ut. Enligt värdarna borde Jimmy Morgan ha gjort mål på hans inlägg.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna menar att James Morrison aldrig ger spelarna ursäkter, inte ens med en tunn trupp och tre matcher på en vecka. Föregångaren Ryan Mason klagade på spelschemat och fick enligt dem spelarna att känna sig trötta.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Truppen är den tunnaste på länge, och supportrarna frågar sig när laget börjar tappa. Ändå hittar spelarna vägar att vinna. Särskilt i mittförsvaret är laget en skada från att få skrapa i botten.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Med 17 poäng på nio bortamatcher har Morrison tagit fler bortapoäng än de tre tidigare tränarna tillsammans på 25 matcher. Värdarna ser det som en följd av hans budskap att laget ska försöka vinna överallt.",
+         "s": "h",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Nat Phillips spelade mot Bristol City på grund av motståndarens fasta situationer och var lagets bästa försvarare. Värdarna ser honom och George Campbell som val för olika motstånd: Phillips för luftdueller, Campbell för passningar som bryter linjer. Callum Styles på mitten fungerade inte mot Bristol City, och laget blev för öppet. Värdarna tror inte att han spelar centralt igen så länge det finns andra alternativ, utan att han återgår till vänsterbacken.",
+      "Tidigt under säsongen vann West Brom på att Jimmy Morgan satte nästan varje chans och Max O'Leary räddade allt. Nu skapar laget över två förväntade mål per match och släpper till nästan ingenting, och supportrarna ser det som en sundare grund. Laget har gjort nio mål de sista femton minuterna under de nio senaste matcherna. Inget lag i övre halvan har lett sina matcher kortare tid. West Brom håller matcherna jämna länge och avgör dem sent. Connor Townsend skapade flest chanser mot Bristol City men får ingen uppskattning, eftersom vändningen kom efter att han byttes ut. Enligt värdarna borde Jimmy Morgan ha gjort mål på hans inlägg.",
+      "Värdarna menar att James Morrison aldrig ger spelarna ursäkter, inte ens med en tunn trupp och tre matcher på en vecka. Föregångaren Ryan Mason klagade på spelschemat och fick enligt dem spelarna att känna sig trötta. Truppen är den tunnaste på länge, och supportrarna frågar sig när laget börjar tappa. Ändå hittar spelarna vägar att vinna. Särskilt i mittförsvaret är laget en skada från att få skrapa i botten. Med 17 poäng på nio bortamatcher har Morrison tagit fler bortapoäng än de tre tidigare tränarna tillsammans på 25 matcher. Värdarna ser det som en följd av hans budskap att laget ska försöka vinna överallt."
+     ],
+     "citat": {
+      "sagt": "Så Rabby är, trots alla sina kvaliteter, ett gående gult kort, eftersom han inte kan hålla tyst.",
+      "vem": "Chris Hall",
+      "podd": "Albion Analysis",
+      "typ": "podd",
+      "datum": "2026-11-29"
+     },
+     "paSpel": "Ännu ett bortaprov för Morrisons budskap om att vinna överallt."
     }
    ]
   },
