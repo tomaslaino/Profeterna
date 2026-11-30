@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T19:40:05.162Z",
+ "uppdaterad": "2026-11-30T19:50:22.176Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2328,14 +2328,21 @@
     "Birmingham City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:50:53.496Z",
-   "rubrik": "Davies två förluster från att bli gympalärare igen",
+   "skriven": "2026-11-30T19:50:22.176Z",
+   "rubrik": "Ett långt inkast till, ber man på The Valley",
    "ingress": null,
-   "summering": "Charltons supportrar förstår inte varför laget slår långbollar mot en anfallare som inte är byggd för dem. Birminghams supportrar ifrågasätter Davies byte efter utvisningen mot Bolton och oroar sig för andrabollarna vid fasta situationer.",
+   "summering": "Charlton har ett lätt mittfält och en rådvill tränare men drömmer om ett inkast. Birmingham vinner första nicken men tappar andrabollen, och hyllningarna av Davies kan snabbt vända.",
    "delar": [
     {
      "lag": "Charlton Athletic",
      "kallor": [
+      {
+       "podd": "From the Valley Floyd - A Charlton Athletic Podcast",
+       "avsnitt": "Blackburn Rovers 1 Charlton 0 Match Review",
+       "datum": "2026-11-29",
+       "adress": "https://rss.com/podcasts/from-the-valley-floyd-a-charlton-athletic-podcast/3368030",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "All Charlton first team matches from 1905 onwards · Blackburn Rovers v Charlton Athletic Match Thread · Climate Change & Nature thread",
@@ -2346,8 +2353,46 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Värden vill ha Miles Leaburn på topp i stället för Charlie Kelman nästan varje vecka. Han menar att Kelman är för liten, för svag och inte gör de löpningar som öppnar ytor, och att han behöver ett lag som skapar mycket.",
+         "s": "o",
+         "podd": [
+          "From the Valley Floyd - A Charlton Athletic Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Mittfältet är för lättviktigt och lag springer över Charlton rent fysiskt. Varken Coventry, Carey eller Rankin-Costello är fysiska spelare, och laget saknar en box-till-box-mittfältare som kan vinna dueller.",
+         "s": "o",
+         "podd": [
+          "From the Valley Floyd - A Charlton Athletic Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Trots flera fina räddningar i Blackburn anser värden att Arthur Okonkwo inte behärskar straffområdet och att hans utsparkar är för dåliga. Okonkwo passar enligt honom bättre i ett lag som har mer boll.",
+         "s": "o",
+         "podd": [
+          "From the Valley Floyd - A Charlton Athletic Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Mot Blackburn spelade Charlton långboll efter långboll mot Charlie Kelman, som supportrarna inte ser som en target. Var det planen borde Miles Leaburn ha startat i stället.",
          "s": "o",
@@ -2369,20 +2414,25 @@
           "2026-11-28"
          ],
          "typ": "forum"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
         {
-         "t": "Supportrarna varnar för att läsa för mycket i segern mot Lincoln. Laget kan prestera som i tisdags men gör det sällan, och de två senaste lördagarna har det inte blivit några mål alls.",
-         "s": "o",
+         "t": "Bortalaget ser platt och självförtroendelöst ut, och tränaren Nathan Jones verkade enligt värden helt rådvill efter matchen. Jones funderade högt på att spela med olika lag och formationer hemma och borta.",
+         "s": "b",
          "podd": [
-          "NOT606"
+          "From the Valley Floyd - A Charlton Athletic Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "I en svag lagprestation var målvakten Arthur Okonkwo och Conor Coventry de enda som slapp kritik. Coventry kämpade hela matchen.",
+         "t": "Storsegern mot Lincoln gav lite optimism, men den försvann i Blackburn. Supportrarna känner att laget blir överkört på bortaplan.",
          "s": "o",
          "podd": [
           "NOT606"
@@ -2395,50 +2445,38 @@
        ]
       },
       {
-       "amne": "klubb",
+       "amne": "match",
        "punkter": [
         {
-         "t": "Storsegern mot Lincoln gav lite optimism, men den försvann i Blackburn. Supportrarna känner att laget blir överkört på bortaplan.",
+         "t": "Mot Birmingham på The Valley väntar sig värden att Charlton förlorar bollinnehavet stort. Han vill ändå att laget håller bollen längs marken, eftersom hemmamatcherna är där laget kan spela tekniskt.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "From the Valley Floyd - A Charlton Athletic Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-29"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Förväntningarna är måttliga. Supportrarna räknar med en säsong av upp- och nedgångar och är nöjda om laget slutar högre än förra säsongen.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Supportrarna på forumet NOT606 minns förlusten i Blackburn som långboll efter långboll mot Charlie Kelman. Han är ingen target, menar de, och var det planen borde Miles Leaburn ha startat.",
-      "Krossen mot Lincoln väckte lite optimism, men den försvann lika fort. Känslan är att laget blir ”överkörda på bortaplan”, och två lördagar i rad har det inte blivit ett enda mål.",
-      "Förväntningarna är ändå måttliga: slutar laget högre än förra säsongen räcker det för många."
+      "I podden From the Valley Floyd drömmer man om ännu ett 1–0 mot Birmingham på ett långt inkast, men tvivlar på att ”blixten slår ner tre gånger”.",
+      "Bollen får gästerna gärna ha, men på The Valley vill värden se den längs marken. Problemet är ett mittfält utan en enda spelare som vinner dueller, så lagen springer helt enkelt över Charlton.",
+      "Efter förlusten i Blackburn verkade Nathan Jones rådvill och funderade högt på olika lag hemma och borta. Supportrarna känner att laget blir överkört på bortaplan, så tanken är inte helt galen."
      ],
      "citat": {
-      "sagt": "För att vara rättvis gjorde Okonkwo en bra match. Han och Coventry går fria från kritik hos mig.",
-      "vem": "Ponders Revisited",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-11-28"
+      "sagt": "Lagen springer över oss rent fysiskt, för Coventry, Carey och Rankin-Costello är inga fysiska fotbollsspelare, det kan man inte säga om någon av dem.",
+      "vem": "Cam Alston",
+      "podd": "From the Valley Floyd - A Charlton Athletic Podcast",
+      "typ": "podd",
+      "datum": "2026-11-29"
      },
      "namn": [
-      "Charlie Kelman",
-      "Miles Leaburn"
+      "Nathan Jones"
      ],
-     "paSpel": "Beviset att insatsen mot Lincoln inte var en engångsföreteelse."
+     "paSpel": "Att glömma Blackburn, och helst en tredje inkastseger mot samma motståndare."
     },
     {
      "lag": "Birmingham City",
@@ -2571,22 +2609,22 @@
       }
      ],
      "text": [
-      "På forumet Small Heath Alliance hyllas Chris Davies för både resultaten och spelstilen. Supportrarna vet ändå hur fort det kan vända: förlorar laget de två närmaste matcherna blir han åter oerfaren, naiv och ”lite av en gympalärare”.",
-      "Mot Bolton blev James Beadle utvisad, och Davies bytte då till tre mittbackar. Det kritiseras nu, eftersom Bolton ändå fick slå in inlägg efter inlägg trots fem försvarare på planen.",
-      "Bloggen Expected Birmingham pekar på de fasta situationerna, där bara tre lag släpper till mer. Laget vinner den första nicken men förlorar andrabollen."
+      "På Substack-bloggen Expected Birmingham ser man ett försvar som lever över sina tillgångar: bäst i serien räknat i insläppta mål, nionde räknat i xG. Skribenten tror att motståndarnas avslut kommer att bli bättre.",
+      "Svagheten sitter i andrabollen vid fasta situationer: första nicken vinns, det som kommer efter förloras.",
+      "Förlusten i Bolton, med Beadle utvisad, har skakat om forumet Small Heath Alliance. Chris Davies hyllas för både resultat och spelstil, men supportrarna vet hur fort domen kan vända om de två närmaste matcherna går förlorade."
      ],
      "citat": {
-      "sagt": "Räknat i insläppta mål har Birmingham Championships bästa försvar. Räknat i insläppt xG har de det nionde bästa.",
-      "vem": null,
-      "podd": "Expected Birmingham (xB) – Substack",
-      "typ": "media",
-      "datum": "2026-11-29"
+      "sagt": "Då blir han återigen oerfaren, taktiskt naiv på den här nivån och ärligt talat lite av en gympalärare.",
+      "vem": "newblue",
+      "podd": "Small Heath Alliance",
+      "typ": "forum",
+      "datum": "2026-11-30"
      },
      "namn": [
-      "Chris Davies",
-      "James Beadle"
+      "Beadle",
+      "Chris Davies"
      ],
-     "paSpel": "Davies rykte: en förlust till och han är halvvägs till gympalärare igen."
+     "paSpel": "Tränarens anseende: en förlust till, och kritikerna kan vara tillbaka."
     }
    ]
   },
