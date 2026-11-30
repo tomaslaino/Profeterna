@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T18:40:56.941Z",
+ "uppdaterad": "2026-11-30T18:48:24.275Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1040,14 +1040,21 @@
     "Ipswich Town"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T17:48:44.798Z",
-   "rubrik": "Sexa i tabellen, men blicken fastnar på strecket",
+   "skriven": "2026-11-30T18:48:24.275Z",
+   "rubrik": "Ipswich tar Elland Road som en ren bonus",
    "ingress": null,
-   "summering": "Leeds-supportrarna är nöjda med klubben men tänker fortfarande nedåt, och Farke belönar den som kliver in. Ipswich spelar öppet med flit och tappar orken runt timmen, nu i veckans tredje match.",
+   "summering": "Leeds bärs av tre nyförvärv och en tränare som belönar form, men läktaren tänker hellre på strecket än på Europa. Ipswich läcker mål när orken tryter och lutar sig mot Enciso.",
    "delar": [
     {
      "lag": "Leeds United",
      "kallor": [
+      {
+       "podd": "Leeds, That! - A Leeds United Fan Podcast",
+       "avsnitt": "EUROPE? Leeds 3-0 Coventry Reaction + Man City Preview",
+       "datum": "2026-11-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/leeds-that-a-leeds-united-fan-podcast/id1473091800?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Marching On Together",
        "avsnitt": "Rate our team performance vs Coventry. Poll of the Day (29th Nov) · Excluding the goals - YOUR FAVOURITE MOMENTS v Coventry - Poll of the Day (30th Nov) · Player Ratings vs Coventry (h) - Where are our usual raters?",
@@ -1072,24 +1079,41 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "Tränaren Daniel Farke sa på presskonferensen i måndags att han inte har några skador eller sjukdomar att rapportera. Den enda som saknas är Jayden Bogle, som är avstängd.",
-         "s": "b",
+         "t": "För bara några veckor sedan ansågs laget sakna udd framåt. Enligt värdarna har Leeds skapat 17 klara chanser mot motståndarnas två under de tre senaste segrarna.",
+         "s": "h",
          "podd": [
-          "Leeds Live"
+          "Leeds, That! - A Leeds United Fan Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+         "typ": "podd"
+        },
+        {
+         "t": "Sean Longstaff var länge petad men har spelat sig tillbaka och anses nu ha sin plats på meriter. Supportrarna ser det som bevis på att Farkes förtroende är äkta, ett budskap till Wilson, James, Bijol och Rodon.",
+         "s": "o",
+         "podd": [
+          "Leeds, That! - A Leeds United Fan Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Calvert-Lewin har flera gånger valt att passa i stället för att skjuta från bra lägen, troligen av osäkerhet. Supportrarna vill nu se honom göra mål även från snävare vinklar och längre avstånd.",
+         "s": "o",
+         "podd": [
+          "Leeds, That! - A Leeds United Fan Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna ser att Leeds har slipat på sin uppställning i ett år och har bättre kondition än motståndarna. Det märktes när Coventry försökte spela med samma formation men inte orkade hela matchen.",
          "s": "o",
@@ -1100,39 +1124,6 @@
           "2026-11-29"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att Farke låter den som kommer in och gör det bra behålla tröjan. Så har Elvedi gått före Bijol, Justin före Rodon och Longstaff före Stach, utan att nivån har sjunkit.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter går emot hyllningarna. Han tycker att spelet mot Coventry, sett för sig och med hänsyn till motståndet, bara var värt en sjua: under långa perioder handlade det om att hålla resultatet.",
-         "s": "o",
-         "podd": [
-          "Marching On Together"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En kritisk supporter tycker att Bijol är för långsam för en backlinje med fyra. Han menar också att Elvedi, som läser spelet och bryter passningar, skulle passa bäst till höger i en trebackslinje, där Rodon och Justin redan slåss om platsen.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -1140,44 +1131,56 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Trots sjätteplatsen tänker flera supportrar fortfarande nedåt i tabellen. De räknar avståndet ner till nedflyttningsstrecket hellre än att drömma om Europa.",
+         "t": "Supportrarna förklarar klättringen från 14:e till 7:e plats med tre nyförvärv i elvan: Elvedi, Muharemovic och Trafford. Så länge de presterar ser de framgången som ingen tillfällighet.",
          "s": "o",
          "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Många supportrar vill hellre se Manchester United åka ur än att Leeds når Europa. De tycker inte att truppen är redo för Europaspel och tycker att de mindre turneringarna är meningslösa: Champions League eller ingenting.",
-         "s": "o",
-         "podd": [
-          "NOT606"
+          "Leeds, That! - A Leeds United Fan Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Den gamla kritiken mot klubben har tystnat. Supportrar som tidigare klagade på ägarna och sportcheferna säger att de nu är där de alltid ville vara.",
+         "t": "Trots tre raka segrar finns tvivel kvar. En av värdarna menar att flera mittfältare och anfallare kanske inte räcker för att ta laget till nästa nivå, och att de nu måste visa att de kan vara jämna.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Leeds, That! - A Leeds United Fan Podcast"
          ],
          "datum": [
-          "2026-11-29"
+          "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna tror att Ampadus självklara kontraktsförlängning satte tonen för förlängningarna av Calvert-Lewin och Tanaka. Calvert-Lewin ska enligt uppgifter ha sagt nej till Manchester United.",
+         "s": "o",
+         "podd": [
+          "Leeds, That! - A Leeds United Fan Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna ser Leeds som en av utmanarna om en Europaplats och räknar med att två eller tre oväntade lag tar sig dit. De varnar ändå för ett tufft spelschema framöver.",
+         "s": "o",
+         "podd": [
+          "Leeds, That! - A Leeds United Fan Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Leeds är sexa, men på NOT606 räknar man hellre avståndet ner till nedflyttningsstrecket än drömmer om Europa. Truppen anses inte redo, och för många gäller ”Champions League eller ingenting”. Hellre ser de Manchester United åka ur.",
-      "Under Daniel Farke får den som kliver in och gör det bra behålla tröjan. Så har Sean Longstaff gått före Stach, och tränaren berömmer honom för att han ”springer och springer”. Med Bogle avstängd mot Manchester City på onsdag tror lokaltidningen att Joe Rodon får starta och därmed chansen att ta en plats."
+      "I podden Leeds, That! har man ett enkelt svar på varför laget klättrar: Elvedi, Muharemovic och Trafford, de tre nyförvärven i elvan. ”Svaret är egentligen de där tre.”",
+      "Farke låter den som kliver in och gör det bra behålla tröjan. Sean Longstaff var länge petad men har spelat sig tillbaka, och supportrarna ser honom som beviset på att tränarens förtroende är äkta.",
+      "Ändå vill få drömma. På NOT606 räknar flera hellre avståndet ner till nedflyttningsstrecket än upp mot Europa, och för många gäller Champions League eller ingenting."
      ],
      "citat": {
       "sagt": "Allt mitt gnäll riktade sig mot odugliga ägare och sportchefer som höll oss tillbaka. Nu är vi på en väldigt lycklig plats.",
@@ -1187,17 +1190,24 @@
       "datum": "2026-11-29"
      },
      "namn": [
-      "Daniel Farke",
-      "Sean Longstaff",
-      "Stach",
-      "Bogle",
-      "Joe Rodon"
+      "Elvedi",
+      "Muharemovic",
+      "Trafford",
+      "Farke",
+      "Sean Longstaff"
      ],
-     "paSpel": "Mer marginal ner mot strecket, inte ett steg närmare någon Europadröm."
+     "paSpel": "Matchen efter City, och ett prov på den jämnhet podden efterlyser."
     },
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Blue Monday: An Ipswich Town Podcast",
+       "avsnitt": "🔍 COVENTRY V IPSWICH TOWN MATCH PREVIEW | PREMIER LEAGUE | The Prematch Show",
+       "datum": "2026-11-30",
+       "adress": "https://shows.acast.com/bluemondaypodcast/episodes/coventry-v-ipswich-town-match-preview-premier-league-the-pr",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Coventry City vs Ipswich Town · Villa at home. · Todays match!",
@@ -1229,6 +1239,22 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Sasa Lukic har spelat 90 minuter tre gånger i rad, landskamp för Serbien inräknat. Värdarna tycker att han är för viktig för spelet för att vila mot Coventry, men om han ska vila så blir det mot Leeds.",
+         "s": "o",
+         "podd": [
+          "Blue Monday: An Ipswich Town Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
@@ -1254,92 +1280,87 @@
          "typ": "forum"
         },
         {
-         "t": "Supportrarna menar att Ipswich är på väg mot Premier League-rekordet för flest matcher i rad utan att hålla nollan, om man räknar in förra sejouren i högsta serien.",
-         "s": "h",
+         "t": "Julio Enciso är enligt supportrarna lagets klart bästa spelare. Han är den som måste stå för målen och assisten om Ipswich ska klara sig kvar.",
+         "s": "o",
          "podd": [
-          "NOT606"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Mittbacksparet O'Shea och Diop fungerar inte ihop, menar supportrarna, eftersom båda är högerfotade backar. Fortsätter laget att släppa in två mål per match väntar nedflyttning.",
+         "t": "Försvaret är det stora orosmomentet. Supportrarna ser det som oundvikligt att Ipswich släpper in mål, och mot Villa missades chansen att rensa efter en hörna. Andra halvlek mot Villa var dock stramare.",
          "s": "o",
          "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Christian Walton delar supportrarna. Han är osäker med fötterna och vågar inte spela ut bakifrån, men gör stora räddningar som håller laget kvar i matcherna. Mot Villa räddade han en poäng.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Anfallet hänger på Enciso, menar supportrarna: det är han som måste trolla fram något i varje match.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Laget hamnar ständigt i underläge tidigt och tvingas jaga. Supportrarna gläds åt karaktären i upphämtningarna men vill att laget gör första målet någon gång.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Ipswich har inte hållit nollan på 31 Premier League-matcher i rad, sedan 2–0 mot Chelsea i december 2024. Bara Manchester United väntar också på sin första nolla den här säsongen.",
-         "s": "h",
-         "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Exequiel Palacios har inte sett ut som sig själv sedan han kom hem från landslaget i Argentina. Han muttrade när han byttes ut mot Villa, och i supporterkretsar spekuleras det om att han fått en smäll.",
+         "s": "h",
+         "podd": [
+          "Blue Monday: An Ipswich Town Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna vill rotera inför Leeds borta och satsa allt på Coventry. Allt Ipswich tar med sig från Elland Road ser de som en ren bonus.",
+         "s": "o",
+         "podd": [
+          "Blue Monday: An Ipswich Town Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna såg Leeds slå Coventry med 3–0 och menar att Leeds borde ha lett långt tidigare. Dominic Calvert-Lewin lämnades omarkerad på en fast situation och nickade in direkt.",
+         "s": "h",
+         "podd": [
+          "Blue Monday: An Ipswich Town Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Ipswich har gått 31 Premier League-matcher utan att hålla nollan, och på NOT606 tror man att rekordet snart är deras. Gary O'Neil medger att laget är för öppet, men vill inte ”bara stänga butiken” med spelare som Enciso och Fatawu.",
-      "Supportrarna ser samma mönster vecka efter vecka: runt timmen tröttnar benen, målen kommer och bytena dröjer. Mot Villa såg Emersonn slut ut långt innan han byttes. Och Leeds blir den tredje matchen på en vecka."
+      "I podden Blue Monday vill man rotera inför Elland Road, där allt som följer med hem är ”en ren bonus”. Ska Sasa Lukic vila någon gång är det här.",
+      "Oron gäller försvaret, som har gått 31 Premier League-matcher utan att hålla nollan. På NOT606 ser man målen komma runt timmen, när benen tar slut och bytena dröjer.",
+      "Gary O'Neil tänker ändå inte stänga butiken, eftersom det inte passar spelare som Julio Enciso och Leif Davis."
      ],
      "citat": {
-      "sagt": "Det är bra att vi kämpar oss tillbaka i matcherna, men vi skulle verkligen behöva göra första målet någon gång.",
+      "sagt": "Vi är väldigt beroende av att Enciso trollar fram något i varje match.",
       "vem": "Roystonblue",
       "podd": "NOT606",
       "typ": "forum",
       "datum": "2026-11-29"
      },
      "namn": [
+      "Sasa Lukic",
       "Gary O'Neil",
-      "Enciso",
-      "Fatawu",
-      "Emersonn"
+      "Julio Enciso",
+      "Leif Davis"
      ],
-     "paSpel": "Att ta sig helskinnad fram till januari, då det sköra försvaret ska förstärkas."
+     "paSpel": "Tredje matchen på en vecka; podden vill rotera och kallar allt en bonus."
     }
    ]
   },
