@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T05:29:35.143Z",
+ "uppdaterad": "2026-12-01T05:57:27.441Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3399,10 +3399,10 @@
     "Queens Park Rangers"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-12-01T04:08:04.425Z",
-   "rubrik": "Ena läktaren kräver rotation, den andra har fått nog",
+   "skriven": "2026-12-01T05:54:25.933Z",
+   "rubrik": "Stokepodden är nästan glad att sviten brast",
    "ingress": null,
-   "summering": "Stoke saknar kreativitet på kanterna och har en tränare som ogärna roterar. QPR saknar Jimmy Dunne, och supportrarna har tröttnat på att tränaren roterar för mycket.",
+   "summering": "Stoke tar förlusten med ro men saknar fortfarande kreativitet på kanterna och oroar sig för att tränaren inte roterar. QPR har ett mittfält som går att stänga och ett anfall som sällan lossnar borta.",
    "delar": [
     {
      "lag": "Stoke City",
@@ -3419,6 +3419,13 @@
        "avsnitt": "West Ham United (A)",
        "datum": "2026-11-29",
        "adress": "https://soundcloud.com/thepotterspodcast/west-ham-united-a",
+       "typ": "podd"
+      },
+      {
+       "podd": "Every Step Along The Way - A Stoke City Podcast",
+       "avsnitt": "Match Review: West Ham 1-0 Stoke",
+       "datum": "2026-11-29",
+       "adress": "https://shows.acast.com/every-step-along-the-way/episodes/match-review-west-ham-1-0-stoke",
        "typ": "podd"
       }
      ],
@@ -3463,6 +3470,17 @@
           "2026-11-29"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Supportrarna tycker att Stoke har gått på tom tank i den tredje matchen under en tät vecka, och att det har hänt förut i höst. Deras enda klagomål är att Robbins såg tröttheten men väntade för länge med att byta.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -3501,17 +3519,6 @@
           "2026-11-29"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Värdarna ser Mark Robins som den manager som kommer närmast Tony Pulis, främst i hur han hanterar spelarna, och Pulis ser de som klubbens bästa manager genom tiderna.",
-         "s": "o",
-         "podd": [
-          "Every Step Along The Way - A Stoke City Podcast"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -3533,10 +3540,17 @@
       }
      ],
      "text": [
-      "I The Potters Podcast vet man var det brister: inte i anfallet utan i kreativiteten på kanterna. Justin Devenny saknar farten för att vara ytter, och Bae Jun-Ho har inte slagit ett enda träffsäkert inlägg den här säsongen.",
-      "Värdarna vill också att den envise Mark Robins roterar inför ett späckat schema och ger Tomás Rigo och Junior Tchamadeu speltid. Annars kör han samma spelare tills skadorna kommer, som förra säsongen.",
-      "En av dem är nästan glad över förlusten. Trycket från sviten är borta, och laget kan gå under radarn igen."
+      "En av värdarna i The Potters Podcast är nästan glad över förlusten mot West Ham. Sviten utan förlust ligger inte längre på ryggen, snacket om ligaseger tystnar och laget kan gå under radarn igen.",
+      "Felet sitter enligt podden på kanterna, inte i anfallet. Justin Devenny saknar farten för en ytterroll, och Bae Jun-Ho har ännu inte en enda målgivande passning.",
+      "Den stora oron gäller schemat. Inför sju matcher på knappt en månad väljer Mark Robins helst samma spelare som förra säsongen, innan skadorna kom, medan supportrarna vill se Tomás Rigo och Junior Tchamadeu få chansen."
      ],
+     "citat": {
+      "sagt": "Man måste rotera lite. Problemet med Mark Robins är att han är envis.",
+      "vem": null,
+      "podd": "The Potters Podcast - A Stoke City Podcast",
+      "typ": "podd",
+      "datum": "2026-11-29"
+     },
      "namn": [
       "Justin Devenny",
       "Bae Jun-Ho",
@@ -3544,7 +3558,7 @@
       "Tomás Rigo",
       "Junior Tchamadeu"
      ],
-     "paSpel": "Att inte bli laget som får igång QPR lagom till jul."
+     "paSpel": "Startskottet på ett tätt schema, och chansen att svara direkt efter bakslaget."
     },
     {
      "lag": "Queens Park Rangers",
@@ -3712,26 +3726,25 @@
       }
      ],
      "text": [
-      "Julien Stéphans rotation har blivit forumens stora irritationsmoment: sex ändringar i elvan mot Sheffield United, och i paus fick hela anfallet gå. Först med Paul Smyth, Kwame Poku och Rumarn Burrell på planen kom farten, men Stéphan antydde själv att han är bunden av hur mycket de tre kan spela.",
-      "Mittbacken Jimmy Dunne saknas i båda straffområdena, och utan honom kallas de fasta situationerna ”rena amatörgrejer”.",
-      "Inför Stoke borta är respekten för Mark Robins stor, och många tar gärna en poäng."
+      "På NOT606 tror man att Sheffield United har ritat en mall åt resten av serien. De lät målvakten vara och markerade i stället bort hela mittfältet. Richard Kone löpte i djupled hela första halvlek utan att få en enda boll.",
+      "Julien Stéphans rotation är omstridd. Själv antydde han att han är bunden av speltiden för Rumarn Burrell, Paul Smyth och Kwame Poku, trion som gav laget fart efter paus.",
+      "På Loft For Words har man respekt för Stoke och oroar sig för att laget sällan ser ut att göra mål på bortaplan."
      ],
      "citat": {
-      "sagt": "Vi fortsätter med vad jag tycker är en meningslös spark över sidlinjen, och ger bort bollen vid våra avsparkar. Det gör mig galen.",
-      "vem": "thehat",
-      "podd": "Loft For Words",
+      "sagt": "Tyvärr en sådan match att glömma som vi ofta bjuder på efter ett par bra. Det är hoppet som dödar en …",
+      "vem": "Sooperhoop",
+      "podd": "NOT606",
       "typ": "forum",
-      "datum": "2026-11-30"
+      "datum": "2026-11-29"
      },
      "namn": [
+      "Richard Kone",
       "Julien Stéphan",
-      "Paul Smyth",
-      "Kwame Poku",
       "Rumarn Burrell",
-      "Jimmy Dunne",
-      "Mark Robins"
+      "Paul Smyth",
+      "Kwame Poku"
      ],
-     "paSpel": "Ett stort test, där många på läktaren gärna skriver under på en poäng."
+     "paSpel": "Ett stort test, där många på läktaren gärna nöjer sig med en poäng."
     }
    ]
   },
