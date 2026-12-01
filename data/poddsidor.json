@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T04:59:51.735Z",
+ "uppdaterad": "2026-12-01T05:12:07.101Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1537,10 +1537,10 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-05T17:30:00.000Z",
-   "skriven": "2026-12-01T04:05:15.826Z",
-   "rubrik": "Forest firar Chelsea, men veteranerna har sett det förut",
+   "skriven": "2026-12-01T05:12:07.101Z",
+   "rubrik": "Forest bävar mer för Brighton än för storlagen",
    "ingress": null,
-   "summering": "Forest har fått ett mittfält som sliter, men läktaren minns hur fort ruset brukar gå över. Brighton grälar om vem som ska stå längst fram, och laget ser trött ut.",
+   "summering": "Forest har fått en slitvarg i McAtee men tror inte på en ny storkväll på City Ground. Brighton grälar om vem som ska stå på topp och ser trött ut kring Gross.",
    "delar": [
     {
      "lag": "Nottingham Forest",
@@ -1557,6 +1557,13 @@
        "avsnitt": "Can Forest shift the narrative after Chelsea win and end relegation battle talk?",
        "datum": "2026-11-30",
        "adress": "https://podcasts.apple.com/gb/podcast/forest-focus/id1718916536?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "1865: A View From The Forest 🔴⚪️ #nffc",
+       "avsnitt": "The 1865 Match Report: Forest 3 - 2 Chelsea; a Tale of Two Morgans",
+       "datum": "2026-11-28",
+       "adress": "https://eighteensixtyfive.football",
        "typ": "podd"
       },
       {
@@ -1618,6 +1625,17 @@
          "typ": "podd"
         },
         {
+         "t": "Värdarna menar att Sels inte passar Glasners högre försvarslinje. Han stannar på linjen, gör sig liten och kommenderar inte straffområdet. De tror att en målvakt blir en av värvningarna i januari.",
+         "s": "o",
+         "podd": [
+          "1865: A View From The Forest 🔴⚪️ #nffc"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Enligt värdarna har nästan varje mål Forest släppt in gått att förhindra, oftast efter bolltapp eller förlorade andrabollar. Gästen pekar också på att Milenkovic har tappat självförtroendet och att Murillo inte var i full form vid säsongsstarten.",
          "s": "o",
          "podd": [
@@ -1631,17 +1649,6 @@
         {
          "t": "När Forest bygger anfall är Daniel Muñoz ofta lagets högst placerade spelare. Det är ett tveeggat svärd: han har ibland varit sen att hålla koll bakåt, vilket kostade mot både Coventry och Manchester City.",
          "s": "h",
-         "podd": [
-          "1865: A View From The Forest 🔴⚪️ #nffc"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Supportrarna oroar sig för att Glasners Forest har svårt mot lag som ligger lågt och kontrar. De ser ytorna bakom wingbackarna som den svaga punkten.",
-         "s": "o",
          "podd": [
           "1865: A View From The Forest 🔴⚪️ #nffc"
          ],
@@ -1708,9 +1715,9 @@
       }
      ],
      "text": [
-      "James McAtee har blivit en terrier bredvid Xaver Schlager, inte den nye Gibbs-White man trodde sig ha köpt. I podden 1865 tycker man att paret fungerar bättre än någon vågat tro, även om Forest Focus suckar så fort han hamnar i skottläge.",
-      "På Vital Forest varnar veteranerna för ruset efter Chelsea: samma sak hände efter Villa och City, och båda gångerna kom bakslaget direkt.",
-      "Brighton räknas som bättre än Chelsea, och få tror att City Ground orkar upp i samma nivå igen. Med Hull borta i veckan skulle många nöja sig med en poäng."
+      "James McAtee har blivit en terrier bredvid Xaver Schlager, och i podden A View From The Forest tycker man att paret fungerar bättre än någon hade vågat tro. Han sliter, river runt och blir fälld, men i Forest Focus suckar man när han hamnar i skottläge, eftersom han hellre passar.",
+      "På forumet Vital Forest är förväntningarna nere på jorden. Brighton ses som bättre än Chelsea, och frågan om City Ground orkar upp i samma intensitet igen besvaras med ett ”knappast”. Ett kryss vore godkänt.",
+      "Mönstret oroar: Forest höjer sig mot storlagen men tappar mot dem man borde slå."
      ],
      "citat": {
       "sagt": "Varje gång han fick bollen i skottläge tänkte jag: åh nej, inte han. För man vet att det inte blir något.",
@@ -1721,10 +1728,9 @@
      },
      "namn": [
       "James McAtee",
-      "Xaver Schlager",
-      "Gibbs-White"
+      "Xaver Schlager"
      ],
-     "paSpel": "Att visa att Chelsea inte blir ännu ett glädjerus som snabbt dör ut."
+     "paSpel": "Inte allt: ett kryss duger, med bortamatchen mot Hull i benen dagarna före."
     },
     {
      "lag": "Brighton & Hove Albion",
@@ -1876,26 +1882,24 @@
       }
      ],
      "text": [
-      "I Seagulls Social är beviset klart: 33 mål på de tolv matcher Charalambos Kostoulas har startat, och ändå får Georginio Rutter spela centertopp. Värdarna begriper inte hur Kostoulas kan orka fler minuter än Rutter men inte en startplats, och de ser Rutter som en fin länkspelare men ingen nia.",
-      "På North Stand Chat går en supporter emot och menar att det var Rutters uppspelsspel som låg bakom flera av de bästa chanserna mot Newcastle.",
-      "Laget såg tungbent ut, kanske första gången Europaspelet satt i benen, och Pascal Gross ser slutkörd ut. Enligt podden var Chema Andrés bäst på planen och borde ha en given plats."
+      "I podden Seagulls Social förstår man inte varför Hürzeler bänkar Charalambos Kostoulas för Georginio Rutter, en fin länkspelare men ”helt enkelt inget alternativ” som renodlad anfallare. Med Kostoulas från start har målen kommit betydligt tätare.",
+      "Pascal Gross ser slutkörd ut enligt WeAreBrighton.com, inte konstigt för en 35-åring som är lagets främste chansskapare. Hela laget verkade tungbent mot Newcastle, kanske första gången Europaspelet satt i benen.",
+      "Guldförhoppningarna har landat, och en del supportrar påminner om att det är klubbens grej att snubbla precis när äran är inom räckhåll."
      ],
      "citat": {
-      "sagt": "Han ser trött ut på planen. Han är vår nyckelspelare och skapar flest chanser, men han behöver vila.",
+      "sagt": "I de tolv matcher Babis har startat har vi gjort 33 mål. I de åtta som Georginio startat har vi gjort elva.",
       "vem": null,
       "podd": "Seagulls Social",
       "typ": "podd",
       "datum": "2026-11-30"
      },
      "namn": [
+      "Hürzeler",
       "Charalambos Kostoulas",
       "Georginio Rutter",
-      "Kostoulas",
-      "Rutter",
-      "Pascal Gross",
-      "Chema Andrés"
+      "Pascal Gross"
      ],
-     "paSpel": "Att hålla guldförhoppningarna vid liv efter en vecka som fick drömmarna att landa."
+     "paSpel": "Guldförhoppningarna, som redan har fått sig en rejäl törn."
     }
    ]
   },
