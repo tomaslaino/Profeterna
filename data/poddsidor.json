@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T01:24:01.977Z",
+ "uppdaterad": "2026-12-01T01:45:23.509Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3323,14 +3323,21 @@
     "Queens Park Rangers"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:40:00.364Z",
-   "rubrik": "Stoke ropar efter rotation, QPR har fått nog av den",
+   "skriven": "2026-12-01T01:34:48.821Z",
+   "rubrik": "Stoke vill att Robins roterar, QPR att Stéphan slutar",
    "ingress": null,
-   "summering": "Stokes supportrar andas ut efter förlusten men undrar var den sista passningen ska komma ifrån. Hos QPR handlar allt om vilka som får starta, och en poäng borta duger fint.",
+   "summering": "Stoke oroar sig för kreativiteten på kanterna och en tränare som ogärna roterar. QPR grälar om motsatsen, saknar Jimmy Dunne på fasta situationer och åker dit med stor respekt.",
    "delar": [
     {
      "lag": "Stoke City",
      "kallor": [
+      {
+       "podd": "Every Step Along The Way - A Stoke City Podcast",
+       "avsnitt": "Extra Time: 21st Century Managers Ranked",
+       "datum": "2026-11-30",
+       "adress": "https://shows.acast.com/every-step-along-the-way/episodes/extra-time-21st-century-managers-ranked",
+       "typ": "podd"
+      },
       {
        "podd": "The Potters Podcast - A Stoke City Podcast",
        "avsnitt": "West Ham United (A)",
@@ -3420,13 +3427,13 @@
          "typ": "podd"
         },
         {
-         "t": "Målet är bara att ligga topp fem efter jul. Då går Stoke för första gången på tio år in i januari utan att behöva snegla bakåt, och kan värva de spelare man behöver i stället för nödlösningar.",
+         "t": "Värdarna ser Mark Robins som den manager som kommer närmast Tony Pulis, främst i hur han hanterar spelarna, och Pulis ser de som klubbens bästa manager genom tiderna.",
          "s": "o",
          "podd": [
-          "The Potters Podcast - A Stoke City Podcast"
+          "Every Step Along The Way - A Stoke City Podcast"
          ],
          "datum": [
-          "2026-11-29"
+          "2026-11-30"
          ],
          "typ": "podd"
         }
@@ -3450,25 +3457,25 @@
       }
      ],
      "text": [
-      "I The Potters Podcast är en av värdarna nästan glad över helgens förlust: den obesegrade sviten är borta, och snacket om att vinna ligan har tystnat.",
-      "Desto mer oroar man sig för Mark Robins envishet. Med ett späckat schema som börjar på lördag vill man se Tomás Rigo och Junior Tchamadeu få spela, inte samma elva match efter match som förra säsongen, innan skadorna kom.",
-      "Felet sitter enligt värdarna inte i anfallet utan på kanterna. Justin Devenny saknar farten, och Bae Jun-Ho har varken en målgivande passning eller ett enda träffsäkert inlägg på hela säsongen."
+      "I The Potters Podcast ser man samma brist som länge: laget spelar fint fram till sista tredjedelen och tappar sedan idéerna. Felet sitter enligt värdarna på kanterna, där Justin Devenny saknar farten och Bae Jun-Ho ännu inte har slagit ett enda träffsäkert inlägg den här säsongen.",
+      "Oron gäller Mark Robins envishet. Med sju matcher på 27 dagar från lördag vill de se Tomás Rigo och Junior Tchamadeu få chansen innan skadorna kommer, som förra säsongen.",
+      "Förlusten senast tas med visst lugn: den obesegrade sviten är borta från ryggen, och laget kan gå under radarn igen."
      ],
      "citat": {
-      "sagt": "Lag som går upp direkt hittar, enligt mig, ett sätt att vinna sådana matcher.",
+      "sagt": "Det oroar mig, för de brukar alltid börja komma i form kring jul.",
       "vem": null,
       "podd": "The Potters Podcast - A Stoke City Podcast",
       "typ": "podd",
       "datum": "2026-11-29"
      },
      "namn": [
+      "Justin Devenny",
+      "Bae Jun-Ho",
       "Mark Robins",
       "Tomás Rigo",
-      "Junior Tchamadeu",
-      "Justin Devenny",
-      "Bae Jun-Ho"
+      "Junior Tchamadeu"
      ],
-     "paSpel": "Starten på ett späckat schema, där Robins vilja att rotera prövas."
+     "paSpel": "Första matchen av sju på 27 dagar, nu utan sviten att bära på."
     },
     {
      "lag": "Queens Park Rangers",
@@ -3641,27 +3648,26 @@
       }
      ],
      "text": [
-      "På supporterforumen har man fått nog av Julien Stéphans rotation. Mot Sheffield United gjorde han sex ändringar i elvan, och i paus fick hela anfallet gå. Först när Rumarn Burrell, Paul Smyth och Kwame Poku kom in fanns det fart och djupled, och Stéphan antydde själv att han var bunden av deras speltid.",
-      "Richard Kone hann dessförinnan göra löpning på löpning utan att få en enda djupledsboll.",
-      "Inför Stoke är tonen ödmjuk: Mark Robins har fått ordning på ett lag som var i upplösning, och många nöjer sig gärna med en poäng."
+      "Rotationen är veckans stridsfråga. Julien Stéphan gjorde sex ändringar mot Sheffield United och bytte ut hela anfallet i paus. Först med Kwame Poku, Paul Smyth och Rumarn Burrell fanns det, enligt LoftforWords, ett anfall att tala om.",
+      "Utan Jimmy Dunne kallas de fasta situationerna ”rena amatörgrejer”, och på NOT606 undrar man vad klubbens specialist på dem egentligen gör.",
+      "Inför Stoke är tonen ödmjuk: Mark Robins har fått ordning på gänget, och många tar gärna en poäng."
      ],
      "citat": {
-      "sagt": "Förhoppningsvis är Jimmy tillbaka snart. Vi saknar honom i båda straffområdena.",
-      "vem": "Paddyhoops",
+      "sagt": "Jag frågar mig hela tiden varför vi inte klarar det på bortaplan, vi ser aldrig ut att kunna göra många mål borta.",
+      "vem": "ManinBlack",
       "podd": "Loft For Words",
       "typ": "forum",
       "datum": "2026-11-30"
      },
      "namn": [
       "Julien Stéphan",
-      "Rumarn Burrell",
-      "Paul Smyth",
       "Kwame Poku",
-      "Stéphan",
-      "Richard Kone",
+      "Paul Smyth",
+      "Rumarn Burrell",
+      "Jimmy Dunne",
       "Mark Robins"
      ],
-     "paSpel": "Ett stort test, där en poäng borta räcker gott för de flesta."
+     "paSpel": "Ett stort prov borta, där många supportrar gärna nöjer sig med en poäng."
     }
    ]
   },
