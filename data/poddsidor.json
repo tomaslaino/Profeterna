@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T05:12:07.101Z",
+ "uppdaterad": "2026-12-01T05:29:35.143Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1912,10 +1912,10 @@
     "Hull City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-12-01T04:05:46.285Z",
-   "rubrik": "Hull-podden har redan bestämt sig: vila i Bournemouth",
+   "skriven": "2026-12-01T05:20:59.783Z",
+   "rubrik": "Hull har redan bestämt sig: vila i Bournemouth",
    "ingress": null,
-   "summering": "Bournemouth bärs av en självkänsla som vuxit fram ur förnedringen mot Chelsea, men på forumet tvivlar en del på motståndet. I Hull vill podden hellre spara benen, och oron kretsar kring Ajayi.",
+   "summering": "Bournemouth bärs av en press som skrämmer osäkra bollspelare och av ett nyvunnet förtroende för Rose. Hull har en målvakt som gärna chansar med fötterna och blicken redan riktad mot Forest.",
    "delar": [
     {
      "lag": "AFC Bournemouth",
@@ -1925,6 +1925,13 @@
        "avsnitt": "CRAVEN COTTAGE CHAOS! - FULHAM VS AFC BOURNEMOUTH - THE FINAL WHISTLE",
        "datum": "2026-11-30",
        "adress": "https://youtube.com/live/lD8EvidhpxM",
+       "typ": "podd"
+      },
+      {
+       "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+       "avsnitt": "436 - Is This The Most COMPLETE Bournemouth Team We've Seen?",
+       "datum": "2026-11-30",
+       "adress": "https://www.afcbpodcast.com/podcasts/436-is-this-the-most-complete-bournemouth-team-weve-seen",
        "typ": "podd"
       },
       {
@@ -1994,35 +2001,24 @@
          "typ": "podd"
         },
         {
-         "t": "Värdarna menar att Marco Rose klokt fördelar speltiden i det täta matchschemat och vet exakt vilka byten som kan vända en match. Segern mot Celta Vigo avgjordes av inhopparna.",
+         "t": "I början av säsongen gjorde tränaren fel byten, menar värdarna. Nu avgör inhopparna matcherna, och rotationen mellan matcherna i veckan och på helgen fungerar perfekt.",
          "s": "o",
          "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
          "typ": "podd"
         },
         {
-         "t": "Evanilson ses som en modern target man. Hans värde ligger mer i hur han öppnar ytor och tar in andra spelare i spelet än i antalet mål, och det är svårt att uppskatta på tv.",
+         "t": "Värdarna ser ett mönster i målen: motståndarnas mittbackar, som är mindre trygga med bollen, blir så rädda för Bournemouths press att de gör misstag. Målen tillkommer på samma sätt varje gång.",
          "s": "o",
          "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
-          "2026-11-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Anfallskvartetten Tavernier, Rayan, Evanilson och Kluivert som tia beskrivs som livsfarlig just nu. De vet var de andra finns, och Kluiverts självförtroende sägs ha skjutit i höjden.",
-         "s": "o",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
          "typ": "podd"
         }
@@ -2052,27 +2048,38 @@
           "2026-11-30"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Supportrarna ser storförlusten mot Chelsea med 5–1 som vändpunkten. Före den var de frustrerade över tränaren Rosas byten, men efteråt verkar han ha dragit lärdom, och sedan dess lyckas nästan allt han gör.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Efter 0–5 mot Chelsea ville en lyssnare sparka Marco Rose. I podden Up The Cherries ser man nu förlusten som väckarklockan som fick allt att lossna. Laget vinner även när det spelar dåligt, och värdarna tycker att det ”helt enkelt inte vet hur man förlorar”.",
-      "Den underskattade hjälten är enligt podden Marcus Tavernier, som har gjort vänsterkanten till sin medan anfallarna får rubrikerna.",
-      "På forumet Vital Bournemouth är alla inte övertygade. Nästan alla lag som sviten byggts på är svaga just nu, kanske med undantag för Leeds."
+      "I podden Back Of The Net ser man samma mönster bakom målen: mittbackar som inte är trygga med bollen ”blir helt enkelt rädda” för pressen och gör misstag. Evanilson har redan gjort två mål på målvaktsmisstag.",
+      "Efter storförlusten mot Chelsea ville en lyssnare se Marco Rose sparkad. Sedan dess sitter bytena som de ska.",
+      "Alla är inte övertygade. På forumet Vital Bournemouth påpekar man att nästan alla lag som har slagits är svaga just nu, och en poddvärd går in i varje match med bluffsyndrom."
      ],
      "citat": {
-      "sagt": "Alla pratar om Kluivert. Alla pratar om Evanilson. Alla pratar om Kroupi. Men Tavernier är så viktig för det här laget.",
+      "sagt": "Jag är helt säker på att den här tränaren kan få en smäll, men då är vi snart tillbaka igen.",
       "vem": null,
       "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
       "typ": "podd",
-      "datum": "2026-11-30"
+      "datum": "2026-11-28"
      },
      "namn": [
-      "Marco Rose",
-      "Marcus Tavernier"
+      "Evanilson",
+      "Marco Rose"
      ],
-     "paSpel": "Att hålla liv i sviten som fått podden att drömma om en titel."
+     "paSpel": "Sviten, och för den nervöse supportern risken att just detta blir fallet."
     },
     {
      "lag": "Hull City",
@@ -2219,9 +2226,9 @@
       }
      ],
      "text": [
-      "I podden To Hull and Back har man redan gjort upp planen: gå för fullt mot Forest hemma på onsdag och sedan ”vila några spelare” i Bournemouth. Vinner Hull mot Forest bryr sig värdarna inte ens om en storförlust på lördag.",
-      "Oron gäller Semi Ajayi, som tros ha hållit sin höga nivå delvis för att laget knappt har spelat mitt i veckan. På forumet NOT606 påpekar man att John Egan saknar farten för att ta hans plats till höger i trebackslinjen.",
-      "Respekten för motståndaren är stor: Bournemouth är enligt podden just den klubb man hoppas att Hull kan bli."
+      "I podden To Hull and Back är planen klar: allt på Forest hemma på onsdagen, sedan vila i Bournemouth. Vinner laget mot Forest bryr sig värdarna inte ens om en storförlust på sydkusten.",
+      "Oron gäller Semi Ajayi, som de tror har kunnat hålla sin nivå för att Hull nästan inte har spelat mitt i veckan.",
+      "På forumet NOT606 bråkar man om målvakten Konstantinos Tzolakis: hans chansartade utsparkar fällde honom mot Palace, men flera kallar honom klubbens bästa målvakt med fötterna någonsin."
      ],
      "citat": {
       "sagt": "Det spelar ingen roll. Vi skulle nog kunna göra det här med spelare från League Two, för vi har sammanhållningen.",
@@ -2232,9 +2239,9 @@
      },
      "namn": [
       "Semi Ajayi",
-      "John Egan"
+      "Konstantinos Tzolakis"
      ],
-     "paSpel": "Inte mycket enligt podden: krafterna bör läggas på Forest på onsdag."
+     "paSpel": "Inte mycket: allt satsas på Forest, och här vill podden vila spelare."
     }
    ]
   },
