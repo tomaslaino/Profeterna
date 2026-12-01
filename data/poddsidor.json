@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T05:57:27.441Z",
+ "uppdaterad": "2026-12-01T06:09:51.944Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3757,10 +3757,10 @@
     "Southampton"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-12-01T04:08:42.758Z",
-   "rubrik": "Obesegrat, men ännu inte älskat på Molineux",
+   "skriven": "2026-12-01T06:09:51.944Z",
+   "rubrik": "Obesegrat lag, men läktaren har inte köpt César",
    "ingress": null,
-   "summering": "Wolves stryper motståndarna men skjuter sällan på mål, under en tränare som läktaren fortfarande tvekar inför. Southampton litar på Schlotterbeck mot Armstrong och hoppas att bortaformen äntligen håller.",
+   "summering": "Wolves stryper matcherna men skjuter sällan på mål, under en tränare som läktaren inte har värmts upp för. Southampton lever på stora matcher och Schlotterbeck, men har mycket att bevisa på bortaplan.",
    "delar": [
     {
      "lag": "Wolverhampton Wanderers",
@@ -3874,13 +3874,13 @@
       }
      ],
      "text": [
-      "Wolves går obesegrat, men i Always Wolves Podcast konstaterar man att supportrarna ännu inte har ställt sig bakom César. Ben försvarar honom: när César tog över såg laget så ryggradslöst ut att han fruktade en ny degradering.",
-      "Det som fungerar är Tommy Doyle bredvid André framför backlinjen, ett par som har ”svultit ut” motståndarna på boll. Därför svider det att Doyle petades mot Lincoln, när César än en gång anpassade laget efter motståndarnas längd.",
-      "Framåt skjuter laget flitigt men sällan på mål, och i de mållösa matcherna brukar motståndarna komma de sista minuterna."
+      "Wolves har gått nio matcher utan förlust, men i Always Wolves Podcast konstaterar man att supportrarna ännu inte har ställt sig bakom César. Värden Ben tycker att tränaren får orättvist mycket skuld. När César tog över såg laget så ”ryggradslösa och moralfria” ut att Ben på allvar fruktade en ny degradering.",
+      "Det som bär är Tommy Doyle bredvid André framför backlinjen, ett mittfältspar som svälter ut motståndarna på boll.",
+      "Oron sitter längst fram. Laget skjuter mycket men sällan på mål, och i de mållösa matcherna brukar motståndarna vakna de sista minuterna och ställa till problem."
      ],
      "citat": {
-      "sagt": "Vi verkar inte kunna skjuta på mål särskilt bra. Får man inte bollen på mål gör man inga mål.",
-      "vem": null,
+      "sagt": "Krejcí var helt enorm, och han är så lugn med bollen. Han gör gärna en Cruyff-vändning på någon i sitt eget straffområde.",
+      "vem": "Ben",
       "podd": "Always Wolves Podcast",
       "typ": "podd",
       "datum": "2026-11-30"
@@ -3889,10 +3889,9 @@
       "César",
       "Ben",
       "Tommy Doyle",
-      "André",
-      "Doyle"
+      "André"
      ],
-     "paSpel": "En match i miniligan bland topplagen, där supportrarna tror att uppflyttningen avgörs."
+     "paSpel": "En match i miniligan mot topplagen, där supportrarna tror att uppflyttningen avgörs."
     },
     {
      "lag": "Southampton",
@@ -3902,6 +3901,13 @@
        "avsnitt": "Episode 336 - The Crying Game",
        "datum": "2026-11-30",
        "adress": "https://podcasts.apple.com/gb/podcast/in-that-number-southampton-fc-podcast/id1428890841?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "Total Saints Podcast",
+       "avsnitt": "Southampton 2–0 Middlesbrough! Saints Beat the League Leaders | TSP 405",
+       "datum": "2026-11-30",
+       "adress": "https://shows.acast.com/totalsaintspod/episodes/southampton-20-middlesbrough-saints-beat-the-league-leaders",
        "typ": "podd"
       },
       {
@@ -3999,6 +4005,17 @@
        "amne": "match",
        "punkter": [
         {
+         "t": "BBC:s Lewis Coombs ser Wolves som det sista riktiga testet. Han tror att matchen passar Southampton, eftersom laget har haft det svårt mot lag som ligger lågt, och det väntar han sig inte att Wolves gör.",
+         "s": "o",
+         "podd": [
+          "Total Saints Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Enligt Wolves egna supportrar går laget bra trots tränaren och inte tack vare honom. Munetsi ses som en svag länk och José Sá som felbenägen.",
          "s": "h",
          "podd": [
@@ -4030,40 +4047,27 @@
           "2026-11-30"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Armstrongs mål ska inte skrämma, menar en supporter: de har kommit mot lag i nedre halvan och ofta som fria inspel. Med Schlotterbeck tillbaka lär han inte få samma ytor.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På SaintsWeb sover man gott med Keven Schlotterbeck tillbaka, och Adam Armstrongs mål avfärdas som fria inspel mot svaga lag. Receptet kommer från Armstrongs tid i klubben: täta centralt och tvinga Wolves till höga inlägg mot en anfallare på 170 centimeter.",
-      "Oron gäller bortaformen, som enligt supportrarna sitter i huvudet lika mycket som i taktiken.",
-      "I podden In That Number omfamnar man rollen som ligans skurkar efter Spygate men kräver att laget lever upp till den. Tonda Eckert har själv inte släppt affären: handslaget efter Middlesbrough såg ut som ”det snabbaste någonsin”."
+      "Southampton ser sig som ett lag för de stora matcherna, och på forumet SaintsWeb ser man Molineux som chansen att få resten av ligan att lägga märke till dem. Det som skaver är bortaformen, som supportrarna tror beror lika mycket på mentalitet och taktik som på skador. Ändå säger sig många vara ”konstigt optimistiska”.",
+      "Optimismen har ett namn: Keven Schlotterbeck, som kom tillbaka oväntat snabbt efter en urhoppad axel och kallas ligans bästa mittback ”med bred marginal”.",
+      "Därför tar supportrarna återseendet med Adam Armstrong med ro. Hans mål har enligt dem mest kommit mot lag i nedre halvan, ofta som fria inspel."
      ],
      "citat": {
-      "sagt": "Det var alltid vi som var mjuka och blev knuffade runt i matcherna. Nu har vi bra spelare som också kan ta i när det behövs.",
-      "vem": "Turkish",
-      "podd": "SaintsWeb",
-      "typ": "forum",
-      "datum": "2026-11-28"
+      "sagt": "Adam Armstrong gör oundvikligen mål. Det känns som att den historien redan är skriven.",
+      "vem": "Lewis Coombs",
+      "podd": "Total Saints Podcast",
+      "typ": "podd",
+      "datum": "2026-11-30"
      },
      "namn": [
       "Keven Schlotterbeck",
-      "Adam Armstrong",
-      "Armstrong",
-      "Tonda Eckert"
+      "Adam Armstrong"
      ],
-     "paSpel": "Bortaformens prov, och chansen att få resten av ligan att lägga märke till laget."
+     "paSpel": "Bortaformens stora prov, och chansen att få resten av ligan att lyssna."
     }
    ]
   },
