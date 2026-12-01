@@ -15,33 +15,29 @@
   "401880113",
   "401880748"
  ],
- "skriven": "2026-11-30T22:44:41.220Z",
+ "skriven": "2026-12-01T02:16:06.546Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-11-30T20:19:45.549Z",
+ "underlag": "2026-12-01T02:08:22.077Z",
  "rubrik": {
   "id": "401879210",
-  "kick": "MANCHESTER UNITED",
+  "kick": "KRISEN I UNITED",
   "rad": [
    [
-    "NEDFLYTTNING",
+    "FANS VILL",
     0
    ],
    [
-    "VÄRD PRISET",
+    "SE UNITED",
+    0
+   ],
+   [
+    "ÅKA UR",
     1
-   ],
-   [
-    "OM ÄGARNA",
-    0
-   ],
-   [
-    "STICKER",
-    0
    ]
   ],
-  "under": "Supportrar på NOT606 om Ratcliffe och Glazer. Pochettino har förlorat båda matcherna med 0–4",
-  "plus": "IPSWICH: 31 RAKA UTAN NOLLA",
-  "plusId": "401879211"
+  "under": "På forumet NOT606 ses nedflyttning som bästa utvägen – om Glazers och Ineos då lämnar.",
+  "plus": "BOURNEMOUTH UTAN KLUIVERT",
+  "plusId": "401879216"
  }
 }
