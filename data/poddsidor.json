@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T00:26:19.003Z",
+ "uppdaterad": "2026-12-01T00:44:30.318Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1496,14 +1496,21 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-05T17:30:00.000Z",
-   "skriven": "2026-11-30T23:36:56.139Z",
-   "rubrik": "Brighton för litet för att väcka Forest",
+   "skriven": "2026-12-01T00:44:30.318Z",
+   "rubrik": "Brighton för tråkigt för att tända City Ground?",
    "ingress": null,
-   "summering": "Forest fruktar att laget bara går igång mot de stora namnen och att läktaren tystnar mot Brighton. Hos gästerna oroar man sig för en press som hänger på Ayari och en trött Gross.",
+   "summering": "Forest har fått muskler på mittfältet men lever på känslorna mot storlagen, och Brighton räknas inte dit. Hos gästerna går Gross på reserven medan anfallsfrågan skaver.",
    "delar": [
     {
      "lag": "Nottingham Forest",
      "kallor": [
+      {
+       "podd": "1865: A View From The Forest 🔴⚪️ #nffc",
+       "avsnitt": "Out of trouble? YATESY'S ESPRESSO BAR, 30th November 2026",
+       "datum": "2026-11-30",
+       "adress": "https://eighteensixtyfive.football",
+       "typ": "podd"
+      },
       {
        "podd": "Forest Focus",
        "avsnitt": "Can Forest shift the narrative after Chelsea win and end relegation battle talk?",
@@ -1556,29 +1563,13 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Supportrarna hade länge velat se Igor Jesus i stället för Dan Ndoye, som inte har levererat. Med Jesus på planen spelade anfallstrion tätare ihop och Liam Delap fick hjälp att hålla i bollen.",
-         "s": "o",
-         "podd": [
-          "Forest Focus"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Franz Carr ser Xaver Schlager som en av lagets viktigaste spelare, högre än Sangaré och Yates. Mycket av det han gör syns inte, men James McAtee växer bredvid honom.",
+         "t": "James McAtee har blivit en terrier på mittfältet bredvid Xaver Schlager. Supportrarna ser en annan spelare än den de köpte: inte en blivande Gibbs-White utan en djupare mittfältare. Paret fungerar bättre än någon hade trott.",
          "s": "o",
          "podd": [
-          "Forest Focus"
+          "1865: A View From The Forest 🔴⚪️ #nffc"
          ],
          "datum": [
           "2026-11-30"
@@ -1586,10 +1577,10 @@
          "typ": "podd"
         },
         {
-         "t": "James McAtee gör numera allt det slitiga, men avsluten saknas. Emily Williamson tycker att han nästan passar bollen till målvakten i lägen där han borde dra till. Franz Carr menar att han är för mycket perfektionist.",
+         "t": "Enligt värdarna har nästan varje mål Forest släppt in gått att förhindra, oftast efter bolltapp eller förlorade andrabollar. Gästen pekar också på att Milenkovic har tappat självförtroendet och att Murillo inte var i full form vid säsongsstarten.",
          "s": "o",
          "podd": [
-          "Forest Focus"
+          "1865: A View From The Forest 🔴⚪️ #nffc"
          ],
          "datum": [
           "2026-11-30"
@@ -1597,10 +1588,21 @@
          "typ": "podd"
         },
         {
-         "t": "Inhopparna gör ingen skillnad. Chris Wood är för orörlig för Oliver Glasners löpintensiva spel, och Franz Carr tycker att laget behöver en anfallare till som orkar springa.",
+         "t": "När Forest bygger anfall är Daniel Muñoz ofta lagets högst placerade spelare. Det är ett tveeggat svärd: han har ibland varit sen att hålla koll bakåt, vilket kostade mot både Coventry och Manchester City.",
+         "s": "h",
+         "podd": [
+          "1865: A View From The Forest 🔴⚪️ #nffc"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna oroar sig för att Glasners Forest har svårt mot lag som ligger lågt och kontrar. De ser ytorna bakom wingbackarna som den svaga punkten.",
          "s": "o",
          "podd": [
-          "Forest Focus"
+          "1865: A View From The Forest 🔴⚪️ #nffc"
          ],
          "datum": [
           "2026-11-30"
@@ -1613,10 +1615,10 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Emily Williamson menar att Forest av tradition spelar bättre mot storlagen, eftersom laget då kan kontra med lite boll. Mot lag som Ipswich och Coventry kommer det inte igenom.",
+         "t": "Efter förra säsongens kaos med flera tränarbyten upplever supportrarna nu ett lugn kring klubben. De tror att Glasner är där för att stanna och att ägaren Marinakis har full tilltro till hans projekt.",
          "s": "o",
          "podd": [
-          "Forest Focus"
+          "1865: A View From The Forest 🔴⚪️ #nffc"
          ],
          "datum": [
           "2026-11-30"
@@ -1624,7 +1626,7 @@
          "typ": "podd"
         },
         {
-         "t": "Dan Ndoye buades när han kom in och är läktarens nya syndabock. Värdarna tycker att det är orättvist: inte en enda inhoppare gjorde något, och Chris Wood var snarast sämre.",
+         "t": "Emily Williamson menar att Forest av tradition spelar bättre mot storlagen, eftersom laget då kan kontra med lite boll. Mot lag som Ipswich och Coventry kommer det inte igenom.",
          "s": "o",
          "podd": [
           "Forest Focus"
@@ -1665,25 +1667,26 @@
       }
      ],
      "text": [
-      "Brighton hemma är fel sorts match för Forest, menar supportrarna: laget höjer sig mot storlagen och tappar mot dem man borde slå.",
-      "På Vital Forest tvivlar man på att City Ground kan skruva upp samma intensitet som mot Chelsea, och ett kryss vore godkänt. En supporter med femtio år på läktaren varnar för euforin, eftersom segrarna mot Villa och Manchester City följdes av bakslag direkt.",
-      "Läktaren har också hittat en ny syndabock i Dan Ndoye, som buades när han byttes in. I podden Forest Focus kallar man det orättvist, eftersom ingen inhoppare gjorde något."
+      "James McAtee köptes som en blivande Gibbs-White men har blivit en terrier på mittfältet bredvid Xaver Schlager. I podden 1865 säger man att paret fungerar bättre än någon hade trott. Haken är avsluten: i Forest Focus erkänner man att det blir ”åh nej, inte han” varje gång han hamnar i skottläge.",
+      "På Vital Forest ser man Brighton som en svårare match än Chelsea. Storlagen tänder City Ground och låter Forest kontra med lite boll, men mot Brighton tror man knappast att intensiteten går att återskapa, och ett kryss vore godkänt."
      ],
-     "citat": {
-      "sagt": "Det måste alltid finnas någon som man inte gillar. Oftast är det Ryan Yates, och just nu är det Dan Ndoye.",
-      "vem": null,
-      "podd": "Forest Focus",
-      "typ": "podd",
-      "datum": "2026-11-30"
-     },
      "namn": [
-      "Dan Ndoye"
+      "James McAtee",
+      "Gibbs-White",
+      "Xaver Schlager"
      ],
-     "paSpel": "Chansen att för en gång skull följa upp en storseger."
+     "paSpel": "Att för en gångs skull följa upp en storseger i stället för att falla tillbaka."
     },
     {
      "lag": "Brighton & Hove Albion",
      "kallor": [
+      {
+       "podd": "Seagulls Social",
+       "avsnitt": "Toon Time Waste Their Way To Beat Sub-Par Seagulls | Brighton 0-1 Newcastle + Bournemouth Preview",
+       "datum": "2026-11-30",
+       "adress": "https://shows.acast.com/seagulls-social/episodes/toon-time-waste-their-way-to-beat-sub-par-seagulls-brighton",
+       "typ": "podd"
+      },
       {
        "podd": "North Stand Chat",
        "avsnitt": "Think we got a bit over excited · Artificial Intelligence · Russia invades Ukraine (24/02/2022)",
@@ -1720,17 +1723,6 @@
           "2026-11-30"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Mittlåset är tunt. Lewis Dunk är skadad och Pascal Struijk har nyss kommit tillbaka från skada. Att Michael Svoboda fick starta tyder på att Struijk ännu inte orkar 90 minuter.",
-         "s": "h",
-         "podd": [
-          "WeAreBrighton.com"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -1738,15 +1730,26 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Hurzeler har de två senaste ligamatcherna spelat Georginio Rutter som centertopp i stället för Charalambos Kostoulas, och Brighton har inte gjort mål i någon av dem. Mot Newcastle hamnade Kostoulas på kanten när han byttes in.",
-         "s": "b",
+         "t": "Supportrarna vill ha Charalambos Kostoulas på topp i stället för Georginio Rutter. Brighton har gjort 33 mål på de tolv matcher Kostoulas startat och elva mål på de åtta som Rutter startat.",
+         "s": "h",
          "podd": [
-          "WeAreBrighton.com"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna vill att Pascal Gross vilar. Han ser trött ut trots att han är lagets främste chansskapare. Chema Andrés var bäst på planen mot Newcastle och bör ha en given plats.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1754,26 +1757,48 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Mot den gängse bilden på forumet att Georginio Rutter inte kan hålla i bollen hävdar en supporter att hans uppspelsspel låg bakom flera av lagets bästa chanser i förra matchen.",
+         "t": "Värdarna tror inte att Kostoulas sparas för en skada. Han har spelat fler minuter än Rutter de senaste matcherna, och de förstår inte varför tränaren Hürzeler ändå satte honom på bänken.",
          "s": "o",
          "podd": [
-          "North Stand Chat"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Flera supportrar menar att tränaren inte höll fast vid det som fungerade. De tycker att Diego Gómez borde ha fått stanna kvar på kanten i stället för att Yankuba Minteh kom in.",
+         "t": "Rutter beskrivs som en fin länkspelare men ingen riktig nia. Den ena värden vill se honom som tia eller ytter. Den andra tycker att Ayari och Hinshelwood redan är bättre bakom anfallaren.",
          "s": "o",
          "podd": [
-          "North Stand Chat"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna förstår inte varför Promise David inte ens varit med i truppen i de fem senaste ligamatcherna. Mot lag som sitter lågt och vinner allt i luften saknar Brighton en stor och fysisk anfallare.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mittbackarna Svoboda och Struijk klarade försvarsjobbet men gav ingenting framåt. Värdarna saknar Lewis Dunks framåtpassningar, som Brighton är beroende av för att bygga upp spelet.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1781,45 +1806,22 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "En supporter tycker att det är vansinnigt att låta en enda svag insats förstöra en lysande höst. Laget är byggt med list snarare än pengar, och tränaren håller på att mogna.",
+         "t": "Den ena värden är lugn efter två raka förluster, eftersom laget skapar chanser och bara inte sätter dem. Den andra håller inte med och tycker att Brighton inte spelade särskilt bra mot Newcastle.",
          "s": "o",
          "podd": [
-          "North Stand Chat"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Truppen har blivit så bred att landslagsspelare inte ens kommer med i matchtruppen. Därför ser supportrarna nytt Europaspel, vilken turnering som helst, som nödvändigt för att hålla alla nöjda.",
-         "s": "o",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Bland en del supportrar är förväntningarna nedskruvade igen efter den yra hösten. De hoppas bara på en topp tio-placering och menar att det ligger i klubbens natur att snubbla precis före äran.",
-         "s": "o",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "En enda svag insats mot Newcastle räckte för att fatalismen skulle vakna på North Stand Chat, där en del nu bara hoppas på topp tio. Andra kallar det vansinne att låta en match punktera en lysande höst.",
-      "WeAreBrighton.com pekar på var det skaver: den höga pressen hänger på Yasin Ayari, och när han hade en dålig dag tappade hela laget intensiteten. Pascal Gross, 35, ser dessutom slutkörd ut efter att ha startat varje match den här säsongen.",
-      "På forumet försvarar en supporter Georginio Rutter, vars uppspel enligt honom låg bakom flera av de bästa chanserna."
+      "Pascal Gross är 35 år, har startat varenda match i alla turneringar och ser enligt WeAreBrighton.com slutkörd ut. I podden Seagulls Social vill man att han får vila, och hela laget såg tungbent ut mot Newcastle, kanske för första gången med Europaspelet i benen.",
+      "Den andra striden gäller anfallet. Hürzeler har satt Georginio Rutter på topp och målen har uteblivit, och supportrarna förstår inte varför Charalambos Kostoulas bänkas när han orkar spela längre än Rutter. På forumet North Stand Chat försvarar ändå någon Rutters uppspel."
      ],
      "citat": {
       "sagt": "Att vi slarvar bort det precis när äran är inom räckhåll, det är ju vår grej.",
@@ -1829,11 +1831,12 @@
       "datum": "2026-11-30"
      },
      "namn": [
-      "Yasin Ayari",
       "Pascal Gross",
-      "Georginio Rutter"
+      "Hürzeler",
+      "Georginio Rutter",
+      "Charalambos Kostoulas"
      ],
-     "paSpel": "Att visa att Newcastle var ett snedsteg och inte början på det vanliga raset."
+     "paSpel": "Det som finns kvar av guldsnacket efter två tunga veckor."
     }
    ]
   },
