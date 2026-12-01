@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T01:45:23.509Z",
+ "uppdaterad": "2026-12-01T01:56:42.836Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3680,20 +3680,152 @@
     "Southampton"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:40:30.297Z",
-   "rubrik": "Saints sover gott och tycker själva att det är konstigt",
+   "skriven": "2026-12-01T01:56:42.836Z",
+   "rubrik": "Wolves vinner, men läktaren har inte släppt in César",
    "ingress": null,
-   "summering": "Southampton har fått tillbaka Schlotterbeck i backlinjen och bär på en optimism som supportrarna själva inte riktigt kan förklara. Oron gäller anfallet, där Larin ännu inte har övertygat.",
+   "summering": "Wolves bär på en framgång som läktaren inte riktigt litar på, och avsluten oroar. Southampton kommer som självutnämnda skurkar, med en märklig optimism och en plan för att stoppa Armstrong.",
    "delar": [
     {
      "lag": "Wolverhampton Wanderers",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Always Wolves Podcast",
+       "avsnitt": "WASHOUT 🤔 Lincoln 0-0 Wolves EXTRA TIME Fan Phone In Show 🎙️ Ep 679",
+       "datum": "2026-11-30",
+       "adress": "https://alwayswolves.co.uk",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna menar att Wolves har hittat sitt system med Tommy Doyle bredvid André framför backlinjen. Det är så laget stryper motståndarna. När Doyle petades mot Lincoln fick ett svagt lag chansen att spela den enda match det klarar av.",
+         "s": "o",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om Marshall Munetsi. Nathan anser att han inte hör hemma i laget alls. Ben gillar hans arbete utan boll men vill bara se honom från bänken när det står 0–0 sent i matchen och laget behöver nickar och närkamper.",
+         "s": "o",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "När Toti Gomes spelar vänsterback för längdens skull försvinner allt hot på den kanten. Supportrarna vill se den tekniske Hugo Bueno där, eftersom han kan kombinera och löpa på.",
+         "s": "o",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna ser ett mönster: tränaren ändrar laget efter motståndarnas längd och inlägg i stället för att lita på lagets eget spel. Mot Lincoln betydde det att Wolves spelade på motståndarnas villkor.",
+         "s": "h",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Wolves skjuter mycket men sällan på mål, och det har pågått i flera matcher. Mot Lincoln blev det 19 skott men bara två på mål, och båda var lösa.",
+         "s": "h",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ben ser ett återkommande mönster i Wolves mållösa matcher. Laget har bollen men blir tandlöst, och när motståndarna förstår att de fortfarande har chansen kommer de på slutet och Wolves hamnar i trubbel.",
+         "s": "h",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Trots andraplatsen och nio raka matcher utan förlust har supportrarna ännu inte tagit tränaren César till sig. Nathan tycker inte heller att tränaren har hittat sin bästa elva.",
+         "s": "o",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ben tycker att tränaren får för mycket kritik. Spelarna får äran när det går bra och tränaren skulden när det går dåligt. När han tog över var laget så ryggradslöst att Ben var rädd för en ny degradering.",
+         "s": "o",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Laget förlorar inte, men i podden Always Wolves medger man att supportrarna ännu inte har ställt sig bakom César. Ben tycker tvärtom att tränaren får för mycket skuld och påminner om hur ”ryggradslöst” laget såg ut när han tog över.",
+      "Receptet finns redan: Tommy Doyle bredvid André framför backlinjen, så att motståndarna svälts på boll. Därför retar det läktaren att César anpassar laget efter motståndarnas längd, som när Doyle petades mot Lincoln.",
+      "Oron gäller avsluten. Laget skjuter ofta men sällan på mål, och i de mållösa matcherna brukar motståndarna komma på slutet."
+     ],
+     "citat": {
+      "sagt": "Vi verkar inte kunna skjuta på mål särskilt bra. Får man inte bollen på mål gör man inga mål.",
+      "vem": null,
+      "podd": "Always Wolves Podcast",
+      "typ": "podd",
+      "datum": "2026-11-30"
+     },
+     "namn": [
+      "César",
+      "Ben",
+      "Tommy Doyle",
+      "André"
+     ],
+     "paSpel": "En match i toppens miniliga, där supportrarna tror att uppflyttningen avgörs."
     },
     {
      "lag": "Southampton",
      "kallor": [
+      {
+       "podd": "In That Number: Southampton FC Podcast",
+       "avsnitt": "Episode 336 - The Crying Game",
+       "datum": "2026-11-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/in-that-number-southampton-fc-podcast/id1428890841?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "SaintsWeb",
        "avsnitt": "Wolves vs Saints - Saturday 3pm · Finance Stuff · Saintsweb 20 years old",
@@ -3732,34 +3864,18 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Supportrarna tror att tränaren väljer tre centrala mittfältare som han gjort i tidigare bortamatcher. Cameron Bragg väntas ersätta Lewis Dobbin, eftersom Wolves gärna har bollen.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Keven Schlotterbeck var lysande mot Middlesbrough. Supportrarna förstår inte hur han kunde spela så bra efter en urhoppad axel.",
+         "t": "Värdarna är oense om Tonda Eckerts rotation. Sex byten mot Sheffield United tyckte några var för många eftersom kontinuiteten försvinner. Andra menade att det var rätt sätt att fördela krafterna inför Middlesbrough, och fyra poäng blev det.",
          "s": "o",
          "podd": [
-          "The Ugly Inside"
+          "In That Number: Southampton FC Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -3767,15 +3883,26 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Den största svagheten är bortaformen, och supportrarna tror att den beror på mentalitet, taktik och skador. De litar på att Tonda är en tränare för de stora matcherna och ser Wolves borta som chansen att få ligan att lägga märke till laget.",
+         "t": "Värdarna ser ett återkommande mönster: Southampton gör sina bästa matcher mot topplagen men tappar poäng mot lag långt ner i tabellen, som Preston, Bolton, Lincoln och Wrexham.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "In That Number: Southampton FC Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Efter Spygate omfamnar supportrarna rollen som ligans skurkar och bryr sig inte om kritiken mot Finn Azaz jubel. Samtidigt menar de att laget då måste leva upp till det med prestationer på planen.",
+         "s": "o",
+         "podd": [
+          "In That Number: Southampton FC Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -3792,6 +3919,17 @@
           "2026-11-30"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "Hemma känner sig laget fruktat, men bortaformen måste rättas till. Värdarna pekar ut Wolves borta på Molineux som decembers tuffaste match, särskilt utan Flynn Downes.",
+         "s": "o",
+         "podd": [
+          "In That Number: Southampton FC Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
         },
         {
          "t": "Enligt supportrarna är Adam Armstrongs mål inte så imponerande. De kom mest mot lag i nedre halvan och var ofta omarkerade inspel. Med Keven Schlotterbeck tillbaka får han inte samma ytor.",
@@ -3825,39 +3963,27 @@
           "2026-11-30"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att Adam Armstrongs mål har kommit mot lag från nedre halvan och mest från omarkerade lägen. Med Keven Schlotterbeck tillbaka i backlinjen tror de inte att han får samma utrymme.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "Keven Schlotterbeck var nästan felfri mot Middlesbrough trots en urhoppad axel, och på SaintsWeb sover man nu gott inför mötet med Adam Armstrong. Receptet mot den forne Saints-anfallaren är att täta till i mitten och tvinga Wolves ut på kanterna, så att inläggen måste gå mot ”en anfallare på 170 centimeter”.",
-      "Stämningen är märkligt ljus, trots ett dåligt facit mot Wolves på senare år. Supportrarna hoppas att segern i fredags betyder att ”Tonda-expressen” har fått upp farten.",
-      "Frågetecknet sitter längst fram, där Cyle Larin var den ende som inte syntes mot Middlesbrough."
+      "Efter Spygate har supportrarna gärna tagit på sig rollen som ligans skurkar, men i podden In That Number påpekar man att laget då måste leva upp till den.",
+      "Tonda Eckert vill sätta punkt för historien, men värdarna tror att han bär på ”ärr” och noterade det blixtsnabba handslaget med Middlesbroughs tränare.",
+      "På SaintsWeb har man ett recept mot Adam Armstrong från hans tid i klubben: täta till i mitten och tvinga Wolves till höga inlägg mot en anfallare på 170 centimeter. Flera erkänner också en optimism som de själva kallar märklig, med tanke på hur det har gått mot Wolves."
      ],
      "citat": {
-      "sagt": "Bara Larin dök inte upp, och det är synd, för jag ville att han skulle visa att han är bättre än Lankshear.",
-      "vem": "SonicBoom",
-      "podd": "The Ugly Inside",
+      "sagt": "Jag hoppas att fredagen är ett bevis på att Tonda-expressen börjar få upp farten.",
+      "vem": "Badger",
+      "podd": "SaintsWeb",
       "typ": "forum",
       "datum": "2026-11-30"
      },
      "namn": [
-      "Keven Schlotterbeck",
-      "Adam Armstrong",
-      "Cyle Larin"
+      "Tonda Eckert",
+      "Adam Armstrong"
      ],
-     "paSpel": "Chansen att äntligen få ligan att lägga märke till laget, och det på bortaplan."
+     "paSpel": "Chansen att laga bortaformen och få ligan att lägga märke till laget."
     }
    ]
   },
