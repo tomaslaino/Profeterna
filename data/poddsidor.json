@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T01:56:42.836Z",
+ "uppdaterad": "2026-12-01T02:08:22.077Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3996,16 +3996,140 @@
     "Oxford United"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:40:49.789Z",
-   "rubrik": "Oxford grälar om vem man saknar mest",
+   "skriven": "2026-12-01T02:08:22.077Z",
+   "rubrik": "Peterboroughpodden vill se klubben till salu redan i kväll",
    "ingress": null,
-   "summering": "Oxfords supportrar tvistar om huruvida backlinjen saknar Helik eller McDonnell mest, och de hoppas att Emakhu snart får starta.",
+   "summering": "I Peterborough vill supportrarna helst se en ny ägare, medan Leonard väntar på bollar. Oxford saknar Helik i backlinjen och McDonnell framför den.",
    "delar": [
     {
      "lag": "Peterborough United",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Up The Poshcast",
+       "avsnitt": "Peterborough United 1-2 Cambridge United | Darragh MacAnthony and Barry Fry, it’s time to go",
+       "datum": "2026-11-29",
+       "adress": "https://rss.com/podcasts/uptheposhcast/3366203",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Värdarna säger att laget bara har vunnit nio av 30 hemmamatcher i ligan och att den senaste ligasegern hemma kom i augusti, knappt mot Mansfield. Laget har inte vänt underläge till seger sedan april 2025.",
+         "s": "h",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "I första halvlek vann Harrison Jones och Harry Ashfield mittfältet och andrabollarna. Efter paus föll laget ihop utan ett enda skott på mål. Värdarna menar att något inte fungerade i halvtidssnacket hos Robbie Savage.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna ser bänken som lagets stora svaghet. Cambridge kunde sätta in spelare som skulle ha startat för Peterborough, medan Savage bara hade Declan Frith och Brandon Khela att ta till.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Harry Leonard är en kall avslutare, men laget får inte fram bollen till honom vecka efter vecka. Värdarna menar att klubben därmed sänker värdet på den spelare den räknar med att kunna sälja dyrt.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Motståndarna lät Bolu Shofowoke dribbla inåt mot mål i stället för att stänga honom längs linjen, eftersom han inte var något hot. Värdarna menar att han spelar alldeles för mycket för sin ålder.",
+         "s": "h",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna tycker att Harley Mills såg skakad ut och att motståndare borde sikta in sig på honom. Det går också ett obekräftat rykte om att han ska ha gett sig på fans på familjeläktaren.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna anser att ägaren Darragh MacAnthony inte ska vänta till februari med att sälja, som han själv har lovat om laget inte är topp tio. Även Barry Fry måste gå, efter att ha skyllt på fansen inför derbyt.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna har publiken vid derbyt sjunkit från 12 000 till 10 000 och tappet har skett på hemmaläktaren. De säger att missnöjet finns på arenan och inte bara på nätet, tvärtemot vad ägaren påstår.",
+         "s": "h",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I Up The Poshcast vill man inte vänta till februari.",
+      "Ägaren Darragh MacAnthony har lovat att sälja om laget inte är topp tio då, men värdarna vill att han ”lägger ut det på hemsidan i kväll”. Även Barry Fry bör gå, sedan han skyllde på supportrarna inför derbyt. Missnöjet finns på hemmaläktaren och inte bara på nätet, som ägaren påstår.",
+      "Harry Leonard avslutar kallt men svälts på bollar vecka efter vecka. Enligt podden pressar det bara priset på spelaren som klubben räknar med att sälja dyrt."
+     ],
+     "citat": {
+      "sagt": "Nio segrar på 30 hemmamatcher i League One. Nio segrar. Det är så dåligt.",
+      "vem": null,
+      "podd": "Up The Poshcast",
+      "typ": "podd",
+      "datum": "2026-11-29"
+     },
+     "namn": [
+      "Darragh MacAnthony",
+      "Barry Fry",
+      "Harry Leonard"
+     ],
+     "paSpel": "Föga: inte ens två raka segrar suddar ut derbyförlusten mot Cambridge."
     },
     {
      "lag": "Oxford United",
@@ -4131,9 +4255,9 @@
       }
      ],
      "text": [
-      "På Yellows Forum är man överens om att försvaret haltar, men inte om vem som fattas.",
-      "En falang pekar på Jamie McDonnell: utan honom som bryter spelet blir man ”så lätt uppsprättade på kontringar”, och Cameron Brannagan vågar inte gå framåt utan skyddsnät. Andra påpekar att laget klarat sig bra utan honom och att det verkliga avbräcket är Michal Helik, eftersom målen rinner in när Sam Long får spela i stället.",
-      "Ljuspunkten är Aidomo Emakhu, lysande i inhoppen sedan försäsongsskadan och tillbaka i rätt tid när Siriki Dembele är borta länge. Nu längtar supportrarna efter att se honom från start."
+      "På Yellows Forum är man överens om vem som saknas mest: Michal Helik. Med honom i backlinjen har laget släppt in mål betydligt mer sällan än när Sam Long har spelat.",
+      "Utan Jamie McDonnell som bryter spelet blir spelarna ”så lätt uppsprättade på kontringar”, och Cameron Brannagan vågar inte gå framåt utan skydd bakom sig. Brannagan vilar på tisdag men ska komma utvilad till lördagen.",
+      "Aidomo Emakhu har varit lysande i sina inhopp sedan han kom tillbaka från skadan, och supportrarna längtar efter att se honom från start."
      ],
      "citat": {
       "sagt": "Helik: runt 1000 minuter och 5 insläppta. Long: 400 minuter och 11 insläppta. Jag tycker att vi saknar Helik något enormt.",
@@ -4143,14 +4267,13 @@
       "datum": "2026-11-30"
      },
      "namn": [
-      "Jamie McDonnell",
-      "Cameron Brannagan",
       "Michal Helik",
       "Sam Long",
-      "Aidomo Emakhu",
-      "Siriki Dembele"
+      "Jamie McDonnell",
+      "Cameron Brannagan",
+      "Aidomo Emakhu"
      ],
-     "paSpel": "Brannagan kommer utvilad, innan matcherna kommer slag i slag resten av månaden."
+     "paSpel": "En match i en tät följd, och mittfältets ork oroar redan."
     }
    ]
   }
