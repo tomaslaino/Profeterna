@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T04:09:12.158Z",
+ "uppdaterad": "2026-12-01T04:31:05.639Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -450,10 +450,10 @@
     "Coventry City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-12-01T04:03:30.655Z",
-   "rubrik": "Coventry oroar sig för att bli Pochettinos välkomstpresent",
+   "skriven": "2026-12-01T04:31:05.639Z",
+   "rubrik": "Coventry fruktar att bli Pochettinos första seger",
    "ingress": null,
-   "summering": "United tappar huvudet vid första baklängesmålet och väntar fortfarande på en seger under Pochettino. Coventry grälar om Lampards försiktighet och fruktar att den bara bjuder in till ännu ett stryk.",
+   "summering": "United tappar huvudet vid första baklängesmålet och Bruno Fernandes ser sliten ut, men läktaren står kvar bakom Pochettino. I Coventry grälar man om att gräva ner sig, och Hamer är ljuspunkten.",
    "delar": [
     {
      "lag": "Manchester United",
@@ -470,6 +470,13 @@
        "avsnitt": "United We Stand podcast 751. Brentford at home",
        "datum": "2026-11-30",
        "adress": "https://podcasts.apple.com/gb/podcast/united-we-stand-podcast/id1096678620?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "No Question About That - a Manchester United podcast",
+       "avsnitt": "Almost Rock Bottom",
+       "datum": "2026-11-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/no-question-about-that-a-manchester-united-podcast/id327751771?uo=4",
        "typ": "podd"
       },
       {
@@ -510,11 +517,11 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "Värdarna är oense om varför Pochettino väljer Dorgu och Amad på kanterna framför Cunha och Mbeumo. Valet ger bredd och press, men en av dem vill hellre se Cunha där och kallar anfallstrion Amad, Zirkzee och Dorgu en styggelse.",
-         "s": "o",
+         "t": "Tielemans och Mainoo skärs sönder gång på gång eftersom ingen av dem är en naturlig defensiv mittfältare. Med Bruno Fernandes som tredje man anser värdarna att mittfältet inte går ihop, och det blir värre när laget jagar mål.",
+         "s": "h",
          "podd": [
           "No Question About That - a Manchester United podcast"
          ],
@@ -522,15 +529,10 @@
           "2026-11-30"
          ],
          "typ": "podd"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+        },
         {
-         "t": "Tielemans och Mainoo skärs sönder gång på gång eftersom ingen av dem är en naturlig defensiv mittfältare. Med Bruno Fernandes som tredje man anser värdarna att mittfältet inte går ihop, och det blir värre när laget jagar mål.",
-         "s": "h",
+         "t": "Pochettinos höga press kräver en hög backlinje, och den klarar mittbackarna inte av. Maguire är för långsam, Yoro hamnar fel och fattar fel beslut, och Martínez har blivit långsammare och verkar ha tankarna på annat håll.",
+         "s": "o",
          "podd": [
           "No Question About That - a Manchester United podcast"
          ],
@@ -549,17 +551,6 @@
           "2026-11-30"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Diogo Dalot beskrivs som en belastning både i anfall och försvar. När han går in centralt som inverterad ytterback tycker värdarna ändå att han håller hög klass och vet var han ska stå.",
-         "s": "o",
-         "podd": [
-          "No Question About That - a Manchester United podcast"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -568,6 +559,17 @@
        "punkter": [
         {
          "t": "Värdarna vill inte att Pochettino överger den höga pressen för att spela för att undvika nedflyttning. De första 20 minuterna mot Brentford såg ut som ett modernt lag, och raset efter baklängesmålet ser de som ett mentalt problem.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna menar att laget inte ger upp. Problemet är att det inte tål ett bakslag: efter en bra start och några missade lägen faller allt ihop vid första insläppta målet, som under Van Gaal.",
          "s": "o",
          "podd": [
           "No Question About That - a Manchester United podcast"
@@ -619,9 +621,9 @@
       }
      ],
      "text": [
-      "Det börjar bra och slutar i underläge: i United We Stand räknar man till nio raka matcher där laget har legat under. Pochettino säger själv att spelarna väntar sig ett insläppt mål på motståndarens första chans, och i No Question About That kallar man raset mentalt, inte taktiskt.",
-      "Läktaren har ändå inte vänt sig mot tränaren. På forumet är tonen mörkare: där tycker en att ”nedflyttning kanske är det bästa som kan hända”, om ägarfamiljen Glazer och Ineos då lämnar klubben.",
-      "I podd som på forum vill man se unge Shea Lacey före Amad Diallo."
+      "United lägger inte ner, laget tål bara inga örfilar. I podden No Question About That liknas raset efter första baklängesmålet mot Brentford vid Van Gaal-åren, och Pochettino säger själv att alla i laget tror att motståndarna ska göra mål på första chansen.",
+      "Bruno Fernandes ser enligt värdarna ut som en nästan knäckt man, och när han försöker bära laget själv spricker formationen.",
+      "Ändå vänder sig inte läktaren mot tränaren. I United We Stand påpekar man att Pochettino har samma spelare som tog laget till Champions League under Michael Carrick förra våren."
      ],
      "citat": {
       "sagt": "Det känns som att man ser förbättringarna Pochettino gör, men spelarna är fortfarande usla.",
@@ -631,9 +633,10 @@
       "datum": "2026-11-30"
      },
      "namn": [
+      "Van Gaal",
       "Pochettino",
-      "Shea Lacey",
-      "Amad Diallo"
+      "Bruno Fernandes",
+      "Michael Carrick"
      ],
      "paSpel": "Pochettinos första seger, i lagets tredje match på mindre än en vecka."
     },
@@ -782,13 +785,13 @@
       }
      ],
      "text": [
-      "På Sky Blues Talk vet man redan vem som får äran på lördag: Coventry kommer att ”ge Pochettino en bekväm första seger”.",
-      "Oron gäller Lampards fembackslinje, som enligt forumet gjorde laget helt ofarligt framåt, och flera vill att laget går på United i stället för att gräva ner sig. I podden Sky Blue Fans TV låter det likadant: laget ställde upp för att inte förlora, och då blir det aldrig något.",
-      "Där undrar man också vad Ellis Simms har gjort Lampard. Mönstret upprepar sig: han får chansen, gör mål och petas till nästa match."
+      "På forumet Sky Blues Talk har man redan skrivit manuset: Coventry ska ge Pochettino ”en bekväm första seger som tränare på lördag”.",
+      "Många väntar sig att Lampard låter laget gräva ner sig igen och kallar det ett recept för ännu ett kok stryk. En ensam röst försvarar honom: med fyra backar och en storförlust hade han i stället kallats naiv.",
+      "Ljuspunkten heter Gustavo Hamer. I podden Sky Blue Fans TV utsåg hela panelen honom till bäst på planen, eftersom han slår djupledsbollar som de andra mittfältarna inte ens försöker med."
      ],
      "citat": {
-      "sagt": "Kort sagt: vi är inte tillräckligt bra för att ligga så djupt och hoppas hålla undan i 90 minuter.",
-      "vem": "Skybluedogwood",
+      "sagt": "Tanken med fler spelare i boxen för att rensa inlägg var logisk. Men det kostade oss allt målhot över huvud taget.",
+      "vem": "ccfc1234",
       "podd": "Sky Blues Talk",
       "typ": "forum",
       "datum": "2026-11-29"
@@ -796,9 +799,9 @@
      "namn": [
       "Pochettino",
       "Lampard",
-      "Ellis Simms"
+      "Gustavo Hamer"
      ],
-     "paSpel": "Att slippa bli Pochettinos bekväma första seger som United-tränare."
+     "paSpel": "Att slippa bli den bekväma första segern i Pochettinos tid."
     }
    ]
   },
