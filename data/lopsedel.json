@@ -15,29 +15,33 @@
   "401880113",
   "401880748"
  ],
- "skriven": "2026-12-01T02:16:06.546Z",
+ "skriven": "2026-12-01T06:32:07.077Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-01T02:08:22.077Z",
+ "underlag": "2026-12-01T06:09:51.944Z",
  "rubrik": {
   "id": "401879210",
-  "kick": "KRISEN I UNITED",
+  "kick": "MANCHESTER UNITED",
   "rad": [
    [
-    "FANS VILL",
+    "POCHETTINO",
     0
    ],
    [
-    "SE UNITED",
-    0
-   ],
-   [
-    "ÅKA UR",
+    "”EN BEKVÄM",
     1
+   ],
+   [
+    "FÖRSTA",
+    0
+   ],
+   [
+    "SEGER”",
+    0
    ]
   ],
-  "under": "På forumet NOT606 ses nedflyttning som bästa utvägen – om Glazers och Ineos då lämnar.",
-  "plus": "BOURNEMOUTH UTAN KLUIVERT",
-  "plusId": "401879216"
+  "under": "Coventrys egna fans om Pochettino, som har förlorat båda ligamatcherna sedan han tog över",
+  "plus": "PETADE CHERKI SURAR",
+  "plusId": "401879214"
  }
 }
