@@ -15,41 +15,29 @@
   "401880113",
   "401880748"
  ],
- "skriven": "2026-11-30T17:57:17.632Z",
+ "skriven": "2026-12-01T02:16:30.278Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-11-30T17:52:26.023Z",
- "rubrik": "En vikarie, en som sitter löst och två återseenden",
+ "underlag": "2026-12-01T02:08:22.077Z",
+ "rubrik": "En tillfällig tränare, ett återseende och en ägare som lovat sälja",
  "notiser": [
   {
    "slag": "tillforordnad",
    "lag": "Lincoln City",
-   "namn": "Shaun Pearson",
-   "text": "leder träningen tillsammans med Paul McShane och David Preece medan klubben träffar kandidater från sin kortlista. Nästa besked kommer torsdag 3 december."
-  },
-  {
-   "slag": "aterseende",
-   "lag": "Norwich City",
-   "namn": "Jovon Makama",
-   "text": "möter sin förra klubb Wrexham, och flera supportrar vill se honom från start för att han ska hitta formen. Andra är inte övertygade och menar att han mest springer in i försvarare."
+   "namn": "Sean Pearson",
+   "text": "leder laget tillfälligt sedan Cohen och Shaw fick sparken. Mot Wolves ställde han upp en tydlig 4-2-3-1 med alla på sina naturliga positioner, och supportrarna säger att de har fått tron tillbaka."
   },
   {
    "slag": "aterseende",
    "lag": "Wolverhampton Wanderers",
    "namn": "Adam Armstrong",
-   "text": "möter sin förra klubb Southampton, vars supportrar menar att hans mål mest kommit mot lag från nedre halvan. De tror inte att han får samma utrymme med Keven Schlotterbeck tillbaka."
-  },
-  {
-   "slag": "sitter_lost",
-   "lag": "Cardiff City",
-   "namn": "Barry-Murphy",
-   "text": "oroar supportrarna sedan han sagt att laget kontrollerade matchen mot Preston. De känner igen mönstret från Mick McCarthys sista tid och väntar sig ökat tryck om ingen förändring kommer."
+   "text": "möter sin gamla klubb Southampton på Molineux. Där tycker supportrarna att hans mål mest har kommit mot lag i nedre halvan, och de vill stoppa honom som motståndarna gjorde under Still."
   },
   {
    "slag": "besked",
-   "lag": "Manchester City",
-   "namn": "Manchester City",
-   "text": "väntar på utslaget i sitt överklagande. En supporter tror att det kommer att användas för att åter göra City till de onda, sedan domsluten mot Arsenal fått även neutrala att reagera."
+   "lag": "Peterborough United",
+   "namn": "Peterborough United",
+   "text": "väntar på att ägaren Darragh MacAnthony säljer klubben, vilket han har lovat göra i februari om laget inte ligger topp tio. Supportrarna vill inte vänta så länge."
   }
  ]
 }
