@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T00:54:32.860Z",
+ "uppdaterad": "2026-12-01T01:24:01.977Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2511,10 +2511,10 @@
     "Birmingham City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:38:24.680Z",
-   "rubrik": "Ett långt inkast till, hoppas man på The Valley",
+   "skriven": "2026-12-01T01:15:43.553Z",
+   "rubrik": "Charlton drömmer om ett långt inkast en tredje gång",
    "ingress": null,
-   "summering": "Charlton saknar muskler på mitten och vill spela längs marken hemma. Birmingham lever och dör med fasta situationer, och berömmet för Davies hänger på en tråd.",
+   "summering": "Charlton har ett mittfält utan tyngd och en tränare som funderar på att ha två olika lag. Birmingham står öppet, är farligt på inkast och har en tränare vars förtroende snabbt kan ta slut.",
    "delar": [
     {
      "lag": "Charlton Athletic",
@@ -2524,6 +2524,13 @@
        "avsnitt": "Blackburn Rovers 1 Charlton 0 Match Review",
        "datum": "2026-11-29",
        "adress": "https://rss.com/podcasts/from-the-valley-floyd-a-charlton-athletic-podcast/3368030",
+       "typ": "podd"
+      },
+      {
+       "podd": "Charlton Live",
+       "avsnitt": "More Away Day Woe as Charlton Beaten at Blackburn | How Do We Stop the Rot on the Road?",
+       "datum": "2026-11-29",
+       "adress": "https://shows.acast.com/charltonlive/episodes/more-away-day-woe-as-charlton-beaten-at-blackburn-how-do-we",
        "typ": "podd"
       },
       {
@@ -2555,6 +2562,17 @@
           "2026-11-29"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "En av värdarna hade startat Miles Leaburn på topp för längden och styrkan. Godden eller Kelman skulle i stället komma in som andra anfallare när laget jagar ett mål.",
+         "s": "o",
+         "podd": [
+          "Charlton Live"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2573,6 +2591,17 @@
          "typ": "podd"
         },
         {
+         "t": "Enligt värdarna är problemet inte Godden mot Kelman. Systemet kräver en riktig målvakt-till-anfallare-spelare som kan hålla bollen och trycka undan mittbackar, och både Godden och Kelman är snarare avslutare som behöver en partner.",
+         "s": "o",
+         "podd": [
+          "Charlton Live"
+         ],
+         "datum": [
+          "2026-11-29"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Trots flera fina räddningar i Blackburn anser värden att Arthur Okonkwo inte behärskar straffområdet och att hans utsparkar är för dåliga. Okonkwo passar enligt honom bättre i ett lag som har mer boll.",
          "s": "o",
          "podd": [
@@ -2582,17 +2611,6 @@
           "2026-11-29"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Mot Blackburn spelade Charlton långboll efter långboll mot Charlie Kelman, som supportrarna inte ser som en target. Var det planen borde Miles Leaburn ha startat i stället.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -2609,17 +2627,6 @@
           "2026-11-29"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Supportrarna menar att det inte är förlusterna mot topplagen som kommer att svida. Det som svider är att laget inte vann en enda av de lättare matcherna efter landslagsuppehållet, och de poängen kommer att kosta mest.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -2638,23 +2645,23 @@
          "typ": "podd"
         },
         {
-         "t": "Supportrarna ser de två senaste hemmasegrarna som lugnet före stormen. December börjar med Birmingham hemma, följt av Swansea och Southampton hemma och Wrexham, Spanners och Norwich borta. En skribent skulle inte bli förvånad om det bara blir fyra poäng på de sex matcherna.",
+         "t": "Supportrarna känner lättnad över att nästa match spelas hemma. The Valley är fortfarande ett fäste när publiken sluter upp, och även starka lag får det svårare där.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Charlton Live"
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Lagen springer över Charlton rent fysiskt, säger man i podden From the Valley Floyd: varken Coventry, Carey eller Rankin-Costello vinner några dueller. Efter Blackburn verkade Nathan Jones rådvill och funderade högt på olika lag hemma och borta.",
-      "På forumet NOT606 retar man sig på långbollarna mot Charlie Kelman, som ingen ser som en fysisk spets. Var det planen borde Miles Leaburn ha startat.",
-      "Bollinnehavet räknar podden med att förlora stort mot Birmingham, men hemma vill man åtminstone se bollen längs marken."
+      "Mittfältet väger för lite. I podden From the Valley Floyd konstaterar värden att lagen ”springer över oss rent fysiskt”, eftersom varken Coventry, Carey eller Rankin-Costello vinner några dueller. I Charlton Live ser man att Nathan Jones inte hittar någon lösning: två sexor blev för passivt mot Watford, och två åttor lämnade backlinjen oskyddad i Blackburn.",
+      "Längst fram vill både poddarna och forumet se Miles Leaburn från start, eftersom Charlie Kelman inte är någon target för långbollarna.",
+      "Själv lät Jones rådvill efter Blackburn och funderade högt på att spela med olika lag hemma och borta."
      ],
      "citat": {
       "sagt": "Vad jag skulle älska att slå dem med 1–0 igen på ett långt inkast. Men blixten slår väl inte ner tre gånger.",
@@ -2668,10 +2675,11 @@
       "Carey",
       "Rankin-Costello",
       "Nathan Jones",
+      "Miles Leaburn",
       "Charlie Kelman",
-      "Miles Leaburn"
+      "Jones"
      ],
-     "paSpel": "Starten på ett decemberschema som supportrarna ser som stormen efter lugnet."
+     "paSpel": "Att visa att The Valley fortfarande är ett fäste innan december blir tung."
     },
     {
      "lag": "Birmingham City",
@@ -2816,24 +2824,22 @@
       }
      ],
      "text": [
-      "Fasta situationer är både Birminghams vapen och deras svaghet. Substacken Expected Birmingham visar att laget skapar mycket, mest på inkast mot August Priske, men också släpper till mycket och tappar andrabollen efter den första nicken.",
-      "På forumet Small Heath Alliance oroar man sig mindre för matchen med tio man mot Bolton än för hur öppet laget stod med elva. Chris Davies hyllas för spelet, men supportrarna vet hur snabbt han kan bli ”taktiskt naiv” igen.",
-      "Ryan Allsop, som ersätter den avstängde James Beadle, känner åtminstone arenan."
+      "På forumet Small Heath Alliance oroar man sig mindre för spelet med tio man i Bolton än för hur öppet laget stod med elva. Ingen satte press på bollhållaren, och inläggen fick komma in hur länge som helst.",
+      "Chris Davies hyllas för både resultaten och spelstilen, men supportrarna vet hur fort det kan vända: två förluster till, och han är återigen ”lite av en gympalärare”. Analyssajten Expected Birmingham ser ett nytt vapen i de långa inkasten mot August Priske, som tar över hälften av sina skott med huvudet.",
+      "Bakåt går andrabollen i straffområdet däremot ofta förlorad."
      ],
      "citat": {
-      "sagt": "Målen: ingen press på bollen. Det röda kortet: det låg i luften.",
-      "vem": "Anotherchelmsleyblogger",
+      "sagt": "Vi måste helt enkelt göra mål där. Gör vi inte det är det stor risk att vi förlorar.",
+      "vem": "Sheep2",
       "podd": "Small Heath Alliance",
       "typ": "forum",
       "datum": "2026-11-30"
      },
      "namn": [
-      "August Priske",
       "Chris Davies",
-      "Ryan Allsop",
-      "James Beadle"
+      "August Priske"
      ],
-     "paSpel": "Tränarens anseende: två förluster till och Davies blir ”gympaläraren” igen."
+     "paSpel": "Davies anseende: två förluster till, och stämningen kring honom kan vända."
     }
    ]
   },
@@ -2846,10 +2852,10 @@
     "Wrexham"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:38:56.716Z",
-   "rubrik": "Norwich har lärt sig slåss, men fruktar Hollywood",
+   "skriven": "2026-12-01T01:24:01.977Z",
+   "rubrik": "Wrexham vinner fult – och kallar det inte tur",
    "ingress": null,
-   "summering": "Norwich har hittat en hårdhet och en ny motor i Sam Field, men frågan om Makama ska starta lever kvar. Wrexhams försvar håller, men priset betalas i spring och skador.",
+   "summering": "Norwich har hittat en ny hårdhet men oroar sig för att tränaren är större än klubben. Wrexham litar på en målvakt i form och ett anfall som knappt skapar något ur spel.",
    "delar": [
     {
      "lag": "Norwich City",
@@ -2994,23 +3000,23 @@
       }
      ],
      "text": [
-      "I TNC-podden hör man att Norwich har fått en ny hårdhet: laget kan både spela fint och slåss. Sam Field, breddvärvningen som kritiserades i början av säsongen, kan nu vara bland de första namnen i elvan och utmanar Kenny McLean.",
-      "På Norwich Talk vill flera se Jovon Makama starta och få en svit matcher, särskilt nu när hans förra klubb kommer på besök. Andra tycker att han mest rusar in i försvararna utan att något kommer ut av det.",
-      "En av poddvärdarna manar ändå till försiktighet: ”Det är något med Hollywood FC.”"
+      "I podden The TNC Podcast är man säker på att en match som den mot Preston hade gått förlorad för en månad sedan. Nu kan laget både spela fint och slåss.",
+      "Sam Field värvades som breddspelare och fick kritik i början av säsongen. Nu räknas han till de första namnen i elvan och har gett Kenny McLean riktig konkurrens.",
+      "Ändå finns oron kvar. En av värdarna fruktar att Philippe Clement är en tränare som är större än klubben, och att Norwich får börja om från noll om laget missar playoff. Inför Wrexham manar han till försiktighet, för det är ”något med Hollywood FC”."
      ],
      "citat": {
-      "sagt": "Hade den här matchen spelats för en månad eller sex veckor sedan hade vi förlorat den.",
-      "vem": null,
-      "podd": "The TNC Podcast | A Norwich City Podcast",
-      "typ": "podd",
-      "datum": "2026-11-30"
+      "sagt": "Vinner vi inte är det oftast domaren eller linjemannen, aldrig att vi inte är tillräckligt bra för att slå ett bottenlag.",
+      "vem": "Daly",
+      "podd": "Norwich Talk",
+      "typ": "forum",
+      "datum": "2026-11-28"
      },
      "namn": [
       "Sam Field",
       "Kenny McLean",
-      "Jovon Makama"
+      "Philippe Clement"
      ],
-     "paSpel": "Hemmapoäng som inte får rinna iväg igen, och Makamas möte med förra klubben."
+     "paSpel": "Poängen hemma, där laget enligt forumet inte har råd att tappa fler."
     },
     {
      "lag": "Wrexham",
@@ -3023,6 +3029,13 @@
        "typ": "podd"
       },
       {
+       "podd": "Rob. Ryan. Red.",
+       "avsnitt": "Episode 338: Parkin The Bus",
+       "datum": "2026-11-28",
+       "adress": "https://shows.acast.com/6486dd5af5bfbf001188bea7/episodes/episode-338-parkin-the-bus",
+       "typ": "podd"
+      },
+      {
        "podd": "Roundtable",
        "avsnitt": "Norwich City Vs Wrexham Preview: Improving Defence Faces Carrow Road Test",
        "datum": "2026-11-30",
@@ -3032,35 +3045,19 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Mittfältaren Ben Sheaf tvingades kliva av före halvtid mot Portsmouth, och Wrexham väntar fortfarande på besked om hur allvarligt det är.",
-         "s": "b",
-         "podd": [
-          "Roundtable"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Josh Windass, Nathan Broadhead, Sam Smith och Callum O'Hare saknades alla mot Portsmouth. Kommer de tillbaka får Parkinson fler alternativ inför tre matcher på sju dagar i början av december.",
-         "s": "b",
-         "podd": [
-          "Roundtable"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Värdarna oroar sig mest för att Wrexham inte skapar något ur spel. Målen kommer på fasta situationer och högpress, och de tror att det beror på att truppen saknar offensiva spelare.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Värdarna tycker att backlinjen har börjat sitta. Max Cleworths återkomst kan inte överskattas, och Joe Worrall beskrivs som ledaren som vinner allt och fick en minut lång applåd för en tackling.",
          "s": "h",
@@ -3084,24 +3081,24 @@
          "typ": "podd"
         },
         {
-         "t": "Tim krävde nyligen att Anthony Patterson skulle petas. Sedan dess har laget släppt in två mål på fem matcher, och nu tror Tim att självförtroendet har vuxit hos målvakten.",
+         "t": "Segern mot Portsmouth var Wrexhams första för säsongen mot ett lag som legat mellan nionde och sjuttonde plats. Supportrarna menar att det är just mittenlagen som laget har fastnat mot.",
          "s": "h",
          "podd": [
-          "Fearless in Devotion"
+          "Rob. Ryan. Red."
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-28"
          ],
          "typ": "podd"
         },
         {
-         "t": "Värdarna är oense om de knappa segrarna. Liam tycker om att vinna fult, medan andra hatade andra halvlek, när laget föll djupt och knappt fick ihop en passning på sista tredjedelen.",
+         "t": "Anthony Patterson, som har fått kritik för klubbens rekordsumma, har enligt supportrarna räddat poäng i match efter match: två mot Wolves, och avgörande insatser mot Lincoln, Bristol City och Portsmouth.",
          "s": "o",
          "podd": [
-          "Fearless in Devotion"
+          "Rob. Ryan. Red."
          ],
          "datum": [
-          "2026-11-30"
+          "2026-11-28"
          ],
          "typ": "podd"
         }
@@ -3131,32 +3128,38 @@
           "2026-11-30"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Supportrarna tror att den interna krissamlingen för några veckor sedan, där spelare och ledare öppet kritiserade varandra, blev säsongens vändpunkt, och att Steve Parkin som 'bad cop' hade en stor roll i den.",
+         "s": "h",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "I podden Fearless in Devotion beskrivs en backlinje som har börjat sitta: Max Cleworths återkomst ”går inte att överskatta”, och Joe Worrall fick en minut lång applåd för en tackling.",
-      "Värdarna undrar ändå vad Parkinsons försiktiga spelsätt kostar: när motståndaren får ha bollen måste alla springa mer, vilket kan förklara en del av skadorna. Kieffer Moore såg slutkörd ut redan efter 50 minuter.",
-      "Jämförelsen med förra säsongen, då laget lyfte efter en stark julperiod, får värdarna att ana ett nytt ryck. En av dem dämpar: med Josh Windass, Callum O'Hare och Nathan Broadhead tillbaka blir laget lite mer kreativt, inte briljant."
+      "Det som oroar mest i podden Rob. Ryan. Red. är att laget inte skapar något ur spel. Målen kommer på fasta situationer och högpress, och sommarfönstret gav aldrig den offensiva stjärna som truppen behövde.",
+      "Ändå är de sega 1–0-segrarna ingen tur, menar värdarna. Så har Wrexham vunnit länge under Phil Parkinson.",
+      "Anthony Patterson, som en av supportrarna nyligen ville se petad, beskrivs nu som målvakten som räddar poäng i match efter match."
      ],
      "citat": {
-      "sagt": "Det är ändå något tillfredsställande med att mala fram 1–0-segrar i Championship mot lag som Portsmouth.",
-      "vem": "Liam",
+      "sagt": "Hur många fler skador får vi för att vi ställer upp laget för att trivas utan boll?",
+      "vem": null,
       "podd": "Fearless in Devotion",
       "typ": "podd",
       "datum": "2026-11-30"
      },
      "namn": [
-      "Max Cleworth",
-      "Joe Worrall",
-      "Parkinson",
-      "Kieffer Moore",
-      "Josh Windass",
-      "Callum O'Hare",
-      "Nathan Broadhead"
+      "Phil Parkinson",
+      "Anthony Patterson"
      ],
-     "paSpel": "En sexpoängsmatch, och ett prov på om höstens ryck är på riktigt."
+     "paSpel": "En sexpoängsmatch mot ett mittenlag, just den sortens lag Wrexham har fastnat mot."
     }
    ]
   },
