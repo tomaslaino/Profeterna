@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-11-30T23:56:43.027Z",
+ "uppdaterad": "2026-12-01T00:07:45.781Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -442,14 +442,21 @@
     "Coventry City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:34:59.434Z",
-   "rubrik": "Coventrysupportern som plötsligt längtar till Old Trafford",
+   "skriven": "2026-12-01T00:06:01.862Z",
+   "rubrik": "Coventry rädda att bjuda Pochettino på första segern",
    "ingress": null,
-   "summering": "United skapar men sätter inget, och ilskan riktas mot ägarna snarare än mot tränaren. Coventrys supportrar grälar om försiktighet eller mod och fruktar att bli Pochettinos bekväma första seger.",
+   "summering": "Uniteds supportrar ser Pochettinos idéer men saknar spelarna som kan bära dem, och laget rasar vid första motgången. I Coventry handlar allt om huruvida Lampard vågar anfalla eller gräver ner sig igen.",
    "delar": [
     {
      "lag": "Manchester United",
      "kallor": [
+      {
+       "podd": "No Question About That - a Manchester United podcast",
+       "avsnitt": "The Tactics Show: Poch's Challenging Start",
+       "datum": "2026-11-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/no-question-about-that-a-manchester-united-podcast/id327751771?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "United We Stand Podcast",
        "avsnitt": "United We Stand podcast 751. Brentford at home",
@@ -491,10 +498,10 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Ben Thornley håller inte med om att miljön är fel för unga spelare. Han skulle utan tvekan starta Shea Lacey, som hade ett par bra skott, eftersom man inte kan fortsätta göra samma sak gång på gång.",
+         "t": "Värdarna är oense om varför Pochettino väljer Dorgu och Amad på kanterna framför Cunha och Mbeumo. Valet ger bredd och press, men en av dem vill hellre se Cunha där och kallar anfallstrion Amad, Zirkzee och Dorgu en styggelse.",
          "s": "o",
          "podd": [
-          "United We Stand Podcast"
+          "No Question About That - a Manchester United podcast"
          ],
          "datum": [
           "2026-11-30"
@@ -507,32 +514,32 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Ben Thornley tycker att 0–4 ger en falsk bild. United skapade fler och bättre chanser än i den usla hemmamatchen mot Bournemouth men satte dem inte, medan Brentford gjorde mål på nästan varje skott på mål.",
-         "s": "o",
-         "podd": [
-          "United We Stand Podcast"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Efter 25 skott och inga mål menar Ben Thornley att det inte räcker att skylla på backarna och målvakten. Nu måste också de offensiva spelarna, som ska göra målen, ställas till svars.",
-         "s": "o",
-         "podd": [
-          "United We Stand Podcast"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Enligt värdarna upprepar sig samma mönster hela tiden: United börjar bra men hamnar ändå i underläge. De räknar till nio matcher i rad där laget legat under.",
+         "t": "Tielemans och Mainoo skärs sönder gång på gång eftersom ingen av dem är en naturlig defensiv mittfältare. Med Bruno Fernandes som tredje man anser värdarna att mittfältet inte går ihop, och det blir värre när laget jagar mål.",
          "s": "h",
          "podd": [
-          "United We Stand Podcast"
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Under Pochettino flyttar mittbackarna Yoro och Maguire upp ända till motståndarnas anfallare i pressen. Supportrarna säger att man aldrig såg det under Carrick, då Maguire ofta inte visste om han skulle gå upp eller inte.",
+         "s": "h",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Diogo Dalot beskrivs som en belastning både i anfall och försvar. När han går in centralt som inverterad ytterback tycker värdarna ändå att han håller hög klass och vet var han ska stå.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
          ],
          "datum": [
           "2026-11-30"
@@ -545,6 +552,17 @@
        "amne": "klubb",
        "punkter": [
         {
+         "t": "Värdarna vill inte att Pochettino överger den höga pressen för att spela för att undvika nedflyttning. De första 20 minuterna mot Brentford såg ut som ett modernt lag, och raset efter baklängesmålet ser de som ett mentalt problem.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna ser krisen som slutet på tretton års utarmning under ägarfamiljen Glazer. En del menar att nedflyttning kunde vara det bästa som kunde hända, om det får Glazers och Ineos att lämna klubben.",
          "s": "o",
          "podd": [
@@ -556,21 +574,10 @@
          "typ": "forum"
         },
         {
-         "t": "Andy Mitten säger att flera källor inne i klubben bekräftar det han själv ser: självförtroendet är skört och miljön är fel för att släppa fram unga spelare just nu.",
-         "s": "h",
-         "podd": [
-          "United We Stand Podcast"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Andy Mitten menar att sommarens värvningar visar sig vara sämre än man hoppats. Självförtroendet har varit skört, och han gick till matchen utan att tro på vinst.",
+         "t": "Supportrarna tycker att de ser förbättringar under Pochettino trots två raka 0–4-förluster. Felet ligger enligt dem hos spelarna, inte hos idéerna.",
          "s": "o",
          "podd": [
-          "United We Stand Podcast"
+          "No Question About That - a Manchester United podcast"
          ],
          "datum": [
           "2026-11-30"
@@ -597,24 +604,21 @@
       }
      ],
      "text": [
-      "I podden United We Stand har Ben Thornley tröttnat på att bara skylla på backarna och målvakten: efter 25 skott utan mål vill han att anfallarna ställs till svars.",
-      "Andy Mitten hör från flera håll inne i klubben att självförtroendet är ”skört och sprött”. Han gick själv till förlusten mot Brentford utan att tro på seger.",
-      "Ilskan riktas uppåt och inte mot Pochettino. Läktaren sjöng mot Ratcliffe och familjen Glazer, och på forumet NOT606 tycker en del att nedflyttning vore det bästa som kunde hända, om ägarna då lämnade klubben."
+      "Pochettinos United ser ut som ett modernt lag tills det första baklängesmålet går in. I podden No Question About That höll de första 20 minuterna mot Brentford klass, och raset efteråt ses som mentalt, inte taktiskt.",
+      "Pochettino säger själv att laget bara håller i perioder. Felet sitter enligt supportrarna hos spelarna, inte i idéerna.",
+      "På forumet NOT606 har galghumorn tagit över: en del ser nedflyttning som det bästa som kan hända, om Glazers och Ineos då äntligen lämnar klubben."
      ],
      "citat": {
-      "sagt": "De verkar verkligen gilla honom. Han lägger armen om alla, och det tror jag faktiskt att de behöver. De behöver lite omvårdnad.",
-      "vem": "Anthony",
-      "podd": "United We Stand Podcast",
+      "sagt": "Alla lag i Premier League vet att Uniteds försvar saknar självförtroende, fart och kvalitet.",
+      "vem": null,
+      "podd": "No Question About That - a Manchester United podcast",
       "typ": "podd",
       "datum": "2026-11-30"
      },
      "namn": [
-      "Ben Thornley",
-      "Andy Mitten",
-      "Pochettino",
-      "Ratcliffe"
+      "Pochettino"
      ],
-     "paSpel": "Pochettinos första seger, i en match som kallas gigantisk i kampen mot nedflyttning."
+     "paSpel": "Chansen till Pochettinos första seger, i en match som bloggare kallar gigantisk."
     },
     {
      "lag": "Coventry City",
@@ -766,9 +770,9 @@
       }
      ],
      "text": [
-      "På forumet Sky Blues Talk räknar man med att Coventry ska ”få United att se bra ut” och ge Pochettino en bekväm första seger.",
-      "Botemedlet, menar flera, är att Lampard låter bli att gräva ner laget som i Leeds. Fembackslinjen gjorde laget ofarligt framåt och lämnade Sidiki Cherif ensam på topp. Alla håller inte med: anfaller Lampard på bortaplan och förlorar stort kallas han i stället naiv.",
-      "Ljuspunkten enligt podden Sky Blue Fans TV är Gustavo Hamer, som slår djupledsbollar som de andra mittfältarna aldrig försöker sig på."
+      "Inför Old Trafford fruktar Coventrys supportrar mest sin egen tränares försiktighet. I podden Sky Blue Fans TV säger man att Frank Lampard mot Leeds ”ställde upp för att inte förlora”, och att fembackslinjen gjorde laget helt ofarligt framåt.",
+      "På forumet Sky Blues Talk vill flera att laget tar initiativet och går på United i stället för att gräva ner sig. Några försvarar ändå tränaren: anfaller han på bortaplan och får stryk kallas han naiv.",
+      "Ljuspunkten är Gustavo Hamer, bäst på planen enligt hela poddpanelen och den ende mittfältaren som slår djupledsbollar över backlinjen."
      ],
      "citat": {
       "sagt": "Jag har sagt det förut: det finns en riktig kanin-i-strålkastarljuset-mentalitet på bortaplan hos en del av de här spelarna.",
@@ -778,12 +782,10 @@
       "datum": "2026-11-30"
      },
      "namn": [
-      "Pochettino",
-      "Lampard",
-      "Sidiki Cherif",
+      "Frank Lampard",
       "Gustavo Hamer"
      ],
-     "paSpel": "Att slippa bli laget som serverar Pochettino hans första seger."
+     "paSpel": "Att inte bli laget som bjuder Pochettino på hans första seger."
     }
    ]
   },
@@ -796,10 +798,10 @@
     "Crystal Palace"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:35:35.685Z",
-   "rubrik": "Obesegrat Villa sjunker långsamt, som en läckande ballong",
+   "skriven": "2026-12-01T00:07:45.781Z",
+   "rubrik": "Ett mål upp, och Villa börjar darra",
    "ingress": null,
-   "summering": "Villa samlar kryss men blir nervöst så fort det leder, och mot ett lag under sig växer kraven. Hos Palace har en del supportrar redan börjat planera för Championship.",
+   "summering": "Villa tappar greppet så fort laget leder och har ännu inte slagit någon under sig. Palace grälar om Guessands prislapp, skyller på klubbledningen och har delvis redan accepterat nedflyttning.",
    "delar": [
     {
      "lag": "Aston Villa",
@@ -809,6 +811,13 @@
        "avsnitt": "Ipswich Town 2-2 Aston Villa: Eight Unbeaten, Seven Without a Win",
        "datum": "2026-11-29",
        "adress": "https://shows.acast.com/myoldmansaid/episodes/ipswich-2-2-aston-villa-eight-unbeaten-seven-without-win",
+       "typ": "podd"
+      },
+      {
+       "podd": "My Old Man Said — An Aston Villa Podcast",
+       "avsnitt": "Istanbul Issues: What Went Wrong in Aston Villa's Loss to Galatasaray",
+       "datum": "2026-11-28",
+       "adress": "https://shows.acast.com/myoldmansaid/episodes/istanbul-issues-what-went-wrong-in-aston-villas-loss-to-gala",
        "typ": "podd"
       },
       {
@@ -853,6 +862,28 @@
          "typ": "podd"
         },
         {
+         "t": "När Villa tappar kontrollen över en match faller laget sönder på samma sätt som när Emery kom: de två defensiva mittfältarna blir överkörda, ytterbackarna blir utspelade och anfallaren blir ensam.",
+         "s": "o",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Laget är för snällt och naivt när det blir tufft. Kamara har tappat sin skärpa, João Gomes är opålitlig och truppen saknar spelare med jävlar anamma som kan ta en kamp.",
+         "s": "o",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna känner igen ett gammalt Villa: laget blir sårbarare och gör fler misstag när det har tagit ledningen, men försvarar sig bra när det spelar för oavgjort.",
          "s": "o",
          "podd": [
@@ -873,44 +904,6 @@
           "2026-11-30"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Det finns ingen på mittfältet som kan slå en snabb boll genom lagdelarna till de snabba forwards. Laget går tillbaka, spelar i sidled och håller bollen utan avsikt att komma bakom.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "I den smala 4-2-2-2:an saknar mittfältet ork att täcka bakåt, och det finns ingen som slår passningen genom lagdelarna till de snabba forwardsen. Laget rullar bollen i sidled i stället.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Supportrarna ser inte åtta obesegrade ligamatcher som en styrka. Kryssen gör att laget sakta sjunker i tabellen, som en ballong med ett litet hål, och de varnar för att Villa kan hamna nere i botten trots en lång obesegrad svit.",
-         "s": "o",
-         "podd": [
-          "My Old Man Said — An Aston Villa Podcast"
-         ],
-         "datum": [
-          "2026-11-29"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -927,14 +920,25 @@
           "2026-11-29"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Villa har inte slagit Forest, Sunderland eller Manchester United, tre av de fem sämsta lagen i ligan. Förlorar de också mot Palace och Ipswich är det en varningsflagga, och hemmaformen är redan ett problem.",
+         "s": "o",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-11-28"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "När Villa tar ledningen blir laget sämre, och motståndarna har märkt det. I podden My Old Man Said menar man att lagen numera vet att Villa backar efter ett mål, och mot Ipswich kom kvitteringen två minuter senare.",
-      "På forumet Vital Villa känner man igen ett gammalt Villa: sårbart i ledning men stabilt när det står lika.",
-      "Den obesegrade sviten tröstar ingen. Laget har ännu inte slagit något lag som ligger under, och mot Palace befarar man att Villa som vanligt gör det svårt för sig."
+      "Det farligaste Villa kan göra just nu är att ta ledningen.",
+      "I podden My Old Man Said menar man att motståndarna har lärt sig läxan: leder Villa så backar laget i stället för att avgöra matchen. På forumet Vital Villa känner man igen ett gammalt Villa som blir ”extra sårbara och felbenägna” i ledning men försvarar sig bra när det står lika.",
+      "Mot lagen längre ner i tabellen har Villa ännu inte vunnit en enda gång. I podden tror man därför på ännu ett kryss, eftersom det finns ”något skört” över laget."
      ],
      "citat": {
       "sagt": "Det är som att vi har fastnat i kvicksand. Är man obesegrad men spelar oavgjort i varenda match kommer man ingenstans.",
@@ -943,7 +947,7 @@
       "typ": "podd",
       "datum": "2026-11-29"
      },
-     "paSpel": "Äntligen ett lag under sig att slå, annars krymper listan ytterligare."
+     "paSpel": "Chansen att äntligen slå ett lag som ligger under i tabellen."
     },
     {
      "lag": "Crystal Palace",
@@ -1085,24 +1089,25 @@
       }
      ],
      "text": [
-      "På Holmesdale Online har en del supportrar redan börjat förlika sig med nedflyttning och ser fram emot matcher mot klubbar av samma storlek. Ingen tror att klubben lägger stora pengar i januari på ett lag som i praktiken ses som dömt.",
-      "Inför just Villa svider Guessand-affären. Somliga menar att Palace är skyldigt att köpa honom för 28 miljoner pund oavsett division, andra att det bara rör sig om en option.",
-      "En supporter påstår dessutom att Mateta och Sarr vill bort och säger sig vara skadade, eftersom Parish försöker behålla dem."
+      "På Villa Park möter Palace klubben som kan få 28 miljoner pund för Evann Guessand, en spelare som supportrarna inte tycker håller Premier League-klass.",
+      "På Holmesdale Online grälar man om köpet är tvingande oavsett division eller bara en option. Flera vill hellre se Darío Osorio i hans ställe.",
+      "Annars riktas ilskan uppåt. Sportchefen Hobbs ses som ordförande Steve Parishs stora misstag, och Parish fick en rejäl omgång från huvudläktaren. En del har redan förlikat sig med nedflyttning och ser fram emot matcher mot klubbar av samma storlek."
      ],
      "citat": {
-      "sagt": "Och nu Villa för 28 miljoner pund med Guessand, som uppriktigt sagt inte är en Premier League-spelare.",
-      "vem": "Honey Gee",
+      "sagt": "Han står fast på mållinjen och går nästan aldrig ut. Det sätter enorm press på försvaret.",
+      "vem": "palace99",
       "podd": "Holmesdale Online",
       "typ": "forum",
       "datum": "2026-11-30"
      },
      "namn": [
-      "Guessand",
-      "Mateta",
-      "Sarr",
+      "Evann Guessand",
+      "Darío Osorio",
+      "Hobbs",
+      "Steve Parish",
       "Parish"
      ],
-     "paSpel": "För en del supportrar inte mycket: de har redan börjat vänja sig vid Championship."
+     "paSpel": "Tron på att laget inte redan är dömt, och Parishs förtroende på läktaren."
     }
    ]
   },
