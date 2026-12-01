@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T00:44:30.318Z",
+ "uppdaterad": "2026-12-01T00:54:32.860Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1849,14 +1849,21 @@
     "Hull City"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:37:18.724Z",
-   "rubrik": "Hulls podd: vinn mot Forest, vila i Bournemouth",
+   "skriven": "2026-12-01T00:54:32.860Z",
+   "rubrik": "Hulls supportrar har redan prioriterat bort Bournemouth",
    "ingress": null,
-   "summering": "Bournemouth drömmer om Champions League och litar på Roses bänk, även om en del ifrågasätter motståndet. Hull lägger krutet på Forest och oroar sig för Ajayis ben.",
+   "summering": "Bournemouth åker på en svit som fått supportrarna att drömma om Champions League. Hulls supportrar ser hellre spelarna vilade efter Forestmatchen tre dagar tidigare.",
    "delar": [
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
+       "avsnitt": "CRAVEN COTTAGE CHAOS! - FULHAM VS AFC BOURNEMOUTH - THE FINAL WHISTLE",
+       "datum": "2026-11-30",
+       "adress": "https://youtube.com/live/lD8EvidhpxM",
+       "typ": "podd"
+      },
       {
        "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
        "avsnitt": "WE WILL ROCK YOU! - ON THE SIDELINES WITH MATT AND PAUL LIVE!",
@@ -1888,24 +1895,41 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Junior Kroupi och Ben Gannon-Doak saknades i truppen mot Celta Vigo i Europa League. Det uppgavs bero på sjukdom, och skribenten hoppas att båda är tillbaka snart.",
-         "s": "b",
-         "podd": [
-          "Vital Football"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna tycker att Marcus Tavernier är lagets omsjungna hjälte. Alla pratar om Kluivert, Evanilson och Kroupi, men Tavernier har gjort vänsterkanten till sin och är en av de jämnaste i laget.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mittfältet hamnar i skuggan av backlinjen och anfallarna, menar supportrarna. Christie och Adams har varit dynamit tillsammans, och utan mittfältet skulle anfallarna inte få chanser och försvaret vara svagare.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Bournemouth straffar motståndare som försöker spela sig ur bakifrån. Laget pressar och fortsätter pressa tills bollen är vunnen, och Evanilson har redan gjort två mål på målvaktsmisstag.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Värdarna menar att Marco Rose klokt fördelar speltiden i det täta matchschemat och vet exakt vilka byten som kan vända en match. Segern mot Celta Vigo avgjordes av inhopparna.",
          "s": "o",
@@ -1938,28 +1962,6 @@
           "2026-11-28"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Evanilson bär anfallet. Efter 15 ligamatcher utan mål har han gjort 6 mål på 6 ligamatcher och 8 mål på 9 matcher i Europa League. Skribenten kallar honom troligen ligans formstarkaste spelare.",
-         "s": "h",
-         "podd": [
-          "Vital Football"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Álvaro Rodríguez har fått kritik, och i halvtid mot Celta dömdes han ut. Nu anser värdarna att han har landat i klubben, och en av dem tror att han kan bli lika bra som Evanilson.",
-         "s": "o",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-11-28"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -1967,34 +1969,34 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna lyfter fram att laget vinner även när det spelar dåligt, som i den svaga första halvleken mot Celta. Det ser de som ett tecken på styrka.",
+         "t": "Efter förlusten mot Chelsea var oron för Marco Rose stor. En lyssnare var för att han skulle sparkas. Nu menar värdarna att tålamodet har lönat sig, precis som under Iraolas trevande start.",
          "s": "o",
          "podd": [
           "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
-          "2026-11-28"
+          "2026-11-30"
          ],
          "typ": "podd"
         },
         {
-         "t": "Efter elva raka segrar sätter supportrarna inte längre topp sex som tak. De talar öppet om Champions League och vill ge laget en extra hyllning under strålkastarna på hemmaplan.",
+         "t": "Richard tycker att säsongen måste sluta med en titel efter en sådan svit, och Europa League ser realistiskt ut. Craig är försiktigare med ligatiteln och vill se sviten hålla längre innan han vågar drömma.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
           "2026-11-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På forumet Vital Bournemouth är topp sex inte längre taket: efter elva raka segrar talar man öppet om Champions League.",
-      "Alla är inte övertygade. En del påpekar att nästan varje slaget lag är svagt just nu, möjligen med Leeds som undantag.",
-      "I podden lyfter man i stället fram Marco Rose, som fördelar speltiden klokt och vet vilka inhoppare som kan vända en match, precis som mot Celta Vigo. Anfallet med Tavernier, Rayan, Evanilson och Kluivert kallas livsfarligt, och Evanilson beskrivs som en ”modern target man” vars värde i att öppna ytor är svårt att se på tv."
+      "Alla pratar om Kluivert, Evanilson och Kroupi, men i podden Up The Cherries lyfter man fram Marcus Tavernier: han har gjort vänsterkanten till sin och hör till lagets jämnaste.",
+      "Där erkänner man också hur orolig man var för Marco Rose efter storförlusten mot Chelsea, då en lyssnare ville se honom sparkad. Nu kallas den matchen väckarklockan som fick allt att lossna.",
+      "På forumet Vital Bournemouth talar man efter elva raka segrar öppet om Champions League. Alla är inte övertygade: en del påpekar att nästan alla slagna lag är svaga just nu, ”utom kanske Leeds”."
      ],
      "citat": {
       "sagt": "Jag är helt säker på att den här tränaren kan få en smäll, men då är vi snart tillbaka igen.",
@@ -2004,13 +2006,13 @@
       "datum": "2026-11-28"
      },
      "namn": [
-      "Marco Rose",
-      "Tavernier",
-      "Rayan",
+      "Kluivert",
       "Evanilson",
-      "Kluivert"
+      "Kroupi",
+      "Marcus Tavernier",
+      "Marco Rose"
      ],
-     "paSpel": "En Champions League-dröm att hålla vid liv inför hemmapubliken."
+     "paSpel": "En ny hemmakväll att hylla en svit som väckt drömmar om Champions League."
     },
     {
      "lag": "Hull City",
@@ -2157,9 +2159,9 @@
       }
      ],
      "text": [
-      "I podden To Hull and Back är planen klar: allt på Forest hemma på onsdagen, sedan vila spelare i Bournemouth. Vinner Hull mot Forest bryr sig värdarna inte ens om en storförlust på sydkusten.",
-      "Oron gäller Semi Ajayi inför tre matcher på en vecka, eftersom supportrarna tror att hans höga nivå delvis beror på att laget knappt spelat i mitten av veckan. Vilas han finns inget bra svar på forumet NOT606, där man menar att John Egan saknar farten för att spela till höger.",
-      "Motståndaren beundras öppet, som just den sortens klubb Hull hoppas bli."
+      "I podden To Hull and Back är planen klar: allt på Forest hemma på onsdag, sedan vila i Bournemouth. Går Forestmatchen vägen bryr man sig inte ens om en storförlust.",
+      "Det är veckans tredje match för ett lag som hittills bara har spelat en i veckan, och oron gäller främst Semi Ajayi. På forumet NOT606 konstaterar man att John Egan saknar farten för att ta hans plats till höger.",
+      "Oliver McBurnie däremot är orörbar, Hull City personifierat. En av poddvärdarna skulle inte ens byta honom mot Erling Haaland."
      ],
      "citat": {
       "sagt": "Bournemouth är rätt mycket det jag hoppas att City kan efterlikna med tiden, om vi ska vara ärliga.",
@@ -2170,9 +2172,11 @@
      },
      "namn": [
       "Semi Ajayi",
-      "John Egan"
+      "John Egan",
+      "Oliver McBurnie",
+      "Erling Haaland"
      ],
-     "paSpel": "Inte mycket: Forest på onsdagen är viktigare, och spelare kan vilas."
+     "paSpel": "Inte mycket: Forest på onsdag är matchen, Bournemouth får rotationen."
     }
    ]
   },
