@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4982
  },
- "uppdaterad": "2026-12-01T00:07:45.781Z",
+ "uppdaterad": "2026-12-01T00:26:19.003Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1120,10 +1120,10 @@
     "Ipswich Town"
    ],
    "avspark": "2026-12-05T15:00:00.000Z",
-   "skriven": "2026-11-30T23:36:21.760Z",
-   "rubrik": "För Ipswich är Elland Road bara en bonus",
+   "skriven": "2026-12-01T00:26:19.003Z",
+   "rubrik": "Leeds firar med blicken på nedflyttningsstrecket",
    "ingress": null,
-   "summering": "Leeds har en tränare vars förtroende går att förtjäna och supportrar som hellre räknar nedåt än drömmer. Ipswich kommer med ett skört försvar, Enciso som enda trollkarl och tankarna redan på annat.",
+   "summering": "I Leeds bär Farkes förtjänstprincip laget, medan supportrarna vägrar drömma. Ipswich kommer med ett slitet mittfält, ett beroende av Enciso och en podd som kan tänka sig att offra matchen.",
    "delar": [
     {
      "lag": "Leeds United",
@@ -1133,6 +1133,13 @@
        "avsnitt": "EUROPE? Leeds 3-0 Coventry Reaction + Man City Preview",
        "datum": "2026-11-30",
        "adress": "https://podcasts.apple.com/gb/podcast/leeds-that-a-leeds-united-fan-podcast/id1473091800?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Square Ball: Leeds United Podcast",
+       "avsnitt": "Beren Cross: It's Going Suspiciously Well! | The West Stand",
+       "datum": "2026-11-30",
+       "adress": "https://thesquareball.net/plus",
        "typ": "podd"
       },
       {
@@ -1173,6 +1180,22 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Rodon väntas ersätta den avstängde Bogle mot Manchester City. Gör han bra ifrån sig får Farke ett svårt val inför Ipswich, eftersom supportrarna också vill ha Bogles framstötar på kanten.",
+         "s": "o",
+         "podd": [
+          "The Square Ball: Leeds United Podcast"
+         ],
+         "datum": [
+          "2026-11-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
@@ -1207,17 +1230,6 @@
           "2026-11-30"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Supportrarna menar att Farke låter den som kommer in och spelar bra behålla platsen. Därför har Elvedi trängt undan Bijol, Rodon får vänta bakom Justin och Longstaff har tagit Stachs plats.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-11-30"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -1272,8 +1284,8 @@
       }
      ],
      "text": [
-      "Under Daniel Farke gäller en enkel regel, menar man på forumet NOT606: den som kliver in och spelar bra får behålla tröjan. Sean Longstaff var petad men har hittat formen från försäsongen och gör mål på sena löpningar in i straffområdet. I podden ser man det som ett besked till alla som väntar på bänken.",
-      "Framgången har ändå inte gjort alla optimistiska. Flera räknar hellre avståndet ner till nedflyttningsstrecket än de drömmer om Europa, och många vill ha ”Champions League eller ingenting” hellre än torsdagsmatcher som sliter på ligaspelet."
+      "På forumet NOT606 har man listat ut hur Daniel Farke tänker: den som kliver in och gör det bra får behålla tröjan. Sean Longstaff väntade i nästan ett år på sin chans och är beviset. I podden The Square Ball ser man det som ett besked till hela truppen.",
+      "Framgången har gjort supportrarna märkligt försiktiga. En skriver att hans första tanke efter senaste segern inte var Europa utan avståndet ner till nedflyttningsstrecket. Flera vill ha Champions League eller ingenting, eftersom torsdagsmatcher sliter på ligaspelet."
      ],
      "citat": {
       "sagt": "Allt mitt gnäll riktades mot odugliga ägare och sportchefer som höll oss tillbaka. Nu är vi på ett riktigt lyckligt ställe.",
@@ -1286,11 +1298,18 @@
       "Daniel Farke",
       "Sean Longstaff"
      ],
-     "paSpel": "Bevis på jämnhet fyra dagar efter City, i en trupp som podden ifrågasätter."
+     "paSpel": "Ett prov på den jämnhet som podden fortfarande tvivlar på."
     },
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
+       "avsnitt": "672: Kings of Anglia: A crunch clash at Coventry as Town prepare for a six-pointer",
+       "datum": "2026-11-30",
+       "adress": "https://audioboom.com/posts/8982857",
+       "typ": "podd"
+      },
       {
        "podd": "Blue Monday: An Ipswich Town Podcast",
        "avsnitt": "🔍 COVENTRY V IPSWICH TOWN MATCH PREVIEW | PREMIER LEAGUE | The Prematch Show",
@@ -1343,24 +1362,19 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "Sasa Lukic har spelat 90 minuter tre gånger i rad, landskamp för Serbien inräknat. Värdarna tycker att han är för viktig för spelet för att vila mot Coventry, men om han ska vila så blir det mot Leeds.",
+         "t": "Exequiel Palacios har sett trött och avstängd ut sedan landslagsresan till Argentina. Han skakade på huvudet när han byttes ut mot Villa. Värdarna vill ha honom pigg till Elland Road.",
          "s": "o",
          "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
           "2026-11-30"
          ],
          "typ": "podd"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+        },
         {
          "t": "Mittbacksparet O'Shea och Diop fungerar inte ihop, menar supportrarna. Båda är högerspelare, och det ställer till det i försvaret.",
          "s": "o",
@@ -1406,21 +1420,26 @@
          "typ": "forum"
         },
         {
-         "t": "Julio Enciso är enligt supportrarna lagets klart bästa spelare. Han är den som måste stå för målen och assisten om Ipswich ska klara sig kvar.",
+         "t": "Försvaret oroar fortfarande: laget släpper in i snitt två mål per match, och det går inte i längden. Samtidigt har Ipswich tagit flest poäng i ligan efter att ha legat under.",
          "s": "o",
          "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
           "2026-11-30"
          ],
          "typ": "podd"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
         {
-         "t": "Försvaret är det stora orosmomentet. Supportrarna ser det som oundvikligt att Ipswich släpper in mål, och mot Villa missades chansen att rensa efter en hörna. Andra halvlek mot Villa var dock stramare.",
-         "s": "o",
+         "t": "Stämningen inför Villamatchen var den lägsta under Gary O'Neill och den lägsta hela säsongen. Det hördes nästan burop i halvtid, men andra halvleken gav en ny gnista.",
+         "s": "h",
          "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
           "2026-11-30"
@@ -1447,26 +1466,24 @@
       }
      ],
      "text": [
-      "I podden Blue Monday vill man vila spelare på Elland Road: krafterna skulle läggas på Coventry i veckan, och allt laget tar med sig från Leeds är ”en ren bonus”. Ska Sasa Lukic vila någon gång blir det här.",
-      "På forumet NOT606 pekar man på mittbackarna O'Shea och Diop, som båda är högerfotade och inte fungerar ihop, och på ett mittfält där Palacios och Lukic är för orörliga för att skydda dem. Enligt TWTD har laget gått 31 ligamatcher i rad utan att hålla nollan.",
-      "Framåt hänger allt på Julio Enciso."
+      "I podden Blue Monday vill man rotera på Elland Road och lägga allt på Coventry, eftersom allt som tas med därifrån är ”en ren bonus”. Seb Brown i samma podd ser tvärtom en match som måste vinnas, med Brighton, Newcastle och Brentford väntande.",
+      "På forumet tycker man att Exequiel Palacios och Sasa Lukic är för orörliga för att bära mittfältet ensamma. Palacios har dessutom sett trött och frånvarande ut sedan landslagsresan till Argentina.",
+      "Framåt hänger allt på Julio Enciso, ”vår trollkarl”."
      ],
      "citat": {
-      "sagt": "Gruppen har vissa styrkor, och jag tror inte att dess stora styrka är att bara stänga butiken och se vad som händer.",
-      "vem": "Gary O'Neil",
-      "podd": "TWTD",
-      "typ": "media",
-      "datum": "2026-11-28"
+      "sagt": "Defensivt har vi tagit upp det så många gånger: det ser ut att vara oundvikligt att vi släpper in mål.",
+      "vem": null,
+      "podd": "Blue Monday: An Ipswich Town Podcast",
+      "typ": "podd",
+      "datum": "2026-11-30"
      },
      "namn": [
+      "Exequiel Palacios",
       "Sasa Lukic",
-      "O'Shea",
-      "Diop",
       "Palacios",
-      "Lukic",
       "Julio Enciso"
      ],
-     "paSpel": "Tredje matchen på en vecka, och supportrarna ser allt härifrån som bonus."
+     "paSpel": "Enligt podden en bonus: matchen som räknas, mot Coventry, spelas redan på tisdag."
     }
    ]
   },
