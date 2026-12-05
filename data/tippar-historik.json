@@ -191,6 +191,33 @@
         { "id": "401880719", "match": "Wycombe Wanderers – Bradford City", "avspark": "2026-11-28T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X2", "HB": "12" }, "resultat": "2–2", "modell": [38, 29, 33] },
         { "id": "401878752", "match": "Ipswich Town – Aston Villa", "avspark": "2026-11-28T17:30:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "X2", "HB": "12" }, "resultat": "2–2", "modell": [26, 23, 51] }
       ]
+    },
+    {
+      "id": "2026-12-05-st4982",
+      "namn": "Brentford tar ett Manchester i taget",
+      "syftar": "Brentford vann senast med 4–0 borta mot Manchester United och tar nu emot Manchester City hemma.",
+      "datum": "2026-12-05",
+      "gang": [
+        { "id": "DL", "namn": "Daniel Laino" },
+        { "id": "DT", "namn": "Daniel Tejder" },
+        { "id": "DJ", "namn": "Daniel Johansson" },
+        { "id": "HB", "namn": "Hasse Backe" }
+      ],
+      "matcher": [
+        { "id": "401879210", "match": "Manchester United – Coventry City", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "1X2", "HB": "1X" } },
+        { "id": "401879215", "match": "Aston Villa – Crystal Palace", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1", "DT": "1", "DJ": "1", "HB": "1" } },
+        { "id": "401879211", "match": "Leeds United – Ipswich Town", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "1", "HB": "12" } },
+        { "id": "401879216", "match": "AFC Bournemouth – Hull City", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X", "DJ": "1", "HB": "1" } },
+        { "id": "401880121", "match": "Cardiff City – Lincoln City", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "12", "DT": "1", "DJ": "1X", "HB": "1" } },
+        { "id": "401880120", "match": "Charlton Athletic – Birmingham City", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "X2", "DT": "X2", "DJ": "12", "HB": "12" } },
+        { "id": "401880118", "match": "Norwich City – Wrexham", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1", "DT": "1X", "DJ": "1X2", "HB": "1X2" } },
+        { "id": "401880117", "match": "Portsmouth – West Bromwich Albion", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "12", "HB": "12" } },
+        { "id": "401880115", "match": "Stoke City – Queens Park Rangers", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1", "DJ": "1", "HB": "1X2" } },
+        { "id": "401880113", "match": "Wolverhampton Wanderers – Southampton", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "12", "HB": "12" } },
+        { "id": "401880748", "match": "Peterborough United – Oxford United", "avspark": "2026-12-05T15:00:00.000Z", "tips": { "DL": "X2", "DT": "1X2", "DJ": "X2", "HB": "1X2" } },
+        { "id": "401878747", "match": "Nottingham Forest – Brighton & Hove Albion", "avspark": "2026-12-05T17:30:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "1X2", "HB": "1" } },
+        { "id": "401879214", "match": "Brentford – Manchester City", "avspark": "2026-12-05T20:00:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "1X2", "HB": "1X2" } }
+      ]
     }
   ]
 }
