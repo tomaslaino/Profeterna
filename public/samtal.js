@@ -336,6 +336,40 @@
     return rows;
   }
 
+  // Hur överens vi är i en match, ur allas tips – finare än högarna (kind), som nästan alltid hamnar i
+  // "samma grund" när alla garderar. Fem steg, och en rad om vad som skiljer:
+  //   0 helt överens (samma tecken) · 1 nästan överens (ett tecken skiljer) · 2 en sticker ut (alla andra
+  //   har samma, en skiljer mer än ett tecken) · 3 spretigt (olika, men något tecken har alla med) ·
+  //   4 helt oense (inget tecken har alla med)
+  // → {n, ord, text} eller null när färre än två har tippat. (gang().grad, kupongen i handen i rum.js)
+  const GRAD = ['Helt överens', 'Nästan överens', 'En sticker ut', 'Spretigt', 'Helt oense'];
+  const TECKNET = { 1: 'ettan', X: 'krysset', 2: 'tvåan' };
+  function grad(s, r) {
+    const ids = s.gang.map((g) => g.id).filter((id) => r.t[id]);
+    if (ids.length < 2) return null;
+    const rad = Object.fromEntries(ids.map((v) => [v, SIGNS.filter((sg) => r.t[v].includes(sg)).join('')]));
+    const alla = SIGNS.filter((sg, j) => r.cov[j].length === ids.length);
+    const olika = new Set(Object.values(rad)).size;
+    const skiljer = r.cov.filter((c) => c.length > 0 && c.length < ids.length).length;
+    // den som ensam skiljer sig från de andra, när de andra har samma (två som har tippat: den som har fler tecken)
+    const ensam = olika !== 2 ? null
+      : ids.length === 2 ? ids.slice().sort((a, b) => rad[b].length - rad[a].length)[0]
+        : ids.find((v) => ids.filter((x) => rad[x] === rad[v]).length === 1);
+    const n = !alla.length ? 4 : olika === 1 ? 0 : skiljer === 1 ? 1 : ensam && ids.length > 2 ? 2 : 3;
+    let text = '';
+    if (n === 1 || n === 2) {
+      const namn = Tippoang.kallas(s.gang.find((g) => g.id === ensam));
+      const o = rad[ensam];
+      const p = rad[ids.find((v) => v !== ensam)];
+      const inne = (a, b) => [...a].every((c) => b.includes(c));
+      const bara = (a, b) => TECKNET[[...a].find((c) => !b.includes(c))];
+      if (inne(o, p)) text = o.length === 1 ? `${namn} spikar ${TECKNET[o]}.` : `${namn} stryker ${bara(p, o)}.`;
+      else if (inne(p, o)) text = o.length === 3 ? `${namn} helgarderar.` : `${namn} garderar med ${bara(o, p)}.`;
+      else text = `${namn} har ${bara(o, p)} i stället för ${bara(p, o)}.`;
+    } else if (n === 3) text = `Alla har ${alla.map((sg) => TECKNET[sg]).join(' och ')} med.`;
+    return { n, ord: GRAD[n], text };
+  }
+
   // Klubbat i uppgörelsen: de omtvistade matcher som är avgjorda, på enheten
   // för omgången – samma på papperet och i rummet (rum.js). Finns inget
   // sparat för omgången är det annars (alla, när gängets kupong redan är
@@ -352,11 +386,13 @@
     try { localStorage.setItem(KLUBBAT, JSON.stringify({ id, rows: [...rows] })); } catch (e) { /* då är bara ringen kvar nästa gång */ }
   }
   // Det som är klubbat i omgången just nu (board, rummet).
-  const klar = (s, rows) => klubbat(s.id, existing(s) ? rows.filter((r) => r.strid).map((r) => r.x.id) : null);
-  // En match klubbas – eller alla omtvistade (id = null), när gängets kupong sparas.
+  // (vilken match som helst kan klubbas – på bladet i tobaksaffären går man igenom dem en i taget – och
+  // när gängets kupong är sparad är alla klubbade)
+  const klar = (s, rows) => klubbat(s.id, existing(s) ? rows.map((r) => r.x.id) : null);
+  // En match klubbas – eller alla (id = null), när gängets kupong sparas.
   function klubba(s, id, rows = null) {
     const k = klar(s, rows || analyse(s));
-    const nya = id ? [id] : (rows || analyse(s)).filter((r) => r.strid).map((r) => r.x.id);
+    const nya = id ? [id] : (rows || analyse(s)).map((r) => r.x.id);
     for (const x of nya) k.add(x);
     sparaKlubbat(s.id, k);
     dela(s, { klubba: nya });
@@ -946,12 +982,13 @@
     // förslaget lämnar matchen tom eller förslaget lämnar ett tecken som någon
     // av oss har med utanför (Olika modiga – till exempel en
     // spik där två har helgarderat), i kupongens ordning, avvik: {matchens id:
-    // de som avviker} i dem (tom när ingen ensam avviker), klar: de av dem
+    // de som avviker} i dem (tom när ingen ensam avviker), klar: de matcher
     // som är klubbade (klubbat), spela: länken till Svenska Spel när gängets
     // kupong är sparad som den står (spela.js), vald: matchen ni pratar om,
     // samma hos alla – den någon tog fram senast (valj, eller kryssade i,
-    // besluta), annars den första omtvistade som inte är klubbad (null: ingen
-    // sådan) –, valdAv: vem som tog fram den (null = du, eller ingen)}.
+    // besluta), annars den första som går att fylla i och inte är klubbad (null: ingen
+    // sådan) –, valdAv: vem som tog fram den (null = du, eller ingen), grad: {matchens id:
+    // hur överens vi är, {n: 0–4, ord, text} (grad)}}.
     gang() {
       const s = SM.data;
       if (!s || dolt(s) || !(s.tips && Object.keys(s.tips).length >= (s.visas ? 1 : 2))) return null;
@@ -971,7 +1008,7 @@
       };
       const k = klar(s, rows);
       const framme = SM.vald != null && rows.some((r) => r.x.id === SM.vald);
-      const forst = strid.find((r) => !k.has(r.x.id));
+      const forst = rows.find((r) => r.open && !k.has(r.x.id));
       return {
         strid: strid.map((r) => r.x.id),
         avvik: Object.fromEntries(strid.map((r) => [r.x.id, avvik(r)])),
@@ -981,6 +1018,7 @@
         spela: same && direct && window.Spela ? Spela.href(made) : null,
         val: { ...val },
         who: Object.fromEntries(rows.map((r) => [r.x.id, r.cov])),
+        grad: Object.fromEntries(rows.map((r) => [r.x.id, grad(s, r)])),
         notes: Object.fromEntries(rows.map((r) => [r.x.id, Object.fromEntries(r.notes.map((o) => [o.k, o.text]))])),
         efter: Object.fromEntries(rows.map((r) => [r.x.id, Object.fromEntries(afterOf(s, r.x.id, null).map((o) => [o.k, o.text]))])),
         open,
@@ -1038,7 +1076,7 @@
         if (!r.open || !(id in tecken)) continue;
         if (tecken[id]) val[r.x.id] = tecken[id];
         else delete val[r.x.id];
-        if (r.strid && tecken[id]) k.add(r.x.id);
+        if (tecken[id]) k.add(r.x.id);
       }
       kpStore(DECIDE, { id: s.id, val, own: true });
       sparaKlubbat(s.id, k);
