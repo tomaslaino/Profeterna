@@ -737,14 +737,13 @@ canvas.rum-neonhalo { opacity: var(--sken, 0.28); }
 /* där får förklaringen raden: lagen med de korta namnen och utan tiden, som när man skriver */
 .rum-kup .row.strid:has(.sk) :is(.pp-small, .pp-tm .lang) { display: none; }
 .rum-kup .row.strid:has(.sk) .pp-tm .kort { display: inline; }
-/* gängets kryss: i bläck och med rutan ifylld när vi är överens eller matchen
-   är klubbad; tills en omtvistad match är klubbad är krysset där bara ett
-   förslag – blyerts i en streckad ruta. (Blått som kulspetspennans bläck, lite
-   mörkare än Lainos prick.) */
+/* gängets kryss: i bläck och med rutan ifylld när matchen är klubbad (eller inte längre går att fylla
+   i); tills dess är krysset bara ett förslag – blyerts i den tryckta rutan (.kan: matchen går att fylla
+   i). (Blått som kulspetspennans bläck, lite mörkare än Lainos prick.) */
 .rum-kup .row.gang .kryss.kula path { stroke: #1b3794; stroke-width: 2.5; opacity: 0.95; transition: stroke 0.4s ease, stroke-width 0.4s ease; }
 .rum-kup .row.gang .box.x { border-color: #1b3794; background: #fffdf6; box-shadow: inset 0 0 0 0.6px #1b3794; }
-.rum-kup .row.gang.strid:not(.klubbad) .kryss.kula path { stroke: #8a8681; stroke-width: 1.5; opacity: 0.9; }
-.rum-kup .row.gang.strid:not(.klubbad) .box.x { border-style: dashed; border-color: #9a958e; background: color-mix(in srgb, var(--pp-box) 45%, transparent); box-shadow: none; }
+.rum-kup .row.gang.kan:not(.klubbad) .kryss.kula path { stroke: #66625c; stroke-width: 1.7; opacity: 0.92; }
+.rum-kup .row.gang.kan:not(.klubbad) .box.x { border-color: var(--pp-rule); background: color-mix(in srgb, var(--pp-box) 45%, transparent); box-shadow: none; }
 /* matchen ni pratar om, samma hos alla (rum.js, markera): överstruken med
    märkpenna, och gänget håller upp sina tips i den (.rum-skyltar) */
 .rum-handen .row.gang { transition: background-color 0.25s ease, box-shadow 0.25s ease; }
@@ -1242,6 +1241,7 @@ canvas.rum-svag { opacity: 0.05; }
 .rum-kup .row .grad::before { content: "· "; opacity: 0.6; }
 .rum-kup .row .grad b { font-weight: 400; text-transform: lowercase; }
 .rum-kup .row .grad i { display: none; font-style: normal; }
+.rum-kup .row :is(.grad em, .tips) { display: none; }
 .rum-kup .row:is([data-grad="2"], [data-grad="3"], [data-grad="4"]) .grad b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 /* (på den breda kupongen står ordet på en egen rad under lagen, och raden är lika hög med och utan
    siffror under rutorna – så att lagens namn får plats och ingenting flyttar sig när siffrorna kommer) */
@@ -1251,17 +1251,22 @@ canvas.rum-svag { opacity: 0.05; }
 .rum:not(.smal) .rum-kup .row[data-grad] .grad::before { content: none; }
 
 /* Bladet: samma kupong med bara matchen ni pratar om (.row.vald) – numret, lagen, hur överens vi är som
-   en stämpel med en rad om vad som skiljer, de tre rutorna stora med siffrorna och vilka som har
-   tecknet under, det någon har skrivit, och remsan med alla nummer. Allt står på fasta platser, så att
-   ingenting flyttar sig mellan matcherna. */
+   en stämpel med strecken och en rad om vad som skiljer, var och ens rad (.tips: namnet och tre små
+   rutor), ett streck och under det gängets rad med de tre rutorna stora och siffrorna under – som en
+   uträkning, tre rader blir en –, det någon har skrivit, och remsan med alla nummer. Allt står på fasta
+   platser, så att ingenting flyttar sig mellan matcherna. */
 .rum-kup .remsa { display: none; }
 .rum .rum-handen.en > :is(.topp, .hd, .kom), .rum .rum-handen.en > .row:not(.vald) { display: none; }
 .rum .rum-handen.en .row.gang { transition: none; }
 .rum .rum-handen.en > .row.vald {
+  --tg: 62px;
+  --th: 72px;
+  --tb: 26px;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: 26px 76px 48px auto;
-  column-gap: 14px;
+  grid-template-columns: var(--tg) repeat(3, minmax(0, 1fr));
+  grid-template-rows: 26px 76px 48px auto auto;
+  column-gap: 10px;
   align-items: start;
   height: auto;
   margin-top: 14px;
@@ -1275,40 +1280,51 @@ canvas.rum-svag { opacity: 0.05; }
 .rum .rum-kup.rum-handen.en > .row.vald::before { display: none; }
 .rum .rum-handen.en .row.vald .m { display: contents; }
 .rum .rum-handen.en .row.vald .not { display: none; }
-/* Match 3 av 13, tryckt, med bocken efter när den är klubbad */
-.rum .rum-handen.en .row.vald .pp-nr { grid-area: 1 / 1 / 2 / 3; justify-self: start; align-self: end; display: block; width: auto; height: auto; font: 700 24px/26px var(--tryck); white-space: nowrap; }
+/* Match 3 av 13, tryckt; bocken står till vänster om gängets rad när matchen är klubbad */
+.rum .rum-handen.en .row.vald .pp-nr { position: static; grid-area: 1 / 1 / 2 / 4; justify-self: start; align-self: end; display: block; width: auto; height: auto; font: 700 24px/26px var(--tryck); white-space: nowrap; }
 .rum .rum-handen.en .row.vald .pp-nr::before { content: "Match"; margin-right: 6px; font: 600 11px/1 var(--tryck); letter-spacing: 0.2em; text-transform: uppercase; }
 .rum .rum-handen.en .row.vald .pp-nr::after { content: "av " attr(data-av); margin-left: 6px; font: 600 11px/1 var(--tryck); letter-spacing: 0.2em; text-transform: uppercase; }
 .rum .rum-handen.en .row.vald .rum-strid { display: none; }
-.rum .rum-handen.en .row.vald .pp-nr .rum-bock { right: -27px; top: 0; width: 21px; height: 21px; stroke: #1b3794; stroke-width: 2.2; }
-.rum .rum-handen.en .row.vald :is(.pp-small, .lv) { grid-area: 1 / 2 / 2 / 4; justify-self: end; align-self: end; margin: 0 0 3px; }
+.rum .rum-handen.en .row.vald .pp-nr .rum-bock { left: calc((var(--tg) - 32px) / 2 - 3px); right: auto; top: auto; bottom: calc(var(--tb) + (var(--th) + var(--luft, 0px)) / 2 - 17px); width: 32px; height: 32px; stroke: #1b3794; stroke-width: 2.4; }
+.rum .rum-handen.en .row.vald :is(.pp-small, .lv) { grid-area: 1 / 3 / 2 / 5; justify-self: end; align-self: end; margin: 0 0 3px; }
 .rum .rum-handen.en .row.vald .pp-small { font-size: 13px; line-height: 16px; }
 /* lagen maskinskrivna, på två rader i telefonen */
-.rum .rum-handen.en .row.vald .pp-tm { grid-area: 2 / 1 / 3 / 4; align-self: end; order: 0; display: block; width: 100%; font: 400 25px/30px var(--skriv); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rum .rum-handen.en .row.vald .pp-tm { grid-area: 2 / 1 / 3 / 5; align-self: end; order: 0; display: block; width: 100%; font: 400 25px/30px var(--skriv); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rum .rum-handen.en .row.vald .pp-tm .lang { display: inline; }
 .rum .rum-handen.en .row.vald .pp-tm .kort { display: none; }
 .rum.smal .rum-handen.en .row.vald .pp-tm .vs::after { content: "\A"; white-space: pre; }
-/* stämpeln – dubbel ram när vi är helt överens – och raden om vad som skiljer */
-.rum .rum-handen.en .row.vald .grad { grid-area: 3 / 1 / 4 / 4; align-self: end; order: 0; display: flex; align-items: center; gap: 14px; height: 36px; min-width: 0; white-space: normal; }
+/* stämpeln – dubbel ram när vi är helt överens –, strecken som under numren på remsan och raden om
+   vad som skiljer */
+.rum .rum-handen.en .row.vald .grad { grid-area: 3 / 1 / 4 / 5; align-self: end; order: 0; display: flex; align-items: center; gap: 14px; height: 36px; min-width: 0; white-space: normal; }
 .rum .rum-handen.en .row.vald .grad::before { content: none; }
 .rum .rum-handen.en .row.vald .grad b { flex: none; padding: 5px 10px 4px; font: 700 13px/1 var(--tryck); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: #1e1a15; border: 2.5px solid currentColor; border-radius: 6px; transform: rotate(-4deg); opacity: 0.8; }
 .rum .rum-handen.en .row.vald[data-grad="0"] .grad b { padding: 3px 8px 2px; border-style: double; border-width: 5px; }
+.rum .rum-handen.en .row.vald .grad em { display: block; flex: none; width: 14px; margin: 0 -2px 0 -5px; --gs: 3px; --gg: 2px; --gh: calc(var(--gn) * (var(--gs) + var(--gg)) + var(--gs)); height: var(--gh); background: repeating-linear-gradient(to bottom, #1e1a15 0 var(--gs), transparent var(--gs) calc(var(--gs) + var(--gg))); }
 .rum .rum-handen.en .row.vald .grad i { display: block; min-width: 0; font: 400 14px/17px var(--skriv); }
-/* rutorna: gängets kryss stort, siffrorna under och sedan var och en som har tecknet, i sin handstil */
-.rum .rum-handen.en .row.vald .box { grid-row: 4; height: calc(86px + var(--luft, 0px)); margin: 16px 0 112px; border-width: 2px; border-radius: 3px; }
+/* var och ens rad: siffrorna, namnet i sin handstil och tre små rutor med kryssen i sitt bläck – tomma
+   rutor där någon inte har tecknet –, och strecket under */
+.rum .rum-handen.en .row.vald .tips { grid-area: 4 / 1 / 5 / 5; display: grid; grid-template-columns: var(--tg) repeat(3, minmax(0, 1fr)); grid-template-rows: 14px repeat(3, 25px); column-gap: inherit; align-items: center; margin-top: 6px; padding-bottom: 7px; border-bottom: 1.5px solid color-mix(in srgb, var(--pp-print) 70%, transparent); }
+.rum .rum-handen.en .row.vald .tips b { justify-self: center; font: 700 13px/1 var(--tryck); color: var(--pp-print); opacity: 0.8; }
+.rum .rum-handen.en .row.vald .tips .vem { color: var(--ink); white-space: nowrap; transform: rotate(-2deg); transform-origin: left center; -webkit-text-stroke: 0.3px currentColor; }
+.rum .rum-handen.en .row.vald .tips .vem.sm-k0 { font: 400 16px/25px "Cedarville Cursive", Caveat, cursive; }
+.rum .rum-handen.en .row.vald .tips .vem.sm-k1 { font: 400 20px/25px "Mr Dafoe", Caveat, cursive; }
+.rum .rum-handen.en .row.vald .tips .vem.sm-k2 { font: 400 24px/25px "Reenie Beanie", Caveat, cursive; }
+.rum .rum-handen.en .row.vald .tips .ru { justify-self: center; box-sizing: border-box; width: 30px; height: 17px; border: 1.2px solid var(--pp-rule); border-radius: 2px; background: color-mix(in srgb, var(--pp-box) 45%, transparent); }
+.rum .rum-handen.en .row.vald .tips .ru:not(.pa) { opacity: 0.55; }
+.rum .rum-handen.en .row.vald .tips svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.rum .rum-handen.en .row.vald .tips path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* gängets rad under strecket: rutorna stora, under var sin spalt, med siffrorna under */
+.rum .rum-handen.en .row.vald .box { grid-row: 5; height: calc(var(--th) + var(--luft, 0px)); margin: 10px 0 var(--tb); border-width: 2px; border-radius: 3px; }
+.rum .rum-handen.en .row.vald .box:nth-last-child(3) { grid-column: 2; }
+.rum .rum-handen.en .row.vald .box:nth-last-child(2) { grid-column: 3; }
+.rum .rum-handen.en .row.vald .box:nth-last-child(1) { grid-column: 4; }
 .rum .rum-handen.en .row.vald .box i { left: 7px; top: 5px; font: 700 15px/1 var(--tryck); opacity: 0.8; }
 .rum .rum-handen.en .row.vald .box .kryss { left: 0; top: 0; width: 100%; height: 100%; }
 .rum .rum-handen.en .row.vald .box .kryss path { stroke-width: 1.2; }
-.rum .rum-handen.en .row.vald.strid:not(.klubbad) .box .kryss path { stroke-width: 0.8; }
+.rum .rum-handen.en .row.vald.kan:not(.klubbad) .box .kryss path { stroke-width: 1; }
 .rum .rum-handen.en .row.vald .box .rum-ring { left: -8px; top: -8px; width: calc(100% + 16px); height: calc(100% + 16px); }
 .rum .rum-handen.en .row.vald .box .tal { top: calc(100% + 6px); font-size: 13px; line-height: 14px; }
-.rum .rum-handen.en .row.vald .box .sits { top: calc(100% + 26px); bottom: auto; flex-direction: column; align-items: center; gap: 0; }
-.rum .rum-handen.en .row.vald .sits b { width: auto; height: 26px; border-radius: 0; background: none; opacity: 1; color: var(--ink); white-space: nowrap; transform: rotate(-2deg); -webkit-text-stroke: 0.3px currentColor; }
-.rum .rum-handen.en .row.vald .sits b:not([class]) { display: none; }
-.rum .rum-handen.en .row.vald .sits b::before { content: attr(data-namn); }
-.rum .rum-handen.en .row.vald .sits b.sm-k0 { font: 400 19px/26px "Cedarville Cursive", Caveat, cursive; }
-.rum .rum-handen.en .row.vald .sits b.sm-k1 { font: 400 24px/26px "Mr Dafoe", Caveat, cursive; }
-.rum .rum-handen.en .row.vald .sits b.sm-k2 { font: 400 29px/26px "Reenie Beanie", Caveat, cursive; }
+.rum .rum-handen.en .row.vald .box .sits { display: none; }
 /* det någon har skrivit om matchen, en rad var */
 .rum .rum-handen.en > .row.vald + .kom { display: block; max-height: 51px; margin: 6px 0 0; padding: 0; border: 0; overflow: hidden; background: none; box-shadow: none; }
 .rum .rum-handen.en > .row.vald + .kom span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1323,14 +1339,15 @@ canvas.rum-svag { opacity: 0.05; }
 .rum-handen .remsa .rum-bock { left: 50%; right: auto; top: -5px; width: 15px; height: 15px; margin-left: 1px; stroke: #1b3794; stroke-width: 2.2; }
 .rum-handen .remsa button:disabled { cursor: default; opacity: 0.4; }
 .rum-handen .remsa button:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; }
-/* den breda kupongen: lagen på en rad och högre rutor */
-.rum:not(.smal) .rum-handen.en > .row.vald { grid-template-rows: 28px 46px 48px auto; column-gap: 22px; margin-top: 16px; }
+/* den breda kupongen: lagen på en rad och mer luft i raderna */
+.rum:not(.smal) .rum-handen.en > .row.vald { --tg: 88px; --th: 62px; --tb: 28px; grid-template-rows: 28px 46px 48px auto auto; column-gap: 18px; margin-top: 16px; }
 .rum:not(.smal) .rum-handen.en .row.vald .pp-tm { font-size: 26px; line-height: 32px; }
-.rum:not(.smal) .rum-handen.en .row.vald .box { height: calc(100px + var(--luft, 0px)); margin-bottom: 118px; }
-.rum:not(.smal) .rum-handen.en .row.vald .sits b { height: 32px; }
-.rum:not(.smal) .rum-handen.en .row.vald .sits b.sm-k0 { font-size: 24px; line-height: 32px; }
-.rum:not(.smal) .rum-handen.en .row.vald .sits b.sm-k1 { font-size: 30px; line-height: 32px; }
-.rum:not(.smal) .rum-handen.en .row.vald .sits b.sm-k2 { font-size: 37px; line-height: 32px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips { grid-template-rows: 18px repeat(3, 31px); margin-top: 8px; padding-bottom: 9px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips .vem.sm-k0 { font-size: 19px; line-height: 31px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips .vem.sm-k1 { font-size: 24px; line-height: 31px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips .vem.sm-k2 { font-size: 29px; line-height: 31px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips .ru { width: 46px; height: 23px; }
+.rum:not(.smal) .rum-handen.en .row.vald .box { margin-top: 11px; }
 .rum:not(.smal) .rum-handen.en .row.vald .box i { left: 10px; top: 6px; font-size: 18px; }
 .rum:not(.smal) .rum-handen.en > .row.vald + .kom { max-height: 51px; }
 .rum:not(.smal) .rum-handen .remsa button { font-size: 16px; }

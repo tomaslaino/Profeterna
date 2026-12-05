@@ -2360,8 +2360,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const order = rd ? rd.ids.map((id) => rows.find((x) => x.id === id)).filter(Boolean) : rows;
     const slag = v ? v.slag : null;
     const signs = Object.fromEntries(order.map((x) => [x.id, (v ? v.tecken[x.id] : x.sign) || '']));
-    // gängets kryss med kulspetspenna, var och ens med blyerts (på gängets kupong i uppgörelsen är
-    // krysset i en omtvistad match blyerts tills den är klubbad, .row.gang i rum.css)
+    // gängets kryss med kulspetspenna, var och ens med blyerts (på gängets kupong är krysset ett
+    // förslag i blyerts tills matchen är klubbad, .row.gang.kan i rum.css)
     const kula = !v || slag === 'gang';
     const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
     const ink = v && v.vem ? Math.max(0, gang.findIndex((g) => g.id === v.vem)) : 0;
@@ -2387,6 +2387,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // gängets tecken går att fylla i till en stund efter avspark (fillable)
       const edit = hand && (slag === 'gang' ? fillable(x.m, now) : !started && (slag === 'fyll' || slag === 'din'));
       const locked = hand && started && (slag === 'fyll' || slag === 'din');
+      // gängets tecken går att fylla i: krysset är ett förslag i blyerts tills matchen är klubbad (.kan i rum.css)
+      const kan = slag === 'gang' && Boolean(v.g) && fillable(x.m, now);
       const res = utfall(x.g);
       const ring = res == null ? '' : ringKlass(sign, res);
       const label = `${x.m.home} – ${x.m.away}`;
@@ -2409,16 +2411,16 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // (i handen kan vilken match som helst vara klubbad, bladet)
       const kl = klar.has(x.id) && (st || blad);
       const gr = edit ? grader[x.id] : null;
-      return `<div class="row${sign ? '' : ' tom'}${slag === 'gang' ? ' gang' : ''}${stangd && !lv ? ' stangd' : ''}${locked ? ' locked' : ''}${st ? ' strid' : ''}${kl ? ' klubbad' : ''}${lv ? ' startad' : ''}${tal && Object.keys(v.spel.rader).length ? ' talrad' : ''}" data-id="${esc(x.id)}"${gr ? ` data-grad="${gr.n}" style="--gn: ${gr.n}"` : ''}>` +
+      return `<div class="row${sign ? '' : ' tom'}${slag === 'gang' ? ' gang' : ''}${stangd && !lv ? ' stangd' : ''}${locked ? ' locked' : ''}${st ? ' strid' : ''}${kan ? ' kan' : ''}${kl || (kan && klar.has(x.id)) ? ' klubbad' : ''}${lv ? ' startad' : ''}${tal && Object.keys(v.spel.rader).length ? ' talrad' : ''}" data-id="${esc(x.id)}"${gr ? ` data-grad="${gr.n}" style="--gn: ${gr.n}"` : ''}>` +
         `<span class="pp-nr"${blad ? ` data-av="${order.length}"` : ''}>${i + 1}${st ? nrRing(x.id, kl) : kl ? bockSvg(x.id) : ''}</span>` +
         // på den smala kupongen (telefonen) de kortare namnen (short, .kort i rum.css)
         `<span class="m"><${tm} class="pp-tm"${hand ? ` type="button" data-lagen aria-label="${esc(`${label}: lagen`)}"` : ''}>` +
         `<span class="lang">${esc(x.m.home)}<span class="vs"> – </span>${esc(x.m.away)}</span>` +
         `<span class="kort">${esc(short(x.m.home))}<span class="vs"> – </span>${esc(short(x.m.away))}</span></${tm}>` +
         `<span class="pp-small">${esc(fWeekdayTime.format(new Date(x.m.kickoff)))}${comp ? ` · ${esc(comp.short)}` : ''}${locked ? ' · har startat' : ''}</span>` +
-        (gr ? `<span class="grad"><b>${esc(gr.ord)}</b><i>${esc(gr.text)}</i></span>` : '') +
+        (gr ? `<span class="grad"><b>${esc(gr.ord)}</b><em></em><i>${esc(gr.text)}</i></span>` : '') +
         notes(v, x.id, label, { sign, started, hand, ink }) + `<span class="lv">${lv}</span></span>` +
-        SIGNS.map(box).join('') + '</div>' +
+        (gr ? tipsHtml(v, x.id) : '') + SIGNS.map(box).join('') + '</div>' +
         // gängets kupong i handen: vad var och en har skrivit, under raden
         (hand && slag === 'gang' ? `<div class="kom" data-id="${esc(x.id)}">${komHtml(v, x.id)}</div>` : '');
     }).join('');
@@ -2506,8 +2508,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // Uppgörelsen: de tre kupongerna lagda på varandra. Var och ens tips står
   // kvar i rutan som en prick i ens bläck i underkanten, på sin plats (samma
   // ordning som namnen överst), så att gängets kryss står ensamt i rutan: i
-  // blyerts medan matchen är omtvistad, i bläck när den är klubbad eller vi var
-  // överens (.row.gang i rum.css). När man pekar på en prick motiveringen och
+  // blyerts tills matchen är klubbad, sedan i bläck (.row.gang.kan i rum.css). När man pekar på en prick motiveringen och
   // kommentaren i efterhand – i telefonen med ett långt tryck på rutan (ordPa).
   function seats(v, id, j) {
     const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
@@ -2517,6 +2518,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const { mot, eft } = said(v, id, g.id);
       return `<b class="sm-k${i}" data-namn="${esc(Tippoang.kallas(g))}" title="${esc(`${g.id}${mot ? `: ${mot}` : ''}${eft ? `\nEfteråt: ${eft}` : ''}`)}"></b>`;
     }).join('') + '</span>';
+  }
+  // Bladet (en match i taget): var och ens rad över gängets – namnet i sin handstil och tre små rutor
+  // med kryssen i sitt bläck, under siffrorna 1 X 2. Alla i gänget står alltid med, på samma plats.
+  function tipsHtml(v, id) {
+    const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
+    const who = (v.who && v.who[id]) || [];
+    return '<span class="tips" aria-hidden="true"><span></span>' + SIGNS.map((s) => `<b>${s}</b>`).join('') + gang.map((g, i) =>
+      `<span class="vem sm-k${i}">${esc(Tippoang.kallas(g))}</span>` + SIGNS.map((s, j) => {
+        const pa = (who[j] || []).includes(g.id);
+        return `<span class="ru sm-k${i}${pa ? ' pa' : ''}">${pa ? `<svg viewBox="0 0 40 19" preserveAspectRatio="none">${strokes(`${id}${g.id}${s}`).map((p) => `<path d="${p.d}"/>`).join('')}</svg>` : ''}</span>`;
+      }).join('')).join('') + '</span>';
   }
   // Den som förklarar en omtvistad match, i sitt bläck – raden blir inte
   // högre, så det är en: den som avviker, annars den vars tips gängets tecken
@@ -6591,13 +6603,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // kupongen, där guldordet sparar den. Hela kupongen visar alla rader som förut, och ett tryck på en
   // match där tar fram den på bladet.
 
-  // Guldordet på bladet: Klubba – släckt tills matchen har ett tecken – eller Nästa när den redan är
-  // klubbad. (Medan klubban faller står ordet kvar, k.klubbar.)
+  // Guldordet på bladet: Klubba med tecknen som klubbas (Klubba X2) – släckt tills matchen har ett
+  // tecken – eller Nästa när den redan är klubbad. (Medan klubban faller står ordet kvar, k.klubbar.)
   function klubbaHtml(k) {
     const row = k.el.querySelector('.row.vald');
     const klar = Boolean(row && row.classList.contains('klubbad')) && !k.klubbar;
     const gar = Boolean(row && row.querySelector('button.box')) && (klar || !row.classList.contains('tom'));
-    return `<button type="button" class="guld" data-klubba${gar ? '' : ' disabled'}>${klar ? 'Nästa' : 'Klubba'}</button>`;
+    const tecken = row ? [...row.querySelectorAll('.box.x')].map((b) => b.dataset.s || '').join('') : '';
+    return `<button type="button" class="guld" data-klubba${gar ? '' : ' disabled'}>${klar ? 'Nästa' : `Klubba${tecken ? ` ${tecken}` : ''}`}</button>`;
   }
   // Remsan och guldordet följer matchen ni pratar om och det som är klubbat.
   function bladLage(k) {
