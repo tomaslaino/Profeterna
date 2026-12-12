@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4983
  },
- "uppdaterad": "2026-12-12T03:12:14.933Z",
+ "uppdaterad": "2026-12-12T04:15:49.776Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -412,10 +412,10 @@
     "Leeds United"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:05:26.910Z",
-   "rubrik": "Liverpool byggde om för Wirtz, och mittfältet betalar priset",
+   "skriven": "2026-12-12T04:11:58.291Z",
+   "rubrik": "Finare fotboll, vilsnare tränare: Liverpool grubblar över Iraola",
    "ingress": null,
-   "summering": "I Liverpool tror supportrarna på Nyoni men inte på mittfältet runt Wirtz, och Iraola hamnar mitt emellan. I Leeds väcker Aaronsons frånvaro gnäll, oro för vintern och misstro mot styrelsen.",
+   "summering": "Liverpools supportrar ifrågasätter mittfältet och tränarens taktik men hyllar Nyoni. Leeds tunnade trupp väntas bli försiktig på Anfield, just när matcherna börjar komma tätt.",
    "delar": [
     {
      "lag": "Liverpool",
@@ -426,6 +426,34 @@
        "datum": "2026-12-12",
        "adress": "https://not606.com/threads/liverpool-v-porto.425832/",
        "typ": "forum"
+      },
+      {
+       "podd": "Anfield Index",
+       "avsnitt": "Andoni Iraola confirms major Liverpool injury worry ahead of Leeds United clash",
+       "datum": "2026-12-11",
+       "adress": "https://anfieldindex.com/104184/andoni-iraola-confirms-major-liverpool-injury-worry-ahead-of-leeds-united-clash.html",
+       "typ": "media"
+      },
+      {
+       "podd": "Liverpool FC",
+       "avsnitt": "Liverpool v Leeds United: Team news - Liverpool FC",
+       "datum": "2026-12-11",
+       "adress": "https://www.liverpoolfc.com/news/liverpool-v-leeds-united-team-news-premier-league-122026",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Liverpool FC",
+       "avsnitt": "Andoni Iraola press conference: Leeds challenge, squad fitness, Porto response and more - Liverpool FC",
+       "datum": "2026-12-11",
+       "adress": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-leeds-united-challenge-squad-fitness",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Liverpool Echo",
+       "avsnitt": "Virgil van Dijk in race against time to face Leeds as Andoni Iraola delivers new update",
+       "datum": "2026-12-11",
+       "adress": "https://uk.sports.yahoo.com/news/virgil-van-dijk-race-against-114733345.html",
+       "typ": "lokal"
       }
      ],
      "grupper": [
@@ -433,15 +461,37 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "Det går rykten om att Virgil van Dijk inte är tillgänglig till helgens match.",
-         "s": "h",
+         "t": "Lagkaptenen Virgil van Dijk tränade inte dagen före presskonferensen och är tveksam. Han har haft känningar i knät sedan landslagsuppehållet, och klubben tar det dag för dag och vilar honom.",
+         "s": "b",
          "podd": [
-          "NOT606"
+          "Anfield Index"
          ],
          "datum": [
-          "2026-12-10"
+          "2026-12-11"
          ],
-         "typ": "forum"
+         "typ": "media"
+        },
+        {
+         "t": "Alexis Mac Allister och Bradley Barcola är avstängda mot Leeds. Iraola kallar dem mycket viktiga spelare den här säsongen och säger att andra nu måste ta mer ansvar.",
+         "s": "b",
+         "podd": [
+          "Liverpool FC"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Lagkaptenen Virgil van Dijk är tveksam. Han tränade inte på torsdagen på grund av knäbesvär, och tränaren Andoni Iraola sa på presskonferensen att man tar det dag för dag.",
+         "s": "b",
+         "podd": [
+          "Liverpool FC"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
         }
        ]
       },
@@ -472,17 +522,6 @@
         },
         {
          "t": "Supportrarna ser att försvaret läcker gång på gång. De menar att 1–0 sällan räcker för det här laget och att det offensiva Liverpool under Iraola måste göra betydligt fler mål.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-10"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Wirtz stannar inte på tian. Han jobbar hårt bakåt och har enligt supportrarna en kamplust som en pitbull.",
          "s": "o",
          "podd": [
           "NOT606"
@@ -523,23 +562,26 @@
       }
      ],
      "text": [
-      "På forumet NOT606 är många övertygade om att laget har byggts om för att få plats med Florian Wirtz, och att bristerna i tvåmannamittfältet har ”verkligen, verkligen synts” i de fyra senaste matcherna.",
-      "Synen på Iraola är kluven. Han får laget att spela klart bättre fotboll, men kritikerna tycker att han ser allt mer taktiskt bortkommen ut för varje match.",
-      "Ljuspunkten heter Trey Nyoni. Den unge mittfältaren lyfts fram match efter match, och supportrarna anser att de andra borde slåss om platsen bredvid honom."
+      "Iraola får Liverpool att spela ”mycket, mycket bättre fotboll”, men på forumet NOT606 tycker kritikerna att han ser alltmer ”taktiskt bortkommen” ut. Mest klagas det på tvåmannamittfältet, som många menar har byggts för att få plats med Florian Wirtz.",
+      "Berömmet går i stället till unge Trey Nyoni, enligt supportrarna redan lagets bästa mittfältare, och med Alexis Mac Allister avstängd blir hans roll ännu större.",
+      "Själv fruktar Iraola mest Leeds fasta situationer. Med Virgil van Dijk tveksam på grund av knäbesvär pekar Anfield Index ut den luftstarke Ronald Araujo som mannen som måste vinna dem."
      ],
      "citat": {
-      "sagt": "Försvarsbristerna har straffat oss ännu en gång. Vi är inte Arsenal, och 1–0 räcker sällan för oss.",
-      "vem": "saintanton",
+      "sagt": "Men vi har inte spelarna för ett tvåmannamittfält, och det har verkligen, verkligen synts i de fyra senaste matcherna.",
+      "vem": "Ivan Dobsky",
       "podd": "NOT606",
       "typ": "forum",
-      "datum": "2026-12-10"
+      "datum": "2026-12-09"
      },
      "namn": [
-      "Florian Wirtz",
       "Iraola",
-      "Trey Nyoni"
+      "Florian Wirtz",
+      "Trey Nyoni",
+      "Alexis Mac Allister",
+      "Virgil van Dijk",
+      "Ronald Araujo"
      ],
-     "paSpel": "Ännu ett tillfälle för Iraola att tysta dem som kallar honom taktiskt bortkommen."
+     "paSpel": "Iraolas trovärdighet hos supportrarna som tycker att han ser taktiskt bortkommen ut."
     },
     {
      "lag": "Leeds United",
@@ -550,9 +592,61 @@
        "datum": "2026-12-12",
        "adress": "https://www.motforum.com/phpbb/viewtopic.php?t=50626",
        "typ": "forum"
+      },
+      {
+       "podd": "Leeds All Over",
+       "avsnitt": "Daniel Farke drops shock five-man Leeds United update pre-Liverpool: \"I feel for my boys\"",
+       "datum": "2026-12-11",
+       "adress": "https://www.leedsallover.com/liverpool-v-leeds-united-injury-news-okafor-out-aaronson-blow-three-doubts/",
+       "typ": "media"
+      },
+      {
+       "podd": "The Square Ball",
+       "avsnitt": "Leeds United 2-1 Ipswich Town reaction",
+       "datum": "2026-12-05",
+       "adress": "https://thesquareball.net/leeds-united/the-match-ball-leeds-united-2-1-ipswich-town-5th-december-2026",
+       "typ": "media"
       }
      ],
      "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Noah Okafor har problem med adduktorn och är borta i tre veckor. Enligt Daniel Farke missar han både Liverpool och Fulham.",
+         "s": "b",
+         "podd": [
+          "Leeds All Over"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Brenden Aaronson bröt foten på träningen och ska opereras. Han är borta i tre månader. Därmed saknas Leeds förstaval och troligen även andraval till vänsterkanten.",
+         "s": "b",
+         "podd": [
+          "Leeds All Over"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Lukas Nmecha är sjuk och Anton Stach har problem med höften. Båda är tveksamma till matchen, men Farke tror att de kan spela.",
+         "s": "b",
+         "podd": [
+          "Leeds All Over"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
       {
        "amne": "spel",
        "punkter": [
@@ -620,16 +714,23 @@
       }
      ],
      "text": [
-      "Aaronsons skada har splittrat supportrarna på Marching On Together. De som sågat honom hela tiden skämtar om den, medan andra menar att det nu syns vad hans kaotiska spel betydde från bänken.",
-      "Värst är tajmingen, eftersom laget just går in i en period med matcher tätt efter varandra.",
-      "Förtroendet för styrelsen är lågt. Supportrarna tror att det krävs att Calvert-Lewin eller Ampadu skadar sig innan klubben satsar på allvar i januarifönstret."
+      "På forumet Marching On Together blev Brenden Aaronsons brutna fot genast en tvistefråga. De som har sågat honom hela tiden skämtar om skadan, medan andra menar att det först nu syns vad han betydde.",
+      "Han räknas som en nyckelspelare från bänken tack vare sitt kaotiska spel, och utan honom och Noah Okafor krymper truppen till 20 spelare den närmaste månaden. Oron är att det händer just när matcherna börjar komma tätt.",
+      "Leeds All Over tror att avbräcken tvingar Daniel Farke till ett ganska defensivt upplägg på Anfield."
      ],
+     "citat": {
+      "sagt": "Det kanske skulle krävas att någon som Calvert-Lewin eller Ampadu skadar sig för att vår styrelse ska satsa stort i januarifönstret.",
+      "vem": "1964white",
+      "podd": "Marching On Together",
+      "typ": "forum",
+      "datum": "2026-12-11"
+     },
      "namn": [
-      "Aaronson",
-      "Calvert-Lewin",
-      "Ampadu"
+      "Brenden Aaronson",
+      "Noah Okafor",
+      "Daniel Farke"
      ],
-     "paSpel": "Första steget in i en tät matchperiod, och första provet utan Aaronson."
+     "paSpel": "Första provet på hur en tunnad trupp klarar den täta perioden."
     }
    ]
   },
@@ -642,14 +743,21 @@
     "Newcastle United"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:05:52.445Z",
-   "rubrik": "Walton sparkar långt, och Emersonn står ensam kvar",
+   "skriven": "2026-12-12T04:12:20.541Z",
+   "rubrik": "Waltons utsparkar lämnar Emersonn ensam mot jättarna",
    "ingress": null,
-   "summering": "Ipswich har backat in i långbollsspelet medan tränarens jobb gungar. Newcastle grälar om derbyt och sportchefen och oroar sig för sin gamla vana att skänka bort poäng.",
+   "summering": "Ipswich grälar om vem som bär skulden för långbollarna medan managerns stol gungar. Newcastle svider efter derbyt och pekar finger mot sportchefen.",
    "delar": [
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "NOT606",
+       "avsnitt": "Newcastle up next · Coventry City vs Ipswich Town · Todays match!",
+       "datum": "2026-12-11",
+       "adress": "https://not606.com/threads/newcastle-up-next.425870/",
+       "typ": "forum"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Newcastle up next · Coventry City vs Ipswich Town · Todays match!",
@@ -662,6 +770,17 @@
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna tycker synd om unge anfallaren Emersonn. Han får jaga Christian Waltons långa utsparkar ensam och hålla undan stora försvarare tills någon hinner fram, och de önskar en målvakt som spelar ut bollen.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "forum"
+        },
         {
          "t": "Supportrarna ser Christian Waltons långa utsparkar som lagets stora problem. Den unge anfallaren Emersonn får ensam ta ner bollarna och hålla undan stora backar tills någon kommer upp till stöd.",
          "s": "o",
@@ -707,56 +826,35 @@
          "typ": "forum"
         },
         {
-         "t": "Supportrarna tror inte att något ändras så länge försvarsspelet är detsamma. Laget släpper in två mål match efter match.",
+         "t": "Sedan Waltons miss mot Bournemouth har laget enligt supportrarna slutat spela ut bakifrån och gått tillbaka till långbollsspel. Antingen har han tappat självförtroendet eller så har tränarna fått honom att sluta.",
          "s": "o",
          "podd": [
           "NOT606"
          ],
          "datum": [
-          "2026-12-09"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Efter en svag resultatrad ser supportrarna tränaren GON:s jobb som hotat. Hoppet är att laget kan upprepa den goda andra halvleken från förra matchen och sluta dela ut billiga mål.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-09"
+          "2026-12-10"
          ],
          "typ": "forum"
         },
         {
-         "t": "En supporter menar att det är hemmaformen som måste rädda kontraktet. Laget behöver bryta både raden av matcher utan seger och raden av matcher utan att hålla nollan.",
+         "t": "En supporter går emot de andra och lägger inte skulden på Walton. Han menar att mittbackarna inte klarar att spela sig ur motståndarnas press i Premier League och att laget är sämre på det än förra gången i serien.",
          "s": "o",
          "podd": [
           "NOT606"
          ],
          "datum": [
-          "2026-12-09"
+          "2026-12-10"
          ],
          "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+        },
         {
-         "t": "Supportrarna tror att Newcastle kommer laddade efter förlusten mot Sunderland och vill visa upp sig.",
+         "t": "Långbollarna fungerar inte heller, eftersom ingen i laget löper i djupled. Anfallarna vill ha bollen på foten med spelet framför sig, och därför vill en supporter se Daizen Maeda, som kan ta sig in bakom backlinjen.",
          "s": "o",
          "podd": [
           "NOT606"
          ],
          "datum": [
-          "2026-12-09"
+          "2026-12-10"
          ],
          "typ": "forum"
         }
@@ -764,23 +862,23 @@
       }
      ],
      "text": [
-      "Christian Walton spelar inte längre ut bakifrån. På forumet NOT606 tror man att han tappade modet efter tabben mot Bournemouth, eller att tränarna har tagit det ifrån honom, och man ser det som ett steg tillbaka mot långbollarna.",
-      "Den unge anfallaren Emersonn får ensam ta ner utsparkarna och stå emot stora backar tills hjälpen kommer. Ingen löper heller på djupet, eftersom anfallarna vill ha bollen på foten, och därför efterlyser man Daizen Maeda.",
-      "Samtidigt växer oron för tränarens jobb, och hoppet är att laget slutar dela ut ”tidiga julklappar”."
+      "På forumet NOT606 tycker man synd om Emersonn: den unge anfallaren får ensam ta ner Christian Waltons långa utsparkar och hålla undan stora backar tills någon hinner fram. Sedan misstaget mot Bournemouth spelar Walton inte längre ut bakifrån, och laget har gått tillbaka till långbollarna.",
+      "Alla köper inte det. En supporter menar att felet sitter i mittbackarna, som inte klarar pressen på den här nivån, och att laget spelar upp sämre än förra gången i Premier League.",
+      "Efter den svaga raden tror man att managern hamnar under press vid en förlust, och allt hopp ställs till hemmaformen."
      ],
      "citat": {
-      "sagt": "Om vi ska hänga kvar den här säsongen är det hemmaformen som kommer att rädda oss.",
-      "vem": "Nuggets",
+      "sagt": "Så länge vi fortsätter göra samma sak defensivt får vi samma resultat, alltså två insläppta mål!",
+      "vem": "Bigal2",
       "podd": "NOT606",
       "typ": "forum",
       "datum": "2026-12-09"
      },
      "namn": [
-      "Christian Walton",
       "Emersonn",
-      "Daizen Maeda"
+      "Christian Walton",
+      "Walton"
      ],
-     "paSpel": "Tränarens jobb, och hemmaformen som ska rädda kontraktet."
+     "paSpel": "Managerns ställning, och hemmaformen som ska rädda kontraktet."
     },
     {
      "lag": "Newcastle United",
@@ -798,9 +896,79 @@
        "datum": "2026-12-07",
        "adress": "https://forums.vitalfootball.co.uk/threads/newcastle-united-v-sunderland-afc.152585/",
        "typ": "forum"
+      },
+      {
+       "podd": "NUFC The Mag",
+       "avsnitt": "Predicted Newcastle United team v Ipswich Town with two changes - NUFC The Mag",
+       "datum": "2026-12-11",
+       "adress": "https://www.themag.co.uk/2026/12/newcastle-united-team-v-ipswich-town/",
+       "typ": "media"
+      },
+      {
+       "podd": "NUFC The Mag",
+       "avsnitt": "Matthias Jaissle Ipswich Town press conference key points here - NUFC The Mag",
+       "datum": "2026-12-10",
+       "adress": "https://www.themag.co.uk/2026/12/matthias-jaissle-ipswich-town-press-conference/",
+       "typ": "media"
+      },
+      {
+       "podd": "Chronicle Live",
+       "avsnitt": "Six players who could miss Ipswich Town vs Newcastle United",
+       "datum": "2026-12-11",
+       "adress": "https://www.chroniclelive.co.uk/sport/football/football-news/six-players-who-could-miss-35041161",
+       "typ": "lokal"
       }
      ],
      "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Lokaltidningen skriver att högerbacken Tino Livramento saknas mot Ipswich efter en baksida-lårskada i första halvlek av derbyt mot Sunderland. Klubben hoppas att han inte blir borta länge.",
+         "s": "b",
+         "podd": [
+          "Chronicle Live"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Amar Dedic är avstängd en match efter sitt röda kort mot Sunderland, skriver lokaltidningen. Därmed saknar Newcastle båda sina högerbackar, Dedic och Livramento.",
+         "s": "b",
+         "podd": [
+          "Chronicle Live"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Tino Livramento missar matchen mot Ipswich efter skadan han fick i derbyt mot Sunderland. Enligt Jaissle ser skadan just nu inte så allvarlig ut.",
+         "s": "b",
+         "podd": [
+          "NUFC The Mag"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Amar Dedić är avstängd en match efter det röda kortet mot Sunderland. Därmed saknas båda lagets ordinarie högerbackar.",
+         "s": "b",
+         "podd": [
+          "NUFC The Mag"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
       {
        "amne": "spel",
        "punkter": [
@@ -820,17 +988,6 @@
          "s": "o",
          "podd": [
           "Vital Talk of the Tyne"
-         ],
-         "datum": [
-          "2026-12-07"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna saknar en riktig tia som gör mål och passningar och ser det som lagets största brist just nu, före både anfallare och ytterback.",
-         "s": "o",
-         "podd": [
-          "NOT606"
          ],
          "datum": [
           "2026-12-07"
@@ -863,64 +1020,27 @@
           "2026-12-06"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Att Woltemade är utlånad till Juventus, där han har gjort 6 mål och 3 assist på 17 matcher, ses som ännu ett obegripligt beslut av ledningen när anfallet går trögt.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-11"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En annan supporter ser tvärtom en förändring. Laget som förr föll ihop håller nu ofta undan och vinner, och tränaren förtjänar stöd.",
-         "s": "o",
-         "podd": [
-          "Vital Talk of the Tyne"
-         ],
-         "datum": [
-          "2026-12-05"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Det finns en oro för att Newcastle av gammal vana delar ut poäng till lag som har det tungt.",
-         "s": "o",
-         "podd": [
-          "Vital Talk of the Tyne"
-         ],
-         "datum": [
-          "2026-12-06"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "Derbyförlusten mot Sunderland delar supportrarna. På NOT606 minns man hur motståndaren satte sig bakåt och sa ”bryt ner oss då” och hur inläggen nickades lätt bort. På Vital Talk of the Tyne ser några i stället resultatet som missvisande, eftersom laget skapade massor av chanser även med tio man.",
-      "Skulden för krisen lägger man hellre på sportchefen Ross Wilson än på tränaren, eftersom han värvade ungdomar i somras när laget saknade anfallare.",
-      "Inför Ipswich finns också en gammal oro för att Newcastle av vana hjälper lag som kämpar att ta poäng."
+      "Derbyförlusten sitter kvar: på NOT606 beskriver man hur Sunderland lade sig lågt och sa ”bryt ner oss då”, och hur inläggen på chans nickades lätt bort.",
+      "På Vital Talk of the Tyne skyller man inte på tränaren utan på sportchefen Ross Wilson, som i somras var ”besatt av ungdomar” trots att laget saknade anfallare. Att rekordköpet Woltemade är utlånad till Juventus ses som ännu ett obegripligt beslut av ledningen.",
+      "Samtidigt finns oron att Newcastle av gammal vana hjälper lag som har det tungt att ta poäng."
      ],
      "citat": {
-      "sagt": "Ännu ett obegripligt beslut av ledningen, att tro att vårt rekordköp inte skulle vara ett bättre alternativ än de andra.",
-      "vem": "G4rdToonArmy",
-      "podd": "NOT606",
+      "sagt": "Länge föll laget alltid ihop, men på senare tid har vi ofta hållit undan för tre poäng, och det är helt fantastiskt.",
+      "vem": "t00nraider",
+      "podd": "Vital Talk of the Tyne",
       "typ": "forum",
-      "datum": "2026-12-11"
+      "datum": "2026-12-05"
      },
      "namn": [
-      "Ross Wilson"
+      "Ross Wilson",
+      "Woltemade"
      ],
-     "paSpel": "Ett svar efter derbyförlusten, och att inte bjuda ännu ett lag som kämpar på poäng."
+     "paSpel": "En reaktion efter derbyt, och att inte dela ut poäng som vanligt."
     }
    ]
   },
@@ -933,36 +1053,79 @@
     "Brentford"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:06:16.570Z",
-   "rubrik": "Fulhams tröst: det gick bäst när stjärnorna saknades",
+   "skriven": "2026-12-12T04:12:45.929Z",
+   "rubrik": "Fulham hittar tröst i förra säsongens skadelista",
    "ingress": null,
-   "summering": "Hos Fulham ställs oron för skadorna mot minnet av förra säsongen, och mycket hänger på Arbeloas byten och på om Kevin äntligen vaknar.",
+   "summering": "Fulham går in med en uttunnad trupp och hoppas på Arbeloas byten. Brentford har en tränare som vågar byta och en trupp som ska lära sig vad derbyt betyder.",
    "delar": [
     {
      "lag": "Fulham",
      "kallor": [
       {
        "podd": "Friends of Fulham",
+       "avsnitt": "Brentford Predictions & Lineup · Fury or AJ · ❄️ Winter Silly season transfer thread 2026/2027 ❄️",
+       "datum": "2026-12-12",
+       "adress": "https://www.friendsoffulham.com/forum/index.php?topic=101723.0",
+       "typ": "forum"
+      },
+      {
+       "podd": "Friends of Fulham",
        "avsnitt": "Brentford Predictions & Lineup · ❄️ Winter Silly season transfer thread 2026/2027 ❄️ · Hammersmith End Toilets - Award nomination...",
        "datum": "2026-12-12",
        "adress": "https://www.friendsoffulham.com/forum/index.php?topic=101723.0",
        "typ": "forum"
+      },
+      {
+       "podd": "West London Sport",
+       "avsnitt": "Fulham's King out for six weeks and Sessegnon for eight - West London Sport",
+       "datum": "2026-12-11",
+       "adress": "https://www.westlondonsport.com/fulham/football-wls-football-huge-blow-for-fulham-as-extent-of-king-and-sessegnon-injuries-are-revealed",
+       "typ": "lokal"
+      },
+      {
+       "podd": "West London Sport",
+       "avsnitt": "Injury concerns for Fulham after draw at Everton - West London Sport",
+       "datum": "2026-12-06",
+       "adress": "https://www.westlondonsport.com/fulham/injury-concerns-for-fulham-after-draw-at-everton",
+       "typ": "lokal"
       }
      ],
      "grupper": [
       {
-       "amne": "elva",
+       "amne": "trupp",
        "punkter": [
         {
-         "t": "Supportrarna hoppas att skadekrisen kan få fart på Kevin, som de ännu inte har fått ut något av, och vill gärna se honom på vänsterkanten.",
-         "s": "o",
+         "t": "Tränaren Alvaro Arbeloa sa på fredagen att Josh King (fotled) är borta i fyra till sex veckor och Ryan Sessegnon (baksida lår) i omkring åtta veckor. Båda missar alltså Brentford och stora delar av julspelet.",
+         "s": "b",
          "podd": [
-          "Friends of Fulham"
+          "West London Sport"
          ],
          "datum": [
-          "2026-12-12"
+          "2026-12-11"
          ],
-         "typ": "forum"
+         "typ": "lokal"
+        },
+        {
+         "t": "Calvin Bassey, som var lagkapten mot Everton, är avstängd mot Brentford efter sitt femte gula kort för säsongen, skriver lokaltidningen.",
+         "s": "b",
+         "podd": [
+          "West London Sport"
+         ],
+         "datum": [
+          "2026-12-06"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Hugo Larsson, som tvingades kliva av mot Everton, har bara en lindrig ljumskskada. Tränaren Alvaro Arbeloa tror att han kan spela mot Brentford.",
+         "s": "b",
+         "podd": [
+          "West London Sport"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
         }
        ]
       },
@@ -970,13 +1133,24 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Med en tunn bänk tror supportrarna att Arbeloas byten blir avgörande. Cairney, García, Castagne och kanske Zepa och Reed måste komma in i rätt läge och göra skillnad.",
+         "t": "Med en tunn bänk anser supportrarna att Arbeloas byten blir avgörande. Cairney, García, Castagne och kanske unge Zepa och Reed måste komma in vid rätt tillfälle och göra skillnad.",
          "s": "o",
          "podd": [
           "Friends of Fulham"
          ],
          "datum": [
           "2026-12-11"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter hoppas att skadekrisen till slut får igång Kevin, som ännu inte har lossnat, och vill se honom till vänster.",
+         "s": "o",
+         "podd": [
+          "Friends of Fulham"
+         ],
+         "datum": [
+          "2026-12-12"
          ],
          "typ": "forum"
         }
@@ -995,6 +1169,17 @@
           "2026-12-11"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "En supporter menar att truppen räcker trots frånvaron. Kevin, Gonzalo García, Andersen och Smith Rowe, om han är spelbar, står för omkring 130 miljoner i talang, och Cairney kan behöva spela längre än vanligt.",
+         "s": "o",
+         "podd": [
+          "Friends of Fulham"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "forum"
         }
        ]
       },
@@ -1002,7 +1187,7 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Supportrarna menar att truppen fortfarande räcker för att vinna. Kevin, Gonzalo García, Andersen och Smith Rowe, om han är frisk, är talang för omkring 130 miljoner, och Cairney kan få ta ett större ansvar.",
+         "t": "Mitt i pessimismen inför derbyt påminner en supporter om att Fulhams bästa resultatsvit förra säsongen kom när Iwobi, Bassey, Chuk, Muniz och Sessegnon saknades. Spelet var dock inte lika bra som resultaten.",
          "s": "o",
          "podd": [
           "Friends of Fulham"
@@ -1016,35 +1201,175 @@
       }
      ],
      "text": [
-      "På Friends of Fulham letar man tröst i förra säsongen: lagets bästa resultatsvit kom när Iwobi, Bassey, Muniz och Sessegnon nästan hela tiden saknades. Spelet var inget att minnas, medger man, men poängen kom ändå.",
-      "Nu hoppas supportrarna att skadekrisen ”tänder en ny motivation” hos Kevin, som de ännu inte har fått ut något av. Helst vill de se honom på vänsterkanten.",
-      "Med en så tunn bänk tros Arbeloas byten bli avgörande, och Cairney, García och Castagne måste komma in i rätt läge."
+      "På forumet Friends of Fulham har pessimismen tagit över inför derbyt. En supporter påminner ändå om att förra säsongens bästa resultatsvit kom när Iwobi, Bassey, Muniz och Sessegnon saknades, ”inte spelmässigt, ska sägas”.",
+      "Med en tunn bänk tror man att mycket hänger på Alvaro Arbeloas byten. ”Det borde inte vara svårt, han har ju inte många alternativ”, skriver en annan torrt.",
+      "Någon hoppas att krisen till slut får igång Kevin, som ännu inte har lossnat, och vill gärna se honom på vänsterkanten."
      ],
-     "citat": {
-      "sagt": "Arbeloa måste pricka bytena till hundra procent. Det borde inte vara svårt, han har inte många alternativ!",
-      "vem": "Lordedmundo",
-      "podd": "Friends of Fulham",
-      "typ": "forum",
-      "datum": "2026-12-11"
-     },
      "namn": [
       "Iwobi",
       "Bassey",
       "Muniz",
       "Sessegnon",
-      "Kevin",
-      "Arbeloas",
-      "Cairney",
-      "García",
-      "Castagne"
+      "Alvaro Arbeloa",
+      "Kevin"
      ],
-     "paSpel": "Att visa att laget, precis som förra säsongen, klarar sig med full sjukstuga."
+     "paSpel": "Derbyt, och ett prov på om en sargad trupp klarar sig ändå."
     },
     {
      "lag": "Brentford",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "West London Sport",
+       "avsnitt": "Fulham-Brentford derby 'not just another game' - Andrews - West London Sport",
+       "datum": "2026-12-11",
+       "adress": "https://www.westlondonsport.com/brentford/fulham-brentford-derby-not-just-another-game-andrews",
+       "typ": "media"
+      },
+      {
+       "podd": "The Brentford Way",
+       "avsnitt": "Teamwork underpins Brentford’s 1-1 draw with Manchester City",
+       "datum": "2026-12-06",
+       "adress": "https://thebrentfordway.substack.com/p/teamwork-underpins-brentfords-1-1",
+       "typ": "media"
+      },
+      {
+       "podd": "Brentford FC",
+       "avsnitt": "Andrews provides Brentford injury update: Schuster, Furo and Henry | Brentford FC",
+       "datum": "2026-12-11",
+       "adress": "https://www.brentfordfc.com/en/news/first-team-keith-andrews-injury-update-jannik-schuster-kaye-furo-rico-henry-fulham",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Brentford FC",
+       "avsnitt": "Fulham v Brentford - Match Preview, Kick-off time & More - Brentford FC",
+       "datum": "2026-12-09",
+       "adress": "https://www.brentfordfc.com/en/news/match-previews-fulham-v-brentford-premier-league-12-12-2026",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Tränaren Keith Andrews sa att mittbacken Jannik Schuster fick en smäll i U21-lagets match mot Oxford United i veckan.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Keith Andrews säger att Kaye Furo, som har haft en skada i mellanfoten, har tränat med laget i veckan. Rico Henry, som har haft problem med höften och lårmuskeln, är fortfarande inte riktigt redo.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Brentford fick inga nya skador i matchen mot Manchester City. Kaye Furo har tränat med truppen i veckan efter en mellanfotsskada, men Rico Henry är ännu inte redo att komma tillbaka.",
+         "s": "b",
+         "podd": [
+          "West London Sport"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Keith Andrews sa att alla spelare som var med i matchen mot Manchester City har klarat sig utan skador.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Enligt skribenten har Keith Andrews blivit djärvare med byten under matcherna. Mot City gav inhopparna fart och intensitet, och Kevin Schade och El Hadji Malick Diouf skapade tillsammans kvitteringen.",
+         "s": "o",
+         "podd": [
+          "The Brentford Way"
+         ],
+         "datum": [
+          "2026-12-06"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Brentford har inte förlorat någon av de tolv ligamatcher där laget slutat med elva man på planen. Mot både Arsenal och City hade laget mer än hälften av bollinnehavet.",
+         "s": "h",
+         "podd": [
+          "The Brentford Way"
+         ],
+         "datum": [
+          "2026-12-06"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Fulham saknar Josh King och Ryan Sessegnon i derbyt. King väntas vara borta i omkring sex veckor och Sessegnon i omkring åtta.",
+         "s": "b",
+         "podd": [
+          "West London Sport"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Keith Andrews säger att derbyt mot Fulham inte är vilken match som helst. Han påpekar att många av hans spelare har vuxit upp i andra länder och måste förstå vad matchen betyder för klubben och fansen.",
+         "s": "b",
+         "podd": [
+          "Brentford FC"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Keith Andrews har ägnat veckan åt att förklara att derbyt mot Fulham inte är vilken match som helst. Många i truppen har vuxit upp i andra länder och måste först förstå vad matchen betyder för klubben och supportrarna.",
+      "På The Brentford Way ser man en tränare som har blivit djärvare med bytena. Mot City gav inhopparna fart, och Kevin Schade och El Hadji Malick Diouf skapade kvitteringen tillsammans.",
+      "Skribenten noterar också att laget är obesegrat i de tolv ligamatcher där det har slutat med elva man på planen."
+     ],
+     "citat": {
+      "sagt": "När de växte upp i Afrika, Ukraina eller Brasilien tänkte de inte på derbyt mellan Fulham och Brentford.",
+      "vem": "Keith Andrews",
+      "podd": "Brentford FC",
+      "typ": "lokal",
+      "datum": "2026-12-11"
+     },
+     "namn": [
+      "Keith Andrews",
+      "Kevin Schade",
+      "El Hadji Malick Diouf"
+     ],
+     "paSpel": "Derbyt, som tränaren vill att spelarna från andra länder ska förstå."
     }
    ]
   },
@@ -1057,10 +1382,10 @@
     "Derby County"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:06:44.828Z",
-   "rubrik": "Blackburn ser spöken: Eustace och höga bollar mot Pears",
+   "skriven": "2026-12-12T04:13:16.015Z",
+   "rubrik": "Blackburn fruktar Eustace som man fruktar Burnley",
    "ingress": null,
-   "summering": "I Blackburn väger rädslan för Eustace och hans höga bollar mot Pears tyngre än hoppet om Ohashi som central anfallare.",
+   "summering": "Blackburns supportrar tror att laget viker sig mot sin gamla tränare och fruktar höga bollar mot Pears. I Derby har Fraulo och Agyemang hittat varandra, medan en möjlig köpare skymtar i kulisserna.",
    "delar": [
     {
      "lag": "Blackburn Rovers",
@@ -1071,9 +1396,32 @@
        "datum": "2026-12-12",
        "adress": "https://www.brfcs.com/forums/topic/38825-v-derby-county-h-121226/",
        "typ": "forum"
+      },
+      {
+       "podd": "Lancashire Telegraph",
+       "avsnitt": "Blackburn Rovers team news with updates on five players ahead of Derby County",
+       "datum": "2026-12-11",
+       "adress": "https://uk.sports.yahoo.com/news/blackburn-rovers-team-news-updates-145646453.html",
+       "typ": "lokal"
       }
      ],
      "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Tom Atcheson missade mittveckans match mot Norwich med en lättare lårskada men har tränat med laget. Tränaren Damien Johnson säger att beslutet om honom tas sent.",
+         "s": "b",
+         "podd": [
+          "Lancashire Telegraph"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
       {
        "amne": "elva",
        "punkter": [
@@ -1106,17 +1454,6 @@
         },
         {
          "t": "Supportrarna oroar sig för att laget har kommit ut dåligt i de två senaste matcherna. De hoppas att det börjar som det slutade mot Norwich.",
-         "s": "o",
-         "podd": [
-          "BRFCS"
-         ],
-         "datum": [
-          "2026-12-11"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att Todd Cantwell inte fungerar som vänsterytter. Flyttas han ut blir det ett innermittfält med Montgomery och Cantwell, och då slösas Cantwell bort eftersom han gör mest nytta längre fram.",
          "s": "o",
          "podd": [
           "BRFCS"
@@ -1184,9 +1521,9 @@
       }
      ],
      "text": [
-      "På forumet BRFCS är man säker på att Rovers viker sig när matchen har en personlig udd, och John Eustace på Derbys bänk är just en sådan. Precis som mot Burnley tror man att de är ”dömda att aldrig få övertaget” så länge han är kvar.",
-      "Rädslan är konkret: höga bollar in i straffområdet mot målvakten Aynsley Pears, som man inte tror klarar det. Med just den metoden lyckades Eustace mot Blackburn för två säsonger sedan.",
-      "Hoppet är Yuki Ohashi, men bara centralt, där han inte ger mittbackarna en lugn sekund. Ute på kanten saknar han farten."
+      "På forumet BRFCS är man övertygad om att laget viker sig just när matchen har ”en personlig udd”, och få matcher har en vassare än den mot John Eustace.",
+      "Så länge han är kvar i Derby är det, skriver en supporter, som med Burnley: Blackburn är dömt att aldrig få övertaget.",
+      "Rädslan är också konkret. Man väntar sig att Derby öser in höga bollar i straffområdet och går på målvakten Aynsley Pears, precis som Eustace gjorde mot Blackburn för två säsonger sedan. Pears klarar inte det, menar man."
      ],
      "citat": {
       "sagt": "Vi viker oss vid första tecken på press eller förväntningar, särskilt när matchen har en personlig udd: en gammal tränare, gamla spelare, derbyn.",
@@ -1199,15 +1536,160 @@
       "John Eustace",
       "Eustace",
       "Aynsley Pears",
-      "Yuki Ohashi"
+      "Pears"
      ],
-     "paSpel": "Ett nytt möte med Eustace och chansen att äntligen bryta förbannelsen."
+     "paSpel": "Chansen att äntligen rubba Eustace, mannen supportrarna tror att de aldrig slår."
     },
     {
      "lag": "Derby County",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "The Eleven Points",
+       "avsnitt": "Derby find something that looks a lot like momentum",
+       "datum": "2026-12-10",
+       "adress": "https://theelevenpoints.substack.com/p/derby-find-something-that-looks-a",
+       "typ": "media"
+      },
+      {
+       "podd": "Derbyshire Live",
+       "avsnitt": "Press notes as blow confirmed and transfer plans intensify amid takeover talk",
+       "datum": "2026-12-11",
+       "adress": "https://www.derbytelegraph.co.uk/sport/football/football-news/derby-county-press-conference-blackburn-11276709",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Mittfältaren David Ozoh blir borta i upp till fyra månader. Han skadade knät i matchen mot Middlesbrough på Riverside.",
+         "s": "b",
+         "podd": [
+          "The Eleven Points"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Tränaren John Eustace sa på presskonferensen att ytterbacken Ryan Nyambe missar matchen mot sin gamla klubb Blackburn på grund av ett problem i baksida lår. Han väntas också vara borta i matchen därefter.",
+         "s": "b",
+         "podd": [
+          "Derbyshire Live"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Anfallaren Patrick Agyemang startade i onsdags för första gången på 247 dagar, efter två inhopp. Han ger Derby en spets i anfallet som motståndarnas mittbackar måste ta hänsyn till.",
+         "s": "h",
+         "podd": [
+          "The Eleven Points"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Lokaltidningen skriver att mittfältaren David Ozoh har en knäskada och väntas bli borta i flera månader, vilket kan tvinga fram ett beslut om centrala mittfältet.",
+         "s": "h",
+         "podd": [
+          "Derbyshire Live"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Med Ryan Hedges och Joe Ward på kanterna i stället för de inlånade Mohammed Fuseini och Henrik Meister såg Derby enklare ut och hade bättre balans. Skribenten anser att lånespelarna är för opålitliga i en bottenstrid.",
+         "s": "o",
+         "podd": [
+          "The Eleven Points"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Alex Mowatt ersatte Ozoh på det centrala mittfältet bredvid Bobby Clark. Duon bidrog med energi och kämpaglöd och stundtals med riktig kvalitet. Clark står nu på fyra ligamål.",
+         "s": "h",
+         "podd": [
+          "The Eleven Points"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Oscar Fraulo har hittat sin roll som den som skapar spel bakifrån och har snabbt fått ett samarbete med Agyemang. Fraulo ger Agyemang en spelbar yta och löper förbi när Agyemang håller upp bollen.",
+         "s": "o",
+         "podd": [
+          "The Eleven Points"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Matchen mot Blackburn beskrivs som laddad, eftersom Blackburn är tränaren John Eustaces förra klubb. Den inleder tre viktiga matcher mot lag som också ligger i botten.",
+         "s": "h",
+         "podd": [
+          "The Eleven Points"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Hos The Eleven Points tror man att Derby äntligen har svaret på vem som ska skapa spel bakifrån: Oscar Fraulo. Han har snabbt hittat den nyss återkomne Patrick Agyemang, ger honom en yta att spela i och löper förbi när anfallaren håller upp bollen.",
+      "Med Ryan Hedges och Joe Ward på kanterna i stället för lånespelarna Fuseini och Meister blev laget enklare och bättre balanserat, tycker skribenten.",
+      "Lokaltidningen skriver att Turki Alalshikh åter verkar vilja köpa klubben och har lagt upp en video med Canelo Álvarez i Derbytröjan. Eustace beskrivs som oberörd."
+     ],
+     "citat": {
+      "sagt": "Vi har många före detta spelare där, och så jag själv som var tränare där tidigare. Det är en klubb som ligger mig varmt om hjärtat.",
+      "vem": "John Eustace",
+      "podd": "Derbyshire Live",
+      "typ": "lokal",
+      "datum": "2026-12-11"
+     },
+     "namn": [
+      "Oscar Fraulo",
+      "Patrick Agyemang",
+      "Ryan Hedges",
+      "Joe Ward",
+      "Fuseini",
+      "Meister",
+      "Eustace"
+     ],
+     "paSpel": "En laddad återkomst för Eustace och starten på tre raka matcher mot bottenlag."
     }
    ]
   },
@@ -1220,10 +1702,10 @@
     "Southampton"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:07:22.298Z",
-   "rubrik": "I Southampton fruktar man Tondas försiktighet mer än Cardiff",
+   "skriven": "2026-12-12T04:14:05.033Z",
+   "rubrik": "Ingen av dem vill leda med en kvart kvar",
    "ingress": null,
-   "summering": "Cardiff har bråket kring Callum Robinson och ett lag som tappar orken efter paus. I Southampton oroar man sig mest för en tränare som spelar för att inte förlora.",
+   "summering": "Cardiff orkar inte hela matcher och läcker på hemmaplan. Southamptons supportrar oroar sig mest för den egna tränarens försiktighet och för ett lag som går på sparlåga borta.",
    "delar": [
     {
      "lag": "Cardiff City",
@@ -1234,12 +1716,66 @@
        "datum": "2026-12-12",
        "adress": "https://www.cardiffcityforum.co.uk/viewtopic.php?f=2&t=251871",
        "typ": "forum"
+      },
+      {
+       "podd": "Cardiff City Forum",
+       "avsnitt": "TEAM NEWS: \" CARDIFF CITY v SOUTHAMPTON \" MATCH THREAD · Joshua v Fury · Bristol City Sack their Manager :",
+       "datum": "2026-12-12",
+       "adress": "https://www.cardiffcityforum.co.uk/viewtopic.php?f=2&t=251871",
+       "typ": "forum"
+      },
+      {
+       "podd": "Mauve and Yellow Army",
+       "avsnitt": "Cardiff City mauve and yellow army. | A Cardiff City blog covering seven decades of supporting the club – in association with The Owl Centre.",
+       "datum": "2026-12-11",
+       "adress": "https://mauveandyellowarmy.net/",
+       "typ": "media"
+      },
+      {
+       "podd": "Cardiff City FC",
+       "avsnitt": "Pre-Match Press - Southampton | Brian Barry-Murphy | Cardiff",
+       "datum": "2026-12-10",
+       "adress": "https://www.cardiffcityfc.co.uk/news/pre-match-press-southampton-brian-barry-murphy",
+       "typ": "lokal"
       }
      ],
      "grupper": [
       {
        "amne": "trupp",
        "punkter": [
+        {
+         "t": "Enligt supportrarna har Callum Robinson och tränaren BBM blivit osams, och de tror inte att det finns någon väg tillbaka för anfallaren i klubben.",
+         "s": "h",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-12-08"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Mot West Brom i tisdags hade Cardiff bara två användbara avbytare. William Fish var skadad och Alex Robertson avstängd.",
+         "s": "b",
+         "podd": [
+          "Mauve and Yellow Army"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Tränaren BBM säger att Dylan Lawlor och Isaak Davies tränar igen och är mycket nära en comeback.",
+         "s": "b",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "forum"
+        },
         {
          "t": "Enligt supportrarna har Callum Robinson och tränaren blivit osams, och de tror inte att han kommer tillbaka i laget.",
          "s": "h",
@@ -1254,8 +1790,46 @@
        ]
       },
       {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Cardiff läcker på hemmaplan. Laget har släppt in tretton mål på de fyra senaste hemmamatcherna och har inte lyckats hålla motståndarna till ett enda mål.",
+         "s": "h",
+         "podd": [
+          "Mauve and Yellow Army"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Cardiff har tappat greppet i slutet av matcher två gånger i rad. De sista knappt tjugo minuterna mot West Brom kom laget knappt ur egen planhalva, precis som i andra halvlek i lördags.",
+         "s": "h",
+         "podd": [
+          "Mauve and Yellow Army"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Supportrarna ser Southampton som ett lag med mycket ojämna resultat och tycker att gästerna går att slå, om Cardiff spelar som borta mot West Brom.",
+         "s": "o",
+         "podd": [
+          "Cardiff City Forum"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "forum"
+        },
         {
          "t": "Supportrarna ser Southampton som ett ojämnt lag som har haft det tungt på sistone. De tror att Cardiff har ett bra läge om laget spelar som i matchen borta mot West Brom.",
          "s": "o",
@@ -1271,16 +1845,18 @@
       }
      ],
      "text": [
-      "På Cardiff City Forum har man redan avskrivit Callum Robinson. Enligt supportrarna har han och tränaren blivit osams, och de ser ”ingen väg tillbaka”.",
-      "Inför lördagen ser de ändå ett läge: Southampton beskrivs som ojämnt och tyngt på sistone, och spelar Cardiff som borta mot West Brom tror man på något.",
-      "En Cardiff-supporter varnar Saints-hållet för Jack Moylans energi och kvalitet, men tror inte på Yousef Salech. En Southampton-supporter som såg Cardiff mot West Ham och Middlesbrough beskriver ett lag som pressar högt före paus och sedan tappar orken."
+      "Enligt supportrarna har Callum Robinson och tränaren BBM blivit osams, och de tror inte att det finns någon väg tillbaka för anfallaren i klubben. Mot West Brom i tisdags hade Cardiff bara två användbara avbytare. William Fish var skadad och Alex Robertson avstängd. Tränaren BBM säger att Dylan Lawlor och Isaak Davies tränar igen och är mycket nära en comeback. Enligt supportrarna har Callum Robinson och tränaren blivit osams, och de tror inte att han kommer tillbaka i laget.",
+      "Cardiff läcker på hemmaplan. Laget har släppt in tretton mål på de fyra senaste hemmamatcherna och har inte lyckats hålla motståndarna till ett enda mål. Cardiff har tappat greppet i slutet av matcher två gånger i rad. De sista knappt tjugo minuterna mot West Brom kom laget knappt ur egen planhalva, precis som i andra halvlek i lördags.",
+      "Supportrarna ser Southampton som ett lag med mycket ojämna resultat och tycker att gästerna går att slå, om Cardiff spelar som borta mot West Brom. Supportrarna ser Southampton som ett ojämnt lag som har haft det tungt på sistone. De tror att Cardiff har ett bra läge om laget spelar som i matchen borta mot West Brom."
      ],
-     "namn": [
-      "Callum Robinson",
-      "Jack Moylan",
-      "Yousef Salech"
-     ],
-     "paSpel": "Chansen att visa att spelet mot West Brom inte var en engångsgrej."
+     "citat": {
+      "sagt": "Southampton har väldigt blandade resultat, och om Cardiff spelar som de gjorde mot West Brom …",
+      "vem": "Forever Blue",
+      "podd": "Cardiff City Forum",
+      "typ": "forum",
+      "datum": "2026-12-10"
+     },
+     "paSpel": "Avslutningen på en tät vecka, inför en hemmapublik som är trött på läckaget."
     },
     {
      "lag": "Southampton",
@@ -1298,6 +1874,13 @@
        "datum": "2026-12-11",
        "adress": "https://www.fansnetwork.co.uk/football/southampton/forum/335986/cardiff-city-game-matchday-thread/#3",
        "typ": "forum"
+      },
+      {
+       "podd": "Saints Marching",
+       "avsnitt": "Molineux drubbing may be just what Southampton needed to stimulate their season",
+       "datum": "2026-12-08",
+       "adress": "https://www.livescore.com/en/news/football/england-championship/molineux-drubbing-may-be-just-what-southampton-needed-to-stimulate-their-season-saints-marching/",
+       "typ": "media"
       }
      ],
      "grupper": [
@@ -1411,8 +1994,8 @@
       }
      ],
      "text": [
-      "På SaintsWeb har man tröttnat på att se Tonda backa hem så fort laget leder med ett mål, något som har kostat sena insläppta mål mot både Sheffield United och Burnley.",
-      "Nu är rädslan att han av respekt för Cardiffs anfall väljer att ”spela säkert och växa in i matchen”, just det laget är sämst på borta. En supporter som sett bortamatcherna tycker att laget är så slött att det liknar en medveten stil för att spara krafter.",
+      "På SaintsWeb är man trött på att Tonda Eckert drar hem laget så fort det leder med ett mål. Både mot Sheffield United och mot Burnley kom straffen i slutminuterna.",
+      "På bortaplan ser laget ”otroligt slöa” ut, nästan som om det vore en medveten stil för att spara krafter. Nu fruktar supportrarna att Eckert av respekt för Cardiffs anfall väljer att spela säkert och växa in i matchen, just det som laget är sämst på borta.",
       "Stämningen har sjunkit. Efter den platta kvällen mot Burnley undrade en säsongskortsinnehavare för första gången om han ska förnya kortet."
      ],
      "citat": {
@@ -1423,9 +2006,10 @@
       "datum": "2026-12-10"
      },
      "namn": [
-      "Tonda"
+      "Tonda Eckert",
+      "Eckert"
      ],
-     "paSpel": "Läktarens tålamod, när poängavdraget får varje svacka att se värre ut."
+     "paSpel": "Poängavdraget förstorar varje svacka, och läktarens tålamod tryter."
     }
    ]
   },
@@ -1438,16 +2022,166 @@
     "Swansea City"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:07:41.008Z",
-   "rubrik": "Alexandersson har pillat på det som fungerade",
+   "skriven": "2026-12-12T04:14:43.981Z",
+   "rubrik": "Nye tränaren rubbade trianglarna som gjorde Swanseas mål",
    "ingress": null,
-   "summering": "Swansea har en ny tränare som enligt supportrarna har slitit sönder kantspelet. Högerkanten står öppen, och av den gamla ledarstaben är nästan ingen kvar.",
+   "summering": "Charltons tränare säger själv att laget bara är sig självt hemma, och anfallet är tunt utan Leaburn. Swansea kommer med en ny tränare som anklagas för att ha splittrat samspelet på kanterna.",
    "delar": [
     {
      "lag": "Charlton Athletic",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "South London Sport: Charlton Athletic Edition",
+       "avsnitt": "Charlton Athletic boss outlines striker signing stance in January transfer window",
+       "datum": "2026-12-10",
+       "adress": "https://www.southlondonsportcharltonathleticedition.com/p/charlton-athletic-boss-outlines-striker",
+       "typ": "media"
+      },
+      {
+       "podd": "southlondon.co.uk",
+       "avsnitt": "Charlton Athletic put to 'sleep' by Wrexham - as Addicks on worst run of away league form in more than a decade - southlondon.co.uk",
+       "datum": "2026-12-10",
+       "adress": "https://southlondon.co.uk/sport/football/charlton-athletic/charlton-athletic-put-to-sleep-by-wrexham-as-addicks-on-worst-run-of-league-form-in-more-than-decade/",
+       "typ": "media"
+      },
+      {
+       "podd": "South London Sport: Charlton Athletic Edition",
+       "avsnitt": "Charlton Athletic devoid of creativity and goal threat as they toiled fruitlessly at Wrexham - Nathan Jones describes striker options as ‘severely depleted’",
+       "datum": "2026-12-09",
+       "adress": "https://www.southlondonsportcharltonathleticedition.com/p/charlton-athletic-devoid-of-creativity",
+       "typ": "media"
+      },
+      {
+       "podd": "Charlton Athletic",
+       "avsnitt": "Nathan Jones previews Swansea City clash | Charlton Athletic Football Club",
+       "datum": "2026-12-12",
+       "adress": "https://www.cafc.co.uk/news/nathan-jones-previews-swansea-city-clash",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Miles Leaburn missade matchen mot Wrexham. Skanningen av baksida lår var utan anmärkning, men nu är det ett sår på foten som håller honom borta. Klubben är rädd för infektion och hoppas att det läker snabbt.",
+         "s": "b",
+         "podd": [
+          "South London Sport: Charlton Athletic Edition"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Micah Mbick har missat de senaste åtta matcherna med en knäskada. Därmed har Nathan Jones bara Charlie Kelman och Matthew Godden kvar som renodlade anfallare.",
+         "s": "b",
+         "podd": [
+          "South London Sport: Charlton Athletic Edition"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Will Mannion har en vadskada och Arthur Okonkwo var inte spelklar mot Wrexham. Därför stod Tiernan Brooks i mål, och han borde ha tagit det första insläppta målet, som hade ett xG-värde på 0,01.",
+         "s": "b",
+         "podd": [
+          "South London Sport: Charlton Athletic Edition"
+         ],
+         "datum": [
+          "2026-12-09"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Tränaren Nathan Jones säger att Miles Leaburn, som saknades i truppen i tisdags, är friskförklarad från sin baksideskada. Nu är det ett skärsår på foten som håller honom borta, och klubben hoppas att det läker snabbt.",
+         "s": "b",
+         "podd": [
+          "Charlton Athletic"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Charlie Kelman får chansen att leda anfallet, men Nathan Jones har sagt till honom att han måste leverera mer. Jones beskriver anfallsalternativen som kraftigt decimerade.",
+         "s": "b",
+         "podd": [
+          "South London Sport: Charlton Athletic Edition"
+         ],
+         "datum": [
+          "2026-12-09"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Mot Wrexham gjorde Jones åtta byten jämfört med elvan som slog Birmingham och gick över till en backlinje med fem spelare. Det gick inte: laget fick bara ett skott på mål och ett xG på 0,11.",
+         "s": "b",
+         "podd": [
+          "South London Sport: Charlton Athletic Edition"
+         ],
+         "datum": [
+          "2026-12-09"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Jones säger att laget är som förbytt borta jämfört med hemma. I 2–1-segern mot Birmingham kunde det ha blivit fyra mål. Borta har Charlton förlorat fem raka, den sämsta sviten sedan 2015.",
+         "s": "b",
+         "podd": [
+          "southlondon.co.uk"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Tränaren Nathan Jones säger att laget var passivt i förlusten mot Wrexham i veckan. Spelet saknade syfte i passningarna och intensitet i löpningarna, och laget var inte sig självt.",
+         "s": "b",
+         "podd": [
+          "Charlton Athletic"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Nathan Jones ser två olika lag. På The Valley spelar Charlton med syfte och intensitet, medan bortamatcherna enligt honom kräver mer karaktär, mod och självförtroende. Förlusten mot Wrexham i veckan, med åtta byten och en femmannabacklinje, kallade han passiv, och laget var ”inte riktigt oss själva”.",
+      "Längst fram är det tunt. Miles Leaburn är friskförklarad i baksida lår men hålls borta av ett skärsår på foten, och klubben är rädd för infektion. Enligt South London Sport får Charlie Kelman leda anfallet, med beskedet från Jones att han måste leverera mer."
+     ],
+     "citat": {
+      "sagt": "Det är det frustrerande, för på bortaplan har vi varit helt annorlunda mot hur vi var i helgen.",
+      "vem": "Nathan Jones",
+      "podd": "southlondon.co.uk",
+      "typ": "media",
+      "datum": "2026-12-10"
+     },
+     "namn": [
+      "Nathan Jones",
+      "Miles Leaburn",
+      "Charlie Kelman",
+      "Jones"
+     ],
+     "paSpel": "Hemma på The Valley, där laget brukar vara sig självt, efter en passiv vecka."
     },
     {
      "lag": "Swansea City",
@@ -1465,9 +2199,86 @@
        "datum": "2026-12-09",
        "adress": "https://forums.vitalfootball.co.uk/threads/swansea-city-v-bolton-wanderers.152582/",
        "typ": "forum"
+      },
+      {
+       "podd": "Swansea Independent",
+       "avsnitt": "Addicks v Swans : The comparisons that could decide this game - Swansea City News",
+       "datum": "2026-12-12",
+       "adress": "https://www.fansnetwork.co.uk/football/swanseacity/news/67432",
+       "typ": "media"
+      },
+      {
+       "podd": "Swansea Independent",
+       "avsnitt": "Charlton Athletic v Swansea City : The Addicks are a team with real challenges - Swansea City News",
+       "datum": "2026-12-11",
+       "adress": "https://www.fansnetwork.co.uk/football/swanseacity/news/67424",
+       "typ": "media"
+      },
+      {
+       "podd": "WalesOnline",
+       "avsnitt": "Swans to investigate injury trend as Alexandersson gives update on backroom team",
+       "datum": "2026-12-10",
+       "adress": "https://www.walesonline.co.uk/sport/football/football-news/swansea-city-investigate-concerning-trend-35039211",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Swansea Bay News",
+       "avsnitt": "Jay Fulton out for a month as Swans boss vows to end injury run",
+       "datum": "2026-12-10",
+       "adress": "https://swanseabaynews.com/swans-fulton-out-for-a-month-as-alexandersson-vows-to-end-injury-run/",
+       "typ": "lokal"
       }
      ],
      "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Mittfältaren Jay Fulton byttes ut i halvtid mot Bolton och är borta i tre till fyra veckor. Tränaren Freyr Alexandersson räknar med att han är tillbaka runt andra veckan i januari.",
+         "s": "b",
+         "podd": [
+          "Swansea Bay News"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Mittfältaren Jay Fulton skadade vaden mot Bolton och kan bli borta upp till en månad. Han missar alltså matchen mot Charlton.",
+         "s": "b",
+         "podd": [
+          "Swansea Independent"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Gonçalo Franco, Moussa Yeo och Tiago Parente uppges vara borta med baksida lår. Adam Idah är fortfarande skadad i fotled och knä, och Cameron Burgess är långtidsskadad.",
+         "s": "b",
+         "podd": [
+          "Swansea Independent"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Gonçalo Franco, Tiago Parente och Moussa Yeo är skadade i baksida lår. Enligt tränaren väntas de flesta skadade vara tillbaka i slutet av januari eller början av februari.",
+         "s": "b",
+         "podd": [
+          "Swansea Bay News"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
       {
        "amne": "spel",
        "punkter": [
@@ -1505,88 +2316,39 @@
          "typ": "forum"
         },
         {
-         "t": "En supporter ser förlusten mot Bolton som otur, med två skott i ramen och en kupp av motståndarna. Han håller ändå med om att laget är sårbart i omställningar: Cabango passar inte för det och sexan måste vara mer disciplinerad utan boll.",
-         "s": "o",
-         "podd": [
-          "Vital Swansea"
-         ],
-         "datum": [
-          "2026-12-09"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Den nye tränaren fick gillande för ärlighet inför matchen. Det han sa om varför truppen har så många skador fastnade, och supportrarna kallar det ”intressant”.",
-         "s": "b",
+         "t": "Swansea läcker på bortaplan: 14 insläppta mål på de fem senaste bortamatcherna. Fem kom mot QPR, men varje annan hemmalag har gjort minst två mål.",
+         "s": "h",
          "podd": [
           "Swansea Independent"
          ],
          "datum": [
-          "2026-12-10"
+          "2026-12-12"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Tränarbytet har följts av en utrensning i ledarstaben. Av de fyra som ledde laget mot Cardiff är bara Leon Britton kvar, och det som chockade mest är att Kris O’Leary har lämnat.",
-         "s": "b",
-         "podd": [
-          "Vital Swansea"
-         ],
-         "datum": [
-          "2026-12-05"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Charlton borta ses som en match Swansea måste vinna om laget menar allvar med toppen, trots skadorna och det täta spelschemat framöver.",
-         "s": "o",
-         "podd": [
-          "Swansea Independent"
-         ],
-         "datum": [
-          "2026-12-10"
-         ],
-         "typ": "forum"
+         "typ": "media"
         }
        ]
       }
      ],
      "text": [
-      "På Vital Swansea anklagar man Alexandersson för att ha rubbat det som bar laget under Matos: trianglarna längs kanterna, med Lissah–Eustáquio–Yeo/Opoku till höger och Tymon–Widell–Eom till vänster. Därifrån kom 70 procent av målen. Mot Bolton blev avstånden för stora och spelarna låstes i fasta positioner.",
-      "Högerkanten oroar mest. Lissah blir utsprungen och Opoku glider ur position i stället för att täcka, precis som i Bristol.",
-      "Tränarbytet har dessutom rensat i ledarstaben, där bara Leon Britton finns kvar från Cardiffmatchen, och mest chockade det att Kris O’Leary har lämnat."
+      "På Vital Swansea anklagas Freyr Alexandersson för att ha rubbat det som bar laget under Matos: trianglarna längs kanterna, där 70 procent av målen kom ifrån. Mot Bolton blev avstånden för stora, och högerkanten beskrivs som vidöppen när Lissah springs ifrån och Opoku driver ur position.",
+      "Den nye tränaren får ändå gillande för sin ärlighet, inte minst när han berättade att staben går tillbaka ända till försäsongen för att förstå raden av muskelskador. Supportrarna kallar de kommentarerna ”intressanta”.",
+      "Störst chock i utrensningen av ledarstaben är att Kris O’Leary har lämnat efter över nio år."
      ],
      "citat": {
-      "sagt": "Såg aldrig ut att göra mål ur spel, och straffen i slutet kändes som en present.",
-      "vem": "VitalSwansea",
+      "sagt": "Man kan inte pilla på samspelet som spelarna har byggt upp längs båda kanterna under Matos.",
+      "vem": "Swanseaboy2003",
       "podd": "Vital Swansea",
       "typ": "forum",
       "datum": "2026-12-08"
      },
      "namn": [
-      "Alexandersson",
+      "Freyr Alexandersson",
       "Matos",
       "Lissah",
-      "Eustáquio",
-      "Yeo",
       "Opoku",
-      "Tymon",
-      "Widell",
-      "Eom",
-      "Leon Britton",
       "Kris O’Leary"
      ],
-     "paSpel": "Ett prov på om toppambitionerna är på allvar, trots skadorna och det täta schemat."
+     "paSpel": "Ett kvitto på om laget menar allvar med toppen, trots skadorna."
     }
    ]
   },
@@ -1599,10 +2361,10 @@
     "Birmingham City"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:08:02.778Z",
-   "rubrik": "Birminghams supportrar har tröttnat på det fega bortaspelet",
+   "skriven": "2026-12-12T04:15:10.829Z",
+   "rubrik": "Fratton Park skrämmer inte, det egna försvaret gör det",
    "ingress": null,
-   "summering": "Birminghams supportrar vill se ett lag som går för segern mot ett tunnat Portsmouth, men långt ifrån alla skulle klaga på en mållös poäng.",
+   "summering": "Birminghamsupportrarna ser ett skadedrabbat Portsmouth och kräver mod på bortaplan, men ett försvar som läcker och Cochranes kant mot snabba yttrar oroar.",
    "delar": [
     {
      "lag": "Portsmouth",
@@ -1619,22 +2381,50 @@
        "datum": "2026-12-12",
        "adress": "https://www.smallheathalliance.com/read.php?1,4134454",
        "typ": "forum"
+      },
+      {
+       "podd": "Small Heath Alliance",
+       "avsnitt": "Pompey Predictions · Fury vs Joshua thread · Burns Eyebrows",
+       "datum": "2026-12-12",
+       "adress": "https://www.smallheathalliance.com/read.php?1,4134454",
+       "typ": "forum"
+      },
+      {
+       "podd": "A Football Blog by Ryan Deeney",
+       "avsnitt": "Deeney’s Match Report: Blues 3-3 Watford",
+       "datum": "2026-12-11",
+       "adress": "https://afootballblogbyryandeeney.substack.com/p/deeneys-match-report-blues-3-3-watford",
+       "typ": "media"
+      },
+      {
+       "podd": "Birmingham Live",
+       "avsnitt": "Training ground alarm halts press conference - but Chris Davies isn’t alarmed",
+       "datum": "2026-12-10",
+       "adress": "https://www.birminghammail.co.uk/sport/football/football-news/training-ground-alarm-halts-chris-35039301",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Birmingham Live",
+       "avsnitt": "Birmingham City rocked by Ethan Laird blow as Chris Davies gives injury update",
+       "datum": "2026-12-07",
+       "adress": "https://www.birminghammail.co.uk/sport/football/football-news/birmingham-city-rocked-ethan-laird-35022961",
+       "typ": "lokal"
       }
      ],
      "grupper": [
       {
-       "amne": "elva",
+       "amne": "trupp",
        "punkter": [
         {
-         "t": "Supportrarna väntar sig att tränaren Davies roterar: Paik tillbaka på mittfältet bredvid Solis och Bird, Iwata som högerback, Beadle i mål och kanske Dael Fry som vänster mittback. Roberts och Osayi-Samuel får då börja på bänken.",
-         "s": "o",
+         "t": "Tränaren Chris Davies bekräftar att högerbacken Ethan Laird har skadat knät mot Charlton och blir borta i ungefär sex veckor. Han missar därmed matcherna kring jul och nyår.",
+         "s": "b",
          "podd": [
-          "Small Heath Alliance"
+          "Birmingham Live"
          ],
          "datum": [
-          "2026-12-10"
+          "2026-12-07"
          ],
-         "typ": "forum"
+         "typ": "lokal"
         }
        ]
       },
@@ -1653,7 +2443,7 @@
          "typ": "forum"
         },
         {
-         "t": "Laget skapar fortfarande gott om chanser, men slarvet i försvar och mittfält kostar. Mittfältet ses som lagets egentliga huvudvärk just nu.",
+         "t": "Supportrarna har sett laget vara fegt och passivt borta mot Stoke, Cardiff och Charlton. Mot ett skadedrabbat Cardiff lät man motståndaren komma upp i ansiktet på dem och få fart, och de kräver att laget går för segern nu.",
          "s": "o",
          "podd": [
           "Small Heath Alliance"
@@ -1678,9 +2468,14 @@
           "2026-12-10"
          ],
          "typ": "forum"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "En del supportrar längtar till januarifönstret, men andra menar att truppen redan räcker till playoff. Nyförvärv vore bra, men klubben är inte desperat.",
+         "t": "Supportrarna avfärdar bilden av Fratton Park som en svår bortaplan: Portsmouth har förlorat fyra av tio ligamatcher hemma i år, fler än Birmingham har förlorat hemma sedan april 2024.",
          "s": "o",
          "podd": [
           "Small Heath Alliance"
@@ -1689,12 +2484,18 @@
           "2026-12-10"
          ],
          "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+        },
+        {
+         "t": "Portsmouth uppges sakna 14 spelare genom skador och avstängningar sedan Josh Murphy gick sönder i senaste matchen. De tvingades också spela mittfältaren Odin Bailey som vänsterback.",
+         "s": "h",
+         "podd": [
+          "Small Heath Alliance"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "forum"
+        },
         {
          "t": "Supportrarna köper inte bilden av Fratton Park som en svår plats. De påpekar att Portsmouth förlorat fyra av tio hemmaligamatcher, och den som nöjer sig med en poäng har enligt dem för låga krav.",
          "s": "o",
@@ -1716,25 +2517,14 @@
           "2026-12-10"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna tror att matchen avgörs under de första kvarten, när Portsmouth väntas trycka på. Klarar Birmingham den utan att släppa in mål ska bollinnehavet ta över.",
-         "s": "o",
-         "podd": [
-          "Small Heath Alliance"
-         ],
-         "datum": [
-          "2026-12-10"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På forumet Small Heath Alliance är man less på ett lag som varit ”fega och passiva” borta mot Stoke, Cardiff och Charlton, och som lät Cardiff ta över matchen.",
-      "Mot ett Portsmouth där Odin Bailey fick starta som vänsterback ser många allt under tre poäng som en besvikelse.",
-      "Andra påminner om att laget inte slog Charlton, Bolton eller Watford, kallar Mousinho en bra tränare och skulle godta en mållös poäng. Om en sak är man ändå enig: den första kvarten, när hemmalaget väntas pressa, avgör."
+      "På forumet Small Heath Alliance köper man inte talet om Fratton Park som en svår bortaplan, eftersom Portsmouth har förlorat fyra av tio ligamatcher där. Nu vill man se laget gå för segern i stället för att vara lika fegt och passivt som borta mot Stoke, Cardiff och Charlton.",
+      "Bloggaren Ryan Deeney såg en ledning i paus mot Watford rinna bort och liknar försvaret vid ett ”durkslag”. Han menar också att Alex Cochrane inte räcker till mot snabba yttrar.",
+      "Alla kräver ändå inte seger. En del skulle nöja sig med en poäng och nolla bakåt mot John Mousinhos lag."
      ],
      "citat": {
       "sagt": "Vi har ingen gudagiven rätt att slå någon, särskilt inte när Pompey är ett bättre lag än de tre andra jag nämnde.",
@@ -1744,10 +2534,10 @@
       "datum": "2026-12-10"
      },
      "namn": [
-      "Odin Bailey",
-      "Mousinho"
+      "Alex Cochrane",
+      "John Mousinho"
      ],
-     "paSpel": "Chansen att visa att laget faktiskt vågar gå för segern på bortaplan."
+     "paSpel": "Chansen att visa att laget vågar vinna borta mot ett sargat motstånd."
     }
    ]
   },
@@ -1760,20 +2550,41 @@
     "Burnley"
    ],
    "avspark": "2026-12-12T15:00:00.000Z",
-   "skriven": "2026-12-12T03:08:27.754Z",
-   "rubrik": "Bara fasta situationer, och det duger, tycker supportrarna",
+   "skriven": "2026-12-12T04:15:49.776Z",
+   "rubrik": "Fasta situationer räcker, tycker man på Bramall Lane",
    "ingress": null,
-   "summering": "Sheffield United litar på fasta situationer och hoppas att fyra spelare som är tillbaka på träningen kan avlasta trötta ben. Från Burnley hörs mest att de gamla Sheffield United-spelarna går bra.",
+   "summering": "Sheffield United har Arblaster i form men trötta ben och gör mål nästan bara på fasta situationer. Burnley har blivit tätare under Celestini men har ännu inte fått ihop en hel match.",
    "delar": [
     {
      "lag": "Sheffield United",
      "kallor": [
       {
        "podd": "S24SU",
+       "avsnitt": "Pre-Match View From Burnley · Team for Burnley · Micky Adams – My life in football",
+       "datum": "2026-12-12",
+       "adress": "https://www.s24su.com/forum/threads/pre-match-view-from-burnley.108265/",
+       "typ": "forum"
+      },
+      {
+       "podd": "S24SU",
        "avsnitt": "Pre-Match View From Burnley · Team for Burnley · What went wrong?",
        "datum": "2026-12-12",
        "adress": "https://www.s24su.com/forum/threads/pre-match-view-from-burnley.108265/",
        "typ": "forum"
+      },
+      {
+       "podd": "The Shoreham Journal",
+       "avsnitt": "⚔️ The Shoreham Journal - Chris Wilder delivering on Sheffield United promise",
+       "datum": "2026-12-11",
+       "adress": "https://theshorehamjournal.substack.com/p/sheff-utd-play-offs-west-ham-millwall-review",
+       "typ": "media"
+      },
+      {
+       "podd": "Sheff United Way",
+       "avsnitt": "Sheffield United vs Burnley – Preview",
+       "datum": "2026-12-10",
+       "adress": "https://sheffunitedway.co.uk/2026/12/10/sheffield-united-vs-burnley-preview-2/",
+       "typ": "media"
       }
      ],
      "grupper": [
@@ -1781,8 +2592,24 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "En supporter uppger att Donovan, Chong, Bamford och Shackleton tränade i fredags.",
-         "s": "h",
+         "t": "Patrick Bamford, Romelle Donovan och Tahith Chong saknades borta mot Millwall i veckan. Klubben hoppas att alla tre är tillbaka i matchtruppen mot Burnley.",
+         "s": "b",
+         "podd": [
+          "Sheff United Way"
+         ],
+         "datum": [
+          "2026-12-10"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna ser att laget nästan bara gör mål på fasta situationer. Därför tycker de inte att det betyder så mycket att Burnley inte har släppt in något mål ur spel på tre matcher.",
+         "s": "o",
          "podd": [
           "S24SU"
          ],
@@ -1790,12 +2617,7 @@
           "2026-12-11"
          ],
          "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+        },
         {
          "t": "Burnley har inte släppt in något mål ur spel på tre matcher. En supporter menar att det inte spelar någon roll, eftersom Sheffield United ändå bara gör mål på fasta situationer.",
          "s": "o",
@@ -1810,8 +2632,46 @@
        ]
       },
       {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En supporter tror att laget förlorar. Burnley har blivit bättre under den nya tränaren, och Sheffield United har spelat många matcher i rad med i stort sett samma kärna av spelare.",
+         "s": "o",
+         "podd": [
+          "S24SU"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Supportrarna ser Burnley som ett mjukt och nervöst lag, raka motsatsen till det stabila lag som gick upp förra gången. De tror att Jordan Ayew kommer att dominera mittbackarna.",
+         "s": "o",
+         "podd": [
+          "S24SU"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En supporter har pratat med en säsongskortsinnehavare i Burnley. Enligt honom har den nya tränaren gjort laget bättre defensivt och Anel Ahmedhodzic spelar bra, men han tror inte på någon av målvakterna eller på Oliver Sonne som ersättare för Kyle Walker.",
+         "s": "h",
+         "podd": [
+          "S24SU"
+         ],
+         "datum": [
+          "2026-12-11"
+         ],
+         "typ": "forum"
+        },
         {
          "t": "En supporter är orolig för matchen. Burnley har blivit bättre under den nya tränaren och har fortfarande kvalitet, medan det egna laget har spelat många matcher i rad med i stort sett samma spelare.",
          "s": "o",
@@ -1833,68 +2693,116 @@
           "2026-12-11"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Många av supportrarna ser Burnley som ett mjukt och nervöst lag som har fallit ihop efter nedflyttningen och är raka motsatsen till det stenhårda lag som en gång gick upp.",
-         "s": "o",
-         "podd": [
-          "S24SU"
-         ],
-         "datum": [
-          "2026-12-11"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Enligt Burnleysupportern har den nye tränaren gjort laget bättre bakåt, och de tidigare Sheffield United-spelarna går bra.",
-         "s": "h",
-         "podd": [
-          "S24SU"
-         ],
-         "datum": [
-          "2026-12-11"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter som annars ser Burnley som splittrat medger att det gör stor skillnad att Humphreys och Cullen är tillbaka i laget.",
-         "s": "o",
-         "podd": [
-          "S24SU"
-         ],
-         "datum": [
-          "2026-12-11"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På forumet S24SU bekymrar man sig inte över att Burnley inte har släppt in något mål ur spel på tre matcher. Sheffield United gör ju ändå bara mål på fasta situationer.",
-      "Oron gäller i stället benen, eftersom samma kärna av spelare har burit laget match efter match. Därför väcker det hopp att Donovan, Chong, Bamford och Shackleton enligt en supporter tränade på fredagen.",
-      "En säsongskortsinnehavare i Burnley ska ha varnat för att Ahmedhodzic och de andra före detta Sheffield United-spelarna går bra. Han tror däremot inte på någon av lagets målvakter."
+      "På forumet S24SU bryr man sig föga om att Burnley inte har släppt in något mål ur spel på tre matcher. United gör ju ändå nästan bara mål på fasta situationer.",
+      "Laget bärs av Oliver Arblaster, som enligt The Shoreham Journal hittar formen efter knäskadan. Mot Millwall gjorde han mål och röstades fram till matchens bästa av supportrarna. Jake Staniland på Sheff United Way menar att laget har gjort säsongens bästa halvlekar de senaste veckorna.",
+      "Oron gäller benen: en supporter tror på förlust eftersom samma kärna av spelare har fått bära laget match efter match."
      ],
      "citat": {
-      "sagt": "Tur att vi inte gör några mål alls utom på fasta situationer. Vi får Stoke-spela oss till en seger i morgon.",
-      "vem": "Blademan89",
+      "sagt": "De är ett mjukt, nervöst och ryggradslöst lag, raka motsatsen till det bergfasta lag som tog dem upp förra gången.",
+      "vem": "3Cheers4Ramirez",
       "podd": "S24SU",
       "typ": "forum",
       "datum": "2026-12-11"
      },
      "namn": [
-      "Donovan",
-      "Chong",
-      "Bamford",
-      "Shackleton",
-      "Ahmedhodzic"
-     ]
+      "Oliver Arblaster",
+      "Jake Staniland"
+     ],
+     "paSpel": "Att visa att formen håller fast samma spelare har burit laget länge."
     },
     {
      "lag": "Burnley",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Burnley FC",
+       "avsnitt": "CELESTINI'S PRESS POINTS: SHEFFIELD UNITED",
+       "datum": "2026-12-12",
+       "adress": "https://www.burnleyfootballclub.com/media-article/celestinis-press-points-sheffield-united",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Tränaren Fabio Celestini sa på presskonferensen att Kyle Walker missar matchen mot Sheffield United med en skada. Klubben vet ännu inte hur många veckor han blir borta.",
+         "s": "b",
+         "podd": [
+          "Burnley FC"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Celestini sa att Hjalmar Ekdal är nära en comeback och att det inte är något allvarligt, men att det dröjer ett par dagar. Det gör honom tveksam till lördagens match.",
+         "s": "b",
+         "podd": [
+          "Burnley FC"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Dastan Satpaev har tränat med laget igen, enligt Celestini. Tränaren säger samtidigt att det dröjer till nästa vecka innan han får mer speltid.",
+         "s": "b",
+         "podd": [
+          "Burnley FC"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Celestini sa att laget har släppt in många sena mål den här säsongen. Därför var kvitteringen i slutet mot Southampton i onsdags ett lyft, och han vill ta med den energin till Bramall Lane.",
+         "s": "b",
+         "podd": [
+          "Burnley FC"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Celestini sa att laget är ojämnt inom matcherna. Ibland är första halvleken bra och den andra sämre, ibland tvärtom, och laget har ännu inte fått ihop helheten.",
+         "s": "b",
+         "podd": [
+          "Burnley FC"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Fabio Celestini vet var det har läckt: laget har släppt in många sena mål. Därför kändes kvitteringen i slutet mot Southampton i onsdags som ett lyft, och den energin vill han ta med till Bramall Lane.",
+      "På presskonferensen medger han också att laget inte har fått ihop en hel match, eftersom en bra halvlek ofta följs av en sämre.",
+      "En Burnleysupporter som Sheffield-forumet har pratat med säger att Celestini har gjort laget tätare bakåt och att flera tidigare United-spelare går bra, med Anel Ahmedhodzic i spetsen. På någon av målvakterna tror han däremot inte."
+     ],
+     "namn": [
+      "Fabio Celestini",
+      "Anel Ahmedhodzic"
+     ],
+     "paSpel": "Att visa att lyftet från kvitteringen i onsdags räcker en hel match."
     }
    ]
   },
