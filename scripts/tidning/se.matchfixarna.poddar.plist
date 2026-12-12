@@ -26,6 +26,8 @@
   <dict>
     <key>PATH</key>
     <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>ANALYSER_CLAUDE</key>
+    <string>__CLAUDE__</string>
   </dict>
   <key>StartCalendarInterval</key>
   <array>

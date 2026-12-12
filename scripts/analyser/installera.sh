@@ -11,6 +11,9 @@ LOGGAR="$HOME/Library/Logs/Matchfixarna"
 JOBB="$HOME/Library/LaunchAgents/se.matchfixarna.analyser.plist"
 MALL="$(cd "$(dirname "$0")" && pwd)/se.matchfixarna.analyser.plist"
 NODE="$(command -v node)"
+# Claude Code som jobben kör. På MacBooken är ~/.local/bin/claude för gammal, så där pekar ANALYSER_CLAUDE på
+# ett skript som väljer Claude-appens nyaste (MacBooken tog över jobben 2026-12-12, när iMacen var utloggad).
+CLAUDE="${ANALYSER_CLAUDE:-$HOME/.local/bin/claude}"
 
 mkdir -p "$STOD" "$LOGGAR" "$HOME/Library/LaunchAgents"
 if [ ! -d "$KLON/.git" ]; then
@@ -21,7 +24,7 @@ touch "$KLON/.git/info/exclude"
 grep -qx '.analyser-klon' "$KLON/.git/info/exclude" || echo '.analyser-klon' >> "$KLON/.git/info/exclude"
 touch "$KLON/.analyser-klon"
 
-sed -e "s|__NODE__|$NODE|g" -e "s|__KLON__|$KLON|g" -e "s|__HEM__|$HOME|g" "$MALL" > "$JOBB"
+sed -e "s|__NODE__|$NODE|g" -e "s|__CLAUDE__|$CLAUDE|g" -e "s|__KLON__|$KLON|g" -e "s|__HEM__|$HOME|g" "$MALL" > "$JOBB"
 plutil -lint "$JOBB" >/dev/null
 
 echo "Klonen: $KLON"

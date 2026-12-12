@@ -84,6 +84,9 @@ export function skickaLoggarna({ root, tillstand, loggmapp, now = Date.now() }) 
   try {
     const oppen = path.join(root, OPPEN);
     if (process.platform !== 'darwin' || !fs.existsSync(oppen)) return null;
+    // Datorn som har nyckeln läser loggen och skickar ingen egen: MacBooken kör jobben när iMacen är utloggad
+    // (2026-12-12) och skulle annars skriva över iMacens logg på grenen.
+    if (fs.existsSync(NYCKEL)) return null;
     const STATUS = path.join(tillstand, 'loggar-skickade.json');
     let status = {};
     try { status = JSON.parse(fs.readFileSync(STATUS, 'utf8')); } catch { /* första gången */ }
