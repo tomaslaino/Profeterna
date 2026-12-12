@@ -1,49 +1,67 @@
 {
- "omgang": "2026-12-05-st4982",
+ "omgang": "2026-12-12-st4983",
  "matcher": [
-  "401879214",
-  "401879210",
-  "401879215",
-  "401879211",
-  "401878747",
-  "401879216",
-  "401880121",
-  "401880120",
-  "401880118",
-  "401880117",
-  "401880115",
-  "401880113",
-  "401880748"
+  "401878742",
+  "401878743",
+  "401878744",
+  "401879206",
+  "401880100",
+  "401880098",
+  "401880097",
+  "401880095",
+  "401880092",
+  "401880090",
+  "401880089",
+  "401880066",
+  "401880065"
  ],
- "skriven": "2026-12-01T06:32:39.662Z",
+ "skriven": "2026-12-12T03:14:03.333Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-01T06:09:51.944Z",
- "rubrik": "Två tränare har gått i Lincoln, och Peterborough kan bli sålt",
+ "underlag": "2026-12-12T03:12:14.933Z",
+ "rubrik": "En tränare har kommit, en har gått och två Enzo möter Chelsea",
  "notiser": [
   {
-   "slag": "avflyttad",
-   "lag": "Lincoln City",
-   "namn": "Chris Cohen",
-   "text": "har lämnat Lincoln City tillsammans med Tom Shaw efter förlusten mot Charlton. Supportrarna menar att duon hade suttit kvar med samma elva som de tillfälliga tränarna ställde upp mot Wolves."
+   "slag": "valkommen",
+   "lag": "Swansea City",
+   "namn": "Alexandersson",
+   "text": "har tagit över efter Matos och fått gillande för sin ärlighet om de många skadorna. I ledarstaben är bara Leon Britton kvar, och supportrarna är mest chockade över att Kris O’Leary har lämnat."
   },
   {
    "slag": "avflyttad",
-   "lag": "Lincoln City",
-   "namn": "Tom Shaw",
-   "text": "har också fått gå efter förlusten mot Charlton. Enligt supportrarna var förlusterna mot Wrexham och Watford enda skälet till att tränarparet fick sparken."
+   "lag": "Bristol City",
+   "namn": "Skubala",
+   "text": "har lämnat Bristol City. Supportrarna menar att laget tappade spelet när han ändrade elvan varje vecka, men tror inte att någon tränare kan bygga ett framgångsrikt lag av den här truppen."
   },
   {
    "slag": "tillforordnad",
-   "lag": "Lincoln City",
-   "namn": "Shaun Pearson",
-   "text": "leder Lincoln City tillfälligt. Matchen mot Cardiff kan bli den första med en ny tränare, och klubben skulle ge besked tidigast i måndags."
+   "lag": "Bristol City",
+   "namn": "Louis Carey",
+   "text": "leder laget tillfälligt mot West Ham. Supportrarna oroar sig för att samma tränare som bar ansvaret tillsammans med Skubala fortfarande sköter träningen, så att bytet inte ändrar något."
+  },
+  {
+   "slag": "aterseende",
+   "lag": "Manchester City",
+   "namn": "Enzo Maresca",
+   "text": "möter sin gamla klubb Chelsea för första gången sedan han bytte till City. Supportrarna tar motståndet på allvar efter krossegern mot Liverpool och oroar sig för den egna formen."
+  },
+  {
+   "slag": "aterseende",
+   "lag": "Manchester City",
+   "namn": "Enzo Fernández",
+   "text": "möter också Chelsea för första gången sedan bytet. CityXtra tror att han startar före Rayan Cherki eftersom han känner sina gamla lagkamrater så väl, ett val som många ifrågasätter."
+  },
+  {
+   "slag": "sitter_lost",
+   "lag": "Ipswich Town",
+   "namn": "GON",
+   "text": "har enligt supportrarna ett hotat jobb efter en svag resultatrad. De menar att hemmaformen måste rädda kontraktet och att laget måste sluta dela ut billiga mål."
   },
   {
    "slag": "besked",
-   "lag": "Peterborough United",
-   "namn": "Peterborough United",
-   "text": "kan bli sålt, eftersom ägaren Darragh MacAnthony har lovat att sälja i februari om laget inte ligger topp tio. Supportrarna tycker inte att han ska vänta så länge."
+   "lag": "Manchester City",
+   "namn": "Manchester City",
+   "text": "väntar på överklagandet sedan ligan har publicerat de ocensurerade tribunalhandlingarna. Supportrarna känner sig belägrade och menar att många utomstående redan har dömt klubben."
   }
  ]
 }

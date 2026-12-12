@@ -1,47 +1,43 @@
 {
- "omgang": "2026-12-05-st4982",
+ "omgang": "2026-12-12-st4983",
  "matcher": [
-  "401879214",
-  "401879210",
-  "401879215",
-  "401879211",
-  "401878747",
-  "401879216",
-  "401880121",
-  "401880120",
-  "401880118",
-  "401880117",
-  "401880115",
-  "401880113",
-  "401880748"
+  "401878742",
+  "401878743",
+  "401878744",
+  "401879206",
+  "401880100",
+  "401880098",
+  "401880097",
+  "401880095",
+  "401880092",
+  "401880090",
+  "401880089",
+  "401880066",
+  "401880065"
  ],
- "skriven": "2026-12-01T06:32:07.077Z",
+ "skriven": "2026-12-12T03:13:05.003Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-01T06:09:51.944Z",
+ "underlag": "2026-12-12T03:12:14.933Z",
  "rubrik": {
-  "id": "401879210",
-  "kick": "MANCHESTER UNITED",
+  "id": "401878742",
+  "kick": "MANCHESTER CITY",
   "rad": [
    [
-    "POCHETTINO",
+    "”CITY",
     0
    ],
    [
-    "”EN BEKVÄM",
+    "KOMMER ATT",
+    0
+   ],
+   [
+    "ÖVERLEVA”",
     1
-   ],
-   [
-    "FÖRSTA",
-    0
-   ],
-   [
-    "SEGER”",
-    0
    ]
   ],
-  "under": "Coventrys egna fans om Pochettino, som har förlorat båda ligamatcherna sedan han tog över",
-  "plus": "PETADE CHERKI SURAR",
-  "plusId": "401879214"
+  "under": "Supportrarna känner sig belägrade efter att ligan släppte de ocensurerade tribunalhandlingarna.",
+  "plus": "ALEXANDERSSON SÅGAS",
+  "plusId": "401880097"
  }
 }

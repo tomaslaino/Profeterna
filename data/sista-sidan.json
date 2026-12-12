@@ -1,69 +1,74 @@
 {
- "omgang": "2026-12-05-st4982",
+ "omgang": "2026-12-12-st4983",
  "matcher": [
-  "401879214",
-  "401879210",
-  "401879215",
-  "401879211",
-  "401878747",
-  "401879216",
-  "401880121",
-  "401880120",
-  "401880118",
-  "401880117",
-  "401880115",
-  "401880113",
-  "401880748"
+  "401878742",
+  "401878743",
+  "401878744",
+  "401879206",
+  "401880100",
+  "401880098",
+  "401880097",
+  "401880095",
+  "401880092",
+  "401880090",
+  "401880089",
+  "401880066",
+  "401880065"
  ],
- "skriven": "2026-11-30T17:56:30.395Z",
+ "skriven": "2026-12-12T03:15:37.434Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "Matchen avgörs i omklädningsrummet i paus",
+  "rubrik": "Det som tränas på tisdag syns på lördag",
   "stycken": [
-   "En fotbollsmatch består av två halvlekar och en paus. De flesta tittar på halvlekarna. Jag har alltid tittat på pausen, eftersom det är där någon faktiskt bestämmer något.",
-   "Ta Queens Park Rangers. Där hittade anfallet sig självt först efter paus, och på läktaren verkar man förvånad. Jag är inte förvånad. Femton minuter med en whiteboard och en termos kaffe är det bästa träningspass som finns, och det ingår dessutom i biljettpriset.",
-   "Ipswich visar samma sak från andra hållet. Laget spelar öppet med flit och tappar orken runt timmen, nu i veckans tredje match. Den som springer mycket före paus har mindre att säga till om efter. Det är ingen otur. Det är en följd av hur man har bestämt sig för att spela.",
-   "Därför tippar jag med halvtiden i huvudet. Kupongen frågar efter slutresultatet, men det bestäms vid femtiden svensk tid, i ett rum utan publik. Jag har föreslagit för Svenska Spel att de inför en ruta för halvtidstalet. De har inte svarat ännu, och det tar jag som att de funderar.",
-   "Själv var jag aldrig bättre än i paus. Jag har förlorat en hel del matcher, men aldrig en halvtidsgenomgång."
+   "Allt som händer en lördag har bestämts tidigare i veckan, på en träningsplan där det bara finns en tränare, tjugo spelare och en materialare som samlar ihop bollarna. Publiken kommer bara för att se hur det blev.",
+   "I Sheffield United har man enligt matchbladet bestämt sig för fasta situationer, och supportrarna tycker att det duger. Det är ett sunt beslut. En hörna är det enda i fotbollen som man kan öva in exakt likadant fyrtio gånger på en tisdag. Den som har gjort det vet på lördagen var han ska stå, och han behöver inte fråga någon.",
+   "Orsak och verkan fungerar åt båda hållen. I Swansea har Alexandersson enligt supportrarna pillat på kantspelet som fungerade, och nu står högerkanten öppen. Man flyttar en spelare en meter på tisdagen och ser hålet på lördagen, strax efter fyra svensk tid.",
+   "Själv har jag tippat på samma sätt i trettio år. Jag läser vad lagen har gjort under veckan och sätter mina tecken efter det. Min fru säger att mina resultat inte skiljer sig nämnvärt från hennes, och hon väljer efter tröjfärgerna. Det beror på att hennes lag också har tränat.",
+   "Läs därför matchbladen före lunch. Där står det som hände i tisdags, och mer än så behöver ingen veta."
   ]
  },
  "sidan": [
   {
-   "lag": "Brentford",
-   "text": "Brentford har lämnat Griffin Park, men puben The Griffin står kvar på Brook Road South. Den byggdes på 1890-talet och är en av krogarna i hörnen runt den gamla arenan som finns kvar. Puben syns också i huliganfilmen Green Street.",
+   "lag": "Portsmouth",
+   "text": "Portsmouthsången Pompey Chimes föddes kring Royal Artillery, ett lag som spelade inom hörhåll från stadshusets klocktorn. Supportrarna sjöng efter klockslagen och kallade sången The Town Hall Chimes. När laget uteslöts ur Southern League 1899 tog de med sig både sången och smeknamnet Pompey till Fratton Park.",
    "kalla": {
-    "source": "CAMRA",
-    "title": "griffin brentford 121709",
-    "url": "https://camra.org.uk/pubs/griffin-brentford-121709",
+    "source": "Wikipedia",
+    "title": "History of Portsmouth F.C.",
+    "url": "https://en.wikipedia.org/wiki/History_of_Portsmouth_F.C.",
     "publishedAt": null
    }
   },
   {
-   "lag": "Lincoln City",
-   "text": "Lincoln City kallas the Imps efter en liten stenfigur, en imp, i Änglakören i stadens katedral, en figur som är omspunnen av myter och legender. I augusti förra året fick katedralens besökscentrum en röd skylt om sambandet. Den hade tagits fram av klubbens stiftelse Red Imps Community Trust.",
+   "lag": "Notts County",
+   "text": "När Juventus ville ha nya tröjor ordnade spetshandlaren Tom Gordon Savage från Nottingham svartvita ränder, som hemstadens Notts County hade. Årtalet brukar anges till 1903, men en sporttidning från Milano visar Juventus i de nya färgerna redan den 9 december 1901.",
    "kalla": {
-    "source": "Lincoln City FC",
-    "title": "Cathedral plaque to mark Imp history",
-    "url": "https://www.weareimps.com/news/cathedral-plaque-mark-imp-history",
+    "source": "LeftLion",
+    "title": "Tom Gordon Savage, the Nottingham Man Responsible for Juventus' Iconic Stripes",
+    "url": "https://leftlion.co.uk/features/2021/09/tom-gordon-savage-notts-county-juventus/",
     "publishedAt": null
    }
   }
  ],
  "kaseri": {
-  "av": "Lennart Sjöberg",
-  "om": "pensionerad lantbrukare, Mjölby",
-  "rubrik": "Pappa, snön och Stoke i svartvitt",
+  "av": "Agneta Forsell",
+  "om": "blomsterhandlare, Västervik",
+  "rubrik": "Bokstaven h i Fulham bör få vila i fred",
   "stycken": [
-   "Det var en lördag i början av sjuttiotalet, strax före jul, och snön låg så djup över gården att pappa gav upp skottningen före lunch. I stället ställde han teven på symaskinsbordet, där bilden blev bäst om ingen rörde sig, och slog på Tipsextra.",
-   "Han höll på Stoke City. Skälet var att Gordon Banks stod i deras mål och att en karl som kunde fånga sådana bollar knappast hade fel om något annat heller. Mamma tyckte att det var ett tunt underlag för ett livslångt engagemang, men hon satt kvar i soffan till slutsignalen.",
-   "Hur matchen slutade minns jag inte. Jag minns bara att pappa efteråt gick ut och skottade hela gården en gång till, mycket noggrant och utan att säga något, och att det var så vi fick veta.",
-   "Nu ser jag Stoke i telefonen, och bilden är mycket bättre. Jag sitter ändå helst stilla."
+   "Jag vill härmed, med all respekt för de många som genom åren har haft glädje av Stryktipset, framföra mitt bestämda missnöje med det sätt på vilket londonklubben Fulham uttalas i mitt hem varje lördag.",
+   "Min make och hans bror, som har tippat tillsammans i sjutton år, säger konsekvent Full-hamm, med ett tydligt h och ett m som de gärna dröjer vid, trots att jag vid upprepade tillfällen har påpekat att klubben enligt all tillgänglig sakkunskap heter något närmare Fullum.",
+   "För fyra år sedan skrev jag uttalet på en lapp som jag satte upp på kylskåpet, men lappen har sedan dess använts till att anteckna garderingar, och veckan därpå sade min svåger Saut-hamton med samma frimodighet.",
+   "Jag vädjar därför till redaktionen att i fortsättningen ange uttalet inom parentes efter varje engelskt lagnamn, och till alla som tippar att åtminstone inte höja rösten när de säger fel."
   ],
-  "form": "minne"
+  "form": "insandare"
  },
  "kasorer": [
+  {
+   "av": "Agneta Forsell",
+   "om": "blomsterhandlare, Västervik",
+   "form": "insandare"
+  },
   {
    "av": "Lennart Sjöberg",
    "om": "pensionerad lantbrukare, Mjölby",
