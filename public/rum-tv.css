@@ -292,6 +292,8 @@
 .tv-glas .r { --c: #ff4034; color: var(--c); }
 .tv-glas .m { --c: #ff4ef2; color: var(--c); }
 .tv-glas .bb { background: #1428e0; }
+/* era tecken på 377: det som gäller just nu i negativ, i sin färg med svart text */
+.tv-glas .inv { background: var(--c); color: #050505; text-shadow: none; }
 .tv-glas .band { position: relative; }
 .tv-glas .mos { position: absolute; left: 0; top: 0; width: 288px; height: 43.2px; fill: #fff23c; filter: drop-shadow(0 0 1.5px rgba(255, 242, 60, 0.6)); pointer-events: none; }
 .tv-glas .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

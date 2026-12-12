@@ -9883,6 +9883,42 @@ export async function figurer(canvas, opt = {}) {
       // (borta på de två sidorna: de har aldrig samma hållning samtidigt)
       LP[key] = { tal: v.tal, ink: v.ink, ner, p0: forsta && !ner ? 1 : 0, at: t, ut: null, i: o.arms.indexOf(A), meny, forst: Math.floor(KORS_FRO) + (plats === 2 ? 2 : 0) };
     }
+    bordLapp(x && x.gang);
+  }
+  // Gängets kupong (x.gang i lappar): en bordsskylt av samma kartong, vikt som ett tält och ställd
+  // längst fram mitt på bordet, vänd mot kameran, med gängets rätt i kupongens bläck. Två ritanrop.
+  const BL = { x: 8, z: 76, skala: 0.56, luta: 13 * DEG };
+  let bordL = null;
+  function bordLapp(v) {
+    const k = v ? `${v.tal}|${v.ink}` : null;
+    if ((bordL ? bordL.userData.k : null) === k) return;
+    if (bordL) {
+      root.remove(bordL);
+      bordL.traverse((m) => { if (m.material) m.material.dispose(); });
+      bordL = null;
+    }
+    if (!v) return;
+    const mask = lappMaskBild();
+    if (!lappBak) lappBak = canvasTex(128, 160, (g, w, h) => kartong(g, w, h, '#b79b70', 'rgba(70,48,20,.18)'));
+    const bild = lappBild(v.tal, v.ink);
+    const g = new THREE.Group();
+    g.position.set(BORD.x + BL.x, SILL + BORD.y + 0.2, BORD.z + BL.z);
+    g.rotation.y = Math.atan2(cam.position.x - g.position.x, cam.position.z - g.position.z);
+    g.scale.setScalar(BL.skala);
+    // (i gruppens mått: skylten är LAPP_H hög innan den skalas)
+    const fram = new THREE.Mesh(lappGeo, new THREE.MeshStandardMaterial({ map: bild, alphaMap: mask, transparent: true, alphaTest: 0.04, roughness: 0.88, metalness: 0, envMapIntensity: 0.3, emissive: '#ffffff', emissiveMap: bild, emissiveIntensity: 0.14 }));
+    fram.position.set(0, (LAPP_H / 2) * Math.cos(BL.luta), -(LAPP_H / 2) * Math.sin(BL.luta));
+    fram.rotation.x = -BL.luta;
+    const bak = new THREE.Mesh(lappGeo, new THREE.MeshStandardMaterial({ map: lappBak, alphaMap: mask, transparent: true, alphaTest: 0.04, roughness: 0.92, metalness: 0, envMapIntensity: 0.2, side: THREE.DoubleSide }));
+    bak.position.set(0, (LAPP_H / 2) * Math.cos(BL.luta), -(3 * LAPP_H / 2) * Math.sin(BL.luta));
+    bak.rotation.x = BL.luta;
+    for (const m of [fram, bak]) {
+      m.castShadow = m.receiveShadow = true;
+      g.add(m);
+    }
+    g.userData.k = k;
+    root.add(g);
+    bordL = g;
   }
   // Vem lägger ner sin skylt eller tar upp den. Den som sover rör den inte, och ett klick på hen ska
   // inte ändra något i smyg. → om det blev så.

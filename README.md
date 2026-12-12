@@ -8825,6 +8825,13 @@ föremålet (`data-to`). Filerna hämtas när sidan visas första gången.
   avsparken eller ställningen (som på 331) och tecknet längst ut: grönt medan matchen pågår
   (det som gäller i ordinarie tid just nu), gult när den är slut. Raderna leder till
   matchernas sidor. Mellan omgångarna står de närmaste matcherna där, utan nummer.
+  **Era tecken i spalter (2026-12-12, användarens val A av fyra skisser):** när omgången har börjat och du ser
+  de andras tips står i stället lagen och läget, och sedan en spalt var för DL, DT och DJ och en för gängets kupong
+  (*Gäng*, det som står på pulten: `Samtal.pult.gang().val`). Tecknet som gäller just nu står i negativ – grönt
+  medan matchen pågår, gult när den är slut – så att det syns också utan färg (`tipsPage` i rum-tv.js, `tvTips`
+  i rum.js). Lagen får 16 tecken, 15 när läget är *1-0 paus* eller *1-1 90+3*, och kortas med `par` (Bristol C →
+  Bristol, Sheffield U → Sheff U, annars Newcast.). Hur många rätt var och en har står inte här: det håller gänget
+  upp på sina skyltar (se [Tobaksaffären](#tobaksaffären), skyltarna).
 - **381–384 Skyttar:** skytteligorna ur `data/players/<division>.json` – de 19 med flest
   ligamål, delad placering med numret bara på den första.
 
@@ -11722,7 +11729,11 @@ rum-hasse-svar.js. Inte provat i Safari eller i en riktig telefon.
 
 Ett klick på
 Helgarderat på pulten öppnar tidningen, som då handlar om omgången (se [Tidningen](#tidningen)). Gänget håller upp skyltar med sina rätt (`lappar` i rum-3d.js), medan resten av figuren lever som
-vanligt. Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
+vanligt. Sedan 2026-12-12 (användarens val D av fyra skisser) håller de upp dem redan medan matcherna pågår, från den första
+ställningen, med hur många rätt var och en har just nu: slutspelade matcher och det som gäller i ordinarie tid i dem som
+pågår (`nu` i `lappar` i rum-block.js). Siffran byts när ett mål ändrar den, och målen tar de emot med skylten i handen.
+Gängets kupong har en egen skylt, vikt som ett tält och ställd längst fram mitt på bordet i kupongens bläck (`bordLapp` i
+rum-3d.js, `gang` ur `Samtal.pult.gang().val`, två ritanrop). Den står så länge de andra gör det. Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
 (`lappar` i rum-block.js läser då den förra omgången, `forra` i GET /samtal), men inte sedan den har börjat. Så länge
 lägger ett klick på någon i gänget ner hens skylt på bordet, och ett klick till på hen eller skylten tar upp den igen
 (`lappKlick` i rum.js, `lappVand` och `PLATSER[].skylt` i rum-3d.js). Klicket gör inget annat: inget tecken, och man

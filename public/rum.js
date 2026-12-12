@@ -2095,7 +2095,22 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function tvFyll() {
     if (!R.tv) return;
     const rd = round();
-    R.tv.fill(rd ? roundRows(rd, Date.now()) : [], { spel: rd && rd.spel ? rd.ids : null, next: Boolean(rd && rd.next) });
+    R.tv.fill(rd ? roundRows(rd, Date.now()) : [], { spel: rd && rd.spel ? rd.ids : null, next: Boolean(rd && rd.next), tips: tvTips(rd, Date.now()) });
+  }
+  // Era tecken på tv:ns 377 (RumTv, tipsPage): var och ens och gängets kupong (det som står på pulten),
+  // när omgången har börjat och du ser de andras tips. → { vem: [{ id, tecken }], gang: { matchens id:
+  // tecken } eller null }, eller null.
+  function tvTips(rd, t) {
+    const sam = window.Samtal && Samtal.pult;
+    const st = sam ? sam.state() : null;
+    if (!rd || rd.next || !st || !st.gang || st.s.id !== rd.id) return null;
+    const s = st.s;
+    if (!(Math.min(...s.matcher.map((x) => Date.parse(x.avspark))) <= t)) return null;
+    const vem = s.gang.filter((g) => st.se.includes(g.id) && s.tips && s.tips[g.id] && s.tips[g.id].tecken)
+      .map((g) => ({ id: g.id, tecken: s.tips[g.id].tecken }));
+    if (!vem.length) return null;
+    const g = sam.gang ? sam.gang() : null;
+    return { vem, gang: g && g.val ? g.val : null };
   }
   function tvKoll() {
     if (R.tvKoll) return;
@@ -2810,7 +2825,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     };
     // tv:n: Stryktipsets ordning (spel) om omgången är Stryktipset, och next
     // mellan omgångarna, när raderna bara är de närmaste matcherna
-    if (R.tv) R.tv.fill(rows, { spel: rd && rd.spel ? rd.ids : null, next: Boolean(rd && rd.next) });
+    if (R.tv) R.tv.fill(rows, { spel: rd && rd.spel ? rd.ids : null, next: Boolean(rd && rd.next), tips: tvTips(rd, t) });
     if (R.reg) R.reg.fill(rows.map((x) => x.m), (state.all && state.all.matches) || []);
     // videon: förra omgången och nästa ur rd och kupongerna som har spelats
     if (R.video) R.video.fill((state.all && state.all.matches) || [], { rd, old: [...(R.old || []), ...(typeof allCoupons === 'function' ? allCoupons() : [])] });
@@ -4158,8 +4173,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (R.video && R.video.datorn) R.video.datorn(R.summa ? R.summa.dator.ok : null);
     lappa();
   }
-  // Lapparna finns till måndagen efter omgången kl. 16 (RumBlock.lappar). Den man har lagt ner ligger
-  // på bordet, på den här enheten för den omgången.
+  // Lapparna finns från den första ställningen – medan matcherna pågår med rätt just nu – till måndagen
+  // efter omgången kl. 16 (RumBlock.lappar). Den man har lagt ner ligger på bordet, på den här enheten för
+  // den omgången. Gängets kupong har en egen skylt som står mitt på bordet (gang, rum-3d.js).
   const LAGDA_LAPPAR = 'profeterna.rum.lappar';
   function lagdaLappar(id) {
     if (!R.lagda || R.lagda.id !== id) {
@@ -4179,9 +4195,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // (den förra omgångens står kvar också när nästa ligger på pulten, men inte sedan den har börjat)
     const t = Date.now();
     const borjat = st && Math.min(...st.s.matcher.map((x) => Date.parse(x.avspark))) <= t;
-    const o = window.RumBlock && RumBlock.lappar && sam && sam.forra ? RumBlock.lappar(borjat ? [st.s] : [st && st.s, sam.forra()], t) : null;
+    const g = st && st.gang && sam.gang ? sam.gang() : null;
+    const o = window.RumBlock && RumBlock.lappar && sam && sam.forra ? RumBlock.lappar(borjat ? [st.s] : [st && st.s, sam.forra()], t, g ? { id: st.s.id, val: g.val } : null) : null;
     R.lappar = o;
     const vem = o ? Object.fromEntries(Object.entries(o.vem).map(([k, v]) => [k, { ...v, ner: lagdaLappar(o.id).includes(k) }])) : null;
+    if (vem && o.gang) vem.gang = o.gang;
     const nyckel = (R.lappNyckel = JSON.stringify(vem));
     const klar = () => { if (R.lappNyckel === nyckel && R.fig) R.fig.lappar(vem, calm() ? now() - 10 : now()); };
     // (Caveat måste vara inläst innan siffrorna ritas på lapparna)

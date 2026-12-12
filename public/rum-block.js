@@ -212,25 +212,33 @@
     return NaN;
   }
 
-  // Vad gänget håller upp: när en omgång är spelad står allas rätt kvar till måndagen efter kl. 16,
-  // då nästa kupong kommer (autoRound i worker/samtal.mjs), också om någon har valt matcher till en
-  // ny omgång för hand före det.
+  // Vad gänget håller upp: medan matcherna pågår hur många rätt var och en har just nu (det som
+  // gäller i ordinarie tid i matcherna som pågår, och de som är slut), från den första ställningen,
+  // och när omgången är spelad allas rätt till måndagen efter kl. 16, då nästa kupong kommer
+  // (autoRound i worker/samtal.mjs), också om någon har valt matcher till en ny omgång för hand före det.
   // omgangar: de att välja bland, den senaste först. Dolda resultat ger inget (tpScore).
-  // → { id: omgången, slut: när tiden är ute, vem: { dl: { tal, ink }, … } }, eller null.
-  function lappar(omgangar, now = Date.now()) {
+  // kupong: gängets kupong ({ id: omgången, val: { matchens id: tecken } }) – den står på bordet.
+  // → { id: omgången, slut: när tiden är ute, nu: matcherna pågår, vem: { dl: { tal, ink }, … },
+  //   gang: { tal, ink } eller null }, eller null.
+  function lappar(omgangar, now = Date.now(), kupong = null) {
     if (typeof tpScore !== 'function') return null;
     for (const round of omgangar) {
       if (!round || !round.matcher || !round.matcher.length) continue;
       const slut = mandagEfter(Math.max(...round.matcher.map((x) => Date.parse(x.avspark))));
       if (!(now < slut)) continue;
       const score = tpScore(round, now);
-      if (!score.done) continue;
+      const nu = !score.done && score.status.some((r) => r.res != null);
+      if (!score.done && !nu) continue;
+      // (rätt just nu: hit är satt för slutspelade matcher och för dem som pågår i ordinarie tid)
+      const ratt = (rows) => rows.filter((r) => r && r.hit).length;
       const vem = {};
       for (const p of score.people) {
         if (p.none || p.id === HASSE) continue;
-        vem[p.id.toLowerCase()] = { tal: p.ok || 0, ink: INK[Math.max(0, (round.gang || []).findIndex((g) => g.id === p.id))] };
+        vem[p.id.toLowerCase()] = { tal: ratt(p.rows), ink: INK[Math.max(0, (round.gang || []).findIndex((g) => g.id === p.id))] };
       }
-      if (Object.keys(vem).length) return { id: round.id, slut, vem };
+      const val = kupong && kupong.id === round.id && kupong.val && typeof tpRows === 'function' ? kupong.val : null;
+      const gang = val && round.matcher.some((x) => val[x.id]) ? { tal: ratt(tpRows(round, val, now)), ink: KUPONG.ink } : null;
+      if (Object.keys(vem).length) return { id: round.id, slut, nu, vem, gang };
     }
     return null;
   }

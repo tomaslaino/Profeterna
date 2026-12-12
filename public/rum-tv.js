@@ -237,6 +237,34 @@ window.RumTv = (() => {
     const s = `${T.short(m.home)}-${T.short(m.away)}`;
     return s.length <= n ? s : `${T.kort(m.home)}-${T.kort(m.away)}`;
   }
+  // Som teams, men på högst n tecken: ett namn i flera ord utan det sista
+  // (Bristol C → Bristol) eller med det första kortat (Sheffield U → Sheff U),
+  // annars kortas det längre namnet med en punkt (Newcast.).
+  function par(T, m, n) {
+    const s = teams(T, m, n);
+    if (s.length <= n) return s;
+    const varianter = (namn) => {
+      const k = T.kort(namn);
+      const w = k.split(' ');
+      return w.length < 2 ? [k] : [k, w.slice(0, -1).join(' '), `${w[0].slice(0, 5)} ${w.slice(1).join(' ')}`].filter((x) => x.length >= 4);
+    };
+    const H = varianter(m.home);
+    const A = varianter(m.away);
+    const bud = [];
+    H.forEach((h, i) => A.forEach((a, j) => { if (h.length + a.length + 1 <= n) bud.push({ s: `${h}-${a}`, k: i + j }); }));
+    bud.sort((x, y) => x.k - y.k || y.s.length - x.s.length);
+    if (bud.length) return bud[0].s;
+    let h = H[0];
+    let a = A[0];
+    const H0 = h;
+    const A0 = a;
+    while (h.length + a.length + 1 > n) {
+      if (h.length >= a.length) h = h.slice(0, -1);
+      else a = a.slice(0, -1);
+    }
+    const punkt = (x, x0) => (x === x0 ? x : `${x.slice(0, -1).trim()}.`);
+    return `${punkt(h, H0)}-${punkt(a, A0)}`;
+  }
   // Ett lag på högst n tecken: det korta namnet, fällbladstavlans eller första ordet.
   const team = (T, name, n) => [T.short(name), T.kort(name), String(name).split(' ')[0]].find((x) => x.length <= n) || String(name).slice(0, n);
 
@@ -286,8 +314,11 @@ window.RumTv = (() => {
   // ordning om omgången är Stryktipset (spel), annars i avsparksordning –
   // avsparken eller ställningen och tecknet, grönt medan matchen pågår och
   // gult när den är slut. Mellan omgångarna de närmaste matcherna, utan nummer.
+  // När omgången har börjat och ni ser varandras tips (tips) står i stället
+  // era tecken i en spalt var (tipsPage).
   function livePage(T, sub) {
-    const { spel, next } = T.live;
+    const { spel, next, tips } = T.live;
+    if (tips && !next) return tipsPage(T, sub);
     const at = new Map((spel || []).map((id, i) => [String(id), i]));
     const ix = (x) => (at.has(x.id) ? at.get(x.id) : at.size);
     const all = spel ? T.rows.slice().sort((a, b) => ix(a) - ix(b)) : T.rows;
@@ -304,6 +335,48 @@ window.RumTv = (() => {
         html: line(rpad(next ? '' : all.indexOf(x) + 1, 3), ' ', pad(teams(T, x.m, 22), 22), ' ', [pad(st, 10), fg], ' ', sign) });
     });
     if (!all.length) rows.push(line(' Inga matcher just nu.'));
+    return band('STRYKTIPSET', subs > 1 ? `${sub + 1}/${subs}` : '') + body(rows) + fast();
+  }
+
+  // Era tecken: lagen och läget, sedan en spalt för var och en i gänget och
+  // gängets kupong (tips: { vem: [{ id, tecken }], gang }). Tecknet som gäller
+  // just nu står i negativ – grönt medan matchen pågår, gult när den är slut –
+  // så att det syns utan färg. Hur många rätt var och en har håller gänget
+  // upp på sina skyltar (rum-3d.js), så den siffran står inte här.
+  function tipsPage(T, sub) {
+    const { spel, tips } = T.live;
+    const at = new Map((spel || []).map((id, i) => [String(id), i]));
+    const ix = (x) => (at.has(x.id) ? at.get(x.id) : at.size);
+    const all = spel ? T.rows.slice().sort((a, b) => ix(a) - ix(b)) : T.rows;
+    const subs = Math.max(1, Math.ceil(all.length / LPER));
+    const first = all.length ? new Date(Math.min(...all.map((x) => Date.parse(x.m.kickoff)))) : null;
+    const kol = tips.vem.map((v) => ({ namn: v.id, tecken: v.tecken || {} }));
+    if (tips.gang && Object.keys(tips.gang).length) kol.push({ namn: 'Gäng', tecken: tips.gang });
+    const cols = kol.slice(0, 4);
+    const dag = first ? T.wd(first) : '';
+    const rows = [null, { dh: true, html: line(' ', ['Matcher live', 'y']) },
+      first ? line(' Spelstopp ', [`${T.wd(first)} ${T.hm(first)}`, 'c']) : null,
+      line(' '.repeat(24), ...cols.map((c) => (c.namn.length > 3 ? c.namn : ` ${c.namn.padEnd(3)}`)))];
+    all.slice(sub * LPER, sub * LPER + LPER).forEach((x) => {
+      const i = T.rows.indexOf(x);
+      const g = x.g;
+      const k = new Date(x.m.kickoff);
+      let st;
+      if (g.state === 'live') {
+        const c = g.clock === 'HT' ? 'paus' : String(g.clock || '').replace(/^(\d+)'\+(\d+)'?$/, '$1+$2');
+        st = [`${g.score.home}-${g.score.away} ${c}`.trim(), 'g'];
+      } else st = status(g) || [T.wd(k) === dag ? T.hm(k) : T.wd(k), 'c'];
+      const nu = done(g) && g.res != null ? '1X2'[g.res] : null;
+      const celler = cols.flatMap((c) => {
+        const t = String(c.tecken[x.id] || '');
+        const ratt = Boolean(nu && t.includes(nu));
+        return [' ', [pad(t, 3), ratt ? (g.state === 'live' ? 'g inv' : 'y inv') : 'w']];
+      });
+      // (laget får 16 tecken, 15 när läget är längre: 1-0 paus, 1-1 90+3)
+      const n = 23 - Math.max(7, st[0].length);
+      rows.push({ sida: i < MAXM ? FIRST + 1 + i : null,
+        html: line(pad(par(T, x.m, n), n), ' ', [pad(st[0], 23 - n), st[1]], ...celler) });
+    });
     return band('STRYKTIPSET', subs > 1 ? `${sub + 1}/${subs}` : '') + body(rows) + fast();
   }
 
@@ -841,9 +914,9 @@ window.RumTv = (() => {
     });
 
     return {
-      fill(rows, { spel = null, next = false } = {}) {
+      fill(rows, { spel = null, next = false, tips = null } = {}) {
         T.rows = rows;
-        T.live = { spel, next };
+        T.live = { spel, next, tips };
         if (!exists(T.nr)) {
           T.nr = FIRST;
           T.sub = 0;
