@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-14T21:03:42.911Z",
+ "uppdaterad": "2026-12-14T21:21:05.109Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2022,14 +2022,21 @@
     "Wolverhampton Wanderers"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:02:55.224Z",
-   "rubrik": "Norwich kommer tillbaka – men buar på sina egna",
+   "skriven": "2026-12-14T21:08:49.174Z",
+   "rubrik": "Norwich vänder underlägen och buar på sina egna",
    "ingress": null,
-   "summering": "Norwich lever på Kvistgaardens slit och förmågan att resa sig i underläge, men en nervös backlinje och buropen mot Córdoba skvallrar om ett skört självförtroende bakåt.",
+   "summering": "Norwich kommer tillbaka från underlägen men buar på sina egna, i en stad som sörjer med tränaren. Wolves hoppas att lördagsrytmen och Mané bär, medan tålamodet med Sá är slut.",
    "delar": [
     {
      "lag": "Norwich City",
      "kallor": [
+      {
+       "podd": "The TNC Podcast | A Norwich City Podcast",
+       "avsnitt": "Iwan Roberts on his legendary time at Norwich City and the current side",
+       "datum": "2026-12-14",
+       "adress": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/Iwan-Roberts-on-his-legendary-time-at-Norwich-City-and-the-current-side-e3u7j3s",
+       "typ": "podd"
+      },
       {
        "podd": "Norwich Talk",
        "avsnitt": "Norwich City vs Lincoln City (Away) Sunday 13th December. · Norwich City vs Blackburn Rovers (Away) Tuesday 8th December. · 1p5wich",
@@ -2049,6 +2056,17 @@
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Tio matcher utan förlust, varav fem oavgjorda, visar enligt supportrarna ett lag med motståndskraft som kan vända underlägen men saknar jämnhet. Tabellen säger lite, eftersom en enda match flyttar laget mellan åttonde och femtonde plats.",
+         "s": "o",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna ser ett lag som gång på gång kommer tillbaka när det ligger under men inte kan hålla en ledning.",
          "s": "o",
@@ -2081,17 +2099,6 @@
           "2026-12-14"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna förstår inte varför Jovon Makama får så lite speltid. En del tror att tränarstaben inte litar på honom, andra tycker att han inte är samma spelare som före skadan.",
-         "s": "o",
-         "podd": [
-          "Norwich Talk"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -2108,25 +2115,200 @@
           "2026-12-14"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "Tränaren Philippes sjukdom har lagt en sorg över hela staden. Värdarna säger att han har fört klubben framåt och fått både klubben och staden att sluta upp kring laget.",
+         "s": "h",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Inför säsongen tippades laget som tvåa. Skälen var att målen redan fanns i anfallet, att försvaret hade blivit ligans sjätte bästa och att truppen inte behövde många förändringar.",
+         "s": "o",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Norwichsupportrarna sjunger fortfarande att de bara hatar Wolves och Ipswich. Det går tillbaka på Kevin Muscats tackling som slog sönder Craig Bellamys knä.",
+         "s": "h",
+         "podd": [
+          "The TNC Podcast | A Norwich City Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "I Lincoln buade en hel del av de egna supportrarna på José Córdoba varje gång han rörde bollen efter ett tidigt misstag, berättar en supporter som var på plats för Vital Norwich.",
-      "Han såg självförtroendet rinna ur försvararen, och hela backlinjen verkade ”tvivla på varje beslut”.",
-      "På Norwich Talk beskriver man ett lag som gång på gång kommer tillbaka i underläge men aldrig kan hålla en ledning. Den som bär laget är Mathias Kvistgaarden. Han jagar och springer hela matchen och stod i Lincoln för både mål och en smart målgivning."
+      "Många Norwichsupportrar i Lincoln buade på José Córdoba varje gång han rörde bollen efter ett tidigt misstag, berättar en av dem på Vital Norwich. Han såg självförtroendet rinna ur försvararen, som blev allt sämre.",
+      "På Norwich Talk ser man ett lag som gång på gång kommer tillbaka från underläge men inte kan hålla en ledning. I The TNC Podcast kallar man det motståndskraft, men också ojämnhet.",
+      "Där talar man också om ”en sorts sorg över stan” kring tränaren Philippes sjukdom. Han beskrivs som mannen som har fått både klubb och stad att sluta upp kring laget."
      ],
+     "citat": {
+      "sagt": "hur nervöst vårt försvar ser ut. De verkar tvivla på varje beslut de fattar.",
+      "vem": "Caged Canary",
+      "podd": "Vital Norwich",
+      "typ": "forum",
+      "datum": "2026-12-14"
+     },
      "namn": [
       "José Córdoba",
-      "Mathias Kvistgaarden"
-     ]
+      "Philippe"
+     ],
+     "paSpel": "Wolves är ett av de två lag som supportrarna sjunger att de bara hatar."
     },
     {
      "lag": "Wolverhampton Wanderers",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Wolves Fancast",
+       "avsnitt": "Lack of Squad Depth Rears Head - Wolves 1 Millwall 1 Review Show",
+       "datum": "2026-12-13",
+       "adress": "https://podcasts.apple.com/gb/podcast/wolves-fancast/id392004249?uo=4",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Värdarna förstår inte varför Mateus Mané flyttades till vänsterkanten för att Rodrigo Gomes skulle få spela till höger. Mané har varit lysande till höger i fyra–fem matcher, och de ser bytet som ändringar för ändringarnas skull.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kieran Trippier såg trött ut och slarvade med enkla passningar mot Millwall. Värdarna väntar sig att den vanliga Trippier är tillbaka nu när det bara är lördagsmatcher, och de tror att det är därför Jackson Tchatchoua har fått spela sista matchen i tunga veckor.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna har sett ett mönster: med en match i veckan spelar Wolves bra, men under veckor med tre matcher blir det nästan alltid en kryssmatch. Med Jordan James skadad och Bellegarde sjuk är avståndet ner till nästa alternativ stort.",
+         "s": "h",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ladislav Krejcí har gått från att vara på väg bort till att vara en av seriens bästa mittbackar: lugn, bra i luften och bra med bollen. Hos supportrarna finns ändå tvivlet kvar på hans inställning efter förra säsongen.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Rafiki Said och Rodrigo Gomes beskrivs som varandras motsatser. Said håller bollen även när han spelar dåligt, men supportrarna litar inte på honom framför mål. Gomes kommer till lägena i straffområdet men tappar bollen så fort han får den.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är inte överens om Marshall Munetsi. En säger att fansen har vänt sig mot honom och buar när han byts in. En annan menar att han tog tillbaka kontrollen över mittfältet när matchen blev rörig, och vill ha honom som inhoppare men inte som startspelare.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna har Wolves hela säsongen burits av en spelare i taget: först Fernando López, sedan Adam Armstrong och nu Mateus Mané. Mané lossnade när han slutade försöka för mycket och fick ett mål eller en assist.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Missnöjet med målvakten José Sá är stort. Han beskrivs som slö och ointresserad, en som släpper bollen och sedan klagar på domaren. En av värdarna vill ersätta honom i januari, även om han har varit bättre med bollen i år.",
+         "s": "o",
+         "podd": [
+          "Wolves Fancast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I Wolves Fancast har man sett ett mönster: när det är lördag till lördag spelar laget riktigt bra, men veckorna med tre matcher ger nästan alltid ett kryss.",
+      "Säsongen har burits av en spelare i taget, och nu är det Mateus Mané, som lossnade när han slutade försöka för mycket. Därför begriper värdarna inte varför han flyttades ut till vänster för att Rodrigo Gomes skulle få spela till höger. De kallar det ändringar för ändringarnas skull.",
+      "Med målvakten José Sá är tålamodet slut: ”Han ser bara lat ut”, och en av värdarna vill ersätta honom i januari."
+     ],
+     "citat": {
+      "sagt": "Jag tror att vi inte kommer att göra ett skit. Jag litar inte på att ledningen spenderar några pengar alls.",
+      "vem": null,
+      "podd": "Wolves Fancast",
+      "typ": "podd",
+      "datum": "2026-12-13"
+     },
+     "namn": [
+      "Mateus Mané",
+      "Rodrigo Gomes",
+      "José Sá"
+     ],
+     "paSpel": "Lördag till lördag igen, och därmed ett prov på supportrarnas teori."
     }
    ]
   },
@@ -2139,14 +2321,21 @@
     "Blackburn Rovers"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:03:24.273Z",
-   "rubrik": "Saints har slutat springa, och ingen vet varför",
+   "skriven": "2026-12-14T21:18:06.719Z",
+   "rubrik": "Har Eckert krånglat till det? ”Nej.” Och ”nej” igen.",
    "ingress": null,
-   "summering": "Southampton har tappat löpviljan och lämnar Peretz ensam bakom ett tunt mittfält. Blackburn har förlorat både sympativågen och skärpan framför mål, och supportrarna väntar sig det värsta.",
+   "summering": "Southampton har enligt de egna supportrarna slutat springa, och tränaren ser inget problem. Blackburn har tappat både sympatieffekten och skärpan framför mål.",
    "delar": [
     {
      "lag": "Southampton",
      "kallor": [
+      {
+       "podd": "Total Saints Podcast",
+       "avsnitt": "Cardiff 4–1 Southampton! Are the Wheels Coming Off? | TSP 408",
+       "datum": "2026-12-14",
+       "adress": "https://shows.acast.com/totalsaintspod/episodes/cardiff-41-southampton-are-the-wheels-coming-off-tsp-408",
+       "typ": "podd"
+      },
       {
        "podd": "SaintsWeb",
        "avsnitt": "Blackburn (H) - Sat 15:00 · Squad Depth, or Lack Thereof · Squad Building: The Road Back to the Premier League",
@@ -2167,37 +2356,26 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Med bara Cameron Bragg och James Ward-Prowse kvar på mitten vill en supporter att båda ligger djupt framför backlinjen och pressar mindre. Han påpekar att Braggs alla varningar har kommit när han blivit hängande högt upp i planen.",
-         "s": "o",
+         "t": "Martin Sanders vill ha in Jack Stephens som ledare i mittförsvaret bredvid Keven Schlotterbeck i stället för Zach Abbott, som han tycker alltid hamnade på fel sida om sin gubbe. Enligt uppgift satt Stephens förtvivlad i avbytarbåset efter förlusten, trots att han inte hade spelat.",
+         "s": "h",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Eftersom mittfältet saknar bett föreslår supportrarna att vänsterbacken Ryan Manning flyttas upp på mitten, där han började sin karriär. Andra tycker att Welington passar bättre där, eftersom han har mer ork.",
+         "t": "Mads Roerslev, som ersätter den skadade James Bree till höger, inger inget förtroende. Han anses varken fysisk nog för att försvara eller tillräckligt farlig framåt. En av värdarna skulle inte bli förvånad om Abbott flyttas ut till högerback och Stephens kommer in.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
-          "2026-12-13"
+          "2026-12-14"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna vill se Welington från start för att få in fart och finter, eftersom laget har varit alldeles för långsamt och försiktigt.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2216,26 +2394,37 @@
          "typ": "forum"
         },
         {
-         "t": "Spelet har blivit sidledes och bakåt. Laget slår inga passningar framåt längre och får inte upp folk i anfallen, och supportrarna pekar på att klubben har värvat en bollcirkulerare.",
+         "t": "Laget är obesegrat hemma men ett helt annat lag borta, inte bara i resultaten utan i själva spelet. Steve Grant tror att det sitter i huvudet och föreslår att klubben tar in en utomstående med psykologisk kompetens.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Mot Cardiff var det bara Daniel Peretz och målramen som stod emellan laget och klubbrekord i insläppta mål. Laget släpper fram inlägg och skott, och supportrarna menar att målvakten lämnas ensam.",
+         "t": "Steve Grant tror att spelarna omedvetet håller igen och sparar energi för att ingen vill bli nästa skadade. Det skulle förklara varför laget saknar intensitet och ligger på hälarna redan efter tio minuter i bortamatcherna.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Kritiken mot Cyle Larin är fel, menar värdarna. Han har nio mål men har fått göra mycket defensivt jobb och knappt fått några chanser. Det är kantspelarna som inte håller, utom Léo Scienza: när Scienza är tillbaka får Larin lägen igen.",
+         "s": "o",
+         "podd": [
+          "Total Saints Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2243,50 +2432,50 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna menar att Eckert själv uppenbarligen anser att truppen är tunn, eftersom han har låtit Bree, Downes och Larin spela trots skador. Det har enligt dem skadat laget.",
-         "s": "o",
+         "t": "Daily Echos reporter frågade Tonda om han har krånglat till det i år med alla byten av spelsystem och roller. Tonda svarade bara nej. Reportern tror ändå att laget tappat den enkelhet och tydlighet som bar det förra säsongen.",
+         "s": "b",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Enligt en supporter räknas U21-lagets målskyttar Princewill Ehibhatiomhan och Dibaga som U21-tränarens spelare. Därför väntar han sig inte att Tonda Eckert ger dem chansen, trots att de gör mål i ett U21-lag som leder sin serie.",
+         "t": "Martin Sanders, som var på plats i Cardiff, tycker att något har förändrats i laget sedan Boro-matchen. Spelarna pratar inte med varandra på planen, löper inte för varandra och erbjuder inga passningsalternativ. Sammanhållningen saknas.",
          "s": "h",
          "podd": [
-          "The Ugly Inside"
+          "Total Saints Podcast"
          ],
          "datum": [
-          "2026-12-12"
+          "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Sedan matchen mot Middlesbrough har laget av någon anledning ”slutat springa”, och på forumet SaintsWeb tror man att något har hänt bakom kulisserna, eftersom Downes frånvaro inte räcker som förklaring.",
-      "Spelet går sidledes och bakåt, och mot Cardiff var det bara Daniel Peretz och målramen som räddade klubben från rekord i insläppta mål.",
-      "Skulden läggs ändå inte på Tonda Eckert. Att han har spelat Bree, Downes och Larin trots skador ses som ett bevis på hur tunn truppen är, och notan skickas till sportchefen och rekryteringen, som lämnade truppen halvfärdig när sommarfönstret stängde."
+      "Daily Echos reporter frågade Tonda Eckert om han har krånglat till det i år med alla byten av system och roller och fick ett nej, två gånger. Reportern tror ändå att laget har tappat förra säsongens enkelhet.",
+      "På SaintsWeb menar man att laget har ”slutat springa” sedan Boro-matchen och att det inte går att förklara med att Flynn Downes saknas. I podden Total Saints anar Martin Sanders samma sak: ingen pratar med eller löper för varandra längre.",
+      "Där frias också Cyle Larin, medan kantspelarna får skulden. Med Léo Scienza på planen kommer lägena."
      ],
      "citat": {
-      "sagt": "Det här ligger på Spors, Parsons och Solak, inte på Eckert.",
-      "vem": "Rebel",
-      "podd": "SaintsWeb",
-      "typ": "forum",
+      "sagt": "Vi behöver verkligen att fansen står kvar bakom oss nu, för jag vet att folk kan vända snabbt.",
+      "vem": "Martin Sanders",
+      "podd": "Total Saints Podcast",
+      "typ": "podd",
       "datum": "2026-12-14"
      },
      "namn": [
-      "Daniel Peretz",
       "Tonda Eckert",
-      "Bree",
-      "Downes",
-      "Larin"
+      "Flynn Downes",
+      "Martin Sanders",
+      "Cyle Larin",
+      "Léo Scienza"
      ],
-     "paSpel": "Ännu ett lag från Lancashire, efter tomma matcher mot Bolton, Preston och Burnley."
+     "paSpel": "Läktarens tålamod, som enligt podden kan vända snabbt."
     },
     {
      "lag": "Blackburn Rovers",
@@ -2400,26 +2589,24 @@
       }
      ],
      "text": [
-      "På forumet BRFCS tror man att sympatin för den sjukskrivne Mowbray bar laget genom de första matcherna, och att den vågen nu har ebbat ut.",
-      "Laget som förut satte sina få chanser missar dem nu, som när Todd Cantwell och Moussa Baradji brände två lägen mot Derby. Värst var ändå hur platt laget var i underläge, där bara Baradji och unge Gady Beyuku höjde sig.",
-      "Beyuku jämförs redan med klubblegenden Keith Newton, ”lite kantig” men med enorm vilja. Samtidigt vill interimstränaren Johnson inte ha jobbet på heltid, och ingen räknar med att ledningen betalar för en ny tränare förrän Mowbrays sjukskrivning är över."
+      "På BRFCS tror man att spelarna i de första matcherna efter Mowbrays sjukskrivning ”red på en våg av sympati” för honom och att den vågen nu har ebbat ut.",
+      "Förut satte laget sina få chanser. Mot Derby missade Todd Cantwell och Moussa Baradji lägen som tidigare hade gått in. Värre, tycker många, var att ingen utom Baradji och unge Gady Beyuku svarade när laget hamnade i underläge.",
+      "Inför resan söderut är stämningen dyster, och en supporter ser laget ”slaget inom 20 minuter”."
      ],
      "citat": {
-      "sagt": "Jag ser en match som liknar Swansea och Bolton, där vi är slagna inom 20 minuter.",
-      "vem": "MarkBRFC",
+      "sagt": "Jag kan inte se att vi åker ur, det finns fem–sex lag som är mycket sämre än vi.",
+      "vem": "simongarners10pints",
       "podd": "BRFCS",
       "typ": "forum",
-      "datum": "2026-12-14"
+      "datum": "2026-12-13"
      },
      "namn": [
       "Mowbray",
       "Todd Cantwell",
       "Moussa Baradji",
-      "Gady Beyuku",
-      "Keith Newton",
-      "Johnson"
+      "Gady Beyuku"
      ],
-     "paSpel": "Att överleva de första 20 minuterna; allt därutöver räknas som bonus."
+     "paSpel": "Inte mycket väntat: varje poäng räknas som en bonus."
     }
    ]
   },
