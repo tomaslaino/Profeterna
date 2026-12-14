@@ -63,10 +63,16 @@ function whenMatches() {
   return new Promise((res) => document.addEventListener('matches-loaded', res, { once: true }));
 }
 
+// Anrop som kommer medan filen hämtas väntar på samma hämtning (rummet och
+// tv:n frågar samtidigt när sidan startar).
 async function loadCoupons() {
   if (KP.data) return KP.data;
-  KP.data = await getJSON('data/kuponger.json').catch(() => ({ coupons: [], errors: [], repo: null, branch: 'main', dir: 'data/kuponger' }));
-  return KP.data;
+  if (!KP.laddar) {
+    KP.laddar = getJSON('data/kuponger.json')
+      .catch(() => ({ coupons: [], errors: [], repo: null, branch: 'main', dir: 'data/kuponger' }))
+      .then((d) => { KP.data = d; KP.laddar = null; return d; });
+  }
+  return KP.laddar;
 }
 
 let kpIndex = { src: null, map: new Map() };

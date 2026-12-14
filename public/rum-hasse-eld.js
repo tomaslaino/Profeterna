@@ -257,7 +257,9 @@ export function byggTandare(bord = ingenBord()) {
   const lock = new RoundedBoxGeometry(B, LOCK, D, 2, 4.5).translate(0, H - LOCK / 2, 0);
   const sk = new THREE.BoxGeometry(30, 22, D - 7).translate(VEKE[0], H - LOCK + 11, 0);
   const hjul = new THREE.CylinderGeometry(HJUL_R, HJUL_R, 9, 14).rotateX(Math.PI / 2).translate(HJUL[0], HJUL[1], 0);
-  const g = mergeGeometries([del(kropp.toNonIndexed(), 0), del(lock.toNonIndexed(), 1), del(sk.toNonIndexed(), 2), del(hjul.toNonIndexed(), 3)].map((x) => { x.deleteAttribute('uv'); return x; }));
+  // (RoundedBoxGeometry är redan utan index: toNonIndexed varnar då i konsolen)
+  const ni = (x) => (x.index ? x.toNonIndexed() : x);
+  const g = mergeGeometries([del(ni(kropp), 0), del(ni(lock), 1), del(ni(sk), 2), del(ni(hjul), 3)].map((x) => { x.deleteAttribute('uv'); return x; }));
   [kropp, lock, sk, hjul].forEach((x) => x.dispose());
   const U = uni(bord, { uLock: { value: 0 } });
   const mesh = klar(new THREE.Mesh(g, mat(U, TAND_V, TAND_F)));

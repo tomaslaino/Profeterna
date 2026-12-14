@@ -148,7 +148,14 @@
 
   // ---------- tjänsten ----------
 
-  async function load() {
+  // Anrop som kommer medan tjänsten svarar väntar på samma svar (rummet och
+  // tv:n frågar samtidigt när sidan startar).
+  let laddar = null;
+  function load() {
+    if (!laddar) laddar = ladda().finally(() => { laddar = null; });
+    return laddar;
+  }
+  async function ladda() {
     try {
       const res = await fetch(`${info().endpoint}?t=${Date.now()}`, { cache: 'no-store' });
       const body = await res.json().catch(() => ({}));

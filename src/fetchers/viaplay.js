@@ -46,15 +46,26 @@ function clip(p, comp) {
 
 // Klippen som går att se nu, från säsongens start (since, ISO-datum). Klipp
 // från förra hämtningen (prev) som fortfarande ligger ute behålls, även om de
-// fallit ur listorna. Fallerar en sida fallerar hela hämtningen – cachen
-// behåller då förra omgångens klipp.
+// fallit ur listorna. En tävlingssida som Viaplay har tagit bort (404, som
+// League One och Ligacupen i oktober 2026 och FA-cupen i december) hoppas
+// över, så att de andra tävlingarnas klipp ändå kommer. Andra fel fäller hela
+// hämtningen – cachen behåller då förra omgångens klipp – liksom när ingen
+// sida alls svarar.
 async function fetchClips(prev, since) {
   const now = Date.now();
   const live = (c) => Date.parse(c.until) > now && (!c.from || c.from >= since);
   const byGuid = new Map();
   for (const c of (prev && prev.clips) || []) if (live(c)) byGuid.set(c.guid, c);
+  const borta = [];
   await mapLimit(Object.entries(PAGES), 2, async ([comp, page]) => {
-    const j = await getJson(`${BASE}/${page}`);
+    let j;
+    try {
+      j = await getJson(`${BASE}/${page}`);
+    } catch (e) {
+      if (!/^HTTP 404 /.test(e.message)) throw e;
+      borta.push(page);
+      return;
+    }
     for (const b of (j._embedded && j._embedded['viaplay:blocks']) || []) {
       if (b.type !== 'list') continue;
       let list = products(b);
@@ -70,6 +81,8 @@ async function fetchClips(prev, since) {
       }
     }
   });
+  if (borta.length === Object.keys(PAGES).length) throw new Error(`HTTP 404 från content.viaplay.se (${borta.join(', ')})`);
+  if (borta.length) console.warn(`[viaplay] sidan finns inte längre: ${borta.join(', ')}`);
   const clips = [...byGuid.values()].sort((a, b) => String(b.from).localeCompare(String(a.from)));
   return { clips, sourceUrl: 'https://viaplay.se/sportklipp' };
 }
