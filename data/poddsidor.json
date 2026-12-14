@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-14T20:51:02.404Z",
+ "uppdaterad": "2026-12-14T21:03:42.911Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1812,16 +1812,153 @@
     "Portsmouth"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:02:39.097Z",
-   "rubrik": "Portsmouth hänger med, tills någon annan gör första målet",
+   "skriven": "2026-12-14T20:59:12.290Z",
+   "rubrik": "Boro söker en anfallare som står där bollen kommer",
    "ingress": null,
-   "summering": "Portsmouth har spelat jämnt mot lag med stora budgetar och ser framsteg i det, men har gång på gång låtit motståndarna göra första målet.",
+   "summering": "Boro saknar en anfallare i målområdet, oroar sig för slitaget på Morris och för den vanliga juldippen. Portsmouth hänger med de flesta, men har för ofta fått jaga efter motståndarnas första mål.",
    "delar": [
     {
      "lag": "Middlesbrough",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "The Boro Breakdown Podcast",
+       "avsnitt": "Bouncing Back To The Top!",
+       "datum": "2026-12-13",
+       "adress": "https://shows.acast.com/theborobreakdown/episodes/bouncing-back-to-the-top",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Max Arfsten har vuxit som vänsterback, både i försvarsspelet och med sina passningar. En av värdarna vill behålla honom där mot Portsmouth även om Ashley Phillips är helt tillbaka.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Utan Will Lankshear finns ingen i straffområdet när inläggen kommer. Mot Preston slog Tommy Conway ett inlägg framför mål medan David Strelec stod vid straffområdeslinjen, där Lankshear aldrig hade stått.",
+         "s": "h",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Strelec har varit ”pigg” för ofta utan att avgöra. Supportrarna menar att julperioden utan Lankshear är hans sista riktiga chans att visa varför klubben jagade honom så länge.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Aidan Morris ses som navet i laget, och utan honom tappade mittfältet helt mot Derby. Samtidigt finns en rädsla för att han spelas för hårt och till slut bryter ihop för flera månader.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kyle Joseph har sett säkrare ut sedan målet mot West Ham. Supportrarna hoppas på samma vändning som i Hull, där han började trevande men blev älskad till slut.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna är oense om uppflyttningen. En av dem sjöng med i uppflyttningsramsan, en annan vägrar göra det i december. Den skeptiske säger att Boro aldrig gör något bekvämt och i så fall går upp på en poäng eller målskillnad.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kim Helberg kallas klubbens bästa tränare någonsin, ödmjuk och äkta. Till skillnad från Rob Edwards, vars PR supportrarna föll för, uppfattas han inte spela någon roll.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna oroar sig för julen, som de kallar en gammal Boro-förbannelse. Samtidigt ser de de kommande matcherna, med Portsmouth först, som vinnbara och som den period då poängen måste tas innan schemat blir tuffare i februari.",
+         "s": "o",
+         "podd": [
+          "The Boro Breakdown Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Mot Preston slog Tommy Conway ett inlägg framför mål, och David Strelec stod då vid straffområdeslinjen, där Will Lankshear aldrig hade stått. I supporterpodden The Boro Breakdown ses julen utan Lankshear som Strelecs sista chans att visa varför klubben jagade honom så länge.",
+      "Aidan Morris är navet, och utan honom tappade mittfältet helt mot Derby. Därför finns en rädsla för att han spelas så hårt att han till slut går sönder för flera månader.",
+      "Över allt ligger julen, en gammal Boro-förbannelse, just när matcherna fram till februari ses som de som måste ge poäng."
+     ],
+     "citat": {
+      "sagt": "Och gör han det inte nu tror jag aldrig att vi får se den bästa David Strelec.",
+      "vem": "Dana",
+      "podd": "The Boro Breakdown Podcast",
+      "typ": "podd",
+      "datum": "2026-12-13"
+     },
+     "namn": [
+      "Tommy Conway",
+      "David Strelec",
+      "Will Lankshear",
+      "Strelecs",
+      "Lankshear",
+      "Aidan Morris"
+     ],
+     "paSpel": "Starten på julperioden och ett första försök att bryta den gamla förbannelsen."
     },
     {
      "lag": "Portsmouth",
@@ -1869,10 +2006,10 @@
       }
      ],
      "text": [
-      "På forumet NOT606 tycker man sig ha sett samma match flera gånger på sistone: Portsmouth hänger med, och laget som gör första målet vinner. Två gånger av tre har det varit motståndarna.",
-      "Ändå är tonen allt annat än bitter. Motståndet har varit lag som köpt spelare för stora pengar, och att Portsmouth stått sig jämbördigt mot dem läser supportrarna som ett tecken på att laget är på rätt väg. ”Det måste ses som ett framsteg!”, skriver en av dem."
+      "På forumet NOT606 tycker man att de senaste matcherna har sett likadana ut: Portsmouth hänger med, och laget som gör första målet vinner. Två av tre gånger var det motståndarna.",
+      "Ändå läser supportrarna förlusterna som ett gott tecken. Laget har stått sig mot motståndare som köpt spelare för tiotals miljoner pund, och det ser man som ett bevis på att Portsmouth är på rätt väg. Framstegen räknas alltså i insatser snarare än i poäng."
      ],
-     "paSpel": "Ännu ett prov på tron att laget är på rätt väg."
+     "paSpel": "Ännu ett prov på att laget håller jämna steg med större plånböcker."
     }
    ]
   },
