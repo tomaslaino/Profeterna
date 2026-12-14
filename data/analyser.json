@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-14T19:20:32.986Z",
+ "uppdaterad": "2026-12-14T19:22:21.611Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1573,6 +1573,99 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
+  },
+  {
+   "id": "401880054",
+   "match": "Reading – Leicester City",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-14T19:21:55.297Z",
+   "text": "Reading trivs bättre borta än hemma\n\nPå lördag tar Reading emot Leicester på Madejski Stadium i League One. Hemmalaget gör många mål borta men tappar poäng på egen plan. Gästerna skapar chanser men sätter för få av dem. Lagen har inte mötts i ligan sedan december 2021.\n\nReading har gjort hösten bakvänd. Borta blev det 4–1 mot Sheffield Wednesday och 5–2 mot Burton Albion, men på Madejski Stadium har det blivit förluster mot Bromley och Doncaster Rovers. Efter Burton berömde Leam Richardson enligt Express & Star [1] lagets bortainsats och anfallsspelet i första halvlek. Han sa också att det är svårt att ta ut ett lag och att han vill ha spelare som slåss och driver varandra framåt. Ett lag som trivs bättre borta än hemma har nästan alltid ett problem med hur det kommer ut på planen. Det ser du redan på uppvärmningen.\n\nLeicester har Russell Martin som tränare. Efter 2–0 mot Sheffield Wednesday i torsdags berömde han lagets tålamod enligt Express & Star [2], och Emil Riis och Conor Chaplin gjorde målen. The Star [3] skriver att han förklarade ett taktiskt byte i halvtid som gav utdelning. Det som stör mig är skyttet. Laget har gjort 5,3 mål färre i ligan än chanserna brukar ge, och sådant brukar jämna ut sig förr eller senare. I Tjäderfors sköt vi en gång i ribban en hel höst, och sedan lossnade det en regnig tisdag.\n\nIngen av tränarna har något gammalt möte att luta sig mot, eftersom lagen inte har spelat i ligan mot varandra sedan den 19 december 2021. Båda får en hel vecka på sig före matchen. Det räcker gott för en ordentlig genomgång av hur man står på hörnorna.\n\nTipset: X2 (tunn men ärlig)\n\nPrognosen ger Leicester en liten fördel, 2,50 mot 2,86 för Reading, trots att Reading spelar hemma. Säsongens målsiffror pekar åt andra hållet, men Reading har förlorat både mot Bromley och Doncaster på hemmaplan medan bortalaget hittar lösningar i halvtid [1]. Richardson säger själv att han har det svårt med laguttagningen [2]. Det troligaste enskilda resultatet är 1–1, och lagen ligger nära varandra i tabellen. Jag stryker hemmasegern och ringar in kryss och Leicester.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Reading trivs bättre borta än hemma",
+   "lead": "På lördag tar Reading emot Leicester på Madejski Stadium i League One. Hemmalaget gör många mål borta men tappar poäng på egen plan. Gästerna skapar chanser men sätter för få av dem. Lagen har inte mötts i ligan sedan december 2021.",
+   "paragraphs": [
+    "Reading har gjort hösten bakvänd. Borta blev det 4–1 mot Sheffield Wednesday och 5–2 mot Burton Albion, men på Madejski Stadium har det blivit förluster mot Bromley och Doncaster Rovers. Efter Burton berömde Leam Richardson enligt Express & Star [1] lagets bortainsats och anfallsspelet i första halvlek. Han sa också att det är svårt att ta ut ett lag och att han vill ha spelare som slåss och driver varandra framåt. Ett lag som trivs bättre borta än hemma har nästan alltid ett problem med hur det kommer ut på planen. Det ser du redan på uppvärmningen.",
+    "Leicester har Russell Martin som tränare. Efter 2–0 mot Sheffield Wednesday i torsdags berömde han lagets tålamod enligt Express & Star [2], och Emil Riis och Conor Chaplin gjorde målen. The Star [3] skriver att han förklarade ett taktiskt byte i halvtid som gav utdelning. Det som stör mig är skyttet. Laget har gjort 5,3 mål färre i ligan än chanserna brukar ge, och sådant brukar jämna ut sig förr eller senare. I Tjäderfors sköt vi en gång i ribban en hel höst, och sedan lossnade det en regnig tisdag.",
+    "Ingen av tränarna har något gammalt möte att luta sig mot, eftersom lagen inte har spelat i ligan mot varandra sedan den 19 december 2021. Båda får en hel vecka på sig före matchen. Det räcker gott för en ordentlig genomgång av hur man står på hörnorna."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Express & Star",
+     "title": "Leam Richardson enjoys another great awayday with Reading",
+     "url": "https://www.expressandstar.com/uk-sports/leam-richardson-enjoys-another-great-awayday-with-reading-9502181",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Express & Star",
+     "title": "Russell Martin hails ‘hard-working’ Leicester after Sheffield Wednesday win",
+     "url": "https://www.expressandstar.com/uk-sports/russell-martin-hails-hard-working-leicester-after-sheffield-wednesday-win-9499415",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "The Star",
+     "title": "Leicester City boss explains half-time tactical switch which paid off against Sheffield Wednesday",
+     "url": "https://www.thestar.co.uk/sport/football/sheffield-wednesday/leicester-city-boss-explains-half-time-tactical-switch-which-paid-off-against-sheffield-wednesday-9499434",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Leicester en liten fördel, 2,50 mot 2,86 för Reading, trots att Reading spelar hemma. Säsongens målsiffror pekar åt andra hållet, men Reading har förlorat både mot Bromley och Doncaster på hemmaplan medan bortalaget hittar lösningar i halvtid [1]. Richardson säger själv att han har det svårt med laguttagningen [2]. Det troligaste enskilda resultatet är 1–1, och lagen ligger nära varandra i tabellen. Jag stryker hemmasegern och ringar in kryss och Leicester.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "tunn men ärlig",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Star",
+      "title": "Leicester City boss explains half-time tactical switch which paid off against Sheffield Wednesday",
+      "url": "https://www.thestar.co.uk/sport/football/sheffield-wednesday/leicester-city-boss-explains-half-time-tactical-switch-which-paid-off-against-sheffield-wednesday-9499434",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Express & Star",
+      "title": "Leam Richardson enjoys another great awayday with Reading",
+      "url": "https://www.expressandstar.com/uk-sports/leam-richardson-enjoys-another-great-awayday-with-reading-9502181",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-14T19:21:55.297Z",
+    "attempts": 2
+   },
+   "hasse": {
+    "stycken": [
+     "Reading har en konstig höst. Borta gör de fem mål mot Burton Albion, men hemma förlorar de mot Bromley och Doncaster Rovers. Tränaren säger själv att han har svårt att ta ut laget. När ett lag har det så vet spelarna inte riktigt vad de ska göra när de går ut på egen plan.",
+     "Leicester skapar chanser men har gjort ungefär fem mål färre än chanserna borde ge. Det jämnar ut sig, så är det bara. Laget har också en tränare som rättar till saker i halvtid, och det vinner man matcher på. Lagen ligger nära varandra i tabellen, och spelbolagen ser en jämn match. Det köper jag aldrig. Jag spikar tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-14T19:21:55.297Z",
+    "uppdrag": {
+     "fraser": [
+      "Så är det bara",
+      "Det köper jag aldrig"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-14T19:22:15.680Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 2
   },
   {
    "id": "401880081",
