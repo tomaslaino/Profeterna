@@ -108,6 +108,21 @@
    ],
    "model": "claude-opus-5-5",
    "generatedAt": "2026-12-12T15:45:04.635Z"
+  },
+  {
+   "key": "2026-12-19-st4984:401878740,401879199,401879200,401879201,401880051,401880054,401880056,401880077,401880081,401880082,401880084,401880085,401880086",
+   "id": "2026-12-19-st4984",
+   "namn": "Southampton har gjort hemläxan",
+   "syftar": "Southampton har inte förlorat hemma i år, men i våras kastades de ut ur playoff-finalen för att ha spionerat på motståndarnas träningar, så de brukar vara väl förberedda.",
+   "forslag": [
+    "Southampton har gjort hemläxan",
+    "Blackburn tränar bakom stängda dörrar",
+    "Southampton är väl pålästa på Blackburn",
+    "Leicester har gått den vägen förr",
+    "Burnley sparar hemmasegern till jul"
+   ],
+   "model": "claude-opus-5-5",
+   "generatedAt": "2026-12-14T19:04:59.770Z"
   }
  ]
 }
