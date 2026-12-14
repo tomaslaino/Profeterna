@@ -17,13 +17,17 @@ name: Hämta data och publicera
 # aldrig skrivits om. Commitsen håller också repot aktivt, så att GitHub inte
 # stänger av schemat efter 60 dagar.
 #
-# Schemat: var 30:e minut (minut 7 och 37, utanför den rusning som brukar vara
-# vid hel timme). GitHub kan fördröja schemalagda körningar; sidan visar när
-# den senast byggdes och varnar om det dröjt ovanligt länge.
+# Schemat: var 30:e minut. GitHub kör sitt eget schema (minut 7 och 37) bara
+# 1–7 gånger per dygn, så kupongtjänsten på Cloudflare beställer bygget vid hel
+# och halv timme (repository_dispatch "bygg", bestallBygge i
+# worker/kupong-proxy.mjs). GitHubs schema står kvar som reserv. Sidan visar
+# när den senast byggdes och varnar om det dröjt ovanligt länge.
 
 on:
   schedule:
     - cron: "7,37 * * * *"
+  repository_dispatch:
+    types: [bygg]
   push:
     branches: [main]
     # Journalens egna commits startar ingen ny körning: push med GITHUB_TOKEN

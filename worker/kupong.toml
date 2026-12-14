@@ -16,6 +16,9 @@ compatibility_date = "2026-10-01"
 # analysens cache (nycklar "samtal:…").
 # Var tionde minut: sparar oddsen för den öppna Stryktipsomgången, eftersom
 # Svenska Spel tar bort dem efter spelstoppet (sparaSista i worker/stryktipset.mjs).
+# Vid hel och halv timme beställer den också sajtens bygge på GitHub
+# (bestallBygge i worker/kupong-proxy.mjs), eftersom GitHubs eget schema hoppar
+# över de flesta körningarna.
 [triggers]
 crons = ["*/10 * * * *"]
 

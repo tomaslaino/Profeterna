@@ -13,7 +13,8 @@
 //                                                      worker/stryktipset.mjs)
 //
 // Schemat i worker/kupong.toml sparar oddsen för den öppna omgången, eftersom
-// Svenska Spel tar bort dem efter spelstoppet (sparaSista).
+// Svenska Spel tar bort dem efter spelstoppet (sparaSista), och beställer
+// sajtens bygge var 30:e minut (bestallBygge).
 //
 // Driftsätts för hand med worker/kupong.toml; hemligheten GITHUB_TOKEN läggs
 // in med "wrangler secret put" (README, avsnittet Kupongen).
@@ -23,7 +24,7 @@
 // sajten, <site>/data/matches.json (config/kupong.js, eller SITE).
 
 import kupongCfg from '../config/kupong.js';
-import { saveCoupon, githubWriter } from './kupong.mjs';
+import { saveCoupon, githubWriter, REPO } from './kupong.mjs';
 import { getRound, postRound, kvStore } from './samtal.mjs';
 import { getStryktipset, sparaSista, oppnaOmgangar } from './stryktipset.mjs';
 
@@ -46,9 +47,32 @@ function json(status, body) {
   return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' } });
 }
 
+// Bygget av sajten (.github/workflows/publicera.yml) ska gå var 30:e minut, men
+// GitHub kör det schemalagda bara 1–7 gånger per dygn (räknat oktober–december
+// 2026), så att oddsen, resultaten och prognoserna kunde vara tio timmar gamla.
+// Schemat här går på minuten: vid hel och halv timme ber tjänsten GitHub om ett
+// bygge (repository_dispatch "bygg"). Det kräver samma nyckel som kupongen
+// (Contents: Read and write). GitHubs eget schema står kvar som reserv.
+async function bestallBygge(token, when) {
+  if (!token || new Date(when).getUTCMinutes() % 30 >= 10) return;
+  const res = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'profeterna-kupong',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ event_type: 'bygg' }),
+  });
+  if (!res.ok) throw new Error(`GitHub svarade ${res.status}: ${(await res.text()).slice(0, 200)}`);
+}
+
 export default {
   async scheduled(event, env, ctx) {
     if (env.KUPONG) ctx.waitUntil(sparaSista(kvStore(env.KUPONG)).catch((err) => console.error('[stryktipset]', err)));
+    ctx.waitUntil(bestallBygge(env.GITHUB_TOKEN, event.scheduledTime).catch((err) => console.error('[bygget]', err)));
   },
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
