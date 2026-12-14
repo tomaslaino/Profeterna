@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-14T19:13:21.017Z",
+ "uppdaterad": "2026-12-14T19:17:42.765Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1482,6 +1482,90 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-14T19:07:29.571Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880081",
+   "match": "Southampton – Blackburn Rovers",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-14T19:17:12.559Z",
+   "text": "Southampton tål inte att resa just nu\n\nSouthampton har inte förlorat hemma på St. Mary's i ligan i år. Borta har laget släppt in fyra mål två helger i rad. Blackburn kommer söderut efter en hemmaförlust där en straff i slutet hamnade långt över ribban.\n\nSouthampton är två olika lag beroende på vart de åker. Hemma har de åtta segrar, två oavgjorda och ingen förlust. Borta blev det 1–4 mot Wolverhampton och sedan 1–4 mot Cardiff i lördags. Enligt Irish News [1] har laget bara tio poäng på elva bortamatcher. I Cardiff blev Casper Jander utvisad redan i den 24:e minuten. Han fick två gula kort inom fyra minuter, för fällningar på båda bröderna Colwill, och sedan spelade Southampton med tio man i 65 minuter. Daniel Peretz gjorde 13 räddningar, och sju av dem kallar tidningen \"great\" [1]. En målvakt som behöver rädda så många gånger har inte haft mycket hjälp framför sig. Cyle Larin gjorde lagets enda mål. Det ser du redan på uppvärmningen om ett lag tål motvind eller inte.\n\nBlackburn har också en tung lördag bakom sig. På Ewood Park avgjorde Sammie Szmodics, som tidigare spelade i Blackburn, med ett skott från kanten av straffområdet, och när Todd Cantwell fick chansen att kvittera från straffpunkten på tilläggstid missade han [2]. Lagets siffror är udda. Blackburn har gjort betydligt fler mål än chanserna brukar ge, och det brukar jämna ut sig förr eller senare. I Grusnäs hade vi en säsong när varje skott gick in, och sedan tog skotten slut. Mötena de senaste säsongerna har gått åt båda hållen. Southampton vann med 4–0 och 3–0 på St. Mary's, och Blackburn vann med 2–1 hemma i fjol.\n\nTipset: 1 (Hemmaplan räcker)\n\nPrognosen ger Southampton klart störst chans, och det stämmer med hur laget spelar hemma. Lagets problem har varit bortamatcherna, och i Cardiff spelade de dessutom en timme med tio man [1]. Inget av det säger särskilt mycket om en match på St. Mary's. Blackburn har gjort fler mål än chanserna motiverar, och efter missad straff och förlust hemma mot Derby [2] har de inget som tyder på att vinden har vänt. Det enda som talar emot hemmasegern är att Southampton har förlorat två bortamatcher med 1–4 i rad, och sådant kan sitta i. Jag ringar ändå bara in etta.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Southampton tål inte att resa just nu",
+   "lead": "Southampton har inte förlorat hemma på St. Mary's i ligan i år. Borta har laget släppt in fyra mål två helger i rad. Blackburn kommer söderut efter en hemmaförlust där en straff i slutet hamnade långt över ribban.",
+   "paragraphs": [
+    "Southampton är två olika lag beroende på vart de åker. Hemma har de åtta segrar, två oavgjorda och ingen förlust. Borta blev det 1–4 mot Wolverhampton och sedan 1–4 mot Cardiff i lördags. Enligt Irish News [1] har laget bara tio poäng på elva bortamatcher. I Cardiff blev Casper Jander utvisad redan i den 24:e minuten. Han fick två gula kort inom fyra minuter, för fällningar på båda bröderna Colwill, och sedan spelade Southampton med tio man i 65 minuter. Daniel Peretz gjorde 13 räddningar, och sju av dem kallar tidningen \"great\" [1]. En målvakt som behöver rädda så många gånger har inte haft mycket hjälp framför sig. Cyle Larin gjorde lagets enda mål. Det ser du redan på uppvärmningen om ett lag tål motvind eller inte.",
+    "Blackburn har också en tung lördag bakom sig. På Ewood Park avgjorde Sammie Szmodics, som tidigare spelade i Blackburn, med ett skott från kanten av straffområdet, och när Todd Cantwell fick chansen att kvittera från straffpunkten på tilläggstid missade han [2]. Lagets siffror är udda. Blackburn har gjort betydligt fler mål än chanserna brukar ge, och det brukar jämna ut sig förr eller senare. I Grusnäs hade vi en säsong när varje skott gick in, och sedan tog skotten slut. Mötena de senaste säsongerna har gått åt båda hållen. Southampton vann med 4–0 och 3–0 på St. Mary's, och Blackburn vann med 2–1 hemma i fjol."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Irish News",
+     "title": "more misery on the road for southampton as cardiff sweep 10 men aside ILU2KVMLLBIM3IOES7WGNEILGQ",
+     "url": "https://www.irishnews.com/sport/soccer/more-misery-on-the-road-for-southampton-as-cardiff-sweep-10-men-aside-ILU2KVMLLBIM3IOES7WGNEILGQ/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Derby County",
+     "title": "REPORT: Blackburn Rovers 0-1 Derby County - Blog",
+     "url": "https://www.dcfc.co.uk/news/2026/12/report-blackburn-rovers-vs-derby-county-202627",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Southampton klart störst chans, och det stämmer med hur laget spelar hemma. Lagets problem har varit bortamatcherna, och i Cardiff spelade de dessutom en timme med tio man [1]. Inget av det säger särskilt mycket om en match på St. Mary's. Blackburn har gjort fler mål än chanserna motiverar, och efter missad straff och förlust hemma mot Derby [2] har de inget som tyder på att vinden har vänt. Det enda som talar emot hemmasegern är att Southampton har förlorat två bortamatcher med 1–4 i rad, och sådant kan sitta i. Jag ringar ändå bara in etta.",
+    "signs": [
+     0
+    ],
+    "note": "Hemmaplan räcker",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Irish News",
+      "title": "more misery on the road for southampton as cardiff sweep 10 men aside ILU2KVMLLBIM3IOES7WGNEILGQ",
+      "url": "https://www.irishnews.com/sport/soccer/more-misery-on-the-road-for-southampton-as-cardiff-sweep-10-men-aside-ILU2KVMLLBIM3IOES7WGNEILGQ/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Derby County",
+      "title": "REPORT: Blackburn Rovers 0-1 Derby County - Blog",
+      "url": "https://www.dcfc.co.uk/news/2026/12/report-blackburn-rovers-vs-derby-county-202627",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-14T19:17:12.559Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Southampton har inte förlorat en ligamatch hemma i år. Det har blivit åtta segrar och två oavgjorda. De två bortamatcherna som slutade 1–4 säger mig ingenting om en match på hemmaplan, och i den senaste spelade de dessutom med tio man i över en timme efter en tidig utvisning.",
+     "Blackburn har gjort betydligt fler mål än lägena de skapar borde ge, och sådant håller inte i längden. Nu kommer de söderut efter en hemmaförlust där kvitteringsstraffen på tilläggstid hamnade långt över ribban. Ett lag i det läget åker inte ner och tar poäng av ett hemmalag som inte förlorar. Solklart, jag ringar in etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–0",
+    "tips": "2026-12-14T19:17:12.559Z",
+    "uppdrag": {
+     "fraser": [
+      "Här höjer jag ett varningens finger",
+      "Solklart"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-14T19:17:37.022Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
