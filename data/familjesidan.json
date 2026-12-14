@@ -1,67 +1,37 @@
 {
- "omgang": "2026-12-12-st4983",
+ "omgang": "2026-12-19-st4984",
  "matcher": [
-  "401878742",
-  "401878743",
-  "401878744",
-  "401879206",
-  "401880100",
-  "401880098",
-  "401880097",
-  "401880095",
-  "401880092",
-  "401880090",
-  "401880089",
-  "401880066",
-  "401880065"
+  "401879200",
+  "401879199",
+  "401879201",
+  "401878740",
+  "401880086",
+  "401880085",
+  "401880084",
+  "401880082",
+  "401880081",
+  "401880077",
+  "401880056",
+  "401880054",
+  "401880051"
  ],
- "skriven": "2026-12-12T03:14:03.333Z",
+ "skriven": "2026-12-14T20:18:26.632Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-12T03:12:14.933Z",
- "rubrik": "En tränare har kommit, en har gått och två Enzo möter Chelsea",
+ "underlag": "2026-12-14T20:09:28.317Z",
+ "rubrik": "En klubb väntar på en dom, en annan kanske på nya ägare",
  "notiser": [
-  {
-   "slag": "valkommen",
-   "lag": "Swansea City",
-   "namn": "Alexandersson",
-   "text": "har tagit över efter Matos och fått gillande för sin ärlighet om de många skadorna. I ledarstaben är bara Leon Britton kvar, och supportrarna är mest chockade över att Kris O’Leary har lämnat."
-  },
-  {
-   "slag": "avflyttad",
-   "lag": "Bristol City",
-   "namn": "Skubala",
-   "text": "har lämnat Bristol City. Supportrarna menar att laget tappade spelet när han ändrade elvan varje vecka, men tror inte att någon tränare kan bygga ett framgångsrikt lag av den här truppen."
-  },
-  {
-   "slag": "tillforordnad",
-   "lag": "Bristol City",
-   "namn": "Louis Carey",
-   "text": "leder laget tillfälligt mot West Ham. Supportrarna oroar sig för att samma tränare som bar ansvaret tillsammans med Skubala fortfarande sköter träningen, så att bytet inte ändrar något."
-  },
-  {
-   "slag": "aterseende",
-   "lag": "Manchester City",
-   "namn": "Enzo Maresca",
-   "text": "möter sin gamla klubb Chelsea för första gången sedan han bytte till City. Supportrarna tar motståndet på allvar efter krossegern mot Liverpool och oroar sig för den egna formen."
-  },
-  {
-   "slag": "aterseende",
-   "lag": "Manchester City",
-   "namn": "Enzo Fernández",
-   "text": "möter också Chelsea för första gången sedan bytet. CityXtra tror att han startar före Rayan Cherki eftersom han känner sina gamla lagkamrater så väl, ett val som många ifrågasätter."
-  },
-  {
-   "slag": "sitter_lost",
-   "lag": "Ipswich Town",
-   "namn": "GON",
-   "text": "har enligt supportrarna ett hotat jobb efter en svag resultatrad. De menar att hemmaformen måste rädda kontraktet och att laget måste sluta dela ut billiga mål."
-  },
   {
    "slag": "besked",
    "lag": "Manchester City",
    "namn": "Manchester City",
-   "text": "väntar på överklagandet sedan ligan har publicerat de ocensurerade tribunalhandlingarna. Supportrarna känner sig belägrade och menar att många utomstående redan har dömt klubben."
+   "text": "väntar på utfallet av överklagandet av den fällande domen för brott mot Premier Leagues finansiella regler. Förhandlingarna inför en ny oberoende kommission pågår hela matchveckan, och beskedet väntas inom 30 dagar."
+  },
+  {
+   "slag": "besked",
+   "lag": "Derby County",
+   "namn": "Derby County",
+   "text": "kan få en ny majoritetsägare: enligt lokaltidningen förhandlar Clowes och Turki Alalshikh åter om ett köp, som ska vara klart före januarifönstret så att flera nyförvärv kan göras i kampen mot nedflyttning."
   }
  ]
 }
