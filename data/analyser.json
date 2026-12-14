@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-14T21:23:59.932Z",
+ "uppdaterad": "2026-12-14T21:25:23.880Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1318,6 +1318,92 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-14T19:10:28.012Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880086",
+   "match": "Burnley – Stoke City",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-14T21:24:57.710Z",
+   "text": "Turf Moor väntar fortfarande på sin första seger\n\nBurnley har spelat tio ligamatcher hemma utan att vinna en enda. På lördag kommer Stoke, som ligger trea och har hållit nollan åtta gånger. Lagen kommer till Turf Moor från två helt olika lördagar, och det märks.\n\nBurnley åkte till Bramall Lane och var slagna efter en dryg halvtimme. Jordan Ayew gjorde mål i 20:e och 35:e minuten och Ben Brereton Diaz däremellan i den 22:a, enligt Irish News [1]. Tre av målen kom efter inlägg och djupledsbollar som någon borde ha satt stopp för. I halvlek bytte Burnley ut fyra spelare, bland dem Jamie Vardy, och Zeki Amdouni träffade ribban tidigt i andra halvlek [1]. Tidningen skriver att laget nu glider längre ner i nedflyttningsstriden. När man byter fyra man i paus har det ofta gått fel redan i omklädningsrummet. Det ser du redan på uppvärmningen.\n\nStoke åkte inte runt hela landet. De slog West Brom med 1–0 hemma efter mål av Ethan Galbraith. Det var deras femte raka hemmaseger och åttonde nolla för säsongen, och West Brom förlorade för första gången på elva matcher [2]. Enligt motståndarnas James Morrison hade West Brom tio eller elva fasta situationer utan att göra mål. Mark Robins sa att det fanns frågetecken kring sjukdom och skador före matchen men att laget visade \"resilience and fortitude\" [2]. Stoke hade dessutom ett dygn kortare vila än West Brom. Jag tycker om ett lag som står rätt på hörnor, för det kan man träna på. På Turf Moor möts alltså ett hemmalag som har spelat oavgjort sju gånger av tio och ett bortalag som håller tätt men gör få mål.\n\nTipset: 1X (Krysset bär)\n\nPrognosen ger Burnley 2,22, och det är generöst mot ett lag som släpptes förbi tre gånger på en halvtimme [1]. Samtidigt har Stoke gjort betydligt fler mål än chanserna brukar ge och släppt in betydligt färre, och sådant brukar jämna ut sig. Deras åtta nollor [2] bygger på att det mesta har gått deras väg. Burnley spelar ofta oavgjort hemma, och den troligaste siffran är 1–1. Bollen har aldrig läst en tabell. Jag ringar in etta och kryss och litar på att hemmalaget inte förlorar på Turf Moor.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Turf Moor väntar fortfarande på sin första seger",
+   "lead": "Burnley har spelat tio ligamatcher hemma utan att vinna en enda. På lördag kommer Stoke, som ligger trea och har hållit nollan åtta gånger. Lagen kommer till Turf Moor från två helt olika lördagar, och det märks.",
+   "paragraphs": [
+    "Burnley åkte till Bramall Lane och var slagna efter en dryg halvtimme. Jordan Ayew gjorde mål i 20:e och 35:e minuten och Ben Brereton Diaz däremellan i den 22:a, enligt Irish News [1]. Tre av målen kom efter inlägg och djupledsbollar som någon borde ha satt stopp för. I halvlek bytte Burnley ut fyra spelare, bland dem Jamie Vardy, och Zeki Amdouni träffade ribban tidigt i andra halvlek [1]. Tidningen skriver att laget nu glider längre ner i nedflyttningsstriden. När man byter fyra man i paus har det ofta gått fel redan i omklädningsrummet. Det ser du redan på uppvärmningen.",
+    "Stoke åkte inte runt hela landet. De slog West Brom med 1–0 hemma efter mål av Ethan Galbraith. Det var deras femte raka hemmaseger och åttonde nolla för säsongen, och West Brom förlorade för första gången på elva matcher [2]. Enligt motståndarnas James Morrison hade West Brom tio eller elva fasta situationer utan att göra mål. Mark Robins sa att det fanns frågetecken kring sjukdom och skador före matchen men att laget visade \"resilience and fortitude\" [2]. Stoke hade dessutom ett dygn kortare vila än West Brom. Jag tycker om ett lag som står rätt på hörnor, för det kan man träna på. På Turf Moor möts alltså ett hemmalag som har spelat oavgjort sju gånger av tio och ett bortalag som håller tätt men gör få mål."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Irish News",
+     "title": "jordan ayew at the double as sheffield united ease past struggling burnley 5CN6KTLO2FMRNDRTJOVQS6NLLI",
+     "url": "https://www.irishnews.com/sport/soccer/jordan-ayew-at-the-double-as-sheffield-united-ease-past-struggling-burnley-5CN6KTLO2FMRNDRTJOVQS6NLLI/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Irish News",
+     "title": "mark robins makes case for defence after stoke beat promotion rivals west brom J774DTHNGJKGTNML35BC6JLYII",
+     "url": "https://www.irishnews.com/sport/soccer/mark-robins-makes-case-for-defence-after-stoke-beat-promotion-rivals-west-brom-J774DTHNGJKGTNML35BC6JLYII/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Burnley 2,22, och det är generöst mot ett lag som släpptes förbi tre gånger på en halvtimme [1]. Samtidigt har Stoke gjort betydligt fler mål än chanserna brukar ge och släppt in betydligt färre, och sådant brukar jämna ut sig. Deras åtta nollor [2] bygger på att det mesta har gått deras väg. Burnley spelar ofta oavgjort hemma, och den troligaste siffran är 1–1. Bollen har aldrig läst en tabell. Jag ringar in etta och kryss och litar på att hemmalaget inte förlorar på Turf Moor.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Krysset bär",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Irish News",
+      "title": "jordan ayew at the double as sheffield united ease past struggling burnley 5CN6KTLO2FMRNDRTJOVQS6NLLI",
+      "url": "https://www.irishnews.com/sport/soccer/jordan-ayew-at-the-double-as-sheffield-united-ease-past-struggling-burnley-5CN6KTLO2FMRNDRTJOVQS6NLLI/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Irish News",
+      "title": "mark robins makes case for defence after stoke beat promotion rivals west brom J774DTHNGJKGTNML35BC6JLYII",
+      "url": "https://www.irishnews.com/sport/soccer/mark-robins-makes-case-for-defence-after-stoke-beat-promotion-rivals-west-brom-J774DTHNGJKGTNML35BC6JLYII/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-14T21:24:57.710Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Burnley har spelat tio ligamatcher hemma utan att vinna en enda, och i förra matchen var de slagna efter en dryg halvtimme på Bramall Lane. Tre av målen kom på inlägg och djupledsbollar som ingen satte stopp för, och tränaren bytte ut fyra spelare i paus. Då vet man hur det står till med organisationen bakåt.",
+     "Stoke ligger trea och har hållit nollan åtta gånger. Mot West Brom fick de försvara tio eller elva fasta situationer, stod rätt på varenda en och vann med 1–0. De gör inte många mål, men mot en backlinje som öppnar sig själv behöver de inte heller göra många.",
+     "Alla räknar med att Burnley kryssar sig igenom ännu en hemmamatch. Glöm det. Stoke vet vad de ska göra, och det vet inte Burnley. Jag ringar in en tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–1",
+    "tips": "2026-12-14T21:24:57.710Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är jag jävligt snäll",
+      "Glöm det"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-14T21:25:14.692Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
