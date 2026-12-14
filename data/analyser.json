@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-12T15:19:58.564Z",
+ "uppdaterad": "2026-12-14T19:07:37.178Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1233,6 +1233,78 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-12T15:19:50.484Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879199",
+   "match": "Manchester City – Hull City",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-14T19:07:17.681Z",
+   "text": "Hull kommer till Etihad med en ovan bortavana\n\nHull City är nykomlingen som inte beter sig som en nykomling. Laget vann två bortamatcher i rad i Premier League för första gången på tolv år och kommer nu till ett Manchester City som har släppt in mål i en takt man inte är van vid.\n\nDet jag fastnar för hos Hull är matchen i Bournemouth. Flashscore skriver att hemmalaget slog 597 passningar, det högsta de har haft i en ligamatch den här säsongen, och att Hull ändå vann med 2–0 [1]. Lucas Gourna-Douath gjorde 1–0 efter att Marcus Tavernier slarvat med en passning vid egen straffområdesgräns, och Mohamed Belloumi kom in från bänken och satte 2–0 i krysset. Målvakten Konstantinos Tzolakis blev matchens bästa spelare [1]. Ett lag som låter motståndaren ha bollen och väntar på ett misstag ser du redan på uppvärmningen, för där står ingen och trixar.\n\nEnligt samma sida har Hull inte förlorat någon av sina sex senaste ligamatcher när de lett i halvtid, med fyra segrar och två oavgjorda [1]. Problemet är att mittfältet är tunt. Stroud, Iroegbunam och Morita är skadade och Gelhardt är osäker, så mycket hänger på vem som orkar springa i nittio minuter.\n\nCity har spelat oavgjort mot Arsenal, Brentford och Chelsea på kort tid och däremellan förlorat mot Barcelona i Europa. Mot Chelsea släppte laget in tre mål på hemmaplan. Det som saknas där löser man med en hink bollar och en lång eftermiddag med försvarsspel vid fasta situationer.\n\nTipset: 1 (Säker hemmaseger)\n\nPrognosen ger City mycket stor chans att vinna, och det väger tungt. Hull har däremot släppt in drygt sex mål färre än chanserna mot dem borde ha gett, och sådan tur brukar ta slut. På Etihad kommer de att få försvara sig i en hel match. Bournemouth hade bollen 597 passningar utan att göra mål [1], så Hulls sätt att spela fungerar, men City skapar mer än Bournemouth gör. Med tre oavgjorda ligamatcher på kort tid i City finns det skäl att fundera på krysset. Jag ringar ändå bara in ettan.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Hull kommer till Etihad med en ovan bortavana",
+   "lead": "Hull City är nykomlingen som inte beter sig som en nykomling. Laget vann två bortamatcher i rad i Premier League för första gången på tolv år och kommer nu till ett Manchester City som har släppt in mål i en takt man inte är van vid.",
+   "paragraphs": [
+    "Det jag fastnar för hos Hull är matchen i Bournemouth. Flashscore skriver att hemmalaget slog 597 passningar, det högsta de har haft i en ligamatch den här säsongen, och att Hull ändå vann med 2–0 [1]. Lucas Gourna-Douath gjorde 1–0 efter att Marcus Tavernier slarvat med en passning vid egen straffområdesgräns, och Mohamed Belloumi kom in från bänken och satte 2–0 i krysset. Målvakten Konstantinos Tzolakis blev matchens bästa spelare [1]. Ett lag som låter motståndaren ha bollen och väntar på ett misstag ser du redan på uppvärmningen, för där står ingen och trixar.",
+    "Enligt samma sida har Hull inte förlorat någon av sina sex senaste ligamatcher när de lett i halvtid, med fyra segrar och två oavgjorda [1]. Problemet är att mittfältet är tunt. Stroud, Iroegbunam och Morita är skadade och Gelhardt är osäker, så mycket hänger på vem som orkar springa i nittio minuter.",
+    "City har spelat oavgjort mot Arsenal, Brentford och Chelsea på kort tid och däremellan förlorat mot Barcelona i Europa. Mot Chelsea släppte laget in tre mål på hemmaplan. Det som saknas där löser man med en hink bollar och en lång eftermiddag med försvarsspel vid fasta situationer."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Flashscore",
+     "title": "www.flashscore.co.uk",
+     "url": "https://www.flashscore.co.uk/news/football-premier-league-hull-climb-into-top-10-with-impressive-win-at-bournemouth/p6qHKHvB/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger City mycket stor chans att vinna, och det väger tungt. Hull har däremot släppt in drygt sex mål färre än chanserna mot dem borde ha gett, och sådan tur brukar ta slut. På Etihad kommer de att få försvara sig i en hel match. Bournemouth hade bollen 597 passningar utan att göra mål [1], så Hulls sätt att spela fungerar, men City skapar mer än Bournemouth gör. Med tre oavgjorda ligamatcher på kort tid i City finns det skäl att fundera på krysset. Jag ringar ändå bara in ettan.",
+    "signs": [
+     0
+    ],
+    "note": "Säker hemmaseger",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Flashscore",
+      "title": "www.flashscore.co.uk",
+      "url": "https://www.flashscore.co.uk/news/football-premier-league-hull-climb-into-top-10-with-impressive-win-at-bournemouth/p6qHKHvB/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-14T19:07:17.681Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Hull har vunnit två bortamatcher i rad och det är bra jobbat. I Bournemouth lät de hemmalaget slå 597 passningar, stod still och väntade på ett misstag. Men Hull har släppt in drygt sex mål färre än chanserna mot dem borde ha gett, och sådan tur tar slut.",
+     "Dessutom saknar de tre mittfältare, och ett lag som ska försvara sig i nittio minuter på bortaplan behöver folk som orkar springa. När benen tar slut efter en timme kommer City in i straffområdet hela tiden.",
+     "City har spelat oavgjort tre gånger och släppte in tre mål mot Chelsea, så de kommer att släppa till något. Lugn nu, de vinner ändå. Etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–1",
+    "tips": "2026-12-14T19:07:17.681Z",
+    "uppdrag": {
+     "fraser": [
+      "Lugn nu",
+      "Då är jag jävligt snäll"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-14T19:07:29.571Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
