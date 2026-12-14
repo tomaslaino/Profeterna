@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-14T20:30:01.939Z",
+ "uppdaterad": "2026-12-14T20:51:02.404Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -980,14 +980,21 @@
     "Coventry City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:01:38.536Z",
-   "rubrik": "Lampard håller kvar backlinjen högt, supportrarna håller andan",
+   "skriven": "2026-12-14T20:35:34.751Z",
+   "rubrik": "Lampard vägrar ligga lågt – just det skrämmer supportrarna",
    "ingress": null,
-   "summering": "Bournemouth bär på högerbacksfrågan och känslan av att ha släppt sköra mästare. Coventrys supportrar ser långsamma backar, en tränare som vägrar backa hem och ett lag som tappar fattningen efter första insläppta målet.",
+   "summering": "Bournemouth ser tunga ut i benen och tränarens byten ifrågasätts. Coventrys supportrar fruktar att Lampards höga backlinje och dyra bänk leder till ännu en storförlust.",
    "delar": [
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+       "avsnitt": "442 - ARSENAL IN TROUBLE?! Can Bournemouth Make It WORSE?",
+       "datum": "2026-12-12",
+       "adress": "https://www.afcbpodcast.com/podcasts/442-arsenal-in-trouble-can-bournemouth-make-it-worse",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Bournemouth",
        "avsnitt": "Liverpool v AFC Bournemouth - EFL Cup Quarter Final Wednesday 8PM · Premier League 26/27 · Dean Court Redevelopment",
@@ -1017,15 +1024,59 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Efter förlusten mot Arsenal menar en del supportrar att mästarna var sköra och borde ha gått att slå. Det som saknades var lugn och list.",
-         "s": "o",
+         "t": "Supportrarna tycker att laget ser slitet ut efter matcherna i Europa och att tröttheten är det verkliga problemet, inte skadorna. Mot Plzeň sprang laget kortast sträcka hittills i säsong, och ligacupkvartsfinalen på Anfield väntar mitt i veckan.",
+         "s": "h",
          "podd": [
-          "Vital Bournemouth"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-12"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Försvaret var felfritt länge, men i de senaste matcherna har de individuella misstagen kommit, särskilt från James Hill. Supportrarna tror att tröttheten ligger bakom.",
+         "s": "h",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "En av värdarna oroar sig för David Brooks, som han älskar men som ser frånvarande ut, och för den dyre Álvaro Rodríguez, som inte levererar. När två sådana spelare underpresterar blir hela elvan instabil.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna menar att roteringen inte har fungerat i mer än en match. Både i Prag och i Vigo var laget dåligt tills ordinarie spelare kom in, och båda gångerna var det Tyler Adams som vände matchen. Med många byten saknas samspelet.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Utan Evanilson, Rayan, Tavernier och Kluivert finns nästan inga mål i laget. Supportrarna såg ett lag som saknade idéer, spelade bollen i sidled och var helt tandlöst framåt.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1033,46 +1084,63 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Högerbacksplatsen ses som klubbens eviga huvudvärk. Supportrarna tycker att den borde vara lättast att fylla, men klubben misslyckas med den gång på gång.",
+         "t": "Supportrarna kritiserar tränarens byten. Han byter för sent och byter ut hela lagdelar på en gång, samtidigt som matchvinnare som Rayan och Tavernier blir sittande på bänken trots att de är tillgängliga.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-12"
          ],
-         "typ": "forum"
-        },
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Trots framgångarna upplever supportrarna att fans av andra klubbar fortfarande ser Bournemouth som en liten och löjlig klubb som inte går att ta på allvar.",
+         "t": "Efter tre matcher utan seger och med Arsenal borta och Anfield framför sig har Coventry hemma plötsligt blivit en mycket viktig match. Värdarna tycker att det är överdrivet och vill ta det lugnt, men poängen behövs.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-12"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Vital Bournemouth räknar man inte med att den värvade högerbacken kommer tillbaka, hur det än går med anklagelserna mot honom. Bland supportrarna sägs att det fanns fler problem, bland annat att han kom för sent till möten.",
-      "Det river upp ett gammalt sår: platsen som borde vara lättast att fylla i hela fotbollen ger klubben ”ständigt problem”.",
-      "Förlusten mot Arsenal svider på sitt eget sätt. En del menar att mästarna var sköra och gick att slå, och att det enda som fattades var lugn och list."
+      "I podden Back Of The Net är man säker på att tröttheten efter Europaspelet är det verkliga problemet, inte skadorna. Mot Plzeň sprang laget kortast sträcka hittills i säsongen. Tröttheten syns bakåt också, där James Hill gör misstag som han inte gjorde i början av säsongen.",
+      "Värdarna sågar också tränarens byten, som kommer för sent. De undrar varför Tyler Adams, som vände både matchen i Prag och den i Vigo, blev kvar på bänken.",
+      "Att Coventry hemma plötsligt känns jätteviktig medger de själva är lite fånigt, men det är därför man samlar poäng."
      ],
      "citat": {
-      "sagt": "Men vi borde ha tagit tre poäng – de är de tråkigaste och skörast mästarna i historien!",
-      "vem": "Happy Harbinger",
-      "podd": "Vital Bournemouth",
-      "typ": "forum",
-      "datum": "2026-12-14"
-     }
+      "sagt": "Det verkar som att vi sprang kortare än i någon annan match den här säsongen. Det är nästan som att vi är lite tunga i benen.",
+      "vem": null,
+      "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+      "typ": "podd",
+      "datum": "2026-12-12"
+     },
+     "namn": [
+      "James Hill",
+      "Tyler Adams"
+     ],
+     "paSpel": "Plötsligt en nyckelmatch, inklämd i ett slitsamt schema med ligacupen på Anfield."
     },
     {
      "lag": "Coventry City",
      "kallor": [
+      {
+       "podd": "Sky Blue Fans TV",
+       "avsnitt": "Coventry City FC LIVE Podcast | THRASHED",
+       "datum": "2026-12-14",
+       "adress": "https://podcasters.spotify.com/pod/show/skybluefanstv/episodes/Coventry-City-FC-LIVE-Podcast--THRASHED-e3u62he",
+       "typ": "podd"
+      },
       {
        "podd": "Sky Blues Talk",
        "avsnitt": "AFC Bournemouth vs Coventry City (A) - Vitality Stadium - Sat 19th December (3pm KO) · Coventry City vs Aston Villa (H) - CBS Arena - Sun 13th December (4.30pm KO) · Where we getting our next 6 wins from?",
@@ -1104,24 +1172,19 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "Lokaltidningen skriver att mittbacken Aurèle Amenda är tillbaka i truppen efter tre månaders frånvaro och satt på bänken mot Villa. Frank Lampard räknade honom till ”lagets ryggrad”, vilket tyder på att han snart kan starta.",
-         "s": "b",
+         "t": "Femmannaförsvaret har nu kostat 11 insläppta mål på två hemmamatcher, mot Brighton och Villa. Värdarna vill hellre se ytterforwards och ett lag som går för det, även om det blir förlust.",
+         "s": "h",
          "podd": [
-          "Coventry Telegraph"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna menar att allt bra går via Jack Rudoni, men att mittfältet är strukturellt fel. När Rudoni spelar som tia offras en mittfältare, och det utnyttjar motståndarna.",
          "s": "o",
@@ -1134,37 +1197,48 @@
          "typ": "forum"
         },
         {
-         "t": "Laget fastnar mellan två spelsätt. Supportrarna vill ha en enda identitet med små justeringar efter motståndet och hänvisar till att systemet från hemmasegrarna gett säsongens bästa matcher.",
-         "s": "o",
+         "t": "Laget faller ihop direkt efter ett insläppt mål. I tre–fyra matcher i rad har nästa mål kommit bara minuter senare, och spelarna hinner aldrig samla sig.",
+         "s": "h",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "När laget försvarar i 4-4-2 får motståndarna en extra man på mittfältet och spelar lätt runt Coventry. Supportrarna vill att laget försvarar i en platt 4-5-1.",
-         "s": "o",
+         "t": "Bobby Thomas ger upp när han blir sprungen förbi och joggar bara tillbaka. Supportrarna har sett det flera gånger och tycker det säger något om kaptenens inställning.",
+         "s": "h",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Fler vill ha in fysik på mittfältet, men en supporter invänder att Frank Onyeka mest har jagat skuggor och att Caleb Yirenkyi är grön och mer av en åtta. Truppen saknar helt enkelt fysik.",
+         "t": "Lampard placerade den renodlade yttern Sakamoto som wingback. Då försvinner den extra mittfältaren som systemet bygger på, och därför blev laget överkört centralt.",
          "s": "o",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Carl Rushworth har tappat självförtroendet. Värdarna talar om en förbannelse i Coventry där målvakter är bra en säsong och sedan faller ihop, och undrar om bytet av målvaktstränare har slagit fel.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1172,26 +1246,15 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna jämför med Mark Robins, som efter tunga förluster ställde upp laget för att ta en poäng och hålla nollan. De tvivlar på att Frank Lampard har det i sig, även om andra påminner om hans fula 5-3-2-segrar första säsongen.",
-         "s": "o",
+         "t": "Över 100 miljoner pund i sommarvärvningar satt på bänken medan nio spelare från förra säsongens Championship-lag startade. Värdarna tycker att Lampard är för lojal mot laget som tog klubben upp.",
+         "s": "h",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna oroar sig för att en rad storförluster ska knäcka det lilla som finns kvar av tron. Då spelar det ingen roll vem laget möter.",
-         "s": "o",
-         "podd": [
-          "Sky Blues Talk"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -1213,23 +1276,22 @@
       }
      ],
      "text": [
-      "På Sky Blues Talk fruktar man en ny stryk om Frank Lampard envisas med den höga backlinjen mot ett snabbt och följsamt Bournemouth. Backarna hinner inte ikapp bollarna bakom sig, men Lampard säger efter storförlusten att laget inte kom till Premier League för att ”ligga lågt och försvara oss”.",
-      "Supportrarna minns Mark Robins, som efter tunga förluster ställde upp laget för en poäng och en nolla, och tvivlar på att det finns i Lampards DNA. Andra påminner om de fula segrarna med femmannaback första säsongen.",
-      "Lokaltidningen ser ett mönster: när första målet går in blir laget ”groggy” och släpper ofta in ett till inom några minuter."
+      "Över 100 miljoner pund i sommarvärvningar sitter på bänken, och i podden Sky Blue Fans TV tycker man att Frank Lampard är för lojal mot laget som tog klubben upp.",
+      "Efter storförlusten lovade han att laget inte ska ”ligga lågt och försvara oss”. Just det skrämmer på forumet Sky Blues Talk, där man fruktar att den höga backlinjen saknar fart och blir överkörd av det snabba Bournemouth. Somliga saknar Mark Robins, som efter tunga nederlag ställde upp laget för en poäng och en nolla.",
+      "Lokaltidningen noterar att laget verkar ”groggy” efter ett insläppt mål och ofta släpper in nästa bara minuter senare."
      ],
      "citat": {
-      "sagt": "Det borde vara ett spelsätt, en identitet, med små justeringar från vecka till vecka beroende på motståndet.",
-      "vem": "SkyBlue_Bear83",
-      "podd": "Sky Blues Talk",
-      "typ": "forum",
+      "sagt": "Vi behöver en sergeant som tar tag i folk och ger dem en ordentlig utskällning när de förtjänar det.",
+      "vem": null,
+      "podd": "Sky Blue Fans TV",
+      "typ": "podd",
       "datum": "2026-12-14"
      },
      "namn": [
       "Frank Lampard",
-      "Lampard",
       "Mark Robins"
      ],
-     "paSpel": "Tron: en rad storförluster till kan knäcka det lilla som finns kvar."
+     "paSpel": "Att slippa ännu en storförlust som knäcker det sista av tron."
     }
    ]
   },
@@ -1242,14 +1304,21 @@
     "Stoke City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:01:58.741Z",
-   "rubrik": "Celestini vet inte hur länge Walker blir borta",
+   "skriven": "2026-12-14T20:46:09.468Z",
+   "rubrik": "Burnley-podden ger Stoke en karta över högerkanten",
    "ingress": null,
-   "summering": "Burnley saknar Kyle Walker på obestämd tid men väntar sig Hjalmar Ekdal tillbaka snart. Stoke väntar på besked om Ben Johnson efter bytet mot West Brom.",
+   "summering": "Burnley läcker på högerkanten och spricker under press medan podden grälar om tränaren. Stoke kommer med en ny tro på sina ledningar men saknar någon som springer förbi.",
    "delar": [
     {
      "lag": "Burnley",
      "kallor": [
+      {
+       "podd": "TurfCast",
+       "avsnitt": "The Full-Time Show | SHEFFIELD UNITED 3-0 BURNLEY",
+       "datum": "2026-12-13",
+       "adress": "https://shows.acast.com/turfcastpodcast/episodes/the-full-time-show-sheffield-united-3-0-burnley",
+       "typ": "podd"
+      },
       {
        "podd": "Burnley FC",
        "avsnitt": "CELESTINI'S PRESS POINTS: SHEFFIELD UNITED",
@@ -1272,47 +1341,136 @@
           "2026-12-14"
          ],
          "typ": "lokal"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
         {
-         "t": "Celestini sa i fredags att Hjalmar Ekdals skada inte är allvarlig och att han kunde vara tillbaka i spel inom ett par dagar.",
-         "s": "b",
+         "t": "Att Celestini fortsätter att starta Aaron Ramsey är för värdarna det tydligaste varningstecknet. De tycker att han inte ens borde komma in från bänken. Han är för lätt att ta bollen ifrån, och ett av målen kom efter att han tappat den.",
+         "s": "o",
          "podd": [
-          "Burnley FC"
+          "TurfCast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-13"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         },
         {
-         "t": "Dastan Satpaev är tillbaka i träning med laget. Celestini sa i fredags att det dröjer till den här veckan innan han får mer speltid.",
-         "s": "b",
+         "t": "Att Reo Hatate petades ses som det stora misstaget. Han är mittfältets motor som springer och pressar mer än folk ser. Utan honom fick Sheffield United gott om tid på mitten.",
+         "s": "o",
          "podd": [
-          "Burnley FC"
+          "TurfCast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-13"
          ],
-         "typ": "lokal"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Enligt supportrarna har motståndarna lärt sig att Oliver Sonne aldrig går in i närkamper. De spelar därför ut bollen på Burnleys högerkant och får fritt fram att slå inlägg. Två av Sheffields mål kom från den sidan.",
+         "s": "o",
+         "podd": [
+          "TurfCast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna ser ett lag som rasar så fort det blir pressat. Sheffield United behövde inte spela bra, bara pressa och vänta på misstagen. Alla tre målen kom efter att Burnley tappat egen boll.",
+         "s": "o",
+         "podd": [
+          "TurfCast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Burnleys anfallare gör aldrig djupledslöpningar som Brereton Díaz gjorde vid andra målet. Vardy och Amdouni kommer i stället ner och möter bollen.",
+         "s": "h",
+         "podd": [
+          "TurfCast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En av värdarna tror att spelarna redan har slutat lyssna på Celestini, precis som på företrädaren Hayen. Han menar att de spelar för sig själva för att locka köpare i januari och att tränaren måste bort före januari annars åker laget ur.",
+         "s": "o",
+         "podd": [
+          "TurfCast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Värdarna tror inte att Burnley kan slå vare sig Stoke eller Lincoln just nu. Laget har ännu inte vunnit en hemmamatch, och den match de pekar ut som ett måste är den mot Lincoln den 29 december.",
+         "s": "o",
+         "podd": [
+          "TurfCast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Kyle Walker är skadad och missar lördagens match, och Fabio Celestini kunde på fredagens presskonferens inte säga hur många veckor han blir borta.",
-      "Beskedet om Hjalmar Ekdal var ljusare: tränaren kallade skadan ”inget allvarligt” och räknade med honom igen inom ett par dagar.",
-      "Dastan Satpaev tränar åter med laget, men enligt Celestini får han mer speltid först den här veckan."
+      "I podden TurfCast har man räknat ut det som motståndarna redan vet: Oliver Sonne går aldrig in i närkamper, så bollen spelas ut på Burnleys högerkant och inläggen kommer med ”tio meter fritt”. Kyle Walker, som supportrarna numera hellre ser där, är dessutom skadad.",
+      "Mot Sheffield United rasade laget så fort det blev pressat, och alla tre målen kom efter egna bolltapp.",
+      "Om Fabio Celestini är värdarna oense. En tror att spelarna redan har slutat lyssna, en annan att det inte spelar någon roll vem som sparkas så länge ledarstaben är kvar."
      ],
+     "citat": {
+      "sagt": "Det enda de gjorde var att pressa. Det var allt. De pressade oss bara, och det visar hur sköra vi är.",
+      "vem": null,
+      "podd": "TurfCast",
+      "typ": "podd",
+      "datum": "2026-12-13"
+     },
      "namn": [
+      "Oliver Sonne",
       "Kyle Walker",
-      "Fabio Celestini",
-      "Hjalmar Ekdal",
-      "Dastan Satpaev"
-     ]
+      "Fabio Celestini"
+     ],
+     "paSpel": "Celestinis framtid, fast podden har redan avskrivit matchen och väntar på Lincoln."
     },
     {
      "lag": "Stoke City",
      "kallor": [
+      {
+       "podd": "Every Step Along The Way - A Stoke City Podcast",
+       "avsnitt": "Match Review: Stoke 1-0 West Brom",
+       "datum": "2026-12-13",
+       "adress": "https://shows.acast.com/every-step-along-the-way/episodes/match-review-stoke-1-0-west-brom",
+       "typ": "podd"
+      },
       {
        "podd": "Stoke-on-Trent Live",
        "avsnitt": "Stoke City dealt Ben Johnson blow as on-loan star taken off vs West Brom",
@@ -1337,15 +1495,121 @@
          "typ": "lokal"
         }
        ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Bosun Lawal har mest spelat mittback men värvades som defensiv mittfältare, och han dominerade mittfältet mot West Brom. Värdarna tror att det blir det nya normala när Ben Johnson är tillbaka, och att Djibril Soumaré kan få svårt att ta tillbaka platsen.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Med Lamine Cisse borta har laget ingen med fart som kan sträcka ut motståndarna och springa förbi dem. Ingen annan i truppen gör det han gör, och snabbe Ato Ampah från U21 saknas också.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Den 20-årige vänsterwingbacken Luca Bombino beskrivs som exceptionell i försvarsspelet och blir allt bättre. Eric Bocat var nyckelspelare tidigt på säsongen, men värdarna tror inte att han skulle få tillbaka platsen ens om han var frisk.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "På mittfältet tar Lawal gärna en touch för mycket, och några gånger blev han av med bollen när han tog emot med ryggen mot mål. Han kom undan mot West Brom men måste lära sig spela bollen snabbare.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Bae Jun-Ho har fått mycket kritik men gjorde sin bästa match sedan första säsongen. Han jobbade hem, pressade och slog passningen som öppnade West Broms försvar inför målet, och några på läktaren stod upp och applåderade honom.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Förr behövde Stoke leda med 2–0 innan supportrarna vågade slappna av. Nu känner de sig säkra på att laget håller en 1–0-ledning, och efter nio–tio år av apati känns kopplingen till spelarna tillbaka.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Burnley kallas ett uselt lag med bara tre poäng hemma, men just därför desperat efter en hemmaseger. Värdarna väntar sig en svår och fysisk match och är glada att Ethan Galbraith är frisk.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
       }
      ],
      "text": [
-      "Lokaltidningen skriver att Ben Johnson, försvararen som Stoke lånar från Ipswich, fick behandling i mitten av första halvlek mot West Brom och byttes ut kort därefter.",
-      "Han har spelat 21 matcher för Stoke den här säsongen, och mot West Brom var det Justin Devenny som kom in i hans ställe."
+      "Stokes supportrar vågar numera slappna av redan vid 1–0 och litar på att laget håller ledningen. Efter år av apati känns kopplingen till spelarna tillbaka, säger man i podden Every Step Along The Way.",
+      "Det som saknas är fart. Med Lamine Cisse borta finns ingen som kan sträcka ut motståndarna och springa förbi dem.",
+      "Bosun Lawal värvades som defensiv mittfältare men har mest spelat mittback. Mot West Brom dominerade han mittfältet, och värdarna tror att han behåller platsen där även när Ben Johnson är tillbaka."
      ],
+     "citat": {
+      "sagt": "På mittfältet blev han faktiskt tagen på sängen ett par gånger.",
+      "vem": null,
+      "podd": "Every Step Along The Way - A Stoke City Podcast",
+      "typ": "podd",
+      "datum": "2026-12-13"
+     },
      "namn": [
-      "Ben Johnson",
-      "Justin Devenny"
+      "Lamine Cisse",
+      "Bosun Lawal",
+      "Ben Johnson"
      ]
     }
    ]
