@@ -15,23 +15,35 @@
   "401880054",
   "401880051"
  ],
- "skriven": "2026-12-14T20:18:26.632Z",
+ "skriven": "2026-12-14T21:59:02.737Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-14T20:09:28.317Z",
- "rubrik": "En klubb väntar på en dom, en annan kanske på nya ägare",
+ "underlag": "2026-12-14T21:49:52.188Z",
+ "rubrik": "Två tränare sitter löst och Derby väntar på nya ägare",
  "notiser": [
   {
-   "slag": "besked",
-   "lag": "Manchester City",
-   "namn": "Manchester City",
-   "text": "väntar på utfallet av överklagandet av den fällande domen för brott mot Premier Leagues finansiella regler. Förhandlingarna inför en ny oberoende kommission pågår hela matchveckan, och beskedet väntas inom 30 dagar."
+   "slag": "aterseende",
+   "lag": "Leeds United",
+   "namn": "Harry Wilson",
+   "text": "möter sin gamla klubb Fulham, och värdarna i Leedspodden väntar sig att han är extra laddad."
+  },
+  {
+   "slag": "sitter_lost",
+   "lag": "Fulham",
+   "namn": "Arbeloa",
+   "text": "har supportrarna emot sig. Charlie Kipp i Fulhamish tror att laget åker ur om inte tränaren byts och skulle sparka honom nu, och många tvivlar på att han kan motivera spelarna."
+  },
+  {
+   "slag": "sitter_lost",
+   "lag": "Burnley",
+   "namn": "Fabio Celestini",
+   "text": "har enligt en värd i TurfCast redan tappat spelarna, precis som företrädaren Hayen. Värden menar att tränaren måste bort före januari, annars åker laget ur."
   },
   {
    "slag": "besked",
    "lag": "Derby County",
    "namn": "Derby County",
-   "text": "kan få en ny majoritetsägare: enligt lokaltidningen förhandlar Clowes och Turki Alalshikh åter om ett köp, som ska vara klart före januarifönstret så att flera nyförvärv kan göras i kampen mot nedflyttning."
+   "text": "väntar på ett majoritetsköp. Enligt lokaltidningen förhandlar Clowes och Turki Alalshikh åter, och målet är att affären ska vara klar före januarifönstret så att flera nyförvärv kan göras."
   }
  ]
 }
