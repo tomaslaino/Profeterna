@@ -1,48 +1,48 @@
 {
- "omgang": "2026-12-12-st4983",
+ "omgang": "2026-12-19-st4984",
  "matcher": [
-  "401878742",
-  "401878743",
-  "401878744",
-  "401879206",
-  "401880100",
-  "401880098",
-  "401880097",
-  "401880095",
-  "401880092",
-  "401880090",
-  "401880089",
-  "401880066",
-  "401880065"
+  "401879200",
+  "401879199",
+  "401879201",
+  "401878740",
+  "401880086",
+  "401880085",
+  "401880084",
+  "401880082",
+  "401880081",
+  "401880077",
+  "401880056",
+  "401880054",
+  "401880051"
  ],
- "skriven": "2026-12-12T03:15:37.434Z",
+ "skriven": "2026-12-14T20:17:53.485Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "Det som tränas på tisdag syns på lördag",
+  "rubrik": "Första insläppta målet ska man planera för",
   "stycken": [
-   "Allt som händer en lördag har bestämts tidigare i veckan, på en träningsplan där det bara finns en tränare, tjugo spelare och en materialare som samlar ihop bollarna. Publiken kommer bara för att se hur det blev.",
-   "I Sheffield United har man enligt matchbladet bestämt sig för fasta situationer, och supportrarna tycker att det duger. Det är ett sunt beslut. En hörna är det enda i fotbollen som man kan öva in exakt likadant fyrtio gånger på en tisdag. Den som har gjort det vet på lördagen var han ska stå, och han behöver inte fråga någon.",
-   "Orsak och verkan fungerar åt båda hållen. I Swansea har Alexandersson enligt supportrarna pillat på kantspelet som fungerade, och nu står högerkanten öppen. Man flyttar en spelare en meter på tisdagen och ser hålet på lördagen, strax efter fyra svensk tid.",
-   "Själv har jag tippat på samma sätt i trettio år. Jag läser vad lagen har gjort under veckan och sätter mina tecken efter det. Min fru säger att mina resultat inte skiljer sig nämnvärt från hennes, och hon väljer efter tröjfärgerna. Det beror på att hennes lag också har tränat.",
-   "Läs därför matchbladen före lunch. Där står det som hände i tisdags, och mer än så behöver ingen veta."
+   "Jag har tränat lag i många år och planerat för det mesta. Det jag har planerat allra mest för är det första insläppta målet. Det kommer i ungefär varannan match, och då finns det ingen anledning att bli förvånad när det kommer.",
+   "Enligt matchbladen spelar Portsmouth jämnt mot lag med betydligt större budgetar, och ändå får motståndarna gång på gång göra första målet. Där har någon planerat för en hel match utan mål. Jag har aldrig sett en sådan plan hålla hela vägen, och jag har sett väldigt många planer.",
+   "Coventry har samma problem fast åt andra hållet. Supportrarna beskriver ett lag som tappar fattningen efter första insläppta målet. Humöret brukar få skulden, men humöret följer bara de instruktioner som spelarna har fått. Får de inga instruktioner följer det ingenting.",
+   "I mina omklädningsrum satt det alltid en lapp för den situationen. Den satt bredvid lappen för ledning och var exakt lika lång. Spelarna läste den sällan, eftersom de kunde den utantill.",
+   "Med kupongen är det likadant. Man fyller i den i lugn och ro i veckan, och när första målet går åt fel håll på lördagseftermiddagen har man redan bestämt sig för att inte ändra något. Min fru kallar det envishet, men hon har aldrig haft något lag."
   ]
  },
  "sidan": [
   {
-   "lag": "Portsmouth",
-   "text": "Portsmouthsången Pompey Chimes föddes kring Royal Artillery, ett lag som spelade inom hörhåll från stadshusets klocktorn. Supportrarna sjöng efter klockslagen och kallade sången The Town Hall Chimes. När laget uteslöts ur Southern League 1899 tog de med sig både sången och smeknamnet Pompey till Fratton Park.",
+   "lag": "Leyton Orient",
+   "text": "Klubben hette Clapton Orient när spelarna tog värvning i Footballers' Battalion och stred vid Somme 1916. Tre av dem dog där. William Jonas och Richard McFadden hade vuxit upp tillsammans och delade hus i Clapton. Enligt McFaddens brev sa Jonas \"Goodbye Mac\" innan han gick upp ur skyttegraven.",
    "kalla": {
-    "source": "Wikipedia",
-    "title": "History of Portsmouth F.C.",
-    "url": "https://en.wikipedia.org/wiki/History_of_Portsmouth_F.C.",
+    "source": "wlv.ac.uk",
+    "title": "Leyton Orient: Remembering The Footballers Who Took The Lead In The Great War",
+    "url": "https://www.wlv.ac.uk/research/research-centres/centre-for-historical-research/football-and-war-network/football-and-war-blog/2024/leyton-orient-remembering-the-footballers-who-took-the-lead-in-the-great-war-part-one",
     "publishedAt": null
    }
   },
   {
    "lag": "Notts County",
-   "text": "När Juventus ville ha nya tröjor ordnade spetshandlaren Tom Gordon Savage från Nottingham svartvita ränder, som hemstadens Notts County hade. Årtalet brukar anges till 1903, men en sporttidning från Milano visar Juventus i de nya färgerna redan den 9 december 1901.",
+   "text": "Juventus fick sina svartvita ränder via Tom Gordon Savage, en spetshandlare från Nottingham som bodde i Turin. De gamla rosa tröjorna var utslitna, och den nya satsen kom från Nottingham. Länge sades det att bytet skedde 1903, men en tidningsspalt från Milano visar att Juventus bar de nya färgerna redan den 9 december 1901.",
    "kalla": {
     "source": "LeftLion",
     "title": "Tom Gordon Savage, the Nottingham Man Responsible for Juventus' Iconic Stripes",
@@ -52,18 +52,23 @@
   }
  ],
  "kaseri": {
-  "av": "Agneta Forsell",
-  "om": "blomsterhandlare, Västervik",
-  "rubrik": "Bokstaven h i Fulham bör få vila i fred",
+  "av": "Tobias Wennberg",
+  "om": "kvalitetstekniker på bilfabrik, Torslanda",
+  "rubrik": "Rutinbeskrivning för lördagar, reviderad version",
   "stycken": [
-   "Jag vill härmed, med all respekt för de många som genom åren har haft glädje av Stryktipset, framföra mitt bestämda missnöje med det sätt på vilket londonklubben Fulham uttalas i mitt hem varje lördag.",
-   "Min make och hans bror, som har tippat tillsammans i sjutton år, säger konsekvent Full-hamm, med ett tydligt h och ett m som de gärna dröjer vid, trots att jag vid upprepade tillfällen har påpekat att klubben enligt all tillgänglig sakkunskap heter något närmare Fullum.",
-   "För fyra år sedan skrev jag uttalet på en lapp som jag satte upp på kylskåpet, men lappen har sedan dess använts till att anteckna garderingar, och veckan därpå sade min svåger Saut-hamton med samma frimodighet.",
-   "Jag vädjar därför till redaktionen att i fortsättningen ange uttalet inom parentes efter varje engelskt lagnamn, och till alla som tippar att åtminstone inte höja rösten när de säger fel."
+   "Tröjan tas fram på fredagskvällen och hängs på sovrumsdörren. Det är en gul Norwichtröja som jag köpte vid Carrow Road för elva år sedan. Den tvättas i trettio grader och aldrig tillsammans med något annat.",
+   "Kaffet bryggs strax efter lunch. Koppen är den vita med en spricka vid örat, och den har klarat två flyttar och en bröllopsdag. Efteråt diskas den för hand och ställs längst in i skåpet, så att ingen annan tar den en vardag.",
+   "Stolen är fåtöljen närmast fönstret. Min sambo har föreslagit att vi möblerar om. Jag har svarat att det går bra under sommaruppehållet, när det inte påverkar driften.",
+   "Raderna läggs in i mobilen efter kaffet. Sedan ligger telefonen med skärmen nedåt på vänster armstöd. En gång hamnade den på det högra. Det dokumenterades, och det har inte hänt igen."
   ],
-  "form": "insandare"
+  "form": "ritualer"
  },
  "kasorer": [
+  {
+   "av": "Tobias Wennberg",
+   "om": "kvalitetstekniker på bilfabrik, Torslanda",
+   "form": "ritualer"
+  },
   {
    "av": "Agneta Forsell",
    "om": "blomsterhandlare, Västervik",
