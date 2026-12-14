@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-14T21:21:05.109Z",
+ "uppdaterad": "2026-12-14T21:35:59.067Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2619,16 +2619,142 @@
     "Queens Park Rangers"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:03:55.316Z",
-   "rubrik": "Ingen säger något om Dunne, och Kieffer Moore väntar",
+   "skriven": "2026-12-14T21:26:13.581Z",
+   "rubrik": "Kieffer Moore är hela Wrexham, och QPR vet det",
    "ingress": null,
-   "summering": "Från Wrexham hörs ingenting den här veckan. QPR kommer med en backlinje som oroar i luften mot Moore och en ytter som buades ut men ändå avgjorde senast.",
+   "summering": "Wrexhams anfall hänger på en isolerad Kieffer Moore, och QPR saknar just den försvarare som skulle ha mött honom i luften. Hos gästerna är frågan också hur länge Harvey Vale står ut med sin egen läktare.",
    "delar": [
     {
      "lag": "Wrexham",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Rob. Ryan. Red.",
+       "avsnitt": "Episode 342: Toughsheet",
+       "datum": "2026-12-14",
+       "adress": "https://shows.acast.com/6486dd5af5bfbf001188bea7/episodes/episode-342",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "En av värdarna anser att Danny Imray spelade bort sin plats och att Issa Kaboré nu ska ha högerwingbacken. Den andra är skeptisk till Kaboré, som han tycker är ojämn och svag defensivt.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Kieffer Moore står isolerad och tvingas falla djupt och ut till vänsterkanten för att få bollen. Han kommer inte in i straffområdet. Stoppar motståndaren Moore har de stoppat hela Wrexham.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Wrexham hade bollen mot Bolton men flyttade den långsamt, statiskt och förutsägbart. Enligt värdarna är problemet inte bara att det saknas en anfallare utan att laget inte skapar något över huvud taget.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Segrarna mot Lincoln och Portsmouth var enligt värdarna inte förtjänta. Lincollmatchen borde ha slutat 0–0. De befarar att Wrexham har presterat över förmåga och att resultaten snart kommer ikapp de svaga underliggande siffrorna.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Nathan Broadhead gjorde ett piggt inhopp i sin första match sedan augusti och fick saker att hända. Också han föll dock djupt, och då fanns det ingen kvar längst fram.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "I slutet mot Bolton bestod planen bara av långa diagonaler mot mittbacken Joe Worrall i hopp om en nick vidare. Värdarna jämför det med Manchester Uniteds långa bollar mot Harry Maguire.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna tycker att det är anmärkningsvärt att Wrexham ligger där de ligger med den trupp de har. Ändå anser de att laget i grunden bara är medelmåttigt.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Wrexham har det svårt mot lag som låter dem ha bollen och klarar sig bättre mot topplagen. QPR flyttar bollen snabbt men släppte till mycket mot Watford, så värdarna tror att Wrexham bör få chanser.",
+         "s": "o",
+         "podd": [
+          "Rob. Ryan. Red."
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "”Klarar ett lag av Kieffer Moore så har de klarat av Wrexham”, säger man i podden Rob. Ryan. Red. Moore står isolerad och måste falla djupt och ut mot vänsterkanten för att få bollen, och då kommer han aldrig in i straffområdet.",
+      "Mot Bolton gick bollen långsamt och förutsägbart, och på slutet återstod bara långa diagonaler mot mittbacken Joe Worrall i hopp om en nick vidare.",
+      "Ändå finns ett hopp inför lördagen. Wrexham har det svårast mot lag som överlåter bollen, men QPR vill själva spela snabbt och släppte till mycket mot Watford."
+     ],
+     "namn": [
+      "Kieffer Moore",
+      "Joe Worrall"
+     ],
+     "paSpel": "Ett svar på om höstens segrar var förtjänta eller bara tur."
     },
     {
      "lag": "Queens Park Rangers",
@@ -2766,26 +2892,23 @@
       }
      ],
      "text": [
-      "Utan Jimmy Dunne saknar QPR längd bakåt, och på NOT606 kallar man mötet med Kieffer Moore ”den mest Dunne-aktiga match man kan tänka sig”. Ersättaren Liam Morrison har mestadels skött sig men inte kommit upp i luftdueller, och det har kostat mål i båda de senaste matcherna. Att ingen fått veta vad specialisten sa om Dunnes fotled tas som ett dåligt tecken.",
-      "Mot Watford möttes Harvey Vale av ”rent gift” från delar av läktaren och gjorde sedan segermålet. En supporter på Loft For Words räknar fram att bara Ilias Chair är farligare framåt, men Vale tackade publiken motvilligt och verkar ha börjat ta åt sig."
+      "På NOT606 kallar man lördagen ”den mest Dunne-aktiga match man kan tänka sig”. Lagkaptenen Jimmy Dunne är borta med fotleden, ingen har fått veta vad specialisten sa, och supportrarna tar tystnaden som ett dåligt tecken.",
+      "Ersättaren Liam Morrison har mestadels skött sig, men han kommer inte upp i luftdueller, och två gånger på två matcher har det kostat ett mål. Mot Watford fick Harvey Vale ta emot glåpord och krav på byte från läktaren, innan han själv gjorde segermålet.",
+      "Han gick av ovillig att tacka publiken, och en supporter tror att kritiken har börjat tära."
      ],
      "citat": {
-      "sagt": "Jag njuter av hur vi spelar och av vad JS får ut av den här sammansvetsade gruppen grabbar.",
-      "vem": "SW Hoops",
-      "podd": "NOT606",
+      "sagt": "Det var rent gift som riktades mot Vale från vissa delar av arenan i går.",
+      "vem": "Wilkinswatercarrier",
+      "podd": "Loft For Words",
       "typ": "forum",
-      "datum": "2026-12-14"
+      "datum": "2026-12-13"
      },
      "namn": [
       "Jimmy Dunne",
-      "Kieffer Moore",
       "Liam Morrison",
-      "Dunne",
-      "Harvey Vale",
-      "Ilias Chair",
-      "Vale"
+      "Harvey Vale"
      ],
-     "paSpel": "Revansch för förra säsongens snöpliga förlust på övertid."
+     "paSpel": "En räkning att göra upp efter Wrexhams övertidsvinst förra säsongen."
     }
    ]
   },
@@ -2798,14 +2921,21 @@
     "Notts County"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:04:19.140Z",
-   "rubrik": "Tränarens son splittrar Orients supportrar",
+   "skriven": "2026-12-14T21:31:04.154Z",
+   "rubrik": "Plan B i Orient: mittbacken längst fram",
    "ingress": null,
-   "summering": "Orient går in med ett forum som grälar om tränarens son, tröttnat på passningsspelet i backlinjen och tvivlar på att Jaze Kabia kan bära anfallet.",
+   "summering": "Orient saknar tyngd i straffområdet och lutar sig mot en allt mer sliten Connolly, samtidigt som tränarens son delar läktaren.",
    "delar": [
     {
      "lag": "Leyton Orient",
      "kallor": [
+      {
+       "podd": "The View From The East - An Unofficial Leyton Orient Podcast",
+       "avsnitt": "Leyton Orient Derailed by Feisty Huddersfield Terriers - The View From The East #39",
+       "datum": "2026-12-13",
+       "adress": "https://podcasters.spotify.com/pod/show/the-view-from-the-east-po/episodes/Leyton-Orient-Derailed-by-Feisty-Huddersfield-Terriers---The-View-From-The-East-39-e3u4hta",
+       "typ": "podd"
+      },
       {
        "podd": "LOFC Forum",
        "avsnitt": "Extended Highlights v Huddersfield · Vacuum's & other Half wits Hatred of Charlie Wellens · Kabia",
@@ -2816,24 +2946,19 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "Det finns supportrar som vill pröva Scarlett som tia bakom Kabia. Där skulle han få mer boll, bygga självförtroende och hitta samspelet med lagkamraterna.",
+         "t": "Orient skapar chanser men kommer ingenstans i straffområdet. Supportrarna saknar en stor och tuff centertank som kan hålla i bollen. Ingen skillnad mellan Kabia och Scarlett, och plan B var att ställa mittbacken Olowu längst fram de sista två minuterna.",
          "s": "o",
          "podd": [
-          "LOFC Forum"
+          "The View From The East - An Unofficial Leyton Orient Podcast"
          ],
          "datum": [
           "2026-12-13"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+         "typ": "podd"
+        },
         {
          "t": "Tränaren säger varje vecka att laget måste komma framåt snabbare, men backlinjen fortsätter att slå korta passningar i sidled. Till slut blir det långa bollar som går förbi mittfältet, och anfallarna svälter.",
          "s": "o",
@@ -2846,67 +2971,62 @@
          "typ": "forum"
         },
         {
+         "t": "Försvaret har varit stabilt i ett halvdussin matcher, men mot Huddersfield försvarade Orient en hörna lika dåligt som i början av säsongen. Fasta situationer ses som lagets akilleshäl just nu.",
+         "s": "o",
+         "podd": [
+          "The View From The East - An Unofficial Leyton Orient Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Nästan varje anfall går via Aaron Connolly. Han sparkas omkull gång på gång utan att domaren skyddar honom, och han var slutkörd mot slutet. Värdarna är oroliga för hur länge han håller efter alla sina skador.",
+         "s": "o",
+         "podd": [
+          "The View From The East - An Unofficial Leyton Orient Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ytterbackarna, särskilt Boniface, går så högt upp att Orient riskerar att bli kontrade. Edmonds-Green får springa tillbaka och täcka ytan, och det orkar en mittback inte göra i 90 minuter.",
+         "s": "o",
+         "podd": [
+          "The View From The East - An Unofficial Leyton Orient Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Orient har tagit tidig ledning i de flesta matcher på senare tid och har inte behövt jaga ett resultat. Mot ett lag som backade hem och lät Orient ha bollen hittade laget ingen väg igenom.",
+         "s": "o",
+         "podd": [
+          "The View From The East - An Unofficial Leyton Orient Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Orient har nu nio eller tio givna startspelare. Det oroar mer än insläppta mål, eftersom laget inte tål att ett par av dem faller bort i den täta julperioden.",
+         "s": "o",
+         "podd": [
+          "The View From The East - An Unofficial Leyton Orient Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Charlie Wellens spelar en snäv mittfältsroll utan mycket löpande, men en av supportrarna menar att han tappade sin gubbe inför hörnan som gav Huddersfields mål. Han anser att Wellens helt enkelt inte är atletisk nog för League One.",
-         "s": "o",
-         "podd": [
-          "LOFC Forum"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Jaze Kabia har svårt att ta över efter två säsonger då Orient hade seriens skyttekung. Supportrarna tycker att han är för klen och tekniskt för svag, och att han bidrar med mycket lite om han inte gör mål.",
-         "s": "o",
-         "podd": [
-          "LOFC Forum"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter har räknat på målfrekvensen: Dane Scarlett gör 0,63 mål per 90 minuter och Kabia 0,46. Han menar att Scarlett redan gör mer av sina få minuter.",
-         "s": "o",
-         "podd": [
-          "LOFC Forum"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Andra påminner om att den ensamma anfallaren har det svåraste jobbet i ett lag som Wellens tränar. De menar också att supportrarna blivit bortskämda med Kelman och Ballard de senaste åren.",
-         "s": "o",
-         "podd": [
-          "LOFC Forum"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Kritiken mot Charlie Wellens splittrar supportrarna. Hans försvarare menar att han hackas på bara för att han är tränaren Richie Wellens son. Kritikerna svarar att ingen annan tränare än hans pappa hade värvat honom.",
-         "s": "o",
-         "podd": [
-          "LOFC Forum"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Mot kritiken står en supporter som är stolt över lagets senaste matcher mot Stockport och Huddersfield, båda lag som väntas slåss om uppflyttning. Han tycker att Orient alltid ser farligt ut på hemmaplan.",
          "s": "o",
          "podd": [
           "LOFC Forum"
@@ -2920,23 +3040,24 @@
       }
      ],
      "text": [
-      "Ingen spelare splittrar Orients supportrar som Charlie Wellens. Kritikerna tycker att han inte är atletisk nog för League One och att ingen annan än hans pappa, tränaren Richie Wellens, hade värvat honom. Försvararna menar att angreppen gränsar till mobbning.",
-      "På forumet stör man sig också på att backlinjen envisas med att ”slå sju, åtta passningar till varandra”, fast tränaren varje vecka kräver snabbare spel framåt. Det slutar i långa bollar förbi mittfältet, och anfallarna svälter.",
-      "Jaze Kabia anses för klen och tekniskt för svag för att ta över efter seriens skyttekungar, och flera vill hellre se Dane Scarlett få mer plats."
+      "Orient skapar chanser men kommer ingenstans i straffområdet, och plan B var att ställa mittbacken Olowu längst fram på slutet. I podden The View From The East efterlyser man en lång, tuff anfallare som kan hålla i bollen.",
+      "Under tiden går nästan varje anfall via Aaron Connolly. Han sparkas omkull gång på gång, och man undrar hur länge han håller efter alla sina skador.",
+      "På forumet splittrar Charlie Wellens supportrarna. Kritikerna tycker att han inte är atletisk nog för League One och att ingen annan än pappan Richie Wellens hade värvat honom, medan andra menar att angreppen ”gränsar till mobbning”."
      ],
      "citat": {
-      "sagt": "Han har begränsad fysisk närvaro och verkar tekniskt långt ifrån. Är han en målgörare måste han göra mål på löpande band.",
-      "vem": "Mistadobalina",
-      "podd": "LOFC Forum",
-      "typ": "forum",
-      "datum": "2026-12-14"
+      "sagt": "Nio gånger av tio får Gilbert bollen, och då är det: var är Aaron? Var är Aaron? Spela till honom.",
+      "vem": null,
+      "podd": "The View From The East - An Unofficial Leyton Orient Podcast",
+      "typ": "podd",
+      "datum": "2026-12-13"
      },
      "namn": [
+      "Olowu",
+      "Aaron Connolly",
       "Charlie Wellens",
-      "Richie Wellens",
-      "Jaze Kabia",
-      "Dane Scarlett"
-     ]
+      "Richie Wellens"
+     ],
+     "paSpel": "Sista hemmamatchen före jul, och starten på tre veckor som avgör säsongen."
     },
     {
      "lag": "Notts County",
