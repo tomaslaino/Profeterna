@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-14T21:35:59.067Z",
+ "uppdaterad": "2026-12-14T21:49:52.188Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3076,20 +3076,151 @@
     "Leicester City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:04:39.457Z",
-   "rubrik": "Martins Leicester: rätt idé, fel spelare på fel plats",
+   "skriven": "2026-12-14T21:41:04.638Z",
+   "rubrik": "Readings cupsegrar lurar inte ens de egna",
    "ingress": null,
-   "summering": "I Leicester ifrågasätts Russell Martins laguttagningar och hans ovilja att anpassa sig efter motståndet, men lördagens motståndare ses som den sort laget brukar klara.",
+   "summering": "Reading lever på cupsegrar medan ligaspelet och ägarna drar ner stämningen. Leicester vinner men blir inte av med tvivlen på Russell Martin och lagets ovana att spela två olika matcher på en och samma eftermiddag.",
    "delar": [
     {
      "lag": "Reading",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "The Tilehurst End - A Reading FC Podcast",
+       "avsnitt": "The Tilehurst End Podcast Episode 484: We Could Go On",
+       "datum": "2026-12-12",
+       "adress": "https://thetilehurstend.podbean.com/e/the-tilehurst-end-podcast-episode-484-we-could-go-on/",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Supportrarna tror att laget går tillbaka till 4-2-3-1. Det bästa den här säsongen har varit Kyreece Lisbies samarbete med sin partner på kanten, och det vill man inte bryta upp genom att göra om dem till mittback och wingback.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Josh Stokes och George Earthy fyller samma plats på olika sätt. Earthy vill ha en egen ficka mellan lagdelarna, medan Stokes spelar kort med lagkamraterna och är farligast i omställningar när ytorna öppnar sig sent i matcherna.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Tränaren Liam får beröm för att han anpassar matchplanen efter motståndaren. Mot Stockport valde han 3-4-3 för att möta dem man mot man. Supportrarna tvivlar dock på att det fungerar mot lag som ligger lågt på hemmaplan, eftersom båda målen kom på omställningar.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Joel Pereira har varit ojämn och har släppt in ungefär två mål mer än väntat. Han håller ändå platsen i år, eftersom att peta honom vore ett lika laddat beslut som att peta Lewis Wing.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna menar att cupsegrarna döljer hur dåligt det går i ligan. Räknar man bara ligan har Reading legat i den nedre halvan av formtabellen i nästan två månader.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Efter ett och ett halvt år med de nya ägarna är omdömet att de är fulla av idéer men sällan fullföljer dem. Medlemmar får inte det de lovats och tröjor blir inte klara i tid.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna ser värvningen av målvakten Joseph Anang från St Patrick's som klok. Den sätter press på Pereira och bäddar för en kamp om förstaplatsen till sommaren, utan att någon dömer ut honom nu. Reservmålvakten Jack Stephens väntas lämna.",
+         "s": "o",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna är inte eniga om ägaren Rob Couhig. Många brydde sig inte om hur han talade på frågestunden och accepterar honom så länge klubben verkar ekonomiskt hållbar under honom.",
+         "s": "h",
+         "podd": [
+          "The Tilehurst End - A Reading FC Podcast"
+         ],
+         "datum": [
+          "2026-12-12"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I podden The Tilehurst End vill man inte låta cupsegrarna dölja det uppenbara: räknar man bara ligan har Reading länge hört hemma i den nedre halvan av formtabellen.",
+      "Stämningen är därefter. Färre än 4 000 kom till FA-cupmatchen mot Stockport, troligen den lägsta siffran för en FA-cupmatch på arenan, i en vecka som präglades av den omtalade frågestunden med ägaren.",
+      "Om de nya ägarna säger man att idéerna är många men att de sällan når fram. Medlemmarna får inte det de har blivit lovade, och tröjorna blir inte klara i tid."
+     ],
+     "citat": {
+      "sagt": "De här killarna är fantastiska på idéer. De får allt 80 procent av vägen och släpper det sedan.",
+      "vem": null,
+      "podd": "The Tilehurst End - A Reading FC Podcast",
+      "typ": "podd",
+      "datum": "2026-12-12"
+     },
+     "paSpel": "Att visa att cupformen inte bara döljer ett ligalag i kräftgång."
     },
     {
      "lag": "Leicester City",
      "kallor": [
+      {
+       "podd": "The Leicester City Pubcast",
+       "avsnitt": "Wednesday's Thursday problem",
+       "datum": "2026-12-13",
+       "adress": "https://podcasters.spotify.com/pod/show/leicestercitypubcast/episodes/Wednesdays-Thursday-problem-e3u5tna",
+       "typ": "podd"
+      },
       {
        "podd": "Talking Balls",
        "avsnitt": "Loan Watch 2026/27 · News 2026/27 · Martin Out",
@@ -3099,6 +3230,22 @@
       }
      ],
      "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Värdarna gillade inte startelvan med Will Alves till höger och Harry Howell till vänster. De tycker att Russell Martin ofta ställer upp laget fel och att det rättades först i halvtid. En av dem vill heller inte ha Liam Cullen och Conor Chaplin i samma elva.",
+         "s": "o",
+         "podd": [
+          "The Leicester City Pubcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
       {
        "amne": "spel",
        "punkter": [
@@ -3114,37 +3261,37 @@
          "typ": "forum"
         },
         {
-         "t": "Försvaret uppfattas som alldeles för lättviktigt. Problemet har funnits i tre säsonger, men supportrarna tycker att Martin borde ha fått laget stabilare på den här nivån.",
+         "t": "Olabade Aluko var lysande som högerback i en trebackslinje. Han klev upp i mittfältet och slog inlägg, efter att ha haft det svårt som ytterback. Frågan är hur han försvarar sig mot lag som trycker tillbaka Leicester mer än Wednesday gjorde.",
          "s": "o",
          "podd": [
-          "Talking Balls"
+          "The Leicester City Pubcast"
          ],
          "datum": [
           "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Även en del kritiker medger att Martin har en tydlig bild av hur laget ska röra sig och spela. Bristen är att han inte förutser och anpassar sig efter vad motståndarna gör.",
+         "t": "Supportrarna ser ett återkommande mönster: Leicester har en svag period och en bra i samma match. Mot Wednesday var första halvleken bland det sämsta de sett på länge, och mot ett annat lag kunde det ha stått 0–2.",
          "s": "o",
          "podd": [
-          "Talking Balls"
+          "The Leicester City Pubcast"
          ],
          "datum": [
           "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Laget har en ovana att tappa poäng i matcher där det har lett, som mot Stevenage och Blackpool. Supportrarna tolkar det som att karaktären saknas för att ta nästa steg.",
+         "t": "Emil Riis Jakobsen, nyligen utsedd till säsongens bäste av en värd, beskrivs som halva spelaren just nu. Tim håller inte med och tycker att han till slut är en anfallare som vet var han ska stå. Han är den spelare laget inte har råd att förlora.",
          "s": "o",
          "podd": [
-          "Talking Balls"
+          "The Leicester City Pubcast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -3152,37 +3299,26 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "En bra andra halvlek övertygar inte de skeptiska. De vill se tre eller fyra matcher på samma nivå efter den usla första halvleken och förlusten mot Cambridge innan de tror på någon vändning.",
-         "s": "o",
+         "t": "Kulturen i laget har vänt. De senaste säsongerna låg Leicester sist i divisionens löpstatistik, men nu syns det att spelarna anstränger sig. Harry Howell har sagt att de seniora spelarna vill höja standarden sedan Russell Martin kom.",
+         "s": "h",
          "podd": [
-          "Talking Balls"
+          "The Leicester City Pubcast"
          ],
          "datum": [
           "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Många tror inte att laget klarar en så lång segerserie som krävs för direkt uppflyttning, och de lägger skulden på Martin. Att missa playoff vore en katastrof.",
+         "t": "Värdarna är oense om Russell Martin. En av dem menar att det vore ett misstag att byta ut honom nu när laget hittar formen. Norm tycker trots segrarna att Leicester fortfarande vore bättre med en annan tränare.",
          "s": "o",
          "podd": [
-          "Talking Balls"
+          "The Leicester City Pubcast"
          ],
          "datum": [
           "2026-12-13"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Den här säsongen saknar laget jämnhet. Varje gång supportrarna har trott att det lossnat har ett riktigt dåligt resultat följt.",
-         "s": "o",
-         "podd": [
-          "Talking Balls"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -3190,23 +3326,23 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Inför lördagen ser supportrarna Reading som samma typ av motstånd som laget har klarat sig bra mot hittills, med Oxford som enda undantag.",
+         "t": "Reading ses som en riktig fotbollsklubb och som den svåraste matchen före jul. Det stora hotet är Jack Marriott. Supportrarna hoppas att Martin ställer upp ungefär samma lag som mot Wednesday och går på offensiven.",
          "s": "o",
          "podd": [
-          "Talking Balls"
+          "The Leicester City Pubcast"
          ],
          "datum": [
           "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Det är placeringarna som retar på forumet Talking Balls: Russell Martin ställer spelare på fel position, fast truppen har andra som hör hemma just där.",
-      "Även kritikerna medger att han har en tydlig idé om spelet, men han planerar inte för vad motståndarna gör. Laget släpper dessutom ledningar, som mot Stevenage och Blackpool, och det tolkas som brist på ”jävlar anamma”.",
-      "Reading ses som den sortens motstånd laget brukar klara, med Oxford som enda undantag. Skeptikerna vill ändå se flera bra matcher i rad innan de tror på en vändning."
+      "Segrarna har inte tystat debatten om Russell Martin. I The Leicester City Pubcast menar en av värdarna att det vore ett misstag att byta tränare nu, medan Norm tycker att laget fortfarande vore bättre med en annan.",
+      "På forumet Talking Balls klagar man på att han ställer spelare på fel position, fast det finns naturliga alternativ i truppen.",
+      "Laget har dessutom två ansikten i samma match: mot Wednesday var första halvleken bland det sämsta man sett på länge, och på forumet påminner man om ledningarna som släpptes mot Stevenage och Blackpool. Reading ses som den svåraste matchen före jul, med Jack Marriott som det stora hotet."
      ],
      "citat": {
       "sagt": "Vi är absolut inte ett lag som kan få ihop en sådan svit. Det borde vi vara, men Russell Martin håller oss tillbaka.",
@@ -3216,9 +3352,11 @@
       "datum": "2026-12-13"
      },
      "namn": [
-      "Russell Martin"
+      "Russell Martin",
+      "Norm",
+      "Jack Marriott"
      ],
-     "paSpel": "Ännu ett prov för Martin: skeptikerna kräver tre eller fyra jämna matcher i rad."
+     "paSpel": "Julens svåraste match, och ett nytt prov för dem som tvivlar på Martin."
     }
    ]
   },
@@ -3231,14 +3369,21 @@
     "Peterborough United"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:04:59.547Z",
-   "rubrik": "Formen vände när anfallarna låg på skadelistan",
+   "skriven": "2026-12-14T21:49:52.188Z",
+   "rubrik": "Bollen som ingen vill ha",
    "ingress": null,
-   "summering": "Wigan går in i julen på en svit som ingen räknade med, men med en tunnad trupp och oro för att Peterborough ställer bussen framför eget mål.",
+   "summering": "Wigan har vunnit genom att släppa bollen men väntas nu få den påtvingad. Peterborough brottas med en ägare som lägger sig i coachningen och en anfallare som aldrig får lägen.",
    "delar": [
     {
      "lag": "Wigan Athletic",
      "kallor": [
+      {
+       "podd": "Progress With Unity Podcast",
+       "avsnitt": "Running On - Luton Reaction",
+       "datum": "2026-12-13",
+       "adress": "https://podcasts.apple.com/gb/podcast/progress-with-unity-podcast/id550919658?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Latics Speyk",
        "avsnitt": "(No longer) Pish vs (Always) Posh · Mad Hatters vs Mud Hutters · Wiggin vs Baaahnsleh",
@@ -3252,31 +3397,15 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "Jensen Weir är avstängd efter sin femte varning, och enligt supportrarna saknas troligen också Ryan Trevitt, Jon Mellish och Walsh.",
+         "t": "Klubben kallar Ryan Trevitts byte för en försiktighetsåtgärd. En värd såg honom dock hålla sig där baksida lår sitter och oroar sig med tanke på hans skadehistorik.",
          "s": "h",
          "podd": [
-          "Vital Latics Speyk"
+          "Progress With Unity Podcast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-13"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Med så många borta måste Akeel Higgins starta och spela bra. Annars blir Scott Hogan och Bradley Burrowes väldigt ensamma längst fram. Reece Greenhalgh har kanske fått speltid för att kunna springa som åtta.",
-         "s": "o",
-         "podd": [
-          "Vital Latics Speyk"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -3284,32 +3413,54 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Formen vände just när anfallarna Dara Costelloe och Sonny Perkins var skadade. Båda kritiseras för att de bränner lägen, och om Costelloe säger man att han aldrig sviker i slit men aldrig ser ut att göra mål.",
+         "t": "Supportrarna ser en medveten plan hos Gary Caldwell: låta motståndaren ha bollen. Luton har inte vunnit någon match med mer än 60 procents bollinnehav, och Wigan vann med 38 procent.",
          "s": "o",
          "podd": [
-          "Vital Latics Speyk"
+          "Progress With Unity Podcast"
          ],
          "datum": [
-          "2026-12-12"
+          "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Wigan har börjat göra mål, men supportrarna saknar fortfarande nollor bakåt.",
+         "t": "De snabba målen i början av båda halvlekarna ses som ett resultat av förarbete. Caldwell, Perkins och analytikern Lauren Jones hade räknat ut att man skulle gå på direkt så att Luton aldrig fick sätta sitt passningsspel.",
          "s": "o",
          "podd": [
-          "Vital Latics Speyk"
+          "Progress With Unity Podcast"
          ],
          "datum": [
-          "2026-12-12"
+          "2026-12-13"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna ser ett nytt mönster: laget faller inte längre ihop när det släpper in. Mot Crewe, Blackpool och Luton svarade det direkt med nya mål.",
+         "s": "o",
+         "podd": [
+          "Progress With Unity Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Med tio spelare borta och en bänk som inte användes ser supportrarna att truppen är tunn. En värd vore nöjd med mittenplacering och vill dämpa förväntningarna, medan en annan talar om form för de två översta platserna.",
+         "s": "o",
+         "podd": [
+          "Progress With Unity Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Ingen trodde i oktober att Wigan skulle gå in i den sista matchen före jul med sju ligamatcher utan förlust och ligga lika nära kvalplatserna som de fyra sista. Självförtroendet borde vara skyhögt.",
          "s": "o",
@@ -3338,57 +3489,163 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Supportrarna väntar sig att Peterborough ställer bussen framför mål och spelar för oavgjort. Därför kan matchen bli svårare än Luton, och Wigan måste gå på från start och helst göra ett tidigt mål.",
+         "t": "Trots sviten ligger Wigan bara 15:e och andra lag har matcher kvar att spela, så supportrarna ser lördagens hemmamatch mot Peterborough som ett måste att vinna.",
          "s": "o",
          "podd": [
-          "Vital Latics Speyk"
+          "Progress With Unity Podcast"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-13"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna tycker att det här är en match Wigan ska vinna, även utan Weir: Peterborough är ur form, saknar sin lagkapten och gör få mål.",
-         "s": "o",
-         "podd": [
-          "Vital Latics Speyk"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Formen vände precis när anfallarna Dara Costelloe och Sonny Perkins var skadade, noterar man torrt på forumet Vital Latics Speyk. Om Costelloe heter det att han aldrig sviker i slitet men aldrig ser ut att göra mål.",
-      "Nu är Jensen Weir avstängd och fler väntas saknas, så Akeel Higgins måste starta och vara bra. Annars blir Scott Hogan och Bradley Burrowes ”väldigt isolerade” längst fram.",
-      "Alla är inte övertygade. Frank Bullitt kallar segern mot Luton ”en lyckträff” och vill vänta till efter januari innan tränaren bedöms."
+      "I podden Progress With Unity är man övertygad om att Gary Caldwell gör det med flit. Mot Luton räckte 38 procent av bollinnehavet till seger.",
+      "På forumet Vital Latics Speyk tror man däremot att Peterborough ”ställer bussen och spelar för oavgjort”, och då måste Wigan plötsligt föra spelet själva.",
+      "Där går Frank Bullitt också emot den ljusa stämningen. Han kallar segern mot Luton en lyckträff och vill vänta med att bedöma tränaren till efter januari, eftersom de närmaste motståndarna ligger lägre i tabellen."
      ],
-     "citat": {
-      "sagt": "På vissa sätt blir det en svårare match än Luton, för jag tror att de ställer bussen och spelar för oavgjort.",
-      "vem": "TUFKAR",
-      "podd": "Vital Latics Speyk",
-      "typ": "forum",
-      "datum": "2026-12-14"
-     },
      "namn": [
-      "Dara Costelloe",
-      "Sonny Perkins",
-      "Jensen Weir",
-      "Akeel Higgins",
-      "Scott Hogan",
-      "Bradley Burrowes"
+      "Gary Caldwell"
      ],
-     "paSpel": "Sista matchen före jul, med en obesegrad svit som ingen trodde på i oktober."
+     "paSpel": "Sista matchen före jul, och i podden en match som måste vinnas."
     },
     {
      "lag": "Peterborough United",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Up The Poshcast",
+       "avsnitt": "Peterborough United 0-0 Barnsley | Will January actually save us? | Robbie’s message to Darragh",
+       "datum": "2026-12-14",
+       "adress": "https://rss.com/podcasts/uptheposhcast/3414073",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Om Chris Conn-Clarke ska starta måste Ashfield flyttas ned framför backlinjen. Där förlorar laget hans styrkor, eftersom han är en bollbärare och inte en löpare.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Enligt supportrarna ger Harry Leonard inte mål för att han aldrig får lägen. Kantspelarna tar bollen till sista tredjedelen men är inte tillräckligt bra för att spela fram honom.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Den 18-årige Bolu Shofowoke har lärt sig slå markbundna inspel bakåt i stället för att skjuta upp bollen på läktaren. Supportrarna anser att det nu är medspelarna som måste löpa in i ytorna.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Harry Ashfield glider ut mot Shofowokes kant och drar på sig två försvarare, så att en kantspelare blir fri. Hans inlägg är också bättre än något kantspelarna slår.",
+         "s": "h",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ethan Williams kostade omkring 750 000 pund och skolades i Manchester United. Därför får han inget försvar för de missade lägena; han förväntas vara färdig och avgöra matcher, men gör det inte.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är delvis oense om Conn-Clarke. Den ene räknar upp inhopp efter inhopp utan avtryck och säger att han bara har femton bra minuter. Den andre ser honom som en oberäknelig inhoppare, den ende i truppen som kan skapa något sent.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna tror inte att januarifönstret räcker. Det är rekryteringen och scoutingen uppifrån som måste ändras, och ägaren är för envis för att ta hjälp. Att Savage ber honom om taktiska instruktioner under matcherna gör klubben till en cirkus.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "James Dornelly visade att han inte ville vara kvar när han protesterade mot sitt byte, trots att Savage räddade honom från rött kort. Han har tappat supportrarnas stöd för sin inställning, men lär ändå spela eftersom det inte finns andra alternativ.",
+         "s": "o",
+         "podd": [
+          "Up The Poshcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I podden Up The Poshcast beskrivs klubben som en cirkus där Robbie Savage ber ägaren om taktiska instruktioner under matcherna.",
+      "Supportrarna tror inte att januarifönstret räcker, och ägaren anses för envis för att ta hjälp.",
+      "På planen har målen torkat ut eftersom Harry Leonard aldrig får några lägen. Kantspelarna tar sig till sista tredjedelen men är inte bra nog för att spela fram honom. James Dornelly har dessutom tappat läktarens stöd sedan han protesterade mot sitt byte, trots att Savage just hade räddat honom från rött kort."
+     ],
+     "citat": {
+      "sagt": "Det som måste ändras är uppifrån: rekryteringsstrategin, sportchefen, de som ansvarar för scoutingen. Allt måste ändras.",
+      "vem": null,
+      "podd": "Up The Poshcast",
+      "typ": "podd",
+      "datum": "2026-12-14"
+     },
+     "namn": [
+      "Robbie Savage",
+      "Harry Leonard",
+      "James Dornelly"
+     ],
+     "paSpel": "Få väntar sig något: segern skulle ha kommit hemma mot Barnsley."
     }
    ]
   }
