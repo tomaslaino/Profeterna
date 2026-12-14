@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-14T20:15:06.742Z",
+ "uppdaterad": "2026-12-14T20:37:21.535Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1912,6 +1912,93 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-14T19:24:06.238Z",
     "attempts": 3
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880077",
+   "match": "Wrexham – Queens Park Rangers",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-14T20:37:03.902Z",
+   "text": "Wrexham behöver mål och har knappt några anfallare\n\nWrexham tar emot QPR på STōK Cae Ras med en anfallslinje som till stor del sitter på behandlingsbänken. Gästerna kommer från en vinst i sista minuten mot Watford, där Ilias Chair gjorde två mål. På lördag ställs ett lag som skapar för lite mot ett lag som sätter för lite.\n\nWrexhams svit på sju matcher utan förlust tog slut i fredags med 0–1 borta mot Bolton. Ett misstag av Joe Worrall släppte fram Samuel Iling-Junior före paus, och enligt SI [1] saknade laget ”once again” ett verkligt anfallshot. Det har en förklaring. Laget har en skadekris i anfallet, och Nathan Broadhead fick sina första minuter sedan augusti när han hoppade in efter en timme. Bara fyra lag i serien har skapat mindre än Wrexhams 22 förväntade mål, och bara åtta av lagets 24 ligamål har kommit på bortaplan [1]. Hemma ser det bättre ut med fem segrar på tio matcher, och där brukar Wrexham hålla tätt.\n\nQPR har problemet åt andra hållet. Laget skapar mer än nästan alla andra men har gjort fem mål färre än chanserna borde ha gett. Mot Watford rättade Chair till en del av det med mål i fjärde och 32:a minuten. När gästerna sedan tappade en tvåmålsledning, bland annat på en hörna i 67:e minuten, avgjorde Harvey Vale på tilläggstid med ett direktskott med vänsterfoten. Det var lagets första vinst på fem matcher [2]. Ett mål som släpps in på en hörna löser man med en hink bollar, men det måste göras före lördag.\n\nFörra säsongen vann bortalaget båda mötena: QPR med 3–1 i Wrexham och Wrexham med 3–2 i London. Bollen har aldrig läst en tabell, och den har tydligen inte läst kartan heller.\n\nTipset: 1X (Hemmaplan, försiktigt)\n\nPrognosen ger Wrexham oddset 2,17, medan spelbolaget har 2,45. Hemmalaget är alltså lite billigare hos oss än på marknaden. Det jag har läst drar åt båda hållen. Wrexham är starka hemma, men anfallet är skadedrabbat och skapar lite [1]. QPR skapar mer än de får utdelning för, och mot Watford höll försvaret inte en tvåmålsledning [2]. Det troligaste resultatet är 1–1, och oavgjort har oddset 3,70. Jag ringar in etta och kryss och låter tvåan stå.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Wrexham behöver mål och har knappt några anfallare",
+   "lead": "Wrexham tar emot QPR på STōK Cae Ras med en anfallslinje som till stor del sitter på behandlingsbänken. Gästerna kommer från en vinst i sista minuten mot Watford, där Ilias Chair gjorde två mål. På lördag ställs ett lag som skapar för lite mot ett lag som sätter för lite.",
+   "paragraphs": [
+    "Wrexhams svit på sju matcher utan förlust tog slut i fredags med 0–1 borta mot Bolton. Ett misstag av Joe Worrall släppte fram Samuel Iling-Junior före paus, och enligt SI [1] saknade laget ”once again” ett verkligt anfallshot. Det har en förklaring. Laget har en skadekris i anfallet, och Nathan Broadhead fick sina första minuter sedan augusti när han hoppade in efter en timme. Bara fyra lag i serien har skapat mindre än Wrexhams 22 förväntade mål, och bara åtta av lagets 24 ligamål har kommit på bortaplan [1]. Hemma ser det bättre ut med fem segrar på tio matcher, och där brukar Wrexham hålla tätt.",
+    "QPR har problemet åt andra hållet. Laget skapar mer än nästan alla andra men har gjort fem mål färre än chanserna borde ha gett. Mot Watford rättade Chair till en del av det med mål i fjärde och 32:a minuten. När gästerna sedan tappade en tvåmålsledning, bland annat på en hörna i 67:e minuten, avgjorde Harvey Vale på tilläggstid med ett direktskott med vänsterfoten. Det var lagets första vinst på fem matcher [2]. Ett mål som släpps in på en hörna löser man med en hink bollar, men det måste göras före lördag.",
+    "Förra säsongen vann bortalaget båda mötena: QPR med 3–1 i Wrexham och Wrexham med 3–2 i London. Bollen har aldrig läst en tabell, och den har tydligen inte läst kartan heller."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sports Illustrated",
+     "title": "wrexham promotion hopes familiar problem bolton defeat 12 11 26",
+     "url": "https://www.si.com/soccer/wrexham-promotion-hopes-familiar-problem-bolton-defeat-12-11-26",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The Irish News",
+     "title": "harvey vale earns qpr last gasp win after watford fightback S7NAEMWZU5NWJI5S3RR2ZLOJZM",
+     "url": "https://www.irishnews.com/sport/soccer/harvey-vale-earns-qpr-last-gasp-win-after-watford-fightback-S7NAEMWZU5NWJI5S3RR2ZLOJZM/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Wrexham oddset 2,17, medan spelbolaget har 2,45. Hemmalaget är alltså lite billigare hos oss än på marknaden. Det jag har läst drar åt båda hållen. Wrexham är starka hemma, men anfallet är skadedrabbat och skapar lite [1]. QPR skapar mer än de får utdelning för, och mot Watford höll försvaret inte en tvåmålsledning [2]. Det troligaste resultatet är 1–1, och oavgjort har oddset 3,70. Jag ringar in etta och kryss och låter tvåan stå.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Hemmaplan, försiktigt",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sports Illustrated",
+      "title": "wrexham promotion hopes familiar problem bolton defeat 12 11 26",
+      "url": "https://www.si.com/soccer/wrexham-promotion-hopes-familiar-problem-bolton-defeat-12-11-26",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "The Irish News",
+      "title": "harvey vale earns qpr last gasp win after watford fightback S7NAEMWZU5NWJI5S3RR2ZLOJZM",
+      "url": "https://www.irishnews.com/sport/soccer/harvey-vale-earns-qpr-last-gasp-win-after-watford-fightback-S7NAEMWZU5NWJI5S3RR2ZLOJZM/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-14T20:37:03.902Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Wrexham har nästan hela anfallet på behandlingsbänken. Bara fyra lag i serien har skapat mindre framåt, och Nathan Broadhead fick nyss sina första minuter sedan augusti. Det ser magert ut, och det är magert.",
+     "Men på hemmaplan står Wrexham tätt. Laget har fem segrar på tio hemmamatcher och brukar inte släppa in något där. QPR skapar mer än nästan alla andra men har gjort fem mål färre än chanserna borde ha gett. Ett lag som slarvar bort sina lägen mot en organiserad backlinje får lära sig en läxa. Dessutom tappade QPR en tvåmålsledning senast, bland annat på en hörna, och Wrexham behöver bara ett läge.",
+     "Det blir ett snålt hemmalag som vinner på organisation. Jag ringar in ettan, solklart."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "1–0",
+    "tips": "2026-12-14T20:37:03.902Z",
+    "uppdrag": {
+     "fraser": [
+      "Nej nej nej",
+      "Solklart"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-14T20:37:11.422Z",
+    "attempts": 1
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
