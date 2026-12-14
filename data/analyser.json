@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-14T19:07:37.178Z",
+ "uppdaterad": "2026-12-14T19:10:34.937Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1233,6 +1233,91 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-12T15:19:50.484Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401878740",
+   "match": "AFC Bournemouth – Coventry City",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-14T19:10:03.337Z",
+   "text": "Coventry reser söderut med sex insläppta i bagaget\n\nCoventry kommer till Vitality Stadium sex dagar efter att Aston Villa gjorde sex mål mot dem på hemmaplan. Bournemouth har förlorat fyra raka i alla tävlingar och kan få en cupmatch på Anfield i benen. Båda lagen behöver vända på något.\n\nCoventry hade fått en bra rytm hemma. Inför Villamatchen skrev Soccer News att laget vunnit sina tre senaste hemmamatcher och jagade fyra raka ligasegrar hemma för första gången sedan november 1999 [1]. Det blev 0–6 i stället. Borta ser det sämre ut. Coventry har förlorat sex av sju bortamatcher i ligan, och bara Sunderland har tagit färre poäng på bortaplan [1]. Frank Lampard sade efter förlusten på Old Trafford att det inte är någon idé att gråta över det och att allt handlar om hur laget svarar [1]. Svaret mot Villa blev inget att visa upp. Den som ska bära anfallet är Jack Rudoni, som har lagets flest mål med fyra och flest målgivningar med tre [1]. Bollen har aldrig läst en tabell, men Rudoni behöver hjälp nu när Awoniyi är skadad.\n\nFör Bournemouth är det schemat som ställer till det. Enligt Liverpools egen sajt spelar laget ligacupmatch på Anfield onsdagen den 16 december [2]. Det blir alltså en kort vecka med resa före lördagens match. Laget kommer från förlusten mot Viktoria Plzen i Europa League och 1–4 mot Arsenal, och har inte gjort mål på hemmaplan sedan novembers slut. Bournemouth skapar ändå mer än det får ut av sina chanser, och det märks på alla som har stått bredvid en plan: när målen uteblir bör man träna avslut. Det där löser man med en hink bollar. Hemma mot ett lag som släpper till sjutton skott per match ska de ha gott om lägen.\n\nTipset: 1 (Trygg men trött)\n\nPrognosen ger Bournemouth ungefär två chanser av tre, och spelbolaget ligger ännu högre. Det jag har läst drar åt samma håll. Coventry har bara tagit tre poäng borta och förlorat sex av sju bortamatcher [1], och de kommer från 0–6. Det som talar emot är Bournemouths fyra raka förluster och en ligacupmatch på Anfield mitt i veckan [2], men Coventry har inte spelat oavgjort en enda gång i år. Jag ringar in etta ensam.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Coventry reser söderut med sex insläppta i bagaget",
+   "lead": "Coventry kommer till Vitality Stadium sex dagar efter att Aston Villa gjorde sex mål mot dem på hemmaplan. Bournemouth har förlorat fyra raka i alla tävlingar och kan få en cupmatch på Anfield i benen. Båda lagen behöver vända på något.",
+   "paragraphs": [
+    "Coventry hade fått en bra rytm hemma. Inför Villamatchen skrev Soccer News att laget vunnit sina tre senaste hemmamatcher och jagade fyra raka ligasegrar hemma för första gången sedan november 1999 [1]. Det blev 0–6 i stället. Borta ser det sämre ut. Coventry har förlorat sex av sju bortamatcher i ligan, och bara Sunderland har tagit färre poäng på bortaplan [1]. Frank Lampard sade efter förlusten på Old Trafford att det inte är någon idé att gråta över det och att allt handlar om hur laget svarar [1]. Svaret mot Villa blev inget att visa upp. Den som ska bära anfallet är Jack Rudoni, som har lagets flest mål med fyra och flest målgivningar med tre [1]. Bollen har aldrig läst en tabell, men Rudoni behöver hjälp nu när Awoniyi är skadad.",
+    "För Bournemouth är det schemat som ställer till det. Enligt Liverpools egen sajt spelar laget ligacupmatch på Anfield onsdagen den 16 december [2]. Det blir alltså en kort vecka med resa före lördagens match. Laget kommer från förlusten mot Viktoria Plzen i Europa League och 1–4 mot Arsenal, och har inte gjort mål på hemmaplan sedan novembers slut. Bournemouth skapar ändå mer än det får ut av sina chanser, och det märks på alla som har stått bredvid en plan: när målen uteblir bör man träna avslut. Det där löser man med en hink bollar. Hemma mot ett lag som släpper till sjutton skott per match ska de ha gott om lägen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Soccer News",
+     "title": "Lampard urges Coventry to react after Man Utd setback",
+     "url": "https://www.soccernews.com/lampard-urges-coventry-to-react-after-man-utd-setback/409833/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Liverpool FC",
+     "title": "have be ruthless andoni iraola returning bournemouth liverpool",
+     "url": "https://www.liverpoolfc.com/th/news/have-be-ruthless-andoni-iraola-returning-bournemouth-liverpool?amp=1",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Bournemouth ungefär två chanser av tre, och spelbolaget ligger ännu högre. Det jag har läst drar åt samma håll. Coventry har bara tagit tre poäng borta och förlorat sex av sju bortamatcher [1], och de kommer från 0–6. Det som talar emot är Bournemouths fyra raka förluster och en ligacupmatch på Anfield mitt i veckan [2], men Coventry har inte spelat oavgjort en enda gång i år. Jag ringar in etta ensam.",
+    "signs": [
+     0
+    ],
+    "note": "Trygg men trött",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Soccer News",
+      "title": "Lampard urges Coventry to react after Man Utd setback",
+      "url": "https://www.soccernews.com/lampard-urges-coventry-to-react-after-man-utd-setback/409833/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Liverpool FC",
+      "title": "have be ruthless andoni iraola returning bournemouth liverpool",
+      "url": "https://www.liverpoolfc.com/th/news/have-be-ruthless-andoni-iraola-returning-bournemouth-liverpool?amp=1",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-14T19:10:03.337Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Coventry kommer söderut med sex insläppta mål från förra hemmamatchen, och på bortaplan har de förlorat sex av sju i ligan. Ett lag som släpper till sjutton skott per match har ingen organisation att luta sig mot när det blir tungt.",
+     "Bournemouth har förlorat fyra raka och har en cupmatch på Anfield mitt i veckan, så benen blir tunga. Men de skapar mer än de får ut, och mot det här försvaret kommer lägena att bli fler än vanligt. Coventry har inte spelat oavgjort en enda gång i år, och Rudoni står ganska ensam där framme nu när Awoniyi är skadad.",
+     "Orsak och verkan. Jag har sett det förr, i Manchester. Det gick bra då också. Jag spikar etta, och bara etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–0",
+    "tips": "2026-12-14T19:10:03.337Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är jag jävligt snäll",
+      "Orsak och verkan"
+     ],
+     "krydda": "Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-14T19:10:28.012Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
