@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-15T23:06:16.865Z",
+ "uppdaterad": "2026-12-15T23:22:35.111Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -505,14 +505,21 @@
     "Hull City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-15T22:47:20.146Z",
-   "rubrik": "Hull vill inte styra matchen, City kan inte",
+   "skriven": "2026-12-15T23:11:23.395Z",
+   "rubrik": "Slutkörda City möter ett Hull utan rädsla",
    "ingress": null,
-   "summering": "City-supportrarna ser ett lag som faller ihop bakåt när det borde stänga matcher. Hull kommer med en press som ingen har knäckt och väntar på besked om McBurnies lår.",
+   "summering": "City går in i julen med trötta ben, en backlinje utan struktur och ett överklagande som hänger över klubben. Hull kommer med högpress, gott självförtroende och ett frågetecken kring McBurnies lår.",
    "delar": [
     {
      "lag": "Manchester City",
      "kallor": [
+      {
+       "podd": "The City Ramble",
+       "avsnitt": "Previewing City's League Cup QF clash with Bradford City",
+       "datum": "2026-12-15",
+       "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/previewing-citys-league-cup-qf-clash-with-bradford-city",
+       "typ": "podd"
+      },
       {
        "podd": "Blue Moon Podcast - A Manchester City Show",
        "avsnitt": "Trapped in a Never-Ending Samuel Beckett Play",
@@ -554,6 +561,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Marc Guéhi ser helt slut ut. Mot Chelsea verkade han inte vilja ha bollen och var tveksam i närkamperna. Värdarna ville först låta honom spela sig ur svackan, men nu tycker de att han behöver vila.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "City kan inte hålla en ledning och avgöra matcher. Det hände mot Brentford, Barcelona och Chelsea inom en vecka, och mot Chelsea vände laget 2–1 till 2–3 på några minuter.",
          "s": "o",
          "podd": [
@@ -576,48 +594,37 @@
          "typ": "podd"
         },
         {
-         "t": "Under Maresca kommer City sent in i matcherna. Laget släpper ofta in första målet och ofta redan inom 20 minuter.",
-         "s": "h",
+         "t": "Flera City-spelare ser helt slutkörda ut redan före jul, menar värdarna. De lägger skulden på det täta spelschemat.",
+         "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
          ],
          "typ": "podd"
         },
         {
-         "t": "Maresca sa i somras att han inte tänkte satsa på fasta situationer som Arsenal. Nu är City ofarliga på fasta situationer i motståndarnas straffområde och släppte in två sådana mål mot Chelsea.",
+         "t": "Nico O'Reilly var lagets bästa spelare och årets unga spelare förra säsongen. Nu är han en reserv som bara får några minuter i slutet av matcherna. Värdarna vill att han får spela sig i form.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
          ],
          "typ": "podd"
         },
         {
-         "t": "Under segersviten i början av säsongen vann City matcher på ren vilja, även när laget inte förtjänade det. Den förmågan att pressa in ett segermål på slutet har försvunnit.",
+         "t": "Värdarna ser inte var Phil Foden påverkar matcherna just nu. De tycker att Allan har varit mycket mer positiv i sina korta inhopp.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Supportrarna tycker att Maresca envist fortsätter spela formsvaga spelare som Guéhi och Donnarumma och att han har tagit tillbaka Semenyo för tidigt efter skadan.",
-         "s": "o",
-         "podd": [
-          "Vital City Chat"
-         ],
-         "datum": [
-          "2026-12-12"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -625,24 +632,29 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Stämningen på hemmaplan har varit dålig hela säsongen. Publiken har svårt att engagera sig i en ny tränare och en halvt ny trupp med spelare som de inte förstår varför klubben värvat.",
-         "s": "h",
-         "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Supportrarna köper inte Marescas förklaring att också Arsenal och Villa tappar poäng. Med sex poäng till hade City toppat tabellen, och det räcker inte att andra lag också misslyckas.",
+         "t": "Laget saknar självförtroende just nu. En förlust mot Bradford skulle kunna bli katastrofal för gruppen, är oron.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Hull tippades att få stryk varje helg som nykomlingar men har varit fantastiska. Värdarna medger att Hull överpresterar i vissa nyckeltal, men tycker att truppen visar att klubben gör ett bra jobb.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-15"
          ],
          "typ": "podd"
         }
@@ -650,25 +662,33 @@
       }
      ],
      "text": [
-      "”Det här laget kan inte styra en match”, säger man i Blue Moon Podcast, och mot Chelsea vändes en ledning till förlust på några minuter. Värdarna oroar sig mindre för enskilda tabbar än för att hela backlinjen har slutat fungera.",
-      "På forumet Vital City Chat handlar det om Rayan Cherki, som gjorde mål och tre målgivningar mot Bradford efter att ha petats ur truppen mot Arsenal. Ändå vill en supporter ”vrida nacken av honom” för att han faller djupt och jagar bollen i stället för att trolla som tia. Frågan är om Maresca har förlåtit honom."
+      "”Det här laget kan inte styra en match”, säger man i Blue Moon Podcast och pekar på Brentford, Barcelona och Chelsea på en enda vecka. Det som oroar mest är inte de enskilda tabbarna, utan att hela backlinjen har slutat fungera.",
+      "I The City Ramble ser man ett lag som är ”totalt slut” redan före jul, och Marc Guéhi ser ut som en mittback som inte vill ha bollen. På forumet retar man sig på att Enzo Maresca envist fortsätter att spela honom.",
+      "I bakgrunden pågår klubbens överklagande av domen för brott mot ligans ekonomiregler hela veckan fram till matchen."
      ],
      "citat": {
-      "sagt": "Med ren vilja och envishet lyckades vi på något sätt få in bollen och göra segermålet. Det verkar ha tagit slut.",
-      "vem": "Ali Fogg",
-      "podd": "Blue Moon Podcast - A Manchester City Show",
-      "typ": "podd",
+      "sagt": "Förlorar vi överklagandet är det ändå inte slutet på processen. City tills jag dör, vad som än händer.",
+      "vem": "johnkelv",
+      "podd": "Vital City Chat",
+      "typ": "forum",
       "datum": "2026-12-14"
      },
      "namn": [
-      "Rayan Cherki",
-      "Maresca"
+      "Marc Guéhi",
+      "Enzo Maresca"
      ],
-     "paSpel": "Hemmaläktarens tålamod med Maresca, medan överklagandet pågår hela veckan."
+     "paSpel": "Starten på en jul som knappt kunde vara tuffare, mitt i överklagandeveckan."
     },
     {
      "lag": "Hull City",
      "kallor": [
+      {
+       "podd": "To Hull and Back: A Hull City Podcast",
+       "avsnitt": "Behind the Mask",
+       "datum": "2026-12-15",
+       "adress": "https://podcasts.apple.com/gb/podcast/to-hull-and-back-a-hull-city-podcast/id1541784769?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Man City v Hull City · Hull City v Spurs · Hull City Centre Public Realm Strategy",
@@ -719,23 +739,23 @@
           "2026-12-15"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "En supporter på North Stand såg Oli McBurnie känna efter på ovansidan av högra låret under uppvärmningen mot Spurs. Efter halvtid verkade han ha lindat låret.",
-         "s": "h",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-15"
-         ],
-         "typ": "forum"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Sedan avsparken mot Tottenham har Hull slutat ligga i lågt försvar och pressar högre upp. Två mål mot Bournemouth och ett mot Spurs kom direkt ur pressen, med McBurnie och Crooks som pressar längst fram.",
+         "s": "h",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna tycker att motståndarna länge har vetat hur Hull spelar, med hög och mycket aggressiv press, men ändå inte hittar något svar. De menar också att laget blir allt bättre på det och tvingar fram misstagen.",
          "s": "o",
@@ -759,37 +779,15 @@
          "typ": "forum"
         },
         {
-         "t": "Supportrarna gillar att ha bollen lite och slå till snabbt på kontringar. De tycker att den förre tränaren Rosenior försökte göra laget till ett bollinnehavslag som såg vilset ut.",
+         "t": "Värdarna medger att laget lutar sig mot målvakten Konstantinos Tzolakis, som de ser som en blivande världsmålvakt. De tror att klubben får svårt att behålla honom efter säsongen, oavsett i vilken serie Hull spelar.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
           "2026-12-15"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Mendy och Ajayi får mest beröm, men supportrarna menar att mittbacken John Egan nästan aldrig har gjort ett misstag sedan han kom till klubben.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Oliver McBurnie har varit lagets viktigaste anfallare sedan Fulhammatchen. När han byttes ut mot Spurs tappade laget greppet.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -797,37 +795,67 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Stämningen är att det här är ett lag av slitvargar som tycks trivas med varandra och med publiken. Supportrarna tycker att laget inte är rädda för någon.",
+         "t": "Supportrarna går lugnt in i julens tuffa svit mot Leeds, Manchester City och Liverpool. Poängen som redan finns räcker enligt dem för att Hull ska stå tryggt in i det nya året även med tre förluster.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
           "2026-12-15"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Värdarna bryr sig inte om Manchester City är i form eller inte. Gruppen har enligt dem ett sådant självförtroende att den går in mot vilket storlag som helst för att vinna.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Duellen som supportrarna ser mest fram emot är Lewie Coyle mot Jérémy Doku. Coyle har varit lysande och ska bara gå rakt på honom. Tzolakis mot Haaland kallas ren publikmagnet.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På NOT606 förstår man inte att ingen har knäckt Hulls höga, aggressiva press, fast lagen ”har vetat hur vi spelar ett bra tag nu”. Laget har minst boll i ligan och vill ha det så, hellre snabba omställningar än förre tränaren Roseniors bollinnehav utan udd.",
-      "Oron gäller Oliver McBurnie, som kände av låret redan i uppvärmningen mot Spurs och magnetröntgas på tisdagen. Han föreslog själv att Ilyas Ansah ska få mer speltid, ”för vi kommer att behöva honom nu”, berättar Sergej Jakirović. Han ses som omöjlig att ersätta."
+      "Sedan avsparken mot Tottenham har Hull slutat ligga lågt och börjat pressa högt, med Oli McBurnie och Matt Crooks först på motståndarna. På forumet NOT606 konstaterar man nöjt att lagen har ”vetat hur vi spelar ett bra tag nu” utan att hitta något svar.",
+      "I podden To Hull and Back bryr man sig inte ett dugg om Citys form. Det man längtar efter är lagkaptenen Lewie Coyle mot Jérémy Doku.",
+      "Orosmomentet är McBurnies lår, och tränaren Sergej Jakirovic berättar att McBurnie själv föreslog att Ilyas Ansah ska få fler minuter."
      ],
      "citat": {
-      "sagt": "Vi slog dem för att vi var bättre än dem, inte för att Spurs gjorde två misstag.",
-      "vem": "Trumpton Tiger.",
+      "sagt": "20 miljoner pund? Nej, dubbla det och lägg till tio miljoner till. Vilket fynd.",
+      "vem": "Blaknamberblood",
       "podd": "NOT606",
       "typ": "forum",
-      "datum": "2026-12-15"
+      "datum": "2026-12-14"
      },
      "namn": [
-      "Rosenior",
-      "Oliver McBurnie",
-      "Ilyas Ansah",
-      "Sergej Jakirović"
+      "Oli McBurnie",
+      "Matt Crooks",
+      "Lewie Coyle",
+      "Jérémy Doku",
+      "Sergej Jakirovic",
+      "Ilyas Ansah"
      ],
-     "paSpel": "Ännu ett tillfälle att visa experterna att segrarna inte handlar om motståndarnas misstag."
+     "paSpel": "Inte mycket: supportrarna har råd att förlora hela julsviten och ändå känna sig trygga."
     }
    ]
   },
@@ -840,10 +868,10 @@
     "Fulham"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-15T22:47:54.568Z",
-   "rubrik": "När det rasade tittade Fulham upp mot läktaren",
+   "skriven": "2026-12-15T23:16:18.592Z",
+   "rubrik": "När Fulham föll tittade de på Bassey, inte Arbeloa",
    "ingress": null,
-   "summering": "Leeds går in utan nerver men med en livlig debatt om Elvedi. Fulham kommer med en ifrågasatt tränare och ett lag som söker sin ledning hos Bassey.",
+   "summering": "Leeds kommer utan nerver men med ett frågetecken kring Elvedi och ett hopp om Wilson. Fulham får tillbaka sin ledare Bassey, och för Arbeloa kan en tung förlust bli den sista.",
    "delar": [
     {
      "lag": "Leeds United",
@@ -1016,9 +1044,9 @@
       }
      ],
      "text": [
-      "I podden Leeds, That! talar man om ”noll nerver över huvud taget”, inte ens inför Anfield.",
-      "Det som skaver är Nico Elvedi. Dara Cunningham har sett om Liverpoolmatchen och hittar fem lägen där mittbacken sov på positionen och joggade hem. En annan värd försvarar honom med passningarna och bollföringen framåt, just det som Daniel Farke vill ha.",
-      "Hoppet heter Harry Wilson, som möter sin gamla klubb och enligt Leeds All Over står ett mål från att lossna. Mot Fulhams höga backlinje vill podden se honom matas ute på kanten."
+      "I podden Leeds, That! finns det ”noll nerver över huvud taget”, inte ens inför Anfield, bara längtan till nästa match.",
+      "Det som skaver är mittbacken Nico Elvedi. Dara Cunningham såg om Liverpoolmatchen och lägger fem av motståndarnas stora chanser på honom, medan en av hans kolleger försvarar honom med passningarna och bolldrivningarna framåt, just det uppspel Daniel Farke vill ha.",
+      "Hoppet heter Harry Wilson mot sin gamla klubb. Fansajten Leeds All Over tycker att han ser ut att stå ett mål från att lossna, och podden vill se honom spelas fri bakom Fulhams mycket höga backlinje."
      ],
      "citat": {
       "sagt": "Jag ställer frågan till er, grabbar: jag tror att det här laget skulle köra över Bielsas lag.",
@@ -1033,11 +1061,18 @@
       "Daniel Farke",
       "Harry Wilson"
      ],
-     "paSpel": "Wilsons möte med gamla klubben, och att visa att toppen inte var tillfällig."
+     "paSpel": "Wilsons möte med gamla klubben, där målet till slut ska lossna."
     },
     {
      "lag": "Fulham",
      "kallor": [
+      {
+       "podd": "Cottage Talk: Fulham Podcast",
+       "avsnitt": "Cottage Talk Post Match Show: Fulham's 2-0 Loss To Brentford",
+       "datum": "2026-12-14",
+       "adress": "https://shows.acast.com/cottagetalk/episodes/cottage-talk-post-match-show-fulhams-2-0-loss-to-brentford",
+       "typ": "podd"
+      },
       {
        "podd": "Fulhamish",
        "avsnitt": "Nightmare Before Christmas",
@@ -1069,6 +1104,33 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Tony Gold är inte övertygad om Cairney mot Leeds spelstil. Han vill i stället flytta in Alex Iwobi centralt för den här matchen, eftersom Iwobi inte ger något ute på kanten, och ha Cairney på bänken som alternativ.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Båda värdarna vill att Macauley Zepa startar mot Leeds. På sina 15 minuter mot Brentford såg han orädd och direkt ut, och värdarna förstår inte att han inte ens varit med i truppen de senaste tio veckorna.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
@@ -1083,10 +1145,10 @@
          "typ": "podd"
         },
         {
-         "t": "Ingen i laget tar ansvar när det går emot. Rutinerade spelare som Tete, Robinson och Iwobi borde kunna kliva fram, men alla stod stilla och väntade på att någon annan skulle vilja ha bollen.",
-         "s": "h",
+         "t": "Värdarna ser Kevin som den stora besvikelsen. De menar att han och Iwobi bar skulden för båda målen och att han verkar ointresserad, medan Zepa är hungrig.",
+         "s": "o",
          "podd": [
-          "Fulhamish"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
           "2026-12-14"
@@ -1094,43 +1156,10 @@
          "typ": "podd"
         },
         {
-         "t": "Laget föll ihop utan Affengruber och sedan i första matchen utan Bassey. Supportrarna menar att taktiken bygger på att Bassey löser pressen med sina löpningar, och att det inte finns någon reservplan.",
-         "s": "h",
+         "t": "Värdarna menar att mittfältsparet Berge och Charles fungerar mot vissa lag men inte mot aggressiva lag som pressar. De säger också att Arbeloa har haft svårt mot lag som spelar man mot man mot Fulham.",
+         "s": "o",
          "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Supportrarna är trötta på att höra att målen kommer, när laget nästan är halvvägs in i säsongen. Utöver Rodrigo Muniz finns det enligt dem ingen i elvan som man tror ska göra mål när han får bollen i ett läge.",
-         "s": "h",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "En av värdarna varnar för att se den bättre andra halvleken och alla chanser som ett gott tecken. Brentford låg på 2–0, backade hem och hade fått byta i försvaret, så Fulham fick chanserna till skänks.",
-         "s": "h",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "En analys visar att motståndarna nästan inte behöver fälla Fulham för att knäcka dem. En värd håller inte helt med: laget blir också fysiskt överkört och saknar spelare som kan dra på sig frisparkar och ge igen.",
-         "s": "h",
-         "podd": [
-          "Fulhamish"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
           "2026-12-14"
@@ -1142,6 +1171,17 @@
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Tony Gold vill inte sparka Arbeloa men tror att stämningen blir så giftig efter en tung förlust i Leeds att tränaren inte får vara kvar. Han ser Leeds, Brighton och Arsenal som avgörande för Arbeloas framtid.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Värdarna är oense om läget. Charlie Kipp tror att Fulham åker ur om inte tränaren byts, och han skulle sparka Arbeloa nu. En annan värd är inte särskilt orolig och tror att Vitor Pereira skulle rädda laget om han kom in i januari.",
          "s": "o",
@@ -1168,24 +1208,25 @@
       }
      ],
      "text": [
-      "När laget föll ihop mot Brentford tittade spelarna inte mot Arbeloa utan upp mot den avstängde Calvin Bassey på läktaren. En supporter som satt nära skriver på Friends of Fulham att särskilt Kenny Tete sneglade upp mot honom, ”nästan som om de letade efter vägledning”.",
-      "I podden Fulhamish är domen över tränaren hårdare: han pratar om spartaner men har ”samma utstrålning som en blöt trasa”, och Charlie Kipp skulle sparka honom redan nu.",
-      "Förväntningarna inför Elland Road är låga, men ”ingenting vore mer Fulham” än att sno en uddamålsseger där."
+      "När laget föll ihop mot Brentford sneglade spelarna, främst Kenny Tete, upp mot den avstängde Calvin Bassey på läktaren i stället för mot tränaren, berättar en supporter på forumet Friends of Fulham.",
+      "Nu är Bassey tillbaka, och i podden Cottage Talk tror Russ Goldman att han kan stå för en positiv överraskning i Leeds.",
+      "Han beskrivs som den ende som tänder till i ett lag som supportrarna kallar fogligt, och det fogliga skylls på den lågmälde Arbeloa. Tony Gold vill inte sparka honom men tror att stämningen blir så giftig efter en tung förlust att han är borta."
      ],
      "citat": {
-      "sagt": "Det finns ingen nerv, ingen kamp. Laget är för fogligt. Den ende som peppar upp sig är Bassey.",
-      "vem": "demeant0r",
-      "podd": "Friends of Fulham",
-      "typ": "forum",
+      "sagt": "Missförstå mig inte, ingenting vore mer Fulham än att sno en 1–0-seger på Elland Road. Ingenting vore mer Fulham.",
+      "vem": "Sammy James",
+      "podd": "Fulhamish",
+      "typ": "podd",
       "datum": "2026-12-14"
      },
      "namn": [
-      "Arbeloa",
-      "Calvin Bassey",
       "Kenny Tete",
-      "Charlie Kipp"
+      "Calvin Bassey",
+      "Russ Goldman",
+      "Arbeloa",
+      "Tony Gold"
      ],
-     "paSpel": "Arbeloas framtid: i podden vill en av värdarna redan se honom sparkad."
+     "paSpel": "Arbeloas jobb: en tung förlust kan bli hans sista, tror podden."
     }
    ]
   },
