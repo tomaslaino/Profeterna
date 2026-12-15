@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-15T23:22:35.111Z",
+ "uppdaterad": "2026-12-15T23:36:40.076Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1239,14 +1239,21 @@
     "Coventry City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-15T22:48:27.408Z",
-   "rubrik": "Lampard vägrar ligga lågt, och forumet ser stryket komma",
+   "skriven": "2026-12-15T23:23:06.557Z",
+   "rubrik": "Lampard vägrar backa hem, och supportrarna vill inget hellre",
    "ingress": null,
-   "summering": "Bournemouth ser slitet ut, och supportrarna litar inte på tränarens rotering. Coventrys supportrar begär bara kämpaglöd och ordning bakåt, men de tvivlar på att tränaren överger sitt öppna spel.",
+   "summering": "Bournemouth går på trötta ben, och supportrarna ifrågasätter Roses byten. Coventry har en tränare som håller fast vid den höga backlinjen och supportrar som räknar med stryk.",
    "delar": [
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+       "avsnitt": "444 - Iraola's Liverpool Are VULNERABLE... Can Bournemouth Take Advantage?",
+       "datum": "2026-12-15",
+       "adress": "https://www.afcbpodcast.com/podcasts/444-iraolas-liverpool-are-vulnerable-can-bournemouth-take-advantage",
+       "typ": "podd"
+      },
       {
        "podd": "Back Of The Net - The AFC Bournemouth Podcast",
        "avsnitt": "442 - ARSENAL IN TROUBLE?! Can Bournemouth Make It WORSE?",
@@ -1294,6 +1301,17 @@
           "2026-12-15"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "Värdarna anser att man nu har sett att Bafodé Diakité inte håller som högerback från start. De tror att tränaren hellre flyttar ut James Hill dit igen när Adam Smith ska vila.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
         },
         {
          "t": "Supportrarna tycker att laget ser slitet ut efter matcherna i Europa och att tröttheten är det verkliga problemet, inte skadorna. Mot Plzeň sprang laget kortast sträcka hittills i säsong, och ligacupkvartsfinalen på Anfield väntar mitt i veckan.",
@@ -1356,42 +1374,26 @@
          "typ": "podd"
         }
        ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Efter tre matcher utan seger och med Arsenal borta och Anfield framför sig har Coventry hemma plötsligt blivit en mycket viktig match. Värdarna tycker att det är överdrivet och vill ta det lugnt, men poängen behövs.",
-         "s": "o",
-         "podd": [
-          "Back Of The Net - The AFC Bournemouth Podcast"
-         ],
-         "datum": [
-          "2026-12-12"
-         ],
-         "typ": "podd"
-        }
-       ]
       }
      ],
      "text": [
-      "I podden Back Of The Net ser man ett lag som är ”lite tunga i benen” efter Europaspelet, och man tror att det är tröttheten och inte skadorna som är det verkliga problemet. Den syns också bakåt, där James Hill har börjat göra misstag som han inte gjorde i början av säsongen.",
-      "Roteringen har inte fungerat. Laget har sett dåligt ut tills de ordinarie kommit in, och Marco Rose får kritik för att byta för sent.",
-      "På forumet Vital Bournemouth pekar man på högerkanten. Ingen av värvningarna har kunnat ersätta Adam Smith, som därför får starta match efter match, även i cupen."
+      "I podden Back Of The Net är man övertygad om att tröttheten är lagets verkliga problem, inte skadorna. Mot Plzeň sprang laget kortare än i någon annan match den här säsongen.",
+      "På forumet Vital Bournemouth beskrivs spelarna som ”helt slutkörda”, och laget orkar inte längre pressa som förut. Mest ilska väcker ändå Marco Roses byten: han byter för sent, ersätter hela lagdelar på en gång och låter matchvinnare som Rayan och Tavernier sitta kvar på bänken.",
+      "Stämningen är så låg att värdarna inte ens själva tror på laget."
      ],
      "citat": {
-      "sagt": "Och i båda matcherna var det Tyler Adams som vände matchen. Och honom satte han inte in.",
+      "sagt": "Om spelarna tittar på det här tänker de nog: fan, vad är det för mening?",
       "vem": null,
       "podd": "Back Of The Net - The AFC Bournemouth Podcast",
       "typ": "podd",
-      "datum": "2026-12-12"
+      "datum": "2026-12-15"
      },
      "namn": [
-      "James Hill",
       "Marco Rose",
-      "Adam Smith"
+      "Rayan",
+      "Tavernier"
      ],
-     "paSpel": "En hemmamatch som plötsligt blivit viktig, vilket podden själv tycker är lite fånigt."
+     "paSpel": "En måstematch före Anfield, något podden själv tycker låter lite fånigt."
     },
     {
      "lag": "Coventry City",
@@ -1545,9 +1547,9 @@
       }
      ],
      "text": [
-      "”Hög backlinje eller ingenting”, så sammanfattar man Frank Lampards hållning på forumet Sky Blues Talk, och man kallar den rent vansinne. Efter storförlusten mot Villa sa tränaren själv att laget inte har kommit till Premier League för att ligga lågt och försvara sig.",
-      "Supportrarna är rädda att just den linjen blir förödande mot ett snabbt och spelskickligt Bournemouth.",
-      "I podden Sky Blue Fans TV retar man sig på att över 100 miljoner pund i sommarvärvningar sitter på bänken, eftersom Lampard anses vara för lojal mot laget som tog klubben upp. Där ser man också ett lag som faller ihop så fort det har släppt in ett mål, och en Bobby Thomas som bara joggar tillbaka när han blir passerad."
+      "På forumet Sky Blues Talk vill supportrarna se ett lag som ligger lågt i Bournemouth, men få tror att Frank Lampard ger med sig. Han har själv sagt att laget inte kom till Premier League ”för att ligga lågt och försvara oss”.",
+      "Lokaltidningen pekar på ett annat mönster: efter ett insläppt mål verkar laget ”groggy”, och nästa mål kommer gång på gång bara minuter senare.",
+      "I podden Sky Blue Fans TV undrar man varför sommarens värvningar för över 100 miljoner pund sitter på bänken. Värdarna tycker att Lampard är för lojal mot laget som tog klubben upp."
      ],
      "citat": {
       "sagt": "Lampard tyckte också att vårt mittfält var bra. Det är oroande, för de var mer öppna än munnen på en alkoholist.",
@@ -1557,11 +1559,9 @@
       "datum": "2026-12-14"
      },
      "namn": [
-      "Frank Lampard",
-      "Lampard",
-      "Bobby Thomas"
+      "Frank Lampard"
      ],
-     "paSpel": "Få räknar med poäng. Kämpaglöd räcker, så att man kan se fram emot Chelseamatchen igen."
+     "paSpel": "Kämpaglöd räcker, så att man kan se fram emot Chelseamatchen igen."
     }
    ]
   },
@@ -1574,10 +1574,10 @@
     "Stoke City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T20:46:09.468Z",
-   "rubrik": "Burnley-podden ger Stoke en karta över högerkanten",
+   "skriven": "2026-12-15T23:30:13.077Z",
+   "rubrik": "Burnleys högerkant: tio meter fritt, varje gång",
    "ingress": null,
-   "summering": "Burnley läcker på högerkanten och spricker under press medan podden grälar om tränaren. Stoke kommer med en ny tro på sina ledningar men saknar någon som springer förbi.",
+   "summering": "Burnley läcker på högerkanten och splittras om Celestini. Stoke lutar sig mot en nyfunnen tro på att hålla en knapp ledning, men saknar farten som försvann med Cisse.",
    "delar": [
     {
      "lag": "Burnley",
@@ -1587,6 +1587,13 @@
        "avsnitt": "The Full-Time Show | SHEFFIELD UNITED 3-0 BURNLEY",
        "datum": "2026-12-13",
        "adress": "https://shows.acast.com/turfcastpodcast/episodes/the-full-time-show-sheffield-united-3-0-burnley",
+       "typ": "podd"
+      },
+      {
+       "podd": "TurfCast",
+       "avsnitt": "The Fan Reaction Podcast | SHEFFIELD UNITED 3-0 BURNLEY",
+       "datum": "2026-12-13",
+       "adress": "https://shows.acast.com/turfcastpodcast/episodes/the-fan-reaction-podcast-sheffield-united-3-0-burnley",
        "typ": "podd"
       },
       {
@@ -1713,12 +1720,12 @@
       }
      ],
      "text": [
-      "I podden TurfCast har man räknat ut det som motståndarna redan vet: Oliver Sonne går aldrig in i närkamper, så bollen spelas ut på Burnleys högerkant och inläggen kommer med ”tio meter fritt”. Kyle Walker, som supportrarna numera hellre ser där, är dessutom skadad.",
-      "Mot Sheffield United rasade laget så fort det blev pressat, och alla tre målen kom efter egna bolltapp.",
-      "Om Fabio Celestini är värdarna oense. En tror att spelarna redan har slutat lyssna, en annan att det inte spelar någon roll vem som sparkas så länge ledarstaben är kvar."
+      "Motståndarna har lärt sig att Oliver Sonne aldrig går in i närkamper, säger man i podden TurfCast. Därför spelar de ut bollen på Burnleys högerkant och slår inlägg i lugn och ro. Supportrarna vill hellre se Kyle Walker där, men han är skadad.",
+      "Om Fabio Celestini är värdarna oense. En tror att spelarna redan har slutat lyssna, precis som på Hayen, och att tränaren måste bort före januari. En annan menar att det inte hjälper så länge ledarstaben är kvar: ”hela rasket måste rivas ut”.",
+      "Ingen tror på seger, men en värd vet redan att han framåt fredagskvällen ändå kommer att börja hoppas."
      ],
      "citat": {
-      "sagt": "Det enda de gjorde var att pressa. Det var allt. De pressade oss bara, och det visar hur sköra vi är.",
+      "sagt": "Vardy är helt enkelt inte svaret. Vad frågan än är, så är Vardy inte svaret.",
       "vem": null,
       "podd": "TurfCast",
       "typ": "podd",
@@ -1727,13 +1734,21 @@
      "namn": [
       "Oliver Sonne",
       "Kyle Walker",
-      "Fabio Celestini"
+      "Fabio Celestini",
+      "Hayen"
      ],
-     "paSpel": "Celestinis framtid, fast podden har redan avskrivit matchen och väntar på Lincoln."
+     "paSpel": "Celestinis framtid, fast podden ser Lincoln den 29 december som måstet."
     },
     {
      "lag": "Stoke City",
      "kallor": [
+      {
+       "podd": "Every Step Along The Way - A Stoke City Podcast",
+       "avsnitt": "Monday Night Live: Stoke Rivals!",
+       "datum": "2026-12-15",
+       "adress": "https://shows.acast.com/every-step-along-the-way/episodes/monday-night-live-stoke-rivals",
+       "typ": "podd"
+      },
       {
        "podd": "Every Step Along The Way - A Stoke City Podcast",
        "avsnitt": "Match Review: Stoke 1-0 West Brom",
@@ -1808,24 +1823,13 @@
          "typ": "podd"
         },
         {
-         "t": "På mittfältet tar Lawal gärna en touch för mycket, och några gånger blev han av med bollen när han tog emot med ryggen mot mål. Han kom undan mot West Brom men måste lära sig spela bollen snabbare.",
+         "t": "Supportrarna ser ett mönster i säsongen: Stoke tar ledningen och försvarar sedan 1–0 mot starka motståndare, även när laget förlorar på förväntade mål. Värdarna bryr sig inte om xG, bara om poängen.",
          "s": "o",
          "podd": [
           "Every Step Along The Way - A Stoke City Podcast"
          ],
          "datum": [
-          "2026-12-13"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Bae Jun-Ho har fått mycket kritik men gjorde sin bästa match sedan första säsongen. Han jobbade hem, pressade och slog passningen som öppnade West Broms försvar inför målet, och några på läktaren stod upp och applåderade honom.",
-         "s": "o",
-         "podd": [
-          "Every Step Along The Way - A Stoke City Podcast"
-         ],
-         "datum": [
-          "2026-12-13"
+          "2026-12-15"
          ],
          "typ": "podd"
         }
@@ -1842,6 +1846,17 @@
          ],
          "datum": [
           "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna talar öppet om uppflyttning den här säsongen och säger att de gärna tar sig upp med uddamålssegrar och ett mindre vackert spel.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-15"
          ],
          "typ": "podd"
         }
@@ -1865,22 +1880,21 @@
       }
      ],
      "text": [
-      "Stokes supportrar vågar numera slappna av redan vid 1–0 och litar på att laget håller ledningen. Efter år av apati känns kopplingen till spelarna tillbaka, säger man i podden Every Step Along The Way.",
+      "Förr vågade ingen Stoke-supporter slappna av på en uddamålsledning, nu känns 1–0 tryggt nog. I podden Every Step Along The Way talar man om att kopplingen till spelarna är tillbaka efter år av apati, och om att man gärna tar sig upp med uddamålssegrar och mindre vackert spel.",
       "Det som saknas är fart. Med Lamine Cisse borta finns ingen som kan sträcka ut motståndarna och springa förbi dem.",
-      "Bosun Lawal värvades som defensiv mittfältare men har mest spelat mittback. Mot West Brom dominerade han mittfältet, och värdarna tror att han behåller platsen där även när Ben Johnson är tillbaka."
+      "Burnley kallas uselt men desperat efter en hemmaseger, och värdarna väntar sig en knepig och fysisk match."
      ],
      "citat": {
-      "sagt": "På mittfältet blev han faktiskt tagen på sängen ett par gånger.",
-      "vem": null,
+      "sagt": "Jag är faktiskt riktigt trygg varje gång vi går upp till 1–0, vi klarar alldeles utmärkt att försvara det.",
+      "vem": "Michael Stockley",
       "podd": "Every Step Along The Way - A Stoke City Podcast",
       "typ": "podd",
       "datum": "2026-12-13"
      },
      "namn": [
-      "Lamine Cisse",
-      "Bosun Lawal",
-      "Ben Johnson"
-     ]
+      "Lamine Cisse"
+     ],
+     "paSpel": "Mer bränsle till uppflyttningssnacket, gärna med ännu en uddamålsseger."
     }
    ]
   },
@@ -1893,14 +1907,21 @@
     "Lincoln City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-15T22:48:59.898Z",
-   "rubrik": "Lincoln vill bara ha 75 minuter av Draper",
+   "skriven": "2026-12-15T23:36:40.076Z",
+   "rubrik": "En poäng ovanför strecket, men Derby blickar uppåt",
    "ingress": null,
-   "summering": "Derby lever på uppköpsförhandlingar och Clarkes återkomst. Lincoln har ett tåligare lag under Sheehan men undrar hur länge Draper orkar och vem som kommer in efter honom.",
+   "summering": "Derby väntas få tillbaka Fraulo och tror på något större, med ett uppköp i bakgrunden. Lincoln har en ny tränare som talar om tro och en anfallare som ännu inte orkar hela matcher.",
    "delar": [
     {
      "lag": "Derby County",
      "kallor": [
+      {
+       "podd": "The Rams Review Podcast",
+       "avsnitt": "Have Derby FINALLY turned a corner?",
+       "datum": "2026-12-14",
+       "adress": "https://podcasters.spotify.com/pod/show/ramsreview/episodes/Have-Derby-FINALLY-turned-a-corner-e3u84f4",
+       "typ": "podd"
+      },
       {
        "podd": "Derbyshire Live",
        "avsnitt": "David Clowes’ latest Derby County promise confirmed after Turki Alalshikh talks",
@@ -1930,17 +1951,22 @@
           "2026-12-13"
          ],
          "typ": "lokal"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
         {
-         "t": "Lokaltidningen skriver att beskedet om Patrick Agyemangs skada kom före avspark mot Blackburn och väckte oro bland fansen. Hur allvarlig skadan är framgår inte.",
-         "s": "b",
+         "t": "Med Patrick Agyemang borta vill Chris vila Carlton Morris och spela Szmodics och Brewster som ett anfallspar, med Salvesen som inhoppare. Då behöver Szmodics inte heller pressas in på mittfältet.",
+         "s": "o",
          "podd": [
-          "Derbyshire Live"
+          "The Rams Review Podcast"
          ],
          "datum": [
-          "2026-12-13"
+          "2026-12-14"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -1948,37 +1974,59 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Lokaltidningen skriver att Matthew Clarke, som är tillbaka efter skada, har haft stor betydelse för lagets uppsving. Tränaren Eustace har betonat vikten av att ha spelare som är redo för Championship.",
+         "t": "Chris tycker att Oscar Fraulo mot Bristol City gjorde den bästa mittfältsinsatsen av en Derbyspelare på mycket länge. Supportrarna ser honom som den kreativa pusselbit som saknats, och mot Blackburn märktes det när han var borta.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Nigel menar att turen har vänt. Zetterström har räddat och Matt Clarke har täppt till i lägen där Derby kunde ha hamnat i underläge, men laget har också börjat ta vara på turen som bättre lag gör.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna tycker att trebackslinjen äntligen sätter spelarna där de hör hemma. Dion Sanderson ser mycket bättre ut bredvid Matt Clarke, och Alex Mowatt gjorde sin kanske bästa match i Derbytröjan.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Det är svårt att få in Szmodics, Bobby Clark och Fraulo i samma lag. Mot Blackburn rubbades balansen när Szmodics fick spela åtta, och supportrarna liknar det vid Englands gamla dilemma med Lampard, Scholes och Gerrard.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ryan Hedges såg skör ut under försäsongen men har blivit en uppenbarelse som wingback. Han har byggt upp kroppen, går in centralt bredvid Mowatt och ger honom de ben han saknar.",
          "s": "h",
          "podd": [
-          "Derbyshire Live"
+          "The Rams Review Podcast"
          ],
          "datum": [
-          "2026-12-13"
+          "2026-12-14"
          ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Lokaltidningen skriver att Sammie Szmodics har gjort mål i två raka matcher. Mot Blackburn avgjorde han med ett skott från 20 meter.",
-         "s": "b",
-         "podd": [
-          "Derbyshire Live"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Lokaltidningen skriver att Derby har vunnit två raka matcher för första gången den här säsongen och hållit nollan i tre av de fyra senaste matcherna.",
-         "s": "b",
-         "podd": [
-          "Derbyshire Live"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -1986,45 +2034,46 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Lokaltidningen skriver att Clowes och Turki Alalshikh åter förhandlar om ett majoritetsköp. Alalshikh besökte Pride Park förra veckan, och målet är att affären ska vara klar före januarifönstret så att flera nyförvärv kan göras i kampen mot nedflyttning.",
-         "s": "h",
+         "t": "Trots att laget bara ligger en poäng ovanför nedflyttningsstrecket är Nigel övertygad om att Derby är ett lag för topp åtta eller topp tio, och han säger att det har synts de senaste veckorna.",
+         "s": "o",
          "podd": [
-          "Derbyshire Live"
+          "The Rams Review Podcast"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Lokaltidningen skriver att Turki Alalshikh besökte klubben förra veckan och sedan visade sig i Derbytröja. Tidningen ser det som ett tecken på att hans försök att köpa klubben går åt rätt håll.",
-         "s": "h",
-         "podd": [
-          "Derbyshire Live"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Lokaltidningen skriver att Clowes och Turki Alalshikh åter förhandlar om ett majoritetsköp, och målet är att affären ska vara klar innan januarifönstret öppnar. Alalshikh besökte Pride Park förra veckan och visade sig sedan i Derbytröja, vilket tidningen tar som ett tecken på att köpet går åt rätt håll. Med en ny ägare väntar flera nyförvärv till kampen mot nedflyttning.",
-      "På planen lyfter samma tidning fram Matthew Clarke, som sedan återkomsten efter skadan har haft ”ett enormt inflytande på uppsvinget”. Sammie Szmodics avgjorde mot Blackburn med ett skott från 20 meter."
+      "Oscar Fraulo är pusselbiten som Derby har saknat, och mot Blackburn märktes det när han vilade ett stramt baklår. I podden The Rams Review kallar man hans match mot Bristol City ”den bästa mittfältsinsatsen” av en Derbyspelare på väldigt länge.",
+      "Där tycker man också att laget, en poäng ovanför nedflyttningsstrecket, egentligen hör hemma i andra änden av tabellen.",
+      "Uppköpet tas på allvar. Lokaltidningen skriver att Clowes och Turki Alalshikh åter förhandlar om ett majoritetsköp och vill bli klara före januarifönstret, men tillsynsmyndigheten måste fortfarande säga ja."
      ],
+     "citat": {
+      "sagt": "Så jag vågar säga att vi är tillbaka till runda pinnar i runda hål. Och konstigt nog ser vi fördelarna med det.",
+      "vem": null,
+      "podd": "The Rams Review Podcast",
+      "typ": "podd",
+      "datum": "2026-12-14"
+     },
      "namn": [
-      "Turki Alalshikh",
-      "Clowes",
-      "Matthew Clarke",
-      "Sammie Szmodics"
+      "Oscar Fraulo"
      ],
-     "paSpel": "Kampen mot nedflyttning, med en ny ägare och januarifönstret runt hörnet."
+     "paSpel": "Chansen att visa att laget är bättre än tabellen, medan uppköpet tar form."
     },
     {
      "lag": "Lincoln City",
      "kallor": [
+      {
+       "podd": "The Stacey West Podcast",
+       "avsnitt": "The Stacey West Championship Show | Bristol City's Blame Game & Bolton's Bounce",
+       "datum": "2026-12-15",
+       "adress": "https://shows.acast.com/staceywest/episodes/the-stacey-west-championship-show-bristol-citys-blame-game-b",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Imps",
        "avsnitt": "Derby County (a): Score Predictions, Starting XI & Match Thread · Derby County (a): Have You Got A Question For The Pre-Match Q&A? - Post Them HERE! · 𝐐𝐔𝐈𝐙: Derby County - How Much Do You Know? - Can You Get 10/10? - HAVE A GO!",
@@ -2165,22 +2214,22 @@
       }
      ],
      "text": [
-      "På forumet Vital Imps räknar man minuter. När Freddie Draper byts ut tappar laget märkbart, och om han orkade 75 minuter vore det ”en enorm fördel”. Tränaren Alan Sheehan berömmer honom för att han nu både leder anfallet och gör mål.",
-      "Under Sheehan ser supportrarna ett tåligare lag: för några veckor sedan kändes ett baklängesmål som slutet på matchen, nu kommer laget tillbaka.",
-      "Oron gäller bytena, som tog udden av laget mot Norwich. Robert Street fick gå in som central anfallare, där han inte gör sig, medan klubbens dyraste värvning blev sittande."
+      "Freddie Draper är spelaren Lincoln inte klarar sig utan, och på forumet Vital Imps ser man att laget tappar märkbart så fort han byts ut. ”Om Draper kunde orka 75 minuter vore det en enorm fördel”, skriver en supporter.",
+      "Under Alan Sheehan har Lincoln blivit tåligare: för några veckor sedan kändes ett baklängesmål som slutet på matchen, nu kommer man tillbaka.",
+      "Sheehan tar avstånd från tanken om ”lilla gamla Lincoln” och får nu sin första mellanvecka att träna med truppen. Efter Norwich sa han själv att spelarna hade ”tömt tanken”."
      ],
      "citat": {
-      "sagt": "Det oroar mig att vi satte in Street centralt längst fram medan vårt rekordköp satt och tvinnade tummarna på bänken.",
-      "vem": "Hykeham'S imp",
+      "sagt": "Jag hoppas bara att Hamer inte får betala för en enda felpassning. Jag tror att vi är starkare med honom i laget, precis som förra säsongen.",
+      "vem": "bonsonshead",
       "podd": "Vital Imps",
       "typ": "forum",
       "datum": "2026-12-14"
      },
      "namn": [
       "Freddie Draper",
+      "Draper",
       "Alan Sheehan",
-      "Sheehan",
-      "Robert Street"
+      "Sheehan"
      ],
      "paSpel": "Sheehans första match efter en hel träningsvecka med truppen."
     }
