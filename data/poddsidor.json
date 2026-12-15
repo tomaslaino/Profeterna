@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-15T22:52:03.911Z",
+ "uppdaterad": "2026-12-15T23:06:16.865Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,14 +103,21 @@
     "Tottenham Hotspur"
    ],
    "avspark": "2026-12-19T17:30:00.000Z",
-   "skriven": "2026-12-15T22:46:23.643Z",
-   "rubrik": "En timme att avgöra, sedan kommer inget kavalleri",
+   "skriven": "2026-12-15T23:03:27.726Z",
+   "rubrik": "Efter en timme kommer inget kavalleri",
    "ingress": null,
-   "summering": "Liverpool måste avgöra tidigt, med en tunn bänk och ett mittfält som vilar på unge Nyoni. Spurs hoppas på ytor men saknar någon som tar emot Kudus inlägg.",
+   "summering": "Liverpool har en bänk som inte vänder matcher och ett mittfält som hänger på Nyoni. Tottenham grälar om De Zerbis försiktighet men hoppas att ett spelande Liverpool lämnar ytor.",
    "delar": [
     {
      "lag": "Liverpool",
      "kallor": [
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "How Can Liverpool Attack Better | Trends",
+       "datum": "2026-12-15",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Anfield Wrap",
        "avsnitt": "Leeds & Liverpool's Lack of Squad Depth | The Anfield Wrap",
@@ -183,43 +190,48 @@
        ]
       },
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Värdarna anser att Szoboszlai är fel använd bredvid Nyoni i ett dubbelt mittfält och att knappt ens tränaren tror på det. De vill se honom som indragen högermittfältare, där han gjorde målet mot Everton. Alla delar inte den idén.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna förklarar varför Szoboszlai ändå startar trots svaga insatser. Han är lagets bästa skytt från 18–22 meter, och tränaren behöver de målen ibland. Dessutom pressar han mest i laget och slarvar inte med arbetet.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
+         "t": "Värdarna menar att motståndarna nu kommer att stänga Trey Nyoni. Han är i stort sett den enda som når Florian Wirtz i bra lägen. Stoppas Nyoni måste Wirtz gå djupt och hämta bollen, och då blir han ofarlig.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Värdarna menar att Liverpool måste avgöra inom en timme, för efter det finns inga inhopp som kan vända en match. Hela bänken har gjort 13 mål för klubben, varav fem av Federico Chiesa, som tränaren inte använder.",
-         "s": "o",
-         "podd": [
-          "The Anfield Wrap"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Tränaren har sagt att kontroll för honom är att få de bättre chanserna. En värd håller inte med och menar att kontroll är grunden som chanserna ska byggas på. Han tycker att Liverpools matcher blir för mycket fram och tillbaka, nästan ett myntkast.",
-         "s": "o",
-         "podd": [
-          "The Anfield Wrap"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Josh Williams ser Trey Nyoni som den ende naturlige mittfältaren i ett centralt mittfält av omskolade spelare, eftersom Szoboszlai, Gravenberch och Mac Allister alla började längre fram. Nyoni hade flest bolltouch mot Leeds, och värdarna vill se honom bredvid Mac Allister.",
-         "s": "o",
-         "podd": [
-          "The Anfield Wrap"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Ian Ryan varnar för att Nyoni, som bara spelade 23 ligaminuter förra säsongen, inte klarar att spela var tredje dag. Han tror också att motståndarna nu börjar analysera honom eftersom allt går genom honom.",
          "s": "o",
          "podd": [
           "The Anfield Wrap"
@@ -246,13 +258,13 @@
          "typ": "podd"
         },
         {
-         "t": "På Anfield rann tron ur publiken i takt med att klockan gick, och alla var arga. Under tidigare tränare fanns en känsla av att målet kommer om man bara fortsätter trycka på, men den känslan finns inte längre.",
-         "s": "h",
+         "t": "Värdarna menar att den nya tränarens största förtjänst är försvaret. Förra säsongen kom motståndarna lätt till chanser, nu måste de slita för varje bra läge. Liverpool släpper till färre stora chanser än Arsenal.",
+         "s": "o",
          "podd": [
           "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
          ],
          "typ": "podd"
         }
@@ -260,8 +272,9 @@
       }
      ],
      "text": [
-      "I The Anfield Wrap ger man Liverpool en timme: är matchen inte avgjord då kommer ”inget kavalleri” från bänken. Ian Ryan kallar bänken en skandal och tycker att tränaren lämnades i sticket när truppen blev tunnare i somras.",
-      "Hoppet på planen heter Trey Nyoni, enligt värdarna den ende naturlige mittfältaren på ett centralt mittfält fullt av omskolade spelare. De vill se honom bredvid Alexis Mac Allister. Szoboszlai ser de däremot som den som går att utnyttja i stora matcher. Ryan varnar ändå för att Nyoni slits ut av att spela var tredje dag."
+      "I The Anfield Wrap är domen över bänken hård: ”får vi inte det gjort inom 60 minuter kommer inget kavalleri”. Ian Ryan kallar den en skandal och menar att Andoni Iraola har lämnats i sticket efter sommarens fönster.",
+      "På planen går allt genom Trey Nyoni, den ende naturlige mittfältaren bland omskolade spelare på mitten. Värdarna tror att motståndarna nu kommer att stänga honom, och då måste Florian Wirtz gå djupt för att hämta bollen och blir ofarlig.",
+      "Ryan befarar dessutom att Nyoni inte klarar att spela var tredje dag."
      ],
      "citat": {
       "sagt": "Han får bollen, erbjuder alltid en passningsväg, drar sig inte undan, tar emot snyggt, för bollen framåt och släcker bränder.",
@@ -272,17 +285,24 @@
      },
      "namn": [
       "Ian Ryan",
+      "Andoni Iraola",
       "Trey Nyoni",
-      "Alexis Mac Allister",
-      "Szoboszlai",
+      "Florian Wirtz",
       "Ryan",
       "Nyoni"
      ],
-     "paSpel": "Tre dagar efter cupmatchen mot Bournemouth, som Iraola helst vill vinna."
+     "paSpel": "Att få tillbaka tron på läktaren, som numera rinner ut med klockan."
     },
     {
      "lag": "Tottenham Hotspur",
      "kallor": [
+      {
+       "podd": "The Extra Inch (Spurs Podcast)",
+       "avsnitt": "Mauled",
+       "datum": "2026-12-15",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-extra-inch-spurs-podcast/id1337670733?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
        "avsnitt": "THE LAB | Tim Sherwood on the Art of Developing Young Players",
@@ -377,37 +397,37 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Sherwood ser att inläggen från Mohammed Kudus gång på gång passerar femmeterslinjen utan att någon är där. Han tycker att Tottenham saknar en anfallare med Will Lankshears instinkt i straffområdet.",
+         "t": "En av värdarna kallar De Zerbi feg. Borta mot fysiska lag i norr har han för andra eller tredje matchen i rad valt långa, starka spelare framför de tekniska, trots att laget ändå har bollen.",
          "s": "o",
          "podd": [
-          "The Fighting Cock (Tottenham Hotspur Podcast)"
+          "The Extra Inch (Spurs Podcast)"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
          ],
          "typ": "podd"
         },
         {
-         "t": "Spurs går i samma fälla gång på gång: de kontrollerar matchen helt och växlar sedan ner till ett tempolöst lunk. Inläggen i straffområdet är genomgående dåliga.",
-         "s": "o",
+         "t": "Tosin fick starta för att Hull väntades backa hem och slå långt. Hull pressade i stället högt mot honom eftersom han inte kan passa. Värdarna saknar en passningsskicklig mittback som Senesi i backlinjen.",
+         "s": "h",
          "podd": [
-          "Spurs Community"
+          "The Extra Inch (Spurs Podcast)"
          ],
          "datum": [
           "2026-12-15"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Laget är långsamt och spelar mest i sidled och bakåt. Archie Gray slår ofta bakåtpassningar och kaptenen Micky van de Ven passar nästan bara i sidled till Jan Paul van Hecke.",
-         "s": "o",
+         "t": "Kinsky blir nervös med bollen när ingen mittfältare vill ta emot den i trånga ytor. Han tvingas slå långt, och hans långa passningar är dåliga. Fernandes är den som går ner och kräver bollen.",
+         "s": "h",
          "podd": [
-          "Spurs Community"
+          "The Extra Inch (Spurs Podcast)"
          ],
          "datum": [
           "2026-12-15"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -426,13 +446,13 @@
          "typ": "forum"
         },
         {
-         "t": "Sherwood tycker att Tottenham i somras köpte för många mediokra spelare, bland dem Omar Marmoush, som stänger vägen för de egna talangerna. Han menar att ingen i klubben längre står på sig för de unga.",
+         "t": "Windy vaknade arg efter förlusten mot Hull för första gången på länge. Han ser det som ett gott tecken, eftersom det betyder att supportrarna åter förväntar sig att Tottenham ska vinna.",
          "s": "o",
          "podd": [
-          "The Fighting Cock (Tottenham Hotspur Podcast)"
+          "The Extra Inch (Spurs Podcast)"
          ],
          "datum": [
-          "2026-12-14"
+          "2026-12-15"
          ],
          "typ": "podd"
         }
@@ -456,9 +476,9 @@
       }
      ],
      "text": [
-      "På Spurs Community ser man Liverpool som rätt sorts motståndare. Det är de låga, fysiska lagen som Spurs har haft svårt mot i flera år, medan lag som vill spela fotboll lämnar ytor.",
-      "Frågan är vad Spurs gör med ytorna, för laget kontrollerar gärna en match och växlar sedan ner i ”lunkläge” utan brådska.",
-      "I podden The Fighting Cock ser Tim Sherwood hur Mohammed Kudus inlägg gång på gång passerar femmetersområdet utan att någon finns där. Han saknar en anfallare med Will Lankshears instinkt i straffområdet."
+      "I The Extra Inch kallar en av värdarna Roberto De Zerbi ”en riktig fegis ibland”: borta mot fysiska lag i norra England väljer han långa, starka spelare framför de tekniska. En annan kallar samma pragmatism ett enormt steg framåt.",
+      "På forumet Spurs Community finns ändå ett hopp inför Anfield. Laget har länge haft svårt mot lag som ligger lågt och tar i, men ett Liverpool som vill spela fotboll lämnar ytor.",
+      "Och varför sitter Mateus Fernandes, bäst på plan mot Chelsea, oanvänd? De Zerbi svarar bara att han måste förstå klubben."
      ],
      "citat": {
       "sagt": "Yttrar gör dubbelt så många mål som de brukade. Men inte våra. Våra gör fortfarande mål i samma takt som 2004.",
@@ -468,11 +488,11 @@
       "datum": "2026-12-15"
      },
      "namn": [
-      "Tim Sherwood",
-      "Mohammed Kudus",
-      "Will Lankshear"
+      "Roberto De Zerbi",
+      "Mateus Fernandes",
+      "De Zerbi"
      ],
-     "paSpel": "Att stoppa en svacka innan Bournemouth, Brighton och City väntar."
+     "paSpel": "Att stoppa en svacka innan Bournemouth, Brighton och City står på tur."
     }
    ]
   },
@@ -3875,10 +3895,10 @@
     "Peterborough United"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-14T21:49:52.188Z",
-   "rubrik": "Bollen som ingen vill ha",
+   "skriven": "2026-12-15T22:52:38.734Z",
+   "rubrik": "Wigan bjuder på bollen, Peterborough tackar nog nej",
    "ingress": null,
-   "summering": "Wigan har vunnit genom att släppa bollen men väntas nu få den påtvingad. Peterborough brottas med en ägare som lägger sig i coachningen och en anfallare som aldrig får lägen.",
+   "summering": "Wigan hoppas att Caldwells bollsnåla plan håller även mot ett lag som inte vill ha bollen. Peterboroughs supportrar talar mest om en ägare som lägger sig i och en anfallare som svälter.",
    "delar": [
     {
      "lag": "Wigan Athletic",
@@ -3889,6 +3909,13 @@
        "datum": "2026-12-13",
        "adress": "https://podcasts.apple.com/gb/podcast/progress-with-unity-podcast/id550919658?uo=4",
        "typ": "podd"
+      },
+      {
+       "podd": "Vital Latics Speyk",
+       "avsnitt": "(No longer) Pish vs (Always) Posh · Mad Hatters vs Mud Hutters · Wiggin vs Baaahnsleh",
+       "datum": "2026-12-15",
+       "adress": "https://forums.vitalfootball.co.uk/threads/no-longer-pish-vs-always-posh.152673/",
+       "typ": "forum"
       },
       {
        "podd": "Vital Latics Speyk",
@@ -3950,6 +3977,28 @@
           "2026-12-13"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Supportrarna menar att laget har börjat lita för mycket på Bradley Burrowes. Snart går varje anfall genom honom, och då kommer motståndarnas tränare att se det och markera bort honom.",
+         "s": "o",
+         "podd": [
+          "Vital Latics Speyk"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Kritikerna menar att Caldwell byter spelplan varje vecka: ena matchen försiktigt för att inte förlora, nästa släpps handbromsen, och så ändras upplägget igen i halvtid.",
+         "s": "o",
+         "podd": [
+          "Vital Latics Speyk"
+         ],
+         "datum": [
+          "2026-12-15"
+         ],
+         "typ": "forum"
         }
        ]
       },
@@ -3966,28 +4015,6 @@
           "2026-12-13"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Ingen trodde i oktober att Wigan skulle gå in i den sista matchen före jul med sju ligamatcher utan förlust och ligga lika nära kvalplatserna som de fyra sista. Självförtroendet borde vara skyhögt.",
-         "s": "o",
-         "podd": [
-          "Vital Latics Speyk"
-         ],
-         "datum": [
-          "2026-12-12"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Frank Bullitt går emot stämningen. Han tror att segern mot Luton var en lyckträff och att tränaren ska bedömas först efter januari, eftersom de tre nästa motståndarna ligger under Wigan i tabellen.",
-         "s": "o",
-         "podd": [
-          "Vital Latics Speyk"
-         ],
-         "datum": [
-          "2026-12-14"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -4009,14 +4036,24 @@
       }
      ],
      "text": [
-      "I podden Progress With Unity är man övertygad om att Gary Caldwell gör det med flit. Mot Luton räckte 38 procent av bollinnehavet till seger.",
-      "På forumet Vital Latics Speyk tror man däremot att Peterborough ”ställer bussen och spelar för oavgjort”, och då måste Wigan plötsligt föra spelet själva.",
-      "Där går Frank Bullitt också emot den ljusa stämningen. Han kallar segern mot Luton en lyckträff och vill vänta med att bedöma tränaren till efter januari, eftersom de närmaste motståndarna ligger lägre i tabellen."
+      "I podden Progress With Unity ser man en medveten plan hos Gary Caldwell: låt motståndaren ha bollen. Mot Luton räckte 38 procents bollinnehav till seger. På forumet Vital Latics Speyk fruktar man därför lördagen, eftersom Peterborough väntas ”parkera bussen och spela för oavgjort”.",
+      "Där oroar man sig också för att allt fler anfall går genom Bradley Burrowes, och för att andra tränare snart ska se det och markera bort honom.",
+      "Någon har dessutom noterat att formlyftet kom just när anfallarna Costelloe och Perkins var skadade. Perkins sägs nu sura, och få skulle bli förvånade om han lämnar i januari."
      ],
+     "citat": {
+      "sagt": "Andra lag har matcher kvar att spela. Så lördagen är en match vi måste vinna.",
+      "vem": null,
+      "podd": "Progress With Unity Podcast",
+      "typ": "podd",
+      "datum": "2026-12-13"
+     },
      "namn": [
-      "Gary Caldwell"
+      "Gary Caldwell",
+      "Bradley Burrowes",
+      "Costelloe",
+      "Perkins"
      ],
-     "paSpel": "Sista matchen före jul, och i podden en match som måste vinnas."
+     "paSpel": "Ett måste, tycker supportrarna, eftersom konkurrenterna har matcher kvar att spela."
     },
     {
      "lag": "Peterborough United",
@@ -4135,12 +4172,11 @@
       }
      ],
      "text": [
-      "I podden Up The Poshcast beskrivs klubben som en cirkus där Robbie Savage ber ägaren om taktiska instruktioner under matcherna.",
-      "Supportrarna tror inte att januarifönstret räcker, och ägaren anses för envis för att ta hjälp.",
-      "På planen har målen torkat ut eftersom Harry Leonard aldrig får några lägen. Kantspelarna tar sig till sista tredjedelen men är inte bra nog för att spela fram honom. James Dornelly har dessutom tappat läktarens stöd sedan han protesterade mot sitt byte, trots att Savage just hade räddat honom från rött kort."
+      "I Up The Poshcast kallas klubben en cirkus. Robbie Savage ber nämligen ägaren om taktiska instruktioner mitt under matcherna. Januarifönstret räcker inte, menar man, när rekryteringen måste göras om uppifrån av en ägare som är för envis för att ta hjälp.",
+      "Harry Leonards mål har torkat ut, men det skyller värdarna på kantspelarna, som inte är bra nog att spela fram honom. Ethan Williams, köpt för omkring 750 000 pund och skolad i Manchester United, får däremot inget försvar för sina missar: han ”borde vara färdig”."
      ],
      "citat": {
-      "sagt": "Det som måste ändras är uppifrån: rekryteringsstrategin, sportchefen, de som ansvarar för scoutingen. Allt måste ändras.",
+      "sagt": "Wigan är i bättre form än vi, och borta mot Wigan är alltid en tuff plats att åka till.",
       "vem": null,
       "podd": "Up The Poshcast",
       "typ": "podd",
@@ -4149,9 +4185,9 @@
      "namn": [
       "Robbie Savage",
       "Harry Leonard",
-      "James Dornelly"
+      "Ethan Williams"
      ],
-     "paSpel": "Få väntar sig något: segern skulle ha kommit hemma mot Barnsley."
+     "paSpel": "Inte mycket hopp: segern skulle ha tagits hemma mot Barnsley, inte här."
     }
    ]
   }
