@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-15T23:36:40.076Z",
+ "uppdaterad": "2026-12-15T23:52:15.509Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2528,10 +2528,10 @@
     "Wolverhampton Wanderers"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-15T22:50:00.136Z",
-   "rubrik": "Norwich spelar vidare med Clement i tankarna",
+   "skriven": "2026-12-15T23:43:12.787Z",
+   "rubrik": "Sorgen på Carrow Road kan lyfta eller tynga",
    "ingress": null,
-   "summering": "Norwich är tyngt av Clements sjukdom, och laget jagar ikapp bättre än det försvarar en ledning. Wolves lutar sig mot Mané, och supportrarna litar varken på målvakten eller på ledningen.",
+   "summering": "Norwich spelar i skuggan av Clements sjukdom, inför en läktare som kan bära laget eller tynga det. Wolves får äntligen en vanlig vecka, och sådana brukar laget trivas med.",
    "delar": [
     {
      "lag": "Norwich City",
@@ -2541,6 +2541,13 @@
        "avsnitt": "Iwan Roberts on his legendary time at Norwich City and the current side",
        "datum": "2026-12-14",
        "adress": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/Iwan-Roberts-on-his-legendary-time-at-Norwich-City-and-the-current-side-e3u7j3s",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Along Come Norwich Podcast",
+       "avsnitt": "\"On A Human Level\" ACN Pod 180",
+       "datum": "2026-12-13",
+       "adress": "https://zencastr.com/z/CNT_yD1d",
        "typ": "podd"
       },
       {
@@ -2584,6 +2591,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Värdarna är oense om Anthony Musaba. En av dem menar att yttrarna lyfter först när tempot är högt. Musaba vill ha fart framåt, medan Brooks stannar med foten på bollen så fort den kommer långsamt.",
+         "s": "o",
+         "podd": [
+          "The Along Come Norwich Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Tio matcher utan förlust, varav fem oavgjorda, visar enligt supportrarna ett lag med motståndskraft som kan vända underlägen men saknar jämnhet. Tabellen säger lite, eftersom en enda match flyttar laget mellan åttonde och femtonde plats.",
          "s": "o",
          "podd": [
@@ -2593,34 +2611,23 @@
           "2026-12-14"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Supportrarna har sett samma sak vecka efter vecka: laget hämtar gång på gång upp underlägen men klarar inte av att hålla en ledning.",
-         "s": "o",
-         "podd": [
-          "Norwich Talk"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Mathias Kvistgaarden ses som den som bär laget just nu. Han jagar och springer hela matchen och står både för mål och för smarta målgivande passningar.",
-         "s": "o",
-         "podd": [
-          "Norwich Talk"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "forum"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Med Philippe Clement sjuk vill värdarna att klubben snabbt tar in mer tränarstöd. Assisterande tränaren Ryan Gary har skött sig fint som människa, men de ser honom inte som huvudtränare.",
+         "s": "o",
+         "podd": [
+          "The Along Come Norwich Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna tror inte att Philippe Clement kommer tillbaka till bänken. En supporter som själv har gått igenom cancerbehandling räknar med att tränarens fulla återhämtning tar minst två till tre år.",
          "s": "o",
@@ -2680,23 +2687,24 @@
       }
      ],
      "text": [
-      "Det vilar en sorg över Norwich sedan klubben berättade att Philippe Clement har cancer i bukspottkörteln. Ryan Garry och den tekniska staben leder laget tills vidare, och på forumet Norwich Talk tror få att Clement kommer tillbaka till bänken.",
-      "På planen ser supportrarna samma sak vecka efter vecka: laget hämtar upp underlägen men kan inte hålla en ledning.",
-      "Den som bär laget just nu är Mathias Kvistgaarden. Han jagar hela matchen och står för både mål och smarta målgivande passningar."
+      "Norwich möter Wolves med tränaren i Belgien. Klubben har bekräftat att Philippe Clement har cancer i bukspottkörteln och behandlas där. Sportchefen Ben Knapper kallar honom en fadersgestalt för den unga truppen.",
+      "I podden Along Come Norwich tror Claire att känslorna på Carrow Road kan lyfta spelarna, men att det också kan bli ”helt enkelt för mycket”.",
+      "Där retar man sig också på att den långe anfallaren Jovon Makama fick sin första bollkontakt i 91:a minuten. På forumet Norwich Talk misstänker supportrarna att tränarstaben har något emot honom."
      ],
      "citat": {
-      "sagt": "Han är verkligen som en fadersgestalt för många av våra spelare. Vi har en ung trupp.",
-      "vem": "Ben Knapper",
-      "podd": "Norwich City",
-      "typ": "lokal",
+      "sagt": "Det vilar en sorts sorg över stan just nu. Han har fört klubben framåt, han har tagit saker i kragen.",
+      "vem": null,
+      "podd": "The TNC Podcast | A Norwich City Podcast",
+      "typ": "podd",
       "datum": "2026-12-14"
      },
      "namn": [
       "Philippe Clement",
-      "Ryan Garry",
-      "Mathias Kvistgaarden"
+      "Ben Knapper",
+      "Claire",
+      "Jovon Makama"
      ],
-     "paSpel": "Första matchen sedan beskedet om Clement, med Ryan Garry och staben vid sidlinjen."
+     "paSpel": "Att visa karaktär för den sjuke Clement; resultatet säger podden spelar mindre roll."
     },
     {
      "lag": "Wolverhampton Wanderers",
@@ -2707,6 +2715,13 @@
        "datum": "2026-12-13",
        "adress": "https://podcasts.apple.com/gb/podcast/wolves-fancast/id392004249?uo=4",
        "typ": "podd"
+      },
+      {
+       "podd": "Always Wolves Podcast",
+       "avsnitt": "REFFING AWFUL 😡 Wolves 1-1 Millwall Instant Fan Reaction | EFL Championship",
+       "datum": "2026-12-13",
+       "adress": "https://alwayswolves.co.uk",
+       "typ": "podd"
       }
      ],
      "grupper": [
@@ -2715,17 +2730,6 @@
        "punkter": [
         {
          "t": "Värdarna förstår inte varför Mateus Mané flyttades till vänsterkanten för att Rodrigo Gomes skulle få spela till höger. Mané har varit lysande till höger i fyra–fem matcher, och de ser bytet som ändringar för ändringarnas skull.",
-         "s": "o",
-         "podd": [
-          "Wolves Fancast"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Kieran Trippier såg trött ut och slarvade med enkla passningar mot Millwall. Värdarna väntar sig att den vanliga Trippier är tillbaka nu när det bara är lördagsmatcher, och de tror att det är därför Jackson Tchatchoua har fått spela sista matchen i tunga veckor.",
          "s": "o",
          "podd": [
           "Wolves Fancast"
@@ -2763,10 +2767,10 @@
          "typ": "podd"
         },
         {
-         "t": "Rafiki Said och Rodrigo Gomes beskrivs som varandras motsatser. Said håller bollen även när han spelar dåligt, men supportrarna litar inte på honom framför mål. Gomes kommer till lägena i straffområdet men tappar bollen så fort han får den.",
+         "t": "Supportrarna oroar sig för att laget inte kan hålla en ledning. Mot Millwall dröjde det bara några sekunder efter 1–0 innan kvitteringen kom, och de säger att samma sak har hänt flera gånger i höst.",
          "s": "o",
          "podd": [
-          "Wolves Fancast"
+          "Always Wolves Podcast"
          ],
          "datum": [
           "2026-12-13"
@@ -2774,10 +2778,10 @@
          "typ": "podd"
         },
         {
-         "t": "Värdarna är inte överens om Marshall Munetsi. En säger att fansen har vänt sig mot honom och buar när han byts in. En annan menar att han tog tillbaka kontrollen över mittfältet när matchen blev rörig, och vill ha honom som inhoppare men inte som startspelare.",
+         "t": "Wolves skjuter mycket men träffar sällan målet. Mot Millwall blev det 19 skott men bara tre på mål. Supportrarna ser ett återkommande mönster av chansartade skott.",
          "s": "o",
          "podd": [
-          "Wolves Fancast"
+          "Always Wolves Podcast"
          ],
          "datum": [
           "2026-12-13"
@@ -2785,10 +2789,10 @@
          "typ": "podd"
         },
         {
-         "t": "Enligt värdarna har Wolves hela säsongen burits av en spelare i taget: först Fernando López, sedan Adam Armstrong och nu Mateus Mané. Mané lossnade när han slutade försöka för mycket och fick ett mål eller en assist.",
+         "t": "Wolves slår sönder lag som vill spela fotboll, som Southampton, men har det svårt mot fysiska och obekväma motståndare. Supportrarna nämner Lincoln och Millwall och säger att det är där laget måste bli bättre.",
          "s": "o",
          "podd": [
-          "Wolves Fancast"
+          "Always Wolves Podcast"
          ],
          "datum": [
           "2026-12-13"
@@ -2810,29 +2814,37 @@
           "2026-12-13"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Trots tappade poäng ser supportrarna en kämpaglöd i laget som helt saknades förra säsongen. Då vek laget ner sig utan ledarskap, nu kämpar spelarna för att vinna tillbaka bollen.",
+         "s": "o",
+         "podd": [
+          "Always Wolves Podcast"
+         ],
+         "datum": [
+          "2026-12-13"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Wolves har hela säsongen burits av en spelare i taget, först Fernando López, sedan Adam Armstrong och nu Mateus Mané. Han lossnade när han slutade försöka för mycket.",
-      "Därför förstår värdarna i Wolves Fancast inte varför han flyttades till vänsterkanten för att Rodrigo Gomes skulle få spela till höger.",
-      "Missnöjet med målvakten José Sá är stort: han släpper bollen och klagar sedan på domaren. En av värdarna vill byta ut honom i januari, men tror inte att ledningen spenderar några pengar."
+      "I Wolves Fancast har man sett ett mönster: från lördag till lördag spelar laget riktigt bra, men veckor med tre matcher slutar nästan alltid med ett kryss.",
+      "Nu blir det en hel vecka utan match, och i Always Wolves Podcast hoppas man att smittan i truppen hinner släppa.",
+      "Den som har vuxit mest är Ladislav Krejcí. Han var på väg bort och är nu en av seriens bästa mittbackar, lugn, stark i luften och bra med bollen. Mot Millwalls jättar vek han inte undan, men supportrarna tvivlar fortfarande på hans inställning efter förra säsongen."
      ],
      "citat": {
-      "sagt": "Jag skulle försöka bli av med José Sá och hitta något bättre. Han ser bara lat ut.",
+      "sagt": "Så länge han spelar så här borde man vinna serien överlägset med en mittback som honom.",
       "vem": null,
       "podd": "Wolves Fancast",
       "typ": "podd",
       "datum": "2026-12-13"
      },
      "namn": [
-      "Fernando López",
-      "Adam Armstrong",
-      "Mateus Mané",
-      "Rodrigo Gomes",
-      "José Sá"
-     ]
+      "Ladislav Krejcí"
+     ],
+     "paSpel": "Tillbaka till en match i veckan, det läge där laget brukar trivas bäst."
     }
    ]
   },
@@ -2845,10 +2857,10 @@
     "Blackburn Rovers"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-15T22:50:35.519Z",
-   "rubrik": "Eckert har inte krånglat till det, säger Eckert",
+   "skriven": "2026-12-15T23:52:15.509Z",
+   "rubrik": "Tonda Eckert har inte krånglat till det. Säger han.",
    "ingress": null,
-   "summering": "Southampton grälar om ett mittfält där Bragg och Ward-Prowse är för lika. Blackburns supportrar tror att sympativågen för Mowbray är över och fruktar att vara slagna redan tidigt.",
+   "summering": "Southampton har ett mittfält som inte hänger ihop och en tränare som inte ser något problem. Blackburn har lånade tränare, sinande energi och supportrar som mest hoppas på en hel match.",
    "delar": [
     {
      "lag": "Southampton",
@@ -3007,29 +3019,36 @@
       }
      ],
      "text": [
-      "Daily Echos reporter frågade Tonda Eckert om han har krånglat till det med alla byten av system och roller, och fick ett nej även andra gången. Reportern tror ändå, enligt Total Saints Podcast, att laget har tappat den enkelhet som bar det förra säsongen.",
-      "På SaintsWeb pekar man på mitten: Cameron Bragg och James Ward-Prowse ”är väldigt lika spelare och fungerar helt enkelt inte ihop”. Utan en bollvinnare mot ett fysiskt Blackburn får laget hålla i bollen och använda den väl.",
-      "Skulden för den tunna truppen lägger forumet på sportchefen Spors, inte på Eckert."
+      "Har Tonda Eckert krånglat till det i år med alla byten av system och roller? ”Han sa bara nej”, berättar Daily Echos reporter i Total Saints Podcast, men han tycker ändå att laget har tappat förra säsongens enkelhet.",
+      "På forumet SaintsWeb pekar man på mitten. James Ward-Prowse och Cameron Bragg är för lika för att fungera ihop, och mot ett fysiskt Blackburn finns ingen bollvinnare.",
+      "Hoppet heter Léo Scienza, som från bänken i Cardiff såg skarpare ut än någon gång tidigare den här säsongen. Med honom på planen får Cyle Larin lägen igen."
      ],
      "citat": {
-      "sagt": "Vi behöver verkligen att fansen står kvar bakom oss nu, för jag vet att folk kan vända snabbt.",
-      "vem": "Martin Sanders",
-      "podd": "Total Saints Podcast",
-      "typ": "podd",
+      "sagt": "Med de skadorna har vi avslöjats som ett lag med bara ett trick.",
+      "vem": "Holmes_and_Watson",
+      "podd": "SaintsWeb",
+      "typ": "forum",
       "datum": "2026-12-14"
      },
      "namn": [
       "Tonda Eckert",
-      "Cameron Bragg",
       "James Ward-Prowse",
-      "Spors",
-      "Eckert"
+      "Cameron Bragg",
+      "Léo Scienza",
+      "Cyle Larin"
      ],
-     "paSpel": "Att hålla läktaren kvar bakom Eckert innan stämningen svänger."
+     "paSpel": "Att läktaren står kvar bakom laget innan stämningen hinner svänga."
     },
     {
      "lag": "Blackburn Rovers",
      "kallor": [
+      {
+       "podd": "The Blackburn End Podcast",
+       "avsnitt": "NOW WHAT? | Derby Defeat, EFL Refs & Southampton Away",
+       "datum": "2026-12-14",
+       "adress": "https://youtu.be/6qHO2Ow8OIY",
+       "typ": "podd"
+      },
       {
        "podd": "BRFCS",
        "avsnitt": "v Southampton (a) - 19/12/26 · Ryan Alebiosu · The next Rovers manager",
@@ -3068,37 +3087,37 @@
          "typ": "forum"
         },
         {
-         "t": "Tidigare under säsongen gjorde Rovers mål på få chanser. Nu missas de lägen som laget brukade sätta, bland annat av Cantwell och Baradji, och supportrarna menar att det förklarar formdippen.",
+         "t": "Det som oroar värdarna är inte facit på två vinster, två oavgjorda och två förluster under de tillfälliga tränarna. Det är att energin och kampen har blivit sämre för varje match.",
          "s": "o",
          "podd": [
-          "BRFCS"
+          "The Blackburn End Podcast"
          ],
          "datum": [
-          "2026-12-13"
+          "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Truppen är så tunn på kvalitet att ett eller två avbräck förändrar allt. Framför allt saknas Afolayan mer än han borde.",
-         "s": "o",
+         "t": "Bara tolv spelare har spelat i alla de tre senaste matcherna. Laget roterar inte och bänken används knappt, och värdarna tvivlar på att truppen orkar genom den täta julperioden.",
+         "s": "h",
          "podd": [
-          "BRFCS"
+          "The Blackburn End Podcast"
          ],
          "datum": [
-          "2026-12-13"
+          "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Gady Beyuku har gjort så bra ifrån sig som högerback i Ryan Alebiosus frånvaro att Alebiosu får slåss om platsen. Enligt den här synen är Alebiosu bara bättre på att gå förbi sin man.",
+         "t": "Med reservmålvakten Aynsley Pears i stället för den skadade Balazs Toth sprids osäkerheten bakifrån. Backlinjen börjar tveka och sjunker djupare, och mittfältet hamnar ur position.",
          "s": "o",
          "podd": [
-          "BRFCS"
+          "The Blackburn End Podcast"
          ],
          "datum": [
-          "2026-12-15"
+          "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -3128,56 +3147,50 @@
          "typ": "forum"
         },
         {
-         "t": "Det finns en misstro mot klubbledningen. Supportrarna tror att den inte lägger pengar på en ny tränare eller på spelare förrän Mowbrays sjukskrivning är över, och att inget händer före februari.",
+         "t": "Värdarna ser ett lag som fastnat mellan två spelstilar. De tillfälliga tränarna Damien Johnson och Mike Dodds förvaltar mest och vågar inte fatta egna beslut, eftersom laget inte är deras.",
          "s": "o",
          "podd": [
-          "BRFCS"
-         ],
-         "datum": [
-          "2026-12-13"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Stämningen är mörk inför Southampton. De flesta skulle ta ett kryss direkt men räknar med förlust och fruktar en upprepning av Swansea- och Bolton-matcherna, där laget var slaget tidigt trots en hel veckas förberedelser.",
-         "s": "o",
-         "podd": [
-          "BRFCS"
+          "The Blackburn End Podcast"
          ],
          "datum": [
           "2026-12-14"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "En av värdarna tolkar det som att Tony Mowbray har tagit ett steg tillbaka men inte lämnat klubben, och att han alltså tror att han kan komma tillbaka. Ändå måste någon snart prata tidsplan med honom.",
+         "s": "o",
+         "podd": [
+          "The Blackburn End Podcast"
+         ],
+         "datum": [
+          "2026-12-14"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På BRFCS tror man att den goda starten efter Tony Mowbrays sjukskrivning bars av en sympativåg för tränaren, och att den nu har ebbat ut. Mot Derby kom inget svar i underläge, och bara Gady Beyuku och Baradji kämpade emot.",
-      "Beyuku jämförs med klubblegendaren Keith Newton för sina råa kanter och sin vinnarvilja, och han har gjort så bra ifrån sig som högerback att Ryan Alebiosu får slåss om platsen.",
-      "Inför St. Mary's skulle de flesta gärna ta en poäng men fruktar en repris av Swansea och Bolton, ”där vi är slagna inom 20 minuter”."
+      "Medkänslan med den sjukskrivne Tony Mowbray bar laget en tid, men på forumet BRFCS tror flera att den vågen nu har ebbat ut.",
+      "I The Blackburn End Podcast beskrivs de tillfälliga tränarna Damien Johnson och Mike Dodds som förvaltare som inte vågar fatta egna beslut, eftersom laget inte är deras. Dessutom har energin sjunkit för varje match.",
+      "De flesta skulle ta en poäng direkt men fruktar en upprepning av Swansea och Bolton, ”där vi är slagna inom 20 minuter”. Ljuspunkten är Gady Beyuku, som jämförs med klubblegendaren Keith Newton."
      ],
      "citat": {
-      "sagt": "Ledningen kommer helt enkelt inte att betala något för en ny tränare förrän Mowbray är färdig med sin sjukskrivning.",
-      "vem": "aletheia",
-      "podd": "BRFCS",
-      "typ": "forum",
-      "datum": "2026-12-13"
+      "sagt": "Står det och väger mellan Blackburn och en annan klubb kommer det att falla åt andra hållet.",
+      "vem": null,
+      "podd": "The Blackburn End Podcast",
+      "typ": "podd",
+      "datum": "2026-12-14"
      },
      "namn": [
       "Tony Mowbray",
+      "Damien Johnson",
+      "Mike Dodds",
       "Gady Beyuku",
-      "Baradji",
-      "Beyuku",
-      "Keith Newton",
-      "Ryan Alebiosu"
+      "Keith Newton"
      ],
-     "paSpel": "En poäng tas tacksamt före West Ham borta och derbyt mot Burnley."
+     "paSpel": "En hel match utan svacka, annars rasar självförtroendet inför julmatcherna."
     }
    ]
   },
