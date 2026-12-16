@@ -15,29 +15,29 @@
   "401880054",
   "401880051"
  ],
- "skriven": "2026-12-14T21:58:41.973Z",
+ "skriven": "2026-12-16T00:08:17.152Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-14T21:49:52.188Z",
+ "underlag": "2026-12-16T00:05:54.189Z",
  "rubrik": {
   "id": "401879200",
   "kick": "LIVERPOOL",
   "rad": [
    [
-    "VAN DIJKS",
+    "KNÄSKADAN",
     0
    ],
    [
-    "KNÄ OROAR",
+    "SOM STOPPADE",
+    0
+   ],
+   [
+    "VAN DIJK",
     1
-   ],
-   [
-    "SVIT BRUTEN",
-    0
    ]
   ],
-  "under": "Van Dijk missade 0–0 mot Leeds efter 53 raka ligamatcher. Iraola tar det från dag till dag.",
-  "plus": "SAVAGE BER ÄGAREN OM TAKTIK",
-  "plusId": "401880051"
+  "under": "Van Dijk missade 0–0 mot Leeds – svit på 53 raka ligamatcher bruten. Avgörs dag för dag.",
+  "plus": "NORWICH SPELAR UTAN CLEMENT",
+  "plusId": "401880082"
  }
 }
