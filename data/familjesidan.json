@@ -15,35 +15,35 @@
   "401880054",
   "401880051"
  ],
- "skriven": "2026-12-14T21:59:02.737Z",
+ "skriven": "2026-12-16T00:08:41.979Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-14T21:49:52.188Z",
- "rubrik": "Två tränare sitter löst och Derby väntar på nya ägare",
+ "underlag": "2026-12-16T00:05:54.189Z",
+ "rubrik": "Ingen har kommit eller gått, men två sitter löst och två vikarierar",
  "notiser": [
   {
-   "slag": "aterseende",
-   "lag": "Leeds United",
-   "namn": "Harry Wilson",
-   "text": "möter sin gamla klubb Fulham, och värdarna i Leedspodden väntar sig att han är extra laddad."
+   "slag": "tillforordnad",
+   "lag": "Norwich City",
+   "namn": "Ryan Garry",
+   "text": "leder Norwich City tills vidare tillsammans med Stephan Van Der Heyden och Nick Stanley, sedan Philippe Clement fått diagnosen bukspottkörtelcancer. Supportrarna tror inte att Clement kommer tillbaka till bänken."
+  },
+  {
+   "slag": "tillforordnad",
+   "lag": "Blackburn Rovers",
+   "namn": "Damien Johnson",
+   "text": "leder Blackburn Rovers tillfälligt tillsammans med Mike Dodds under Tony Mowbrays sjukskrivning. Supportrarna tycker att energin har sjunkit för varje match och att de båda mest förvaltar ett lag som inte är deras."
   },
   {
    "slag": "sitter_lost",
    "lag": "Fulham",
    "namn": "Arbeloa",
-   "text": "har supportrarna emot sig. Charlie Kipp i Fulhamish tror att laget åker ur om inte tränaren byts och skulle sparka honom nu, och många tvivlar på att han kan motivera spelarna."
+   "text": "står inför matcherna mot Leeds, Brighton och Arsenal, som Tony Gold i Cottage Talk ser som avgörande för hans framtid. Charlie Kipp i Fulhamish skulle sparka honom redan nu."
   },
   {
    "slag": "sitter_lost",
    "lag": "Burnley",
    "namn": "Fabio Celestini",
-   "text": "har enligt en värd i TurfCast redan tappat spelarna, precis som företrädaren Hayen. Värden menar att tränaren måste bort före januari, annars åker laget ur."
-  },
-  {
-   "slag": "besked",
-   "lag": "Derby County",
-   "namn": "Derby County",
-   "text": "väntar på ett majoritetsköp. Enligt lokaltidningen förhandlar Clowes och Turki Alalshikh åter, och målet är att affären ska vara klar före januarifönstret så att flera nyförvärv kan göras."
+   "text": "har enligt en av värdarna i TurfCast redan tappat spelarna, precis som företrädaren Hayen. Värden menar att tränaren måste bort före januari, annars åker Burnley ur."
   }
  ]
 }
