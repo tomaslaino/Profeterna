@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-18T15:26:03.307Z",
+ "uppdaterad": "2026-12-18T15:27:26.550Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1939,6 +1939,99 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 2
+  },
+  {
+   "id": "401880082",
+   "match": "Norwich City – Wolverhampton Wanderers",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-18T15:27:06.822Z",
+   "text": "Norwich har börjat ta allting i fem\n\nFörst fem raka förluster, sedan fem raka segrar och nu fem raka kryss. På lördag kommer Wolverhampton till Carrow Road, där läktarna samtidigt ska visa sitt stöd för tränaren Philippe Clement, som är sjukskriven efter ett cancerbesked.\n\nNorwich har spelat hösten i prydliga buntar om fem, och enligt The72 har en sådan svit aldrig förekommit tidigare [1]. Jag hade en materialförvaltare i Grusnäs som sorterade västarna på samma sätt, och han var också svår att rubba. Mot Lincoln senast kom kvitteringen till 2–2 sent, genom Anthony Musaba [2]. Laget har gjort 41 mål på 21 matcher men bara hållit nollan två gånger, och då blir det gärna kryss. Sådant börjar med hur man står på en fast situation.\n\nViktigare än sviten är den som saknas. Clement har fått en cancerdiagnos, och supportrarna har samlat in pengar till ett stort tifo som ska visas upp just mot Wolverhampton [3]. Klubben har fyllt matchprogrammet med hälsningar till honom [2]. På bänken sitter Ryan Garry, 43 år och tidigare ungdomstränare i det engelska förbundet, som inför Wrexham sade att Clement ger laget enormt med energi och fokus [4]. Nu får Garry hålla ordning på ett lag och en arena som båda har mycket att bära.\n\nWolverhampton kommer dit med tolv raka ligamatcher utan förlust, åtta av dem segrar [1]. Fer López har gjort åtta mål och satte även ledningsmålet mot Millwall, men där kom kvitteringen tre minuter senare [1, 2]. César Peixotos lag vet alltså också hur ett kryss går till. I truppen finns målvakten John Ruddy, som gjorde 243 matcher för Norwich och återvände till Wolverhampton i augusti [2]. Han hittar till omklädningsrummet utan skyltar.\n\nTipset: X2 (halvgardera)\n\nPrognosen håller Wolverhampton främst till 2,38, före Norwich på 3,03 och krysset på 4,00, och jag har inget att invända mot ordningen. Wolverhampton släpper till minst, 0,91 xG per match, medan Norwich har gjort 8,6 mål fler än chanserna brukar ge. Sådant rättar till sig. Jordan James saknas fortfarande, men Yerson Mosquera väntas vara tillgänglig igen, och Norwich är utan Anis Ben Slimane [1]. Krysset tar jag med, för spelbolagen ger det större chans än prognosen, 3,60, och Norwich har kryssat fem gånger i rad. Stämningen kring Clement kan lyfta hemmalaget, och den räknar prognosen inte med. Jag ringar ändå in X2. Det ser du redan på uppvärmningen.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Norwich har börjat ta allting i fem",
+   "lead": "Först fem raka förluster, sedan fem raka segrar och nu fem raka kryss. På lördag kommer Wolverhampton till Carrow Road, där läktarna samtidigt ska visa sitt stöd för tränaren Philippe Clement, som är sjukskriven efter ett cancerbesked.",
+   "paragraphs": [
+    "Norwich har spelat hösten i prydliga buntar om fem, och enligt The72 har en sådan svit aldrig förekommit tidigare [1]. Jag hade en materialförvaltare i Grusnäs som sorterade västarna på samma sätt, och han var också svår att rubba. Mot Lincoln senast kom kvitteringen till 2–2 sent, genom Anthony Musaba [2]. Laget har gjort 41 mål på 21 matcher men bara hållit nollan två gånger, och då blir det gärna kryss. Sådant börjar med hur man står på en fast situation.",
+    "Viktigare än sviten är den som saknas. Clement har fått en cancerdiagnos, och supportrarna har samlat in pengar till ett stort tifo som ska visas upp just mot Wolverhampton [3]. Klubben har fyllt matchprogrammet med hälsningar till honom [2]. På bänken sitter Ryan Garry, 43 år och tidigare ungdomstränare i det engelska förbundet, som inför Wrexham sade att Clement ger laget enormt med energi och fokus [4]. Nu får Garry hålla ordning på ett lag och en arena som båda har mycket att bära.",
+    "Wolverhampton kommer dit med tolv raka ligamatcher utan förlust, åtta av dem segrar [1]. Fer López har gjort åtta mål och satte även ledningsmålet mot Millwall, men där kom kvitteringen tre minuter senare [1, 2]. César Peixotos lag vet alltså också hur ett kryss går till. I truppen finns målvakten John Ruddy, som gjorde 243 matcher för Norwich och återvände till Wolverhampton i augusti [2]. Han hittar till omklädningsrummet utan skyltar."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The72",
+     "title": "Norwich City vs Wolves predictions - 'emotional atmosphere' expected at Carrow Road",
+     "url": "https://the72.co.uk/2026/12/17/norwich-city-vs-wolves-predictions/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Norwich City",
+     "title": "Match Preview",
+     "url": "https://www.canaries.co.uk/news/match-preview-wolves-h",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Football Supporters' Association",
+     "title": "Norwich City fans pay tribute to manager following cancer diagnosis - Football Supporters' Association",
+     "url": "https://thefsa.org.uk/news/norwich-city-fans-pay-tribute-to-manager-following-cancer-diagnosis/",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "The Pink Un",
+     "title": "Norwich City: Ryan Garry provides update on Philippe Clement",
+     "url": "https://www.pinkun.com/sport/interviews/26790114.norwich-city-ryan-garry-provides-update-philippe-clement/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen håller Wolverhampton främst till 2,38, före Norwich på 3,03 och krysset på 4,00, och jag har inget att invända mot ordningen. Wolverhampton släpper till minst, 0,91 xG per match, medan Norwich har gjort 8,6 mål fler än chanserna brukar ge. Sådant rättar till sig. Jordan James saknas fortfarande, men Yerson Mosquera väntas vara tillgänglig igen, och Norwich är utan Anis Ben Slimane [1]. Krysset tar jag med, för spelbolagen ger det större chans än prognosen, 3,60, och Norwich har kryssat fem gånger i rad. Stämningen kring Clement kan lyfta hemmalaget, och den räknar prognosen inte med. Jag ringar ändå in X2. Det ser du redan på uppvärmningen.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "halvgardera",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Hayters TV via Yahoo Sports",
+      "title": "Wolves star to miss Norwich City clash",
+      "url": "https://sports.yahoo.com/soccer/articles/wolves-star-miss-norwich-city-144900516.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-18T15:27:06.822Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Norwich har gjort 41 mål på 21 matcher och bara hållit nollan två gånger. Det är underhållande för publiken, men som tränare sover man jävligt dåligt av det. De har dessutom gjort klart fler mål än chanserna brukar ge, och sådant tar slut förr eller senare.",
+     "Wolverhampton har tolv raka ligamatcher utan förlust, och det beror på att de knappt släpper till några chanser. Ett lag som försvarar sig så behöver inte ha bråttom på bortaplan. Det kommer att koka på läktarna för den sjukskrivne tränaren Philippe Clement, och det stödet unnar jag honom verkligen. Norwich får säkert ett mål på den energin, men sedan avgör organisationen, och den har Wolverhampton. Att Norwich har kryssat fem gånger i rad skrämmer mig inte till en gardering. Det blir en tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-18T15:27:06.822Z",
+    "uppdrag": {
+     "fraser": [
+      "Glöm det",
+      "Total kontroll"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-18T15:27:25.951Z",
+    "attempts": 3
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
   },
   {
    "id": "401880054",
