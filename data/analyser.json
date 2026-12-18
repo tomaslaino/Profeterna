@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-18T15:24:36.146Z",
+ "uppdaterad": "2026-12-18T15:26:03.307Z",
  "omgang": {
   "id": "2026-12-19-st4984",
   "matcher": [
@@ -1832,6 +1832,113 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
+  },
+  {
+   "id": "401880084",
+   "match": "Middlesbrough – Portsmouth",
+   "avspark": "2026-12-19T15:00Z",
+   "writtenAt": "2026-12-18T15:25:44.473Z",
+   "text": "Högerbacken leder Portsmouths interna skytteliga\n\nPortsmouth reser till serieledande Middlesbrough med en lång skadelista och en högerback som bästa målskytt. Hemmalaget har ändå skäl att komma i tid till uppvärmningen, för under de två senaste säsongerna har det inte slagit Portsmouth en enda gång.\n\nI april kom Portsmouth till Riverside och vann med 1–0 sedan Conor Chaplin gjort mål i minut 90+7. Middlesbroughs tränare Kim Hellberg var förkrossad och sade att första halvlek var som att se färg torka, enligt The League Paper [1]. Jag har stått vid grusplaner i november och vet vad han menar. Den här säsongen är Middlesbrough obesegrat hemma, med 7 segrar och 3 oavgjorda, och nu kommer laget som tystade Riverside i våras.\n\nPortsmouth har fullt upp med sin egen sjukstuga. En stor del av förstalaget är borta och ingen väntas tillbaka till lördagen, enligt The News, som tror på samma startelva som mot Birmingham med Terry Devlin som högerback [2]. Devlin är också lagets bästa målskytt med 4 mål [3]. När högerbacken leder den interna skytteligan har man antingen en bra högerback eller ont om friska anfallare. Josh Murphy skadade baksidan av låret i segern mot Preston, och tränaren John Mousinho räknar med att han är borta i ytterligare 4–5 veckor [3].\n\nHellberg har det ljusare. Riley McGree har missat 3 matcher med en muskelskada, men tränaren hoppas ha honom i truppen på lördag. Alfie Jones är fullt frisk efter långvariga besvär med vrist och lår, men får ändå vänta till mötet med Sheffield United [4]. Det är klokt, för en vrist läker inte fortare av att man leder serien. Bollen har för övrigt aldrig läst en tabell.\n\nTipset: 1 (Ha tålamod, grabbar)\n\nPrognosen sätter hemmasegern till 1,67, medan spelbolaget ligger på 1,44. Prognosen räknar bara på mål och tabelläge och känner inte till Portsmouths långa skadelista [1] eller att Josh Murphy är borta i flera veckor [2]. Därför lutar jag åt spelbolagets håll. Portsmouth har dessutom gått mållöst från 7 av 21 ligamatcher, och Middlesbrough släpper till få chanser. Det som talar emot är att Portsmouth bara släpper in 1,1 mål per match och vann på Riverside i april med ett mål på tilläggstid [3]. Krysset till 4,35 är alltså inget skämt, men jag behöver det inte. Jag ringar in ettan och räknar med en knapp seger.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Högerbacken leder Portsmouths interna skytteliga",
+   "lead": "Portsmouth reser till serieledande Middlesbrough med en lång skadelista och en högerback som bästa målskytt. Hemmalaget har ändå skäl att komma i tid till uppvärmningen, för under de två senaste säsongerna har det inte slagit Portsmouth en enda gång.",
+   "paragraphs": [
+    "I april kom Portsmouth till Riverside och vann med 1–0 sedan Conor Chaplin gjort mål i minut 90+7. Middlesbroughs tränare Kim Hellberg var förkrossad och sade att första halvlek var som att se färg torka, enligt The League Paper [1]. Jag har stått vid grusplaner i november och vet vad han menar. Den här säsongen är Middlesbrough obesegrat hemma, med 7 segrar och 3 oavgjorda, och nu kommer laget som tystade Riverside i våras.",
+    "Portsmouth har fullt upp med sin egen sjukstuga. En stor del av förstalaget är borta och ingen väntas tillbaka till lördagen, enligt The News, som tror på samma startelva som mot Birmingham med Terry Devlin som högerback [2]. Devlin är också lagets bästa målskytt med 4 mål [3]. När högerbacken leder den interna skytteligan har man antingen en bra högerback eller ont om friska anfallare. Josh Murphy skadade baksidan av låret i segern mot Preston, och tränaren John Mousinho räknar med att han är borta i ytterligare 4–5 veckor [3].",
+    "Hellberg har det ljusare. Riley McGree har missat 3 matcher med en muskelskada, men tränaren hoppas ha honom i truppen på lördag. Alfie Jones är fullt frisk efter långvariga besvär med vrist och lår, men får ändå vänta till mötet med Sheffield United [4]. Det är klokt, för en vrist läker inte fortare av att man leder serien. Bollen har för övrigt aldrig läst en tabell."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The League Paper",
+     "title": "Connect with us",
+     "url": "https://www.theleaguepaper.com/latest-news/football-league-championship/portsmouth/461002/hellberg-slams-his-boring-boro-side",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The News, Portsmouth (via Beloud)",
+     "title": "Middlesbrough v Pompey: 1 Jordan Cross’ predicted line-up against leaders, England, Middlesbrough Beloud",
+     "url": "https://www.beloud.com/news/153107851",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "The72",
+     "title": "John Mousinho confirms extent of new injury blow for Portsmouth ace ahead of Middlesbrough clash",
+     "url": "https://the72.co.uk/2026/12/17/portsmouth-new-josh-murphy-injury-confirmed-mousinho/",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "Hayters TV via Yahoo Sports",
+     "title": "Hellberg confirms Middlesbrough boost ahead of Portsmouth clash",
+     "url": "https://sports.yahoo.com/soccer/articles/hellberg-confirms-middlesbrough-boost-ahead-155600135.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen sätter hemmasegern till 1,67, medan spelbolaget ligger på 1,44. Prognosen räknar bara på mål och tabelläge och känner inte till Portsmouths långa skadelista [1] eller att Josh Murphy är borta i flera veckor [2]. Därför lutar jag åt spelbolagets håll. Portsmouth har dessutom gått mållöst från 7 av 21 ligamatcher, och Middlesbrough släpper till få chanser. Det som talar emot är att Portsmouth bara släpper in 1,1 mål per match och vann på Riverside i april med ett mål på tilläggstid [3]. Krysset till 4,35 är alltså inget skämt, men jag behöver det inte. Jag ringar in ettan och räknar med en knapp seger.",
+    "signs": [
+     0
+    ],
+    "note": "Ha tålamod, grabbar",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The News, Portsmouth (via Beloud)",
+      "title": "Middlesbrough v Pompey: 1 Jordan Cross’ predicted line-up against leaders, England, Middlesbrough Beloud",
+      "url": "https://www.beloud.com/news/153107851",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "The72",
+      "title": "John Mousinho confirms extent of new injury blow for Portsmouth ace ahead of Middlesbrough clash",
+      "url": "https://the72.co.uk/2026/12/17/portsmouth-new-josh-murphy-injury-confirmed-mousinho/",
+      "publishedAt": null
+     },
+     {
+      "n": 3,
+      "source": "The League Paper",
+      "title": "Connect with us",
+      "url": "https://www.theleaguepaper.com/latest-news/football-league-championship/portsmouth/461002/hellberg-slams-his-boring-boro-side",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-18T15:25:44.473Z",
+    "attempts": 2
+   },
+   "hasse": {
+    "stycken": [
+     "Lugn nu, det här är enklare än folk vill göra det till. Middlesbrough leder serien och har inte förlorat hemma på hela säsongen, och det beror på att laget är organiserat och släpper till få chanser.",
+     "Portsmouth saknar en stor del av förstalaget och har en högerback som bästa målskytt. Det är fint för högerbacken, men det säger en del om anfallet, och utan Josh Murphy blir det fan inte lättare. Försvara sig kan de, så det lär ta en stund innan det lossnar.",
+     "Att Portsmouth vann här i april på tilläggstid gör mest att hemmalaget är vaket från början. När Portsmouth väl släpper in ett mål har de ingenting framåt att svara med. Det blir en etta, och jag sover gott på den."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–0",
+    "tips": "2026-12-18T15:25:44.473Z",
+    "uppdrag": {
+     "fraser": [
+      "Lugn nu",
+      "Det är lugnt"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-18T15:26:02.634Z",
+    "attempts": 3
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 2
   },
   {
    "id": "401880054",
