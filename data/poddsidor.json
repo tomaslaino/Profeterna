@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4984
  },
- "uppdaterad": "2026-12-18T16:00:39.611Z",
+ "uppdaterad": "2026-12-18T16:28:53.740Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,14 +103,21 @@
     "Tottenham Hotspur"
    ],
    "avspark": "2026-12-19T17:30:00.000Z",
-   "skriven": "2026-12-18T15:54:22.208Z",
-   "rubrik": "På Anfield räcker tron en timme",
+   "skriven": "2026-12-18T16:10:24.311Z",
+   "rubrik": "På Anfield är det Szoboszlai som får maka på sig",
    "ingress": null,
-   "summering": "Liverpool lutar sig mot en ung mittfältare och saknar hjälp från bänken. Tottenham får tillbaka sin viktigaste mittfältare och möter äntligen ett lag som vill spela, men tränarens laguttagningar väcker frågor.",
+   "summering": "Liverpools anfallsspel hänger på en ung mittfältare som motståndarna har börjat läsa, och bänken inger inget hopp. Spurs supportrar tror på sin tränare men begriper inte alltid hans laguttagningar.",
    "delar": [
     {
      "lag": "Liverpool",
      "kallor": [
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "Christmas Vibes And Tottenham | Friday Live!",
+       "datum": "2026-12-18",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Anfield Wrap",
        "avsnitt": "How Can Liverpool Attack Better | Trends",
@@ -182,24 +189,24 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Värdarna anser att Szoboszlai är fel använd bredvid Nyoni i ett dubbelt mittfält och att knappt ens tränaren tror på det. De vill se honom som indragen högermittfältare, där han gjorde målet mot Everton. Alla delar inte den idén.",
+         "t": "Dominik Szoboszlais plats på mittfältet är inte längre självklar. En av värdarna tror att han startar bredvid Mac Allister, men menar att Trey Nyoni numera hör hemma i det bästa mittfältet och att Szoboszlai börjar få ont om chanser.",
          "s": "o",
          "podd": [
           "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-15"
+          "2026-12-18"
          ],
          "typ": "podd"
         },
         {
-         "t": "Värdarna förklarar varför Szoboszlai ändå startar trots svaga insatser. Han är lagets bästa skytt från 18–22 meter, och tränaren behöver de målen ibland. Dessutom pressar han mest i laget och slarvar inte med arbetet.",
-         "s": "o",
+         "t": "Värdarna är oense om Trey Nyoni. En av dem tror att han startar, eftersom han byttes ut efter ungefär en timme senast, och tolkar det som att tränaren sparade honom till Tottenham.",
+         "s": "h",
          "podd": [
           "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-15"
+          "2026-12-18"
          ],
          "typ": "podd"
         }
@@ -229,17 +236,6 @@
           "2026-12-14"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Värdarna tycker att uppställningen med två försvarare och två mittfältare bakom bollen är en man för mycket mot lag som lägger sig djupt. De vill ha Nyoni längre ner och Mac Allister framflyttad, med ytterbackarna som lockbeten.",
-         "s": "o",
-         "podd": [
-          "The Anfield Wrap"
-         ],
-         "datum": [
-          "2026-12-15"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -258,13 +254,24 @@
          "typ": "podd"
         },
         {
-         "t": "Värdarna menar att den nya tränarens största förtjänst är försvaret. Förra säsongen kom motståndarna lätt till chanser, nu måste de slita för varje bra läge. Liverpool släpper till färre stora chanser än Arsenal.",
+         "t": "Laget ligger fyra, men supportrarna känner sig inte som ett topplag. Utan onsdagens cupmatch hade Liverpool hamnat på undre halvan när värdarna rangordnar stämningen kring ligans klubbar.",
          "s": "o",
          "podd": [
           "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-15"
+          "2026-12-18"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Att ge Anfield tillbaka känslan av oövervinnerlighet ses som tränarens största uppgift före säsongens slut. Spänningen från i våras lever kvar och märks när laget fortfarande jagar mål efter 70 minuter.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-18"
          ],
          "typ": "podd"
         }
@@ -272,23 +279,23 @@
       }
      ],
      "text": [
-      "Har Liverpool inte avgjort inom en timme ”kommer inget kavalleri”, säger de i podden The Anfield Wrap. Bänken kallas en skandal, och mot Leeds rann tron ur publiken i takt med att klockan gick.",
-      "Allt går numera genom unge Trey Nyoni, i stort sett den ende som hittar Florian Wirtz i farliga lägen. Poddens oro är att motståndarna har förstått det och att han spelar för mycket för tidigt.",
-      "Dominik Szoboszlai har däremot tappat läktaren. Han slet förr för stjärnorna, men vill nu att andra ska bära vatten åt honom, tycker en av värdarna."
+      "Trey Nyoni har spelat sig förbi Dominik Szoboszlai, åtminstone i supportrarnas ögon. I podden The Anfield Wrap är värdarna övertygade om att ungraren spelar skadad, men tror att han får fortsätta för skottens och pressens skull.",
+      "Nyoni är i stort sett den ende som hittar Florian Wirtz i farliga lägen. Nu fruktar de att motståndarna har genomskådat det: stängs Nyoni måste Wirtz hämta bollen djupt, och där skadar han ingen.",
+      "Publiken har dessutom slutat tro på sena mål. Avgörs det inte inom en timme ”kommer inget kavalleri” från bänken."
      ],
      "citat": {
-      "sagt": "I stora matcher känns han definitivt som den man kan utnyttja.",
-      "vem": "Ian Ryan",
+      "sagt": "Någon som springer fort eller sparkar på någon, så vänder vi. På sätt och vis är vi ganska lätta att göra nöjda.",
+      "vem": null,
       "podd": "The Anfield Wrap",
       "typ": "podd",
-      "datum": "2026-12-14"
+      "datum": "2026-12-18"
      },
      "namn": [
       "Trey Nyoni",
-      "Florian Wirtz",
-      "Dominik Szoboszlai"
+      "Dominik Szoboszlai",
+      "Florian Wirtz"
      ],
-     "paSpel": "Att ge Anfield tillbaka känslan av att målet alltid kommer till slut."
+     "paSpel": "Revansch för mötet i mars, och en chans att ge Anfield självkänslan tillbaka."
     },
     {
      "lag": "Tottenham Hotspur",
@@ -501,17 +508,15 @@
       }
      ],
      "text": [
-      "Supportrarna ser hellre Liverpool än Hull på andra sidan. På forumen är man trött på lag som backar hem, för då blir det egna bollinnehavet mest ett sätt att försvara sig. Mot ett lag som anfaller öppnas ytorna.",
-      "Sandro Tonali är tillbaka, och det var först utan honom som man såg hur mycket som hänger på honom. ”Mentalt är de nästan oersättliga”, skriver en supporter om honom och Jan Paul van Hecke.",
-      "Roberto De Zerbi är omtyckt, men i The Extra Inch kallas han ”en riktig fegis ibland”. Att Mateus Fernandes blir kvar på bänken har han inte gett någon begriplig förklaring till."
+      "Roberto De Zerbi predikar mod men kan vara ”en riktig fegis ibland”, heter det i podden The Extra Inch. Det som retar är att han väljer långa, starka spelare före de tekniska på bortaplan i norr. En annan värd kallar samma pragmatism ett enormt steg framåt.",
+      "Mest undrar man över Mateus Fernandes, bäst på plan när Chelsea besegrades men nu fast på bänken. Tränaren svarar bara att han måste förstå klubben.",
+      "På forumen ser man ändå ljusare på Anfield än på Hull: lag som själva vill anfalla lämnar de ytor som Spurs behöver."
      ],
      "namn": [
-      "Sandro Tonali",
-      "Jan Paul van Hecke",
       "Roberto De Zerbi",
       "Mateus Fernandes"
      ],
-     "paSpel": "Den goda stämningen, som supportrarna fruktar att en tung jul kan kväva."
+     "paSpel": "Julstämningen: supportrarna är rädda att en tung jul suger livet ur projektet."
     }
    ]
   },
@@ -524,7 +529,7 @@
     "Hull City"
    ],
    "avspark": "2026-12-19T15:00:00.000Z",
-   "skriven": "2026-12-18T15:54:31.205Z",
+   "skriven": "2026-12-18T16:28:53.740Z",
    "rubrik": null,
    "ingress": null,
    "summering": null,
@@ -532,6 +537,13 @@
     {
      "lag": "Manchester City",
      "kallor": [
+      {
+       "podd": "The City Ramble",
+       "avsnitt": "Previewing Hull, plus Cherki/Maresca fracture comes to a head",
+       "datum": "2026-12-18",
+       "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/previewing-hull-plus-cherkimaresca-fracture-comes-to-a-head",
+       "typ": "podd"
+      },
       {
        "podd": "The City Ramble",
        "avsnitt": "Previewing City's League Cup QF clash with Bradford City",
@@ -627,35 +639,13 @@
          "typ": "podd"
         },
         {
-         "t": "Flera City-spelare ser helt slutkörda ut redan före jul, menar värdarna. De lägger skulden på det täta spelschemat.",
+         "t": "Maresca har fått ett stabilare lag sedan landslagsuppehållet i november, men Cherki har inte fått vara med i det. Supportrarna vet inte om han petas för slarv på träning eller för att han rubbar balansen.",
          "s": "o",
          "podd": [
           "The City Ramble"
          ],
          "datum": [
-          "2026-12-15"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Nico O'Reilly var lagets bästa spelare och årets unga spelare förra säsongen. Nu är han en reserv som bara får några minuter i slutet av matcherna. Värdarna vill att han får spela sig i form.",
-         "s": "o",
-         "podd": [
-          "The City Ramble"
-         ],
-         "datum": [
-          "2026-12-15"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Värdarna ser inte var Phil Foden påverkar matcherna just nu. De tycker att Allan har varit mycket mer positiv i sina korta inhopp.",
-         "s": "o",
-         "podd": [
-          "The City Ramble"
-         ],
-         "datum": [
-          "2026-12-15"
+          "2026-12-18"
          ],
          "typ": "podd"
         }
@@ -665,13 +655,35 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Laget saknar självförtroende just nu. En förlust mot Bradford skulle kunna bli katastrofal för gruppen, är oron.",
+         "t": "Trots kärleken till Cherki tar värdarna tränarens parti i träningsbråket. Ingen spelare ska få träna sämre än lagkamraterna, och efter Guardiola är det extra viktigt att kraven inte sänks.",
          "s": "o",
          "podd": [
           "The City Ramble"
          ],
          "datum": [
-          "2026-12-15"
+          "2026-12-18"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "En av värdarna tror att Marescas hårda linje mot Cherki också handlar om hans egen ställning: efter Guardiola måste han visa öppet att det är han som bestämmer. Under år sex hade bråket kanske varit mindre.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-18"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna tror inte att några resultat kan kosta Maresca jobbet den här säsongen, inte ens om City halkar långt efter Arsenal. Klubben tänker inte så, och de ser ingen given ersättare.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-18"
          ],
          "typ": "podd"
         }
@@ -681,13 +693,13 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Hull tippades att få stryk varje helg som nykomlingar men har varit fantastiska. Värdarna medger att Hull överpresterar i vissa nyckeltal, men tycker att truppen visar att klubben gör ett bra jobb.",
+         "t": "Hull har lägst bollinnehav i ligan, runt 30 procent, och lägger elva man bakom bollen i stället för att pressa högt. Därför vill en av värdarna se Cherki från start, som den som kan dyrka upp låset.",
          "s": "o",
          "podd": [
           "The City Ramble"
          ],
          "datum": [
-          "2026-12-15"
+          "2026-12-18"
          ],
          "typ": "podd"
         }
@@ -695,9 +707,9 @@
       }
      ],
      "text": [
-      "Marc Guéhi ser helt slut ut. Mot Chelsea verkade han inte vilja ha bollen och var tveksam i närkamperna. Värdarna ville först låta honom spela sig ur svackan, men nu tycker de att han behöver vila. City kan inte hålla en ledning och avgöra matcher. Det hände mot Brentford, Barcelona och Chelsea inom en vecka, och mot Chelsea vände laget 2–1 till 2–3 på några minuter. Det oroande är inte de enskilda misstagen utan att hela backlinjen inte fungerar. Enskilda tabbar brukar gå över, men fel i strukturen är svårare att rätta till. Flera City-spelare ser helt slutkörda ut redan före jul, menar värdarna. De lägger skulden på det täta spelschemat. Nico O'Reilly var lagets bästa spelare och årets unga spelare förra säsongen. Nu är han en reserv som bara får några minuter i slutet av matcherna. Värdarna vill att han får spela sig i form. Värdarna ser inte var Phil Foden påverkar matcherna just nu. De tycker att Allan har varit mycket mer positiv i sina korta inhopp.",
-      "Laget saknar självförtroende just nu. En förlust mot Bradford skulle kunna bli katastrofal för gruppen, är oron.",
-      "Hull tippades att få stryk varje helg som nykomlingar men har varit fantastiska. Värdarna medger att Hull överpresterar i vissa nyckeltal, men tycker att truppen visar att klubben gör ett bra jobb."
+      "Marc Guéhi ser helt slut ut. Mot Chelsea verkade han inte vilja ha bollen och var tveksam i närkamperna. Värdarna ville först låta honom spela sig ur svackan, men nu tycker de att han behöver vila. City kan inte hålla en ledning och avgöra matcher. Det hände mot Brentford, Barcelona och Chelsea inom en vecka, och mot Chelsea vände laget 2–1 till 2–3 på några minuter. Det oroande är inte de enskilda misstagen utan att hela backlinjen inte fungerar. Enskilda tabbar brukar gå över, men fel i strukturen är svårare att rätta till. Maresca har fått ett stabilare lag sedan landslagsuppehållet i november, men Cherki har inte fått vara med i det. Supportrarna vet inte om han petas för slarv på träning eller för att han rubbar balansen.",
+      "Trots kärleken till Cherki tar värdarna tränarens parti i träningsbråket. Ingen spelare ska få träna sämre än lagkamraterna, och efter Guardiola är det extra viktigt att kraven inte sänks. En av värdarna tror att Marescas hårda linje mot Cherki också handlar om hans egen ställning: efter Guardiola måste han visa öppet att det är han som bestämmer. Under år sex hade bråket kanske varit mindre. Värdarna tror inte att några resultat kan kosta Maresca jobbet den här säsongen, inte ens om City halkar långt efter Arsenal. Klubben tänker inte så, och de ser ingen given ersättare.",
+      "Hull har lägst bollinnehav i ligan, runt 30 procent, och lägger elva man bakom bollen i stället för att pressa högt. Därför vill en av värdarna se Cherki från start, som den som kan dyrka upp låset."
      ]
     },
     {
