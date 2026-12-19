@@ -258,20 +258,21 @@
         { "id": "DT", "namn": "Daniel Tejder" },
         { "id": "DJ", "namn": "Daniel Johansson" }
       ],
+      "klar": "2026-12-19T19:31:06.787Z",
       "matcher": [
-        { "id": "401879199", "match": "Manchester City – Hull City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1X2" } },
-        { "id": "401879201", "match": "Leeds United – Fulham", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1X" } },
-        { "id": "401878740", "match": "AFC Bournemouth – Coventry City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1" } },
-        { "id": "401880086", "match": "Burnley – Stoke City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X2", "DJ": "2" } },
-        { "id": "401880085", "match": "Derby County – Lincoln City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "12", "DJ": "X2" } },
-        { "id": "401880084", "match": "Middlesbrough – Portsmouth", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1" } },
-        { "id": "401880082", "match": "Norwich City – Wolverhampton Wanderers", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X2", "DJ": "1X2" } },
-        { "id": "401880081", "match": "Southampton – Blackburn Rovers", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1X2" } },
-        { "id": "401880077", "match": "Wrexham – Queens Park Rangers", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1" } },
-        { "id": "401880056", "match": "Leyton Orient – Notts County", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "12" } },
-        { "id": "401880054", "match": "Reading – Leicester City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X2", "DJ": "12" } },
-        { "id": "401880051", "match": "Wigan Athletic – Peterborough United", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1X2" } },
-        { "id": "401879200", "match": "Liverpool – Tottenham Hotspur", "avspark": "2026-12-19T17:30:00.000Z", "tips": { "DT": "1X2", "DJ": "1X" } }
+        { "id": "401879199", "match": "Manchester City – Hull City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1X2" }, "resultat": "2–1", "modell": [83, 12, 5] },
+        { "id": "401879201", "match": "Leeds United – Fulham", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1X" }, "resultat": "3–0", "modell": [49, 27, 24] },
+        { "id": "401878740", "match": "AFC Bournemouth – Coventry City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1" }, "resultat": "1–1", "modell": [67, 18, 15] },
+        { "id": "401880086", "match": "Burnley – Stoke City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X2", "DJ": "2" }, "resultat": "3–3", "modell": [45, 28, 27] },
+        { "id": "401880085", "match": "Derby County – Lincoln City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "12", "DJ": "X2" }, "resultat": "1–1", "modell": [43, 27, 30] },
+        { "id": "401880084", "match": "Middlesbrough – Portsmouth", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1" }, "resultat": "1–0", "modell": [60, 23, 17] },
+        { "id": "401880082", "match": "Norwich City – Wolverhampton Wanderers", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X2", "DJ": "1X2" }, "resultat": "3–1", "modell": [33, 25, 42] },
+        { "id": "401880081", "match": "Southampton – Blackburn Rovers", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1X2" }, "resultat": "3–2", "modell": [58, 23, 19] },
+        { "id": "401880077", "match": "Wrexham – Queens Park Rangers", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X", "DJ": "1" }, "resultat": "2–1", "modell": [46, 27, 27] },
+        { "id": "401880056", "match": "Leyton Orient – Notts County", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "12" }, "resultat": "0–1", "modell": [45, 26, 29] },
+        { "id": "401880054", "match": "Reading – Leicester City", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1X2", "DJ": "12" }, "resultat": "2–1", "modell": [34, 25, 41] },
+        { "id": "401880051", "match": "Wigan Athletic – Peterborough United", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1X2" }, "resultat": "1–1", "modell": [46, 27, 27] },
+        { "id": "401879200", "match": "Liverpool – Tottenham Hotspur", "avspark": "2026-12-19T17:30:00.000Z", "tips": { "DT": "1X2", "DJ": "1X" }, "resultat": "2–1", "modell": [62, 21, 17] }
       ]
     }
   ]
