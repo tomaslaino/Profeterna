@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T16:53:56.994Z",
+ "uppdaterad": "2026-12-21T16:55:23.863Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -1553,6 +1553,99 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-21T16:53:51.669Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401878731",
+   "match": "Tottenham Hotspur – AFC Bournemouth",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T16:55:03.291Z",
+   "text": "Bournemouth reser vidare med en sur anfallare\n\nEvanilson blev arg när han byttes ut mot Coventry, och sedan tappade Bournemouth segern på en hörna. På annandagen väntar Tottenham, som har gjort sina bästa matcher på andras planer. Det finns alltså att göra för båda tränarna i julhelgen.\n\nBournemouth vann elva matcher i rad i höstas. Nu har laget gått sex matcher utan seger, och Evanilson, som tidigare gjorde åtta mål på nio matcher, har inte gjort något på sju. Mot Coventry togs han av i 65:e minuten och visade tydligt vad han tyckte om det. Tränaren Marco Rose sade efteråt att han hade försökt fatta rimliga beslut för laget och klubben, enligt Irish News [1]. Jag hade själv en anfallare i Grusnäs som gick hem i matchstället efter ett byte. Han kom tillbaka på tisdagen, för han hade glömt skorna.\n\nBytet var ändå inte det dyraste den dagen. I 89:e minuten slog Coventry en hörna och Tatsuhiro Sakamoto nickade in 1–1 vid bortre stolpen [2]. Rose förklarade det med att motståndarna var långa och hade många stora pojkar [1]. Det där löser man med en hink bollar. Alex Scott gick av med en smäll mot huvudet, men Rose såg ingen anledning till oro [1].\n\nTottenham har sitt eget bekymmer, och det sitter i hemmaplanen. Enligt en krönika hos Livescore har Roberto De Zerbis lag gjort sina tre bästa matcher borta, mot Aston Villa, Manchester United och Chelsea [3]. Hemma har det blivit tre segrar på åtta ligamatcher, och i sex av sexton omgångar har laget inte gjort mål alls. Bournemouth har dessutom klarat sig obesegrat från sina två senaste besök här. De Zerbi får se till att uppvärmningen håller samma klass i London som på resande fot.\n\nTipset: 12 (Krysset får vila)\n\nPrognosen har lagen nästan jämsides: 2,63 på Tottenham och 2,70 på Bournemouth, med krysset längst bort på 4,00. Spelbolagen tror mer på hemmalaget och ger 2,20 mot 3,15. Det går att förstå, för Bournemouth har inte vunnit på sex matcher och Evanilson har slutat göra mål [1]. Samtidigt skapar Bournemouth fler riktiga målchanser än Tottenham, och De Zerbis lag har varit bäst på bortaplan [2]. Därför tar jag inte hemmasegern ensam. Jag ringar in ettan och tvåan och lämnar krysset, som är det minst troliga tecknet enligt både prognosen och spelbolagen. Risken är att det blir en sen hörna igen, och den tar jag med öppna ögon.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Bournemouth reser vidare med en sur anfallare",
+   "lead": "Evanilson blev arg när han byttes ut mot Coventry, och sedan tappade Bournemouth segern på en hörna. På annandagen väntar Tottenham, som har gjort sina bästa matcher på andras planer. Det finns alltså att göra för båda tränarna i julhelgen.",
+   "paragraphs": [
+    "Bournemouth vann elva matcher i rad i höstas. Nu har laget gått sex matcher utan seger, och Evanilson, som tidigare gjorde åtta mål på nio matcher, har inte gjort något på sju. Mot Coventry togs han av i 65:e minuten och visade tydligt vad han tyckte om det. Tränaren Marco Rose sade efteråt att han hade försökt fatta rimliga beslut för laget och klubben, enligt Irish News [1]. Jag hade själv en anfallare i Grusnäs som gick hem i matchstället efter ett byte. Han kom tillbaka på tisdagen, för han hade glömt skorna.",
+    "Bytet var ändå inte det dyraste den dagen. I 89:e minuten slog Coventry en hörna och Tatsuhiro Sakamoto nickade in 1–1 vid bortre stolpen [2]. Rose förklarade det med att motståndarna var långa och hade många stora pojkar [1]. Det där löser man med en hink bollar. Alex Scott gick av med en smäll mot huvudet, men Rose såg ingen anledning till oro [1].",
+    "Tottenham har sitt eget bekymmer, och det sitter i hemmaplanen. Enligt en krönika hos Livescore har Roberto De Zerbis lag gjort sina tre bästa matcher borta, mot Aston Villa, Manchester United och Chelsea [3]. Hemma har det blivit tre segrar på åtta ligamatcher, och i sex av sexton omgångar har laget inte gjort mål alls. Bournemouth har dessutom klarat sig obesegrat från sina två senaste besök här. De Zerbi får se till att uppvärmningen håller samma klass i London som på resande fot."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The Irish News",
+     "title": "Marco Rose plays down Evanilson’s reaction to substitution in Bournemouth draw",
+     "url": "https://www.irishnews.com/sport/soccer/marco-rose-plays-down-evanilsons-reaction-to-substitution-in-bournemouth-draw-UJSDW3TFJRNDHESF6O5NZH6VY4/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Sky Sports",
+     "title": "Bournemouth 1-1 Coventry: Tatsuhiro Sakamoto's late header earns Sky Blues first Premier League away point of season",
+     "url": "https://www.skysports.com/football/bournemouth-vs-coventry-city/5977373586147046232",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Livescore",
+     "title": "Tottenham’s festive run will make-or-break Roberto De Zerbi’s first full season",
+     "url": "https://www.livescore.com/en/news/football/more/tottenhams-festive-run-will-make-or-break-roberto-de-zerbis-first-full-season-hotspur-hq/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen har lagen nästan jämsides: 2,63 på Tottenham och 2,70 på Bournemouth, med krysset längst bort på 4,00. Spelbolagen tror mer på hemmalaget och ger 2,20 mot 3,15. Det går att förstå, för Bournemouth har inte vunnit på sex matcher och Evanilson har slutat göra mål [1]. Samtidigt skapar Bournemouth fler riktiga målchanser än Tottenham, och De Zerbis lag har varit bäst på bortaplan [2]. Därför tar jag inte hemmasegern ensam. Jag ringar in ettan och tvåan och lämnar krysset, som är det minst troliga tecknet enligt både prognosen och spelbolagen. Risken är att det blir en sen hörna igen, och den tar jag med öppna ögon.",
+    "signs": [
+     0,
+     2
+    ],
+    "note": "Krysset får vila",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Irish News",
+      "title": "Marco Rose plays down Evanilson’s reaction to substitution in Bournemouth draw",
+      "url": "https://www.irishnews.com/sport/soccer/marco-rose-plays-down-evanilsons-reaction-to-substitution-in-bournemouth-draw-UJSDW3TFJRNDHESF6O5NZH6VY4/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Livescore",
+      "title": "Tottenham’s festive run will make-or-break Roberto De Zerbi’s first full season",
+      "url": "https://www.livescore.com/en/news/football/more/tottenhams-festive-run-will-make-or-break-roberto-de-zerbis-first-full-season-hotspur-hq/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T16:55:03.291Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Lugn nu, det här är enklare än det ser ut. Tottenham är favorit för att de spelar hemma, och det är just hemma de har problem. De har vunnit tre av åtta ligamatcher på egen plan, och sina bästa matcher har de gjort på bortaplan.",
+     "Bournemouth har inte vunnit på sex matcher och Evanilson har slutat göra mål, så nu har alla räknat bort dem. Men de skapar fler riktiga målchanser än Tottenham, och ett lag som gör det börjar vinna igen förr eller senare. Hörnorna sent i matchen får de för fan lära sig att försvara, men det går att träna på. Jag har haft lag som aldrig lärde sig det, och vi vann ibland ändå. Bournemouth vinner den här, så jag ringar in tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-21T16:55:03.291Z",
+    "uppdrag": {
+     "fraser": [
+      "Lugn nu",
+      "Här höjer jag ett varningens finger"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T16:55:18.262Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
