@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T16:58:19.568Z",
+ "uppdaterad": "2026-12-21T16:59:48.130Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -1475,6 +1475,114 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-21T16:58:14.499Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880074",
+   "match": "Cardiff City – Millwall",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T16:59:25.778Z",
+   "text": "Millwall har backar över, Cardiff har ont om dem\n\nPå annandagen möter ett Cardiff med fyra skadade försvarare ett Millwall som har så många backar att en av dem inte får plats i truppen. Millwall saknar i stället målskyttar, så lagen hade kunnat hjälpa varandra om reglerna varit annorlunda.\n\nCardiff vann i lördags med 4–1 mot Bristol City, lagets första bortaseger i ligan på elva försök. Tränaren Brian Barry-Murphy sade att laget kände sig skyldigt supportrarna en seger, enligt Sport in Wales [1]. Priset syns i försvaret. Mittbacken Dylan Lawlor, 20, har skadat samma baksida lår som redan kostat honom två månader, och han klarade inte torsdagens träning. Gabriel Osho, Calum Chambers och Perry Ng är också skadade [1]. Cardiff har hållit nollan en gång på 22 ligamatcher, och det löser man med en hink bollar, förutsatt att det finns backar som kan hämta dem.\n\nI Millwall råder motsatt ordning. Elkan Baggott lämnades utanför truppen mot Charlton, och Alex Neil förklarade för Southwark News att han helt enkelt har så många försvarare nu [2]. Anfallaren Josh Coburn har däremot skadat vaden och blir borta en tid [2]. Han och Lyndon Dykes leder lagets skytteliga med fyra mål var, enligt The72 [3]. Mot Charlton hade Millwall bollen 74 procent av tiden och nio skott på mål, men det blev 1–1. Lagkaptenen Jake Cooper, själv mittback, gjorde misstaget bakom Charltons mål och kvitterade sedan på egen hand 20 minuter senare [3].\n\nI Grusnäs hade jag en back som arbetade på samma sätt, och han var alltid trött på måndagarna. På lördag får Millwalls anfallare pröva ett försvar som saknar folk, medan Cardiffs kapten Rubin Colwill, som sköt in ett skott från 20 yards i Bristol [4], får se hur trångt det blir när motståndaren har backar i överflöd.\n\nTipset: 1X (Hemmaplan håller)\n\nPrognosen har Cardiff som knapp favorit till 2,44, med Millwall på 2,94 och krysset på 4,00. Spelbolaget tror mer på hemmalaget och ger 2,05. Prognosen känner inte till skadorna, och de drar åt båda håll: Cardiff saknar flera försvarare [1], Millwall saknar Coburn [2]. Det som avgör för mig är hemmaplanen, där Cardiff har förlorat en ligamatch av elva. Millwall har spelat tre raka kryss och är obesegrat i fyra matcher [3], så krysset ska med trots att prognosen håller det för minst troligt. Tvåan lämnar jag, fast den är större än krysset i prognosen, eftersom Millwall har svårt att göra mål av sina chanser. Jag ringar in ettan och krysset.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Millwall har backar över, Cardiff har ont om dem",
+   "lead": "På annandagen möter ett Cardiff med fyra skadade försvarare ett Millwall som har så många backar att en av dem inte får plats i truppen. Millwall saknar i stället målskyttar, så lagen hade kunnat hjälpa varandra om reglerna varit annorlunda.",
+   "paragraphs": [
+    "Cardiff vann i lördags med 4–1 mot Bristol City, lagets första bortaseger i ligan på elva försök. Tränaren Brian Barry-Murphy sade att laget kände sig skyldigt supportrarna en seger, enligt Sport in Wales [1]. Priset syns i försvaret. Mittbacken Dylan Lawlor, 20, har skadat samma baksida lår som redan kostat honom två månader, och han klarade inte torsdagens träning. Gabriel Osho, Calum Chambers och Perry Ng är också skadade [1]. Cardiff har hållit nollan en gång på 22 ligamatcher, och det löser man med en hink bollar, förutsatt att det finns backar som kan hämta dem.",
+    "I Millwall råder motsatt ordning. Elkan Baggott lämnades utanför truppen mot Charlton, och Alex Neil förklarade för Southwark News att han helt enkelt har så många försvarare nu [2]. Anfallaren Josh Coburn har däremot skadat vaden och blir borta en tid [2]. Han och Lyndon Dykes leder lagets skytteliga med fyra mål var, enligt The72 [3]. Mot Charlton hade Millwall bollen 74 procent av tiden och nio skott på mål, men det blev 1–1. Lagkaptenen Jake Cooper, själv mittback, gjorde misstaget bakom Charltons mål och kvitterade sedan på egen hand 20 minuter senare [3].",
+    "I Grusnäs hade jag en back som arbetade på samma sätt, och han var alltid trött på måndagarna. På lördag får Millwalls anfallare pröva ett försvar som saknar folk, medan Cardiffs kapten Rubin Colwill, som sköt in ett skott från 20 yards i Bristol [4], får se hur trångt det blir när motståndaren har backar i överflöd."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sport in Wales",
+     "title": "Barry-Murphy: Cardiff owed fans first away win in form of Severnside shellacking",
+     "url": "https://sportin.wales/cardiff-owed-fans-first-away-win-barry-murphy/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Southwark News",
+     "title": "Millwall injury update: Fresh setback for Coburn as Neil explains Sturge and Baggott absences",
+     "url": "https://southwarknews.co.uk/sport/football/millwall/millwall-injury-update-fresh-setback-for-coburn-as-neil-explains-sturge-and-baggott-absences/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "The72",
+     "title": "What Alex Neil can learn from Charlton Athletic draw as Millwall extend unbeaten run",
+     "url": "https://the72.co.uk/2026/12/21/millwall-3-lessons-from-charlton-athletic-draw/",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "Sky Sports",
+     "title": "Bristol City 1-4 Cardiff: Bluebirds thump four past their struggling rivals in Severnside derby",
+     "url": "https://www.skysports.com/football/news/13624041/bristol-city-1-4-cardiff-bluebirds-thump-four-past-their-struggling-rivals-in-severnside-derby",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen har Cardiff som knapp favorit till 2,44, med Millwall på 2,94 och krysset på 4,00. Spelbolaget tror mer på hemmalaget och ger 2,05. Prognosen känner inte till skadorna, och de drar åt båda håll: Cardiff saknar flera försvarare [1], Millwall saknar Coburn [2]. Det som avgör för mig är hemmaplanen, där Cardiff har förlorat en ligamatch av elva. Millwall har spelat tre raka kryss och är obesegrat i fyra matcher [3], så krysset ska med trots att prognosen håller det för minst troligt. Tvåan lämnar jag, fast den är större än krysset i prognosen, eftersom Millwall har svårt att göra mål av sina chanser. Jag ringar in ettan och krysset.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Hemmaplan håller",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sport in Wales",
+      "title": "Barry-Murphy: Cardiff owed fans first away win in form of Severnside shellacking",
+      "url": "https://sportin.wales/cardiff-owed-fans-first-away-win-barry-murphy/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Southwark News",
+      "title": "Millwall injury update: Fresh setback for Coburn as Neil explains Sturge and Baggott absences",
+      "url": "https://southwarknews.co.uk/sport/football/millwall/millwall-injury-update-fresh-setback-for-coburn-as-neil-explains-sturge-and-baggott-absences/",
+      "publishedAt": null
+     },
+     {
+      "n": 3,
+      "source": "The72",
+      "title": "What Alex Neil can learn from Charlton Athletic draw as Millwall extend unbeaten run",
+      "url": "https://the72.co.uk/2026/12/21/millwall-3-lessons-from-charlton-athletic-draw/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T16:59:25.778Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Cardiff vann med 4–1 borta mot Bristol City senast, och nu tror folk att det rullar på av sig självt. Det köper jag aldrig. De har fyra skadade försvarare och har hållit nollan en enda gång på 22 ligamatcher.",
+     "Millwall har så många backar att de får lämna folk utanför truppen, och det är ett jävligt trevligt problem för en tränare. Där framme är det tunnare, för Coburn är skadad och de behöver många chanser för varje mål.",
+     "Cardiff är starkt hemma och gör sitt mål, men Millwall är svårslaget och får in sitt mot ett försvar som saknar folk. Längre räcker det inte för något av lagen. Jag ringar in krysset och sover gott på det."
+    ],
+    "tecken": [
+     1
+    ],
+    "resultat": "1–1",
+    "tips": "2026-12-21T16:59:25.778Z",
+    "uppdrag": {
+     "fraser": [
+      "Det köper jag aldrig",
+      "Äsch"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T16:59:47.488Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
