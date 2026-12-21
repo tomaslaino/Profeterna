@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-21T17:37:41.714Z",
+ "uppdaterad": "2026-12-21T17:52:21.542Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,14 +103,21 @@
     "Manchester City"
    ],
    "avspark": "2026-12-26T20:00:00.000Z",
-   "skriven": "2026-12-21T17:32:29.023Z",
-   "rubrik": "Newcastle hoppas på ett nytt hjärnsläpp av Donnarumma",
+   "skriven": "2026-12-21T17:40:20.610Z",
+   "rubrik": "City vågar knappt passa sin egen målvakt",
    "ingress": null,
-   "summering": "I Newcastle växer tron på tränaren, men mycket hänger på en svullen fotled. City vinner utan att alla supportrar gillar det de ser, och målvaktsfrågan har blivit veckans stora samtalsämne.",
+   "summering": "På Tyneside har domen över Jaissle mildrats och respekten för City krympt. I Manchester grubblar supportrarna på om det är farligast att spela Donnarumma eller att bänka honom.",
    "delar": [
     {
      "lag": "Newcastle United",
      "kallor": [
+      {
+       "podd": "True Faith NUFC Podcast",
+       "avsnitt": "NUFC Podcast: Brentford thumped to bring Christmas cheer to Newcastle United",
+       "datum": "2026-12-20",
+       "adress": "https://podcasts.apple.com/gb/podcast/true-faith-nufc-podcast/id922005191?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Brentford v Newcastle United · Toon General Matchday Thread · The January Transfer Window 2027",
@@ -161,17 +168,6 @@
           "2026-12-21"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Sven Botman, som är given ersättare om Dan Burn inte kan spela, fick själv en smäll efter sitt inhopp mot Brentford. Tränaren Matthias Jaissle tonar ner det och räknar med honom på annandagen.",
-         "s": "b",
-         "podd": [
-          "NUFC Blog"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -179,54 +175,65 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Laget slår av på takten när matchen är avgjord. Mot Brentford kom tre mål på drygt tio minuter, sedan joggade man hem segern i stället för att förbättra målskillnaden, precis som veckan före.",
+         "t": "Matias Fernandez-Pardo har sett ostoppbar ut, men det verkliga provet återstår. Både Ipswich och Brentford försvarade sig högt upp i banan, och ingen vet hur han klarar ett lag som ligger lågt.",
          "s": "o",
          "podd": [
-          "Vital Talk of the Tyne"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
-          "2026-12-19"
+          "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Segern mot Brentford var inte så klar som den ser ut. Fram till utvisningen var det hemmalaget som styrde, och det finns fortfarande mycket att rätta till, menar en supporter.",
+         "t": "Nico González är frågetecknet mitt i segerruset. Han får beröm för att falla ner som en tredje mittback, men flera av värdarna tycker att han är långsam och sällan styr matcherna. Jacob Ramsey fick springa åt honom mot Brentford.",
          "s": "o",
          "podd": [
-          "Vital Talk of the Tyne"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
-          "2026-12-19"
+          "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Harvey Barnes hyllas som en spelare av äkta vara, men med en svaghet som sticker ut för den som följer laget: passningsspelet är riktigt dåligt för att vara en så bra spelare.",
+         "t": "Harvey Barnes målform hänger ihop med Fernandez-Pardos intåg. Motståndarna kan inte längre sätta två man på Barnes, eftersom de också måste bevaka den nye anfallarens löpningar.",
          "s": "o",
          "podd": [
-          "Vital Talk of the Tyne"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
-          "2026-12-19"
+          "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Försvaret har blivit klart bättre sedan Dan Burn kom tillbaka i startelvan, och mittbacksparet med Malick Thiaw pekas ut som en viktig orsak. Därför skulle ett avbräck kännas extra mycket mot Erling Haaland.",
+         "t": "Nödlösningen med Lewis Miley som högerback har blivit en styrka. Han och Lewis Hall är så bra med bollen att de kunde spela centralt, och det bär upp tränarens raka spel framåt. På sikt vill värdarna ändå se Miley på mittfältet.",
          "s": "o",
          "podd": [
-          "NUFC Blog"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-20"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "För sex veckor sedan, i halvtid mot Arsenal, hade supportrar redan dömt ut tränaren och ville inte ens ge honom derbyt mot Sunderland. Nu får han respekt just för att han vägrade överge sitt system.",
+         "s": "h",
+         "podd": [
+          "True Faith NUFC Podcast"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Säsongen ses som ett ombygge med många spelare i fel roller, men tajmingen är tursam: även konkurrenterna bygger om. Med lite flyt i de jämna matcherna kunde Newcastle ha legat tvåa eller trea, menar en supporter.",
          "s": "o",
@@ -237,43 +244,47 @@
           "2026-12-21"
          ],
          "typ": "forum"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Tvivlen på tränaren Jaissle håller på att vända. Supportrar som var allvarligt oroade tycker nu att han får ut mycket av en trupp de själva inte har höga tankar om, och en överväger att be om ursäkt.",
+         "t": "Hemmaspelet är supportrarnas stora oro, men City ses som ett motstånd som passar. Newcastle har svårt när lag kommer till St James' Park för att försvara sig, och City väntas spela sitt eget spel.",
          "s": "o",
          "podd": [
-          "Vital Talk of the Tyne"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
           "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Matthias Jaissle håller på att vinna över tvivlarna, och en av dem överväger till och med att be om ursäkt. På forumet Vital Talk of the Tyne tycker man att tränaren får ut mycket av en trupp som en supporter kallar ”det här skräpet”.",
-      "Ett irritationsmoment finns kvar: när matchen mot Brentford var avgjord slog laget av på takten och joggade hem segern, precis som veckan före.",
-      "Oron gäller Dan Burns svullna fotled. Försvaret har blivit klart bättre sedan han återförenades med Malick Thiaw, och nu väntar Erling Haaland. Själv tror Burn att han kan spela."
+      "För sex veckor sedan ville supportrar byta tränare redan i halvtid mot Arsenal. Nu får Matthias Jaissle respekt för att han vägrade överge sitt system, och på ett forum överväger en tvivlare att be om ursäkt.",
+      "I True Faiths podd oroar hemmamatcherna mot lag som backar hem, men City väntas spela sitt eget spel och det passar Newcastle. ”Det här är inte Peps City”, säger en av värdarna.",
+      "Frågetecknet heter Nico González. Han faller ner mellan mittbackarna, men flera tycker att han är för långsam och att tempot sjunker."
      ],
-     "citat": {
-      "sagt": "Såg just Donnarummas dumheter från i går, mer sånt nästa helg, tack!",
-      "vem": "Charlie Dogscock",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-12-20"
-     },
      "namn": [
       "Matthias Jaissle",
-      "Dan Burn",
-      "Malick Thiaw",
-      "Erling Haaland"
-     ]
+      "Nico González"
+     ],
+     "paSpel": "Chansen att få en nervös hemmapublik att tro på laget igen."
     },
     {
      "lag": "Manchester City",
      "kallor": [
+      {
+       "podd": "The City Ramble",
+       "avsnitt": "Hull City Review | City avoid late scare to pick up much-needed win",
+       "datum": "2026-12-21",
+       "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/hull-city-review-city-avoid-late-scare-to-pick-up-much-neede",
+       "typ": "podd"
+      },
       {
        "podd": "Vital City Chat",
        "avsnitt": "Manchester City v Hull City - Premier League - Saturday 19th December 2026 - 15:00 GMT - Match Preview and MDTester City v Hull City · City News, Specubollox, Dressing Room and Tactics 26/27 · Manchester City v Bradford City - League Cup Quarter Finals - Tuesday 15th December 2026 - 20:00 GMT - Matc",
@@ -312,21 +323,43 @@
          "typ": "media"
         },
         {
-         "t": "Rayan Cherki ströks ur truppen mot Arsenal i november på grund av hur han tränade. Nu har han startat två raka matcher och fick stort beröm av Maresca efter Hull, även för jobbet utan boll.",
-         "s": "b",
+         "t": "Den andre värden vill se Donnarumma utanför laget redan nu. Han tycker att målvakten såg knäckt ut efter misstaget mot Hull och behöver komma bort från strålkastarljuset, inte kastas in i en kokande arena på annandagen.",
+         "s": "o",
          "podd": [
-          "City Xtra"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Lagkamraterna verkar ha börjat undvika att spela hem till Donnarumma. Redan tidigt mot Hull såg en av värdarna en utespelare, kanske Elliot Anderson, välja en svårare lösning framåt i stället för den enkla passningen till målvakten.",
+         "s": "h",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mittfältet med både Cherki och Enzo Fernández fungerar när City har bollen hemma, som mot Hull. Borta och mot topplagen riskerar det att blottas, och där vill Joe Olivier ha en defensivt stabilare uppställning.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "City vinner, men uppställningen med fyra mittbackar och två defensiva mittfältare gör uppbyggnadsspelet trögt. Det menar en supporter som tycker att laget fick slita alldeles för hårt för segern mot Hull.",
          "s": "o",
@@ -339,75 +372,53 @@
          "typ": "forum"
         },
         {
-         "t": "Donnarumma har blivit en oro i målet. Hans misstag gav Hull ett mål och en onödigt nervös avslutning, och han uppges nu ha gjort fler misstag som lett till mål än någon annan målvakt i ligan.",
-         "s": "b",
-         "podd": [
-          "Vital City Chat"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Donnarumma har gjort fem misstag som lett till mål i Premier League den här säsongen, flest av alla spelare i ligan. Skribenten menar att det är självförtroendet som sviktar, och att det har gjort det länge.",
-         "s": "h",
-         "podd": [
-          "City Xtra"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Haaland har gjort 15 av Citys 32 ligamål och har målat i fem raka ligamatcher. Samtidigt fortsätter de andra anfallsspelarna att missa chanser de borde sätta.",
-         "s": "h",
-         "podd": [
-          "City Xtra"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Inläggen från kanterna är en svaghet. Efter Hull-matchen fick de startande yttrarna underkänt för sina inlägg av en supporter som buntade ihop dem med Donnarummas misstag.",
+         "t": "Förra säsongen vägde Donnarummas räddningar upp bristerna med fötterna. I år räddar han sämre, och utan Rodri och Bernardo Silva finns ingen som döljer hans problem i uppbyggnadsspelet.",
          "s": "o",
          "podd": [
-          "Vital City Chat"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Iliman Ndiaye hyllas för allt han gör med bollen, men avsluten oroar. Målet nyligen skulle lossa på proppen, men värden tycker att han snarare har gått bakåt och tvivlar på att avslut går att träna in.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
-       "amne": "klubb",
+       "amne": "match",
        "punkter": [
         {
-         "t": "Domen över Enzo Maresca har inte fallit än. En supporter tycker att truppen kanske är ligans bästa men ogillar tränarens försiktiga taktik och en del av laguttagningarna. Samtidigt påpekar han att Maresca är ny och har en enorm företrädare att leva upp till.",
+         "t": "Värdarna är kluvna om målvakten till Newcastle. Joe Olivier lutar åt att Donnarumma bör petas, men räds att göra det just före St. James' Park, där City kan bli pressat och behöva sin bästa skottstoppare.",
          "s": "o",
          "podd": [
-          "Vital City Chat"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Peta Gianluigi Donnarumma och släpp in Gerónimo Rulli, uppmanar City Xtras skribent efter målvaktens nya tabb mot Hull. Kvaliteten mellan stolparna ifrågasätts inte, men självförtroendet sägs ha sviktat länge.",
-      "Enzo Maresca har inte heller vunnit alla supportrar. En av dem anser att truppen kanske är ligans bästa, men att alla mittbackar och defensiva mittfältare gör uppbyggnadsspelet ”väldigt trögt”.",
-      "Desto gladare är tränaren åt Rayan Cherki. I november ströks han ur truppen för hur han tränade, nu får han beröm även för jobbet utan boll."
+      "Citys spelare verkar ha börjat undvika att passa hem till Gianluigi Donnarumma. Det tyckte sig podden The City Ramble se redan tidigt mot Hull, före målvaktens grova misstag.",
+      "Värdarna är oense om vad som bör göras. Den ene vill ge honom ”lite tid utanför strålkastarljuset”, den andre räds att peta lagets bästa skottstoppare just före St James' Park. Fjolårets räddningar dolde bristerna med fötterna, men i år räddar han sämre.",
+      "Dessutom oroar mittfältet med både Rayan Cherki och Enzo Fernández, som fungerar hemma men kan blottas på bortaplan."
      ],
      "citat": {
-      "sagt": "Ju mindre som sägs om Donnarummas hjärnsläpp och våra startande yttrars inläggsförmåga, desto bättre.",
+      "sagt": "Jag är inte nöjd med hans negativa, defensiva taktik, och inte heller med en del av hans laguttagningar.",
       "vem": "johnkelv",
       "podd": "Vital City Chat",
       "typ": "forum",
@@ -415,11 +426,10 @@
      },
      "namn": [
       "Gianluigi Donnarumma",
-      "Gerónimo Rulli",
-      "Enzo Maresca",
-      "Rayan Cherki"
+      "Rayan Cherki",
+      "Enzo Fernández"
      ],
-     "paSpel": "Donnarummas ställning som förstemålvakt, om Maresca inte redan har bytt."
+     "paSpel": "Donnarummas plats i målet, om han alls får behålla den till annandagen."
     }
    ]
   },
@@ -432,10 +442,10 @@
     "Liverpool"
    ],
    "avspark": "2026-12-26T17:30:00.000Z",
-   "skriven": "2026-12-21T17:32:38.181Z",
-   "rubrik": "Elva spelare söker ett lag före resan till Hull",
+   "skriven": "2026-12-21T17:44:57.606Z",
+   "rubrik": "Elva spelare men inget lag, suckar Liverpools egna",
    "ingress": null,
-   "summering": "Hull har fått en oväntad ersättare i anfallet och tror på sitt sätt att spela. Liverpools supportrar gläds åt segrarna men inte åt spelet, och tålamodet med Isak håller på att ta slut.",
+   "summering": "Hull har hittat en oväntad ersättare längst fram men oroar sig för farten på högerkanten. Liverpools supportrar njuter av Nyoni, grälar om Isak och väntar på att spelet ska flyta.",
    "delar": [
     {
      "lag": "Hull City",
@@ -559,8 +569,8 @@
       }
      ],
      "text": [
-      "Ilyas Ansah såg ”helt borta” ut, tyckte en supporter på forumet NOT606 tills i lördags. Mot Manchester City vann han frisparkar, tog ner bollen och höll undan försvarare, precis det som Oliver McBurnie brukar bidra med. Nu hoppas samma forum att den skadade McBurnie inte får tillbaka tröjan per automatik.",
-      "Mer huvudbry vållar det låga försvarsspelet mot City. En supporter tror att det delvis var taktik, men saknade en plan för pressen och såg bollar slarvas bort i onödan. Självförtroendet består ändå: vackert är det inte alltid, men laget vet hur det ska utnyttja sina styrkor."
+      "Ilyas Ansah var nästan avskriven, men mot Manchester City vann han frisparkar, höll undan försvarare och gjorde allt det som Oliver McBurnie brukar göra. På forumet NOT606 hoppas en supporter nu att den skadade McBurnie inte ”får tröjan direkt i handen” när han är tillbaka.",
+      "Mer oro väcker högerkanten. Lewie Coyle klarade sig så länge Sorba Thomas hjälpte till på insidan, men på utsidan blev han frånsprungen, och det var mest dåliga inlägg som räddade Hull. Att laget låg så ovanligt lågt tror en supporter delvis var taktik, men någon plan för pressen syntes inte till."
      ],
      "citat": {
       "sagt": "Vi kanske inte spelar den vackraste fotbollen och ser hårt pressade ut ibland, men vi vet verkligen hur vi ska utnyttja våra styrkor.",
@@ -571,13 +581,22 @@
      },
      "namn": [
       "Ilyas Ansah",
-      "Oliver McBurnie"
+      "Oliver McBurnie",
+      "Lewie Coyle",
+      "Sorba Thomas"
      ],
-     "paSpel": "Även Leedsmatchen: Lucas Gourna-Douath är ett gult kort från avstängning."
+     "paSpel": "Ansahs chans att göra anfallsplatsen till sin, och varningar som kan kosta Leedsmatchen."
     },
     {
      "lag": "Liverpool",
      "kallor": [
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "Cody's Christmas Double Boosts Reds | The Anfield Wrap",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Liverpool v Spurs · The SIR Kenny Dalglish Public House · Premier League, Cups & Euro Watch",
@@ -657,17 +676,6 @@
           "2026-12-20"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Ronald Araujo är avstängd mot Hull. Han fick sin femte varning för säsongen i Premier League mot Tottenham, så Liverpool tvingas till minst ett byte i laget.",
-         "s": "b",
-         "podd": [
-          "Liverpool Echo"
-         ],
-         "datum": [
-          "2026-12-19"
-         ],
-         "typ": "lokal"
         }
        ]
       },
@@ -691,29 +699,29 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Liverpool saknar en spelare som kan bära upp bollen och behålla den när laget är pressat, och har gjort det sedan Mané och Díaz försvann. Därför kommer laget inte ut när motståndaren trycker på. Ngumoha är närmast, men ännu inte fysiskt stark nog.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Frimpong är avskriven av de flesta fansen, men är lagets klart bästa ytterback framåt. Kerkez beskrivs som en riktigt bra försvarare men medioker på sista tredjedelen, och chanserna de två senaste matcherna kom när Frimpong var inne.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Trots segrarna ser Liverpool ut som elva enskilda spelare snarare än ett lag. Passningarna går inte på automatik, utan spelarna måste först titta efter var medspelarna finns.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-19"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Laget har lata perioder, framför allt direkt efter avspark i båda halvlekarna, och mittfältet blir för lätt överspelat. Segern mot Spurs duger för stunden, men inte mer.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-19"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Trey Nyoni imponerar igen på mittfältet. En supporter tror att Spurs lät Maddison eller Solanke ställa sig intill honom efter paus för att få stopp på honom.",
          "s": "o",
          "podd": [
           "NOT606"
@@ -724,22 +732,42 @@
          "typ": "forum"
         }
        ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Hull borta väntas bli tufft, mot ett lag som sätter en ära i att släppa till lite. En av värdarna ser det som matchen där Isak ska visa sitt värde: han får kanske bara en chans och måste ta den.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        }
+       ]
       }
      ],
      "text": [
-      "Liverpool vinner, men supportrarna ser ”elva spelare” snarare än ett lag. Passningarna går inte på automatik, och direkt efter avspark i båda halvlekarna blir laget lojt.",
-      "Hårdast åt går de Alexander Isak, som flera vill bänka efter en osynlig månad. En av dem vill hellre se Víctor Muñoz från start.",
-      "Ljusglimten är Trey Nyoni, 19. Skribenten Mo Stewart ser Dominik Szoboszlais flytt till högerback som ett erkännande: Nyoni och Alexis Mac Allister är bästa mittfältsparet mot bra lag. Szoboszlai kan bli kvar i backlinjen även i Hull."
+      "Liverpool vinner, men de egna supportrarna ser ”mer som elva spelare än ett lag”. Passningarna sitter inte i ryggmärgen, klagar en av dem på forumet: spelarna måste först titta efter var medspelarna finns.",
+      "Alexander Isak delar lägret. Flera på forumet vill peta honom, medan en röst i podden The Anfield Wrap tycker att han får för lite hjälp. En annan i podden ser Hull borta som matchen där han måste ta sin kanske enda chans.",
+      "Trey Nyoni, 19, är däremot alla överens om, och bredvid honom har Alexis Mac Allister passat bäst."
      ],
+     "citat": {
+      "sagt": "Sedan gjorde vi det vi har gjort för ofta den här säsongen, vi andades ut för tidigt, innan vi som tur var rättade till det.",
+      "vem": "Rob Gutmann",
+      "podd": "The Anfield Wrap",
+      "typ": "podd",
+      "datum": "2026-12-21"
+     },
      "namn": [
       "Alexander Isak",
-      "Víctor Muñoz",
       "Trey Nyoni",
-      "Mo Stewart",
-      "Dominik Szoboszlai",
       "Alexis Mac Allister"
      ],
-     "paSpel": "Ett titelhopp som en del supportrar redan har skjutit upp till nästa säsong."
+     "paSpel": "Isaks anseende, hos supportrar som börjar tröttna på att vänta."
     }
    ]
   },
@@ -752,14 +780,21 @@
     "Sunderland"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-21T17:32:47.614Z",
-   "rubrik": "Moyes vill ha en anfallare som står upp",
+   "skriven": "2026-12-21T17:52:21.542Z",
+   "rubrik": "Everton förlorar och supportrarna rycker på axlarna",
    "ingress": null,
-   "summering": "Everton har en tränare under press och ett mittfält som släpper igenom för mycket. Sunderland kommer med slitna slitare, en försiktig matchplan som retar de egna och en läktare som ändå har tålamod.",
+   "summering": "Hos Everton har tålamodet med Moyes övergått i likgiltighet, och mittfältet står vidöppet. Sunderlands supportrar tror på både tränaren och moralen, men saknar någon där framme som kan hålla fast bollen.",
    "delar": [
     {
      "lag": "Everton",
      "kallor": [
+      {
+       "podd": "The Toffee TV Everton Podcast",
+       "avsnitt": "Toffees Suffer Frustrating Defeat Against Nottingham Forest | Everton Daily LIVE",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-toffee-tv-everton-podcast/id1476626321?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "ToffeeWeb",
        "avsnitt": "Moyes confirms Everton want to sign a striker in January and explains Barry criticism - ToffeeWeb",
@@ -818,56 +853,62 @@
        ]
       },
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Harrison Armstrong och Hayden Hackney väntas bilda nytt mittfält. Armstrong gjorde sitt första mål för klubbens a-lag senast, medan Hackney får hård kritik för att sakna defensiv blick och fart när han spelar djupt.",
-         "s": "o",
-         "podd": [
-          "ToffeeWeb"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Mittbacken James Tarkowski är ur form och var inblandad i båda baklängesmålen senast. Han är för långsam för att försvara stora ytor, och skribenten vill se Everton backa hem i ett lågt försvar.",
+         "t": "Det stora hålet finns på mittfältet, enligt värdarna. Avstånden är så stora att en enda passning slår ut hela lagdelen, och spelarna pratar inte ihop sig om vem som går och vem som stannar.",
          "s": "o",
          "podd": [
-          "ToffeeWeb"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Mittfältet skyddar inte backlinjen, vilka två Moyes än väljer, och Christian Nørgaard är saknad. Forest hade 34 bollkontakter i Evertons straffområde före paus, flest av alla lag i en första halvlek i Premier League i år.",
-         "s": "h",
+         "t": "Thierno Barry har gjort 13 mål men får ta skulden för missarna. Värdarna menar att Moyes gömmer sig bakom honom: alla vet att Barry bränner chanser, frågan är vad de andra bidrar med.",
+         "s": "o",
          "podd": [
-          "The Everton View"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Everton hamnar nästan alltid i underläge: i 11 av 16 ligamatcher, och i åtta av de tio senaste. Bara mot Coventry har laget lyckats vända till seger.",
-         "s": "h",
+         "t": "Snart halva säsongen har gått och supportrarna ser fortfarande ingen spelidé. Truppen är liten och borde vara lätt att trimma ihop, men när en spelare ersätter en annan gör han inte samma jobb.",
+         "s": "o",
          "podd": [
-          "The Everton View"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "James Tarkowski får kritik för båda målen mot Forrest, men en av värdarna pekar på Jarrad Branthwaite vid det andra. Han lämnade sin markering och gick därifrån, ett tecken på att spelarna inte jobbar tillräckligt hårt.",
+         "s": "h",
+         "podd": [
+          "The Toffee TV Everton Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "De korta insparkarna bäddar för press mot det egna målet. Mittbackarna spelar så långsamt till Jordan Pickford att han ändå tvingas slå långt, och då står laget kvar djupt när bollen kommer tillbaka.",
+         "s": "h",
+         "podd": [
+          "The Toffee TV Everton Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -875,54 +916,47 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Moyes skällde ut anfallaren Thierno Barry från sidlinjen senast och upprepade kritiken efteråt. Barry är lagets enda renodlade anfallare, har gjort 13 mål på 20 matcher och ska få konkurrens i januari.",
-         "s": "b",
+         "t": "Förlusterna har slutat göra ont. En av värdarna säger att oron var verklig när arenan skulle byggas och klubben behövde nya ägare, men nu rycker han på axlarna och räknar med stryk mot alla bättre lag.",
+         "s": "o",
          "podd": [
-          "ToffeeWeb"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "media"
-        },
-        {
-         "t": "Tränaren David Moyes är allt mer pressad. Han har bara fyra segrar på 23 matcher sedan april, färre poäng än Sean Dyche tog på sina sista 23 ligamatcher innan han fick lämna.",
-         "s": "h",
-         "podd": [
-          "The Everton View"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "David Moyes skällde ut sin ende renodlade anfallare från sidlinjen senast och fortsatte efter slutsignalen. Thierno Barry gör mål, men tränaren vill se honom ”sluta ramla” och ska skaffa honom konkurrens i januari.",
-      "Själv sitter Moyes allt lösare. The Everton View påminner om att han på sina senaste 23 ligamatcher har tagit färre poäng än Sean Dyche gjorde före sin sorti.",
-      "Det som oroar mest är hålet framför backlinjen, där ingen renodlad defensiv mittfältare städar. På ToffeeWeb får Hayden Hackney hård kritik för sitt försvarsspel, och skribenten vill att laget backar hem eftersom James Tarkowski inte hinner med på stora ytor."
+      "Förlusterna har slutat göra ont på Evertons läktare. ”Jag bara sitter där och tänker: jaha”, säger en av värdarna i The Toffee TV, som var betydligt oroligare när klubben behövde nya ägare.",
+      "Mest suckar podden över mittfältet, där avstånden är så stora att en enda passning slår ut hela lagdelen. Ingen tycks veta vem som ska gå och vem som ska stanna.",
+      "David Moyes skällde senast ut Thierno Barry inför öppen ridå. Värdarna tycker att tränaren gömmer sig bakom sin anfallare: att Barry bränner chanser vet alla, men vad bidrar de andra med? Själv ser Moyes trött och rådlös ut, tycker de."
      ],
      "citat": {
-      "sagt": "En poäng räcker inte och en förlust är otänkbar. Vinner inte Everton är det en katastrof.",
-      "vem": "Patric Ridge",
-      "podd": "ToffeeWeb",
-      "typ": "media",
+      "sagt": "Snart har halva säsongen gått och jag har ingen aning om hur vi spelar.",
+      "vem": null,
+      "podd": "The Toffee TV Everton Podcast",
+      "typ": "podd",
       "datum": "2026-12-21"
      },
      "namn": [
       "David Moyes",
-      "Thierno Barry",
-      "Sean Dyche",
-      "Hayden Hackney",
-      "James Tarkowski"
+      "Thierno Barry"
      ],
-     "paSpel": "Arbetsro för en pressad tränare; allt utom seger kallas katastrof på ToffeeWeb."
+     "paSpel": "En pressad tränares trovärdighet, i matchen som supportrarna fruktar mest att slarva bort."
     },
     {
      "lag": "Sunderland",
      "kallor": [
+      {
+       "podd": "Wise Men Say",
+       "avsnitt": "MONDAY SHOW | These Lads Have Heart",
+       "datum": "2026-12-21",
+       "adress": "https://shows.acast.com/wisemensay/episodes/monday-show-these-lads-have-heart",
+       "typ": "podd"
+      },
       {
        "podd": "Ready To Go",
        "avsnitt": "Everton tickets · Everton (A) and Manchester United (A) - Next Two Games · Taff and Connor",
@@ -977,6 +1011,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Att Sunderland backar hem och slår långt beror på truppen, menar värdarna: ingen där framme kan hålla fast bollen och mittfältet räcker inte till. När laget i stället vågar passa ser det bra ut.",
+         "s": "o",
+         "podd": [
+          "Wise Men Say"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Tränarens system passar sega slitare som Hume och Angulo men inte de snabba, mindre yttrarna. De behöver ytor, och de ytorna kommer först när någon hotar med löpningar bakom backlinjen.",
          "s": "o",
          "podd": [
@@ -997,28 +1042,6 @@
           "2026-12-21"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Trai Hume har varit en av de bästa på sistone, men nu ser han slutkörd ut. En supporter vill vila honom ett par matcher om skadade spelare hinner tillbaka till Everton.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Luke O'Nien, som många räknade bort efter utvisningen i Premier League-debuten, beskrivs nu som given i laget. Flera lyfter hans jämna insatser, även om andra ser beroendet av honom som ett tecken på bristande bredd.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -1026,48 +1049,56 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Med så många borta är varje poäng på bortaplan en bedrift, men det förstår inte alla på läktaren, menar en supporter. Han tror att en del skulle klaga på spelet även efter två segrar.",
+         "t": "Sommarens värvningar får hård kritik: hela budgeten gick till tre spelare som inte är redo, medan den anfallare som behövdes aldrig kom. Skadorna duger inte som ursäkt när nyförvärven ändå inte tar plats i laget.",
          "s": "o",
          "podd": [
-          "Ready To Go"
+          "Wise Men Say"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Trots skadekrisen finns supportrar som är lugnare än förra säsongen. Nu finns det förklaringar till resultaten, och nästan alla i truppen upplevs ge allt med ryggen mot väggen.",
+         "t": "Tränaren Régis Le Bris har värdarnas fulla stöd. De tycker att han har lämnats i sticket med en skadedrabbad trupp och att det vore djupt orättvist om hans jobb hamnade i fara. Nu måste klubben hjälpa honom i januari.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Wise Men Say"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Inför Everton vill en av värdarna se trebackslinje och en smal anfallstrio utan riktig nia. Mittfältaren Habib Diarra skulle gå längst fram, eftersom Sunderland saknar anfallare att lita på innan januarifönstret öppnar.",
+         "s": "o",
+         "podd": [
+          "Wise Men Say"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Sunderland börjar anfalla först när något måste räddas, och det mönstret har supportrarna på Ready To Go tröttnat på. Där menar man också att Regis Le Bris system gynnar envisa slitare som Trai Hume, medan de små, snabba yttrarna aldrig får några ytor.",
-      "Luke O'Nien räknades ut efter utvisningen i Premier League-debuten. Nu är han ”det första namnet på laguppställningen”. Hume har varit lika viktig men ser slutkörd ut, och en supporter vill ge honom vila.",
-      "Ändå finns de som är lugnare än förra säsongen: skadorna förklarar mycket, och spelarna upplevs ge allt."
+      "Läktaren ropar efter långbollar till en anfallare som inte finns. ”Vad tror de ska hända?” undrar en av värdarna i Wise Men Say, som ser ett bra Sunderland först när laget vågar passa.",
+      "Régis Le Bris har ändå poddens fulla stöd. Värdarna tycker att han har lämnats i sticket med en för tunn trupp, och att klubben är skyldig honom hjälp i januari.",
+      "Kämpaglöden ifrågasätter de inte: tidigare Sunderlandlag hade vikt ner sig i underläge, men inte det här. På forumet NOT606 får Luke O'Nien symbolisera saken. Han räknades bort efter utvisningen i Premier League-debuten och är nu given."
      ],
-     "citat": {
-      "sagt": "Åk dit och gör ett riktigt proffsigt jobb, inget trams, bara håll tätt, frustrera dem och sno ett mål eller två i andra halvlek.",
-      "vem": "Nedved",
-      "podd": "Ready To Go",
-      "typ": "forum",
-      "datum": "2026-12-21"
-     },
      "namn": [
-      "Regis Le Bris",
-      "Trai Hume",
+      "Régis Le Bris",
       "Luke O'Nien"
      ],
-     "paSpel": "En poäng på bortaplan räknas som en bedrift i väntan på januaris värvningar."
+     "paSpel": "Att hanka sig fram till januari, då supportrarna kräver att sommarens värvningsmissar rättas till."
     }
    ]
   },
