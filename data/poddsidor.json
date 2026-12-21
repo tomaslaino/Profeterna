@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-21T17:52:21.542Z",
+ "uppdaterad": "2026-12-21T18:07:32.835Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1111,14 +1111,21 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-21T17:32:56.680Z",
-   "rubrik": "För sent att sparka, för fint för fula mål",
+   "skriven": "2026-12-21T18:00:57.611Z",
+   "rubrik": "Hammersmith End sjunger ironiskt om sidledspassningarna",
    "ingress": null,
-   "summering": "Fulhams supportrar är splittrade om tränaren men eniga om att avsluten sviker. Brighton kommer med gott självförtroende, en surmulen målskytt på bänken och dåliga minnen av arenan.",
+   "summering": "Fulhams supportrar är oense om tränaren men eniga om att anfallsspelet har tynat bort. Brighton har lyxproblem: en sur målskytt på bänken och en back som supportrarna fruktar är för bra för klubben.",
    "delar": [
     {
      "lag": "Fulham",
      "kallor": [
+      {
+       "podd": "Fulhamish",
+       "avsnitt": "Arba'lonely This Christmas?",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Friends of Fulham",
        "avsnitt": "Brighton absentees · Nothing's a given in football · Arbeloa out.",
@@ -1183,32 +1190,54 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Fulham jagar det perfekta målet, menar en supporter. Laget vägrar slå in bollen i boxen, gör därför aldrig några fula mål och sätter aldrig motståndarna under den press som Brentford gör.",
+         "t": "Arbeloas omläggning som tätade försvaret har gett honom mer beröm än den förtjänar. Samma ändring har enligt en av värdarna tagit död på Fulhams eget anfallshot.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Spelet är riktigt bra ända fram till avslutet, tycker en supporter som lägger skulden på truppen och inte på Arbeloa. Inte ens Silva hade fått vinster med den, och en riktig anfallare i januari kan rädda kontraktet.",
+         "t": "Fulham kan börja matcher bra, men mönstret går igen under säsongen: när motståndarna justerar sitt spel hittar Arbeloa inget svar i tid. Mot Leeds såg det bra ut i ungefär en halvtimme.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Högerkanten har varit ett hål sedan Oscar Bobb skadades, och Arbeloa byter spelare där i stället för att låta någon växa in i rollen. Därför kommer nästan allt anfallsspel via Iwobi till vänster.",
+         "s": "o",
+         "podd": [
+          "Fulhamish"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Tålamodet med det försiktiga passningsspelet har tagit slut även på hemmaplan. Mot Brentford sjöng stora delar av Hammersmith End ironiskt om spelet i sidled och bakåt, och buade när bollen gick hem till Leno.",
+         "s": "h",
+         "podd": [
+          "Fulhamish"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Tåget har gått för ett tränarbyte, anser flera supportrar, också sådana som ville sparka Arbeloa för flera veckor sedan. En ny tränare skulle behöva halva januari bara för att lära känna truppen, och då är fönstret snart stängt.",
          "s": "o",
@@ -1221,37 +1250,15 @@
          "typ": "forum"
         },
         {
-         "t": "Laget saknar karaktär och ledare för en bottenstrid, menar en supporter. Tar man bort Bassey är det svårt att se vem som ska kliva fram, och de flesta bottenkonkurrenterna har möjligen mer av den varan.",
+         "t": "Värdarna är oense om tränaren. En anser att Brighton måste bli Arbeloas sista chans, en annan att ett byte är meningslöst när så många spelare saknas och att tålamodet bör räcka längre.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Av nyförvärven är det bara Affengruber som håller Premier League-klass, tycker en supporter. Trion från Real Madrid kan lossna, men frågan är om de har psyket för en bottenstrid de aldrig har behövt uppleva.",
-         "s": "o",
-         "podd": [
-          "Friends of Fulham"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter går emot domedagsstämningen: varför skulle Palace och Sunderland plötsligt börja spela bra, när Fulhams placering anses rättvis? Han menar att Fulham inte vinner ens när de är det bättre laget, men att konkurrenterna inte har bättre spelare.",
-         "s": "o",
-         "podd": [
-          "Friends of Fulham"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -1259,41 +1266,47 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Fulham brukar ha bra resultat mot Brighton, men den här gången vågar supportern inte luta sig mot det. Formen, särskilt hemma, skadorna och avstängningarna gör att matchen ser ut som en formalitet för motståndarna.",
+         "t": "Trots krisen finns en motbild till pessimismen: Brighton ses som ett lag som brukar ha svårt för Fulham, på samma sätt som Fulham har svårt för Crystal Palace. I övrigt räknar värdarna mest med förlust.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Till och med supportrar som ville sparka Álvaro Arbeloa för flera veckor sedan tycker nu att det är för sent. En ny tränare skulle behöva halva januari bara för att lära känna truppen, resonerar de på forumet Friends of Fulham.",
-      "Där beskrivs också ett lag som spelar bra ”ända tills vi ska försöka få bollen i nät”. Fulham jagar det perfekta målet, vägrar slå in bollen i boxen och gör därför aldrig några fula mål.",
-      "Sajten Hammyend pekar ut Kevin och Emile Smith Rowe som ruttna ägg som har slutat anstränga sig. Andra tvivlar på att trion från Real Madrid har psyket för en bottenstrid."
+      "”I sidled och bakåt, vart vi än går”, sjöng stora delar av Hammersmith End mot Brentford, och varje passning hem till Bernd Leno möttes av burop. I podden Fulhamish menar man att Arbeloas omläggning tätade försvaret men samtidigt dödade det egna anfallshotet.",
+      "Där vill en av värdarna göra Brighton till tränarens sista chans. På forumet Friends of Fulham tycker flera som tidigare ville sparka honom att tåget har gått: en efterträdare skulle behöva halva januari bara för att lära känna truppen.",
+      "Trösten är att Brighton brukar ha svårt för Fulham, men alla vågar inte lita på det längre."
      ],
      "citat": {
-      "sagt": "De tre amigos kan mycket väl komma i gång, men Real Madrid riskerade aldrig att hamna i en bottenstrid.",
-      "vem": "FFC007",
-      "podd": "Friends of Fulham",
-      "typ": "forum",
+      "sagt": "Att byta tränare just nu ger oss inte tillbaka alla de spelare vi saknar.",
+      "vem": null,
+      "podd": "Fulhamish",
+      "typ": "podd",
       "datum": "2026-12-21"
      },
      "namn": [
-      "Álvaro Arbeloa",
-      "Kevin",
-      "Emile Smith Rowe"
+      "Bernd Leno",
+      "Arbeloa"
      ],
-     "paSpel": "Arbeloas kontrakt, och läktarens tålamod fram till att januarifönstret öppnar."
+     "paSpel": "Arbeloas sista chans, om de otåligaste supportrarna fick bestämma."
     },
     {
      "lag": "Brighton & Hove Albion",
      "kallor": [
+      {
+       "podd": "Seagulls Social",
+       "avsnitt": "All Systems Go-Mez As O'Neil Sacked + Panathinaikos Trip | Brighton 4-0 Ipswich | MATCH REACTION",
+       "datum": "2026-12-21",
+       "adress": "https://shows.acast.com/seagulls-social/episodes/all-systems-go-mez-as-oneil-sacked-panathinaikos-trip",
+       "typ": "podd"
+      },
       {
        "podd": "North Stand Chat",
        "avsnitt": "Fulham FA Cup · \"The sooner we see Brentford, Brighton and Bournemouth exit the Premier League the better\" · The Infinite Jukebox",
@@ -1318,61 +1331,62 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Lewis Dunk har en höftskada och matchen mot Ipswich var den sjunde i rad han missade. Mittbacken Pascal Struijk var tveksam inför den matchen men kunde spela.",
-         "s": "b",
-         "podd": [
-          "We Are Brighton"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Mats Wieffer var tveksam inför Ipswichmatchen. Kaoru Mitoma, Evan Ferguson, Malick Yalcouyé och Stefanos Tzimas är alla långtidsskadade.",
-         "s": "b",
-         "podd": [
-          "We Are Brighton"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Diego Gómez och Maxim De Cuyper har spelat sig till platser som inte går att röra. Mot Ipswich gjorde Gómez två mål och De Cuyper två målgivande passningar.",
-         "s": "o",
-         "podd": [
-          "We Are Brighton"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "När Brighton tar ledningen håller den. Före Ipswichmatchen hade laget vunnit 15 raka ligamatcher där det tagit ledningen, och mot Ipswich blev det ännu en.",
-         "s": "b",
+         "t": "Supportrarna tror att de snabba kontringarna bygger på att Diego Gómez och Maxim De Cuyper spelar på sina naturliga kanter. De slipper vika inåt och kan slå in bollen direkt, något Yankuba Minteh inte kan på högerkanten.",
+         "s": "o",
          "podd": [
-          "We Are Brighton"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Maxim De Cuyper och Diego Gómez kan vara på väg att falla tillbaka, eftersom båda överpresterar på ovana positioner. De Cuyper anses redan klart sämre än i början av säsongen, och supportrarna vill att tränaren väljer kantspelare efter motståndare.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Bart Verbruggen hyllas för säsongen, men supportrarna räknar inte med att misstagen är borta. Han gav bort bollen både mot Panathinaikos och Ipswich utan att det straffade sig, och förra säsongen var han en av ligans mest felbenägna.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Bakom de många hållna nollorna ser supportrarna framför allt Luka Vuskovic. Utan honom framför sig hade Bart Verbruggen inte hållit tätt lika ofta, menar en av värdarna.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Trots målskörden retar sig supportrarna på att laget passar en gång för mycket i stället för att skjuta. Pascal Gross mål mot Ipswich, där han sköt utan extra touch, lyfts fram som förebilden.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1380,77 +1394,60 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Att somliga vill se Brighton, Brentford och Bournemouth åka ur bottnar i rädsla, menar en supporter: mindre men smartare och välskötta klubbar kan stänga ute de större och klumpigare från Premier League.",
-         "s": "o",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Yankuba Minteh ser ut att vara missnöjd med sin roll. Han har inte startat en enda match den här säsongen trots att han varit tillbaka från skada i nästan två månader, och han firade knappt sitt mål mot Ipswich.",
+         "t": "Yankuba Minteh ville knappt fira sitt mål mot Ipswich, och lagkamraterna fick lyfta upp honom. Värdarna läser det som ilska över att vara petad för Diego Gómez, men tycker inte att han har uträttat mycket som inhoppare.",
          "s": "h",
          "podd": [
-          "We Are Brighton"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Brighton är på väg att bli Premier League-erans 20:e bästa klubb, enligt en supporters egen poängräkning på ligaplaceringar. De fyra närmast före, Bolton, Stoke, West Bromwich och Wolves, spelar inte i ligan i år.",
+         "t": "Ferdi Kadioglu var rasande när han byttes ut i slutet mot Ipswich och var kylig mot tränaren vid bänken. Supportrarna är osäkra på om det är ett orostecken eller bara visar hur gärna alla vill spela.",
          "s": "h",
          "podd": [
-          "North Stand Chat"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+         "typ": "podd"
+        },
         {
-         "t": "Fulhams hemmaplan är ett spöke för Brighton. Skribenten kallar det en förbannelse och hoppas att laget bryter den nu, när det har lärt sig att slå bottenlagen.",
+         "t": "Mitt i framgången finns en sorg: supportrarna tror att 19-årige Luka Vuskovic är för bra för att bli kvar nästa säsong. En Champions League-plats ses som bästa chansen att behålla honom ett år till.",
          "s": "o",
          "podd": [
-          "We Are Brighton"
+          "Seagulls Social"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Yankuba Minteh gjorde mål mot Ipswich men firade det knappt. Han är ”uppenbart missnöjd”, skriver sajten We Are Brighton: han har varit tillbaka från sin skada i nästan två månader men ännu inte fått starta en match. Att Diego Gómez och Maxim De Cuyper har spelat sig till orubbliga platser gör inte saken bättre.",
-      "Bakåt var Bart Verbruggen skakig trots nollan och skänkte bort bollen efter en bakåtpassning, men Pascal Struijk räddade honom.",
-      "Craven Cottage kallas rent av en förbannelse. Nu när laget har lärt sig slå bottenlagen hoppas skribenten att även den ska brytas."
+      "Yankuba Minteh gjorde mål mot Ipswich och såg närmast irriterad ut över det; lagkamraterna fick lyfta upp honom. Sajten We Are Brighton ser en spelare som är missnöjd med att aldrig få starta.",
+      "Podden Seagulls Social förstår ändå varför Diego Gómez går före. Han och Maxim De Cuyper har bollen på rätt fot direkt, och därför blir kontringarna så ”snabba och dödliga”. Samtidigt anas en svacka, främst hos De Cuyper.",
+      "Mitt i framgången sörjer man redan Luka Vuskovic. Mittbacken är 19 år och anses för bra för att bli kvar, om inte en plats i Champions League lockar."
      ],
      "citat": {
-      "sagt": "Brighton hade vunnit sina 15 senaste Premier League-matcher där de tagit ledningen.",
-      "vem": "Scott McCarthy",
-      "podd": "We Are Brighton",
-      "typ": "media",
+      "sagt": "Jag tänkte bara att han omöjligt är kvar här nästa säsong, för så bra är han, och det var förstås en sorglig tanke.",
+      "vem": null,
+      "podd": "Seagulls Social",
+      "typ": "podd",
       "datum": "2026-12-21"
      },
      "namn": [
       "Yankuba Minteh",
       "Diego Gómez",
       "Maxim De Cuyper",
-      "Bart Verbruggen",
-      "Pascal Struijk"
+      "Luka Vuskovic"
      ],
-     "paSpel": "Chansen att äntligen bryta förbannelsen på Craven Cottage."
+     "paSpel": "Chansen att äntligen bryta det som supportrarna kallar förbannelsen på Craven Cottage."
     }
    ]
   },
@@ -1463,14 +1460,21 @@
     "AFC Bournemouth"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-21T17:33:05.249Z",
-   "rubrik": null,
+   "skriven": "2026-12-21T18:07:32.835Z",
+   "rubrik": "Spurs väntar på en målskytt, Bournemouth backar hem",
    "ingress": null,
-   "summering": null,
+   "summering": "Tottenhams supportrar gillar spelet men har tappat tron på anfallarna. I Bournemouth gäller tvivlet tränarens byten, en vilsen högersida och hur mycket kraft som finns kvar i benen.",
    "delar": [
     {
      "lag": "Tottenham Hotspur",
      "kallor": [
+      {
+       "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
+       "avsnitt": "S16E41 - A Striker Away?",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-fighting-c-k-tottenham-hotspur-podcast/id575912069?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Glory-Glory",
        "avsnitt": "***OMT - Tottenham v LiVARpool - Sat 19th Dec, 5.30pm GMT, at theirs*** · Newbie Guide / Dedicated Site Apps / OMTs / Blogs - See first post · *** OMT SPURS VS HULL CITY ***",
@@ -1490,6 +1494,39 @@
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Trots förlusten på Anfield såg supportrarna något de har saknat länge: laget spelade sig ur press hela vägen från målvakten och vände det direkt till anfall. Tidigare tappade Spurs bollen i de lägena.",
+         "s": "o",
+         "podd": [
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Spurs är ett helt annat lag med Van Hecke på planen, säger värdarna, som aldrig mer vill se Tosin och Van de Ven som mittbackspar. När Tosin tog sig för baksidan av låret kändes det inte som någon katastrof.",
+         "s": "o",
+         "podd": [
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kudus och Tel missar gång på gång löpningarna från Maddison och Tonali mellan mittback och ytterback. Värdarna ser det som bristande samspel i ett lag som har spelat lite ihop, och tror att det går att träna bort.",
+         "s": "o",
+         "podd": [
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "De Zerbis idé är att locka motståndarna till press och sedan kontra. Lag som inte nappar får Tottenham framför sig, och mot dem som pressar är laget inte bra nog att spela sig ur.",
          "s": "o",
@@ -1524,76 +1561,60 @@
          "typ": "forum"
         },
         {
-         "t": "Bristen på mål smittar av sig på resten av laget. Mittfältarna slår till slut fram den rätta passningen men tror inte att den blir mål, och Tottenham uppges ha 57 matcher i rad utan att vända underläge till seger.",
+         "t": "Värdarna tycker att Spurs håller jämna steg med topplagen, men medger att laget ännu inte vet hur man spelar mot ett lågt försvar. De tror att det kommer med tiden.",
          "s": "o",
          "podd": [
-          "Glory-Glory"
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
+         "typ": "podd"
+        },
         {
-         "t": "Många tycker att laget är närmare toppen än poängen visar. Tottenham håller ofta tätt men har förlorat alla fem matcher där man släppt in minst två mål, eftersom de egna målen saknas.",
+         "t": "Många supportrar menar att Richarlison hade gjort målen som Solanke missar, men värdarna köper det inte. Ingen av dem är rätt anfallare för laget, och bytet hade bara gett andra problem.",
          "s": "o",
          "podd": [
-          "Spurs Community"
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter är glad att det är just anfallet som hackar, för det är De Zerbis specialitet. Under Ange Postecoglou var det försvaret som krisade, och då fanns ingen tro på att tränaren kunde lösa det.",
-         "s": "o",
-         "podd": [
-          "Spurs Community"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Alla köper inte tålamodet med De Zerbi. Kritiken är att han håller fast vid Solanke och samma anfallsupplägg fast det inte fungerar, och att Marmoush aldrig har fått en lika lång chans.",
-         "s": "o",
-         "podd": [
-          "Spurs Community"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Bakom de goda prestationerna finns en rädsla för att missarna ska sätta sig i huvudet. Om poängen fortsätter att utebli väntar fler misstag och ett läge nära nedflyttningsstrecket, och därför krävs en målskytt tidigt i januari.",
-         "s": "o",
-         "podd": [
-          "Spurs Community"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "De Zerbis idé är att locka motståndarna till press och sedan kontra. Lag som inte nappar får Tottenham framför sig, och mot dem som pressar är laget inte bra nog att spela sig ur. Det som ger Tottenham kontroll kan också vara det som hämmar anfallet. Laget är stelt och förutsägbart med bollen, men står just därför oftast rätt när den tappas. Måltorkan är inte bara anfallarnas fel. Enligt en supporters genomgång har Tottenhams yttrar gjort tio ligamål tillsammans på 18 månader, och två av dem gjordes av Brennan Johnson, som sedan dess har lämnat. Bristen på mål smittar av sig på resten av laget. Mittfältarna slår till slut fram den rätta passningen men tror inte att den blir mål, och Tottenham uppges ha 57 matcher i rad utan att vända underläge till seger.",
-      "Många tycker att laget är närmare toppen än poängen visar. Tottenham håller ofta tätt men har förlorat alla fem matcher där man släppt in minst två mål, eftersom de egna målen saknas. En supporter är glad att det är just anfallet som hackar, för det är De Zerbis specialitet. Under Ange Postecoglou var det försvaret som krisade, och då fanns ingen tro på att tränaren kunde lösa det. Alla köper inte tålamodet med De Zerbi. Kritiken är att han håller fast vid Solanke och samma anfallsupplägg fast det inte fungerar, och att Marmoush aldrig har fått en lika lång chans. Bakom de goda prestationerna finns en rädsla för att missarna ska sätta sig i huvudet. Om poängen fortsätter att utebli väntar fler misstag och ett läge nära nedflyttningsstrecket, och därför krävs en målskytt tidigt i januari."
-     ]
+      "På Anfield fick supportrarna äntligen se något de har saknat länge: Tottenham spelade sig ur pressen hela vägen från målvakten och vände den till anfall. I podden The Fighting Cock säger man att laget är ett helt annat med Van Hecke på planen.",
+      "Längst fram är tålamodet sämre. Varken Solanke eller Richarlison duger åt poddens värdar, som dömer ut båda som ”usla och oanvändbara för det här jobbet”. På forumet Spurs Community får De Zerbi kritik för att han håller fast vid Solanke, medan Marmoush aldrig har fått en lika lång chans. Och mot lag som försvarar sig lågt saknas fortfarande svaren, medger även optimisterna."
+     ],
+     "citat": {
+      "sagt": "Tosin och Van de Ven får aldrig någonsin spela ihop igen.",
+      "vem": null,
+      "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
+      "typ": "podd",
+      "datum": "2026-12-21"
+     },
+     "namn": [
+      "Van Hecke",
+      "Solanke",
+      "Richarlison",
+      "De Zerbi",
+      "Marmoush"
+     ],
+     "paSpel": "Tålamodet med De Zerbi, som behöver mål för att tysta tvivlarna."
     },
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
+       "avsnitt": "DOMINANCE WASTED, POINTS DROPPED - AFC Bournemouth 1-1 Coventry City - Toothless Cherries Punished!",
+       "datum": "2026-12-20",
+       "adress": "https://youtu.be/58NKnSZNj5o",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Bournemouth",
        "avsnitt": "FA cup 3rd round wishes… · AFC Bournemouth v Coventry City · Bournemouth’26/27 season so far - your thoughts?",
@@ -1604,73 +1625,78 @@
      ],
      "grupper": [
       {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Högerbacken Adam Smith haltade mot Coventry innan han byttes ut, och värden tror att han kan missa Tottenham.",
+         "s": "h",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Marco Rose har gett laget mer kontroll och mindre kaos än företrädaren Andoni, menar en supporter: bättre mot svagare lag, ännu sämre mot topplagen. Andra invänder att bollinnehavet faktiskt var högre under Andoni förra säsongen.",
+         "t": "Bournemouth backar hem och blir för lågt när laget leder, och bytena gör det värre. Mönstret kallas nu tränaren Marco Roses signum, och frågorna om hans jobb är tillbaka även om värden inte kräver att han får gå.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Många spelare ser slitna ut, och det förvånar inte supportrarna: laget spelar en energikrävande fotboll med en trupp som är så stor och bra som klubben har råd med just nu.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
           "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Sena baklängesmål ses som en gammal ovana som sitter i klubbens väggar. Blir laget av med den kan säsongen bli ännu bättre än den redan är, tror en supporter.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Tyler Adams brottas gärna med motståndare vid hörnor, både framåt och bakåt. En supporter tycker att han borde titta på bollen i stället och att han nu stjälper mer än han hjälper.",
+         "t": "Högersidan i försvaret läcker. Coventry sprang sig fria där gång på gång i slutet, och efter bytena såg varken James Hill eller Bafodé Diakité ut att veta vem som skulle spela högerback.",
          "s": "h",
          "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Att laget backade hem vid 1–0 mot Coventry retar supportrar mer än själva poängtappet. En av dem lägger skulden på både spelarna och Roses byten och taktik, och är orolig för poängskörden inför våren.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
           "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En vändning i andra halvlek med tio man hyllas som en monumental insats, men kan ha kostat mer kraft än någon räknat med. Det är en supporters förklaring till att laget nu ser trött och osammanhängande ut.",
+         "t": "Bafodé Diakité, som bytte av Smith till höger, har tappat stort sedan den fina starten på förra säsongen. Han saknar farten och ser mentalt borta ut.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Laget ser slutkört ut. Marcus Tavernier, Adrien Truffert, Justin Kluivert och Adam Smith pekas alla ut som slitna, och Rose får kritik för att han byter för sent.",
+         "s": "h",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Evanilson var den som höll i bollen och fick med sig de andra i anfallen, men byttes ut mot Rayan. Han viftade ilsket med armarna och gick raka vägen in i spelartunneln.",
+         "s": "h",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1678,34 +1704,42 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Europa League har börjat gå före ligan för en del. En supporter nöjer sig med mitten av tabellen och vill att bästa elvan sparas till Europaspelet när det drar i gång igen i januari.",
+         "t": "Tvivlet på Rose handlar om att han inte har visat att han kan vända en nedgång. Under sviten på elva matcher bar medvinden laget, men en tränare bedöms på vad han gör när det går emot.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Trots den svaga perioden finns tålamodet med Rose kvar. Efter januarifönstret väntas han veta bättre vilka han kan lita på, och en plats bland de tio bästa vore en mycket bra första säsong.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
           "2026-12-20"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Tron på laget har rasat. Under sviten på elva segrar hade värden inte satsat emot Bournemouth mot någon, men nu tvivlar han på att de skulle klara ens Accrington Stanley.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Marco Rose har gett laget mer kontroll och mindre kaos än företrädaren Andoni, menar en supporter: bättre mot svagare lag, ännu sämre mot topplagen. Andra invänder att bollinnehavet faktiskt var högre under Andoni förra säsongen. Många spelare ser slitna ut, och det förvånar inte supportrarna: laget spelar en energikrävande fotboll med en trupp som är så stor och bra som klubben har råd med just nu. Sena baklängesmål ses som en gammal ovana som sitter i klubbens väggar. Blir laget av med den kan säsongen bli ännu bättre än den redan är, tror en supporter. Tyler Adams brottas gärna med motståndare vid hörnor, både framåt och bakåt. En supporter tycker att han borde titta på bollen i stället och att han nu stjälper mer än han hjälper. Att laget backade hem vid 1–0 mot Coventry retar supportrar mer än själva poängtappet. En av dem lägger skulden på både spelarna och Roses byten och taktik, och är orolig för poängskörden inför våren. En vändning i andra halvlek med tio man hyllas som en monumental insats, men kan ha kostat mer kraft än någon räknat med. Det är en supporters förklaring till att laget nu ser trött och osammanhängande ut.",
-      "Europa League har börjat gå före ligan för en del. En supporter nöjer sig med mitten av tabellen och vill att bästa elvan sparas till Europaspelet när det drar i gång igen i januari. Trots den svaga perioden finns tålamodet med Rose kvar. Efter januarifönstret väntas han veta bättre vilka han kan lita på, och en plats bland de tio bästa vore en mycket bra första säsong."
-     ]
+      "Att backa hem i ledning och göra ”dumma byten” kallas numera Marco Roses signum i supporterpodden Up The Cherries. Mot Coventry gick Evanilson, den som höll i bollen, ilsket viftande raka vägen ner i spelartunneln när han byttes ut.",
+      "Efter bytena såg varken James Hill eller Bafodé Diakité ut att veta vem som var högerback, och Coventry sprang sig fria på den kanten gång på gång.",
+      "Frågorna om Roses jobb är tillbaka, men på forumet Vital Bournemouth finns tålamodet kvar. Där skyller man hellre på trötta ben: spelstilen kräver mer kraft än truppen har."
+     ],
+     "namn": [
+      "Marco Rose",
+      "Evanilson",
+      "James Hill",
+      "Bafodé Diakité"
+     ],
+     "paSpel": "Förtroendet för Rose, vars jobb supportrarna har börjat diskutera igen."
     }
    ]
   },
