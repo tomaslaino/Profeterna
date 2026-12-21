@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T17:03:56.526Z",
+ "uppdaterad": "2026-12-21T17:05:32.043Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -2077,6 +2077,106 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-21T17:02:28.359Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880070",
+   "match": "Preston North End – Derby County",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T17:05:20.360Z",
+   "text": "Preston tar emot med levande hjärta och jumboplats\n\nGraham Alexander har fått liv i Preston men inte fått laget ur sista platsen. På annandagen kommer Derby till Deepdale, obesegrat i fem raka ligamatcher och med en tilltänkt ägare som vill ha affären klar till nyår.\n\nPreston gjorde sig av med Paul Heckingbottom redan den 13 september, efter sex förluster på sju matcher, och femton dagar senare fick Graham Alexander jobbet [1]. Hans första seger dröjde till den 7 november, 1–0 hemma mot Southampton [1]. Sedan vann laget med 4–0 borta mot Cardiff den 24 november [2]. Nu talar Alexander om ett levande hjärta i truppen, och senast hämtade laget in ett underläge i Swansea när Alfie Devine gjorde 1–1 [2]. Jag fick själv ta över Tjäderfors en andra gång, så jag vet att man börjar med uppvärmningen och tar tabellen senare.\n\nHemma har det gått trögare. Preston har vunnit två av elva ligamatcher på Deepdale och förlorade de två senaste, mot Portsmouth och Middlesbrough. Andrija Vukcevic är skadad och missar ett antal matcher, medan Ali McCann är tillbaka i träning [2].\n\nDerby har fyra poäng mer och ett annat slags oro. Alalshikh vill ha köpet av klubben klart senast den 1 januari, så att han kan satsa pengar när transferfönstret öppnar [3]. Tränaren John Eustace säger att han varken har träffat eller hört av någon, och att det inte har påverkat laget [3]. Resultaten ger honom rätt. Efter 1–1 hemma mot Lincoln, där Derby låg under, sade han att det kan visa sig vara en mycket viktig poäng när säsongen är slut, men målet bakåt gjorde honom besviken [4]. Sådant tar vi på torsdagsträningen.\n\nTipset: X2 (Derby står stadigare)\n\nPrognosen ger Preston 2,70, krysset 3,57 och Derby 2,86, alltså nästan jämnt. Hos spelbolaget står Preston i 2,40, och det är mer förtroende än två hemmasegrar på elva försök har förtjänat. Derby har fem raka ligamatcher utan förlust [1] och håller ihop bättre just nu, medan Preston saknar Vukcevic [2]. Mot Derby talar att laget har släppt in sex mål färre än motståndarnas chanser brukar ge, och sådan tur tar slut. Prestons kvittering i Swansea visar också att laget orkar resa sig [2]. Båda lagen har svårt att göra mål, så krysset ska med. Jag ringar in krysset och tvåan, och 1–1 är prognosens troligaste resultat.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Preston tar emot med levande hjärta och jumboplats",
+   "lead": "Graham Alexander har fått liv i Preston men inte fått laget ur sista platsen. På annandagen kommer Derby till Deepdale, obesegrat i fem raka ligamatcher och med en tilltänkt ägare som vill ha affären klar till nyår.",
+   "paragraphs": [
+    "Preston gjorde sig av med Paul Heckingbottom redan den 13 september, efter sex förluster på sju matcher, och femton dagar senare fick Graham Alexander jobbet [1]. Hans första seger dröjde till den 7 november, 1–0 hemma mot Southampton [1]. Sedan vann laget med 4–0 borta mot Cardiff den 24 november [2]. Nu talar Alexander om ett levande hjärta i truppen, och senast hämtade laget in ett underläge i Swansea när Alfie Devine gjorde 1–1 [2]. Jag fick själv ta över Tjäderfors en andra gång, så jag vet att man börjar med uppvärmningen och tar tabellen senare.",
+    "Hemma har det gått trögare. Preston har vunnit två av elva ligamatcher på Deepdale och förlorade de två senaste, mot Portsmouth och Middlesbrough. Andrija Vukcevic är skadad och missar ett antal matcher, medan Ali McCann är tillbaka i träning [2].",
+    "Derby har fyra poäng mer och ett annat slags oro. Alalshikh vill ha köpet av klubben klart senast den 1 januari, så att han kan satsa pengar när transferfönstret öppnar [3]. Tränaren John Eustace säger att han varken har träffat eller hört av någon, och att det inte har påverkat laget [3]. Resultaten ger honom rätt. Efter 1–1 hemma mot Lincoln, där Derby låg under, sade han att det kan visa sig vara en mycket viktig poäng när säsongen är slut, men målet bakåt gjorde honom besviken [4]. Sådant tar vi på torsdagsträningen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Wikipedia",
+     "title": "2026%E2%80%9327 Preston North End F.C. season",
+     "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Preston_North_End_F.C._season",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Football Club Forums",
+     "title": "Preston North End News, Forums & Deepdale Away Guide",
+     "url": "https://footballclubforums.com/preston-north-end-fc/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Averytin News",
+     "title": "John Eustace: Derby County head coach calls for openness and honesty around latest Rams takeover attempt",
+     "url": "https://averytin.com/news/540206c2-3795-4145-984e-6688018ca53e",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "Stacey West",
+     "title": "‘I Thought They Were Excellent’",
+     "url": "https://staceywest.net/2026/12/19/i-thought-they-were-excellent-derby-county-boss-praises-lincoln-city/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Preston 2,70, krysset 3,57 och Derby 2,86, alltså nästan jämnt. Hos spelbolaget står Preston i 2,40, och det är mer förtroende än två hemmasegrar på elva försök har förtjänat. Derby har fem raka ligamatcher utan förlust [1] och håller ihop bättre just nu, medan Preston saknar Vukcevic [2]. Mot Derby talar att laget har släppt in sex mål färre än motståndarnas chanser brukar ge, och sådan tur tar slut. Prestons kvittering i Swansea visar också att laget orkar resa sig [2]. Båda lagen har svårt att göra mål, så krysset ska med. Jag ringar in krysset och tvåan, och 1–1 är prognosens troligaste resultat.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Derby står stadigare",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Stacey West",
+      "title": "‘I Thought They Were Excellent’",
+      "url": "https://staceywest.net/2026/12/19/i-thought-they-were-excellent-derby-county-boss-praises-lincoln-city/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Football Club Forums",
+      "title": "Preston North End News, Forums & Deepdale Away Guide",
+      "url": "https://footballclubforums.com/preston-north-end-fc/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T17:05:20.360Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Preston har fått ordning på humöret sedan Graham Alexander kom, och det ska han ha beröm för. Men humör räcker inte långt på hemmaplan när man har vunnit två av elva matcher där och dessutom förlorat de två senaste. Att spelbolagen ändå håller dem som favoriter begriper jag inte ett skit av.",
+     "Derby är obesegrat i fem raka ligamatcher, och det blir man när alla vet var de ska stå. Det pratas om en ny ägare runt klubben, men John Eustace låter det passera och tränar sitt lag, precis som man ska göra. De har haft lite tur bakåt, och den tar slut en dag, men Preston har svårt att göra mål och är fel lag att utnyttja det. Derby gör ett mål och stänger sedan butiken. Det blir en tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–1",
+    "tips": "2026-12-21T17:05:20.360Z",
+    "uppdrag": {
+     "fraser": [
+      "Här höjer jag ett varningens finger",
+      "Glöm det"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T17:05:25.496Z",
+    "attempts": 1
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
