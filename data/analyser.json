@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T16:55:23.863Z",
+ "uppdaterad": "2026-12-21T16:56:58.038Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -1554,6 +1554,99 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-21T16:53:51.669Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879196",
+   "match": "Ipswich Town – Brentford",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T16:56:47.816Z",
+   "text": "Ipswich bytte både tränare och gräsansvarig\n\nIpswich har på några dagar blivit av med tränaren, tre av hans medarbetare och mannen som skötte gräset. På annandagen kommer Brentford till Portman Road utan sin ordinarie målvakt. Ordning och reda får man leta efter hos båda lagen.\n\nGary O'Neil fick sparken på söndagskvällen, efter 0–4 borta mot Brighton, och med honom går tre medarbetare som kom från Strasbourg i juni. Någon tillfällig tränare har klubben inte utsett. När truppen samlas igen är det Stuart Lewis, Sone Aluko, målvaktstränaren René Gilmartin och James Brayne som håller i träningen, enligt TWTD [1]. Brayne är ny och ansvarar för fasta situationer, så den viktigaste posten är åtminstone tillsatt. Jag fick själv gå från Tjäderfors två gånger, och båda gångerna var det koneförrådet som tog det hårdast.\n\nSupportrarna sörjer måttligt. En av dem skriver att han inte skulle känna igen någon av de tre medarbetarna om de ställdes upp på rad [1]. Allvarligare är att Ben Connell har slutat efter 15 år som ansvarig för planerna. Efterträdaren Callum Allsop kommer från Leicester och har ett förflutet på en golfklubb [2], vilket borgar för kort gräs. Laget framför honom har inte hållit nollan en enda gång på 16 ligamatcher.\n\nBrentford har sitt eget bekymmer. Mot Newcastle ledde man med 1–0 när målvakten Caoimhin Kelleher rusade ut ur straffområdet, fällde Joelinton och blev utvisad i 31:a minuten. Hakon Valdimarsson fick hoppa in, och kort därpå kvitterade Harvey Barnes på frispark [3]. Det slutade 1–4. Kelleher är avstängd på annandagen, och för den som ska stå i stället är det hörnorna som blir provet. Det där löser man med en hink bollar, och Brayne har några dagar på sig att bära fram hinken.\n\nTipset: X2 (Målvaktsbytet oroar)\n\nPrognosen ger Brentford 1,72, krysset 4,55 och Ipswich 5,00. Den bygger på mål och tabell och känner varken till att Ipswich saknar tränare [1] eller att Brentford saknar Kelleher [2]. Brentford har släppt in nästan tolv mål färre än motståndarnas chanser brukar ge, och det blir svårare att hålla i med en annan man i målet. Därför nöjer jag mig inte med tvåan, för bortalaget har redan fyra kryss på sju bortamatcher. Ettan lämnar jag. Ipswich har fyra raka förluster och har gått mållöst från sex av 16 ligamatcher, och så mycket hinner fyra man på träningsplanen inte rätta till före annandagen. Jag ringar in krysset och tvåan, med tvåan som det tyngre tecknet.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Ipswich bytte både tränare och gräsansvarig",
+   "lead": "Ipswich har på några dagar blivit av med tränaren, tre av hans medarbetare och mannen som skötte gräset. På annandagen kommer Brentford till Portman Road utan sin ordinarie målvakt. Ordning och reda får man leta efter hos båda lagen.",
+   "paragraphs": [
+    "Gary O'Neil fick sparken på söndagskvällen, efter 0–4 borta mot Brighton, och med honom går tre medarbetare som kom från Strasbourg i juni. Någon tillfällig tränare har klubben inte utsett. När truppen samlas igen är det Stuart Lewis, Sone Aluko, målvaktstränaren René Gilmartin och James Brayne som håller i träningen, enligt TWTD [1]. Brayne är ny och ansvarar för fasta situationer, så den viktigaste posten är åtminstone tillsatt. Jag fick själv gå från Tjäderfors två gånger, och båda gångerna var det koneförrådet som tog det hårdast.",
+    "Supportrarna sörjer måttligt. En av dem skriver att han inte skulle känna igen någon av de tre medarbetarna om de ställdes upp på rad [1]. Allvarligare är att Ben Connell har slutat efter 15 år som ansvarig för planerna. Efterträdaren Callum Allsop kommer från Leicester och har ett förflutet på en golfklubb [2], vilket borgar för kort gräs. Laget framför honom har inte hållit nollan en enda gång på 16 ligamatcher.",
+    "Brentford har sitt eget bekymmer. Mot Newcastle ledde man med 1–0 när målvakten Caoimhin Kelleher rusade ut ur straffområdet, fällde Joelinton och blev utvisad i 31:a minuten. Hakon Valdimarsson fick hoppa in, och kort därpå kvitterade Harvey Barnes på frispark [3]. Det slutade 1–4. Kelleher är avstängd på annandagen, och för den som ska stå i stället är det hörnorna som blir provet. Det där löser man med en hink bollar, och Brayne har några dagar på sig att bära fram hinken."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "TWTD",
+     "title": "Trio Join O'Neil in Departing Town",
+     "url": "https://www.twtd.co.uk/ipswich-town-news/53458/trio-join-oneil-in-departing-town",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "TWTD",
+     "title": "Town Appoint New Grounds Manager After Long-Serving Connell Moves On",
+     "url": "https://www.twtd.co.uk/ipswich-town-news/53459/town-appoint-new-grounds-manager-after-long-serving-connell-moves-on",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "The Irish News",
+     "title": "Newcastle make Brentford pay for Caoimhin Kelleher red card",
+     "url": "https://www.irishnews.com/sport/soccer/newcastle-make-brentford-pay-for-caoimhin-kelleher-red-card-WTMSLPTXJZJ2RG3NVKXQHBWPUU/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Brentford 1,72, krysset 4,55 och Ipswich 5,00. Den bygger på mål och tabell och känner varken till att Ipswich saknar tränare [1] eller att Brentford saknar Kelleher [2]. Brentford har släppt in nästan tolv mål färre än motståndarnas chanser brukar ge, och det blir svårare att hålla i med en annan man i målet. Därför nöjer jag mig inte med tvåan, för bortalaget har redan fyra kryss på sju bortamatcher. Ettan lämnar jag. Ipswich har fyra raka förluster och har gått mållöst från sex av 16 ligamatcher, och så mycket hinner fyra man på träningsplanen inte rätta till före annandagen. Jag ringar in krysset och tvåan, med tvåan som det tyngre tecknet.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Målvaktsbytet oroar",
+    "sources": [
+     {
+      "n": 1,
+      "source": "TWTD",
+      "title": "Trio Join O'Neil in Departing Town",
+      "url": "https://www.twtd.co.uk/ipswich-town-news/53458/trio-join-oneil-in-departing-town",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "The Irish News",
+      "title": "Newcastle make Brentford pay for Caoimhin Kelleher red card",
+      "url": "https://www.irishnews.com/sport/soccer/newcastle-make-brentford-pay-for-caoimhin-kelleher-red-card-WTMSLPTXJZJ2RG3NVKXQHBWPUU/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T16:56:47.816Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Ipswich har sparkat tränaren och har ingen ny på plats, så det är fyra man ur staben som håller i träningen. Laget har fyra raka förluster och har inte hållit nollan en enda gång på 16 ligamatcher. Orsak och verkan. Ett lag som släpper in mål varje vecka behöver någon som bestämmer var backlinjen ska stå, och den personen finns inte just nu.",
+     "Brentford saknar sin målvakt Kelleher, som är avstängd, och det kommer att märkas. Valdimarsson får jobba på hörnorna, och där tror jag att Ipswich petar in ett mål. Men en reservmålvakt klarar man sig med om man gör mål i andra änden, och det gör Brentford mot det här försvaret. Jag har haft jävligt lugna kvällar på bänken mot lag i det skicket. Glöm krysset, det blir en säker tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–3",
+    "tips": "2026-12-21T16:56:47.816Z",
+    "uppdrag": {
+     "fraser": [
+      "Orsak och verkan",
+      "Glöm det"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T16:56:52.646Z",
+    "attempts": 1
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
