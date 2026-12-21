@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T16:49:40.536Z",
+ "uppdaterad": "2026-12-21T16:51:08.944Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -1368,6 +1368,114 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-18T15:17:03.245Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401878733",
+   "match": "Hull City – Liverpool",
+   "avspark": "2026-12-26T17:30Z",
+   "writtenAt": "2026-12-21T16:50:50.908Z",
+   "text": "Hull tar juldagen ledigt före Liverpool\n\nHull City har inte förlorat hemma i ligan den här säsongen. På annandagen kommer Liverpool, och dagen före matchen är spelarna lediga. Sergej Jakirovic har bestämt att julen ska firas med familjen, och det finns en ordning i det som jag respekterar.\n\nDe flesta tränare vill ha sina spelare på planen dagen före match. Jakirovic säger till Goal att man inte kan träna på juldagen, att spelarna måste få vara med sina familjer och att han inte är det minsta orolig [1]. Taktiken går laget igenom på julafton, som i år är en torsdag. Det tar vi på torsdagsträningen, har jag sagt i hela mitt liv, och nu har någon äntligen lyssnat. I Grusnäs försökte jag en gång med träning på juldagen, och då kom bara vaktmästaren.\n\nHemma har Hull 3 vinster och 5 oavgjorda, men nu saknas skyttekungen. Oli McBurnie har skadat låret och blir enligt The False 9 borta i minst tre till fyra veckor [2]. Då blir det första målet viktigt, för Hull har inte vunnit någon ligamatch i år efter att ha hamnat i underläge [2]. Mot Manchester City kom reduceringen sent, av Ilyas Ansah, och det var lagets femte mål av en inhoppare den här säsongen [2]. En bänk som gör mål har värmt upp ordentligt.\n\nLiverpool har sitt eget bekymmer i backlinjen. Ronald Araujo pratade för mycket med domaren i 77:e minuten mot Tottenham, fick sin femte varning i ligan och är avstängd [3]. Andoni Iraola hoppas i stället att Virgil van Dijk är tillbaka [4]. Vem som står i mitten avgör vem som nickar undan hörnorna, och resten av fotbollen brukar rätta sig efter det.\n\nTipset: X2 (Krysset ska med)\n\nPrognosen har Liverpool som klar favorit till 1,61, och DraftKings går ännu lägre med 1,51. Jag håller med om riktningen. Hull har släppt in 8,1 mål färre än chanserna brukar ge, och sådan tur tar slut. Prognosen räknar dessutom inte med skador, och utan McBurnie [1] blir en hemmaseger svårare att få ihop. Krysset till 4,55 vill jag ändå ha med. Hull har spelat 5 av 8 hemmamatcher oavgjort, Liverpool har gått mållöst från 5 av 16 ligamatcher, och Araujo är avstängd [2]. Kommer van Dijk tillbaka, som Iraola hoppas [3], stärker det tvåan. Jag ringar in X2 och sover gott på det.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Hull tar juldagen ledigt före Liverpool",
+   "lead": "Hull City har inte förlorat hemma i ligan den här säsongen. På annandagen kommer Liverpool, och dagen före matchen är spelarna lediga. Sergej Jakirovic har bestämt att julen ska firas med familjen, och det finns en ordning i det som jag respekterar.",
+   "paragraphs": [
+    "De flesta tränare vill ha sina spelare på planen dagen före match. Jakirovic säger till Goal att man inte kan träna på juldagen, att spelarna måste få vara med sina familjer och att han inte är det minsta orolig [1]. Taktiken går laget igenom på julafton, som i år är en torsdag. Det tar vi på torsdagsträningen, har jag sagt i hela mitt liv, och nu har någon äntligen lyssnat. I Grusnäs försökte jag en gång med träning på juldagen, och då kom bara vaktmästaren.",
+    "Hemma har Hull 3 vinster och 5 oavgjorda, men nu saknas skyttekungen. Oli McBurnie har skadat låret och blir enligt The False 9 borta i minst tre till fyra veckor [2]. Då blir det första målet viktigt, för Hull har inte vunnit någon ligamatch i år efter att ha hamnat i underläge [2]. Mot Manchester City kom reduceringen sent, av Ilyas Ansah, och det var lagets femte mål av en inhoppare den här säsongen [2]. En bänk som gör mål har värmt upp ordentligt.",
+    "Liverpool har sitt eget bekymmer i backlinjen. Ronald Araujo pratade för mycket med domaren i 77:e minuten mot Tottenham, fick sin femte varning i ligan och är avstängd [3]. Andoni Iraola hoppas i stället att Virgil van Dijk är tillbaka [4]. Vem som står i mitten avgör vem som nickar undan hörnorna, och resten av fotbollen brukar rätta sig efter det."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Goal",
+     "title": "'You cannot train on Christmas Day' - Hull City boss Sergej Jakirovic hands players festive break ahead of blockbuster Liverpool clash",
+     "url": "https://www.goal.com/en-us/news/christmas-hull-city-sergej-jakirovic-festive-break-liverpool/bltedcf1e52a1513a9e",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The False 9",
+     "title": "Hull City News Today: Haaland Double, Jakirovic Reaction and McBurnie Out (20 December)",
+     "url": "https://thefalse9.com/2026/12/hull-city-news-today-20-december-2026.html",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Yardbarker",
+     "title": "Liverpool dealt hammer blow ahead of Boxing Day fixture after costly 77th-minute moment v Spurs",
+     "url": "https://www.yardbarker.com/soccer/articles/liverpool_dealt_hammer_blow_ahead_of_boxing_day_fixture_after_costly_77th_minute_moment_v_spurs/s1_15959_44735935",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "Anfield Index",
+     "title": "Andoni Iraola provides positive Liverpool injury update after Spurs win",
+     "url": "https://anfieldindex.com/104484/andoni-iraola-provides-positive-liverpool-injury-update-after-spurs-win.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen har Liverpool som klar favorit till 1,61, och DraftKings går ännu lägre med 1,51. Jag håller med om riktningen. Hull har släppt in 8,1 mål färre än chanserna brukar ge, och sådan tur tar slut. Prognosen räknar dessutom inte med skador, och utan McBurnie [1] blir en hemmaseger svårare att få ihop. Krysset till 4,55 vill jag ändå ha med. Hull har spelat 5 av 8 hemmamatcher oavgjort, Liverpool har gått mållöst från 5 av 16 ligamatcher, och Araujo är avstängd [2]. Kommer van Dijk tillbaka, som Iraola hoppas [3], stärker det tvåan. Jag ringar in X2 och sover gott på det.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Krysset ska med",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The False 9",
+      "title": "Hull City News Today: Haaland Double, Jakirovic Reaction and McBurnie Out (20 December)",
+      "url": "https://thefalse9.com/2026/12/hull-city-news-today-20-december-2026.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Yardbarker",
+      "title": "Liverpool dealt hammer blow ahead of Boxing Day fixture after costly 77th-minute moment v Spurs",
+      "url": "https://www.yardbarker.com/soccer/articles/liverpool_dealt_hammer_blow_ahead_of_boxing_day_fixture_after_costly_77th_minute_moment_v_spurs/s1_15959_44735935",
+      "publishedAt": null
+     },
+     {
+      "n": 3,
+      "source": "Anfield Index",
+      "title": "Andoni Iraola provides positive Liverpool injury update after Spurs win",
+      "url": "https://anfieldindex.com/104484/andoni-iraola-provides-positive-liverpool-injury-update-after-spurs-win.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T16:50:50.908Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Hull är obesegrat hemma i ligan, och det ska de ha respekt för. Men de har släppt in ungefär åtta mål färre än motståndarnas chanser brukar ge. Jag har själv levt på den sortens tur och kallat det för organisation.",
+     "Nu är dessutom skyttekungen Oli McBurnie skadad. Hull har inte vunnit en enda ligamatch i år efter att ha hamnat i underläge, så släpper de in det första målet är det i praktiken färdigspelat.",
+     "Liverpool saknar Araujo, som pratade sig till en avstängning, och det är förbannat onödigt av en mittback. Men utan McBurnie får Hull svårt att straffa dem för det. Äsch, det här är inte så komplicerat. Liverpool gör första målet och styr sedan matchen i lugn och ro. Det blir en ren tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–2",
+    "tips": "2026-12-21T16:50:50.908Z",
+    "uppdrag": {
+     "fraser": [
+      "Äsch",
+      "Då är jag jävligt snäll"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T16:51:03.507Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
