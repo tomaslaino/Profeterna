@@ -1,61 +1,55 @@
 {
- "omgang": "2026-12-19-st4984",
+ "omgang": "2026-12-26-st4985",
  "matcher": [
-  "401879200",
-  "401879199",
-  "401879201",
-  "401878740",
-  "401880086",
-  "401880085",
-  "401880084",
-  "401880082",
-  "401880081",
-  "401880077",
-  "401880056",
-  "401880054",
-  "401880051"
+  "401878732",
+  "401878733",
+  "401879197",
+  "401878734",
+  "401878731",
+  "401879196",
+  "401880076",
+  "401880074",
+  "401880073",
+  "401880072",
+  "401879680",
+  "401880070",
+  "401879679"
  ],
- "skriven": "2026-12-18T16:38:30.564Z",
+ "skriven": "2026-12-21T17:41:13.394Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-18T16:28:53.740Z",
- "rubrik": "En ny tränare, två tillfälliga lösningar och tre som sitter löst",
+ "underlag": "2026-12-21T17:37:41.714Z",
+ "rubrik": "En tränare har sparkats, två sitter löst och en ägare vill sälja",
  "notiser": [
   {
    "slag": "valkommen",
    "lag": "Lincoln City",
-   "namn": "Alan Sheehan",
-   "text": "har tagit fyra poäng på sina två första matcher som ny tränare i Lincoln City. Försvararen Daniel Oyegoke säger att han redan har haft stor inverkan på hur laget vill spela."
+   "namn": "Sheehan",
+   "text": "har hunnit med tre matcher som tränare och ännu inte startat med en enda lånespelare. Supportrarna tycker att laget har blivit klart aggressivare men oroar sig för bänken."
   },
   {
-   "slag": "tillforordnad",
-   "lag": "Norwich City",
-   "namn": "Ryan Garry",
-   "text": "leder Norwich City tills vidare sedan tränaren Philippe Clement har fått cancer. Till sin hjälp har han Clements nära vän Stephan van der Heyden, och mot Wolves hyllar supportrarna den sjuke tränaren."
-  },
-  {
-   "slag": "tillforordnad",
-   "lag": "Blackburn Rovers",
-   "namn": "Damien Johnson",
-   "text": "leder Blackburn Rovers tillfälligt tillsammans med Mike Dodds sedan Tony Mowbray blev sjukskriven. Supportrarna tycker att de mest förvaltar och att energin har blivit sämre för varje match."
+   "slag": "avflyttad",
+   "lag": "Ipswich Town",
+   "namn": "Gary O'Neil",
+   "text": "fick sparken mindre än fyra timmar efter 0–4 mot Brighton. Hans tre närmaste medarbetare har också lämnat, ingen tillförordnad är utsedd och många supportrar riktar nu sin misstro mot Mark Ashton."
   },
   {
    "slag": "sitter_lost",
-   "lag": "Fulham",
-   "namn": "Arbeloa",
-   "text": "får svårt att sitta kvar i Fulham om det blir en tung förlust i Leeds, tror en poddvärd. En annan vill sparka honom redan nu, medan en tredje inte är särskilt orolig."
+   "lag": "Everton",
+   "namn": "David Moyes",
+   "text": "är allt mer pressad efter bara fyra segrar på 23 matcher sedan april. Han har tagit färre poäng än Sean Dyche gjorde på sina sista 23 ligamatcher innan han fick lämna."
   },
   {
    "slag": "sitter_lost",
-   "lag": "Burnley",
-   "namn": "Fabio Celestini",
-   "text": "måste bort från Burnley före januari om laget ska hålla sig kvar, menar en poddvärd. Han tror att spelarna redan har slutat lyssna, precis som de gjorde på företrädaren Hayen."
+   "lag": "Birmingham City",
+   "namn": "Davies",
+   "text": "möttes av burop när han och spelarna gick sitt varv efter lördagens slutsignal. Många supportrar tycker att missnöjet är orimligt, men andra menar att tålamodet har en gräns."
   },
   {
-   "slag": "sitter_lost",
-   "lag": "Leicester City",
-   "namn": "Russell Martin",
-   "text": "delar supportrarna i Leicester City trots segrarna. En poddvärd vill ha en annan tränare och i en forumtråd krävs hans avgång, medan en annan värd tycker att ett byte nu vore ett misstag."
+   "slag": "besked",
+   "lag": "Charlton Athletic",
+   "namn": "Charlton Athletic",
+   "text": "kan få nya ägare, sedan den största uppges vilja sälja sin del. Klubben ska redan hålla hårdare i pengarna, och en supporter oroar sig för att hela ägargruppen byts ut."
   }
  ]
 }
