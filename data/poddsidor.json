@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-21T18:07:32.835Z",
+ "uppdaterad": "2026-12-21T18:25:19.178Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1752,14 +1752,21 @@
     "Brentford"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-21T17:33:28.470Z",
-   "rubrik": "O'Neil är borta, nu vänds blickarna mot Ashton",
+   "skriven": "2026-12-21T18:14:11.485Z",
+   "rubrik": null,
    "ingress": null,
-   "summering": "Ipswich söker en ny tränare medan supportrarna grälar om vilken sort som behövs och ser ett lag som tappat sin press. Brentford har konkurrens om platserna men svårt att hålla elva man på planen.",
+   "summering": null,
    "delar": [
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
+       "avsnitt": "678: Kings of Anglia: Gary is GONE - so who’s next?",
+       "datum": "2026-12-21",
+       "adress": "https://audioboom.com/posts/8996988",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Gary’s gone · Brighton up next · Todays match!",
@@ -1791,24 +1798,30 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "En supporter tror inte alls på att Exequiel Palacios är skadad, utan misstänker att han har sagt till den nu sparkade tränaren att han inte vill spela för honom.",
+         "t": "Laget har tappat sin identitet. O'Neills anpassningsbarhet, som först sågs som ett lyft efter Kieran McKennas enda plan, slutade i ett desperat letande efter lösningar, och spelarna ser vilsna ut på planen.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "spel",
-       "punkter": [
+         "typ": "podd"
+        },
+        {
+         "t": "Julio Enciso är lagets stora kvalitetsspelare, men hans kroppsspråk oroar. Han slog no look-passningar i underläge 0–2 mot Brighton, och rollen till vänster passar honom inte alls.",
+         "s": "h",
+         "podd": [
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Vänsterkanten var lagets vapen i höstas, när Lukic och Maeda gav Leif Davis täckning att gå framåt. Sedan bröts samarbetet mellan Davis och Maeda upp, och Davis har sett ut som halva spelaren.",
          "s": "o",
@@ -1859,66 +1872,51 @@
          "typ": "media"
         },
         {
-         "t": "Den fina starten var ett sken som bars av spelarnas individuella kvalitet, menar en supporter som ville ge O'Neil tid. När tränarens idéer väl slog igenom blev laget bara sämre.",
+         "t": "Sommarens 180 miljoner pund lades mest på anfallsspelare, medan försvaret i stort sett är detsamma som läckte förra gången i Premier League. En ny tränare ärver alltså samma grundproblem.",
          "s": "o",
          "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Tränarbytet räcker inte för supportrarna. Misstron riktas nu mot Mark Ashton, som många inte litar på när nästa tränare ska väljas, även om han också har försvarare på forumet.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Klubbens historia talar emot en beprövad räddare: de bästa tränarna, från Sir Alf till McKenna, var oerfarna när de kom. De som hade meriterna, som Keane, Jewell och Lambert, misslyckades nästan alltid.",
-         "s": "o",
-         "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "En ny tränare kan få något av en frist i de närmaste matcherna, eftersom han genast ställs mot ett starkt Brentford och sedan Chelsea och Arsenal. Det är hemmamötet med Coventry som ses som den riktigt stora matchen.",
+         "s": "o",
+         "podd": [
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Gary O'Neil är sparkad, men på forumet NOT606 har misstron redan flyttat till Mark Ashton, som många inte litar på när nästa tränare ska väljas. Flera vill ha Sean Dyche, inte för framtiden utan för att täta försvaret nu. Andra påminner om att klubbens bästa tränare, från Sir Alf till McKenna, var oerfarna när de kom.",
-      "I spelet saknar de höstens vänsterkant. Sedan Leif Davis och Maeda skildes åt har Davis sett ut som ”halva spelaren”. Pressen har också fallit isär: mittfältet kliver upp, anfallarna står kvar och luckorna blir stora."
-     ],
-     "citat": {
-      "sagt": "Varje gång vi har anställt någon som ”gjort det förut” har vi misslyckats, bortsett från John Lyall.",
-      "vem": "Nuggets",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-12-21"
-     },
-     "namn": [
-      "Gary O'Neil",
-      "Mark Ashton",
-      "Sean Dyche",
-      "Sir Alf",
-      "McKenna",
-      "Leif Davis",
-      "Maeda"
-     ],
-     "paSpel": "Första matchen efter Gary O'Neil, med Mark Ashtons nästa tränarval under lupp."
+      "Laget har tappat sin identitet. O'Neills anpassningsbarhet, som först sågs som ett lyft efter Kieran McKennas enda plan, slutade i ett desperat letande efter lösningar, och spelarna ser vilsna ut på planen. Julio Enciso är lagets stora kvalitetsspelare, men hans kroppsspråk oroar. Han slog no look-passningar i underläge 0–2 mot Brighton, och rollen till vänster passar honom inte alls. Vänsterkanten var lagets vapen i höstas, när Lukic och Maeda gav Leif Davis täckning att gå framåt. Sedan bröts samarbetet mellan Davis och Maeda upp, och Davis har sett ut som halva spelaren. Pressen som var så bra i början av säsongen är borta. Nu ser det ut som om mittfältet går upp i press medan anfallarna står kvar, och då öppnas stora luckor.",
+      "Även O'Neils tre närmaste medarbetare har lämnat och ingen tillförordnad tränare är utsedd. Tisdagens träning leds av Stuart Lewis, Sone Aluko, målvaktstränaren Rene Gilmartin och den nye tränaren för fasta situationer, James Brayne. Tränaren Gary O'Neil sparkades mindre än fyra timmar efter 0–4 mot Brighton. Laget har då gått tio matcher utan seger och förlorat de fyra senaste. Klubben söker en ny tränare. Sommarens 180 miljoner pund lades mest på anfallsspelare, medan försvaret i stort sett är detsamma som läckte förra gången i Premier League. En ny tränare ärver alltså samma grundproblem.",
+      "En ny tränare kan få något av en frist i de närmaste matcherna, eftersom han genast ställs mot ett starkt Brentford och sedan Chelsea och Arsenal. Det är hemmamötet med Coventry som ses som den riktigt stora matchen."
+     ]
     },
     {
      "lag": "Brentford",
      "kallor": [
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "Brentford 1 Newcastle 4 - Post-Match Podcast From The Stands",
+       "datum": "2026-12-19",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/brentford-1-newcastle-4-post-match-podcast-from-the-stands",
+       "typ": "podd"
+      },
       {
        "podd": "West London Sport",
        "avsnitt": "Andrews frustrated after Brentford defeat - West London Sport",
@@ -1948,17 +1946,6 @@
           "2026-12-19"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Mittbacken Nathan Collins, som haft problem med knät, är fortfarande inte helt matchklar inför bortamatchen mot Ipswich, enligt tränaren Keith Andrews.",
-         "s": "b",
-         "podd": [
-          "West London Sport"
-         ],
-         "datum": [
-          "2026-12-19"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -1966,15 +1953,15 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Fábio Carvalho har imponerat efter sin korsbandsskada, med två mål på 25 minuters speltid. Men tränaren Keith Andrews säger att det är svårt att ta en startplats när laget spelar så bra.",
-         "s": "b",
+         "t": "Misstron mot Hákon Valdimarsson, som väntas ersätta avstängde Kelleher, är tydlig. En supporter tycker att han duger i cuperna men inte är en riktig andramålvakt, och hade hellre sett Ellery Balcombe. En annan tror att självförtroendet är skjutet i sank.",
+         "s": "o",
          "podd": [
-          "Hounslow Herald"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-19"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -1982,28 +1969,84 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Brentford har problem med disciplinen: utvisningen mot Newcastle var lagets fjärde röda kort den här säsongen. Tränaren Keith Andrews säger att laget måste hantera sådana lägen bättre.",
-         "s": "b",
+         "t": "Supportrarna oroas mer av de röda korten än av motståndarna. Fyra utvisningar hittills är ett mönster som kommer att kosta, menar en av dem, och enligt podden har Brentford inte förlorat en match den här säsongen med elva man på planen.",
+         "s": "o",
          "podd": [
-          "West London Sport"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
           "2026-12-19"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Kristoffer Ajer skällde ut Igor Thiago strax före paus när anfallaren sköt i stolpen i stället för att passa. En supporter på andra raden bakom målet säger att han aldrig sett sådan ilska mellan lagkamrater i Brentford.",
+         "s": "h",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om hur beroende laget är av Caoimhín Kelleher. Den ene tycker att Brentford såg mediokert ut så fort målvakten var borta, den andre kallar det orättvist eftersom laget spelade med tio man.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Bytet efter utvisningen får kritik. En supporter hade behållit Mikkel Damsgaard och satt in Yehor Yarmoliuk för att hålla ihop mittfältet i stället för att bara försvara. En annan ville se Yarmoliuk redan i halvtid.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Kevin Schade har retat upp delar av hemmapubliken genom att krama om Yoane Wissa, som strejkade sig bort från klubben, framför västra läktaren. På östra läktaren var ilskan mot Wissa betydligt svalare, enligt en supporter som satt där.",
+         "s": "h",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Trots ett år som beskrivs som lysande tycker en av värdarna att laget långt ifrån är färdigt. Han ser fler godkända insatser än riktigt bra och menar att det finns mer att plocka fram efter nyår.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Fábio Carvalho har gjort mål på mycket knapp speltid efter sin korsbandsskada, men det räcker ännu inte till en given plats i elvan. Laget har spelat för bra för det, förklarar tränaren Keith Andrews i Hounslow Herald: ”det är inte lätt att ta en startplats hos oss just nu”.",
-      "Disciplinen är ett större bekymmer. Målvakten Caoimhín Kellehers utvisning mot Newcastle var lagets fjärde röda kort den här säsongen, och Hákon Valdimarsson fick hoppa in i målet. Andrews medger att laget måste bli bättre på att hantera spelet med en man mindre."
-     ],
-     "namn": [
-      "Fábio Carvalho",
-      "Keith Andrews",
-      "Caoimhín Kelleher",
-      "Hákon Valdimarsson"
+      "Förstemålvakten Caoimhín Kelleher fick rött kort mot Newcastle efter drygt en halvtimme för en foul på Joelinton. Hákon Valdimarsson fick hoppa in i målet.",
+      "Misstron mot Hákon Valdimarsson, som väntas ersätta avstängde Kelleher, är tydlig. En supporter tycker att han duger i cuperna men inte är en riktig andramålvakt, och hade hellre sett Ellery Balcombe. En annan tror att självförtroendet är skjutet i sank.",
+      "Supportrarna oroas mer av de röda korten än av motståndarna. Fyra utvisningar hittills är ett mönster som kommer att kosta, menar en av dem, och enligt podden har Brentford inte förlorat en match den här säsongen med elva man på planen. Kristoffer Ajer skällde ut Igor Thiago strax före paus när anfallaren sköt i stolpen i stället för att passa. En supporter på andra raden bakom målet säger att han aldrig sett sådan ilska mellan lagkamrater i Brentford. Värdarna är oense om hur beroende laget är av Caoimhín Kelleher. Den ene tycker att Brentford såg mediokert ut så fort målvakten var borta, den andre kallar det orättvist eftersom laget spelade med tio man. Bytet efter utvisningen får kritik. En supporter hade behållit Mikkel Damsgaard och satt in Yehor Yarmoliuk för att hålla ihop mittfältet i stället för att bara försvara. En annan ville se Yarmoliuk redan i halvtid.",
+      "Kevin Schade har retat upp delar av hemmapubliken genom att krama om Yoane Wissa, som strejkade sig bort från klubben, framför västra läktaren. På östra läktaren var ilskan mot Wissa betydligt svalare, enligt en supporter som satt där. Trots ett år som beskrivs som lysande tycker en av värdarna att laget långt ifrån är färdigt. Han ser fler godkända insatser än riktigt bra och menar att det finns mer att plocka fram efter nyår."
      ]
     }
    ]
@@ -2017,14 +2060,21 @@
     "Birmingham City"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-21T17:33:36.540Z",
-   "rubrik": "Davies buades ut på sitt eget ärevarv",
+   "skriven": "2026-12-21T18:20:54.216Z",
+   "rubrik": "Birmingham buades ut av sina egna",
    "ingress": null,
-   "summering": "Blackburns supportrar är arga på hur truppen är byggd och oroliga för ett försvar utan Carter. Birmingham reser dit med en läktare som grälar om vad man egentligen har rätt att begära.",
+   "summering": "I Blackburn hänger mycket på om Carter kan spela, och ägarna får skulden för att truppen är så skör. Birmingham kommer med en ifrågasatt tränare och ett anfallsspel som de egna har tröttnat på.",
    "delar": [
     {
      "lag": "Blackburn Rovers",
      "kallor": [
+      {
+       "podd": "The 4000 Holes Podcast",
+       "avsnitt": "The Round Table Show - The 2026 Christmas Special",
+       "datum": "2026-12-21",
+       "adress": "https://www.brfcs.com/podcasts",
+       "typ": "podd"
+      },
       {
        "podd": "BRFCS",
        "avsnitt": "v Birmingham City (h) - 26/12/26 · The next Rovers manager · v Southampton (a) - 19/12/26",
@@ -2041,22 +2091,6 @@
       }
      ],
      "grupper": [
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Yuki Ohashi imponerade mot Southampton, och blir Andri Gudjohnsen frisk väntar ett svårt val för tränaren Johnson. Andra ser inget dilemma alls: Gudjohnsen är den som gör mål på sina chanser.",
-         "s": "o",
-         "podd": [
-          "BRFCS"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
       {
        "amne": "spel",
        "punkter": [
@@ -2130,6 +2164,17 @@
           "2026-12-19"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "Supportrarna ser den omoderna storbildsskärmen på Ewood Park som en bild av hela klubben: ett Blackburn som hör till en svunnen tid och håller på att bli slav under sin egen historia.",
+         "s": "o",
+         "podd": [
+          "The 4000 Holes Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2151,9 +2196,9 @@
       }
      ],
      "text": [
-      "Sean McLoughlin är en duglig mittback så länge Hayden Carter står bredvid. När han själv ska styra försvaret ser man ”hur mjuk han är”, skriver en supporter på forumet BRFCS, och därför hänger mycket på Carters hälsa inför Birmingham.",
-      "Att skadorna är otur går få med på: klubben har samlat på sig spelare som nästan alltid är borta. Beskeden om att de snart är tillbaka har supportrarna slutat tro på.",
-      "Desto varmare talar de om Todd Cantwell. Mot Southampton styrde han spelet med en teknik som ingen annan på planen kom i närheten av, och slet hårt dessutom."
+      "Skadekrisen på Ewood Park är självförvållad, menar många på forumet BRFCS: klubben har byggt truppen kring spelare som nästan alltid är skadade. Vreden riktas mot ägarna Venkys, inte mot spelarna.",
+      "Inför Birmingham kretsar oron kring Hayden Carters hälsa. Med honom bredvid sig duger Sean McLoughlin, men när McLoughlin själv ska styra försvaret ser man ”hur mjuk han är”.",
+      "Målvakten Aynsley Pears delar läktaren. Några tycker att hans nervositet smittar av sig på backarna, andra att det är backarna som lämnar honom i sticket."
      ],
      "citat": {
       "sagt": "Vi letar nu efter vår SJUNDE ordinarie tränare på MINDRE än fem år. En häpnadsväckande omsättning som visar hur fel de har fått det.",
@@ -2163,9 +2208,9 @@
       "datum": "2026-12-21"
      },
      "namn": [
-      "Sean McLoughlin",
       "Hayden Carter",
-      "Todd Cantwell"
+      "Sean McLoughlin",
+      "Aynsley Pears"
      ]
     },
     {
@@ -2285,9 +2330,9 @@
       }
      ],
      "text": [
-      "Buropen mot Davies och spelarna efter lördagens slutsignal var så hätska att även luttrade supportrar häpnade. På forumet Small Heath Alliance är man oense om ifall de var rättvisa.",
-      "Några tycker att truppen inte är bättre än så här. Andra påminner om att ägarna själva antydde två raka uppflyttningar, och att många hittade tillbaka till läktaren just därför.",
-      "I spelet stör man sig på att yttrarna får bollen ”stillastående och dubbelmarkerade”, medan Priske mest får jaga långa chansbollar. Flera vill se Max Bird som tia, så att någon kan spela in anfallaren bakom backlinjen."
+      "Burop och hätska utfall mötte Davies och spelarna när de gick sitt varv efter lördagens slutsignal. Hatet förvånade även supportrar som tycker att laget har varit riktigt dåligt i en månad.",
+      "På forumet Small Heath Alliance är man oense om ilskan är rimlig. Många anser att truppen inte är bättre än så här, medan en supporter påminner om att ägarna antydde två raka uppflyttningar.",
+      "I spelet är det anfallet som retar. Yttrarna får bollen ”stillastående och dubbelmarkerade”, och Priske får jaga långa chansbollar. Flera vill därför se Bird som tia bakom honom."
      ],
      "citat": {
       "sagt": "Jag ville bara se oss satsa på riktigt och se arenan gunga igen. Det gör vi inte, och det gör den inte.",
@@ -2299,9 +2344,9 @@
      "namn": [
       "Davies",
       "Priske",
-      "Max Bird"
+      "Bird"
      ],
-     "paSpel": "Tålamodet med Davies, som buades ut av de egna i lördags."
+     "paSpel": "Tålamodet med Davies, som redan är på upphällningen hos delar av läktaren."
     }
    ]
   },
