@@ -1,69 +1,85 @@
 {
- "omgang": "2026-12-19-st4984",
+ "omgang": "2026-12-26-st4985",
  "matcher": [
-  "401879200",
-  "401879199",
-  "401879201",
-  "401878740",
-  "401880086",
-  "401880085",
-  "401880084",
-  "401880082",
-  "401880081",
-  "401880077",
-  "401880056",
-  "401880054",
-  "401880051"
+  "401878732",
+  "401878733",
+  "401879197",
+  "401878734",
+  "401878731",
+  "401879196",
+  "401880076",
+  "401880074",
+  "401880073",
+  "401880072",
+  "401879680",
+  "401880070",
+  "401879679"
  ],
- "skriven": "2026-12-14T20:17:53.485Z",
+ "skriven": "2026-12-21T17:40:43.321Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "Första insläppta målet ska man planera för",
+  "rubrik": "Spara alltid något till andra halvlek",
   "stycken": [
-   "Jag har tränat lag i många år och planerat för det mesta. Det jag har planerat allra mest för är det första insläppta målet. Det kommer i ungefär varannan match, och då finns det ingen anledning att bli förvånad när det kommer.",
-   "Enligt matchbladen spelar Portsmouth jämnt mot lag med betydligt större budgetar, och ändå får motståndarna gång på gång göra första målet. Där har någon planerat för en hel match utan mål. Jag har aldrig sett en sådan plan hålla hela vägen, och jag har sett väldigt många planer.",
-   "Coventry har samma problem fast åt andra hållet. Supportrarna beskriver ett lag som tappar fattningen efter första insläppta målet. Humöret brukar få skulden, men humöret följer bara de instruktioner som spelarna har fått. Får de inga instruktioner följer det ingenting.",
-   "I mina omklädningsrum satt det alltid en lapp för den situationen. Den satt bredvid lappen för ledning och var exakt lika lång. Spelarna läste den sällan, eftersom de kunde den utantill.",
-   "Med kupongen är det likadant. Man fyller i den i lugn och ro i veckan, och när första målet går åt fel håll på lördagseftermiddagen har man redan bestämt sig för att inte ändra något. Min fru kallar det envishet, men hon har aldrig haft något lag."
+   "Annandagen lämpar sig väl för studier av trötthet. Folk har suttit stilla i två dygn och är ändå slutkörda. Orsaken är dålig disposition, och den syns redan vid förrätten på julafton.",
+   "Själv äter jag julbord i två halvlekar om fyrtiofem minuter, med en kvarts vila på en rak stol. Resten av släkten gick förra året ut i högt tempo. När gröten serverades var vi två kvar vid bordet, och min svåger sov.",
+   "Stoke har samma bekymmer. De är bäst i Championship till halvtid, och sedan tappar de greppet. Robins har pekat på att motståndare har fått längre vila, och det har jag respekt för. Men andra halvlek har legat på samma plats i programmet under hela min tid i fotbollen, så man hinner förbereda sig.",
+   "I Lincoln har Sheehan gett laget bett, men supportrarna bävar för stunden då avbytarna ska in. Då får man portionera ut bettet över hela matchen, ungefär som en skinka som ska räcka till trettondagen.",
+   "På lördag sätter jag mig klockan fyra med en halv smörgås. Den andra halvan ligger i kylskåpet till klockan fem. Min fru undrade i fjol vad jag gör om jag blir hungrig före paus. Det har jag ingen plan för, eftersom det aldrig har inträffat."
   ]
  },
  "sidan": [
   {
-   "lag": "Leyton Orient",
-   "text": "Klubben hette Clapton Orient när spelarna tog värvning i Footballers' Battalion och stred vid Somme 1916. Tre av dem dog där. William Jonas och Richard McFadden hade vuxit upp tillsammans och delade hus i Clapton. Enligt McFaddens brev sa Jonas \"Goodbye Mac\" innan han gick upp ur skyttegraven.",
+   "lag": "Ipswich Town",
+   "text": "På annandagen 1963 förlorade Ipswich med 10–1 borta mot Fulham. På läktaren fanns Alan Benedick, som hade fått följa med sin QPR-hållande pappa. Han tyckte synd om Ipswich, blev supporter den dagen och gjorde senare supportertidningen Suffolk Punch.",
    "kalla": {
-    "source": "wlv.ac.uk",
-    "title": "Leyton Orient: Remembering The Footballers Who Took The Lead In The Great War",
-    "url": "https://www.wlv.ac.uk/research/research-centres/centre-for-historical-research/football-and-war-network/football-and-war-blog/2024/leyton-orient-remembering-the-footballers-who-took-the-lead-in-the-great-war-part-one",
+    "source": "East Anglian Daily Times",
+    "title": "21729068.fifty years mad boxing day saw ipswich town concede 10",
+    "url": "https://www.eadt.co.uk/news/21729068.fifty-years-mad-boxing-day-saw-ipswich-town-concede-10/",
     "publishedAt": null
    }
   },
   {
-   "lag": "Notts County",
-   "text": "Juventus fick sina svartvita ränder via Tom Gordon Savage, en spetshandlare från Nottingham som bodde i Turin. De gamla rosa tröjorna var utslitna, och den nya satsen kom från Nottingham. Länge sades det att bytet skedde 1903, men en tidningsspalt från Milano visar att Juventus bar de nya färgerna redan den 9 december 1901.",
+   "lag": "Charlton Athletic",
+   "text": "När kommunen i Greenwich sade nej till att bygga upp The Valley igen ställde Charltons supportrar upp i kommunalvalet 1990 med ett eget parti. En utklädd rödhake värvade röster i Woolwich. Partiet fick inga mandat, men väl en minnesplakett hos klubben.",
    "kalla": {
-    "source": "LeftLion",
-    "title": "Tom Gordon Savage, the Nottingham Man Responsible for Juventus' Iconic Stripes",
-    "url": "https://leftlion.co.uk/features/2021/09/tom-gordon-savage-notts-county-juventus/",
+    "source": "Charlton Athletic Supporters' Trust",
+    "title": "If You Know Your ‘istory: The Valley Party",
+    "url": "https://www.castrust.org/2013/07/if-you-know-your-istory-the-valley-party/",
+    "publishedAt": null
+   }
+  },
+  {
+   "lag": "Lincoln City",
+   "text": "Sommaren 2025 ställdes Lincolns klubbhistoria ut i stadens katedral. Där sitter också förlagan till maskoten Poacher: ett uthugget smådjävulskap som har gett klubben smeknamnet The Imps. Maskoten är manshög och går på hemmamatcherna.",
+   "kalla": {
+    "source": "Lincoln City FC",
+    "title": "Cathedral plaque to mark Imp history",
+    "url": "https://www.weareimps.com/news/cathedral-plaque-mark-imp-history",
     "publishedAt": null
    }
   }
  ],
  "kaseri": {
-  "av": "Tobias Wennberg",
-  "om": "kvalitetstekniker på bilfabrik, Torslanda",
-  "rubrik": "Rutinbeskrivning för lördagar, reviderad version",
+  "av": "Johanna Rehnberg",
+  "om": "ortopedtekniker, Örnsköldsvik",
+  "rubrik": "Tack för halsduken, Börje",
   "stycken": [
-   "Tröjan tas fram på fredagskvällen och hängs på sovrumsdörren. Det är en gul Norwichtröja som jag köpte vid Carrow Road för elva år sedan. Den tvättas i trettio grader och aldrig tillsammans med något annat.",
-   "Kaffet bryggs strax efter lunch. Koppen är den vita med en spricka vid örat, och den har klarat två flyttar och en bröllopsdag. Efteråt diskas den för hand och ställs längst in i skåpet, så att ingen annan tar den en vardag.",
-   "Stolen är fåtöljen närmast fönstret. Min sambo har föreslagit att vi möblerar om. Jag har svarat att det går bra under sommaruppehållet, när det inte påverkar driften.",
-   "Raderna läggs in i mobilen efter kaffet. Sedan ligger telefonen med skärmen nedåt på vänster armstöd. En gång hamnade den på det högra. Det dokumenterades, och det har inte hänt igen."
+   "Börje, innan du hämtar årets julklapp vill jag säga att halsduken har varit varm. Muggen håller tätt, och badlakanet torkar bra trots kanariefågeln.",
+   "Du minns kanske min första jul hos er, för elva år sedan. Du frågade om jag hade något lag i England. Ett i öster, svarade jag, inte så stort. Då ropade du ”Norwich!” och var uppe på vinden innan jag hade svalt sillen. Du hade inte sagt så mycket till mig dittills, så det kändes fel att avbryta.",
+   "Sedan blev det aldrig läge. Ett år var du nyopererad i knät. Ett annat hade du låtit brodera mitt namn på en gulgrön kudde. I tipsgänget får jag alltid sista ordet om Norwich, av hänsyn.",
+   "Men nu har barnen börjat fråga varför mamma går ut med soporna när Norwich gör mål.",
+   "Jag håller på Ipswich, Börje. Det gjorde jag redan då."
   ],
-  "form": "ritualer"
+  "form": "bekannelse"
  },
  "kasorer": [
+  {
+   "av": "Johanna Rehnberg",
+   "om": "ortopedtekniker, Örnsköldsvik",
+   "form": "bekannelse"
+  },
   {
    "av": "Tobias Wennberg",
    "om": "kvalitetstekniker på bilfabrik, Torslanda",
