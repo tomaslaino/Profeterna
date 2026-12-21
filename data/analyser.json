@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T16:56:58.038Z",
+ "uppdaterad": "2026-12-21T16:58:19.568Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -1368,6 +1368,113 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-18T15:17:03.245Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880076",
+   "match": "Blackburn Rovers – Birmingham City",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T16:57:59.726Z",
+   "text": "Den gamle kaptenen tar emot Birmingham\n\nDamien Johnson var en gång lagkapten i Birmingham. På annandagen står han vid Ewood Parks sidlinje och leder Blackburn, eftersom Tony Mowbray har klivit åt sidan av hälsoskäl. Mowbray har för övrigt också tränat Birmingham, så gästerna är väl kända i huset.\n\nJohnson gjorde 216 matcher för Birmingham och blev lagkapten säsongen 2006/07, enligt Wikipedia [1]. Tidigt den säsongen blev han utbytt och kastade både bindeln och tröjan i marken, vilket publiken tog illa upp. Senare samma höst fick han käken bruten på två ställen och spelade ändå de sista tio minuterna. Jag hade en vänsterback i Grusnäs som gick av för skoskav, så jag vet att uppskatta sådant.\n\nI november klev Mowbray tillbaka, och Johnson fick ta över tills vidare tillsammans med Mike Dodds [2]. Det har varit ett styvt arbete. I lördags ledde Blackburn i Southampton efter elva minuter genom Gady Beyuku, men två nickmål på inlägg och en straff gav förlust med 3–2, enligt Sky Sports [3]. Beyuku orsakade straffen, blev varnad och åkte sedan ut för att ha sparkat bort bollen. Tolv spelare saknades redan före avspark, bland dem skyttekungen Andri Gudjohnsen. Hayden Carter var nära en återkomst och väntas vara aktuell på annandagen [4].\n\nBirmingham kommer dit med egna bekymmer. I lördags blev det 0–2 hemma mot West Ham, där Konstantinos Mavropanos gjorde ett av målen [5], och laget har en seger på de fem senaste matcherna. Två lag som släpper till på det viset bör ägna julaftonen åt att lära sig stå rätt i straffområdet. Det där löser man med en hink bollar. Udda nog har Blackburn hemma och Birmingham borta exakt samma facit i ligan: sex segrar, en oavgjord och fyra förluster.\n\nTipset: X2 (Tunt hemmalag)\n\nPrognosen ger Birmingham 2,63 och Blackburn 2,94, vilket är nära nog jämnt. Spelbolagen är betydligt säkrare på gästerna och ger 2,05. Jag lägger mig däremellan, med lutning åt bortalaget. Prognosen räknar mål och tabell och känner inte till Blackburns sjukstuga: tolv man saknades i Southampton, bland dem skyttekungen Gudjohnsen, och Beyuku blev utvisad [1]. Carter kan vara tillbaka, men truppen hade också sjukdom i lägret förra veckan [2]. Birmingham skapar mer, 1,76 xG per match mot 1,21. En seger på fem matcher gör ändå att jag inte litar på dem ensamma, och krysset kostar 3,57 i prognosen. Jag ringar in krysset och tvåan.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Den gamle kaptenen tar emot Birmingham",
+   "lead": "Damien Johnson var en gång lagkapten i Birmingham. På annandagen står han vid Ewood Parks sidlinje och leder Blackburn, eftersom Tony Mowbray har klivit åt sidan av hälsoskäl. Mowbray har för övrigt också tränat Birmingham, så gästerna är väl kända i huset.",
+   "paragraphs": [
+    "Johnson gjorde 216 matcher för Birmingham och blev lagkapten säsongen 2006/07, enligt Wikipedia [1]. Tidigt den säsongen blev han utbytt och kastade både bindeln och tröjan i marken, vilket publiken tog illa upp. Senare samma höst fick han käken bruten på två ställen och spelade ändå de sista tio minuterna. Jag hade en vänsterback i Grusnäs som gick av för skoskav, så jag vet att uppskatta sådant.",
+    "I november klev Mowbray tillbaka, och Johnson fick ta över tills vidare tillsammans med Mike Dodds [2]. Det har varit ett styvt arbete. I lördags ledde Blackburn i Southampton efter elva minuter genom Gady Beyuku, men två nickmål på inlägg och en straff gav förlust med 3–2, enligt Sky Sports [3]. Beyuku orsakade straffen, blev varnad och åkte sedan ut för att ha sparkat bort bollen. Tolv spelare saknades redan före avspark, bland dem skyttekungen Andri Gudjohnsen. Hayden Carter var nära en återkomst och väntas vara aktuell på annandagen [4].",
+    "Birmingham kommer dit med egna bekymmer. I lördags blev det 0–2 hemma mot West Ham, där Konstantinos Mavropanos gjorde ett av målen [5], och laget har en seger på de fem senaste matcherna. Två lag som släpper till på det viset bör ägna julaftonen åt att lära sig stå rätt i straffområdet. Det där löser man med en hink bollar. Udda nog har Blackburn hemma och Birmingham borta exakt samma facit i ligan: sex segrar, en oavgjord och fyra förluster."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Wikipedia",
+     "title": "Damien Johnson",
+     "url": "https://en.wikipedia.org/wiki/Damien_Johnson",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Sky Sports",
+     "title": "Tony Mowbray steps back as Blackburn Rovers head coach due to health issues",
+     "url": "https://www.skysports.com/football/news/13613146/tony-mowbray-steps-down-as-blackburn-rovers-head-coach-due-to-health-issues",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Sky Sports",
+     "title": "Southampton 3-2 Blackburn: Cyle Larin scores twice as Saints see off Rovers",
+     "url": "https://www.skysports.com/football/news/13624088/southampton-3-2-blackburn-cyle-larin-scores-twice-as-saints-see-off-rovers",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "Yahoo Sports",
+     "title": "Blackburn Rovers star set for return against Southampton",
+     "url": "https://sports.yahoo.com/general/articles/blackburn-rovers-star-set-return-153300282.html",
+     "publishedAt": null
+    },
+    {
+     "n": 5,
+     "source": "Sky Sports",
+     "title": "Birmingham 0-2 West Ham: Konstantinos Mavropanos and Josh Ajala net in Hammers win",
+     "url": "https://www.skysports.com/football/birmingham-city-vs-west-ham-united/report/560750",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Birmingham 2,63 och Blackburn 2,94, vilket är nära nog jämnt. Spelbolagen är betydligt säkrare på gästerna och ger 2,05. Jag lägger mig däremellan, med lutning åt bortalaget. Prognosen räknar mål och tabell och känner inte till Blackburns sjukstuga: tolv man saknades i Southampton, bland dem skyttekungen Gudjohnsen, och Beyuku blev utvisad [1]. Carter kan vara tillbaka, men truppen hade också sjukdom i lägret förra veckan [2]. Birmingham skapar mer, 1,76 xG per match mot 1,21. En seger på fem matcher gör ändå att jag inte litar på dem ensamma, och krysset kostar 3,57 i prognosen. Jag ringar in krysset och tvåan.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Tunt hemmalag",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sky Sports",
+      "title": "Southampton 3-2 Blackburn: Cyle Larin scores twice as Saints see off Rovers",
+      "url": "https://www.skysports.com/football/news/13624088/southampton-3-2-blackburn-cyle-larin-scores-twice-as-saints-see-off-rovers",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Yahoo Sports",
+      "title": "Blackburn Rovers star set for return against Southampton",
+      "url": "https://sports.yahoo.com/general/articles/blackburn-rovers-star-set-return-153300282.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T16:57:59.726Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Blackburn saknade tolv man redan före avspark i Southampton, och en av dem var skyttekungen Gudjohnsen. Sedan blev Beyuku utvisad också. Damien Johnson gör säkert ett hederligt jobb som tillförordnad tränare, men det går inte att organisera ett lag när halva truppen är borta.",
+     "I Southampton släppte de dessutom in två nickmål på inlägg, och det är vad som händer när man inte står rätt i eget straffområde. Birmingham har bara vunnit en av de fem senaste, och det är för jävla dåligt. Men de skapar klart mer framåt än Blackburn, och nu möter de ett försvar som går att komma åt. Då räcker det att göra det enkla ordentligt, och det klarar de. Jag ringar in tvåan och sover gott på det."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-21T16:57:59.726Z",
+    "uppdrag": {
+     "fraser": [
+      "Glöm det",
+      "Total kontroll"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T16:58:14.499Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
