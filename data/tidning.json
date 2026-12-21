@@ -1,572 +1,578 @@
 {
- "omgang": "2026-12-19-st4984",
+ "omgang": "2026-12-26-st4985",
  "matcher": [
-  "401879200",
-  "401879199",
-  "401879201",
-  "401878740",
-  "401880086",
-  "401880085",
-  "401880084",
-  "401880082",
-  "401880081",
-  "401880077",
-  "401880056",
-  "401880054",
-  "401880051"
+  "401878732",
+  "401878733",
+  "401879197",
+  "401878734",
+  "401878731",
+  "401879196",
+  "401880076",
+  "401880074",
+  "401880073",
+  "401880072",
+  "401879680",
+  "401880070",
+  "401879679"
  ],
- "skriven": "2026-12-18T15:36:32.638Z",
+ "skriven": "2026-12-21T17:08:26.956Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-10.3",
- "poddar": "0892f6a36afb,0fba9e5ff524,2452ef86ea58,26102e04fb5e,26fb0017e87b,2b84b654a4f1,2f78c6dd0fd8,32cacc8fb30a,384cd12a6a35,3cb0cef5125f,47b405be7576,4ef9b5ba5ca4,5c86b6b43b25,5eb02554c418,628413899cfe,659ceb9f8754,66e2d6ffe8a5,67e42bcf62ce,6e240a8c84bb,778ac14b93e4,783d413bd0a6,7cd640043c1e,7dfd34864946,7e3b63d5beb7,8e67e62a6567,93b6b679ad2e,949a5dfc7be4,97b5f71bd8f4,986a88867cab,b32d64de527f,b64198e1e462,c1ba331c2f6b,c3fd67cd9953,cd4f50800de7,e29a3d3aa039,ec7d2002ef24,ef56f234ac62,f031722989a2,f0c7750444a9,f0d6cd6e494b,f11b8201cb42,f13b41ddc5b9,f15d57055d81,f182c1859f90,f1de811a7f11,f1e32d39d691,f1e7958ad47a,f1f6daa04092,f21e699b3444,f241c5f15fa9,f2428cff2440,f25fff030ed0,f27010cdf7a4,f2792f2959cf,f27ba8bb758b,f2806a82a2b3,f2966d86b2a2,f2d598dce473,f345e2c3ff05,f356fa700a33,f3e0d8e049f7,f3f1615fb8ee,f4039f726710,f4687bdb474a,f47bea255123,f517ae967268,f53d51cf1385,f544878290c6,f56095dfc438,f57af0227c45,f58307f4c198,f5f90449ef00,f600a42ca524,f6233f3d0a22,f6a24bf05a74,f6bf75a9cc20,f6f5110346c3,f735d384253d,f76efec58934,f78458366236,f79ba5db84ee,f7a1f88928e6,f7b2602979aa,f7f209557aca,f805d7f92872,f81bd255201e,f860dc538349,f88cabb0e1d7,f893af2b8972,f893caf55073,f8e8828672db,f8e88ae5dc0a,f8fbc4a3dee4,f94f74bbb85c,f969c803dada,f9aafdc85c6b,f9fd9876cc66,fa2a3db32113,fa3f95b487e6,fa4b412d2bbe,fa4b5c05a5fc,fa7875b012b5,fa80180a49ba,fa9f8c8bbe2d,fb08754381d8,fb0dcb680afa,fb17ef9b000d,fbea79ed4bd3,fbec215b2ed1,fcd48ded9e00,fd150820d6a9,fd1ee854d4bd,fd2a235d58bb,fd42de796034,fd85161b4cee,fd97789b8a39,fda0dd6519c0,fdafe6751fa6,fde6a9c6d020,fe6533025ee6,fe6dc7fcdec7,fece518880f0,ff7f4876a66e,ff7fca638c54,ff93f460bfe1,l0498f07f36a,l0a3abe64580,l45b10358a47,l54e0e2401ab,l58558730f5c,l5ae7ac61bfd,l5ee59e91bf0,l640729cd7f1,l683fc9a4b3a,l6cbf71c45b7,l6d866489581,l776ee3b746c,l77925112cb5,l830a4acb9fd,l91b18aca065,l933694f5283,l989043f8e11,lb9cfa90797f,lbf757c7c79c,lc34e5cf56f1,lc983b478e03,ld5f304dded1,ld61ca967643,ldb59640fda4,lf3bbe718dc0,m0fe5b65af51,m1239da02961,m1631d6e3b05,m18d689c9958,m196dd5dc573,m1db7ab00c3f,m2ec59585496,m34675dd2e1d,m346a49252d1,m3c31a1cf97c,m4d552b08e28,m4fae286007b,m5d14b23965e,m5d77bef6636,m60ecfbe957a,m7740ef84c1b,m7f8e2c28e61,m82089ab1b8b,m8ab9ed7be9d,m8abd04bda2c,m8bbb946f52c,m93d653af38e,m966c79114bf,m9b347b237a3,mb14708b2272,mbd1e33e294c,mc02c1855a61,mc4bc954ad85,mcb1694a9a29,mcf707c4975e,mde4c361e378,me7a5c8bfbe8,mfa4505e3067,mfcf80f0922f",
+ "poddar": "f0217d9c9a9f,f1622e32940c,f17cb284ddcb,f1916bd11d53,f22f8edeb279,f29e2dee5739,f300753722fb,f3aaac5ae36c,f4075e40594d,f48682ff86de,f4b2f20b9386,f529ef43f395,f5a59596eb8e,f5e86efef652,f7023acaa4b6,f7ca4d17c493,f8396a0ad21b,f8bbaf002dc6,f9bc949d4041,fbbdad35beb8,fc628dd5f8cb,fc6e7a3e4010,fce58f408515,fd1ea7280116,fe066c2cc15c,fecfd1b7901b,ff8651ec044b,m0041eb3f9f9,m03b8b85d060,m36be66631d5,m389c1c59d00,m3c31a1cf97c,m50c4582f445,m57cceaed7bb,m60a342cb262,m66be283d636,m6dfe73f690f,m83b0f92d1b4,m8cf7517a26c,m8d89209aa22,m94d35d81bd5,ma5c98815f84,mb61d2d56fec,mbfb7c724a64,mde0715e5f1d,me13a917462e,mea55429c089,meeaa889204d,meeed2c0dd25,mf32e8263167",
  "notiser": [
   {
    "nr": 1,
-   "id": "401879200",
-   "match": "Liverpool – Tottenham Hotspur",
-   "avspark": "2026-12-19T17:30:00.000Z",
-   "rubrik": "Podden: Nyoni är nyckeln till Wirtz",
-   "text": "Motståndarna kommer nu att stänga Trey Nyoni, menar värdarna i supporterpodden The Anfield Wrap. Han är i stort sett den enda som når Florian Wirtz i bra lägen. Virgil van Dijk har knäproblem och är osäker till spel. I Tottenhampodden The Extra Inch kallar en av värdarna tränaren Roberto De Zerbi feg för lagvalen borta mot fysiska lag. Mathys Tel är tillbaka efter sin fotledsskada.",
+   "id": "401878732",
+   "match": "Newcastle United – Manchester City",
+   "avspark": "2026-12-26T20:00:00.000Z",
+   "rubrik": "Burns svullna fotled oroar Newcastle",
+   "text": "Lagkaptenen Dan Burn gick av mot Brentford med en svullen fotled. Han tror själv på spel mot Manchester City, men då måste svullnaden lägga sig. Ersättaren Sven Botman fick också en smäll, som tränaren Matthias Jaissle tonar ner. I City är målvakten Gianluigi Donnarumma ifrågasatt. Enligt fansajten City Xtra har han gjort fem misstag som lett till ligamål, flest av alla i Premier League.",
    "kallor": [
     {
-     "source": "The Anfield Wrap",
-     "title": "The Anfield Wrap: How Can Liverpool Attack Better",
-     "url": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
-     "publishedAt": "2026-12-15T00:00:00.000Z"
+     "source": "NUFC Blog",
+     "title": "NUFC Blog: Will Dan Burn Be Fit To Face Manchester City?",
+     "url": "https://www.nufcblog.com/post/dan-burn-injury-update-manchester-city",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "The Extra Inch (Spurs Podcast)",
-     "title": "The Extra Inch (Spurs Podcast): Mauled",
-     "url": "https://podcasts.apple.com/gb/podcast/the-extra-inch-spurs-podcast/id1337670733?uo=4",
-     "publishedAt": "2026-12-15T00:00:00.000Z"
-    },
-    {
-     "source": "To The Lane And Back",
-     "title": "To The Lane And Back: Liverpool vs. Tottenham: Preview, team news, lineup & prediction",
-     "url": "https://tothelaneandback.com/2026/12/17/liverpool-vs-tottenham-preview-team-news-lineup-prediction/",
-     "publishedAt": "2026-12-17T00:00:00.000Z"
-    }
-   ],
-   "lag": [
-    "Liverpool",
-    "Tottenham Hotspur"
-   ],
-   "bilder": [
-    {
-     "fil": "liverpool-d464ea20.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/news/articles/cmj4r4x5x8yyo"
-    },
-    {
-     "fil": "tottenham-hotspur-b92ea73c.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cr894483je4eo"
-    }
-   ]
-  },
-  {
-   "nr": 2,
-   "id": "401879199",
-   "match": "Manchester City – Hull City",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Hull har börjat pressa högre upp",
-   "text": "Hull har slutat försvara sig lågt och pressar högre upp, enligt supporterpodden To Hull and Back. Två mål mot Bournemouth och ett mot Tottenham kom direkt ur pressen. Anfallaren Oliver McBurnie står dock som borta på skadelistan med en lårskada. I The City Ramble säger värdarna att Citys Marc Guéhi ser helt slut ut och behöver vila. Tränaren Enzo Maresca saknar bara Mateo Kovacic.",
-   "kallor": [
-    {
-     "source": "To Hull and Back: A Hull City Podcast",
-     "title": "To Hull and Back: A Hull City Podcast: Behind the Mask",
-     "url": "https://podcasts.apple.com/gb/podcast/to-hull-and-back-a-hull-city-podcast/id1541784769?uo=4",
-     "publishedAt": "2026-12-15T00:00:00.000Z"
-    },
-    {
-     "source": "The City Ramble",
-     "title": "The City Ramble: Previewing City's League Cup QF clash with Bradford City",
-     "url": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/previewing-citys-league-cup-qf-clash-with-bradford-city",
-     "publishedAt": "2026-12-15T00:00:00.000Z"
+     "source": "NUFC Blog",
+     "title": "NUFC Blog: Burn, Botman & Dedic injury updates after Brentford 1-4 Newcastle",
+     "url": "https://nufcblog.co.uk/burn-botman-dedic-injury-updates-after-brentford-1-4-newcastle-45181",
+     "publishedAt": "2026-12-20T00:00:00.000Z"
     },
     {
      "source": "City Xtra",
-     "title": "City Xtra: Enzo Maresca Press Conference: Mateo Kovacic Fitness Update Ahead of Man City vs Hull City in the Premier League",
-     "url": "https://cityxtra.co.uk/news/enzo-maresca-press-conference-mateo-kovacic-fitness-update-ahead-of-hull-city-premier-league-clash",
-     "publishedAt": "2026-12-18T00:00:00.000Z"
+     "title": "City Xtra: Five Things Learned: Manchester City 2-1 Hull City (Premier League)",
+     "url": "https://cityxtra.co.uk/match-coverage/five-things-learned-manchester-city-2-1-hull-city-premier-league",
+     "publishedAt": "2026-12-20T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Manchester City",
-    "Hull City"
+    "Newcastle United",
+    "Manchester City"
    ],
    "bilder": [
+    {
+     "fil": "newcastle-united-669fa83c.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cwx2e23g8zvxo"
+    },
     {
      "fil": "manchester-city-8b54c73e.jpg",
      "kalla": "BBC Sport",
      "foto": null,
      "sida": "https://www.bbc.co.uk/sport/football/articles/c6lyw05nr03eo"
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "id": "401878733",
+   "match": "Hull City – Liverpool",
+   "avspark": "2026-12-26T17:30:00.000Z",
+   "rubrik": "Isak mållös i nästan en månad",
+   "text": "Alexander Isak har inte gjort mål sedan den 25 november, enligt fansajten Anfield Index, och flera supportrar på forumet NOT606 vill se honom på bänken mot Hull. Ronald Araujo är avstängd, och Dominik Szoboszlai kan få fortsätta som högerback, enligt nyhetsbrevet Mo Stewart. Hull är obesegrat hemma i ligan men saknar skadade anfallaren Oliver McBurnie. Ilyas Ansah fick beröm på forumet efter matchen mot Manchester City.",
+   "kallor": [
+    {
+     "source": "Anfield Index",
+     "title": "Anfield Index: Liverpool Player Ratings: Gakpo Leads the Way as Reds Overcome Tottenham",
+     "url": "https://anfieldindex.com/104447/liverpool-player-ratings-gakpo-leads-the-way-as-reds-overcome-tottenham.html",
+     "publishedAt": "2026-12-19T00:00:00.000Z"
     },
+    {
+     "source": "NOT606",
+     "title": "NOT606: Liverpool v Spurs",
+     "url": "https://not606.com/threads/liverpool-v-spurs.426006/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+     "source": "Mo Stewart",
+     "title": "Mo Stewart: Gakpo gives Liverpool a Merry Christmas",
+     "url": "https://m0stewart.substack.com/p/gakpo-gives-liverpool-a-merry-christmas",
+     "publishedAt": "2026-12-19T00:00:00.000Z"
+    },
+    {
+     "source": "NOT606",
+     "title": "NOT606: Hull City v Liverpool",
+     "url": "https://not606.com/threads/hull-city-v-liverpool.426012/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    }
+   ],
+   "lag": [
+    "Hull City",
+    "Liverpool"
+   ],
+   "bilder": [
     {
      "fil": "hull-city-19192c91.jpg",
      "kalla": "BBC Sport",
      "foto": null,
      "sida": "https://www.bbc.co.uk/news/articles/cj3vg46wnx4qo"
+    },
+    {
+     "fil": "liverpool-65d1571c.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cr5y1yz7g0k3o"
     }
    ]
   },
   {
    "nr": 3,
-   "id": "401879201",
-   "match": "Leeds United – Fulham",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Arbeloa ifrågasatt inför resan till Leeds",
-   "text": "En tung förlust i Leeds kan göra stämningen så giftig att Fulhams tränare Álvaro Arbeloa inte får vara kvar. Det tror Tony Gold i supporterpodden Cottage Talk, som själv inte vill sparka honom. Fulham har 13 poäng på 15 matcher och saknar Josh King och Ryan Sessegnon. Leeds är obesegrat hemma. Brenden Aaronson är borta i tre månader, men Anton Stach har tränat hela veckan.",
+   "id": "401879197",
+   "match": "Everton – Sunderland",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Moyes skällde ut sin ende anfallare",
+   "text": "Evertontränaren David Moyes skällde ut Thierno Barry från sidlinjen mot Nottingham Forest och upprepade kritiken efteråt. Barry, lagets enda renodlade anfallare, ska få konkurrens i januari. Mittfältaren James Garner är avstängd efter sin femte varning. Sunderland har bara en bortaseger i ligan och saknar bland andra Granit Xhaka och Daniel Ballard. På forumet Ready To Go beskriver supportrar truppen som tunn.",
    "kallor": [
     {
-     "source": "Cottage Talk: Fulham Podcast",
-     "title": "Cottage Talk: Fulham Podcast: Cottage Talk Post Match Show: Fulham's 2-0 Loss To Brentford",
-     "url": "https://shows.acast.com/cottagetalk/episodes/cottage-talk-post-match-show-fulhams-2-0-loss-to-brentford",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
+     "source": "ToffeeWeb",
+     "title": "ToffeeWeb: Moyes confirms Everton want to sign a striker in January and explains Barry criticism",
+     "url": "https://www.toffeeweb.com/season/26-27/news/moyes-confirms-everton-want-to-sign-a-striker-in-january-and-explains-barry-criticism/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "Leeds All Over",
-     "title": "Leeds All Over: Daniel Farke drops bold update on injury-ridden Leeds United star: \"This week...\"",
-     "url": "https://www.leedsallover.com/daniel-farke-drops-bold-update-on-injury-ridden-leeds-united-star-this-week/",
-     "publishedAt": "2026-12-17T00:00:00.000Z"
+     "source": "ToffeeWeb",
+     "title": "ToffeeWeb: What we learned: Nottingham Forest 2-1 Everton",
+     "url": "https://www.toffeeweb.com/season/26-27/news/what-we-learned-nottingham-forest-2-1-everton/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+     "source": "Ready To Go",
+     "title": "Ready To Go: Everton tickets",
+     "url": "https://www.readytogo.net/smb/threads/everton-tickets.1690940/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Leeds United",
-    "Fulham"
+    "Everton",
+    "Sunderland"
    ],
    "bilder": [
     {
-     "fil": "leeds-united-3e5e0a6b.jpg",
-     "kalla": "ESPN",
-     "foto": "John Dorton/ISI Photos/USSF/Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50752467/usmnt-leeds-brenden-aaronson-3-months-foot-surgery"
-    },
-    {
-     "fil": "fulham-e635373a.jpg",
+     "fil": "everton-c4f633bc.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cqvg250ejgz3o"
+     "sida": "https://www.bbc.co.uk/news/articles/c6vg2xq21nkxo"
+    },
+    {
+     "fil": "sunderland-fe1b9c62.jpg",
+     "kalla": "Crystal Palace F.C.",
+     "foto": null,
+     "sida": "https://www.cpfc.co.uk/news/match-previews/the-opposite-view-sunderland-palace-le-bris-premier-league/"
     }
    ]
   },
   {
    "nr": 4,
-   "id": "401878740",
-   "match": "AFC Bournemouth – Coventry City",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Coventrys femmannaförsvar får hård kritik",
-   "text": "Femmannaförsvaret har kostat Coventry elva insläppta mål på två hemmamatcher, enligt supporterpodden Sky Blue Fans TV. Senast blev det 0–6 mot Aston Villa. Mittbacken Aurèle Amenda är tillbaka i truppen efter tre månader. Bournemouth har förlorat fyra matcher i rad. Tyler Adams och Alex Scott ser tunga i benen ut, enligt podden Back Of The Net, som hellre vill se Lewis Cook och Ryan Christie på mittfältet.",
+   "id": "401878734",
+   "match": "Fulham – Brighton & Hove Albion",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Fulhams supportrar splittrade om Arbeloa",
+   "text": "Fulham ligger på 17:e plats, och supportrarna är oense om tränaren Arbeloa, enligt fansajten Hammyend. På forumet Friends of Fulham anser flera att det nu är för sent att byta. Charles och Robinson är avstängda. Trean Brighton har vunnit 16 raka ligamatcher där laget tagit ledningen, men har förlorat de tre senaste mötena på Craven Cottage. Fansajten We Are Brighton kallar det en förbannelse.",
    "kallor": [
     {
-     "source": "Sky Blue Fans TV",
-     "title": "Sky Blue Fans TV: Coventry City FC LIVE Podcast",
-     "url": "https://podcasters.spotify.com/pod/show/skybluefanstv/episodes/Coventry-City-FC-LIVE-Podcast--THRASHED-e3u62he",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
+     "source": "Hammyend",
+     "title": "Hammyend: Arbeloa: ‘I’m paying for others’ mistakes’",
+     "url": "https://hammyend.com/index.php/2026/12/arbeloa-im-paying-for-others-mistakes/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "afcbpodcast.com",
-     "title": "Back Of The Net - The AFC Bournemouth Podcast: 444 - Iraola's Liverpool Are VULNERABLE... Can Bournemouth Take Advantage?",
-     "url": "https://www.afcbpodcast.com/podcasts/444-iraolas-liverpool-are-vulnerable-can-bournemouth-take-advantage",
-     "publishedAt": "2026-12-15T00:00:00.000Z"
+     "source": "Friends of Fulham",
+     "title": "Friends of Fulham: Brighton absentees",
+     "url": "https://www.friendsoffulham.com/forum/index.php?topic=101816.0",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+     "source": "We Are Brighton",
+     "title": "We Are Brighton: Brighton 4-0 Ipswich: No Ghosts of Christmas Past as Albion record routine win",
+     "url": "https://www.wearebrighton.com/matchday/brighton-4-0-ipswich-no-ghosts-of-christmas-past-as-albion-record-routine-win/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     }
    ],
    "lag": [
-    "AFC Bournemouth",
-    "Coventry City"
+    "Fulham",
+    "Brighton & Hove Albion"
    ],
    "bilder": [
     {
-     "fil": "afc-bournemouth-246dfce7.jpg",
-     "kalla": "BBC Sport",
+     "fil": "fulham-cea473fb.jpg",
+     "kalla": "SPORTbible",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/crx2034dl975o"
+     "sida": "https://www.sportbible.com/football/premier-league/fulham-rare-premier-league-concussion-sub-rule-used-brentford-news-308736-20261214"
     },
     {
-     "fil": "coventry-city-ccce73f0.jpg",
+     "fil": "brighton-and-hove-albion-904760a2.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cqx2wzmpey9no"
+     "sida": "https://www.bbc.co.uk/news/articles/c6lymezj85kyo"
     }
    ]
   },
   {
    "nr": 5,
-   "id": "401880086",
-   "match": "Burnley – Stoke City",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Podden tvivlar på Burnleys tränare",
-   "text": "Burnleys spelare har redan slutat lyssna på Fabio Celestini, tror en av värdarna i supporterpodden TurfCast, som vill ha bort tränaren före januari. Laget är näst sist och har inte vunnit någon av tio hemmamatcher. Trean Stoke tar ledningen och försvarar sedan 1–0, enligt podden Every Step Along The Way. De två senaste hemmamatcherna slutade just så. Försvararen Ben Johnson byttes ut mot West Bromwich efter behandling.",
+   "id": "401878731",
+   "match": "Tottenham Hotspur – AFC Bournemouth",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Två lag som tappat segervanan",
+   "text": "Tottenhams yttrar har gjort tio ligamål tillsammans på 18 månader, enligt en supporters genomgång på forumet Spurs Community. Laget har inte vunnit på fyra matcher och saknar bland andra Sávio och Mychajlo Mudryk. Bournemouth är utan seger på fem matcher, cuperna inräknade. På forumet Vital Bournemouth tycker supportrar att många spelare ser slitna ut. Alex Scott är tveksam med en huvudskada.",
    "kallor": [
     {
-     "source": "TurfCast",
-     "title": "TurfCast: The Full-Time Show | SHEFFIELD UNITED 3-0 BURNLEY",
-     "url": "https://shows.acast.com/turfcastpodcast/episodes/the-full-time-show-sheffield-united-3-0-burnley",
-     "publishedAt": "2026-12-13T00:00:00.000Z"
+     "source": "Spurs Community",
+     "title": "Spurs Community: Loan Watch: Mason Melia (Lincoln City - Championship)",
+     "url": "https://spurscommunity.co.uk/index.php?threads/loan-watch-mason-melia-lincoln-city-championship-26-27.159881/post-9674845",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "shows.acast.com",
-     "title": "Every Step Along The Way - A Stoke City Podcast: Monday Night Live: Stoke Rivals!",
-     "url": "https://shows.acast.com/every-step-along-the-way/episodes/monday-night-live-stoke-rivals",
-     "publishedAt": "2026-12-15T00:00:00.000Z"
+     "source": "Vital Bournemouth",
+     "title": "Vital Bournemouth: FA cup 3rd round wishes…",
+     "url": "https://bournemouth-forum.vitalfootball.co.uk/threads/fa-cup-3rd-round-wishes.22815/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Burnley",
-    "Stoke City"
+    "Tottenham Hotspur",
+    "AFC Bournemouth"
    ],
    "bilder": [
     {
-     "fil": "burnley-6d23118b.jpg",
-     "kalla": "The League Paper",
-     "foto": null,
-     "sida": "https://www.theleaguepaper.com/latest-news/football-league-championship/burnley/472580/asmir-begovic-urges-burnleys-old-guard-to-step-up-in-relegation-adversity/"
-    },
-    {
-     "fil": "stoke-city-d7e09488.jpg",
+     "fil": "tottenham-hotspur-601bb20a.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cqe9kk35lv54o"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cmdxx6kdr9p7o"
+    },
+    {
+     "fil": "afc-bournemouth-246dfce7.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/crx2034dl975o"
     }
    ]
   },
   {
    "nr": 6,
-   "id": "401880085",
-   "match": "Derby County – Lincoln City",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Trebackslinjen har lyft Derby",
-   "text": "Med trebackslinjen har Derbys spelare äntligen hamnat rätt, tycker supporterpodden The Rams Review Podcast. Laget har vunnit två raka utan insläppt mål. Oscar Fraulo bör vara tillgänglig igen, medan det är oklart hur allvarlig Patrick Agyemangs skada är. Lincoln är obesegrat i Alan Sheehans två första matcher men saknar Ayodeji Elerewe en tid. The Stacey West Podcast oroas av lagets uppspel bakifrån.",
+   "id": "401879196",
+   "match": "Ipswich Town – Brentford",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Ipswich utan tränare efter O'Neils sparkning",
+   "text": "Gary O'Neil fick sparken mindre än fyra timmar efter 0–4 mot Brighton. Även hans tre närmaste medarbetare har lämnat Ipswich, och ingen tillförordnad är utsedd. Laget är näst sist, har gått tio matcher utan seger och har inte hållit nollan på hela säsongen. Sexan Brentford saknar förstemålvakten Caoimhín Kelleher, som är avstängd efter utvisningen mot Newcastle. Mittbacken Nathan Collins är inte helt matchklar.",
    "kallor": [
     {
-     "source": "The Rams Review Podcast",
-     "title": "The Rams Review Podcast: Have Derby FINALLY turned a corner?",
-     "url": "https://podcasters.spotify.com/pod/show/ramsreview/episodes/Have-Derby-FINALLY-turned-a-corner-e3u84f4",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
+     "source": "TWTD",
+     "title": "TWTD: Where Did It Go Wrong For Gary O'Neil?",
+     "url": "https://www.twtd.co.uk/ipswich-town-news/53457",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "The Stacey West Podcast",
-     "title": "The Stacey West Podcast: 517 - Stoke Recap and a Norwich Preview, As The Sheehan Era Starts With A Bang!",
-     "url": "https://shows.acast.com/staceywest/episodes/517-stoke-recap-and-a-norwich-preview-as-the-sheehan-era-sta",
-     "publishedAt": "2026-12-10T00:00:00.000Z"
+     "source": "TWTD",
+     "title": "TWTD: Trio Join O'Neil in Departing Town",
+     "url": "https://www.twtd.co.uk/ipswich-town-news/53458",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+     "source": "West London Sport",
+     "title": "West London Sport: Andrews frustrated after Brentford defeat",
+     "url": "https://www.westlondonsport.com/brentford/andrews-questions-kelleher-red-card-after-brentford-defeat",
+     "publishedAt": "2026-12-19T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Derby County",
-    "Lincoln City"
+    "Ipswich Town",
+    "Brentford"
    ],
    "bilder": [
     {
-     "fil": "derby-county-4951a081.jpg",
+     "fil": "ipswich-town-0713b88a.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cmn509knwe00o"
+     "sida": "https://www.bbc.co.uk/news/videos/cm4ggd47pw57o"
     },
     {
-     "fil": "lincoln-city-f3568d2b.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/news/articles/c5x2wz98ddjno"
+     "fil": "brentford-365c3b33.jpg",
+     "kalla": "ESPN",
+     "foto": "(Photo by Marc Atkins/Getty Images)",
+     "sida": "https://www.espn.com/soccer/story/_/id/50827240/yoane-wissa-brentford-newcastle"
     }
    ]
   },
   {
    "nr": 7,
-   "id": "401880084",
-   "match": "Middlesbrough – Portsmouth",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Serieledaren saknar sin skyttekung",
-   "text": "Utan Will Lankshear har Middlesbrough ingen i straffområdet när inläggen kommer, enligt supporterpodden The Boro Breakdown. Anfallaren, som har gjort 18 mål, är borta några veckor med en skada i baksidan av låret. Serieledaren är obesegrad hemma. Portsmouth har 13 spelare på skadelistan, bland dem anfallaren Colby Bishop. Josh Murphy är tillbaka tidigast i mitten av januari.",
+   "id": "401880076",
+   "match": "Blackburn Rovers – Birmingham City",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Birmingham utbuat efter West Ham-förlusten",
+   "text": "Birminghams spelare och tränaren Davies möttes av burop och hätska utfall efter 0–2 hemma mot West Ham, enligt supportrar på forumet Small Heath Alliance. Laget är femma men har bara vunnit en av de fem senaste matcherna. Blackburn, vars tränare Tony Mowbray klev av i november av hälsoskäl, är utan seger på fyra matcher. På forumet BRFCS klagar supportrar över en lång skadelista.",
    "kallor": [
     {
-     "source": "The Boro Breakdown Podcast",
-     "title": "The Boro Breakdown Podcast: Bouncing Back To The Top!",
-     "url": "https://shows.acast.com/theborobreakdown/episodes/bouncing-back-to-the-top",
-     "publishedAt": "2026-12-13T00:00:00.000Z"
+     "source": "Small Heath Alliance",
+     "title": "Small Heath Alliance: Stanno v Bird v Priske",
+     "url": "https://www.smallheathalliance.com/read.php?1,4139363",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "Pompey-Fans",
-     "title": "Pompey-Fans: Murphy and Arthur suffer Pompey injury setbacks",
-     "url": "https://pompey-fans.fansnetwork.co.uk/news/67468",
-     "publishedAt": "2026-12-18T00:00:00.000Z"
+     "source": "BRFCS",
+     "title": "BRFCS: v Birmingham City (h)",
+     "url": "https://www.brfcs.com/forums/topic/38834-v-birmingham-city-h-261226/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+     "source": "ITV News",
+     "title": "Blackburn Rovers head coach steps down due to health issues",
+     "url": "https://www.itv.com/news/granada/2026-11-17/blackburn-rovers-head-coach-steps-down-due-to-health-issues",
+     "publishedAt": null
     }
    ],
    "lag": [
-    "Middlesbrough",
-    "Portsmouth"
+    "Blackburn Rovers",
+    "Birmingham City"
    ],
    "bilder": [
-    {
-     "fil": "middlesbrough-12c140dd.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cqy7rre845yzo"
-    },
-    {
-     "fil": "portsmouth-fbaa1844.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cvp86x1l7e3zo"
-    }
-   ]
-  },
-  {
-   "nr": 8,
-   "id": "401880082",
-   "match": "Norwich City – Wolverhampton Wanderers",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Norwich samlas kring sjuke tränaren Clement",
-   "text": "Philippe Clements sjukdom har lagt en sorg över hela staden, säger värdarna i supporterpodden The TNC Podcast. Norwichtränaren har bukspottkörtelcancer och behandlas i Belgien. Ryan Garry och staben leder laget tills vidare, och fansen har samlat in över 66 000 pund till ett tifo, enligt My Football Writer. Tvåan Wolves saknar bredd, enligt podden Wolves Fancast: Jordan James är skadad och Bellegarde har varit sjuk.",
-   "kallor": [
-    {
-     "source": "The TNC Podcast | A Norwich City Podcast",
-     "title": "The TNC Podcast | A Norwich City Podcast: Iwan Roberts on his legendary time at Norwich City and the current side",
-     "url": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/Iwan-Roberts-on-his-legendary-time-at-Norwich-City-and-the-current-side-e3u7j3s",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
-    },
-    {
-     "source": "My Football Writer",
-     "title": "My Football Writer: Sincil Bank plays its part in one that will long be remembered",
-     "url": "https://norwichcity.myfootballwriter.com/2026/12/14/sincil-bank-plays-its-part-in-one-that-will-long-be-remembered/",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
-    },
-    {
-     "source": "Wolves Fancast",
-     "title": "Wolves Fancast: Lack of Squad Depth Rears Head - Wolves 1 Millwall 1 Review Show",
-     "url": "https://podcasts.apple.com/gb/podcast/wolves-fancast/id392004249?uo=4",
-     "publishedAt": "2026-12-13T00:00:00.000Z"
-    }
-   ],
-   "lag": [
-    "Norwich City",
-    "Wolverhampton Wanderers"
-   ],
-   "bilder": [
-    {
-     "fil": "norwich-city-10f4aeb7.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cq2d9ywegdedo"
-    },
-    {
-     "fil": "wolverhampton-wanderers-d64cda59.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/news/articles/cqm2j6yvey5go"
-    }
-   ]
-  },
-  {
-   "nr": 9,
-   "id": "401880081",
-   "match": "Southampton – Blackburn Rovers",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Eckert nekar till att ha krånglat till det",
-   "text": "Southamptons tränare Tonda Eckert svarar nej på frågan om han har krånglat till det med alla systembyten, berättar supporterpodden Total Saints Podcast. Laget är obesegrat hemma men föll med 1–4 mot Cardiff senast. Caspar Jander är avstängd och Flynn Downes skadad, enligt fansajten The Ugly Inside. I The Blackburn End Podcast oroas värdarna av att Blackburns energi har sjunkit för varje match under de tillfälliga tränarna.",
-   "kallor": [
-    {
-     "source": "Total Saints Podcast",
-     "title": "Total Saints Podcast: Cardiff 4–1 Southampton! Are the Wheels Coming Off?",
-     "url": "https://shows.acast.com/totalsaintspod/episodes/cardiff-41-southampton-are-the-wheels-coming-off-tsp-408",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
-    },
-    {
-     "source": "The Ugly Inside",
-     "title": "The Ugly Inside: Southampton V Blackburn Rovers The Preview",
-     "url": "https://tui.fansnetwork.co.uk/news/67476",
-     "publishedAt": "2026-12-18T00:00:00.000Z"
-    },
-    {
-     "source": "The Blackburn End Podcast",
-     "title": "The Blackburn End Podcast: NOW WHAT? | Derby Defeat, EFL Refs & Southampton Away",
-     "url": "https://youtu.be/6qHO2Ow8OIY",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
-    }
-   ],
-   "lag": [
-    "Southampton",
-    "Blackburn Rovers"
-   ],
-   "bilder": [
-    {
-     "fil": "southampton-8b0aa75e.jpg",
-     "kalla": "BBC Sport",
-     "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/crjwj5z23531o"
-    },
     {
      "fil": "blackburn-rovers-b8631333.jpg",
      "kalla": "BBC Sport",
      "foto": null,
      "sida": "https://www.bbc.co.uk/sport/football/articles/c6wy44ple39xo"
+    },
+    {
+     "fil": "birmingham-city-1ae4f1bf.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cmlyyw50z642o"
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "id": "401880074",
+   "match": "Cardiff City – Millwall",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Rykte: West Ham spanar på Cardiffspelare",
+   "text": "West Ham har bett en scout göra en profil på en Cardiffspelare, uppger en supporter på Cardiff City Forum utan att nämna namnet. Uppgiften är obekräftad. Cardiff har vunnit de två senaste matcherna med 4–1 och har gjort 28 mål på elva hemmamatcher. Millwall är obesegrat i fyra matcher, varav de tre senaste slutat oavgjort, men har släppt in 22 mål på bortaplan.",
+   "kallor": [
+    {
+     "source": "Cardiff City Forum",
+     "title": "Cardiff City Forum: TEAM NEWS: \" CARDIFF CITY v MILLWALL \" MATCH THREAD",
+     "url": "https://www.cardiffcityforum.co.uk/viewtopic.php?f=2&t=252047",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    }
+   ],
+   "lag": [
+    "Cardiff City",
+    "Millwall"
+   ],
+   "bilder": [
+    {
+     "fil": "cardiff-city-e8d1ee00.jpg",
+     "kalla": "Sky Sports",
+     "foto": null,
+     "sida": "https://www.skysports.com/football/news/13618815/jack-moylan-cardiff-city-forwards-rise-from-irish-league-to-championship-star"
+    },
+    {
+     "fil": "millwall-27f4f0d5.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c6x2ee2n8vxzo"
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "id": "401880073",
+   "match": "Charlton Athletic – Southampton",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Charltons storägare uppges vilja sälja",
+   "text": "Charltons största ägare vill sälja sin del, och klubben håller därför redan hårdare i pengarna. Det uppger en supporter på forumet NOT606. Laget är 17:e efter två raka 1–1-matcher. Southampton är sexa men har förlorat de två senaste bortamatcherna med 1–4. På forumet Saints Web kritiseras tränaren Tonda Eckert för att lita för lite på de unga trots många skador.",
+   "kallor": [
+    {
+     "source": "NOT606",
+     "title": "NOT606: All new Managerial Sacking thread",
+     "url": "https://not606.com/threads/all-new-managerial-sacking-thread.420200/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    },
+    {
+     "source": "SaintsWeb",
+     "title": "SaintsWeb: Injury Watch",
+     "url": "https://www.saintsweb.co.uk/topic/51062-injury-watch/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
+    }
+   ],
+   "lag": [
+    "Charlton Athletic",
+    "Southampton"
+   ],
+   "bilder": [
+    {
+     "fil": "charlton-athletic-383e5a04.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c6zxvz9gpvq5o"
+    },
+    {
+     "fil": "southampton-98bc1885.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/ckr55npgn825o"
     }
    ]
   },
   {
    "nr": 10,
-   "id": "401880077",
-   "match": "Wrexham – Queens Park Rangers",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Wrexhams anfall hänger på Kieffer Moore",
-   "text": "Den som stoppar Kieffer Moore har stoppat hela Wrexham, menar värdarna i supporterpodden Rob. Ryan. Red. De tycker att anfallaren är isolerad och tvingas hämta bollen långt från straffområdet. QPR:s lagkapten Jimmy Dunne har haft en fotledsskada, och något officiellt besked om honom finns inte, enligt sajten Loft for Words. Rumarn Burrell är långt ifrån hundra procent, enligt QPR Podcast. Laget slog Watford med 3–2 senast.",
+   "id": "401880072",
+   "match": "Lincoln City – West Bromwich Albion",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Sheehan väljer bort Lincolns lånespelare",
+   "text": "Lincolns nye tränare Alan Sheehan har inte startat med en enda lånespelare på sina tre matcher. En supporter på forumet Vital Imps tror att lånen byts ut i januari. Sheehan anställdes den 6 december, och laget är obesegrat i de tre senaste matcherna. West Bromwich är trea med 42 poäng, dubbelt så många som Lincoln, och slog Sheffield United med 2–0 senast.",
    "kallor": [
     {
-     "source": "Rob. Ryan. Red.",
-     "title": "Rob. Ryan. Red.: Episode 342: Toughsheet",
-     "url": "https://shows.acast.com/6486dd5af5bfbf001188bea7/episodes/episode-342",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
+     "source": "Vital Imps",
+     "title": "Vital Imps: West Bromwich Albion (h): Score Predictions, Starting XI & Match Thread",
+     "url": "https://forums.vitalfootball.co.uk/threads/west-bromwich-albion-h-score-predictions-starting-xi-match-thread.152772/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "Loft for Words",
-     "title": "Loft for Words: Disneyland for Christmas - Preview",
-     "url": "https://loftforwords.fansnetwork.co.uk/news/67478",
-     "publishedAt": "2026-12-18T00:00:00.000Z"
-    },
-    {
-     "source": "QPR Podcast",
-     "title": "QPR Podcast: Pointless Injuries?",
-     "url": "https://podcasts.apple.com/gb/podcast/qpr-podcast/id968873601?uo=4",
-     "publishedAt": "2026-12-11T00:00:00.000Z"
+     "source": "BBC via Yahoo Sports",
+     "title": "Lincoln name ex-Swansea boss Sheehan as head coach",
+     "url": "https://sports.yahoo.com/general/articles/lincoln-name-ex-swansea-boss-211805949.html",
+     "publishedAt": null
     }
    ],
    "lag": [
-    "Wrexham",
-    "Queens Park Rangers"
+    "Lincoln City",
+    "West Bromwich Albion"
    ],
    "bilder": [
     {
-     "fil": "wrexham-ccfd1b2b.jpg",
-     "kalla": "The Leader",
-     "foto": null,
-     "sida": "https://www.leaderlive.co.uk/news/26814900.wrexham-attendances-fall-christmas-costs-hit-fans/"
-    },
-    {
-     "fil": "queens-park-rangers-0ef8ad1d.jpg",
+     "fil": "lincoln-city-f3568d2b.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cr4gny2yz08jo"
+     "sida": "https://www.bbc.co.uk/news/articles/c5x2wz98ddjno"
+    },
+    {
+     "fil": "west-bromwich-albion-216f7e42.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/ckjww3gy5yxlo"
     }
    ]
   },
   {
    "nr": 11,
-   "id": "401880056",
-   "match": "Leyton Orient – Notts County",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Orientpodden orolig för att tappa Boniface",
-   "text": "Värdarna i supporterpodden The Orient Outlook oroar sig för att Ipswich ska kalla tillbaka Somtochukwu Boniface från lånet. De ser honom som en av Leyton Orients viktigaste spelare. Armando Dobra är ett rött skynke för bortafansen, enligt supportrar på LOFC Forum. Orient har fem segrar och fyra förluster hemma. Notts County är obesegrat i fem matcher och vann med 4–1 i Peterborough senast.",
+   "id": "401879680",
+   "match": "Stoke City – Wrexham",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Moore bröt måltorkan för Wrexham",
+   "text": "Kieffer Moore gjorde mål för första gången på elva matcher när Wrexham slog Queens Park Rangers med 2–1. Laget är tolva, två poäng från playoffplats, men har bara gjort åtta mål på elva bortamatcher. Fyran Stoke tappade ledningen två gånger i 3–3-matchen mot Burnley. Hemma har Mark Robins lag vunnit åtta av elva matcher och släppt in sju mål.",
    "kallor": [
     {
-     "source": "The Orient Outlook Podcast",
-     "title": "The Orient Outlook Podcast: Orient Outlook Podcast",
-     "url": "https://soundcloud.com/orient-outlook/orient-outlook-362031966",
-     "publishedAt": "2026-12-13T00:00:00.000Z"
+     "source": "BBC Sport Wales via Yahoo Sports",
+     "title": "Parkinson's delight as Wrexham duo earn rewards",
+     "url": "https://sports.yahoo.com/soccer/articles/parkinsons-delight-wrexham-duo-earn-180633496.html",
+     "publishedAt": null
     },
     {
-     "source": "LOFC Forum",
-     "title": "LOFC Forum: Prediction thread vs Notts County 19/12/2026",
-     "url": "https://lofcforum.com/forum1/phpBB3/viewtopic.php?t=19343",
-     "publishedAt": "2026-12-18T00:00:00.000Z"
+     "source": "BBC Sport via Yahoo Sports",
+     "title": "Stoke must match resilience with ruthlessness",
+     "url": "https://sports.yahoo.com/soccer/articles/stoke-must-match-resilience-ruthlessness-172905678.html",
+     "publishedAt": null
     }
    ],
    "lag": [
-    "Leyton Orient",
-    "Notts County"
+    "Stoke City",
+    "Wrexham"
    ],
    "bilder": [
     {
-     "fil": "leyton-orient-640e7b19.jpg",
-     "kalla": "East Anglian Daily Times",
-     "foto": null,
-     "sida": "https://www.eadt.co.uk/sport/26821019.ipswich-town---insight-somto-boniface-loan-leyton-orient-far/"
-    },
-    {
-     "fil": "notts-county-474f3995.jpg",
+     "fil": "stoke-city-e35de82c.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cvglrrxrnljyo"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c54gge0vlxj9o"
+    },
+    {
+     "fil": "wrexham-6be9f154.jpg",
+     "kalla": "The Irish News",
+     "foto": null,
+     "sida": "https://www.irishnews.com/sport/soccer/wrexham-return-to-winning-ways-as-long-awaited-issa-kabore-goal-helps-down-qpr-WY36UYEIYZLZPPLSMH5ELI3V34/"
     }
    ]
   },
   {
    "nr": 12,
-   "id": "401880054",
-   "match": "Reading – Leicester City",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Leicester springer mer under Martin",
-   "text": "Leicester låg sist i divisionens löpstatistik de senaste säsongerna, men nu syns det att spelarna anstränger sig, enligt supporterpodden The Leicester City Pubcast. Backen Luke Thomas har en skada ovanför fotleden som enligt tränaren Russell Martin inte ser bra ut. Reading ligger sjua, en poäng bakom, och vann med 5–2 mot Burton senast. Josh Stokes är farligast i omställningar sent i matcherna, menar The Tilehurst End.",
+   "id": "401880070",
+   "match": "Preston North End – Derby County",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Devine ljuspunkten i jumbon Preston",
+   "text": "Alfie Devine visar resten av laget hur det ska gå till, tycker en supporter på forumet NOT606. Han gjorde Prestons mål i 1–1-matchen mot Swansea och fick beröm även av tränaren Graham Alexander. Preston är sist och utan seger på fem matcher. Derby, tre platser och fyra poäng före, är obesegrat i de fem senaste och har bara släppt in två mål i dem.",
    "kallor": [
     {
-     "source": "The Leicester City Pubcast",
-     "title": "The Leicester City Pubcast: Wednesday's Thursday problem",
-     "url": "https://podcasters.spotify.com/pod/show/leicestercitypubcast/episodes/Wednesdays-Thursday-problem-e3u5tna",
-     "publishedAt": "2026-12-13T00:00:00.000Z"
+     "source": "NOT606",
+     "title": "NOT606: Swansea City v Preston North End, Swansea. Com Stadium 19/12/2026 12.30pm",
+     "url": "https://not606.com/threads/swansea-city-v-preston-north-end-swansea-com-stadium-19-12-2026-12-30pm.425929/",
+     "publishedAt": "2026-12-20T00:00:00.000Z"
     },
     {
-     "source": "The Tilehurst End - A Reading FC Podcast",
-     "title": "The Tilehurst End - A Reading FC Podcast: The Tilehurst End Podcast Episode 484: We Could Go On",
-     "url": "https://thetilehurstend.podbean.com/e/the-tilehurst-end-podcast-episode-484-we-could-go-on/",
-     "publishedAt": "2026-12-12T00:00:00.000Z"
+     "source": "Sky Sports",
+     "title": "Swansea 1-1 Preston: Alfie Devine earns point for Lilywhites",
+     "url": "https://www.skysports.com/football/news/13624046/swansea-1-1-preston-alfie-devine-earns-point-for-lilywhites",
+     "publishedAt": null
     }
    ],
    "lag": [
-    "Reading",
-    "Leicester City"
+    "Preston North End",
+    "Derby County"
    ],
    "bilder": [
     {
-     "fil": "reading-4eca2cb8.jpg",
+     "fil": "preston-north-end-680753c8.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/c61k9y0kn49do"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c94gnnz68gk4o"
     },
     {
-     "fil": "leicester-city-cc1bd9b3.jpg",
+     "fil": "derby-county-66319128.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cmy0e6z43zddo"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c8r4402k311do"
     }
    ]
   },
   {
    "nr": 13,
-   "id": "401880051",
-   "match": "Wigan Athletic – Peterborough United",
-   "avspark": "2026-12-19T15:00:00.000Z",
-   "rubrik": "Wigan låter gärna motståndaren ha bollen",
-   "text": "Wigans tränare Gary Caldwell låter medvetet motståndaren ha bollen, menar supporterpodden Progress With Unity. Mot Luton räckte 38 procents bollinnehav till seger med 3–1, och laget är obesegrat i fem matcher. Ryan Trevitt byttes ut, och en av värdarna oroar sig för hans baksida lår. Peterborough är 21:a och har fem raka matcher utan seger. Januarifönstret räcker inte som räddning, tror supportrarna i Up The Poshcast.",
+   "id": "401879679",
+   "match": "West Ham United – Norwich City",
+   "avspark": "2026-12-26T15:00:00.000Z",
+   "rubrik": "Norwich väntas sakna Kvistgaarden i London",
+   "text": "Mathias Kvistgaarden är avstängd mot West Ham, enligt supportrar på forumet Vital Norwich, som oroar sig för att sakna hans löpningar. Flera av dem vill också peta kaptenen Kenny McLean, som visades ut mot Wolves. Norwich är obesegrat i fem matcher. West Ham har vunnit två raka med 2–0. På forumet WHU606 vill supportrar att Soucek behåller kaptensbindeln när Bowen är tillbaka.",
    "kallor": [
     {
-     "source": "Progress With Unity Podcast",
-     "title": "Progress With Unity Podcast: Running On",
-     "url": "https://podcasts.apple.com/gb/podcast/progress-with-unity-podcast/id550919658?uo=4",
-     "publishedAt": "2026-12-13T00:00:00.000Z"
+     "source": "Vital Norwich",
+     "title": "Vital Norwich: Team Vs wolves",
+     "url": "https://forums.vitalfootball.co.uk/threads/team-vs-wolves.152752/",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     },
     {
-     "source": "Up The Poshcast",
-     "title": "Up The Poshcast: Peterborough United 0-0 Barnsley | Will January actually save us?",
-     "url": "https://rss.com/podcasts/uptheposhcast/3414073",
-     "publishedAt": "2026-12-14T00:00:00.000Z"
+     "source": "WHU606",
+     "title": "WHU606: MOTM vs Birmingham",
+     "url": "https://www.whu606.com/discussion/12801/motm-vs-birmingham",
+     "publishedAt": "2026-12-21T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Wigan Athletic",
-    "Peterborough United"
+    "West Ham United",
+    "Norwich City"
    ],
    "bilder": [
     {
-     "fil": "wigan-athletic-f1ca8fa4.jpg",
-     "kalla": "Sports Mole",
-     "foto": null,
-     "sida": "https://www.sportsmole.co.uk/football/wigan-athletic/preview/wigan-vs-peterborough-prediction-team-news-lineups_611418.html"
-    },
-    {
-     "fil": "peterborough-united-f0f857a5.jpg",
+     "fil": "west-ham-united-ff81ff01.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/news/articles/cmy97wxxyrg5o"
+     "sida": "https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo"
+    },
+    {
+     "fil": "norwich-city-e2be74ad.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cm9d7d30304no"
     }
    ]
   }
