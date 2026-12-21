@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T17:05:32.043Z",
+ "uppdaterad": "2026-12-21T17:06:57.350Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -2365,6 +2365,113 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-21T16:55:18.262Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879679",
+   "match": "West Ham United – Norwich City",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T17:06:45.887Z",
+   "text": "Norwich lämnar kaptenen hemma efter hårdragning\n\nNorwich vann senast trots två utvisningar och reser nu till London Stadium utan sin kapten och en av sina målgörare. Där väntar Scott Parkers West Ham, som har hållit nollan två matcher i rad men har haft det besvärligt på egen gräsmatta.\n\nKenny McLean är lagkapten i Norwich och bör veta var man har händerna. Mot Wolves drog han Ladislav Krejci i håret strax före paus. Domaren visade först gult kort, talade med sin assistent och bytte till rött [1]. Mathias Kvistgaarden gjorde lagets tredje mål och fick sedan sitt andra gula kort. Båda är avstängda på annandagen, och Kvistgaarden har sju ligamål i år [2]. Sådant tar man upp på torsdagsträningen, helst före matchen.\n\nÄndå vann Norwich med 3–1, och två av målen kom efter McLeans utvisning [1]. Huvudtränaren Philippe Clement är allvarligt sjuk och var inte på plats [1]. Läktarna hyllade honom före avspark, och Ryan Garry talade till spelarna efteråt [3]. Laget har nu elva raka ligamatcher utan förlust [2]. Ett lag som håller ihop på det viset står rätt även på hörnorna.\n\nWest Ham har vunnit två raka ligamatcher med 2–0 [2], men hemma har det blivit fyra förluster på elva försök. Bortalaget har exakt samma facit på sin hemmaplan, så ingen av dem kan skylla på gräset. Kaptenen Jarrod Bowen väntas tillbaka först i januari, enligt en anonym källa hos The West Ham Way. Högerbacken Kyle Walker-Peters, borta sedan oktober, kan däremot hinna till annandagen. Manor Solomon är osäker sedan han bytts ut mot Birmingham [4]. Båda lagen saknar alltså sin kapten, och då får någon annan peka vid de fasta situationerna.\n\nTipset: 1 (Kaptenen är avstängd)\n\nPrognosen ger West Ham 1,72 och spelbolaget 1,71, så där råder ordning. Prognosen räknar bara mål och tabelläge och vet därför inget om att McLean och Kvistgaarden är avstängda [1]. Det talar för hemmalaget. Norwich har dessutom gjort 8,6 mål mer än chanserna brukar ge, och nu saknas en av dem som gjort målen. Emot talar elva raka ligamatcher utan förlust för Norwich [1], West Hams fyra hemmaförluster och att Bowen väntas bli borta till januari [2]. Krysset står i 4,76 och är första reserv om kupongen har plats. Jag ringar in ettan. Ett lag utan kapten ställer upp sig sämre på hörnor, och det ser du redan på uppvärmningen.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Norwich lämnar kaptenen hemma efter hårdragning",
+   "lead": "Norwich vann senast trots två utvisningar och reser nu till London Stadium utan sin kapten och en av sina målgörare. Där väntar Scott Parkers West Ham, som har hållit nollan två matcher i rad men har haft det besvärligt på egen gräsmatta.",
+   "paragraphs": [
+    "Kenny McLean är lagkapten i Norwich och bör veta var man har händerna. Mot Wolves drog han Ladislav Krejci i håret strax före paus. Domaren visade först gult kort, talade med sin assistent och bytte till rött [1]. Mathias Kvistgaarden gjorde lagets tredje mål och fick sedan sitt andra gula kort. Båda är avstängda på annandagen, och Kvistgaarden har sju ligamål i år [2]. Sådant tar man upp på torsdagsträningen, helst före matchen.",
+    "Ändå vann Norwich med 3–1, och två av målen kom efter McLeans utvisning [1]. Huvudtränaren Philippe Clement är allvarligt sjuk och var inte på plats [1]. Läktarna hyllade honom före avspark, och Ryan Garry talade till spelarna efteråt [3]. Laget har nu elva raka ligamatcher utan förlust [2]. Ett lag som håller ihop på det viset står rätt även på hörnorna.",
+    "West Ham har vunnit två raka ligamatcher med 2–0 [2], men hemma har det blivit fyra förluster på elva försök. Bortalaget har exakt samma facit på sin hemmaplan, så ingen av dem kan skylla på gräset. Kaptenen Jarrod Bowen väntas tillbaka först i januari, enligt en anonym källa hos The West Ham Way. Högerbacken Kyle Walker-Peters, borta sedan oktober, kan däremot hinna till annandagen. Manor Solomon är osäker sedan han bytts ut mot Birmingham [4]. Båda lagen saknar alltså sin kapten, och då får någon annan peka vid de fasta situationerna."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The Pink Un",
+     "title": "Norwich City 3-1 Wolves: Match report, player ratings",
+     "url": "https://www.pinkun.com/sport/matchreports/26832363.norwich-city-3-1-wolves-match-report-player-ratings/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "West Ham World",
+     "title": "West Ham handed big double boost ahead of Boxing Day clash with in-form Norwich City",
+     "url": "https://westhamworld.co.uk/news/norwich-city-suspensions-west-ham-boxing-day",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "My Football Writer",
+     "title": "Norwich City 3-1 Wolves: Nine-man Norwich do it for Clement",
+     "url": "https://norwichcity.myfootballwriter.com/2026/12/20/norwich-city-3-1-wolves-nine-man-norwich-do-it-for-clement/",
+     "publishedAt": null
+    },
+    {
+     "n": 4,
+     "source": "The West Ham Way",
+     "title": "Exclusive: ExWHUEmployee reveals West Ham injury boost",
+     "url": "https://www.thewesthamway.com/2026/12/21/exclusive-exwhuemployee-reveals-west-ham-injury-boost/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger West Ham 1,72 och spelbolaget 1,71, så där råder ordning. Prognosen räknar bara mål och tabelläge och vet därför inget om att McLean och Kvistgaarden är avstängda [1]. Det talar för hemmalaget. Norwich har dessutom gjort 8,6 mål mer än chanserna brukar ge, och nu saknas en av dem som gjort målen. Emot talar elva raka ligamatcher utan förlust för Norwich [1], West Hams fyra hemmaförluster och att Bowen väntas bli borta till januari [2]. Krysset står i 4,76 och är första reserv om kupongen har plats. Jag ringar in ettan. Ett lag utan kapten ställer upp sig sämre på hörnor, och det ser du redan på uppvärmningen.",
+    "signs": [
+     0
+    ],
+    "note": "Kaptenen är avstängd",
+    "sources": [
+     {
+      "n": 1,
+      "source": "West Ham World",
+      "title": "West Ham handed big double boost ahead of Boxing Day clash with in-form Norwich City",
+      "url": "https://westhamworld.co.uk/news/norwich-city-suspensions-west-ham-boxing-day",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "The West Ham Way",
+      "title": "Exclusive: ExWHUEmployee reveals West Ham injury boost",
+      "url": "https://www.thewesthamway.com/2026/12/21/exclusive-exwhuemployee-reveals-west-ham-injury-boost/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T17:06:45.887Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Favoriten har redan räknat in segern. Alla tittar på att Norwich saknar sin avstängda kapten McLean och målgöraren Kvistgaarden, och så slutar de läsa. Jag tittar på vad laget gjorde mot Wolves när kaptenen hade åkt ut. Då gjorde de två mål till och vann med 3–1. Ett sådant lag vet vad det ska göra, även när det går åt helvete runt omkring.",
+     "Norwich har elva raka ligamatcher utan förlust, och det är organisation, ingenting annat. West Ham har förlorat fyra gånger hemma och saknar dessutom sin egen kapten, Bowen. Norwich kan stå lågt, hålla ihop laget och vänta på sitt läge, och hemmalaget blir otåligt på egen plan. Det har jag sett från bänken fler gånger än jag vill erkänna, oftast från fel håll. Total kontroll, jag ringar in tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–1",
+    "tips": "2026-12-21T17:06:45.887Z",
+    "uppdrag": {
+     "fraser": [
+      "Total kontroll",
+      "Nej nej nej"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 2,
+      "favorit": 0,
+      "lag": "Norwich City",
+      "mot": "West Ham United",
+      "odds": 4.2,
+      "favoritOdds": 1.714,
+      "rad": "Favoriten har redan räknat in segern."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T17:06:50.612Z",
+    "attempts": 1
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
