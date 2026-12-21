@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-21T16:51:08.944Z",
+ "uppdaterad": "2026-12-21T16:52:30.782Z",
  "omgang": {
   "id": "2026-12-26-st4985",
   "matcher": [
@@ -1368,6 +1368,99 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-18T15:17:03.245Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879197",
+   "match": "Everton – Sunderland",
+   "avspark": "2026-12-26T15:00Z",
+   "writtenAt": "2026-12-21T16:52:09.403Z",
+   "text": "Moyes vill att anfallaren står upp\n\nEverton har gått sex ligamatcher utan seger, och David Moyes har tröttnat på att se sin anfallare Thierno Barry på gräset. På annandagen kommer ett Sunderland som hämtade upp två mål i söndags och räknar dagarna till två återkomster.\n\nEfter förlusten mot Nottingham Forest med 1–2 sade Moyes att han ville se Barry sluta falla och hålla sig på benen, och att han borde uppträda som en centerforward på sex fot och fyra tum, enligt Goal [1]. Det är en rimlig begäran. I Tjäderfors hade vi en lång anfallare som låg ner så ofta att vaktmästaren krattade runt honom. Barry är lagets enda renodlade anfallare sedan affären med Folarin Balogun sprack i somras [1], så Moyes får nog lära honom stå.\n\nBarry missade två bra lägen före Forests första mål, och Forest hade 34 bollkontakter i Evertons straffområde före paus, enligt ToffeeWeb [2]. Moyes saknade vilja, intensitet och fysik och bytte tre man i halvlek. En av dem, Harrison Armstrong, gjorde sitt första mål för klubben [2]. James Garner träffade stolpen [2] men är avstängd på annandagen, så mittfältet måste ändå ritas om.\n\nSunderland låg under med 0–2 hemma mot Crystal Palace innan Kevin Danso kvitterade sent, och Régis Le Bris förklarade vändningen med intensiteten, enligt Hayters [3]. Brian Brobbey fick ett bakslag på träningen och missade matchen, medan Le Bris hoppas att Wilson Isidor och Enzo Le Fée är nära spel till annandagen [3]. De behövs, för Sunderland har gjort 14 mål på 16 ligamatcher. I maj vann de ändå borta mot Everton med 3–1. Två tränare har alltså ägnat veckan åt samma ord, och vem som har fått gehör ser du redan på uppvärmningen.\n\nTipset: 1X (Stå upp, Barry)\n\nPrognosen ger Everton 1,96, krysset 3,45 och Sunderland 5,00. Den bygger på mål och tabelläge och vet därför inget om att Garner är avstängd eller att Moyes kallar spelet svagt under flera veckor [1]. Det talar för krysset. Åt andra hållet drar att Everton bara har förlorat en av sju ligamatcher hemma, och att Sunderland gör få mål och har Brobbey osäker efter ett bakslag [2]. Kommer Isidor och Le Fée tillbaka, som Le Bris hoppas [2], blir Sunderland farligare, men knappast så mycket att jag vill ha med tvåan. Troligaste resultatet är 1–0, följt av 0–0 och 1–1, och det är så jag ser matchen också. Jag ringar in ettan och krysset.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Moyes vill att anfallaren står upp",
+   "lead": "Everton har gått sex ligamatcher utan seger, och David Moyes har tröttnat på att se sin anfallare Thierno Barry på gräset. På annandagen kommer ett Sunderland som hämtade upp två mål i söndags och räknar dagarna till två återkomster.",
+   "paragraphs": [
+    "Efter förlusten mot Nottingham Forest med 1–2 sade Moyes att han ville se Barry sluta falla och hålla sig på benen, och att han borde uppträda som en centerforward på sex fot och fyra tum, enligt Goal [1]. Det är en rimlig begäran. I Tjäderfors hade vi en lång anfallare som låg ner så ofta att vaktmästaren krattade runt honom. Barry är lagets enda renodlade anfallare sedan affären med Folarin Balogun sprack i somras [1], så Moyes får nog lära honom stå.",
+    "Barry missade två bra lägen före Forests första mål, och Forest hade 34 bollkontakter i Evertons straffområde före paus, enligt ToffeeWeb [2]. Moyes saknade vilja, intensitet och fysik och bytte tre man i halvlek. En av dem, Harrison Armstrong, gjorde sitt första mål för klubben [2]. James Garner träffade stolpen [2] men är avstängd på annandagen, så mittfältet måste ändå ritas om.",
+    "Sunderland låg under med 0–2 hemma mot Crystal Palace innan Kevin Danso kvitterade sent, och Régis Le Bris förklarade vändningen med intensiteten, enligt Hayters [3]. Brian Brobbey fick ett bakslag på träningen och missade matchen, medan Le Bris hoppas att Wilson Isidor och Enzo Le Fée är nära spel till annandagen [3]. De behövs, för Sunderland har gjort 14 mål på 16 ligamatcher. I maj vann de ändå borta mot Everton med 3–1. Två tränare har alltså ägnat veckan åt samma ord, och vem som har fått gehör ser du redan på uppvärmningen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Goal",
+     "title": "'I wanted him to act like a 6ft 4in centre-forward' - David Moyes slams Thierno Barry and blasts Everton's lack of desire after Forest loss",
+     "url": "https://www.goal.com/en-us/news/wanted-act-like-6ft-4in-centre-forward-david-moyes-slams-thierno-barry-blasts-evertons-lack-desire-forest-loss/bltdc71cb86ff2f1ad4",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "ToffeeWeb",
+     "title": "Moyes bemoans another poor Everton performance after Forest defeat",
+     "url": "https://www.toffeeweb.com/season/26-27/news/moyes-bemoans-another-poor-everton-performance-after-forest-defeat/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Hayters",
+     "title": "Le Bris on Brobbey's injury setback and draw with Crystal Palace",
+     "url": "https://hayters.com/le-bris-on-brobbeys-injury-setback-and-draw-with-crystal-palace/",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Everton 1,96, krysset 3,45 och Sunderland 5,00. Den bygger på mål och tabelläge och vet därför inget om att Garner är avstängd eller att Moyes kallar spelet svagt under flera veckor [1]. Det talar för krysset. Åt andra hållet drar att Everton bara har förlorat en av sju ligamatcher hemma, och att Sunderland gör få mål och har Brobbey osäker efter ett bakslag [2]. Kommer Isidor och Le Fée tillbaka, som Le Bris hoppas [2], blir Sunderland farligare, men knappast så mycket att jag vill ha med tvåan. Troligaste resultatet är 1–0, följt av 0–0 och 1–1, och det är så jag ser matchen också. Jag ringar in ettan och krysset.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Stå upp, Barry",
+    "sources": [
+     {
+      "n": 1,
+      "source": "ToffeeWeb",
+      "title": "Moyes bemoans another poor Everton performance after Forest defeat",
+      "url": "https://www.toffeeweb.com/season/26-27/news/moyes-bemoans-another-poor-everton-performance-after-forest-defeat/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Hayters",
+      "title": "Le Bris on Brobbey's injury setback and draw with Crystal Palace",
+      "url": "https://hayters.com/le-bris-on-brobbeys-injury-setback-and-draw-with-crystal-palace/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-21T16:52:09.403Z",
+    "attempts": 1
+   },
+   "hasse": {
+    "stycken": [
+     "Everton har gått sex ligamatcher utan seger, och senast hade Nottingham Forest 34 bollkontakter i deras straffområde före paus. Då har man ingen organisation framför backlinjen. Nu är dessutom James Garner avstängd, så Moyes får bygga om mittfältet. Att anfallaren Barry ramlar för lätt är ett jävla litet bekymmer i jämförelse.",
+     "Sunderland gör för få mål för att jag ska tro att de vinner. Men de hämtade upp två mål mot Crystal Palace, och ett lag som gör det vet vad det håller på med även när det går emot. Everton är svårslaget hemma, men att de skulle vara klar favorit köper jag aldrig. Jag sätter ett ensamt kryss och sover gott på det."
+    ],
+    "tecken": [
+     1
+    ],
+    "resultat": "1–1",
+    "tips": "2026-12-21T16:52:09.403Z",
+    "uppdrag": {
+     "fraser": [
+      "Det köper jag aldrig",
+      "Solklart"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-21T16:52:30.070Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
