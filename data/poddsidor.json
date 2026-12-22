@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-22T04:15:01.729Z",
+ "uppdaterad": "2026-12-22T04:19:44.388Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,10 +103,10 @@
     "Manchester City"
    ],
    "avspark": "2026-12-26T20:00:00.000Z",
-   "skriven": "2026-12-22T04:09:28.718Z",
-   "rubrik": "Newcastle hoppas att City kommer för att spela",
+   "skriven": "2026-12-22T04:19:44.388Z",
+   "rubrik": "Citys målvaktsfråga: peta honom, men kanske inte här",
    "ingress": null,
-   "summering": "Newcastle ser ett City som väntas spela sitt eget spel som en chans att få liv i hemmapubliken. Citys supportrar grubblar i stället över Donnarumma och Marescas försiktiga spel.",
+   "summering": "Newcastle har gått från att vilja byta Jaissle till att längta efter en vild annandag. City reser norrut med en målvakt ingen litar på och ett mittfält som kanske är för lätt.",
    "delar": [
     {
      "lag": "Newcastle United",
@@ -279,9 +279,9 @@
       }
      ],
      "text": [
-      "I podden True Faith väntar man på det verkliga provet för Matias Fernandez-Pardo. Ipswich och Brentford ställde backlinjen högt och straffades, men ingen vet hur han klarar ett lågt försvar.",
-      "Just därför ses City som ett motstånd som passar. Oron gäller lag som kommer till St James' Park för att försvara sig, och City väntas spela sitt eget spel.",
-      "För sex veckor sedan ville en del supportrar byta ut Matthias Jaissle redan före derbyt mot Sunderland. Nu får han respekt för att han aldrig övergav sitt system, och på forumet erkänner en tidigare skeptiker att han gör det bra ”med det här skräpet”."
+      "True Faith-podden oroar sig mindre för City än för lagen som kommer till St James' Park och försvarar sig. City väntas spela sitt eget spel, och det passar Matias Fernandez-Pardo, som hittills bara har mött lag med hög backlinje.",
+      "För sex veckor sedan, i halvtid mot Arsenal, ville delar av läktaren byta Matthias Jaissle före derbyt mot Sunderland. Nu respekteras han för att han aldrig övergav sitt system.",
+      "På Vital Talk of the Tyne överväger en tidigare skeptiker att be om ursäkt: tränaren får ut mycket ”med det här skräpet”."
      ],
      "citat": {
       "sagt": "Bortsett från den där enorma nian går de inte för fullt. Det här är inte Peps City. De går att ta.",
@@ -294,7 +294,7 @@
       "Matias Fernandez-Pardo",
       "Matthias Jaissle"
      ],
-     "paSpel": "Chansen till den stora hemmakvällen som ska väcka en nervös St James' Park."
+     "paSpel": "Den stora hemmadagen som saknats, och chansen att väcka en nervös St James' Park."
     },
     {
      "lag": "Manchester City",
@@ -304,6 +304,13 @@
        "avsnitt": "Hull City Review | City avoid late scare to pick up much-needed win",
        "datum": "2026-12-21",
        "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/hull-city-review-city-avoid-late-scare-to-pick-up-much-neede",
+       "typ": "podd"
+      },
+      {
+       "podd": "Blue Moon Podcast - A Manchester City Show",
+       "avsnitt": "All the Best, Kind Regards, Cheers and Best Wishes",
+       "datum": "2026-12-20",
+       "adress": "https://podcasts.apple.com/gb/podcast/blue-moon-podcast-a-manchester-city-show/id327055102?uo=4",
        "typ": "podd"
       },
       {
@@ -340,6 +347,17 @@
        "amne": "elva",
        "punkter": [
         {
+         "t": "Det lätta mittfältet med Rayan Cherki fungerade mot ett lag som backade hem, men det håller inte när det blir tätt på mitten. Borta mot Newcastle vill Dan Burke ha in Ayyoub Bouaddi bredvid Elliot Anderson.",
+         "s": "o",
+         "podd": [
+          "Blue Moon Podcast - A Manchester City Show"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Gianluigi Donnarumma bör petas efter ännu ett grovt misstag mot Hull, och Gerónimo Rulli är redo att ta över i målet, anser City Xtras skribent.",
          "s": "o",
          "podd": [
@@ -349,17 +367,6 @@
           "2026-12-20"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Den andre värden vill se Donnarumma utanför laget redan nu. Han tycker att målvakten såg knäckt ut efter misstaget mot Hull och behöver komma bort från strålkastarljuset, inte kastas in i en kokande arena på annandagen.",
-         "s": "o",
-         "podd": [
-          "The City Ramble"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -389,6 +396,17 @@
          "typ": "podd"
         },
         {
+         "t": "Supportrarna litar inte längre på Donnarumma. De väntar sig en tavla i varje match, och eftersom Rulli värvades för cuperna ser de ingen som kan ta hans plats.",
+         "s": "o",
+         "podd": [
+          "Blue Moon Podcast - A Manchester City Show"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "City vinner, men uppställningen med fyra mittbackar och två defensiva mittfältare gör uppbyggnadsspelet trögt. Det menar en supporter som tycker att laget fick slita alldeles för hårt för segern mot Hull.",
          "s": "o",
          "podd": [
@@ -398,28 +416,6 @@
           "2026-12-20"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Förra säsongen vägde Donnarummas räddningar upp bristerna med fötterna. I år räddar han sämre, och utan Rodri och Bernardo Silva finns ingen som döljer hans problem i uppbyggnadsspelet.",
-         "s": "o",
-         "podd": [
-          "The City Ramble"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Iliman Ndiaye hyllas för allt han gör med bollen, men avsluten oroar. Målet nyligen skulle lossa på proppen, men värden tycker att han snarare har gått bakåt och tvivlar på att avslut går att träna in.",
-         "s": "o",
-         "podd": [
-          "The City Ramble"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -436,28 +432,43 @@
           "2026-12-21"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Hull lät City ha bollen, medan de flesta lag numera pressar högt och tvingar fram passningar till Donnarumma. Värdarna undrar om segern lurar dem att tro att laget har kommit längre än det har.",
+         "s": "o",
+         "podd": [
+          "Blue Moon Podcast - A Manchester City Show"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "I podden The City Ramble tror man att lagkamraterna har börjat undvika att spela hem till Gianluigi Donnarumma. Mot Hull valde en utespelare hellre en svår väg framåt än den enkla passningen bakåt.",
-      "Ändå är värdarna kluvna. Den ene vill peta honom men drar sig för att göra det just före St James' Park, där City kan behöva sin bästa skottstoppare. City Xtra anser att Gerónimo Rulli är redo.",
-      "På forumet Vital City Chat har man inte bestämt sig om Enzo Maresca. Med fyra mittbackar och två defensiva mittfältare blir uppbyggnaden ”väldigt seg”."
+      "Podden The City Ramble vill egentligen peta Gianluigi Donnarumma, men inte just före St James' Park. Joe Olivier vill ha kvar sin bästa skottstoppare om City pressas, medan medvärden tycker att målvakten såg knäckt ut mot Hull. På Blue Moon Podcast väntar man sig ”någon sorts tavla” i varje match.",
+      "Mittfältet med Rayan Cherki fungerade mot ett Hull som backade hem, men borta vill Dan Burke ha in Ayyoub Bouaddi bredvid Elliot Anderson.",
+      "På Vital City Chat har man ännu inte bestämt sig om Enzo Maresca och hans försiktiga taktik."
      ],
      "citat": {
-      "sagt": "Misstaget är så grovt att det nästan måste bestraffas. Och jag tror att han nog behöver lite tid utanför strålkastarljuset.",
-      "vem": null,
-      "podd": "The City Ramble",
+      "sagt": "Hulls sätt att spela den här matchen, jag vet inte, lurar det oss att tro att City har kommit längre än de har?",
+      "vem": "David Mooney",
+      "podd": "Blue Moon Podcast - A Manchester City Show",
       "typ": "podd",
-      "datum": "2026-12-21"
+      "datum": "2026-12-20"
      },
      "namn": [
       "Gianluigi Donnarumma",
-      "Gerónimo Rulli",
+      "Joe Olivier",
+      "Rayan Cherki",
+      "Dan Burke",
+      "Ayyoub Bouaddi",
+      "Elliot Anderson",
       "Enzo Maresca"
      ],
-     "paSpel": "Främst om Donnarumma ska kastas in i en kokande arena eller få vila."
+     "paSpel": "Ett kvitto på om kontrollen mot Hull var på riktigt."
     }
    ]
   },
@@ -3992,14 +4003,28 @@
     "Norwich City"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-21T18:51:46.307Z",
-   "rubrik": "Norwich saknar sin tränare, inte sin kapten",
+   "skriven": "2026-12-22T04:15:33.351Z",
+   "rubrik": "Norwichs supportrar saknar inte sin kapten",
    "ingress": null,
-   "summering": "West Ham har hittat en hårdhet som supportrarna länge har efterlyst, men de tvivlar på pressen. Norwich hålls samman av omtanken om Clement, medan försvaret läcker och frågan om en vikarie skaver.",
+   "summering": "West Ham har hittat en ledare i Soucek och ett lag som kämpar ihop. Norwich sluter upp bakom den sjuke Clement, men ryktet om Edwards och frågan om McLean skaver.",
    "delar": [
     {
      "lag": "West Ham United",
      "kallor": [
+      {
+       "podd": "KUMB",
+       "avsnitt": "⚽ West Ham Utd V Norwich City: match thread · The January Transfer Window · Merci Payet",
+       "datum": "2026-12-22",
+       "adress": "https://www.kumb.com/forum/viewtopic.php?t=194201",
+       "typ": "forum"
+      },
+      {
+       "podd": "WHU606",
+       "avsnitt": "MOTM vs Birmingham · Birmingham City v West Ham United - Saturday 19th December. 12.30pm on SKY. · Daniel Kretinsky",
+       "datum": "2026-12-21",
+       "adress": "https://www.whu606.com/discussion/12801/motm-vs-birmingham",
+       "typ": "forum"
+      },
       {
        "podd": "KUMB",
        "avsnitt": "⚽ West Ham Utd V Norwich City: match thread · ⚽ Birmingham City vs West Ham Utd: match thread · The January Transfer Window",
@@ -4016,6 +4041,13 @@
       },
       {
        "podd": "Claret & Hugh",
+       "avsnitt": "Norwich City call up beckons for West Ham’s invisible man",
+       "datum": "2026-12-20",
+       "adress": "https://www.claretandhugh.info/norwich-city-call-up-beckons-for-west-hams-invisible-man/",
+       "typ": "media"
+      },
+      {
+       "podd": "Claret & Hugh",
        "avsnitt": "Update on Solomon ankle injury means an anxious wait | West Ham News",
        "datum": "2026-12-20",
        "adress": "https://www.claretandhugh.info/update-on-solomon-ankle-injury-means-an-anxious-wait-west-ham-news/",
@@ -4029,17 +4061,28 @@
        "typ": "media"
       },
       {
-       "podd": "Claret & Hugh",
-       "avsnitt": "West Ham Player Ratings | Birmingham City 0–2 West Ham as Parker Gets Important Win",
-       "datum": "2026-12-19",
-       "adress": "https://www.claretandhugh.info/west-ham-player-ratings-birmingham-city-0-2-west-ham-as-parker-gets-important-win/",
-       "typ": "media"
+       "podd": "West Ham World",
+       "avsnitt": "\"Manor said...\" - Scott Parker delivers update after fresh West Ham injury blow v Birmingham",
+       "datum": "2026-12-20",
+       "adress": "https://westhamworld.co.uk/team-news-2/west-ham-injury-news-manor-solomon-ankle",
+       "typ": "lokal"
       }
      ],
      "grupper": [
       {
        "amne": "trupp",
        "punkter": [
+        {
+         "t": "Manor Solomon skadade sig den 19 december och sällade sig till West Hams skadade yttrar. Enligt skribenten finns det nu i princip inga kantspelare kvar i truppen.",
+         "s": "b",
+         "podd": [
+          "Claret & Hugh"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "media"
+        },
         {
          "t": "Manor Solomon är tveksam efter en smäll mot fotleden mot Birmingham. Han försökte spela vidare men hade för ont. Tränaren Scott Parker hoppas att det inte är så allvarligt, men beskedet dröjer.",
          "s": "b",
@@ -4065,8 +4108,35 @@
        ]
       },
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Flera vill ha in Valentín Castellanos i stället för Manor Solomon. En supporter menar däremot att pressen fungerar bara när Pablo leder den: med Castellanos längst fram tror medspelarna inte att han kommer nära, och då satsar de inte själva.",
+         "s": "o",
+         "podd": [
+          "WHU606"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna lyfter fram Tomás Soucek som lagets verkliga ledare. Han låter inte medspelarna köras över, varken av motståndarna eller av domaren. Många tycker att han ska behålla kaptensbindeln även när Jarrod Bowen kommer tillbaka.",
+         "s": "o",
+         "podd": [
+          "WHU606"
+         ],
+         "datum": [
+          "2026-12-20"
+         ],
+         "typ": "forum"
+        },
         {
          "t": "Valet av anfallare avgör hur hela laget pressar, menar en supporter. När Pablo går först följer de andra med, men bakom Castellanos blir pressen halvhjärtad.",
          "s": "o",
@@ -4106,65 +4176,29 @@
          "typ": "forum"
         }
        ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Norwich saknar kaptenen Kenny McLean och anfallaren Mathias Kvistgaarden, som båda blev utvisade mot Wolverhampton och är avstängda. Dessutom är sju spelare skadade, bland dem Mohamed Toure, Anis Slimane och Oscar Schwartau.",
-         "s": "b",
-         "podd": [
-          "Green Street Hammers"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Kämpaglöden som räckte i Birmingham räcker inte hemma mot Norwich, varnar en supporter som annars är mer hoppfull än på länge. Nu krävs list och tålamod för att få hål på motståndaren.",
-         "s": "o",
-         "podd": [
-          "KUMB"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Norwich senaste seger, med utvisningar och allt, har gjort intryck. En supporter menar att tränarens sjukdom har svetsat samman laget och att de var klart bättre även med tio man, men att försvaret ser skakigt ut.",
-         "s": "o",
-         "podd": [
-          "KUMB"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        }
-       ]
       }
      ],
      "text": [
-      "Alla West Ham-supportrar har inte bråttom upp. På forumet KUMB tror en av dem att ett år till i Championship vore bästa sättet att bli av med ”legosoldaterna med långa kontrakt och vansinniga löner”.",
-      "I Birmingham såg supportrarna ändå något nytt: spelare som kastade sig in i situationerna, och i Morato och Magassa den fulhet som laget har saknat.",
-      "Pressen är en annan sak. När Pablo går först hänger de andra på, menar en supporter, men bakom Castellanos blir den halvhjärtad. Och det är Castellanos som väntas spela längst fram."
+      "På WHU606 vill allt fler att Tomás Soucek får behålla kaptensbindeln även när Jarrod Bowen är tillbaka. Bowen leder med sitt spel, men det är Soucek som pratar, skyddar de unga och säger sitt till domaren.",
+      "Mer oense är man om vem som ska stå längst fram. Enligt en supporter hänger laget på i pressen när Pablo går först, medan pressen blir halvhjärtad bakom Valentín Castellanos eftersom ingen tror att han kommer nära.",
+      "På KUMB vill någon till och med ha ett år till i Championship, för att hinna rensa ut ”legosoldaterna med långa kontrakt och vansinniga löner”."
      ],
      "citat": {
-      "sagt": "Norwich hemma blir något helt annat, och vi kommer att behöva mer list och tålamod för att få hål på dem.",
-      "vem": "Cottee's Parting",
-      "podd": "KUMB",
+      "sagt": "Vi vann den här för att vi försvarade oss som om livet hängde på det, det var allt.",
+      "vem": "Lukerz",
+      "podd": "WHU606",
       "typ": "forum",
-      "datum": "2026-12-21"
+      "datum": "2026-12-20"
      },
      "namn": [
-      "Morato",
-      "Magassa",
+      "Tomás Soucek",
+      "Jarrod Bowen",
+      "Soucek",
+      "Bowen",
       "Pablo",
-      "Castellanos"
+      "Valentín Castellanos"
      ],
-     "paSpel": "En uppflyttning som inte alla på läktaren har bråttom till."
+     "paSpel": "Om laget som äntligen drar åt samma håll håller även hemma."
     },
     {
      "lag": "Norwich City",
@@ -4175,6 +4209,20 @@
        "datum": "2026-12-21",
        "adress": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/He-threw-his-team-under-the-bus--Should-Norwich-City-bring-in-Rob-Edwards-e3uof5p",
        "typ": "podd"
+      },
+      {
+       "podd": "Norwich Talk",
+       "avsnitt": "Norwich City vs Wolverhampton Wanderers (Home) Saturday 19th December. · Norwich City vs Lincoln City (Away) Sunday 13th December. · Now over to the league table...",
+       "datum": "2026-12-22",
+       "adress": "https://www.norwichtalk.com/threads/norwich-city-vs-wolverhampton-wanderers-home-saturday-19th-december.3665/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Vital Norwich",
+       "avsnitt": "Team Vs wolves · Injury watch 2026 - 2027 · Team v Lincoln",
+       "datum": "2026-12-22",
+       "adress": "https://forums.vitalfootball.co.uk/threads/team-vs-wolves.152752/",
+       "typ": "forum"
       },
       {
        "podd": "Norwich Talk",
@@ -4255,6 +4303,17 @@
          "typ": "podd"
         },
         {
+         "t": "En del supportrar menar att laget såg bättre ut utan lagkaptenen Kenny McLean på planen och att José Córdoba gjorde det bättre som defensiv mittfältare.",
+         "s": "o",
+         "podd": [
+          "Vital Norwich"
+         ],
+         "datum": [
+          "2026-12-19"
+         ],
+         "typ": "forum"
+        },
+        {
          "t": "McLeans röda kort kan ha gjort Norwich en tjänst på sikt. Det var då Jacob Wright klev fram på allvar, menar en supporter.",
          "s": "o",
          "podd": [
@@ -4275,17 +4334,6 @@
           "2026-12-19"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Segern mot Wolves byggde på kamp och känslor kring Clement snarare än på spelet, enligt Wolvessupportern Dave. Han tyckte att Wolves skapade fler chanser men att Norwich ändå förtjänade poängen.",
-         "s": "o",
-         "podd": [
-          "The TNC Podcast | A Norwich City Podcast"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -4318,24 +4366,24 @@
       }
      ],
      "text": [
-      "Philippe Clement har cancer, och efter segern mot Wolves ringde han upp omklädningsrummet på video. Ryktet att Rob Edwards kan ta över under tiden möttes av ett ”åh nej”, berättar The TNC Podcast. Där vill man se anfallsfotboll, inte ett lag som mest är svårslaget.",
-      "Avstängde kaptenen Kenny McLean är inte lika saknad. På forumet Vital Norwich tycker flera att laget blev bättre utan honom, och de vill peta honom även när han får spela igen.",
-      "Oron gäller i stället Mathias Kvistgaardens löpningar, som laget får klara sig utan, och de långa bollarna bakom den egna backlinjen."
+      "På Vital Norwich ser man Kenny McLeans avstängning som ett test, för många tycker att laget såg bättre ut när kaptenen hade visats ut mot Wolves. Flera vill peta honom även när han får spela igen, och någon vill ta ifrån honom bindeln.",
+      "Medan den cancersjuke Philippe Clement är borta skaver ryktet om Rob Edwards som ersättare. I The TNC Podcast beskrivs reaktionen som ”åh nej, det här känns inte riktigt rätt”, och supportrarna vill anfalla, inte bara vara svårslagna.",
+      "En Wolvessupporter varnar för att Edwards hängde ut sin egen trupp när han kom under press."
      ],
      "citat": {
-      "sagt": "Fansen på matchen i dag var värda två spelare.",
-      "vem": "Canary Kevin",
+      "sagt": "Det var spelarna på planen, inte taktiken.",
+      "vem": "Rex",
       "podd": "Vital Norwich",
       "typ": "forum",
       "datum": "2026-12-19"
      },
      "namn": [
+      "Kenny McLean",
       "Philippe Clement",
       "Rob Edwards",
-      "Kenny McLean",
-      "Mathias Kvistgaarden"
+      "Edwards"
      ],
-     "paSpel": "Att visa att kämpaglöden kring den sjuke Clement håller i sig."
+     "paSpel": "Första provet av forumets tes: laget är bättre utan kaptenen McLean."
     }
    ]
   }
