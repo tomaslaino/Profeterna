@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T14:01:42.135Z",
+ "uppdaterad": "2026-12-25T14:31:10.951Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2046,14 +2046,21 @@
     "Brentford"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:01:29.345Z",
-   "rubrik": "Utan tränarstab, men äntligen utan gift på Portman Road",
+   "skriven": "2026-12-25T14:20:23.244Z",
+   "rubrik": "Utan tränare, men äntligen utan gift på läktaren",
    "ingress": null,
-   "summering": "Ipswich har en tillfällig tränare, ingen stab och en läktare som mest vill andas ut. Brentford har en ersättarmålvakt som de egna supportrarna tvivlar på och svårt att hålla elva man på planen.",
+   "summering": "Ipswich går in utan tränare men med en läktare som andas ut. Brentford har en reservmålvakt som de egna supportrarna tvivlar på och en ovana att bli färre på planen.",
    "delar": [
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Blue Monday: An Ipswich Town Podcast",
+       "avsnitt": "🔍 IPSWICH TOWN V BRENTFORD MATCH PREVIEW | PREMIER LEAGUE | The Prematch Show",
+       "datum": "2026-12-24",
+       "adress": "https://shows.acast.com/bluemondaypodcast/episodes/ipswich-town-v-brentford-match-preview-premier-league-the-p",
+       "typ": "podd"
+      },
       {
        "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
        "avsnitt": "678: Kings of Anglia: Gary is GONE - so who’s next?",
@@ -2140,6 +2147,17 @@
           "2026-12-22"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "Försöket med tre mittbackar anses vara över efter sju insläppta mål utan svar på två matcher, trots att gästen själv länge har önskat den uppställningen.",
+         "s": "o",
+         "podd": [
+          "Blue Monday: An Ipswich Town Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2169,13 +2187,13 @@
          "typ": "media"
         },
         {
-         "t": "Sommarens 180 miljoner pund lades mest på anfallsspelare, medan försvaret i stort sett är detsamma som läckte förra gången i Premier League. En ny tränare ärver alltså samma grundproblem.",
+         "t": "Stämningen kring Gary O'Neill hade blivit splittrad, närmast giftig. Nu när han är borta finns den inte längre inför annandagen, och supportrarna måste ställa sig bakom laget.",
          "s": "o",
          "podd": [
-          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
          "typ": "podd"
         }
@@ -2194,25 +2212,14 @@
           "2026-12-24"
          ],
          "typ": "media"
-        },
-        {
-         "t": "En ny tränare kan få något av en frist i de närmaste matcherna, eftersom han genast ställs mot ett starkt Brentford och sedan Chelsea och Arsenal. Det är hemmamötet med Coventry som ses som den riktigt stora matchen.",
-         "s": "o",
-         "podd": [
-          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Ipswich går in i matchen utan tränarstab, och på forumet TWTD får klubbchefen Mark Ashton skulden: han lät tränarna gå och lät alla tro att Anthony Barry nästan var klar. Affären sprack på julaftons morgon, så Sone Aluko leder laget tillfälligt.",
-      "Ändå väntar sig supportrarna en lättare stämning på läktaren nu när Gary O'Neil är borta. På NOT606 skriver en av dem att det inte blir giftigt ”även om vi förlorar”.",
-      "I podden Kings of Anglia oroar man sig för Julio Enciso, lagets största kvalitet. Kroppsspråket har sjunkit, och på vänsterkanten är han bortkastad."
+      "Gary O'Neil är borta, och på NOT606 ser man ett plus inför annandagen: ”det blir inte giftigt på lördag, även om vi förlorar”.",
+      "Någon ersättare finns inte, eftersom affären med Anthony Barry sprack på julaftons morgon, så Sone Aluko tar ut laget. På TWTD får ordföranden Mark Ashton skulden: han lät tränarna gå och lät alla tro att Barry var nästan klar.",
+      "I podden Kings of Anglia oroar man sig för Julio Enciso, lagets stora kvalitetsspelare, vars kroppsspråk inte har varit bra på sistone. Att han slog no look-passningar i underläge mot Brighton gjorde inte saken bättre."
      ],
      "citat": {
       "sagt": "Det finns ingen identitet. När man ser Ipswich vet man inte riktigt vad de är för ett lag.",
@@ -2222,17 +2229,25 @@
       "datum": "2026-12-21"
      },
      "namn": [
-      "Mark Ashton",
+      "Gary O'Neil",
       "Anthony Barry",
       "Sone Aluko",
-      "Gary O'Neil",
+      "Mark Ashton",
+      "Barry",
       "Julio Enciso"
      ],
-     "paSpel": "Nästan ett frikort: den riktigt stora matchen är Coventry hemma."
+     "paSpel": "Nystart med frikort: den riktigt stora matchen är hemma mot Coventry."
     },
     {
      "lag": "Brentford",
      "kallor": [
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "Schade Off? Toon Trauma & Tractor Boys Test | Brentford v Ipswich Preview Podcast Part 2",
+       "datum": "2026-12-25",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/schade-off-toon-trauma-tractor-boys-test-brentford-v-ipswich",
+       "typ": "podd"
+      },
       {
        "podd": "The Beesotted Brentford Pride of West London Podcast",
        "avsnitt": "Brentford 1 Newcastle 4 - Post-Match Podcast From The Stands",
@@ -2373,15 +2388,20 @@
           "2026-12-19"
          ],
          "typ": "podd"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
         {
-         "t": "Värdarna är oense om hur beroende laget är av Caoimhín Kelleher. Den ene tycker att Brentford såg mediokert ut så fort målvakten var borta, den andre kallar det orättvist eftersom laget spelade med tio man.",
-         "s": "o",
+         "t": "Enligt ett tidningsrykte kan Brentford sälja Kevin Schade redan i januari. Han har stoppat förhandlingarna om ett nytt kontrakt, som har 18 månader kvar. Värdarna tror att ryktet håller.",
+         "s": "h",
          "podd": [
           "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-19"
+          "2026-12-25"
          ],
          "typ": "podd"
         }
@@ -2389,25 +2409,22 @@
       }
      ],
      "text": [
-      "I podden Beesotted litar man inte på Hákon Valdimarsson, som står i mål i stället för den avstängde Caoimhín Kelleher. En supporter hade hellre sett Ellery Balcombe.",
-      "Disciplinen oroar ändå mer: laget har fått fyra röda kort hittills, och enligt podden har Brentford inte förlorat en enda match med elva man på planen.",
-      "En supporter på andra raden bakom målet såg dessutom Kristoffer Ajer skälla ut Igor Thiago före paus mot Newcastle, när anfallaren sköt i stolpen i stället för att passa. Han säger att han aldrig har sett sådan ilska mellan lagkamrater i Brentford."
+      "Brentford har inte förlorat en enda match med elva man på planen, och därför oroar de röda korten supportrarna mer än motståndarna. I podden Beesotted ser man ingen bristande disciplin, bara naivitet.",
+      "Den senaste utvisningen, Caoimhín Kellehers, ger dessutom Hákon Valdimarsson målvaktsplatsen, och där är misstron tydlig. En supporter tycker att han duger i cuperna, en annan att han klarar sig när han slipper kastas in kall.",
+      "Och så den gamla vidskepelsen: så fort folk börjar prata om Brentford brukar laget förlora."
      ],
      "citat": {
-      "sagt": "Så fort vi hotar att uträtta något och folk börjar prata om oss brukar vi förlora.",
-      "vem": null,
+      "sagt": "I dag insåg vi hur mycket vi förlitar oss på honom. Utan honom såg vi helt mediokra ut.",
+      "vem": "Laney",
       "podd": "The Beesotted Brentford Pride of West London Podcast",
       "typ": "podd",
       "datum": "2026-12-19"
      },
      "namn": [
-      "Hákon Valdimarsson",
       "Caoimhín Kelleher",
-      "Ellery Balcombe",
-      "Kristoffer Ajer",
-      "Igor Thiago"
+      "Hákon Valdimarsson"
      ],
-     "paSpel": "Ett första prov på om laget klarar sig utan Kelleher."
+     "paSpel": "Europajakten, och den gamla skräcken att snubbla så fort folk börjar prata om laget."
     }
    ]
   },
