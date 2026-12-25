@@ -15,29 +15,53 @@
   "401880070",
   "401879679"
  ],
- "skriven": "2026-12-22T05:32:47.524Z",
+ "skriven": "2026-12-25T16:24:27.072Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-22T04:19:44.388Z",
- "rubrik": "En tränare har fått sparken och två sitter löst",
+ "underlag": "2026-12-25T16:09:31.203Z",
+ "rubrik": "En har kommit, en har gått, två vikarierar och en sitter löst",
  "notiser": [
+  {
+   "slag": "valkommen",
+   "lag": "Norwich City",
+   "namn": "Jon Dahl Tomasson",
+   "text": "blir huvudtränare säsongen ut, till 30 juni 2027, och har med sig två egna assistenter. Supportrarna oroar sig för att ledarstaben ska delas i två läger."
+  },
   {
    "slag": "avflyttad",
    "lag": "Ipswich Town",
    "namn": "Gary O'Neil",
-   "text": "fick sparken mindre än fyra timmar efter 0–4 mot Brighton, och hans tre närmaste medarbetare har också lämnat. Ingen tillförordnad tränare är utsedd, och klubben söker en efterträdare."
+   "text": "fick sparken i söndags. Enligt supportrarna hade stämningen kring honom blivit splittrad, närmast giftig."
+  },
+  {
+   "slag": "tillforordnad",
+   "lag": "Ipswich Town",
+   "namn": "Sone Aluko",
+   "text": "leder laget tillfälligt sedan försöket att anställa Englands assisterande förbundskapten Anthony Barry sprack på julaftons morgon. Supportrarna kritiserar ordföranden Mark Ashton för att laget står utan tränarstab."
+  },
+  {
+   "slag": "tillforordnad",
+   "lag": "Blackburn Rovers",
+   "namn": "Damien Johnson",
+   "text": "leder laget tillfälligt men vill enligt en Blackburnsupporter inte ha jobbet, och han håller fast vid den bästa elvan i stället för att pröva något nytt."
+  },
+  {
+   "slag": "aterseende",
+   "lag": "Tottenham Hotspur",
+   "namn": "Dominic Solanke",
+   "text": "väntas starta mot sin gamla klubb Bournemouth. Poddvärdarna oroar sig för att hemmapubliken ska bua så fort han missar ett inlägg och knäcka hans självförtroende ännu mer."
   },
   {
    "slag": "sitter_lost",
    "lag": "AFC Bournemouth",
    "namn": "Marco Rose",
-   "text": "får åter frågor om sitt jobb. Supportrarna tycker att laget backar hem när det leder och att han byter för sent, och de tvivlar på att han kan vända en nedgång."
+   "text": "får åter frågor om sitt jobb, eftersom laget backar hem när det leder. Supportrarna menar att han ännu inte har visat att han kan vända en nedgång."
   },
   {
-   "slag": "sitter_lost",
-   "lag": "Fulham",
-   "namn": "Arbeloa",
-   "text": "har fått höra burop och ironiska sånger från Hammersmith End för det försiktiga passningsspelet. Flera supportrar som ville sparka honom för veckor sedan anser nu att det är för sent för ett tränarbyte."
+   "slag": "besked",
+   "lag": "Derby County",
+   "namn": "Derby County",
+   "text": "väntar på att Turki Al-Sheikhs köp av klubben ska bli av. Poddvärdarna är oense: en är skeptisk efter att ha blivit bränd i somras, en annan tror att affären blir av."
   }
  ]
 }
