@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T16:04:32.084Z",
+ "uppdaterad": "2026-12-25T16:09:31.203Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -4509,10 +4509,10 @@
     "Norwich City"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:05:21.500Z",
-   "rubrik": "Norwichfansen har inte glömt Tomassons två förluster mot Kosovo",
+   "skriven": "2026-12-25T16:09:31.203Z",
+   "rubrik": "Norwichs nye tränare får se matchen från läktaren",
    "ingress": null,
-   "summering": "West Ham grälar om vem som ska leda pressen och vem som ska bära bindeln. Norwich har Garry kvar på bänken, Tomasson på läktaren och en avstängd kapten som få saknar.",
+   "summering": "West Ham bygger på Pablos press och en nyfunnen vilja att kasta sig i vägen. Norwich spelar i väntan på Tomasson, oroliga för splittrade läger och knappast ledsna över kaptenens avstängning.",
    "delar": [
     {
      "lag": "West Ham United",
@@ -4685,9 +4685,8 @@
       }
      ],
      "text": [
-      "På WHU606 menar man att pressen står och faller med vem som leder den. Jagar Pablo hänger laget på, men med Valentín Castellanos längst fram vet medspelarna att han ”aldrig kommer i närheten innan bollen är borta”.",
-      "Ändå väntas Castellanos få chansen nu när yttrarna saknas. På KUMB vill en supporter hellre spara honom till Southampton tre dagar senare.",
-      "Samtidigt växer kravet att Tomás Soucek ska få behålla kaptensbindeln när Jarrod Bowen kommer tillbaka. Han står upp för de unga och tar diskussionen med domaren, och Bowen ses inte som samma ledartyp."
+      "På WHU606 står och faller pressen med vem som står längst fram. Pablo får laget att hänga på, men med Valentín Castellanos på topp vet medspelarna att han ”aldrig kommer i närheten innan bollen är borta”. Ändå väntar sig The West Ham Way just Castellanos, med Pablo utflyttad till vänster.",
+      "Tomás Soucek är den ledare de pekar ut, och många vill att han behåller bindeln när Jarrod Bowen är tillbaka. Segern i Birmingham vanns, menar de, för att laget för första gången den här säsongen kastade sig framför bollen."
      ],
      "citat": {
       "sagt": "Vi vann den här för att vi försvarade oss som om livet hängde på det, det var allt.",
@@ -4701,14 +4700,20 @@
       "Valentín Castellanos",
       "Castellanos",
       "Tomás Soucek",
-      "Jarrod Bowen",
-      "Bowen"
+      "Jarrod Bowen"
      ],
-     "paSpel": "Chansen att visa att kampen i Birmingham inte var en engångsföreteelse."
+     "paSpel": "Att visa att kampviljan från Birmingham håller, med Southampton tre dagar senare."
     },
     {
      "lag": "Norwich City",
      "kallor": [
+      {
+       "podd": "The TNC Podcast | A Norwich City Podcast",
+       "avsnitt": "\"The Championship has humbled us\" | West Ham vs Norwich City | Opposition Preview",
+       "datum": "2026-12-24",
+       "adress": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/The-Championship-has-humbled-us--West-Ham-vs-Norwich-City--Opposition-Preview-e3uum22",
+       "typ": "podd"
+      },
       {
        "podd": "The TNC Podcast | A Norwich City Podcast",
        "avsnitt": "\"He threw his team under the bus\" | Should Norwich City bring in Rob Edwards?",
@@ -4859,26 +4864,31 @@
           "2026-12-24"
          ],
          "typ": "lokal"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Supportrarna vill inte ha en tränare som först och främst gör laget svårslaget, trots att försvaret läcker. Anfallsfotboll ses som en del av klubbens själ, och därför skaver namnet Rob Edwards.",
+         "t": "West Ham-supportern Dan säger att laget har svårt mot motståndare som parkerar bussen och kontrar. Norwichvärden svarar att det inte är Norwichs stil: laget kommer att försöka spela fotboll även på London Stadium.",
          "s": "o",
          "podd": [
           "The TNC Podcast | A Norwich City Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
          "typ": "podd"
         },
         {
-         "t": "Uppgiften att Rob Edwards kan ta över medan Philippe Clement är borta har fått ett kyligt mottagande bland Norwichfansen. Värden får själv dåliga vibbar av det han hör om Edwards vid sidan av planen.",
-         "s": "h",
+         "t": "Dan räknar West Hams målvakt till en av de sämsta i ligan, trots två nollor i rad. Hans råd till Norwich är att skjuta och skjuta igen.",
+         "s": "o",
          "podd": [
           "The TNC Podcast | A Norwich City Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
          "typ": "podd"
         }
@@ -4886,9 +4896,9 @@
       }
      ],
      "text": [
-      "Jon Dahl Tomasson är Norwichs tränare säsongen ut, och på Norwich Talk påminner man om att hans Sverige förlorade två gånger mot Kosovo. Mot West Ham väntas han ändå sitta på läktaren medan Ryan Garry leder laget.",
-      "Supportrarna fruktar att ledarstaben delas i två läger, Philippe Clements lojalister och Tomassons nya folk. Det har hänt förr, när Thorup föll.",
-      "Kaptenen Kenny McLeans avstängning tas emot nästan med lättnad. Då får Sam Field och Jacob Wright fortsätta på mitten, ett par som har fungerat mycket bra."
+      "Norwich har fått en ny tränare, men Jon Dahl Tomasson väntas se matchen från läktaren medan Ryan Garry leder laget en sista gång. Klubben väntar fortfarande på arbetstillstånd och godkännande från FA och EFL.",
+      "På Norwich Talk oroar man sig redan för två läger i staben, Philippe Clements lojalister mot Tomassons nya folk, och påminner om att det var just det som fällde Thorup.",
+      "Kenny McLeans avstängning tas nästan som en lättnad. Då får Sam Field och Jacob Wright fortsätta tillsammans på mitten, ett par som har fungerat mycket bra."
      ],
      "citat": {
       "sagt": "Córdoba spelade lite bättre som defensiv sexa, och vi såg definitivt bättre ut utan den så kallade kaptenen.",
@@ -4900,14 +4910,14 @@
      "namn": [
       "Jon Dahl Tomasson",
       "Ryan Garry",
-      "Philippe Clement",
-      "Tomasson",
+      "Philippe Clements",
+      "Tomassons",
       "Thorup",
-      "Kenny McLean",
+      "Kenny McLeans",
       "Sam Field",
       "Jacob Wright"
      ],
-     "paSpel": "Ett första prov på hur mycket bättre laget är utan kaptenen McLean."
+     "paSpel": "Garrys sista match innan Tomasson tar över; en poäng skulle räcka för många."
     }
    ]
   }
