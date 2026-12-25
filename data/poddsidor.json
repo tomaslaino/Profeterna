@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T13:45:44.361Z",
+ "uppdaterad": "2026-12-25T14:01:42.135Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1670,14 +1670,21 @@
     "AFC Bournemouth"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:00:57.849Z",
-   "rubrik": "Bournemouth undrar vad Spurs har gjort med Solanke",
+   "skriven": "2026-12-25T14:01:42.135Z",
+   "rubrik": "Solanke möter gamla klubben inför en otålig läktare",
    "ingress": null,
-   "summering": "Spurs supportrar ser ett lag som spelar bra men inte gör mål, medan tränaren håller fast vid Solanke. I Bournemouth ifrågasätts Rose för ett lag som backar hem och ser slitet ut.",
+   "summering": "Spurs har spelet men en nia som läktaren har slutat tro på. Bournemouth har tappat farten, och tränaren ifrågasätts för just det försvarsspel som supportrarna nu vill se.",
    "delar": [
     {
      "lag": "Tottenham Hotspur",
      "kallor": [
+      {
+       "podd": "The Extra Inch (Spurs Podcast)",
+       "avsnitt": "In Pursuit Of Greatness",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-extra-inch-spurs-podcast/id1337670733?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
        "avsnitt": "S16E41 - A Striker Away?",
@@ -1829,43 +1836,55 @@
           "2026-12-20"
          ],
          "typ": "forum"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Måltorkan är inte bara anfallarnas fel. Enligt en supporters genomgång har Tottenhams yttrar gjort tio ligamål tillsammans på 18 månader, och två av dem gjordes av Brennan Johnson, som sedan dess har lämnat.",
-         "s": "h",
+         "t": "Dominic Solanke väntas starta mot sin gamla klubb Bournemouth. Värdarna oroar sig för att hemmapubliken ska bua så fort han missar ett inlägg och att det ska knäcka hans självförtroende ännu mer.",
+         "s": "o",
          "podd": [
-          "Spurs Community"
+          "The Extra Inch (Spurs Podcast)"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Glory-Glory har supportrarna tappat tron på Dominic Solanke: även när djupledsbollarna äntligen går fram räknar ingen med mål. Roberto De Zerbi vill ändå inte ha någon ny anfallare i januari, bara en Solanke som känner sig säker.",
-      "I podden The Fighting Cock ser man ändå ett lag där prestationerna finns, bara inte resultaten. Därför hänger mycket på första målet, eftersom laget enligt en supporter har gått 57 matcher utan att vinna efter att ha legat under.",
-      "Mot ett Bournemouth som ”sliter som djur” skulle många nöja sig med en poäng."
+      "I podden The Extra Inch fruktar man den egna läktaren mer än Bournemouth: missar Dominic Solanke ett inlägg mot sin gamla klubb väntas buropen direkt.",
+      "På forumet Glory-Glory säger supportrarna rakt ut att de har tappat tron på honom. Roberto De Zerbi svarar att laget inte behöver en ny anfallare i januari, utan en självsäker Solanke.",
+      "I The Fighting Cock känner man ändå inte igen bilden av ett lag i kris. Mot Liverpool spelade laget sig ur pressen ända från målvakten, och det är resultaten som saknas medan ”prestationerna oftast finns där”."
      ],
      "citat": {
-      "sagt": "Så jag är glad att det är anfallet som är problemet just nu, för det är det De Zerbi är känd för.",
-      "vem": "mil1lion",
-      "podd": "Spurs Community",
-      "typ": "forum",
-      "datum": "2026-12-20"
+      "sagt": "Under den pressen brukar vi tappa bollen. Nu fanns det någon där direkt, någon att passa till.",
+      "vem": null,
+      "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
+      "typ": "podd",
+      "datum": "2026-12-21"
      },
      "namn": [
       "Dominic Solanke",
       "Roberto De Zerbi",
       "Solanke"
      ],
-     "paSpel": "Solankes chans att visa att tränarens förtroende inte är bortkastat."
+     "paSpel": "Solankes chans att tysta buropen mot klubben som sålde honom."
     },
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
+       "avsnitt": "DROP WORRIES OR EURO DREAMS - Tottenham Hotspur & Possible Boxing Day Delight For Cherries",
+       "datum": "2026-12-23",
+       "adress": "https://youtu.be/bsH_p_uvIec",
+       "typ": "podd"
+      },
       {
        "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
        "avsnitt": "DOMINANCE WASTED, POINTS DROPPED - AFC Bournemouth 1-1 Coventry City - Toothless Cherries Punished!",
@@ -1929,39 +1948,6 @@
           "2026-12-20"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Bafodé Diakité, som bytte av Smith till höger, har tappat stort sedan den fina starten på förra säsongen. Han saknar farten och ser mentalt borta ut.",
-         "s": "o",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Laget ser slutkört ut. Marcus Tavernier, Adrien Truffert, Justin Kluivert och Adam Smith pekas alla ut som slitna, och Rose får kritik för att han byter för sent.",
-         "s": "h",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Evanilson var den som höll i bollen och fick med sig de andra i anfallen, men byttes ut mot Rayan. Han viftade ilsket med armarna och gick raka vägen in i spelartunneln.",
-         "s": "h",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -1978,15 +1964,53 @@
           "2026-12-20"
          ],
          "typ": "podd"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Tron på laget har rasat. Under sviten på elva segrar hade värden inte satsat emot Bournemouth mot någon, men nu tvivlar han på att de skulle klara ens Accrington Stanley.",
+         "t": "Värden vill att Bournemouth avstår från högpressen, sparar energi, håller ihop mittfältet och försvarar djupt. Det är just det djupa försvarsspelet som supportrarna har gnällt över hela säsongen, men mot Spurs tror han att det fungerar.",
          "s": "o",
          "podd": [
           "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Spursupportern är nervös för att Bournemouth kan vinna. Han säger att Tottenhams försvar inte har hållit samma nivå de senaste matcherna som i början av säsongen, särskilt om Udogie och Archie Gray spelar på kanterna.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Spursupportern väntar sig ett kraftigt roterat Tottenham med Robertson, Van Hecke och Porro på bänken. Han tror att Marcos Senesi får starta mot sin gamla klubb.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Spursupportern beskriver Tottenhams anfall som uselt. Dominic Solanke kallar han hopplös, och Omar Marmoush säger han rent av drar sig undan bollen.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -1994,23 +2018,22 @@
       }
      ],
      "text": [
-      "I podden Up The Cherries In All Departments kallas det numera Marco Roses signum: laget backar hem när det leder och tränaren byter fel. Frågorna om hans jobb är tillbaka, eftersom han ännu inte har visat att han kan vända en nedgång.",
-      "Evanilson viftade ilsket med armarna och gick raka vägen till spelartunneln när han byttes ut mot Coventry. På Vital Bournemouth anar en cyniker en flytt, medan andra tror att han bara var frustrerad efter en match utan bollar.",
-      "Solanke, som klubben sålde till Spurs, ser enligt forumet ut som ”en blek skugga” av sig själv."
+      "I podden Up The Cherries vill värden att laget gör det som supportrarna har gnällt över hela säsongen: släpper pressen och försvarar djupt.",
+      "Just att backa hem och hamna för lågt kallas annars Marco Roses signum, och frågorna om hans jobb är tillbaka. Efter elva raka segrar har ”hjulen lossnat”.",
+      "På forumet Vital Bournemouth grälar man om Evanilson, som enligt podden viftade ilsket och gick raka vägen ner i tunneln när han byttes. Somliga anar en flytt, andra en anfallare som ville stanna kvar efter att ha gått helt utan bollar."
      ],
      "citat": {
-      "sagt": "Tottenham är skräp, och jag blir faktiskt besviken om vi inte tar något där.",
-      "vem": "Garbo",
+      "sagt": "Det är ju inte så att han aldrig blir utbytt … cynikern i mig tror att han har en flytt på gång.",
+      "vem": "Topfarrier",
       "podd": "Vital Bournemouth",
       "typ": "forum",
-      "datum": "2026-12-24"
+      "datum": "2026-12-21"
      },
      "namn": [
-      "Marco Rose",
-      "Evanilson",
-      "Solanke"
+      "Marco Roses",
+      "Evanilson"
      ],
-     "paSpel": "Roses ställning, och chansen att visa att han kan vända en nedgång."
+     "paSpel": "Roses chans att visa att han kan vända en nedgång."
     }
    ]
   },
