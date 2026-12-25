@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T14:59:31.617Z",
+ "uppdaterad": "2026-12-25T15:32:05.205Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3541,14 +3541,21 @@
     "West Bromwich Albion"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:03:47.664Z",
-   "rubrik": "Lincoln möter anfallaren som lönen tog ifrån dem",
+   "skriven": "2026-12-25T15:21:51.049Z",
+   "rubrik": "Kaptenen som inte vill vara högerback blir Lincolns måltavla",
    "ingress": null,
-   "summering": "Lincoln lutar sig mot Hackett-Fairchilds målform men darrar i slutminuterna. West Brom bärs av en ombyggd Campbell, en alltid spelbar Molumby och en målvakt som räddar mer än chanserna säger.",
+   "summering": "Lincoln vill släppa loss Reach på Campbells kant men fruktar slutminuterna. West Brom vilar på ett försvar som O'Leary håller uppe och har störst respekt för matcherna mot bottenlagen.",
    "delar": [
     {
      "lag": "Lincoln City",
      "kallor": [
+      {
+       "podd": "The Stacey West Podcast",
+       "avsnitt": "521 - Making A List, Checking It Twice, West Brom and The Imps' Title Winning Accounts!",
+       "datum": "2026-12-23",
+       "adress": "https://shows.acast.com/staceywest/episodes/521-making-a-list-checking-it-twice-west-brom-and-the-imps-t",
+       "typ": "podd"
+      },
       {
        "podd": "The Stacey West Podcast",
        "avsnitt": "520 - Derby County Analysis And The Ghosts Of Impmass",
@@ -3604,6 +3611,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Supportrarna menar att Lincoln har hittat tillbaka efter en period då laget frångick sitt eget spel. Alan Sheehan har återgått till grundprinciperna som tog dem upp, och de ser en tydlig uppåtkurva trots tabelläget.",
+         "s": "o",
+         "podd": [
+          "The Stacey West Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Lincoln saknar en spelare som är riktigt vass en mot en. Laget måste oftast skapa två mot en för att få in bollen i straffområdet, och därför önskar sig värdarna en snabb och stark ytter i januari.",
          "s": "o",
          "podd": [
@@ -3635,28 +3653,6 @@
           "2026-12-21"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Lincoln är bland ligans bättre lag på att stoppa motståndarnas kontringar, men får själva ut nästan ingenting av sina egna. Bara ett mål har kommit den vägen på hela säsongen.",
-         "s": "h",
-         "podd": [
-          "The Stacey West Podcast"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Daniel Oyegoke pekas ut som spelaren som kan lyfta mest under Alan Sheehan. Han är stark i återerövringen och driver bollen med kraft, men slarvar med den och får ibland rätta till sina egna misstag.",
-         "s": "o",
-         "podd": [
-          "The Stacey West Podcast"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -3673,26 +3669,42 @@
           "2026-12-21"
          ],
          "typ": "podd"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Supportrar kritiserar att Lincoln bytte in Callum Elder och Joshua Honohan i ledning mot Derby i stället för att fortsätta framåt. Värdarna håller inte med: Derbys byten tvingade ner laget, och enskilda misstag kostade segern.",
+         "t": "Charlie oroar sig för att West Broms tålmodiga passningsspel passar illa mot Lincolns låga försvarsblock. Han tror att de är ett av få lag som kan bryta ner Lincoln på hemmaplan.",
          "s": "o",
          "podd": [
           "The Stacey West Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-23"
          ],
          "typ": "podd"
         },
         {
-         "t": "Vördnaden för de stora arenorna i Championship har släppt. När Lincoln kom till Derby kändes det inte som ett besök hos en storklubb, utan som en match där laget borde ta poäng.",
+         "t": "Värdarna ser en lucka i West Broms högerback, där mittbacken George Campbell fyller ut. De hoppas att Lincoln spelar med tre mittbackar och låter Adam Reach gå på honom längs vänsterkanten.",
+         "s": "h",
+         "podd": [
+          "The Stacey West Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om matchen. Ben ser svårt förbi att West Brom är bäst på att hindra mål medan Lincoln har gjort få. Charlie är positiv och tror att Lincoln gör det jämnt oavsett utgång.",
          "s": "o",
          "podd": [
           "The Stacey West Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -3700,27 +3712,34 @@
       }
      ],
      "text": [
-      "På forumet Vital Imps svider det fortfarande att Barney Stewart gick till West Brom för en lön som Lincoln inte kunde matcha. Ersättaren Ladefoged har bättre siffror men får hårdare kritik än Stewart, och de som försvarar honom lovar att han ”kommer att lossna”.",
-      "I halvtid mot Cardiff var en av värdarna i The Stacey West Podcast beredd att köra Recco Hackett-Fairchild till en ny klubb. Nu gör han mål och har just den instinkt i straffområdet som supportrarna har saknat.",
-      "Oron gäller slutminuterna, där egna misstag gång på gång har kostat poäng."
+      "I The Stacey West Podcast har man redan pekat ut måltavlan: George Campbell, en mittback som fyller ut som högerback, ska få Adam Reach emot sig längs vänsterkanten.",
+      "Recco Hackett-Fairchild är mannen i form, trots att en av värdarna i halvtid mot Cardiff var beredd att själv skjutsa honom till en ny klubb.",
+      "Oron gäller slutet av matcherna. Wrexham, Norwich och Derby har alla tagit poäng sent, ofta efter Lincolns egna misstag på egen planhalva. Och eftersom laget aldrig spelar med offsidefälla trycks det ner mot eget mål när motståndaren sätter in snabba löpare."
      ],
      "citat": {
-      "sagt": "Wrexham, Norwich och nu Derby: fem poäng bortkastade, och vi borde ligga en bra bit från nedflyttningsstrecket.",
-      "vem": null,
-      "podd": "WeAreTheImps",
-      "typ": "media",
-      "datum": "2026-12-20"
+      "sagt": "Om det finns något lag som klarar att göra det på bortaplan på Sincil Bank, så är West Brom ett av dem.",
+      "vem": "Charlie",
+      "podd": "The Stacey West Podcast",
+      "typ": "podd",
+      "datum": "2026-12-23"
      },
      "namn": [
-      "Barney Stewart",
-      "Ladefoged",
+      "George Campbell",
+      "Adam Reach",
       "Recco Hackett-Fairchild"
      ],
-     "paSpel": "Supportrarna nöjer sig med en poäng mot klubben som tog Stewart."
+     "paSpel": "Inte mycket krav: på forumet skulle man gärna ta en poäng."
     },
     {
      "lag": "West Bromwich Albion",
      "kallor": [
+      {
+       "podd": "Baggies Broadcast",
+       "avsnitt": "An early Christmas present from West Brom - Baggies Broadcast (S10 E15)",
+       "datum": "2026-12-22",
+       "adress": "https://shows.acast.com/baggies-broadcast/episodes/6b29902fb4c7c97201402c72",
+       "typ": "podd"
+      },
       {
        "podd": "Albion Analysis",
        "avsnitt": "Sheff U (h): When Harry Met Rabby",
@@ -3738,8 +3757,46 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Harry Whitwell är ingen högermittfältare utan en central spelare, men James Morrison väljer honom på högerkanten i de stora matcherna. Han föredrar Whitwells arbetsvilja framför den mer traditionella yttern Kareem Tunde, och det visar hur mycket tränaren litar på honom.",
+         "s": "o",
+         "podd": [
+          "Baggies Broadcast"
+         ],
+         "datum": [
+          "2026-12-22"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Försvaret får för lite uppmärksamhet, tycker värdarna: 20 insläppta mål på 22 matcher, fyra färre än något annat lag. Albion håller inte flest nollor men släpper sällan in mer än ett mål och ger aldrig motståndaren fotfäste.",
+         "s": "h",
+         "podd": [
+          "Baggies Broadcast"
+         ],
+         "datum": [
+          "2026-12-22"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mittbacken George Campbell ger stabilitet som högerback, men han pressar högt. En motståndare som drar ytterbacken djupare och skickar löpare in i ytan bakom honom kunde ha skadat Albion, något Sheffield United aldrig kom på.",
+         "s": "o",
+         "podd": [
+          "Baggies Broadcast"
+         ],
+         "datum": [
+          "2026-12-22"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "George Campbell såg vilsen ut som högerback förra säsongen men fungerar nu, för att James Morrison har gjort om rollen efter honom. Han kliver in i banan som en tredje mittback i stället för att härma skadade Brayann Pereira.",
          "s": "o",
@@ -3763,35 +3820,13 @@
          "typ": "podd"
         },
         {
-         "t": "Jayson Molumby spelar sitt livs fotboll och är en av säsongens bästa i laget, trots att han bränt fler chanser än någon annan. Han rusar inte runt längre utan är alltid spelbar och löser trånga lägen.",
+         "t": "Sedan Ousmane Diakite skadades har bara Jayson Molumby och Rabby Nzingoula burit det centrala mittfältet. Det finns ingen som kan avlösa dem, och när Callum Styles har fått gå in där vill ingen se det.",
          "s": "o",
          "podd": [
-          "Albion Analysis"
+          "Baggies Broadcast"
          ],
          "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "När Campbell spelar högerback saknas ersättare i mittförsvaret, så Chris Mepham och Nathaniel Phillips måste spela allt under det täta julschemat. Phillips har dessutom sex gula kort och väntas bli avstängd någon gång under säsongen.",
-         "s": "h",
-         "podd": [
-          "Albion Analysis"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Harry Whitwell, 21, väckte länge tvivel om han var fysiskt redo för serien, särskilt på bortaplan. Efter Sheffield United är den oron borta: den tekniske yttern vågar nu ta smällarna.",
-         "s": "o",
-         "podd": [
-          "Albion Analysis"
-         ],
-         "datum": [
-          "2026-12-20"
+          "2026-12-22"
          ],
          "typ": "podd"
         }
@@ -3801,35 +3836,29 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Förra säsongen upplevdes West Bromwich inte som ett lag, utan spelarna skyllde på varandra när det gick emot. Nu försvarar de varandra direkt, vilket syntes när flera spelare svarade på fula närkamper mot Nzingoula och Mepham.",
-         "s": "o",
+         "t": "Före Sheffield United hade nästan alla Albionfans tagit en poäng, med tanke på hur uttunnad truppen var. Den storstilade segern fick dem att inse att de inte borde förvånas av det här laget längre.",
+         "s": "h",
          "podd": [
-          "Albion Analysis"
+          "Baggies Broadcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-22"
          ],
          "typ": "podd"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Hoppet om direktuppflyttning har en hake: alla fyra förlusterna har kommit mot de andra topplagen. Supportrarna tycker ändå att bara Wolves var klart bättre och att de övriga matcherna avgjordes av domslut eller små marginaler.",
+         "t": "Supportrarna ser de två kommande matcherna mot lag längst ner som riktiga bananskal. Där måste laget hålla samma koncentration och fokus som mot Sheffield United, och det är där det verkliga provet kommer.",
          "s": "o",
          "podd": [
-          "Albion Analysis"
+          "Baggies Broadcast"
          ],
          "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Lagkaptenen George Campbell får beröm som högerback men vill helst tillbaka till mittförsvaret. Enligt en av värdarna, som träffade honom före matchen, hoppas han att klubben värvar en högerback i januari.",
-         "s": "b",
-         "podd": [
-          "Albion Analysis"
-         ],
-         "datum": [
-          "2026-12-20"
+          "2026-12-22"
          ],
          "typ": "podd"
         }
@@ -3837,12 +3866,12 @@
       }
      ],
      "text": [
-      "George Campbell har gått från vilsen högerback till en som fungerar, sedan James Morrison byggde om rollen så att han kliver in som tredje mittback. Lagkaptenen vill ändå helst tillbaka till mittförsvaret och hoppas, enligt podden Albion Analysis, att klubben värvar en högerback i januari.",
-      "Jayson Molumby spelar sitt livs fotboll: han har bränt fler chanser än någon annan i laget, men han är alltid spelbar och löser trånga lägen.",
-      "Seriens bästa försvar har också haft hjälp, eftersom Max O'Leary har släppt in sex mål färre än chanserna borde ha gett."
+      "I Albion Analysis förklarar man varför George Campbell plötsligt fungerar som högerback: James Morrison har byggt om rollen så att han kliver in som tredje mittback. Själv vill Campbell helst tillbaka till mitten och hoppas på en högerback i januari.",
+      "Baggies Broadcast ser sårbarheten. Han pressar högt, och löpare i ytan bakom honom hade kunnat skada laget, något Sheffield United aldrig kom på.",
+      "Seriens tätaste försvar har dessutom hjälp av Max O'Leary, som har släppt in sex mål färre än chanserna borde ha gett."
      ],
      "citat": {
-      "sagt": "Han säger: var George Campbell, men George Campbell som högerback.",
+      "sagt": "Jag tyckte att det pekades mycket finger. Många spelare tittade på varandra och letade efter någon annan att skylla på.",
       "vem": "Chris Hall",
       "podd": "Albion Analysis",
       "typ": "podd",
@@ -3851,10 +3880,9 @@
      "namn": [
       "George Campbell",
       "James Morrison",
-      "Jayson Molumby",
       "Max O'Leary"
      ],
-     "paSpel": "Jakten på direkt uppflyttning, och ett julschema som Mepham och Phillips måste spela helt."
+     "paSpel": "Ett bananskal: provet på om fokuset från Sheffield United håller mot bottenlagen."
     }
    ]
   },
