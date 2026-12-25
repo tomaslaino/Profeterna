@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T15:32:05.205Z",
+ "uppdaterad": "2026-12-25T15:45:55.734Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3895,14 +3895,21 @@
     "Wrexham"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:04:13.652Z",
-   "rubrik": "Stoke tar ledigt efter pausvilan",
+   "skriven": "2026-12-25T15:41:13.500Z",
+   "rubrik": "Stokes bästa match tar slut vid paus",
    "ingress": null,
-   "summering": "Stoke tappar greppet efter paus, och spelarna säger det själva. Wrexham bygger på täthet bakåt, en hårt sliten Kieffer Moore och en tränare som gärna väntar ut motståndaren.",
+   "summering": "Stoke tappar sina matcher efter paus och vill lära sig spela fult. Wrexham håller tätt, nöjer sig gärna med en poäng och bävar för dagen då Kieffer Moore inte orkar.",
    "delar": [
     {
      "lag": "Stoke City",
      "kallor": [
+      {
+       "podd": "Every Step Along The Way - A Stoke City Podcast",
+       "avsnitt": "Match Preview: Wrexham (H) - 24/12/26",
+       "datum": "2026-12-24",
+       "adress": "https://shows.acast.com/every-step-along-the-way/episodes/match-preview-wrexham-h-241226",
+       "typ": "podd"
+      },
       {
        "podd": "Stoke-on-Trent Live",
        "avsnitt": "Ethan Galbraith's brutal Stoke City assessment spot on as clear issue identified",
@@ -3913,8 +3920,35 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Värdarna är oense om Justin Devenny eller Bae Jun-Ho ska starta. Den ene vill ha Devennys arbetsinsats och styrka mot fysiska Wrexham. Den andre tror mer på Baes trixighet, även om han faller ihop framför mål.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Stoke har ligans näst yngsta lag, och det märks när laget leder. Efter de tre insläppta målen mot Burnley vill supportrarna att laget blir slugare: drar ut på tiden, bryter spelet och vågar spela fult.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Stoke läcker efter paus. Lokaltidningen skriver att 79 procent av lagets insläppta mål har kommit i andra halvlek, medan 59 procent av de egna målen har gjorts före paus.",
          "s": "h",
@@ -3925,63 +3959,102 @@
           "2026-12-21"
          ],
          "typ": "lokal"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
         {
-         "t": "Mittfältaren Ethan Galbraith var hård mot det egna laget efter 3–3 mot Burnley. Han sa att Stoke efter paus slutade göra det som hade fungerat och att spelarna har pratat om det i omklädningsrummet.",
-         "s": "b",
+         "t": "I många år kände sig bara Stokes egna spelare rädda för att spela på Bet365 Stadium. Nu tror supportrarna att det har vänt: bortalagen räknar inte längre med en lätt match där.",
+         "s": "o",
          "podd": [
-          "Stoke-on-Trent Live"
+          "Every Step Along The Way - A Stoke City Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         },
         {
-         "t": "Räknat bara på första halvlekarna skulle Stoke leda Championship med tre poäng, skriver lokaltidningen. Räknat på mål efter paus vore laget 17:e, med bara fem segrar på 22 matcher.",
-         "s": "h",
+         "t": "Den ena värden tror inte att Stoke tar en direktplats till Premier League, trots att laget ligger nära toppen. Han menar att laget måste vinna nästan alla hemmamatcher för att ens hålla sig bland de tre eller fyra främsta.",
+         "s": "o",
          "podd": [
-          "Stoke-on-Trent Live"
+          "Every Step Along The Way - A Stoke City Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         },
         {
-         "t": "Tränaren Mark Robins försvarade laget före Burnleymatchen, när han fick frågan om varför det släpper efter efter paus. Han menade att förutsättningarna inte är lika och nämnde att West Brom hade fått 24 timmars extra vila.",
-         "s": "b",
+         "t": "Supportrarna tror inte att Robins egentligen värderar Róbert Bozeník, som mest byts in för att störa. De anser att laget aldrig går upp med honom på topp och vill ha en ny anfallare och en tia i januari.",
+         "s": "o",
          "podd": [
-          "Stoke-on-Trent Live"
+          "Every Step Along The Way - A Stoke City Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
-         "typ": "lokal"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna oroar sig mest för en upprepning av förlusten mot Lincoln. Då lät Stoke ett energiskt och fysiskt lag stressa fram panikbollar, i stället för att lita på sitt eget passningsspel ut ur farliga lägen.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Wrexham faller snabbt tillbaka och lämnar sällan ytor bakom backlinjen. Därför menar värdarna att chanserna finns utanför straffområdet, och att Jack McGlynn med sitt skott bör flyttas lite längre fram.",
+         "s": "o",
+         "podd": [
+          "Every Step Along The Way - A Stoke City Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Stoke är ett av seriens bästa lag fram till pausvilan och sedan något helt annat. Stoke-on-Trent Live har räknat fram att 79 procent av lagets insläppta mål har kommit i andra halvlek.",
-      "Efter 3–3 mot Burnley var mittfältaren Ethan Galbraith ovanligt rak: laget ”slutade göra det som hade gett oss framgång”, och spelarna har tagit upp saken i omklädningsrummet.",
-      "Mark Robins förklarar det hellre med ojämna villkor och tog West Broms extra vilodygn som exempel."
+      "Om bara första halvlekarna räknades skulle Stoke toppa Championship, skriver lokaltidningen, men efter paus faller laget ihop. Ethan Galbraith sa efter 3–3 mot Burnley att laget i andra halvlek ”helt enkelt slutade göra det som hade gett oss framgång”.",
+      "I podden Every Step Along The Way vill man att ligans näst yngsta lag lär sig spela fult när det leder: dra ut på tiden och bryta spelet.",
+      "Mot Wrexham fruktar man en repris av förlusten mot Lincoln, när ett fysiskt lag stressade fram panikbollar i stället för lugnt passningsspel ut ur trycket."
      ],
      "citat": {
-      "sagt": "Om bara resultaten i första halvlek räknades skulle Stoke toppa Championship med tre poängs marginal.",
-      "vem": "Daniel Orme",
-      "podd": "Stoke-on-Trent Live",
-      "typ": "lokal",
-      "datum": "2026-12-21"
+      "sagt": "Vi tog inte ner bollen och spelade. Vi gjorde oss av med den som en het potatis, och det blev vår undergång.",
+      "vem": null,
+      "podd": "Every Step Along The Way - A Stoke City Podcast",
+      "typ": "podd",
+      "datum": "2026-12-24"
      },
      "namn": [
-      "Ethan Galbraith",
-      "Mark Robins"
-     ]
+      "Ethan Galbraith"
+     ],
+     "paSpel": "Att bortalagen fortsätter frukta Bet365 Stadium – hemmamatcherna måste nästan alla vinnas."
     },
     {
      "lag": "Wrexham",
      "kallor": [
+      {
+       "podd": "Fearless in Devotion",
+       "avsnitt": "Episode 390 - Wrexham Xmas Special: Festive Awards & Stoke Preview",
+       "datum": "2026-12-23",
+       "adress": "https://fidpodcast.com/",
+       "typ": "podd"
+      },
       {
        "podd": "Fearless in Devotion",
        "avsnitt": "Episode 389 - Resilient Wrexham Outwit QPR",
@@ -3998,22 +4071,6 @@
       }
      ],
      "grupper": [
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Nathan Broadhead fick starta mot QPR, men Lewis O'Brien kan mycket väl komma tillbaka in mot Stoke. Skälet är att supportrarna väntar sig en nötande kamp där det behövs krigare.",
-         "s": "o",
-         "podd": [
-          "Fearless in Devotion"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        }
-       ]
-      },
       {
        "amne": "spel",
        "punkter": [
@@ -4051,35 +4108,40 @@
          "typ": "podd"
         },
         {
-         "t": "Att Wrexham lät QPR ha bollen utan press retade först supportrarna. Efter hand såg det ut som en medveten plan från Phil Parkinson: låt motståndaren visa vad den kan och slå till efter paus.",
-         "s": "h",
-         "podd": [
-          "Fearless in Devotion"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "George Dobson var uträknad av alla för två månader sedan men är nu en viktig del av laget, i en något mer framskjuten roll. Supportrarna ser det som ett bevis på hur mycket Parkinson litar på honom.",
+         "t": "Tim tycker att det är Stoke som ska oroa sig. Han pekar på ryggraden Kieffer Moore, Lewis O'Brien och Callum Doyle, och på att Anthony Patterson har hittat rätt i målet.",
          "s": "o",
          "podd": [
           "Fearless in Devotion"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-23"
          ],
          "typ": "podd"
         },
         {
-         "t": "Från läktaren märks det hur mycket Joe Worrall och Benjamin Whiteman styr laget med rösten. Worrall pratar med spelarna runt sig hela matchen, och Whiteman gör dessutom små saker i passningsspelet som inte alla uppskattar.",
-         "s": "h",
+         "t": "Kieffer Moore drar ett tungt lass ensam på topp. Supportrarna vill helst ha en anfallare som kan hålla i bollen och avlasta honom, och sedan vänta på att Callum O'Hare och Josh Windass blir friska.",
+         "s": "o",
          "podd": [
           "Fearless in Devotion"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Tim menar att Wrexham ligger nära playoffplatserna för att laget förtjänar det. Laget har till sist tätat bakåt, och kvällsmatchen mot Sheffield ser han som den stora vändpunkten.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -4088,6 +4150,17 @@
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Liam skulle vara mycket nöjd med en poäng i Stoke. Han kallar det realistiskt, eftersom laget är uppställt så på bortaplan. Han hoppas att den utsålda arenans tillfälliga publik vänder sig mot sitt lag om spelet inte lossnar direkt.",
+         "s": "o",
+         "podd": [
+          "Fearless in Devotion"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Stoke borta ses som den svåraste av Wrexhams fyra matcher kring jul. En av värdarna tycker att lagen är rätt lika: två arbetsamma lag som bygger på slit.",
          "s": "o",
@@ -4103,22 +4176,22 @@
       }
      ],
      "text": [
-      "I podden Fearless in Devotion beskriver supportrarna ett lag som ”aldrig kommer att köra över någon”: tätt bakåt och tunt framåt. Därför oroar beroendet av Kieffer Moore, som såg slutkörd ut redan före paus mot QPR.",
-      "Tanken på att han skadar sig skrämmer supportrarna, och de vill ha in en likadan anfallare i januari. Att QPR fick ha bollen helt utan press retade först läktaren.",
-      "Efter hand såg det ut som en plan från Phil Parkinson: låt motståndaren visa vad den kan och slå till efter paus."
+      "Wrexham har till sist tätat bakåt men har lite att komma med framåt, och i podden Fearless in Devotion skrämmer tanken på en skadad Kieffer Moore. Han drar lasset ensam på topp och såg slutkörd ut redan före paus mot QPR, så supportrarna vill ha in en likadan anfallare i januari.",
+      "Liam skulle bli mycket nöjd med en poäng och kallar det ”bara realistiskt”, eftersom laget är uppställt så på bortaplan. Tim vill däremot se mer djärvhet än i fjolårets bleka annandagsmatch på samma arena."
      ],
      "citat": {
-      "sagt": "Jag tycker att vi är ganska lika som lag. Jag tycker att vi är rätt arbetsamma.",
-      "vem": "Andy",
+      "sagt": "Vi är inte det snabbaste laget, och jag tycker att när vi blir uppspelade så är det mest centralt på mittfältet.",
+      "vem": null,
       "podd": "Fearless in Devotion",
       "typ": "podd",
       "datum": "2026-12-20"
      },
      "namn": [
       "Kieffer Moore",
-      "Phil Parkinson"
+      "Liam",
+      "Tim"
      ],
-     "paSpel": "Den svåraste av fyra julmatcher, och fler poäng att samla inför januarifönstret."
+     "paSpel": "En poäng räcker gott, och en chans att bryta ett bedrövligt facit i Stoke."
     }
    ]
   },
