@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T13:13:56.014Z",
+ "uppdaterad": "2026-12-25T13:30:14.724Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -501,14 +501,21 @@
     "Liverpool"
    ],
    "avspark": "2026-12-26T17:30:00.000Z",
-   "skriven": "2026-12-25T12:59:21.873Z",
-   "rubrik": "Isaks enda chans, mot Hulls bästa målvakt någonsin",
+   "skriven": "2026-12-25T13:25:30.025Z",
+   "rubrik": "Gillar Liverpool ens sitt eget lag?",
    "ingress": null,
-   "summering": "Hull vilar på en målvakt som supportrarna redan räknar till klubbens största, och de flesta hoppas på en poäng. Liverpool letar fortfarande efter ett lag runt en ifrågasatt Isak och unge Nyoni.",
+   "summering": "Hull letar efter någon som kan hålla i bollen när McBurnie saknas, och tränaren har aldrig förlorat flera matcher i rad i klubben. I Liverpool riktas blickarna mot en sviktande Isak och en otålig egen läktare.",
    "delar": [
     {
      "lag": "Hull City",
      "kallor": [
+      {
+       "podd": "The 1904 Club - a Hull City podcast",
+       "avsnitt": "PHIL BROWN JOINS to dissect Man City 2-1 Hull City, IFR Loan Probe & Liverpool Boxing Day Preview",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-1904-club-a-hull-city-podcast/id1310519331?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Hull City v Liverpool · Mental Health Discussion Thread · January Transfer Window 2027",
@@ -543,6 +550,17 @@
        "amne": "elva",
        "punkter": [
         {
+         "t": "Ilyas Ansah gjorde sitt första mål i engelsk fotboll på Etihad och borde starta mot Liverpool om han har återhämtat sig. Hull saknar en fast punkt längst fram som kan pressa och hålla i bollen.",
+         "s": "o",
+         "podd": [
+          "The 1904 Club - a Hull City podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Alla tre naturliga vänsterwingbackar är skadade. Därför vill supportrarna att laget ska försvara med en backlinje på fyra och Nobel Mendy som vänsterback, i stället för att tvinga in honom eller Lewie Coyle som wingback.",
          "s": "o",
          "podd": [
@@ -559,29 +577,40 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Enligt supportrarna är lagets nuvarande spelsätt inte tränarens eget. Han föredrar en offensiv 4-3-3 med hög press men har fått anpassa sig efter truppen. De väntar sig att han blir modigare när nytt kontrakt är säkrat.",
+         "t": "Utan Oliver McBurnie kunde Hull inte ta sig ur trycket mot City. Mohamed Belloumi och Sorba Thomas är inte spelare som håller bollen där framme, och det märktes på hela prestationen.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The 1904 Club - a Hull City podcast"
          ],
          "datum": [
           "2026-12-21"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Lokaltidningen skriver att Hull är obesegrat hemma efter åtta matcher, med tre vinster och fem oavgjorda, och har bara släppt in sex mål på MKM Stadium.",
-         "s": "h",
+         "t": "Tränaren Sergej Jakirović vet att laget måste bli bättre med bollen. Gång på gång vann Hull bollen i eget straffområde, men rensningen gick rakt tillbaka till motståndarna och trycket släppte aldrig.",
+         "s": "b",
          "podd": [
-          "Hull Live"
+          "The 1904 Club - a Hull City podcast"
          ],
          "datum": [
-          "2026-12-24"
+          "2026-12-21"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna tycker att tränaren har hanterat de unga spelarna mycket bra. Jens Hjerto Dahl var förvirrad i början men har blivit en pålitlig inhoppare, och Christos Mouzakitis inhopp mot Arsenal var stabilt.",
+         "t": "Phil Brown förklarar varför motståndarna har det så svårt. Hull ligger djupare än straffområdeskanten med fem backar, och bredvid John Egan står två blixtsnabba mittbackar. Passningen mot kortlinjen måste därför vara millimeterexakt.",
+         "s": "o",
+         "podd": [
+          "The 1904 Club - a Hull City podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt supportrarna är lagets nuvarande spelsätt inte tränarens eget. Han föredrar en offensiv 4-3-3 med hög press men har fått anpassa sig efter truppen. De väntar sig att han blir modigare när nytt kontrakt är säkrat.",
          "s": "o",
          "podd": [
           "NOT606"
@@ -597,6 +626,17 @@
        "amne": "klubb",
        "punkter": [
         {
+         "t": "Phil Brown påpekar att Jakirović aldrig har förlorat mer än ett par matcher i rad i Hull. Ingen vet hur han och laget reagerar på en förlustsvit, och efter City blir Liverpool och matchen därefter avgörande.",
+         "s": "o",
+         "podd": [
+          "The 1904 Club - a Hull City podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna ser den här truppen som historisk. Konstantinos Tzolakis kallas den bästa målvakt de har sett i Hull, och Semi Ajayi räknas till klubbens två bästa mittbackar genom tiderna.",
          "s": "o",
          "podd": [
@@ -606,71 +646,40 @@
           "2026-12-21"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna räknar med att lagets unga stjärnor Belloumi, Tzolakis och Herrington kan locka större klubbar. De vill att klubben gör som Brighton och har ersättarna på plats innan spelarna säljs.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-24"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att framgångarna har gjort Hull känt över hela världen. Spelare som tidigare inte var intresserade av klubben är nu mer villiga att komma.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-24"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Supportrarna är försiktiga inför Liverpool trots lagets fina form. Utan Oli McBurnie räknar de med en tuff match, och de flesta skulle vara nöjda med en poäng.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-25"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På forumet NOT606 kallas Konstantinos Tzolakis utan omsvep den bästa målvakt man har sett i Hull-tröjan, och Semi Ajayi räknas redan till klubbens två bästa mittbackar genom tiderna. Hull Live skriver att hela backlinjen spelar med det självförtroende som kommer av att ha honom bakom sig.",
-      "Det försiktiga spelet ser supportrarna inte som Sergej Jakirovics eget. Han vill helst spela en offensiv 4-3-3 med hög press, och de väntar sig att han blir modigare när det nya kontraktet är klart.",
-      "Inför Liverpool är tonen ändå dämpad. Utan Oli McBurnie skulle de flesta vara nöjda med en poäng."
+      "Utan Oliver McBurnie har Hull ingen som håller i bollen längst fram, och mot City kom laget aldrig ur trycket. I podden The 1904 Club vill man därför se Ilyas Ansah starta efter hans första mål i engelsk fotboll, på Etihad. Sergej Jakirović säger själv att tysken behöver vila och tid att anpassa sig.",
+      "Phil Brown pekar på något ovant: Jakirović har aldrig förlorat mer än ett par matcher i rad i Hull. Ingen vet hur han eller laget reagerar på en förlustsvit, ”så när man hamnar där…”."
      ],
      "citat": {
-      "sagt": "City har gett Kingston upon Hull mer positiv uppmärksamhet på sex månader än två rugbyklubbar har gjort på ett sekel.",
-      "vem": "Erik",
+      "sagt": "Ännu en tuff match, särskilt utan Oli McBurnie. Vi kommer helt klart att vara laddade, och förhoppningsvis räcker det till åtminstone en poäng.",
+      "vem": "Frosty-the-Tiger",
       "podd": "NOT606",
       "typ": "forum",
-      "datum": "2026-12-20"
+      "datum": "2026-12-25"
      },
      "namn": [
-      "Konstantinos Tzolakis",
-      "Semi Ajayi",
-      "Sergej Jakirovics",
-      "Oli McBurnie"
+      "Oliver McBurnie",
+      "Ilyas Ansah",
+      "Sergej Jakirović",
+      "Phil Brown",
+      "Jakirović"
      ],
-     "paSpel": "En poäng räcker långt för de flesta, nu när McBurnie saknas."
+     "paSpel": "Första provet på hur Jakirović och laget tål en motgångssvit."
     },
     {
      "lag": "Liverpool",
      "kallor": [
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "Positives, Negatives & Liverpool's Momentum | The Overview",
+       "datum": "2026-12-23",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Anfield Wrap",
        "avsnitt": "Cody's Christmas Double Boosts Reds | The Anfield Wrap",
@@ -749,17 +758,6 @@
           "2026-12-21"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Ronald Araujo är avstängd mot Hull efter sitt femte gula kort för säsongen, som han fick mot Tottenham. Han har varit en av lagets bästa spelare sedan lånet från Barcelona.",
-         "s": "b",
-         "podd": [
-          "Live4Liverpool"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -782,6 +780,17 @@
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarnas största oro är att anfallarna inte orkar spela match efter match. Isak kan se ut som världsklass ena dagen och vara osynlig nästa, och Barcola tappar i de matcher han startar. Bara Wirtz verkar ha motorn.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Liverpool saknar en spelare som kan bära upp bollen och behålla den när laget är pressat, och har gjort det sedan Mané och Díaz försvann. Därför kommer laget inte ut när motståndaren trycker på. Ngumoha är närmast, men ännu inte fysiskt stark nog.",
          "s": "o",
@@ -818,6 +827,22 @@
        ]
       },
       {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En av värdarna, som oftare är på Anfield nu, undrar om supportrarna ens tycker om laget. Barcola, Szoboszlai och Kerkez får enligt honom hård kritik från läktaren.",
+         "s": "h",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "match",
        "punkter": [
         {
@@ -830,25 +855,13 @@
           "2026-12-21"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Hulls anfallare Oliver McBurnie skadade lårmuskeln mot Tottenham och väntas vara borta till minst mitten av januari. Han har gjort sju mål i Premier League, varav fem i de fyra senaste matcherna.",
-         "s": "b",
-         "podd": [
-          "DaveOCKOP"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "media"
         }
        ]
       }
      ],
      "text": [
-      "I podden The Anfield Wrap ser man Hull borta som matchen där Isak måste visa vad han är värd. Mot ett lag som sätter en ära i att inte bjuda på något får han kanske bara en chans.",
-      "Värdarna är oense om honom, men på forumet NOT606 har tålamodet tagit slut efter sex ligamatcher utan mål: ”Peta honom och kör med Muñoz.”",
-      "Mittfältet kretsar i stället kring Trey Nyoni, ett av de första namnen i elvan, och bäst bredvid honom har Alexis Mac Allister varit. Helheten övertygar ändå inte. Laget känns mer som elva spelare än som ett lag, och passningarna sitter ännu inte i ryggmärgen."
+      "”Gillar vi ens det här laget?” undrar en av värdarna i The Anfield Wrap, chockad över hur mycket ovett Bradley Barcola fick från läktaren på Anfield. Den stora oron gäller anfallarna, som inte orkar upprepa sina insatser, och bara Florian Wirtz verkar ha motorn. Isak kan se ut som världsklass ena dagen och vara osynlig nästa.",
+      "På forumet NOT606 vill man peta honom för Víctor Muñoz. I podden ser man i stället Hull borta som matchen där han kanske får en enda chans och måste ta den. Ljuspunkten är Trey Nyoni, som på kort tid har blivit nästan självskriven på mittfältet."
      ],
      "citat": {
       "sagt": "Vad skulle jag inte ge för någon som faktiskt kan skjuta med vänsterfoten.",
@@ -858,12 +871,13 @@
       "datum": "2026-12-21"
      },
      "namn": [
+      "Bradley Barcola",
+      "Florian Wirtz",
       "Isak",
-      "Muñoz",
-      "Trey Nyoni",
-      "Alexis Mac Allister"
+      "Víctor Muñoz",
+      "Trey Nyoni"
      ],
-     "paSpel": "Isaks chans att tysta dem som vill se honom på bänken."
+     "paSpel": "Isaks chans att visa sitt värde i ett tätt straffområde."
     }
    ]
   },
