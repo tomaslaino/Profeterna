@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T14:47:46.321Z",
+ "uppdaterad": "2026-12-25T14:59:31.617Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2774,10 +2774,10 @@
     "Millwall"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:02:34.565Z",
-   "rubrik": "Turnbull gick från januarirea till kontraktssnack",
+   "skriven": "2026-12-25T14:48:12.711Z",
+   "rubrik": "Cardiff minns inte när man senast var så här säker",
    "ingress": null,
-   "summering": "Cardiff bärs av Moylan och en ovan självsäkerhet på läktaren, men truppen är tunn. Millwall vilar på de Norres hälsa och saknar en anfallare som supportrarna litar på.",
+   "summering": "Cardiff bärs av Moylan och en självsäkerhet supportrarna knappt känner igen, men truppen är tunn. Millwall vilar på de Norres hälsa och en lagkapten som tros ha tappat farten.",
    "delar": [
     {
      "lag": "Cardiff City",
@@ -2929,9 +2929,9 @@
       }
      ],
      "text": [
-      "I podden View From the Ninian har David Turnbull på kort tid gått från given försäljning i januari till kandidat för ett nytt kontrakt. Där kallas han lagets metronom, lugnare än Alex Robertson.",
-      "På forumet anses Jack Moylan bära laget, och utan honom kunde Cardiff ha legat sist. Trots optimismen anar många att både Moylan och Brian Barry-Murphy försvinner i sommar.",
-      "Tränaren kallas klubbens bästa på flera år, men hans envisa linje med en liten trupp tros kunna kosta playoffplatsen."
+      "I podden View From the Ninian har David Turnbull på kort tid gått från ”given försäljning i januari” till en spelare man vill ge nytt kontrakt, och han kallas nu lagets metronom på mittfältet.",
+      "På forumet ser man Jack Moylan som den som bär laget, och en supporter tror att Cardiff utan honom kunde ha legat sist. Mitt i optimismen finns ändå en dålig känsla av att både han och Brian Barry-Murphy försvinner i sommar.",
+      "Tränaren hyllas som klubbens bästa på flera år, men hans envisa linje med en liten trupp oroar. Han säger själv att det är i stort sett samma spelare som spelar varje vecka."
      ],
      "citat": {
       "sagt": "Hur länge sedan var det vi var så här positiva och självsäkra?",
@@ -2942,15 +2942,21 @@
      },
      "namn": [
       "David Turnbull",
-      "Alex Robertson",
       "Jack Moylan",
       "Brian Barry-Murphy"
      ],
-     "paSpel": "Att visa att läktarens ovanliga självsäkerhet är befogad."
+     "paSpel": "Playoffdrömmen, med en trupp som tränaren själv kallar väldigt liten."
     },
     {
      "lag": "Millwall",
      "kallor": [
+      {
+       "podd": "Achtung! Millwall Podcast",
+       "avsnitt": "ACHTUNG! MILLWALL 916 - A SOLO SHOW BY NICK",
+       "datum": "2026-12-23",
+       "adress": "https://podcasts.apple.com/gb/podcast/achtung-millwall-podcast/id1469782502?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Achtung! Millwall Podcast",
        "avsnitt": "MILLWALL 1-1 CHARLTON ATHLETIC 19.12.26 - ACHTUNG! MILLWALL 914",
@@ -3005,6 +3011,22 @@
        ]
       },
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Inläggen har varit dåliga, och den ende som kan slå dem regelbundet är Alfie Doughty. Han verkar ändå inte ha tränarens förtroende, av skäl som Nick Hart låter lyssnarna spekulera i.",
+         "s": "o",
+         "podd": [
+          "Achtung! Millwall Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
@@ -3030,35 +3052,13 @@
          "typ": "forum"
         },
         {
-         "t": "Millwall slår boll efter boll genom straffområdet utan att någon anfaller målområdet. Efter Charltons utvisning borde Kyrell Lisbie ha kommit in som central anfallare, tycker en supporter som var på plats.",
+         "t": "Spelet bygger på att Jake Cooper ska vara den bollskicklige mittbacken. Han är långsam och slår iväg långbollar när han blir pressad. Ändå vill Nick Hart inte hacka på klubblegenden, som gav bort ett mål mot Charlton men själv kvitterade.",
          "s": "o",
          "podd": [
           "Achtung! Millwall Podcast"
          ],
          "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Mot tio man blev Millwall för långsamt på slutet. Derek Mazou-Sacko spelade säkert men trögt sedan han ersatt de Norre, och bollen gick aldrig ut till Doughty eller Sykes på kanterna.",
-         "s": "o",
-         "podd": [
-          "Achtung! Millwall Podcast"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Taïryk Arconte delar supportrarna. Podden ser fart och kraft men ingen avslutare, medan en annan supporter vill ge den unge nykomlingen tid eftersom hans snabbhet skrämmer backar och låg bakom Charltons utvisning.",
-         "s": "o",
-         "podd": [
-          "Achtung! Millwall Podcast"
-         ],
-         "datum": [
-          "2026-12-20"
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -3077,20 +3077,26 @@
           "2026-12-20"
          ],
          "typ": "podd"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+        },
         {
-         "t": "Bortamatchen mot Cardiff ses som mycket viktig, trots fyra raka utan förlust. Lagen bakom har börjat ta poäng, och utan Josh Coburn finns en oro för att Millwall ska fastna i en svacka.",
+         "t": "Bland supportrarna går snacket om att Alex Neils träningsmetoder ligger bakom skadekrisen. Nick Hart köper det inte: på den här nivån måste man träna hårt, andra klubbar tränar likadant, och han tror att det mest är otur.",
          "s": "o",
          "podd": [
           "Achtung! Millwall Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Många supportrar vill bli av med Josh Coburn eftersom han så sällan är spelbar. Nick Hart gillar honom men medger att det inte fungerar och att hans karriär står på spel.",
+         "s": "h",
+         "podd": [
+          "Achtung! Millwall Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -3098,10 +3104,9 @@
       }
      ],
      "text": [
-      "Anfallaren Josh Coburn klev av med en vadskada borta mot Wolverhampton och saknades mot Charlton. Det finns ingen tidsplan för när han är tillbaka, och Millwall är mycket beroende av honom.",
-      "Caleb Taylor var i en svacka men har lyft sedan Lukas Jensen kom tillbaka i målet. Förklaringen, enligt supportrarna, är att mittbacken inte hade något förtroende för Max Crocombe. En supporter tycker att klubbens projektvärvningar inte blir bättre. Neghli är ett frågetecken, Arconte springer fortfarande offside efter ett halvår, och frågan är om klubben värvar nitar eller om tränarstaben inte kan utveckla unga spelare. Millwall slår boll efter boll genom straffområdet utan att någon anfaller målområdet. Efter Charltons utvisning borde Kyrell Lisbie ha kommit in som central anfallare, tycker en supporter som var på plats. Mot tio man blev Millwall för långsamt på slutet. Derek Mazou-Sacko spelade säkert men trögt sedan han ersatt de Norre, och bollen gick aldrig ut till Doughty eller Sykes på kanterna. Taïryk Arconte delar supportrarna. Podden ser fart och kraft men ingen avslutare, medan en annan supporter vill ge den unge nykomlingen tid eftersom hans snabbhet skrämmer backar och låg bakom Charltons utvisning.",
-      "Millwalls säsong hänger på Casper de Norre, menar supportrarna. Skadar han sig väntar sannolikt bottenstrid, håller han sig hel kan det räcka till mitten och kanske jakt på åttondeplatsen.",
-      "Bortamatchen mot Cardiff ses som mycket viktig, trots fyra raka utan förlust. Lagen bakom har börjat ta poäng, och utan Josh Coburn finns en oro för att Millwall ska fastna i en svacka."
+      "Säsongen hänger på Casper de Norre, menar man i Achtung! Millwall Podcast: skadar han sig väntar troligen bottenstrid. På forumet undrar man samtidigt varför klubben bara erbjuder honom ett ettårskontrakt.",
+      "Jake Cooper är ”Millwalls Beckenbauer”, fast budgetvarianten, skämtar podden. Lagkaptenen ser långsam ut och slår iväg långbollar när han pressas, och han tros vara inne på slutet av karriären. Som ende vänsterfotade mittback är han ändå svår att peta.",
+      "Längst fram dömer forumet ut alla anfallare utom Josh Coburn, och honom tvivlar man på att kroppen håller för."
      ],
      "citat": {
       "sagt": "Frågan är: värvar vi nitar, eller är det här tränarteamet fel för de här projekten?",
@@ -3110,7 +3115,12 @@
       "typ": "forum",
       "datum": "2026-12-22"
      },
-     "paSpel": "Att slippa en svacka utan Coburn, nu när lagen bakom börjat ta poäng."
+     "namn": [
+      "Casper de Norre",
+      "Jake Cooper",
+      "Josh Coburn"
+     ],
+     "paSpel": "Att inte glida ner i en svacka nu när Coburn är borta igen."
     }
    ]
   },
@@ -3123,10 +3133,10 @@
     "Southampton"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:03:12.088Z",
-   "rubrik": "Southamptons bortaspel: målvakten är alltid bäste man",
+   "skriven": "2026-12-25T14:59:31.617Z",
+   "rubrik": "Southampton drömmer om att målvakten inte blir bäst borta",
    "ingress": null,
-   "summering": "Charlton har en målvakt som stannar på linjen och ett anfall som inte skjuter, men också en tränare som supportrarna vill behålla. Southampton har en bortaskräck i huvudet och ett mittfält som viker undan.",
+   "summering": "Charlton har en målvakt som räddar allt men inte vågar ut på inläggen, och ett anfall som hänger på Godden. Southampton reser med ett tunt mittfält och en bortaskräck som sitter i huvudet.",
    "delar": [
     {
      "lag": "Charlton Athletic",
@@ -3136,6 +3146,13 @@
        "avsnitt": "Millwall 1 Charlton 1 LIVE Match Review (+ Southampton Preview)",
        "datum": "2026-12-20",
        "adress": "https://rss.com/podcasts/from-the-valley-floyd-a-charlton-athletic-podcast/3449886",
+       "typ": "podd"
+      },
+      {
+       "podd": "Charlton Live",
+       "avsnitt": "Ten-Man Charlton Dig Deep to Escape Millwall with a Draw | South East London Derby Reaction",
+       "datum": "2026-12-20",
+       "adress": "https://shows.acast.com/charltonlive/episodes/ten-man-charlton-dig-deep-to-escape-millwall-with-a-draw-sou",
        "typ": "podd"
       },
       {
@@ -3240,10 +3257,10 @@
          "typ": "podd"
         },
         {
-         "t": "Mittfältet är den stora bristen: Conor Coventry och Joe Rankin-Costello orkade inte efter knappt en timme mot Millwall. Det saknas någon som kan ta emot bollen under press, vända och föra den framåt.",
+         "t": "Värdarna ser samma problem vecka efter vecka: mittfältet körs över och laget kan inte hålla bollen. Det har inte hjälpt att byta mellan fyra och fem backar eller att byta spelare.",
          "s": "o",
          "podd": [
-          "From the Valley Floyd - A Charlton Athletic Podcast"
+          "Charlton Live"
          ],
          "datum": [
           "2026-12-20"
@@ -3251,10 +3268,10 @@
          "typ": "podd"
         },
         {
-         "t": "Oliver Skipp är bättre än han har sett ut, menar värden: han och Conor Coventry är för lika för att spela ihop. Att Skipp blev kvar på bänken i derbyt när unge Alan Nwamba byttes in förvånade.",
+         "t": "Enligt värdarna är Matty Godden den ende med en riktig målskytts instinkt. Kelman och Leaburn klarar inte att spela som ensam forward, så 4-3-3 fungerar bara när Godden spelar, och han blir inte yngre.",
          "s": "o",
          "podd": [
-          "From the Valley Floyd - A Charlton Athletic Podcast"
+          "Charlton Live"
          ],
          "datum": [
           "2026-12-20"
@@ -3292,12 +3309,12 @@
       }
      ],
      "text": [
-      "Arthur Okonkwo räddade poängen mot Millwall, men i podden From the Valley Floyd är man långt ifrån övertygad: ”Killen går aldrig någonsin ut på något.” Värden tror att fler lag kommer att slå inlägg mot honom, och även Nathan Jones berömde bara räddningarna.",
-      "Framåt saknas skotten. Motståndarna backar djupt utan risk, och Sonny Careys distansskott har försvunnit med formen.",
-      "På forumet NOT606 tas Jones i försvar mot dem som vill sparka honom, och han anses vara värd fem placeringar i tabellen. Sedan Ipswich sparkat Gary O'Neil är oron snarare att han lockas bort."
+      "Arthur Okonkwo räddade poängen i derbyt mot Millwall, men i podden From the Valley Floyd ser man en målvakt som aldrig går ut på inlägg och som sparkar uselt. Tränaren Nathan Jones kallade räddningarna världsklass men tyckte att han kunde ha varit bättre på att plocka bollar.",
+      "I Charlton Live är man säker på att Matt Godden är den ende med en riktig målskyttes instinkt, och att 4-3-3 bara fungerar när han spelar. Varken Charlie Kelman eller Miles Leaburn klarar att leda anfallet ensam, och Godden blir inte yngre.",
+      "Bakom honom körs mittfältet över vecka efter vecka, oavsett formation."
      ],
      "citat": {
-      "sagt": "Vinner man den här matchen tycker jag att kontraktet i stort sett är klart.",
+      "sagt": "Han får Kaminski att se dominant ut. Killen går aldrig någonsin ut på något. Och det är ett riktigt stort bekymmer.",
       "vem": "Kyle Walston",
       "podd": "From the Valley Floyd - A Charlton Athletic Podcast",
       "typ": "podd",
@@ -3306,11 +3323,11 @@
      "namn": [
       "Arthur Okonkwo",
       "Nathan Jones",
-      "Sonny Carey",
-      "Jones",
-      "Gary O'Neil"
+      "Matt Godden",
+      "Charlie Kelman",
+      "Miles Leaburn"
      ],
-     "paSpel": "Ingen välvilja: spionaffären ska straffas med glåpord från läktaren."
+     "paSpel": "Nästan säkrat kontrakt vid seger, och ingen välvilja mot Southampton efter spionaffären."
     },
     {
      "lag": "Southampton",
@@ -3492,24 +3509,26 @@
       }
      ],
      "text": [
-      "I Total Saints Podcast sitter bortaproblemet i huvudet och inte i fötterna, eftersom laget flera gånger har spelat tillräckligt bra för att vinna borta men inte fullföljt. Ett dåligt tecken är att Daniel Peretz har varit bäste spelare i bortamatcherna.",
-      "Mest fruktar man mittfältet utan Flynn Downes. På SaintsWeb menar man att James Ward-Prowse och Cameron Bragg aldrig kommer att gå in i närkamperna som par, och på The Ugly Inside är man rädd att bli ”överkörda” av ett direkt Charlton. Hoppet är att Caspar Jander i form ska ge kontrollen tillbaka."
+      "Daniel Peretz har varit Southamptons bäste spelare i de senaste bortamatcherna, och i Total Saints Podcast ser man det som ett dåligt tecken. Steve Grant tror att bortaproblemen sitter i huvudet och inte i fötterna.",
+      "Mest oroar honom matcherna där laget spelat tillräckligt bra för att vinna men inte fullföljt. Utan Flynn Downes blir laget vidöppet när det tappar bollen, och på SaintsWeb tror man att paret James Ward-Prowse och Cameron Bragg aldrig kommer att gå in i närkamperna.",
+      "Caspar Jander i form är hoppet om att få tillbaka kontrollen."
      ],
      "citat": {
-      "sagt": "Han har bara 12 eller 13 som han litar på. Och det är det som kommer att bli problemet.",
-      "vem": null,
+      "sagt": "Han går in i matchen, tittar på vår bortaform och ser en hemmaseger framför sig. Och han blir för jävla outhärdlig om han får den.",
+      "vem": "Glenn",
       "podd": "Total Saints Podcast",
       "typ": "podd",
       "datum": "2026-12-21"
      },
      "namn": [
       "Daniel Peretz",
+      "Steve Grant",
       "Flynn Downes",
       "James Ward-Prowse",
       "Cameron Bragg",
       "Caspar Jander"
      ],
-     "paSpel": "Att slippa Nathan Jones firande, medan Scienza troligen sparas till West Ham."
+     "paSpel": "Att vända bortaformen och slippa se gamle bekanten Nathan Jones fira."
     }
    ]
   },
