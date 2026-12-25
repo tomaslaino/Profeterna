@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T14:31:10.951Z",
+ "uppdaterad": "2026-12-25T14:47:46.321Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2437,14 +2437,21 @@
     "Birmingham City"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:02:06.351Z",
-   "rubrik": "Tränaren ligger på sjukhus, klubben säljer halsduken",
+   "skriven": "2026-12-25T14:38:46.048Z",
+   "rubrik": "Birminghams egna supportrar: perfekt läge att möta oss nu",
    "ingress": null,
-   "summering": "Blackburn väntar på besked om Mowbray och lutar sig mot Cantwell. Birmingham har under Davies tappat det direkta spelet som tog laget upp i topp.",
+   "summering": "Rovers går in i julens enda måstematch med ett hoplappat lag och en sjuk tränare. Birmingham har ett försvar som fallit isär och en anfallare som inte gjort bortamål sedan förra besöket.",
    "delar": [
     {
      "lag": "Blackburn Rovers",
      "kallor": [
+      {
+       "podd": "The Blackburn End Podcast",
+       "avsnitt": "A HUGE CHRISTMAS! | Rovers Finances, Southampton, Birmingham, Wrexham & Derby",
+       "datum": "2026-12-23",
+       "adress": "https://youtu.be/8xrA_AR09ZY",
+       "typ": "podd"
+      },
       {
        "podd": "The 4000 Holes Podcast",
        "avsnitt": "The Round Table Show - The 2026 Christmas Special",
@@ -2483,22 +2490,6 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Supportrarna är oeniga om anfallet. Vissa menar att Andri Gudjohnsen måste starta om han är frisk eftersom han sätter sina chanser, medan Yuki Ohashi oftast missar dem.",
-         "s": "o",
-         "podd": [
-          "BRFCS"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
@@ -2513,26 +2504,48 @@
          "typ": "forum"
         },
         {
-         "t": "Flera supportrar menar att laget har saknat Tronstad på mittfältet. Sam Morsy ses som en bra breddspelare men inte som en ersättare som kan spela varje match, och de vill att klubben köper en ny i januari.",
+         "t": "Trots förlusten mot Southampton tycker värdarna att det var en av lagets bästa insatser på länge: ett hoprafsat lag med tolv skadade visade vilja, sammanhållning och kämpaglöd, även om kvaliteten saknades.",
          "s": "o",
          "podd": [
-          "BRFCS"
+          "The Blackburn End Podcast"
          ],
          "datum": [
-          "2026-12-24"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Klubben lyfter fram att laget bara har förlorat en gång när Hayden Carter har startat. Supportrarna är kallare: han skadar sig för ofta på träning, och utan sin skadehistorik hade han inte varit kvar i Blackburn.",
-         "s": "o",
+         "t": "Rovers har i flera veckor kommit långsamt in i matcherna och bara ibland startat andra halvlek bra. Mot Southampton var det tvärtom: laget pressade högt från start, precis det som supportrarna har efterlyst.",
+         "s": "h",
          "podd": [
-          "Rovers Fans"
+          "The Blackburn End Podcast"
          ],
          "datum": [
-          "2026-12-25"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "En lyssnare menar att Sean McLoughlin och Harry Pickering inte klarar inlägg i straffområdet, och att Southampton nickade in bollen tre gånger på samma sätt. Värdarna håller med om McLoughlin men tycker att Pickering har kvicknat till.",
+         "s": "o",
+         "podd": [
+          "The Blackburn End Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Moussa Baradji är bäst i lagets formtabell de senaste tre matcherna och ser ibland ut som en niondeklassare bland sjuåringar: stor, stark och passningssäker. Hans enda svaghet är att han brukar vara väldigt ojämn.",
+         "s": "o",
+         "podd": [
+          "The Blackburn End Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2549,28 +2562,6 @@
           "2026-12-21"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna oroar sig mer än tabellen ger skäl till. Laget spelar bra i perioder men saknar trupp och, så länge Mowbray är borta, tränare för att orka 46 matcher. Dessutom tappar det ofta poäng mot svagare lag.",
-         "s": "o",
-         "podd": [
-          "BRFCS"
-         ],
-         "datum": [
-          "2026-12-24"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Rädslan är en nedåtspiral efter januari, om ledningen tror att laget är räddat och låter Todd Cantwell och Balazs Toth gå utan att ersätta dem.",
-         "s": "o",
-         "podd": [
-          "BRFCS"
-         ],
-         "datum": [
-          "2026-12-24"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -2578,42 +2569,58 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Supportrar som såg Birmingham mot West Ham tyckte att motståndarna var förvånansvärt svaga med tanke på tabelläget. Samtidigt säger de att Rovers desperat behöver en seger för att bryta den dåliga trenden.",
-         "s": "h",
+         "t": "Av de tre julmatcherna är det hemmamatchen mot Birmingham på annandagen som Rovers måste ta poäng i, och Hayden Carter bör starta direkt. Wrexham och Derby borta är matcher man inte blir chockad av att förlora.",
+         "s": "o",
          "podd": [
-          "BRFCS"
+          "The Blackburn End Podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt Birmingham-supportrar som värdarna har pratat med är de själva missnöjda med lagets spel på sistone, och flera menar att det är ett bra läge för Rovers att möta dem just nu. Birmingham har inte heller vunnit borta på sistone.",
+         "s": "h",
+         "podd": [
+          "The Blackburn End Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Tony Mowbray ligger på sjukhus, ingen vet hur sjuk han är, och på forumet BRFCS diskuteras redan vem som blir klubbens sjunde permanenta tränare på mindre än fem år. Att klubben samtidigt säljer en halsduk till förmån för hans välgörenhet, utan att säga om han alls kommer tillbaka, kallas skandalöst.",
-      "På planen är det Todd Cantwell som håller ihop spelet. Mot Southampton visade han en teknik som ingen annan på planen kom i närheten av.",
-      "Skräcken är en ledning som slappnar av i januari: ”Februari kommer, Cantwell och Toth är borta och har inte ersatts!”"
+      "Av de tre julmatcherna är det annandagen som The Blackburn End Podcast pekar ut som den där poängen måste tas. Birminghamsupportrar som värdarna har pratat med säger själva att det är ett bra tillfälle att möta dem just nu.",
+      "Allt sker med Tony Mowbray på sjukhus, och på forumet BRFCS vet ingen hur allvarligt sjuk han är. I podden får de tillfälliga tränarna Johnson och Dodds ändå beröm. Förlusten mot Southampton ses där som en av de bästa insatserna på länge från ett hoplappat lag med kämpaglöd: ”Kvaliteten saknas, men det vet vi.”"
      ],
      "citat": {
-      "sagt": "Så jag är rädd att hela den här jämmern över tolv skadade spelare återigen delvis är självförvållad.",
-      "vem": "JHRover",
+      "sagt": "Jag tror att vi måste vinna, för jag ser inga poäng i de ligamatcher som kommer efter den här.",
+      "vem": "MarkBRFC",
       "podd": "BRFCS",
       "typ": "forum",
-      "datum": "2026-12-21"
+      "datum": "2026-12-24"
      },
      "namn": [
       "Tony Mowbray",
-      "Todd Cantwell",
-      "Cantwell",
-      "Toth"
+      "Johnson",
+      "Dodds"
      ],
-     "paSpel": "En match som måste vinnas, eftersom supportrarna inte ser några poäng därefter."
+     "paSpel": "Julens enda match där supportrarna räknar med poäng, och en gammal räkning."
     },
     {
      "lag": "Birmingham City",
      "kallor": [
+      {
+       "podd": "Tilton Talk Birmingham City podcast",
+       "avsnitt": "Blackburn Rovers v The Blues The Away End",
+       "datum": "2026-12-23",
+       "adress": "https://shows.acast.com/tiltontak/episodes/blackburn-rovers-v-the-blues-the-away-end",
+       "typ": "podd"
+      },
       {
        "podd": "Small Heath Alliance",
        "avsnitt": "Blackburn predictions · Endtroducing at 30 · Press Conference: Chris Davies looks ahead to Blackburn trip",
@@ -2638,22 +2645,6 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Paik Seung-Ho väntas tillbaka i startelvan. En supporter tycker att det var rätt att peta honom: efter lagets senaste insatser får alla räkna med att kunna bli bänkade, hur bra han än är.",
-         "s": "o",
-         "podd": [
-          "Small Heath Alliance"
-         ],
-         "datum": [
-          "2026-12-23"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
@@ -2668,53 +2659,26 @@
          "typ": "forum"
         },
         {
-         "t": "Laget gick upp i topp genom att spela mer direkt mot kanterna. Nu försöker det spela ett fint passningsspel med spelare som inte klarar det, eftersom alla vill ha bollen i fötterna och ingen slår långt.",
+         "t": "Före förra landslagsuppehållet låg Birmingham i topp med ett försvar som verkade ogenomträngligt. Efter uppehållet har försvaret fallit ihop, och även kaptenen Christoph Klarer gör nu misstag som värden tror kan bero på trötthet.",
          "s": "o",
          "podd": [
-          "Small Heath Alliance"
+          "Tilton Talk Birmingham City podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Laget slår långt tidigt i matcherna men slutar sedan nästan helt med det. Yttrarna står kvar vid sidlinjen och alla andra hamnar bakom bollen.",
-         "s": "o",
+         "t": "Jay Stansfields straff på Ewood Park förra säsongen är det senaste mål han har gjort på bortaplan, och supportrarna hoppas att han bryter sviten i samma stad.",
+         "s": "h",
          "podd": [
-          "Small Heath Alliance"
+          "Tilton Talk Birmingham City podcast"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-23"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Femteplatsen säger inget om hur väl laget utnyttjar sin potential. Med bättre formation, taktik och matchcoachning hade det haft 11 poäng mer, och Davies bedöms efter det.",
-         "s": "o",
-         "podd": [
-          "Small Heath Alliance"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Chris Davies påminner om sin mentor Brendan Rodgers: hans lag antingen kör över motståndet eller är helt idélösa. Spelarna respekterar honom, men hans sätt tänder dem inte.",
-         "s": "o",
-         "podd": [
-          "Small Heath Alliance"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2722,47 +2686,82 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Blackburn har haft många skador men väntas få tillbaka mittbacken Hayden Carter, som de har saknat, och skyttekungen Andri Gudjohnsen till annandagen.",
-         "s": "h",
-         "podd": [
-          "Small Heath Alliance"
-         ],
-         "datum": [
-          "2026-12-24"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Trots lagets starka bortaform finns det supportrar som fruktar att Blackburn borta blir som vanligt, alltså en förlust.",
+         "t": "Blackburnsupportern pekar ut lagets vänstersida som det stora hålet. Varken Ribeiro eller Pickering räcker till, och en snabb högerytter kommer förbi eller in mellan backen och McLoughlin. Mot Southampton slog motståndarna inlägg mot bortre stolpen över den kortväxte Pickering gång på gång.",
          "s": "o",
          "podd": [
-          "Small Heath Alliance"
+          "Tilton Talk Birmingham City podcast"
          ],
          "datum": [
           "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt Blackburnsupportern spelar Rovers bäst mot lag högt upp i tabellen. De bästa hemmamatcherna kom mot Middlesbrough och West Ham, medan de förlorade hemma mot Derby.",
+         "s": "o",
+         "podd": [
+          "Tilton Talk Birmingham City podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Blackburn har tagit en poäng av tolv i december, och Blackburnsupportern är rädd att publiken tappar tron om laget hamnar i underläge tidigt i matchen.",
+         "s": "o",
+         "podd": [
+          "Tilton Talk Birmingham City podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Blackburns trupp är så tunn att varje inhopp brukar försvaga laget, säger Blackburnsupportern. Den tillförordnade Damien Johnson vill inte ha jobbet och håller fast vid den bästa elvan i stället för att pröva något nytt.",
+         "s": "o",
+         "podd": [
+          "Tilton Talk Birmingham City podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Blackburnsupportern beskriver reservmålvakten Aynsley Pears som ojämn. Han kan göra riktigt fina räddningar men också tappa ganska enkla inlägg. Förstemålvakten Balazs Toth är borta till februari.",
+         "s": "o",
+         "podd": [
+          "Tilton Talk Birmingham City podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Small Heath Alliance jämförs Chris Davies med sin mentor Brendan Rodgers: hans lag kör antingen över motståndet eller ser helt idélösa ut. Spelarna respekterar honom, men hans sätt tänder dem inte.",
-      "Laget gick upp i topp genom att spela direkt mot kanterna, men försöker nu spela fint med spelare som måste titta ner för att vara säkra på mottagningen. Alla vill ha bollen i fötterna och ingen slår långt.",
-      "En del ser till och med en fördel i att tappa de två i topp redan nu: hellre veta direkt att det gäller kvalspelet."
+      "Jay Stansfields straff på Ewood Park förra säsongen är det senaste mål han har gjort på bortaplan, och i podden Tilton Talk hoppas man att han bryter sviten i samma stad.",
+      "Värden ser också hur försvaret, som före förra landslagsuppehållet verkade ogenomträngligt, har fallit isär. Till och med kaptenen Christoph Klarer gör nu misstag som kan bero på trötthet.",
+      "På forumet Small Heath Alliance jämförs Chris Davies med sin mentor Brendan Rodgers: lagen kör antingen över motståndet eller ser helt idélösa ut. Spelarna respekterar honom, men hans sätt tänder dem inte."
      ],
      "citat": {
-      "sagt": "Tillbaka till våra vanliga resultat borta mot Blackburn, tyvärr.",
-      "vem": "Squatnose",
+      "sagt": "Roberts har startat 9 av 11. Jag tycker att Roberts ibland är ett geni, men gör han oss för öppna bakåt?",
+      "vem": "brierleyblue",
       "podd": "Small Heath Alliance",
       "typ": "forum",
-      "datum": "2026-12-23"
+      "datum": "2026-12-21"
      },
      "namn": [
+      "Jay Stansfield",
+      "Christoph Klarer",
       "Chris Davies",
       "Brendan Rodgers"
      ],
-     "paSpel": "Mindre än man tror: en del har redan siktet inställt på kvalspelet."
+     "paSpel": "Att bryta annandagsförbannelsen och Stansfields bortatorka där den började."
     }
    ]
   },
