@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T13:30:14.724Z",
+ "uppdaterad": "2026-12-25T13:45:44.361Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -890,14 +890,21 @@
     "Sunderland"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T12:59:56.322Z",
-   "rubrik": "I Everton möts förlusterna numera med ett ”jaha”",
+   "skriven": "2026-12-25T13:33:30.902Z",
+   "rubrik": "Gästerna litar på att hemmapubliken vänder sig",
    "ingress": null,
-   "summering": "Everton går in med ett vidöppet mittfält, en uppgiven läktare och en anfallare som tränaren har kritiserat offentligt. Sunderland saknar anfallare men har ett lag som kämpar och hoppas att Evertons publik tröttnar först.",
+   "summering": "Everton går in med ett vidöppet mittfält och en tränare som ser slut ut. Sunderland saknar anfallare men har en plan: göra ett tidigt mål och låta hemmapubliken vända sig mot sitt eget lag.",
    "delar": [
     {
      "lag": "Everton",
      "kallor": [
+      {
+       "podd": "The Toffee TV Everton Podcast",
+       "avsnitt": "Everton V Sunderland | Match Preview",
+       "datum": "2026-12-24",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-toffee-tv-everton-podcast/id1476626321?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Toffee TV Everton Podcast",
        "avsnitt": "Toffees Suffer Frustrating Defeat Against Nottingham Forest | Everton Daily LIVE",
@@ -991,6 +998,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Supportrarna tycker att Everton spelar alldeles för passivt och bara orkar i 20-minutersperioder. Enligt statistiken de visar har laget varken pressat högt eller stått lågt med någon tydlig idé, utan gör egentligen ingenting särskilt.",
+         "s": "o",
+         "podd": [
+          "The Toffee TV Everton Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Det stora hålet finns på mittfältet, enligt värdarna. Avstånden är så stora att en enda passning slår ut hela lagdelen, och spelarna pratar inte ihop sig om vem som går och vem som stannar.",
          "s": "o",
          "podd": [
@@ -1003,17 +1021,6 @@
         },
         {
          "t": "Thierno Barry har gjort 13 mål men får ta skulden för missarna. Värdarna menar att Moyes gömmer sig bakom honom: alla vet att Barry bränner chanser, frågan är vad de andra bidrar med.",
-         "s": "o",
-         "podd": [
-          "The Toffee TV Everton Podcast"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Snart halva säsongen har gått och supportrarna ser fortfarande ingen spelidé. Truppen är liten och borde vara lätt att trimma ihop, men när en spelare ersätter en annan gör han inte samma jobb.",
          "s": "o",
          "podd": [
           "The Toffee TV Everton Podcast"
@@ -1059,22 +1066,24 @@
       }
      ],
      "text": [
-      "I supporterpodden har förlusterna slutat göra ont: man väntar sig stryk mot varje bättre lag och tänker bara ”jaha”.",
-      "Värdarna ser ett mittfält med så stora avstånd att en enda passning slår ut hela lagdelen. Liverpool Echo saknar en renodlad defensiv mittfältare framför backlinjen.",
-      "Thierno Barry kallas ”en bra avslutare och en dålig fotbollsspelare”, men poddarna tycker att Moyes gömmer sig bakom hans missar. Efter Forestmatchen sade tränaren offentligt åt anfallaren att sluta falla omkull, och nu försäkrar han att de har pratat ut i enrum."
+      "”Man kan köra en bil genom vårt mittfält”, säger man i podden The Toffee TV, och utan den avstängde James Garner blir hålet knappast mindre. Hoppet heter Harrison Armstrong, som var Evertons bäste spelare efter inhoppet mot Forest och som supportrarna vill se gå rakt in.",
+      "David Moyes beskrivs som trött och nedbruten. Han planerar för januari utan att veta om det finns pengar och har dessutom gått offentligt åt målskytten Thierno Barry.",
+      "En värd säger att förlusterna har slutat göra ont, men ingen vill tänka på stämningen på arenan efter en förlust här."
      ],
      "citat": {
-      "sagt": "Jag svär, man kan köra en bil genom vårt mittfält. Det är helt vidöppet.",
+      "sagt": "Evertonsupportrar är de enda som ifrågasätter honom, och alla tror att vi är galna.",
       "vem": null,
       "podd": "The Toffee TV Everton Podcast",
       "typ": "podd",
       "datum": "2026-12-21"
      },
      "namn": [
-      "Thierno Barry",
-      "Moyes"
+      "James Garner",
+      "Harrison Armstrong",
+      "David Moyes",
+      "Thierno Barry"
      ],
-     "paSpel": "Ursäkterna tar slut mot ett skadat lag, och tre dagar senare väntar Manchester City."
+     "paSpel": "Stämningen på arenan och självförtroendet inför Manchester City, Leeds och Aston Villa."
     },
     {
      "lag": "Sunderland",
@@ -1233,12 +1242,12 @@
       }
      ],
      "text": [
-      "På forumet NOT606 hoppas man att ett tidigt mål vänder Evertons publik mot Moyes, en känsla man känner igen från den egna läktaren.",
-      "Hemma är läktaren själv ett problem, tycker podden Wise Men Say: många skriker efter långbollar fast det inte finns någon anfallare snabb nog att springa på dem. Att laget slår långt beror enligt värdarna på att ingen där framme kan hålla fast bollen.",
-      "Nordi Mukiele kallas den bäste försvararen sedan en av värdarna började följa klubben, även om forumet påminner om att hans misstag gav Palace första målet."
+      "På forumet NOT606 vet man att Evertons supportrar vill bli av med Moyes. Man tror att ett tidigt Sunderlandmål kan vända hemmapubliken mot det egna laget, så som många motståndare har gjort mot Sunderland.",
+      "I podden Wise Men Say vill en värd ha mittfältaren Habib Diarra som falsk nia, eftersom det inte finns någon anfallare att lita på före januarifönstret. Där får sommarens värvningar skulden: hela budgeten gick till tre spelare som inte är redo, medan anfallaren aldrig kom.",
+      "Régis Le Bris har däremot fullt stöd."
      ],
      "citat": {
-      "sagt": "Förr hade lagen inte haft hjärtat att komma tillbaka från ett sådant läge i halvtid.",
+      "sagt": "Om det skulle gå så långt att hans jobb var i fara vore det för mig otroligt orättvist.",
       "vem": null,
       "podd": "Wise Men Say",
       "typ": "podd",
@@ -1246,9 +1255,10 @@
      },
      "namn": [
       "Moyes",
-      "Nordi Mukiele"
+      "Habib Diarra",
+      "Régis Le Bris"
      ],
-     "paSpel": "Chansen att vända Evertons läktare mot Moyes med ett tidigt mål."
+     "paSpel": "Chansen att få Evertons egen läktare på sin sida, och kanske fälla Moyes."
     }
    ]
   },
@@ -1261,14 +1271,21 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:00:20.663Z",
-   "rubrik": "Sidled och bakåt – Fulhams egen läktare har tröttnat",
+   "skriven": "2026-12-25T13:45:44.361Z",
+   "rubrik": "Fulhams sista halmstrå: Brighton spelar aldrig bra här",
    "ingress": null,
-   "summering": "Fulham har fått ett tätare försvar men inget anfall och en läktare som har vänt sig mot spelet. Brighton reser till sin gamla förbannelse med Gómez som motor och en tjurig Minteh på bänken.",
+   "summering": "Fulham buas för sitt sidledsspel och grälar om tränaren, men tröstar sig med att Brighton brukar ha svårt för dem. Brighton kommer med Gómez i form och en gammal skräck för Craven Cottage.",
    "delar": [
     {
      "lag": "Fulham",
      "kallor": [
+      {
+       "podd": "Fulhamish",
+       "avsnitt": "This'll Catch On: The Christmas Edition",
+       "datum": "2026-12-24",
+       "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Fulhamish",
        "avsnitt": "Arba'lonely This Christmas?",
@@ -1437,26 +1454,33 @@
       }
      ],
      "text": [
-      "Hammersmith End har börjat håna sitt eget lag: mot Brentford sjöng stora delar ”i sidled och bakåt, vart vi än går” och buade när bollen gick hem till Bernd Leno.",
-      "I podden Fulhamish menar en av värdarna att Arbeloa har fått mer beröm än han förtjänar för en enda ändring. Den tätade försvaret men tog samtidigt bort lagets eget hot.",
-      "Många har slutat tro på tränaren, men på forumet tycker de flesta att det är för sent att byta i januari. Trösten är en gammal tumregel: Fulham är för Brighton vad Palace är för Fulham."
+      "Mot Brentford sjöng stora delar av Hammersmith End ”i sidled och bakåt, vart vi än går” och buade när bollen gick hem till Bernd Leno.",
+      "I podden Fulhamish menar man att Álvaro Arbeloas omläggning tätade försvaret men tog död på anfallshotet. Värdarna är oense om tränaren: en vill göra Brighton till hans sista chans, en annan säger att ett byte inte ger tillbaka de skadade.",
+      "Halmstrået är historiskt: ”vi är för Brighton vad Palace är för oss”, säger en värd som i övrigt räknar med förlust."
      ],
      "citat": {
-      "sagt": "Att byta tränare just nu ger oss inte tillbaka alla de spelare vi saknar.",
+      "sagt": "Vi såg aldrig i närheten ut att göra mål, men innerst inne hade vi aldrig riktigt väntat oss det heller.",
       "vem": null,
-      "podd": "Fulhamish",
-      "typ": "podd",
-      "datum": "2026-12-21"
+      "podd": "HammyEnd.com",
+      "typ": "media",
+      "datum": "2026-12-24"
      },
      "namn": [
       "Bernd Leno",
-      "Arbeloa"
+      "Álvaro Arbeloa"
      ],
-     "paSpel": "För en av poddvärdarna är det Arbeloas sista chans som tränare."
+     "paSpel": "Kanske Arbeloas sista chans, om man frågar en av poddvärdarna."
     },
     {
      "lag": "Brighton & Hove Albion",
      "kallor": [
+      {
+       "podd": "Seagulls Social",
+       "avsnitt": "Can We Break The Craven Cottage Curse? | Fulham vs Brighton | MATCH PREVIEW",
+       "datum": "2026-12-24",
+       "adress": "https://shows.acast.com/seagulls-social/episodes/can-we-break-the-craven-cottage-curse-fulham-vs-brighton-mat",
+       "typ": "podd"
+      },
       {
        "podd": "Seagulls Social",
        "avsnitt": "All Systems Go-Mez As O'Neil Sacked + Panathinaikos Trip | Brighton 4-0 Ipswich | MATCH REACTION",
@@ -1550,24 +1574,13 @@
          "typ": "podd"
         },
         {
-         "t": "Bart Verbruggen hyllas för säsongen, men supportrarna räknar inte med att misstagen är borta. Han gav bort bollen både mot Panathinaikos och Ipswich utan att det straffade sig, och förra säsongen var han en av ligans mest felbenägna.",
+         "t": "I anfallet går formen åt helt olika håll. Kostoulas är i storform, medan Rutter just nu inte lyckas med någonting.",
          "s": "o",
          "podd": [
           "Seagulls Social"
          ],
          "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Bakom de många hållna nollorna ser supportrarna framför allt Luka Vuskovic. Utan honom framför sig hade Bart Verbruggen inte hållit tätt lika ofta, menar en av värdarna.",
-         "s": "o",
-         "podd": [
-          "Seagulls Social"
-         ],
-         "datum": [
-          "2026-12-21"
+          "2026-12-24"
          ],
          "typ": "podd"
         }
@@ -1588,24 +1601,40 @@
          "typ": "podd"
         },
         {
-         "t": "Ferdi Kadioglu var rasande när han byttes ut i slutet mot Ipswich och var kylig mot tränaren vid bänken. Supportrarna är osäkra på om det är ett orostecken eller bara visar hur gärna alla vill spela.",
-         "s": "h",
-         "podd": [
-          "Seagulls Social"
-         ],
-         "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Mitt i framgången finns en sorg: supportrarna tror att 19-årige Luka Vuskovic är för bra för att bli kvar nästa säsong. En Champions League-plats ses som bästa chansen att behålla honom ett år till.",
+         "t": "Jack ser en återkommande svaghet i hur truppen är sammansatt. Klubben värvar många unga spelare, och det gör laget ojämnt mot motstånd det borde slå.",
          "s": "o",
          "podd": [
           "Seagulls Social"
          ],
          "datum": [
-          "2026-12-21"
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Brighton vinner nästan aldrig på Craven Cottage. Enligt värdarna spelar laget dåligt där även när det kommer dit i bra form.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Jack tror att problemet på Fulham är självgodhet och uppspelthet. Det är en nära bortamatch, alla är taggade och laget åker dit i tron att det ska vinna, fast Fulham alltid gör det svårt för Brighton.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-24"
          ],
          "typ": "podd"
         }
@@ -1613,9 +1642,9 @@
       }
      ],
      "text": [
-      "Diego Gómez driver Brightons press, och på forumet North Stand Chat kallar man honom ”helt oersättlig just nu”.",
-      "En supporter menar att hans vändpunkt kom just på Craven Cottage förra säsongen, på en arena som We Are Brighton annars beskriver som en förbannelse för laget.",
-      "Baksidan av framgången syns hos Yankuba Minteh. Han ville knappt fira sitt mål mot Ipswich, och lagkamraterna fick lyfta upp honom. I podden Seagulls Social läser man det som ilska över att ha blivit petad för Gómez."
+      "”Det vilar en förbannelse över Craven Cottage”, säger man i podden Seagulls Social, där Jack tror att laget åker dit för uppspelt och för säkert på seger.",
+      "Den här gången kommer de med Diego Gómez, som på forumet kallas ”helt oersättlig” för hur han driver pressen. En supporter minns att hans vändpunkt i klubben kom just på Fulham förra säsongen.",
+      "Bakom honom sitter en surmulen Yankuba Minteh, som knappt firade sitt mål mot Ipswich. WeAreBrighton undrar om det var en protest mot att han ännu inte har fått starta."
      ],
      "citat": {
       "sagt": "Vår första spelare för 150 miljoner pund. Bara inte i januari, tack.",
@@ -1628,7 +1657,7 @@
       "Diego Gómez",
       "Yankuba Minteh"
      ],
-     "paSpel": "Chansen att bryta förbannelsen på Craven Cottage, där Gómez en gång lossnade."
+     "paSpel": "Ett försök att bryta förbannelsen, med ett öga på Tottenham."
     }
    ]
   },
