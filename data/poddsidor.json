@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-25T15:45:55.734Z",
+ "uppdaterad": "2026-12-25T16:04:32.084Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -4204,10 +4204,10 @@
     "Derby County"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-25T13:04:38.421Z",
-   "rubrik": "Devine visar vägen, resten passar till ingen",
+   "skriven": "2026-12-25T15:55:52.581Z",
+   "rubrik": "Morris sliter, Salvesen gör målen",
    "ingress": null,
-   "summering": "Preston hänger på Devine medan bollarna i övrigt hamnar i tomrum. Derby har bollen men saknar udd, och frågan är om Salvesen får börja medan ägarfrågan avgörs.",
+   "summering": "Preston hänger på Devine och ett passningsspel som sällan hittar en medspelare. Derbys supportrar kräver Salvesen på topp och oroar sig för halvskadade ben på en blöt plan.",
    "delar": [
     {
      "lag": "Preston North End",
@@ -4328,9 +4328,9 @@
       }
      ],
      "text": [
-      "På forumet NOT606 är man överens om att när något väl fungerar i Preston går det genom Alfie Devine, som ”visade resten av laget hur man gör”.",
-      "Resten är ett välbekant mönster: motståndarna passar bättre, och de egna bollarna slås ut i tomma ytor där ingen medspelare finns. Mot Swansea fick gästerna dessutom gott om plats på båda kanterna.",
-      "Hårdast kritik får Delano Burgzorg, som mest sprang runt och blev avblåst för offside, även om han var nära ett mål före paus."
+      "På forumet NOT606 är man överens om vem som bär laget: när något väl satt mot Swansea var det Alfie Devine som ”visade resten av laget hur man gör”. Det hände bara inte så ofta.",
+      "Mönstret känns igen från vecka till vecka: motståndarna passar bättre, och när Preston väl har bollen slås den ut i ytor där ingen medspelare finns. Swansea fick dessutom gott om plats på båda kanterna.",
+      "Ljuspunkten var högerkanten, där Stanley Mills efter en osynlig inledning till slut kom igång."
      ],
      "citat": {
       "sagt": "När vi väl hade bollen spelades den ut i enorma tomma ytor där ingen spelare i rött rimligen kunde finnas.",
@@ -4341,12 +4341,20 @@
      },
      "namn": [
       "Alfie Devine",
-      "Delano Burgzorg"
-     ]
+      "Stanley Mills"
+     ],
+     "paSpel": "Att stå emot 5 000 tillresta Derbysupportrar på ett Deepdale där gästerna brukar trivas."
     },
     {
      "lag": "Derby County",
      "kallor": [
+      {
+       "podd": "The Rams Review Podcast",
+       "avsnitt": "Limp against the Imps and Turki's tweets",
+       "datum": "2026-12-21",
+       "adress": "https://podcasters.spotify.com/pod/show/ramsreview/episodes/Limp-against-the-Imps-and-Turkis-tweets-e3up2ja",
+       "typ": "podd"
+      },
       {
        "podd": "The Eleven Points",
        "avsnitt": "Auditions are open at Pride Park",
@@ -4364,67 +4372,29 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Mittbacken Matthew Clarke klev av skadad före paus i 1–1 mot Lincoln. Det framgår inte hur allvarlig skadan är, så han är ett frågetecken till matchen mot Preston dagen efter juldagen.",
-         "s": "b",
-         "podd": [
-          "The Eleven Points"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Oscar Fraulo är tillbaka. Mittfältaren vilades av försiktighetsskäl borta mot Blackburn men startade mot Lincoln i lördags. I hemmamatchen före Blackburn blev han utsedd till matchens spelare, skriver klubben.",
-         "s": "b",
-         "podd": [
-          "Derby County"
-         ],
-         "datum": [
-          "2026-12-19"
-         ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
        "amne": "elva",
        "punkter": [
         {
-         "t": "Inhopparen Lars Jørgen Salvesen nickade in kvitteringen mot Lincoln och har nu fyra ligamål, mest från bänken. Lagkaptenen Carlton Morris har bara ett. Skribenten menar att Salvesen har tvingat fram frågan om han ska starta.",
+         "t": "Supportrarna tycker att det är dags att bänka Carlton Morris och starta Lars Jorgen Salvesen. Morris jobbar hårt men gör inga mål, medan Salvesen hittar rätt i straffområdet. De misstänker att John Eustace är rädd att Salvesen ska göra mål och ta platsen.",
          "s": "o",
          "podd": [
-          "The Eleven Points"
+          "The Rams Review Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Tränaren John Eustace bytte mittback till matchen mot Lincoln i lördags. Shane Duffy gick in i startelvan och Eiran Cashin satt på bänken, trots att laget hade vunnit borta mot Blackburn helgen före.",
+         "t": "Enligt John Eustace kommer Lars Jorgen Salvesen att få starta någon gång under jul och nyår, eftersom laget måste rotera. Han har också berömt Salvesens inställning sedan landslagsuppehållet.",
          "s": "b",
          "podd": [
-          "Derby County"
+          "The Rams Review Podcast"
          ],
          "datum": [
-          "2026-12-19"
+          "2026-12-21"
          ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Carlton Morris var lagkapten och startade mot Lincoln tillsammans med Sammie Szmodics. Anfallarna Rhian Brewster och Lars-Jørgen Salvesen fick börja på bänken, enligt klubbens laguppställning.",
-         "s": "b",
-         "podd": [
-          "Derby County"
-         ],
-         "datum": [
-          "2026-12-19"
-         ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -4432,15 +4402,26 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Derby har mycket boll men skapar lite. Mot Lincoln hade laget 58 procent bollinnehav men bara 1,20 mot 1,05 i förväntade mål. Det första spelade timmen beskrivs som ett långt, grått slit.",
-         "s": "h",
+         "t": "Supportrarna menar att Eustace startar spelare som inte är riktigt spelklara och lämnar pigga spelare på bänken. Corey Blackett-Taylor och Rhian Brewster kom in med fart och inlägg och förändrade matchen mot Lincoln.",
+         "s": "o",
          "podd": [
-          "The Eleven Points"
+          "The Rams Review Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna spelade Derby med handbromsen i. Joe Ward gick nästan aldrig över mittlinjen, wingbackarna blev inga spelpunkter och Carlton Morris föll allt djupare. Hans spel bygger på inlägg som aldrig kommer.",
+         "s": "h",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -4448,36 +4429,74 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Turki Alalshikh vill ta över Derby före nyårsdagen för att kunna förstärka truppen kraftigt i vinterfönstret. Den oberoende fotbollsregulatorn måste dock godkänna affären.",
-         "s": "b",
+         "t": "Värdarna ser klubbens medicinska avdelning och fysträningen som roten till att spelare skadar sig hela tiden. Så fort en spelare är tillbaka försvinner en annan in på behandlingsbänken, och det tror de fortsätter så länge samma folk styr.",
+         "s": "o",
          "podd": [
-          "The Eleven Points"
+          "The Rams Review Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-21"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Trots fem matcher utan förlust ser Chris inget bett i laget. Ingen går in i närkamperna eller tar ett gult kort för laget, och han tror inte att laget med den här truppen och den här tränaren kommer ur bottenstriden.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om Turki Al-Sheikhs köp av klubben. Corey är skeptisk efter att ha blivit bränd i somras och tror på en tung säsong oavsett. En av de andra tror att affären blir av, eftersom Al-Sheikh skulle se löjlig ut om han backade igen.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna oroar sig för planen på Deepdale. Regnar det mycket blir den tung, och då riskerar spelare som inte är helt spelklara att halka, tröttna snabbt och skada sig.",
+         "s": "o",
+         "podd": [
+          "The Rams Review Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Lars Jørgen Salvesen nickade in kvitteringen mot Lincoln från bänken, och på The Eleven Points menar man att han nu har tvingat fram frågan om en plats i startelvan. Han har fyra ligamål, de flesta som inhoppare, och fler än lagkaptenen Carlton Morris.",
-      "Spelet i övrigt beskrivs som mycket boll och få genombrott, och den första timmen mot Lincoln som ett långt, grått slit, där bollinnehavet mest liknade ”att hålla i något ingen annan vill ha”.",
-      "Utanför planen vill Turki Alalshikh ta över klubben före nyårsdagen för att kunna förstärka truppen kraftigt i vinterfönstret, men den oberoende fotbollsregulatorn måste först godkänna affären."
+      "I The Rams Review Podcast har tålamodet med Carlton Morris tagit slut: ”En nia har ett ansvar att göra mål.” Lagkaptenen sliter, men det är Lars Jørgen Salvesen som hittar rätt i straffområdet, och värdarna misstänker att John Eustace är rädd att inhopparen ska ta platsen. Eustace räknar själv med att ge honom en start någon gång under jul och nyår.",
+      "Den andra oron gäller kropparna. Värdarna skyller den ändlösa raden skador på den medicinska avdelningen och fysträningen, och regnar det fruktar de vad en tung plan på Deepdale gör med spelare som bara är till 70 procent spelklara."
      ],
      "citat": {
-      "sagt": "Jag är redo om de ger mig chansen före den 1 januari.",
-      "vem": "Turki Alalshikh",
-      "podd": "The Eleven Points",
-      "typ": "media",
-      "datum": "2026-12-20"
+      "sagt": "Jag såg ingen terrier där ute. Jag såg ingen som gick in i närkamperna och tog ett kort för laget.",
+      "vem": "Chris",
+      "podd": "The Rams Review Podcast",
+      "typ": "podd",
+      "datum": "2026-12-21"
      },
      "namn": [
+      "Carlton Morris",
       "Lars Jørgen Salvesen",
-      "Carlton Morris"
+      "John Eustace"
      ],
-     "paSpel": "Kanske sista matchen före ett ägarbyte som kan förändra vinterfönstret."
+     "paSpel": "Bottenstriden: en förlust skulle ge ett avmattat Preston nytt hopp."
     }
    ]
   },
