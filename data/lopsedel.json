@@ -15,20 +15,20 @@
   "401880070",
   "401879679"
  ],
- "skriven": "2026-12-25T16:24:01.295Z",
+ "skriven": "2026-12-26T11:15:33.542Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-25T16:09:31.203Z",
+ "underlag": "2026-12-26T11:01:18.872Z",
  "rubrik": {
   "id": "401878732",
   "kick": "MANCHESTER CITY",
   "rad": [
    [
-    "INGEN VILL",
+    "SPELARNA",
     0
    ],
    [
-    "PASSA TILL",
+    "UNDVIKER",
     0
    ],
    [
@@ -36,7 +36,7 @@
     1
    ]
   ],
-  "under": "5 misstag som lett till mål i ligan, fler än någon annan, enligt fansajten City Xtra.",
+  "under": "Fem misstag som lett till mål i ligan – fler än någon annan. Egna fansen vill bänka honom.",
   "plus": "VAN DIJK HAR INTE TRÄNAT",
   "plusId": "401878733"
  }
