@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T08:37:37.903Z",
+ "uppdaterad": "2026-12-26T09:00:41.930Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -926,10 +926,10 @@
     "Sunderland"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:55:33.699Z",
-   "rubrik": "Båda lagen räknar med att hemmapubliken tappar tålamodet",
+   "skriven": "2026-12-26T09:00:41.930Z",
+   "rubrik": "Sunderland vill att Evertons egen publik gör jobbet",
    "ingress": null,
-   "summering": "Everton är rädda för sin egen första halvtimme, och Sunderland tänker utnyttja just den. Gästerna saknar dock någon längst fram som kan hålla i bollen.",
+   "summering": "Everton har ett vidöppet mittfält och en uppgiven läktare. Sunderland saknar anfallare men har en plan: tråka ut hemmapubliken tills den vänder sig mot Moyes.",
    "delar": [
     {
      "lag": "Everton",
@@ -938,6 +938,13 @@
        "podd": "The Toffee TV Everton Podcast",
        "avsnitt": "Everton V Sunderland | Match Preview",
        "datum": "2026-12-24",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-toffee-tv-everton-podcast/id1476626321?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Toffee TV Everton Podcast",
+       "avsnitt": "Looking Ahead To Sunderland! | Everton Daily LIVE",
+       "datum": "2026-12-23",
        "adress": "https://podcasts.apple.com/gb/podcast/the-toffee-tv-everton-podcast/id1476626321?uo=4",
        "typ": "podd"
       },
@@ -1102,27 +1109,34 @@
       }
      ],
      "text": [
-      "Evertons stora bekymmer är starten, och spelarna säger själva att laget måste börja matcherna som det avslutar dem. Brighton och Forest stängdes in i egna straffområdet först mot slutet, efter en timme då Everton knappt spelade.",
-      "I podden The Toffee TV fruktar man att en långsam start gör läktaren nervös, och då har spelarna svårt att höja tempot.",
-      "Samma värdar ser en trött och nedbruten David Moyes, som efter Forest sågade Thierno Barry offentligt och bad honom ”sluta falla omkull”. I lokaltidningen säger tränaren att de har pratat i enrum och att Barry mår bra."
+      "”Man kan köra en bil genom vårt mittfält”, säger man i podden The Toffee TV, och med James Garner avstängd blir hålet inte mindre. Hoppet står till Harrison Armstrong, som var lagets bäste spelare efter inhoppet mot Forest.",
+      "Stämningen kring klubben är snarare uppgiven än arg, och en av värdarna säger att förlusterna inte längre gör ont. David Moyes beskrivs som trött och nedbruten, eftersom han inte vet om det finns pengar att värva för i januari. Att han offentligt sågade anfallaren Thierno Barry efter Forest kallar ToffeeWeb osunt."
      ],
      "citat": {
-      "sagt": "Jag mår ärligt talat inte dåligt när vi förlorar. Jag bara sitter där och tänker: jaha.",
+      "sagt": "Jag tycker att han är en bra avslutare och en dålig fotbollsspelare. Båda sakerna kan vara sanna samtidigt.",
       "vem": null,
       "podd": "The Toffee TV Everton Podcast",
       "typ": "podd",
       "datum": "2026-12-21"
      },
      "namn": [
+      "James Garner",
+      "Harrison Armstrong",
       "David Moyes",
-      "Thierno Barry",
-      "Barry"
+      "Thierno Barry"
      ],
-     "paSpel": "Hela stämningen: en förlust befaras göra arenan sur inför City, Leeds och Villa."
+     "paSpel": "Stämningen på arenan och självförtroendet inför Manchester City tre dagar senare."
     },
     {
      "lag": "Sunderland",
      "kallor": [
+      {
+       "podd": "Haway The Podcast – Sunderland AFC",
+       "avsnitt": "ANOTHER OPPORTUNITY FOR SUNDERLAND?! | We Preview Everton v SAFC!",
+       "datum": "2026-12-26",
+       "adress": "https://podcasts.apple.com/gb/podcast/haway-the-podcast-sunderland-afc/id1800684854?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Wise Men Say",
        "avsnitt": "MONDAY SHOW | These Lads Have Heart",
@@ -1198,23 +1212,23 @@
           "2026-12-20"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Wilson Isidor och Enzo Le Fée kan vara tillbaka mot Everton på annandagen. Tränaren Le Bris hoppas att de är nära spel och räknar med dem i träning inom de närmaste dagarna.",
-         "s": "b",
-         "podd": [
-          "The Northern Echo"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "lokal"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Sunderland har enligt Johnny Hawley slutat vara det oberäkneliga lag det var i början av säsongen. Efter sju matcher med bra spel vet man nu vilken lägstanivå av intensitet och engagemang spelarna håller i 90 minuter, även om målen och poängen dröjer.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2026-12-26"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Att Sunderland backar hem och slår långt beror på truppen, menar värdarna: ingen där framme kan hålla fast bollen och mittfältet räcker inte till. När laget i stället vågar passa ser det bra ut.",
          "s": "o",
@@ -1284,22 +1298,22 @@
       }
      ],
      "text": [
-      "På forumet NOT606 har man redan en plan för Evertons läktare: tjugo minuter av ”sidledspassningar framför ett försvar på plats” räcker för att vända den sura hemmapubliken mot laget. Då forcerar Everton och lämnar ytor bakom sig.",
-      "Oron är att Régis Le Bris på senare tid har varit mycket försiktig i första halvlek.",
-      "I podden Wise Men Say vill en värd lösa bristen på anfallare med en falsk nia, mittfältaren Habib Diarra. Skulden läggs på sommaren, då hela budgeten gick till tre spelare som inte är redo."
+      "På forumet NOT606 vet man att Evertonsupportrarna vill bli av med David Moyes, och där tänker man hjälpa dem på traven. Ett tidigt mål vore drömmen, men en supporter menar att ”tjugo minuter av sidledspassningar” räcker för att läktaren ska vända sig mot det egna laget. Moyes tid i Sunderland har man inte heller glömt.",
+      "Längst fram saknas en anfallare att lita på, och i podden Wise Men Say vill man hellre se mittfältaren Habib Diarra som falsk nia. Tränaren Régis Le Bris har ändå supportrarnas stöd, och ilskan riktas i stället mot sommarens värvningar."
      ],
      "citat": {
-      "sagt": "Så många som skriker efter att vi ska dunka bollen framåt. Vad tror de ska hända?",
-      "vem": null,
-      "podd": "Wise Men Say",
+      "sagt": "När det gäller David Moyes tycker jag faktiskt bara att han är en otrevlig människa. Jag ber verkligen om ursäkt.",
+      "vem": "Andrew Smithson",
+      "podd": "Haway The Podcast – Sunderland AFC",
       "typ": "podd",
-      "datum": "2026-12-21"
+      "datum": "2026-12-26"
      },
      "namn": [
-      "Régis Le Bris",
-      "Habib Diarra"
+      "David Moyes",
+      "Habib Diarra",
+      "Régis Le Bris"
      ],
-     "paSpel": "Oenighet: allt utom förlust är en bonus, eller läget att äntligen vinna."
+     "paSpel": "Oavgjort duger för många, men drömmen är att fälla Moyes."
     }
    ]
   },
