@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T10:51:38.263Z",
+ "uppdaterad": "2026-12-26T11:01:18.872Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -4666,10 +4666,10 @@
     "Norwich City"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T08:01:22.364Z",
-   "rubrik": "Tomasson på läktaren, Kosovo i bagaget",
+   "skriven": "2026-12-26T11:01:18.872Z",
+   "rubrik": "Ny tränare på läktaren, gamla lojaliteter i staben",
    "ingress": null,
-   "summering": "West Ham hänger på en press som bara biter med Pablo i spetsen. Norwich går in i ett tränarbyte där supportrarna fruktar att staben delas i två läger.",
+   "summering": "West Ham hänger på att Pablo orkar leda pressen och att Mavropanos håller ihop bakåt. I Norwich styr Garry en sista gång medan Tomasson tittar på och supportrarna oroar sig för splittring i staben.",
    "delar": [
     {
      "lag": "West Ham United",
@@ -4837,9 +4837,9 @@
       }
      ],
      "text": [
-      "På forumet WHU606 står och faller högpressen med Pablo: när han går på hänger resten med. Med Castellanos längst fram vet medspelarna att han ”aldrig kommer särskilt nära”, och då satsar de inte heller. Ändå väntas Castellanos starta, med Pablo utflyttad till vänster.",
-      "Mavropanos hyllas som lagets bäste målskytt och seriens fysiskt starkaste spelare, men motbilden är att han gör ”regelbundet grova tabbar” och har del i många insläppta mål.",
-      "Många vill dessutom att Souček behåller kaptensbindeln när Bowen kommer tillbaka, eftersom han alltid står upp för lagkamraterna mot domaren."
+      "Pressen biter bara när Pablo leder den, menar man på WHU606, för då hänger resten av laget på. Med Castellanos längst fram vet medspelarna att han ”aldrig kommer särskilt nära”, och då går ingen riktigt in för det.",
+      "Därför vill flera på KUMB spara Castellanos till matchen mot Southampton, eftersom de inte tror att Pablo orkar starta båda.",
+      "Mavropanos hyllas som lagets bäste målskytt och seriens fysiskt starkaste spelare. Motbilden är att han regelbundet gör grova tabbar och är inblandad i en ganska stor andel av målen laget släpper in."
      ],
      "citat": {
       "sagt": "Vi är inte intresserade av att dyrka upp låset längre, nu slår vi in dörren.",
@@ -4851,11 +4851,9 @@
      "namn": [
       "Pablo",
       "Castellanos",
-      "Mavropanos",
-      "Souček",
-      "Bowen"
+      "Mavropanos"
      ],
-     "paSpel": "Ett steg mot uppflyttningen, och utan den väntar enligt forumet katastrof."
+     "paSpel": "Hur långt Pablo räcker, med Southampton väntande tre dagar senare."
     },
     {
      "lag": "Norwich City",
@@ -4865,6 +4863,13 @@
        "avsnitt": "\"The Championship has humbled us\" | West Ham vs Norwich City | Opposition Preview",
        "datum": "2026-12-24",
        "adress": "https://podcasters.spotify.com/pod/show/jack-reeve7/episodes/The-Championship-has-humbled-us--West-Ham-vs-Norwich-City--Opposition-Preview-e3uum22",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Along Come Norwich Podcast",
+       "avsnitt": "\"Grinta\" ACN Pod 181",
+       "datum": "2026-12-22",
+       "adress": "https://zencastr.com/z/A-6hh1LD",
        "typ": "podd"
       },
       {
@@ -5049,28 +5054,29 @@
       }
      ],
      "text": [
-      "Jon Dahl Tomasson ser matchen från läktaren medan Ryan Garry leder laget en sista gång, och på Norwich Talk har man redan dragit fram förlusterna mot Kosovo med Sveriges stjärnor. Anhängarna gillar i stället hans presspel och raka sätt.",
-      "Större är oron för två läger i staben, lojalisterna kring Clement, som behandlas för cancer, och Tomassons nya folk, om resultaten sviktar. Det var just det som fällde Thorup.",
-      "Kaptenen McLeans avstängning ses däremot som en fördel, eftersom Sam Field och Jacob Wright då får fortsätta på mitten."
+      "På Norwich Talk fruktar man att det bildas två läger i ledarstaben om resultaten börjar svaja, med Philippe Clements lojalister på ena sidan och Jon Dahl Tomassons nya folk på den andra. Det var just en sådan splittring som fällde Thorup.",
+      "Tomasson ser matchen från läktaren, och Ryan Garry leder laget en sista gång.",
+      "Kenny McLeans avstängning ses nästan som en fördel, eftersom Sam Field och Jacob Wright då får fortsätta på mitten. Många menar att Wright blev vuxen som spelare just när kaptenen åkte ut mot Wolves."
      ],
      "citat": {
-      "sagt": "Laget och fansen slöt ju upp kring Clement, och nu finns det en risk att alltihop faller platt.",
-      "vem": "Canary Kevin",
-      "podd": "Vital Norwich",
-      "typ": "forum",
-      "datum": "2026-12-24"
+      "sagt": "Han är ingen Phil Clement, men spelarna gillar honom uppenbart. De spelar för honom och köper hans budskap.",
+      "vem": "Punt",
+      "podd": "The Along Come Norwich Podcast",
+      "typ": "podd",
+      "datum": "2026-12-22"
      },
      "namn": [
+      "Philippe Clement",
       "Jon Dahl Tomasson",
-      "Ryan Garry",
-      "Clement",
-      "Tomasson",
       "Thorup",
-      "McLean",
+      "Tomasson",
+      "Ryan Garry",
+      "Kenny McLean",
       "Sam Field",
-      "Jacob Wright"
+      "Jacob Wright",
+      "Wright"
      ],
-     "paSpel": "Garrys sista match innan Tomasson tar över, och helst en poäng utan baksmälla."
+     "paSpel": "Garrys avskedsmatch, med den nye tränaren Tomasson på läktaren."
     }
    ]
   }
