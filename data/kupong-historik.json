@@ -96,6 +96,28 @@
         "modell": "claude-opus-5-5",
         "skriven": "2026-11-14T22:31:32.599Z"
       }
+    },
+    {
+      "id": "2026-12-26",
+      "namn": "Brighton lever gott på spelet",
+      "spel": "Stryktipset",
+      "datum": "2026-12-26",
+      "källa": "sidan",
+      "matcher": [
+        { "match": "Newcastle United – Manchester City", "tecken": "12", "resultat": "1–2", "modell": [25, 23, 52], "id": "401878732" },
+        { "match": "Hull City – Liverpool", "tecken": "1X2", "resultat": "1–1", "modell": [16, 22, 62], "id": "401878733" },
+        { "match": "Everton – Sunderland", "tecken": "12", "resultat": "0–2", "modell": [51, 29, 20], "id": "401879197" },
+        { "match": "Fulham – Brighton & Hove Albion", "tecken": "2", "resultat": "0–4", "modell": [26, 26, 48], "id": "401878734" },
+        { "match": "Tottenham Hotspur – AFC Bournemouth", "tecken": "1X2", "resultat": "1–0", "modell": [38, 25, 37], "id": "401878731" },
+        { "match": "Ipswich Town – Brentford", "tecken": "2", "resultat": "0–0", "modell": [20, 22, 58], "id": "401879196" },
+        { "match": "Blackburn Rovers – Birmingham City", "tecken": "12", "resultat": "0–2", "modell": [34, 28, 38], "id": "401880076" },
+        { "match": "Cardiff City – Millwall", "tecken": "1X", "resultat": "0–1", "modell": [41, 25, 34], "id": "401880074" },
+        { "match": "Charlton Athletic – Southampton", "tecken": "12", "resultat": "2–1", "modell": [25, 24, 51], "id": "401880073" },
+        { "match": "Lincoln City – West Bromwich Albion", "tecken": "2", "resultat": "0–0", "modell": [30, 28, 42], "id": "401880072" },
+        { "match": "Stoke City – Wrexham", "tecken": "1", "resultat": "1–2", "modell": [40, 29, 31], "id": "401879680" },
+        { "match": "Preston North End – Derby County", "tecken": "1X2", "resultat": "1–1", "modell": [37, 28, 35], "id": "401880070" },
+        { "match": "West Ham United – Norwich City", "tecken": "1X2", "resultat": "1–1", "modell": [58, 21, 21], "id": "401879679" }
+      ]
     }
   ]
 }

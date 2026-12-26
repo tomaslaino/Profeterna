@@ -286,20 +286,21 @@
         { "id": "DJ", "namn": "Daniel Johansson" },
         { "id": "HB", "namn": "Hasse Backe" }
       ],
+      "klar": "2026-12-26T22:01:15.729Z",
       "matcher": [
-        { "id": "401879197", "match": "Everton – Sunderland", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1X2", "DJ": "12", "HB": "1" }, "motivering": { "DJ": "Sunderlan massa skador, men backar har fått täcka upp. Stark vändniing mot CP senast" } },
-        { "id": "401878734", "match": "Fulham – Brighton & Hove Albion", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "2", "HB": "2" } },
-        { "id": "401878731", "match": "Tottenham Hotspur – AFC Bournemouth", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1", "DT": "1X", "DJ": "1X2", "HB": "12" } },
-        { "id": "401879196", "match": "Ipswich Town – Brentford", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "X2", "DT": "2", "DJ": "2", "HB": "2" } },
-        { "id": "401880076", "match": "Blackburn Rovers – Birmingham City", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "2", "HB": "12" } },
-        { "id": "401880074", "match": "Cardiff City – Millwall", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "1X", "HB": "1X2" } },
-        { "id": "401880073", "match": "Charlton Athletic – Southampton", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X", "HB": "1X2" } },
-        { "id": "401880072", "match": "Lincoln City – West Bromwich Albion", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "2", "DJ": "1X2", "HB": "12" }, "motivering": { "DJ": "Ofta röda kort hos båda lagens matcher" } },
-        { "id": "401879680", "match": "Stoke City – Wrexham", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "1", "HB": "12" } },
-        { "id": "401880070", "match": "Preston North End – Derby County", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "1X2", "HB": "12" } },
-        { "id": "401879679", "match": "West Ham United – Norwich City", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "X2", "HB": "1X2" }, "motivering": { "DJ": "West ham usel nedåtgående form. Norwich massa mål" } },
-        { "id": "401878733", "match": "Hull City – Liverpool", "avspark": "2026-12-26T17:30:00.000Z", "tips": { "DL": "X", "DT": "12", "DJ": "1X2", "HB": "1X2" } },
-        { "id": "401878732", "match": "Newcastle United – Manchester City", "avspark": "2026-12-26T20:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "12", "HB": "2" } }
+        { "id": "401879197", "match": "Everton – Sunderland", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1X2", "DJ": "12", "HB": "1" }, "motivering": { "DJ": "Sunderlan massa skador, men backar har fått täcka upp. Stark vändniing mot CP senast" }, "resultat": "0–2", "modell": [51, 29, 20] },
+        { "id": "401878734", "match": "Fulham – Brighton & Hove Albion", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "2", "HB": "2" }, "resultat": "0–4", "modell": [26, 26, 48] },
+        { "id": "401878731", "match": "Tottenham Hotspur – AFC Bournemouth", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1", "DT": "1X", "DJ": "1X2", "HB": "12" }, "resultat": "1–0", "modell": [38, 25, 37] },
+        { "id": "401879196", "match": "Ipswich Town – Brentford", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "X2", "DT": "2", "DJ": "2", "HB": "2" }, "resultat": "0–0", "modell": [20, 22, 58] },
+        { "id": "401880076", "match": "Blackburn Rovers – Birmingham City", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "2", "HB": "12" }, "resultat": "0–2", "modell": [34, 28, 38] },
+        { "id": "401880074", "match": "Cardiff City – Millwall", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "1X", "HB": "1X2" }, "resultat": "0–1", "modell": [41, 25, 34] },
+        { "id": "401880073", "match": "Charlton Athletic – Southampton", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X", "HB": "1X2" }, "resultat": "2–1", "modell": [25, 24, 51] },
+        { "id": "401880072", "match": "Lincoln City – West Bromwich Albion", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "2", "DJ": "1X2", "HB": "12" }, "motivering": { "DJ": "Ofta röda kort hos båda lagens matcher" }, "resultat": "0–0", "modell": [30, 28, 42] },
+        { "id": "401879680", "match": "Stoke City – Wrexham", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "1", "HB": "12" }, "resultat": "1–2", "modell": [40, 29, 31] },
+        { "id": "401880070", "match": "Preston North End – Derby County", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "1X2", "HB": "12" }, "resultat": "1–1", "modell": [37, 28, 35] },
+        { "id": "401879679", "match": "West Ham United – Norwich City", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "X2", "HB": "1X2" }, "motivering": { "DJ": "West ham usel nedåtgående form. Norwich massa mål" }, "resultat": "1–1", "modell": [58, 21, 21] },
+        { "id": "401878733", "match": "Hull City – Liverpool", "avspark": "2026-12-26T17:30:00.000Z", "tips": { "DL": "X", "DT": "12", "DJ": "1X2", "HB": "1X2" }, "resultat": "1–1", "modell": [16, 22, 62] },
+        { "id": "401878732", "match": "Newcastle United – Manchester City", "avspark": "2026-12-26T20:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "12", "HB": "2" }, "resultat": "1–2", "modell": [25, 23, 52] }
       ]
     }
   ]
