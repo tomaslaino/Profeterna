@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T09:24:15.710Z",
+ "uppdaterad": "2026-12-26T09:45:43.580Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1746,10 +1746,10 @@
     "AFC Bournemouth"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:56:30.272Z",
-   "rubrik": "Solanke möter gamla klubben och fruktar sin egen publik",
+   "skriven": "2026-12-26T09:34:58.359Z",
+   "rubrik": "Solanke möter sin gamla klubb – och sin egen läktare",
    "ingress": null,
-   "summering": "Spurs har spelet men saknar en anfallare som publiken tror på, och Solanke riskerar att bli utbuad. Bournemouth ser slitet ut, och supportrarna tvivlar på att Rose kan vända svackan.",
+   "summering": "Hemma hänger allt på en anfallare som varken läktaren eller resultaten tror på. Borta väntar ett slitet lag vars tränare ifrågasätts för att backa hem i ledning.",
    "delar": [
     {
      "lag": "Tottenham Hotspur",
@@ -1952,26 +1952,35 @@
       }
      ],
      "text": [
-      "I podden The Extra Inch fruktar man inte Bournemouth utan sin egen läktare: missar Dominic Solanke det första inlägget väntar burop som kan knäcka det lilla självförtroende han har kvar.",
-      "Roberto De Zerbi säger att laget inte behöver en ny anfallare i januari, bara en självsäker Solanke. På forumet Glory-Glory finns ingen tro kvar på honom, medan andra påpekar att ingen fyller straffområdet runt honom.",
-      "Gästerna beskrivs som ett lag som ”sliter som djur”, och supportrarna tror att Spurs måste göra första målet för att inte förlora. Laget har inte vänt ett underläge till seger på 57 matcher."
+      "I podden The Extra Inch fruktar man den egna läktaren mer än Bournemouth: missar Dominic Solanke första inlägget väntar man sig burop som knäcker det självförtroende han har kvar.",
+      "Roberto De Zerbi står fast vid honom och säger att laget inte behöver en ny anfallare i januari, utan en självsäker Solanke. På forumet Glory-Glory går ryktet åt andra hållet: Bournemouths Junior Kroupi ska vara klubbens främsta mål.",
+      "Där räknar man också till 57 matcher i rad utan seger efter underläge, så första målet väger tyngre än vanligt."
      ],
      "citat": {
-      "sagt": "Så länge spelaren ger allt han har för klubben brukar han få stöd.",
-      "vem": "Style And Glory",
-      "podd": "Proper Spursy",
-      "typ": "forum",
-      "datum": "2026-12-22"
+      "sagt": "Men egentligen är det så att resultaten saknas, medan prestationerna oftast finns där.",
+      "vem": null,
+      "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
+      "typ": "podd",
+      "datum": "2026-12-21"
      },
      "namn": [
       "Dominic Solanke",
-      "Roberto De Zerbi"
+      "Roberto De Zerbi",
+      "Solanke",
+      "Junior Kroupi"
      ],
-     "paSpel": "Solankes självförtroende, inför en hemmapublik som redan har buropen i halsen."
+     "paSpel": "Solankes möte med gamla klubben, inför en läktare som redan har tappat tron."
     },
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
+       "avsnitt": "JACK DACEY - THE BRACKNALL - Emerging Into View - Jack on Spurs, Career, Redknapp, Ginola & Cherries",
+       "datum": "2026-12-24",
+       "adress": "https://youtu.be/EEgWqOpkCZE",
+       "typ": "podd"
+      },
       {
        "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
        "avsnitt": "DROP WORRIES OR EURO DREAMS - Tottenham Hotspur & Possible Boxing Day Delight For Cherries",
@@ -2003,16 +2012,16 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "elva",
        "punkter": [
         {
-         "t": "Högerbacken Adam Smith haltade mot Coventry innan han byttes ut, och värden tror att han kan missa Tottenham.",
-         "s": "h",
+         "t": "Bournemouthsupportrarna oroar sig för tröttheten efter täta matcher torsdag–söndag. 35-årige Adam Smith spelar nästan varje match och väntas starta igen, och de ser honom som lagets svagaste punkt.",
+         "s": "o",
          "podd": [
           "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
          ],
          "datum": [
-          "2026-12-20"
+          "2026-12-24"
          ],
          "typ": "podd"
         }
@@ -2046,22 +2055,6 @@
        ]
       },
       {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Tvivlet på Rose handlar om att han inte har visat att han kan vända en nedgång. Under sviten på elva matcher bar medvinden laget, men en tränare bedöms på vad han gör när det går emot.",
-         "s": "o",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
-        }
-       ]
-      },
-      {
        "amne": "match",
        "punkter": [
         {
@@ -2072,6 +2065,28 @@
          ],
          "datum": [
           "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Spursfansen har en tyngd över sig: laget har på två och ett halvt år inte vänt ett underläge till seger. Därför tror gästen att matchens första mål avgör det mesta.",
+         "s": "b",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Spurssupportern menar att Dominic Solanke, som tidigare spelade i Bournemouth, behöver göra mål mot sin gamla klubb annars är det nog slut för honom. Ändå tror han att Solanke gör mål. Bournemouthvärden säger att Solanke inte oroar honom alls.",
+         "s": "o",
+         "podd": [
+          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
+         ],
+         "datum": [
+          "2026-12-24"
          ],
          "typ": "podd"
         },
@@ -2096,38 +2111,28 @@
           "2026-12-23"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Spursupportern beskriver Tottenhams anfall som uselt. Dominic Solanke kallar han hopplös, och Omar Marmoush säger han rent av drar sig undan bollen.",
-         "s": "o",
-         "podd": [
-          "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast"
-         ],
-         "datum": [
-          "2026-12-23"
-         ],
-         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "I supporterpodden Up The Cherries In All Departments vill värden att laget mot Spurs gör just det man har gnällt över hela säsongen: släpper högpressen och försvarar djupt.",
-      "Att backa hem i ledning kallas samtidigt numera Marco Roses signum, och efter matchen mot Coventry ifrågasätts hans jobb igen. Tvivlet gäller om han kan vända en nedgång, när det var medvinden som bar laget under segersviten.",
-      "Mot Coventry blev Evanilson, som höll i bollen och fick med sig de andra i anfallen, utbytt. Han viftade ilsket med armarna och gick raka vägen ner i spelartunneln."
+      "I podden Up The Cherries kallas det numera Marco Roses signum: laget backar hem när det leder, hamnar för lågt och bytena gör det värre. Frågorna om hans jobb är tillbaka.",
+      "Ändå vill samma värd nu att laget försvarar djupt mot Spurs, alltså just ”det vi har gnällt över hela säsongen”.",
+      "Tröttheten oroar också: 35-årige Adam Smith spelar nästan varje match och ses som lagets svagaste punkt. Och Evanilson, den som höll ihop anfallen, viftade ilsket med armarna och gick raka vägen in i spelartunneln när han byttes ut mot Coventry."
      ],
      "citat": {
-      "sagt": "Kluivert såg helt slut ut till sist. Alla spelare såg slutkörda ut på slutet.",
-      "vem": null,
-      "podd": "Up The Cherries In All Departments - AFC Bournemouth Fans Podcast",
-      "typ": "podd",
-      "datum": "2026-12-20"
+      "sagt": "vi har fortfarande inte vunnit en bortamatch på annandagen i Premier League.",
+      "vem": "Mossy1",
+      "podd": "Vital Bournemouth",
+      "typ": "forum",
+      "datum": "2026-12-26"
      },
      "namn": [
-      "Marco Rose",
+      "Marco Roses",
+      "Adam Smith",
       "Evanilson"
      ],
-     "paSpel": "Marco Roses jobb, som åter ifrågasätts sedan hjulen har lossnat."
+     "paSpel": "Att bryta decembers kräftgång, med Roses jobb ifrågasatt igen."
     }
    ]
   },
