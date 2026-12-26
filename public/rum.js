@@ -2939,7 +2939,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         sum[g.id] = (sum[g.id] || 0) + (sign ? Number(sign.includes(res(sc))) - Number(sign.includes(res(w))) : 0);
       }
     }
-    if (Object.keys(sum).length && R.fig && R.fig.mal) R.fig.mal(sum, now());
+    if (Object.keys(sum).length && R.fig && R.fig.mal) { R.fig.mal(sum, now()); if (window.__fira && R.q.get('rum-fira') === 'tv' && R.tv.malruta) R.tv.malruta(window.__fira.lag, window.__fira.res); }
     // humöret: hur det går för kupongen
     R.spel = spelLage(rd, rows, p);
     if (R.fig && R.fig.spel) R.fig.spel(R.spel, now());

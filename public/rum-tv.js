@@ -925,6 +925,16 @@ window.RumTv = (() => {
         tick();
       },
       // Pågår någon match (gänget tittar på tv:n, rum.js)?
+      // SKISS: målrutan
+      malruta(lag, res, vem) {
+        const d = document.createElement('div');
+        d.style.cssText = 'position:absolute;inset:0;background:#000;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4% 0 5%;font-family:inherit;line-height:1;text-align:center';
+        const mos = mosaic('MÅL').replace('class="mos"', 'style="width:88%;height:38%;fill:#ffff00"').replace('viewBox="0 0 80 9"', 'viewBox="1 0 19 9"');
+        const bredd = glas.clientWidth * 0.9; const px = (n, max) => Math.min(max, bredd / Math.max(1, n));
+        d.innerHTML = `${mos}<div style="font-weight:700;color:#fff;font-size:${px(lag.length * 0.72, 62)}px;transform:scaleY(1.5)">${esc(lag.toUpperCase())}</div><div style="font-weight:700;color:#00ffff;font-size:62px;transform:scaleY(1.15)">${esc(res)}</div>`;
+        glas.append(d);
+        setTimeout(() => d.remove(), 9000);
+      },
       tittar(on) {
         T.tittar = Boolean(on);
         direkt();

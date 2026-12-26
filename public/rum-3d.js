@@ -3844,6 +3844,8 @@ export async function figurer(canvas, opt = {}) {
     if (kb && kb.se && kb.seW !== 0) blickar.unshift([kb.se, ak.w * (kb.seW ?? 1)]);
     const sa = samtalNu(o, t);
     if (sa) blickar.unshift([sa.P, sa.w]);
+    // (jublet: först mot tv:n, sedan mot rummet)
+    if (up > 0) { const d = t - M[o.F.key].at; const c = sm(0.9, 1.5, d) * (1 - sm(6.4, 7.4, d)); if (c > 0) blickar.push([new THREE.Vector3(cam.position.x + (o.F.x - BORD.x) * 0.5, cam.position.y, cam.position.z), c]); }
     // (det blickarna gör går genom fjädern, blickFolj)
     const fore = [yaw, pitch, roll, twist];
     for (const [P, w0] of blickar) {
@@ -4248,10 +4250,14 @@ export async function figurer(canvas, opt = {}) {
   }
   const SOVER = { dl: 'bak', dt: 'nick', dj: 'bord' };
   const sovStil = (o) => (o.inneAt === Infinity ? 'nick' : SOVER[o.F.key]);
-  const cheerW = (o, t) => { const m = M[o.F.key]; return m && m.k > 0 ? bump(t - m.at, 0, 0.45, 3.4, 4.6) : 0; };
+  const cheerW = (o, t) => { const m = M[o.F.key]; return m && m.k > 0 ? bump(t - m.at, 0, 0.45, 6.2, 7.4) : 0; };
   // (jublet med ansats och överslag, fj: bålen och huvudet tar sats framåt innan de far bakåt, och armen
   // far förbi och sätter sig – bage)
-  const cheerF = (o, t) => { const m = M[o.F.key]; return m && m.k > 0 ? fj(0, 0.45, t - m.at, 0.12, 0.12) * (1 - sm(3.4, 4.6, t - m.at)) : 0; };
+  const cheerF = (o, t) => { const m = M[o.F.key]; return m && m.k > 0 ? fj(0, 0.45, t - m.at, 0.12, 0.12) * (1 - sm(6.2, 7.4, t - m.at)) : 0; };
+  // SKISS: hur de visar vad de firar (?rum-fira=skylt|halsduk|rop|tv)
+  const FIRA = { mode: new URLSearchParams(location.search).get('rum-fira'), lag: '', res: '', farg: ['#1c4fa0', '#ffffff'] };
+  const firaAr = (m) => FIRA.mode === m;
+  const skyltArm = (o) => { const x = LP[o.F.key]; return x && x.ut == null && !x.ner && !firaAr('halsduk') ? o.arms[x.i] : null; };
   const sinkW = (o, t) => { const m = M[o.F.key]; return m && m.k < 0 ? bump(t - m.at, 0.2, 0.9, 4.2, 5.4) : 0; };
   const nodW = (o, t) => { const m = M[o.F.key]; return m && m.k === 0 ? bump(t - m.at, 0, 0.35, 1.0, 1.7) : 0; };
 
@@ -4372,7 +4378,7 @@ export async function figurer(canvas, opt = {}) {
     if (!x) return null;
     const bort = x.ut == null ? 0 : Math.max(0, t - x.ut) / LP_TID;
     if (bort >= 1) return null;
-    const p = lappVag(x, t) * (1 - sm(0, 0.7, bort)) * (1 - sovW(o, t)) * (1 - (o.st ? o.st.w : 0)) * (1 - radioLapp(t));
+    const p = lappVag(x, t) * (1 - sm(0, 0.7, bort)) * (1 - sovW(o, t)) * (1 - (o.st ? o.st.w : 0)) * (1 - radioLapp(t)) * (1 - (firaAr('halsduk') ? sm(0, 0.35, cheerW(o, t)) : 0));
     const w = sm(0, LP_BORD, p);
     const lyft = sm(LP_BORD, 1, p);
     const ton = 1 - sm(0.7, 1, bort);
@@ -4399,7 +4405,13 @@ export async function figurer(canvas, opt = {}) {
       }
     }
     const tt = t + o.phase;
-    const L = lappBlanda(ha.lage(tt), hb.lage(tt), k, d);
+    let L = lappBlanda(ha.lage(tt), hb.lage(tt), k, d);
+    const fw = cheerW(o, t);
+    if (fw > 0) {
+      const u = Math.max(0, Math.sin((t - M[o.F.key].at) * 7 + i)) ** 2 * sm(0.4, 0.7, t - M[o.F.key].at) * (1 - sm(3.4, 4.4, t - M[o.F.key].at));
+      const mitt = o.F.plats === PLATSER[1];
+      L = lappBlanda(L, { ...LAPP_HALL[mitt ? 'mellan' : 'hogt'].lage(tt) }, fw, { p: [0, 0.07 * u * fw, 0], rot: 0 });
+    }
     const A = o.arms[x.i];
     x.nu = { t, x, w, lyft, ton, A, B: o.arms.find((b) => b !== A), L, kropp: lappKropp(ha.kropp(tt), hb.kropp(tt), k, d && d.kropp) };
     return x.nu;
@@ -5074,6 +5086,10 @@ export async function figurer(canvas, opt = {}) {
     if (up > 0) {
       // (armen upp i en båge och lite förbi, cheerF; slaget i bordet som förut, så att handen träffar skivan)
       const upF = cheerF(o, t);
+      const sk = skyltArm(o);
+      if (firaAr('halsduk')) return base;
+      if (firaAr('tv') && A !== sk) return bage(base, pekaTv(o, A), upF, true);
+      if (sk) return A === sk ? base : bage(base, A.thing || A.fist ? cheerPose(o, A, t) : armUpp(o, A, t), upF, true);
       if (v === 1) return bage(base, A.thing || A.fist ? cheerPose(o, A, t) : armUpp(o, A, t), upF, true);
       if (v === 2 ? A === fri(o) : i === o.F.mal.jubel) return v === 2 ? lerpPose(base, slag(o, A, t, true), up) : bage(base, cheerPose(o, A, t), upF, true);
     }
@@ -5087,6 +5103,14 @@ export async function figurer(canvas, opt = {}) {
   // Armen snett uppåt, utåt och lite framåt (huvudena är stora: rakt upp når
   // den inte över dem) och skakar lite: flaskan upprätt, näven
   // med underarmen – p är handleden för näven (pose).
+  function pekaTv(o, A) {
+    const n = o.F.a + o.F.b;
+    const S = shoulder(o, A);
+    const B = bildAxlar(o);
+    const d = B.x.clone().multiplyScalar(0.72).addScaledVector(B.y, 0.62).addScaledVector(B.z, 0.42).normalize();
+    const z = new THREE.Vector3(0, 1, 0).addScaledVector(d, -d.y).normalize();
+    return { p: S.addScaledVector(d, n * 0.93), y: d, z, pole: new THREE.Vector3(A.s, -0.8, -0.2) };
+  }
   function cheerPose(o, A, t) {
     const s = A.s;
     const dt = t - M[o.F.key].at;
@@ -8088,10 +8112,22 @@ export async function figurer(canvas, opt = {}) {
         hp = lerpPose(hp, !upp ? lp.bord : lp.lyft < 1 ? lappBage(o, lerpPose(lp.bord, upp, lp.lyft), lp.lyft) : upp, lp.w);
       } else if (iAndra) hp = lerpPose(hp, lappAndra(o, A, lp), lp.L.tva * sm(0.25, 0.9, lp.lyft));
       const grepp = iLapp ? lp.w : iAndra ? lp.L.tva * sm(0.25, 0.9, lp.lyft) : 0;
+      const dw = firaAr('halsduk') ? cheerW(o, t) : 0;
+      if (dw > 0) {
+        const B = bildAxlar(o);
+        const n = o.F.a + o.F.b;
+        const m = shoulder(o, A).lerp(shoulder(o, o.arms.find((b) => b !== A)), 0.5);
+        const g = 0.03 * Math.sin((t - M[o.F.key].at) * 5 + A.s) * dw;
+        const till = { p: m.addScaledVector(B.x, A.s * n * 0.86).addScaledVector(B.y, n * (0.02 + g)).addScaledVector(B.z, n * 0.5), y: B.y.clone().addScaledVector(B.x, A.s * 0.1), z: B.z.clone().negate(), pole: B.x.clone().multiplyScalar(A.s).addScaledVector(B.y, -1) };
+        hp = bage(hp, till, dw);
+        if (dw > 0.3) { if (A.thing) { A.thing.visible = false; if (A.bench) A.bench.visible = true; } if (A.cig) A.cig.visible = false; }
+      }
+      const tvP = firaAr('tv') && A !== skyltArm(o) ? cheerW(o, t) : 0;
+      if (tvP > 0.3) { if (A.thing) { A.thing.visible = false; if (A.bench) A.bench.visible = true; } if (A.cig) A.cig.visible = false; }
       if (tk && tk.A === A) hp = bage(hp, teckenPose(o, A, tk), tk.w);
       if (o.st.w > 0) hp = lerpPose(hp, gaHand(o, A, t, o.st), o.st.w);
       if (A.fist) {
-        const f = cheerW(o, t) > 0.35 && malV(o) !== 2;
+        const f = cheerW(o, t) > 0.35 && (malV(o) !== 2 || skyltArm(o)) && !firaAr('halsduk') && !firaAr('tv') && A !== skyltArm(o);
         A.fist.visible = f;
         H.visible = !f;
         if (f) H = A.fist;
@@ -8100,7 +8136,7 @@ export async function figurer(canvas, opt = {}) {
       // cigarett ligger på bordet så länge.
       if (A.fingerHand) A.fingerHand.visible = false;
       // (eller korstecknet: flaskan står på bordet så länge)
-      const fg = tk && tk.A === A && tk.w > TK_BYT ? { form: teckenHand(tk), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, tk.w) } : grepp > TK_BYT ? { form: blanda(LOS, LAPP_GREPP, sm(TK_BYT, 0.85, grepp)), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, grepp) * sm(0.05, 0.9, lp.lyft) } : ks && ks.A === A ? ks : dansFingrar(o, A, t) || aktFingrar(o, A, t);
+      const fg = tk && tk.A === A && tk.w > TK_BYT ? { form: teckenHand(tk), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, tk.w) } : dw > 0.3 ? { form: { f: [0.8, 0.8, 0.82, 0.85], sp: [0, 0, 0, 0], tu: [0.2, 0.7, -0.7], tb: 0.8 }, stor: TK_STOR } : tvP > 0.3 ? { form: { f: [0, 1, 1, 1], sp: [0, 0, 0, 0], tu: [0.2, 0.7, -0.7], tb: 0.9 }, stor: TK_STOR } : grepp > TK_BYT ? { form: blanda(LOS, LAPP_GREPP, sm(TK_BYT, 0.85, grepp)), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, grepp) * sm(0.05, 0.9, lp.lyft) } : ks && ks.A === A ? ks : dansFingrar(o, A, t) || aktFingrar(o, A, t);
       if (fg) {
         if (!A.fingerHand) A.fingerHand = fingerHand(o.F.arm, o.hud, o.fig, A.s);
         // (den vanliga handen följer med osynlig: röken räknas ur cigaretten i den)
@@ -8171,6 +8207,79 @@ export async function figurer(canvas, opt = {}) {
         A.cig.userData.halo.scale.setScalar(8 + 7 * g);
       }
     }
+    firaDuk(o, t);
+  }
+
+  // SKISS: halsduken mellan händerna
+  const DUK = new Map();
+  function dukBild() {
+    const k = `${FIRA.lag}|${FIRA.res}`;
+    if (!DUK.has(k)) DUK.set(k, canvasTex(1024, 200, (g, w, h) => {
+      const [a, b] = FIRA.farg;
+      g.fillStyle = a; g.fillRect(0, 0, w, h);
+      g.fillStyle = b; for (const x of [0, 40, w - 64, w - 24]) g.fillRect(x, 0, 24, h);
+      g.fillRect(0, 0, w, 14); g.fillRect(0, h - 14, w, 14);
+      g.font = '900 150px "Arial Black", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const str = FIRA.lag.toUpperCase();
+      const f = Math.min(1, (w - 330) / g.measureText(str).width);
+      g.save(); g.translate(w / 2, h / 2 + 8); g.scale(f, 1); g.fillText(str, 0, 0); g.restore();
+      g.fillStyle = 'rgba(0,0,0,.10)'; for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 2, h);
+      for (let y = 0; y < h; y += 8) g.fillRect(0, y, w, 1.5);
+    }));
+    return DUK.get(k);
+  }
+  const DUKH = 27;
+  function firaDuk(o, t) {
+    const w = firaAr('halsduk') ? cheerW(o, t) : 0;
+    if (w < 0.3 || !FIRA.lag) { if (o.firaD) o.firaD.visible = false; return; }
+    if (!o.firaD) {
+      const g = new THREE.PlaneGeometry(1, DUKH, 40, 2);
+      const m = new THREE.MeshStandardMaterial({ map: dukBild(), roughness: 0.85, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.3, emissive: '#ffffff', emissiveMap: dukBild(), emissiveIntensity: 0.12 });
+      o.firaD = new THREE.Mesh(g, m);
+      const tm = new THREE.MeshStandardMaterial({ color: FIRA.farg[0], roughness: 0.9 });
+      const tv = new THREE.MeshStandardMaterial({ color: FIRA.farg[1], roughness: 0.9 });
+      o.firaT = [-1, 1].map(() => { const G = new THREE.Group(); const a = new THREE.Mesh(new THREE.PlaneGeometry(22, 26), tm); a.position.y = -13; G.add(a); for (let i = 0; i < 7; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 8), tv); f.position.set(-9.6 + i * 3.2, -30, 0); G.add(f); } a.castShadow = true; o.fig.add(G); return G; });
+      o.firaD.castShadow = true;
+      o.fig.add(o.firaD);
+    }
+    o.firaD.visible = true;
+    const B = bildAxlar(o);
+    const [p, q] = o.arms.map((A) => A.fingerHand.position.clone().addScaledVector(B.y, o.F.arm * 1.3).addScaledVector(B.z, 5)).sort((a, b) => a.dot(B.x) - b.dot(B.x));
+    const x = q.clone().sub(p); const L = x.length() + 10; x.normalize();
+    const y = B.y.clone().addScaledVector(x, -B.y.dot(x)).normalize();
+    const z = new THREE.Vector3().crossVectors(x, y);
+    const Q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+    o.firaD.quaternion.copy(Q); o.firaD.position.copy(p).lerp(q, 0.5); o.firaD.scale.set(L, 1, 1);
+    const P = o.firaD.geometry.attributes.position;
+    for (let i = 0; i < P.count; i++) { const u = P.getX(i) * 2; P.setZ(i, 1.4 * Math.sin(u * 7 + t * 3) * (1 - u * u)); }
+    o.firaT.forEach((G, i) => { G.visible = true; G.position.copy(i ? q : p).addScaledVector(B.z, -7).addScaledVector(x, i ? 6 : -6).addScaledVector(y, 8); G.quaternion.copy(Q); });
+  }
+  // SKISS: ropet över huvudena
+  let ropet = null;
+  function firaRop(t) {
+    const med = firaAr('rop') ? figs.filter((o) => cheerW(o, t) > 0) : [];
+    if (!med.length || !FIRA.lag) { if (ropet) ropet.visible = false; return; }
+    if (!ropet) {
+      const W = 1400; const H = 420;
+      const tx = canvasTex(W, H, (g) => {
+        g.clearRect(0, 0, W, H);
+        const str = `${FIRA.lag} ${FIRA.res}!`;
+        g.font = 'bold 190px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+        const tot = g.measureText(str).width; const R = 1500; const f = Math.min(1, 1220 / tot);
+        let x = -tot * f / 2;
+        [...str].forEach((c) => { const b = g.measureText(c).width * f; const a = (x + b / 2) / R; x += b; g.save(); g.translate(W / 2 + Math.sin(a) * R, 170 + R - Math.cos(a) * R); g.rotate(a); g.scale(f, f); g.lineWidth = 26; g.strokeStyle = '#1d2233'; g.strokeText(c, 0, 0); g.fillStyle = '#fff6dc'; g.fillText(c, 0, 0); g.restore(); });
+      });
+      ropet = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthWrite: false, depthTest: false }));
+      ropet.renderOrder = 50; root.add(ropet);
+    }
+    const w = cheerW(med[0], t); const d = t - M[med[0].F.key].at;
+    ropet.visible = true; ropet.material.opacity = w;
+    const x = med.reduce((a, o) => a + o.fig.position.x, 0) / med.length;
+    const topp = Math.max(...med.map((o) => o.fig.position.y + inHead(o, new THREE.Vector3(0, o.F.head.ry, 0)).y));
+    const u = sm(0, 0.7, d);
+    ropet.position.set(x, topp + 34 + 26 * u + 5 * u * Math.min(d, 6), 200);
+    const s = 330 * (0.45 + 0.55 * u);
+    ropet.scale.set(s, s * 0.3, 1);
   }
 
   // Skylten i handen: en bit kartong, lite välvd, med handen under och tummen framför.
@@ -8286,10 +8395,17 @@ export async function figurer(canvas, opt = {}) {
   // ner tippar överkanten bakåt tills den ligger där.
   function lappStall(o, lp, H, syns) {
     let m = o.lapp;
-    const k = `${lp.x.tal}|${lp.x.ink}`;
+    const fs = firaAr('skylt') && FIRA.lag && cheerW(o, lp.t) > 0.3;
+    const k = `${lp.x.tal}|${lp.x.ink}${fs ? '|f' : ''}`;
     if (!m || m.userData.k !== k) {
       if (m) o.fig.remove(m);
-      const bild = lappBild(lp.x.tal, lp.x.ink);
+      const bild = fs ? canvasTex(512, 640, (g, w, h) => {
+        kartong(g, w, h, '#f8f3e4', 'rgba(110,85,45,.08)');
+        g.strokeStyle = 'rgba(70,50,25,.34)'; g.lineWidth = 5; rundRekt(g, 28, 28, w - 56, h - 56, 24); g.stroke();
+        g.fillStyle = g.strokeStyle = lp.x.ink; g.lineJoin = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        const rad = (str, y, px, lw) => { g.font = `700 ${px}px Caveat, cursive`; const f = Math.min(1, (w - 90) / g.measureText(str).width); g.save(); g.translate(w / 2, y); g.scale(f, 1); g.lineWidth = lw; g.fillText(str, 0, 0); g.strokeText(str, 0, 0); g.restore(); };
+        rad(FIRA.lag, h * 0.27, 190, 9); rad(FIRA.res, h * 0.66, 330, 13);
+      }) : lappBild(lp.x.tal, lp.x.ink);
       const mask = lappMaskBild();
       m = new THREE.Mesh(lappGeo, new THREE.MeshStandardMaterial({ map: bild, alphaMap: mask, transparent: true, alphaTest: 0.04, roughness: 0.88, metalness: 0, envMapIntensity: 0.3, emissive: '#ffffff', emissiveMap: bild, emissiveIntensity: 0.14 }));
       if (!lappBak) {
@@ -8321,6 +8437,7 @@ export async function figurer(canvas, opt = {}) {
       m.updateMatrix();
       return;
     }
+    m.scale.setScalar(m.userData.k.endsWith('|f') ? 1.5 : 1);
     m.userData.ligger = false;
     delete m.userData.hem;
     m.visible = Boolean(syns);
@@ -8330,7 +8447,7 @@ export async function figurer(canvas, opt = {}) {
     const a = s * L.rot;
     const sa = Math.sin(a);
     const ca = Math.cos(a);
-    const e = q * LAPP_GREPP.under + Math.abs(ca) * (LAPP_H / 2) + Math.abs(sa) * (LAPP_V / 2);
+    const e = q * LAPP_GREPP.under + (Math.abs(ca) * (LAPP_H / 2) + Math.abs(sa) * (LAPP_V / 2)) * m.scale.x;
     const xs = s * L.x * LAPP_V;
     // (handen under skylten: den vrids kring handen; i dess sida: ute i fingrarnas riktning)
     m.position.set((-sa * e + ca * xs) * (1 - L.sida), (ca * e + sa * xs) * (1 - L.sida) + e * L.sida, -(q * 0.6 + 0.5)).applyQuaternion(H.quaternion).add(H.position);
@@ -9223,6 +9340,7 @@ export async function figurer(canvas, opt = {}) {
     smokeEfter(t);
     radioRita(t);
     zRita(t);
+    firaRop(t);
     // högtidens huvudbonad: lågorna i luciakronan fladdrar, och en hög bonad
     // tar den av sig som sover med huvudet på bordet
     for (const o of figs) {
@@ -9637,7 +9755,8 @@ export async function figurer(canvas, opt = {}) {
   // Ett mål ({ dl: 1, dt: -1, dj: 0 }): rätt, fel eller ingen skillnad – och
   // på vilket av de tre sätten var och en reagerar (sätt, { dl: 0|1|2 };
   // annars efter tiden, olika för var och en).
-  function mal(vem, t, satt = {}) {
+  function mal(vem, t, satt = {}, vad = window.__fira) {
+    if (vad) Object.assign(FIRA, vad);
     for (const k of Object.keys(vem || {})) {
       const key = k.toLowerCase();
       const v = Number(satt[k] ?? satt[key]);
