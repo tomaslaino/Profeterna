@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T08:01:22.364Z",
+ "uppdaterad": "2026-12-26T08:14:07.834Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,10 +103,10 @@
     "Manchester City"
    ],
    "avspark": "2026-12-26T20:00:00.000Z",
-   "skriven": "2026-12-26T07:54:10.304Z",
-   "rubrik": "Newcastle trivs bäst mot lag som vill spela",
+   "skriven": "2026-12-26T08:14:07.834Z",
+   "rubrik": "City-spelarna har börjat undvika sin egen målvakt",
    "ingress": null,
-   "summering": "Newcastle får ett motstånd som vill spela, och tränaren har vunnit tillbaka läktaren. City kommer med en målvakt som de egna supportrarna inte litar på och med ett överklagande som skaver.",
+   "summering": "Newcastle ser ett City som spelar sitt eget spel och ger Fernandez-Pardo ytor, och har en tränare som har vunnit tillbaka skeptikerna. City kommer med en olöst målvaktsfråga och ett mittlås som fruktar fart.",
    "delar": [
     {
      "lag": "Newcastle United",
@@ -286,12 +286,11 @@
       }
      ],
      "text": [
-      "I True Faith-podden tror man att stora matcher passar laget, eftersom det som skaver hemma är lag som kommer för att försvara sig. Supportrarna längtar efter att se Matias Fernandez-Pardo i en sådan match och tror att han vill visa att han är bättre än Haaland.",
-      "För sex veckor sedan ville delar av läktaren byta ut tränaren Matthias Jaissle redan i halvtid mot Arsenal. Nu respekteras han för att han höll fast vid sitt system.",
-      "På forumet Vital Talk of the Tyne överväger en tidigare skeptiker att be om ursäkt."
+      "I podden True Faith välkomnar man City: laget har svårt mot motståndare som försvarar sig på St James' Park, och City väntas spela sitt eget spel. Det passar Matias Fernandez-Pardo, som har sett ostoppbar ut mot höga backlinjer och enligt värdarna vill visa att han är bättre än Haaland.",
+      "Kring Matthias Jaissle har stämningen vänt på sex veckor. I halvtid mot Arsenal ville en del inte ens ge honom derbyt mot Sunderland. Nu respekteras han för att han höll fast vid sitt system, och en av de mest oroliga funderar på att be om ursäkt."
      ],
      "citat": {
-      "sagt": "Det är ingen idé att ens låta honom få Sunderlandmatchen, vi kan lika gärna byta nu.",
+      "sagt": "Bortsett från den där enorma nian går de inte för fullt. Det här är inte Peps City. De går att ta.",
       "vem": null,
       "podd": "True Faith NUFC Podcast",
       "typ": "podd",
@@ -302,11 +301,18 @@
       "Haaland",
       "Matthias Jaissle"
      ],
-     "paSpel": "Chansen att få tillbaka tron och en vild kväll på St James' Park."
+     "paSpel": "Chansen att väcka hemmastämningen igen efter en dämpad och nervös höst."
     },
     {
      "lag": "Manchester City",
      "kallor": [
+      {
+       "podd": "Blue Moon Podcast - A Manchester City Show",
+       "avsnitt": "The Loving Gaze",
+       "datum": "2026-12-23",
+       "adress": "https://podcasts.apple.com/gb/podcast/blue-moon-podcast-a-manchester-city-show/id327055102?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The City Ramble",
        "avsnitt": "Previewing City's Boxing Day clash with Newcastle",
@@ -319,13 +325,6 @@
        "avsnitt": "Hull City Review | City avoid late scare to pick up much-needed win",
        "datum": "2026-12-21",
        "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/hull-city-review-city-avoid-late-scare-to-pick-up-much-neede",
-       "typ": "podd"
-      },
-      {
-       "podd": "Blue Moon Podcast - A Manchester City Show",
-       "avsnitt": "All the Best, Kind Regards, Cheers and Best Wishes",
-       "datum": "2026-12-20",
-       "adress": "https://podcasts.apple.com/gb/podcast/blue-moon-podcast-a-manchester-city-show/id327055102?uo=4",
        "typ": "podd"
       },
       {
@@ -383,6 +382,17 @@
        "amne": "elva",
        "punkter": [
         {
+         "t": "Hamish McRae skulle inte ställa Rúben Dias och Marc Guéhi ihop mot Newcastle. Dias klarar inte press eller snabba omställningar som förr, och Guéhi såg extremt långsam ut när Anthony Gordon sprang ifrån honom mot Barcelona.",
+         "s": "o",
+         "podd": [
+          "Blue Moon Podcast - A Manchester City Show"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Båda värdarna skulle bänka Donnarumma efter hans grova misstag. De är ändå osäkra på hur hans temperament tål det, eftersom City inte kan vinna titlar med Rulli resten av säsongen och inte värvar i januari.",
          "s": "o",
          "podd": [
@@ -394,15 +404,15 @@
          "typ": "podd"
         },
         {
-         "t": "Det lätta mittfältet med Rayan Cherki fungerade mot ett lag som backade hem, men det håller inte när det blir tätt på mitten. Borta mot Newcastle vill Dan Burke ha in Ayyoub Bouaddi bredvid Elliot Anderson.",
+         "t": "Gianluigi Donnarumma bör petas efter ännu ett grovt misstag mot Hull, och Gerónimo Rulli är redo att ta över i målet, anser City Xtras skribent.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "City Xtra"
          ],
          "datum": [
           "2026-12-20"
          ],
-         "typ": "podd"
+         "typ": "media"
         }
        ]
       },
@@ -443,15 +453,15 @@
          "typ": "podd"
         },
         {
-         "t": "Supportrarna litar inte längre på Donnarumma. De väntar sig en tavla i varje match, och eftersom Rulli värvades för cuperna ser de ingen som kan ta hans plats.",
+         "t": "Tränarens vana att spela med fyra mittbackar och två defensiva mittfältare gör enligt supportrarna att uppspelen blir sega. Ytterforwardernas inlägg mot Hull var också dåliga.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "Vital City Chat"
          ],
          "datum": [
           "2026-12-20"
          ],
-         "typ": "podd"
+         "typ": "forum"
         }
        ]
       },
@@ -468,36 +478,28 @@
           "2026-12-21"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Hull lät City ha bollen, medan de flesta lag numera pressar högt och tvingar fram passningar till Donnarumma. Värdarna undrar om segern lurar dem att tro att laget har kommit längre än det har.",
-         "s": "o",
-         "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
-         ],
-         "datum": [
-          "2026-12-20"
-         ],
-         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "I The City Ramble skulle båda värdarna bänka Gianluigi Donnarumma. En av dem drar sig ändå för att göra det just före St James' Park, där laget kan behöva sin bästa skottstoppare. Samma podd tycker sig redan ha sett lagkamraterna välja en svårare väg framåt hellre än den enkla passningen hem till honom.",
-      "Över allt hänger överklagandet, och för en av värdarna är ovissheten värre än ett poängavdrag. Han väntar sig en fientlig läktare, eftersom City är en kringresande cirkus som ger motståndarnas supportrar ett extra skäl att tagga till."
+      "I podden The City Ramble har man sett något värre än tabben mot Hull: en utespelare valde den svåra vägen framåt hellre än den enkla passningen hem till Gianluigi Donnarumma. Värdarna vill helst bänka honom, men de drar sig för att göra det just före St James' Park, där City kan behöva sin bästa skottstoppare.",
+      "Lika stor är oron för mittlåset. Får Rúben Dias och Marc Guéhi spela ihop ser man dem redan framför sig, ”som släpar efter Harvey Barnes”. Ingen av dem anses tåla snabba omställningar."
      ],
      "citat": {
-      "sagt": "Inför varje match känns det som att vi inte kan lita på honom. Han kommer att göra någon sorts tavla.",
-      "vem": "Dan Burke",
-      "podd": "Blue Moon Podcast - A Manchester City Show",
+      "sagt": "Ovissheten känns värre för mig än någon uteslutning eller något poängavdrag någonsin kommer att göra.",
+      "vem": null,
+      "podd": "The City Ramble",
       "typ": "podd",
-      "datum": "2026-12-20"
+      "datum": "2026-12-23"
      },
      "namn": [
-      "Gianluigi Donnarumma"
+      "Gianluigi Donnarumma",
+      "Rúben Dias",
+      "Marc Guéhi",
+      "Harvey Barnes"
      ],
-     "paSpel": "Ett nytt nervprov för målvakten, i en arena som väntas koka."
+     "paSpel": "Ett prov i att trivas, och inte bara överleva, i en riktigt het bortamatch."
     }
    ]
   },
