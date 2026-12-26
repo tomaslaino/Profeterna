@@ -33,6 +33,8 @@
 //             ställning och tecknet, i Stryktipsets ordning när omgången är
 //             Stryktipset; tv:n står på den när man kommer in
 //   381–384   skytteligorna (data/players/<division>.json)
+//   MÅL       ett mål som går åt rätt håll för någon i gänget fyller rutan i åtta
+//             sekunder (mal, från firaMal i rum.js); sedan är sidan tillbaka
 //   AV        gänget i bild (rum-bild.js): tv:ns AV-ingång, där de i gänget
 //             som visar sig med kameran syns medan vi pratar i telefon. TV/AV
 //             i knappsatsen och raden Gänget i bild på 300 tar fram den, och
@@ -115,21 +117,44 @@ window.RumTv = (() => {
     A: '.###.|#...#|#...#|#####|#...#|#...#|#...#',
     Å: '..#..|.....|.###.|#...#|#####|#...#|#...#',
     B: '####.|#...#|#...#|####.|#...#|#...#|####.',
+    Ä: '#...#|.....|.###.|#...#|#####|#...#|#...#',
+    Ö: '#...#|.....|.###.|#...#|#...#|#...#|.###.',
     C: '.###.|#...#|#....|#....|#....|#...#|.###.',
+    D: '####.|#...#|#...#|#...#|#...#|#...#|####.',
     E: '#####|#....|#....|####.|#....|#....|#####',
     F: '#####|#....|#....|####.|#....|#....|#....',
+    G: '.###.|#...#|#....|#.###|#...#|#...#|.###.',
     H: '#...#|#...#|#...#|#####|#...#|#...#|#...#',
     I: '.###.|..#..|..#..|..#..|..#..|..#..|.###.',
+    J: '..###|...#.|...#.|...#.|...#.|#..#.|.##..',
     K: '#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#',
     L: '#....|#....|#....|#....|#....|#....|#####',
     M: '#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#',
     N: '#...#|##..#|#.#.#|#.#.#|#..##|#...#|#...#',
     O: '.###.|#...#|#...#|#...#|#...#|#...#|.###.',
     P: '####.|#...#|#...#|####.|#....|#....|#....',
+    Q: '.###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#',
     R: '####.|#...#|#...#|####.|#.#..|#..#.|#...#',
     S: '.####|#....|#....|.###.|....#|....#|####.',
     T: '#####|..#..|..#..|..#..|..#..|..#..|..#..',
+    U: '#...#|#...#|#...#|#...#|#...#|#...#|.###.',
+    V: '#...#|#...#|#...#|#...#|#...#|.#.#.|..#..',
+    W: '#...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#',
+    X: '#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#',
     Y: '#...#|#...#|.#.#.|..#..|..#..|..#..|..#..',
+    Z: '#####|....#|...#.|..#..|.#...|#....|#####',
+    0: '.###.|#...#|#..##|#.#.#|##..#|#...#|.###.',
+    1: '..#..|.##..|..#..|..#..|..#..|..#..|.###.',
+    2: '.###.|#...#|....#|..##.|.#...|#....|#####',
+    3: '.###.|#...#|....#|..##.|....#|#...#|.###.',
+    4: '...#.|..##.|.#.#.|#..#.|#####|...#.|...#.',
+    5: '#####|#....|####.|....#|....#|#...#|.###.',
+    6: '.###.|#....|#....|####.|#...#|#...#|.###.',
+    7: '#####|....#|...#.|..#..|..#..|..#..|..#..',
+    8: '.###.|#...#|#...#|.###.|#...#|#...#|.###.',
+    9: '.###.|#...#|#...#|.####|....#|....#|.###.',
+    '-': '.....|.....|.....|#####|.....|.....|.....',
+    "'": '..#..|..#..|.#...|.....|.....|.....|.....',
   };
   function mosaic(word) {
     let s = '';
@@ -139,6 +164,31 @@ window.RumTv = (() => {
       });
     });
     return `<svg class="mos" viewBox="0 0 80 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true">${s}</svg>`;
+  }
+
+  // Målet (mal i mount), i glasets 192 × 144: MÅL, laget som gjorde det och ställningen i klossar över
+  // hela rutan. Ett långt namn får smalare klossar men är lika högt. Med gänget i bild (AV) en remsa
+  // längst ner, så att ansiktena syns. Accenter som inte finns bland klossarna tas bort (É blir E).
+  const MAL_MS = 8000;
+  function malBild(lag, res, remsa) {
+    const ord = (str) => [...String(str).toUpperCase().replace(/[–—]/g, '-')].map((c) => (GLYPH[c] ? c : c.normalize('NFD')[0]));
+    const rad = (str, cls, y, h, max, x0 = 13, x1 = 179) => {
+      const tkn = ord(str);
+      const n = tkn.length * 6 - 1;
+      const b = Math.min(max, (x1 - x0) / n);
+      const x = (x0 + x1 - n * b) / 2;
+      const k = h / 7;
+      let ut = '';
+      tkn.forEach((c, i) => (GLYPH[c] || '').split('|').forEach((row, j) => {
+        // (lite överlapp på höjden: annars syns en springa mellan klossarna på håll)
+        for (const m of row.matchAll(/#+/g)) ut += `<rect x="${(x + (i * 6 + m.index) * b).toFixed(2)}" y="${(y + j * k).toFixed(2)}" width="${(m[0].length * b).toFixed(2)}" height="${(k + (j < 6 ? 0.25 : 0)).toFixed(2)}"/>`;
+      }));
+      return `<g class="${cls}">${ut}</g>`;
+    };
+    const rader = remsa
+      ? '<path d="M0 116H192V144H0Z"/>' + rad(lag, 'lag', 121, 16, 2.6, 9, 126) + rad(res, 'res', 121, 16, 2.9, 134, 183)
+      : '<path d="M0 0H192V144H0Z"/>' + rad('MÅL', 'mal', 11, 36, 8.4) + rad(lag, 'lag', 56, 35, 5.2) + rad(res, 'res', 100, 33, 8.4);
+    return `<svg viewBox="0 0 192 144" preserveAspectRatio="none">${rader}</svg>`;
   }
 
   // Bandet: raderna 1–3 i blått med rubriken i gula klossar till vänster. En
@@ -630,6 +680,8 @@ window.RumTv = (() => {
       '<div class="tv-ram"><div class="tv-glas" id="rum-ttx"><div class="tt"><div class="tr hd"></div><div class="tb"></div></div>' +
       // AV-ingången: gänget i bild (rum-bild.js), under linjerna och glansen
       '<div class="tv-av" id="rum-tvav" hidden></div>' +
+      // ett mål som går åt rätt håll (mal)
+      '<div class="tv-mal" id="rum-tvmal" aria-hidden="true" hidden></div>' +
       '<i class="tv-scan"></i><i class="tv-glans"></i></div></div>' +
       `<div class="tv-panel"><span class="tv-led" id="rum-tvled">${led(String(LIVE))}</span>` +
       `<div class="tv-sats">${SATS.map(([k, t, label]) => `<button type="button" class="tv-k${k === 'av' ? ' tvav' : label ? ' pil' : ''}" data-tv="${k}"${label ? ` aria-label="${label}"` : ''}>${t}</button>`).join('')}</div>` +
@@ -658,6 +710,7 @@ window.RumTv = (() => {
     const ledEl = root.querySelector('#rum-tvled');
     const sken = root.querySelector('#rum-tvsken');
     const avEl = root.querySelector('#rum-tvav');
+    const malEl = root.querySelector('#rum-tvmal');
     const showLed = (txt) => { if (ledEl.dataset.v !== txt) { ledEl.dataset.v = txt; ledEl.innerHTML = led(txt); } };
 
     // Sidorna i nummerordning, och hur många undersidor en sida har.
@@ -706,7 +759,28 @@ window.RumTv = (() => {
     // På håll är rutan dämpad (rum-tv.css), utom när gänget tittar på
     // matcherna: medan någon pågår och tv:n står på 377 lyser den fullt.
     // (likaså med gänget i bild: då ska ansiktena synas)
-    const direkt = () => box.classList.toggle('direkt', (T.tittar && T.nr === LIVE) || T.ingang);
+    const direkt = () => box.classList.toggle('direkt', (T.tittar && T.nr === LIVE) || T.ingang || !malEl.hidden);
+
+    // Ett mål som gick åt rätt håll för någon (firaMal i rum.js): det står på rutan en stund, och sedan är
+    // sidan tillbaka som den var. Den som trycker på knapparna får sin sida direkt.
+    // → om det syns där tv:n hänger (gänget pekar på den, rum-3d.js).
+    function malBort() {
+      clearTimeout(T.malTid);
+      if (malEl.hidden) return;
+      malEl.hidden = true;
+      malEl.innerHTML = '';
+      direkt();
+    }
+    function mal(lag, res) {
+      malBort();
+      if (!T.on) return false;
+      malEl.innerHTML = malBild(lag, res, T.ingang);
+      malEl.hidden = false;
+      direkt();
+      if (!o.calm()) sken.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+      T.malTid = setTimeout(malBort, MAL_MS);
+      return !T.ute;
+    }
 
     // Sidan: ritas om bara när den har ändrats; ny = uppifrån och ner.
     function draw(ny) {
@@ -750,6 +824,7 @@ window.RumTv = (() => {
     // att sidan skulle sändas), och finns den inte går tv:n tillbaka.
     function go(nr, sub = 0) {
       if (!T.on) return;
+      malBort();
       tillText();
       clearTimeout(T.timer);
       T.typed = '';
@@ -789,6 +864,7 @@ window.RumTv = (() => {
     // ▲ ▼: undersidorna först, sedan nästa sida i nummerordning (runt).
     function step(d) {
       if (!T.on) return;
+      malBort();
       if (tillText()) return;
       const sub = T.sub + d;
       if (!T.roll && sub >= 0 && sub < subsOf(T.nr)) {
@@ -805,6 +881,7 @@ window.RumTv = (() => {
     // och displayen visar dem medan man slår dem.
     function digit(d) {
       if (!T.on) return false;
+      malBort();
       tillText();
       T.typed += d;
       showLed(T.typed.padEnd(3, '-'));
@@ -820,6 +897,7 @@ window.RumTv = (() => {
     function av(on) {
       on = Boolean(on);
       if (on === T.ingang) return;
+      malBort();
       T.ingang = on;
       clearTimeout(T.timer);
       T.roll = 0;
@@ -848,6 +926,7 @@ window.RumTv = (() => {
     }
     function power() {
       T.on = !T.on;
+      malBort();
       clearTimeout(T.timer);
       T.roll = 0;
       box.classList.toggle('av', !T.on);
@@ -929,6 +1008,7 @@ window.RumTv = (() => {
         T.tittar = Boolean(on);
         direkt();
       },
+      mal,
       // Frontens mått när tv:n är vriden fram, mätta med rekt (för kameran i
       // rum.js, som rättar Safaris mått i zoom). Mätningen lägger ut rummet,
       // så rum.js mäter en gång och minns måtten – precis innan tv:n tas fram,

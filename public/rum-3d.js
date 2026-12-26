@@ -66,7 +66,8 @@
 //
 // När matcherna pågår vänder de sig mot tv:n (och tittar bort ibland). Vid
 // ett mål reagerar var och en efter sitt eget tips: den som fick rätt lyfter
-// flaskan eller näven, den som tappade raden tar sig för pannan och
+// flaskan eller näven (och skylten, skyltArm) och pekar på tv:n där målet står
+// (rum.js firaMal), den som tappade raden tar sig för pannan och
 // sjunker ihop, och den som inte påverkades nickar bara – eller (malV) med
 // båda armarna i luften, båda händerna på huvudet eller handen i bordet.
 //
@@ -143,7 +144,7 @@
 // neonskylten lyser (false när den glappar), ute klär om gänget
 // efter vädret (dress) och sätter ljuset från fönstret, lage säger om
 // matcherna pågår (tv) och hur nära spelstoppet är (nag 0–1), mal ett mål
-// (sätt: { dl: 0|1|2 }, annars efter tiden), radio sätter på radion eller stänger av den
+// (sätt: { dl: 0|1|2 }, annars efter tiden; { tv, sang }), radio sätter på radion eller stänger av den
 // (radioPa: är den på?), radioPrat att stationen id pratar (rum-radio.js KANALER, null: tyst), orsak
 // prövar det som händer i rummet (?rum-orsak: 'inne' med vem, 'vader' med regn | sno | aska), spel hur det går för kupongen
 // (lage 'glad' | 'nerv' | 'deppig' | null, rank { dl: 1, dj: -1 }, ansikte när
@@ -3844,6 +3845,12 @@ export async function figurer(canvas, opt = {}) {
     if (kb && kb.se && kb.seW !== 0) blickar.unshift([kb.se, ak.w * (kb.seW ?? 1)]);
     const sa = samtalNu(o, t);
     if (sa) blickar.unshift([sa.P, sa.w]);
+    // (jublet: först mot tv:n och sedan ut mot rummet, så att glädjen syns)
+    if (up > 0) {
+      const d = t - M[o.F.key].at;
+      const ut = sm(1.0, 1.6, d) * (1 - sm(3.6, 4.6, d));
+      if (ut > 0) blickar.push([new THREE.Vector3(cam.position.x + (o.F.x - BORD.x) * 0.5, cam.position.y, cam.position.z), ut]);
+    }
     // (det blickarna gör går genom fjädern, blickFolj)
     const fore = [yaw, pitch, roll, twist];
     for (const [P, w0] of blickar) {
@@ -4252,6 +4259,11 @@ export async function figurer(canvas, opt = {}) {
   // (jublet med ansats och överslag, fj: bålen och huvudet tar sats framåt innan de far bakåt, och armen
   // far förbi och sätter sig – bage)
   const cheerF = (o, t) => { const m = M[o.F.key]; return m && m.k > 0 ? fj(0, 0.45, t - m.at, 0.12, 0.12) * (1 - sm(3.4, 4.6, t - m.at)) : 0; };
+  // Jublet medan man håller i sin skylt (lappar): den stöts upp i luften, och den andra armen jublar.
+  // skyltArm: armen som håller den, eller null. Står målet på tv:n (M.tv) pekar den dit som har armen
+  // på den sidan ledig (tvPekW): den som sitter närmast tv:n har skylten i den och jublar i stället.
+  const skyltArm = (o, t) => { const lp = lappNu(o, t); return lp && lp.w > 0.5 ? lp.A : null; };
+  const tvPekW = (o, A, t) => { const m = M[o.F.key]; return m && m.k > 0 && m.tv && A.s > 0 && A !== skyltArm(o, t) ? cheerF(o, t) : 0; };
   const sinkW = (o, t) => { const m = M[o.F.key]; return m && m.k < 0 ? bump(t - m.at, 0.2, 0.9, 4.2, 5.4) : 0; };
   const nodW = (o, t) => { const m = M[o.F.key]; return m && m.k === 0 ? bump(t - m.at, 0, 0.35, 1.0, 1.7) : 0; };
 
@@ -4332,6 +4344,8 @@ export async function figurer(canvas, opt = {}) {
   const TK_UT = 0.5;
   const TK_BYT = 0.3;
   const TK_STOR = 1.28;
+  // handen som pekar på tv:n (pekaTv)
+  const PEKA = { f: [0, 1, 1, 1], sp: [0, 0, 0, 0], tu: [0.2, 0.7, -0.7], tb: 0.9 };
   function teckenNu(o, t) {
     const x = TK[o.F.key];
     if (!x || t < x.at) return null;
@@ -4399,7 +4413,13 @@ export async function figurer(canvas, opt = {}) {
       }
     }
     const tt = t + o.phase;
-    const L = lappBlanda(ha.lage(tt), hb.lage(tt), k, d);
+    let L = lappBlanda(ha.lage(tt), hb.lage(tt), k, d);
+    const jubel = cheerW(o, t);
+    if (jubel > 0) {
+      const l = t - M[o.F.key].at;
+      const stot = Math.max(0, Math.sin(l * 7)) ** 2 * sm(0.4, 0.7, l) * jubel;
+      L = lappBlanda(L, LAPP_HALL[o.F.plats === PLATSER[1] ? 'mellan' : 'hogt'].lage(tt), jubel, { p: [0, 0.07 * stot, 0] });
+    }
     const A = o.arms[x.i];
     x.nu = { t, x, w, lyft, ton, A, B: o.arms.find((b) => b !== A), L, kropp: lappKropp(ha.kropp(tt), hb.kropp(tt), k, d && d.kropp) };
     return x.nu;
@@ -5074,6 +5094,10 @@ export async function figurer(canvas, opt = {}) {
     if (up > 0) {
       // (armen upp i en båge och lite förbi, cheerF; slaget i bordet som förut, så att handen träffar skivan)
       const upF = cheerF(o, t);
+      const pek = tvPekW(o, A, t);
+      if (pek > 0) return bage(base, pekaTv(o, A), pek, true);
+      const sk = skyltArm(o, t);
+      if (sk) return A === sk ? base : bage(base, A.thing || A.fist ? cheerPose(o, A, t) : armUpp(o, A, t), upF, true);
       if (v === 1) return bage(base, A.thing || A.fist ? cheerPose(o, A, t) : armUpp(o, A, t), upF, true);
       if (v === 2 ? A === fri(o) : i === o.F.mal.jubel) return v === 2 ? lerpPose(base, slag(o, A, t, true), up) : bage(base, cheerPose(o, A, t), upF, true);
     }
@@ -5098,6 +5122,12 @@ export async function figurer(canvas, opt = {}) {
     }
     const n = o.F.a + o.F.b;
     return { p: S0.add(new THREE.Vector3(s * n * 0.42, n * 0.62 + shake, n * 0.1)), y: new THREE.Vector3(s * 0.2, 0.1, 1), z: new THREE.Vector3(-s * 0.45, -0.9, 0), pole: new THREE.Vector3(s, -0.6, -0.3) };
+  }
+  // Armen mot tv:n, snett uppåt i bilden (bildAxlar), med pekfingret ut.
+  function pekaTv(o, A) {
+    const B = bildAxlar(o);
+    const d = B.x.clone().multiplyScalar(0.72).addScaledVector(B.y, 0.62).addScaledVector(B.z, 0.42).normalize();
+    return { p: shoulder(o, A).addScaledVector(d, (o.F.a + o.F.b) * 0.93), y: d, z: new THREE.Vector3(0, 1, 0).addScaledVector(d, -d.y).normalize(), pole: new THREE.Vector3(A.s, -0.8, -0.2) };
   }
   // Skålen: flaskan (DT cigaretten) lyfts fram mot den som
   // pekar på en, med en liten stöt framåt när man nickar.
@@ -8088,10 +8118,17 @@ export async function figurer(canvas, opt = {}) {
         hp = lerpPose(hp, !upp ? lp.bord : lp.lyft < 1 ? lappBage(o, lerpPose(lp.bord, upp, lp.lyft), lp.lyft) : upp, lp.w);
       } else if (iAndra) hp = lerpPose(hp, lappAndra(o, A, lp), lp.L.tva * sm(0.25, 0.9, lp.lyft));
       const grepp = iLapp ? lp.w : iAndra ? lp.L.tva * sm(0.25, 0.9, lp.lyft) : 0;
+      // (den som pekar på tv:n ställer ifrån sig det hen har i handen)
+      const pek = tvPekW(o, A, t);
+      if (pek > TK_BYT) {
+        if (A.thing) A.thing.visible = false;
+        if (A.thing && A.bench) A.bench.visible = true;
+        if (A.cig) A.cig.visible = false;
+      }
       if (tk && tk.A === A) hp = bage(hp, teckenPose(o, A, tk), tk.w);
       if (o.st.w > 0) hp = lerpPose(hp, gaHand(o, A, t, o.st), o.st.w);
       if (A.fist) {
-        const f = cheerW(o, t) > 0.35 && malV(o) !== 2;
+        const f = cheerW(o, t) > 0.35 && malV(o) !== 2 && !(pek > 0) && !iLapp;
         A.fist.visible = f;
         H.visible = !f;
         if (f) H = A.fist;
@@ -8100,7 +8137,7 @@ export async function figurer(canvas, opt = {}) {
       // cigarett ligger på bordet så länge.
       if (A.fingerHand) A.fingerHand.visible = false;
       // (eller korstecknet: flaskan står på bordet så länge)
-      const fg = tk && tk.A === A && tk.w > TK_BYT ? { form: teckenHand(tk), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, tk.w) } : grepp > TK_BYT ? { form: blanda(LOS, LAPP_GREPP, sm(TK_BYT, 0.85, grepp)), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, grepp) * sm(0.05, 0.9, lp.lyft) } : ks && ks.A === A ? ks : dansFingrar(o, A, t) || aktFingrar(o, A, t);
+      const fg = tk && tk.A === A && tk.w > TK_BYT ? { form: teckenHand(tk), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, tk.w) } : pek > TK_BYT ? { form: blanda(LOS, PEKA, sm(TK_BYT, 0.85, pek)), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, pek) } : grepp > TK_BYT ? { form: blanda(LOS, LAPP_GREPP, sm(TK_BYT, 0.85, grepp)), stor: 1 + (TK_STOR - 1) * sm(TK_BYT, 0.8, grepp) * sm(0.05, 0.9, lp.lyft) } : ks && ks.A === A ? ks : dansFingrar(o, A, t) || aktFingrar(o, A, t);
       if (fg) {
         if (!A.fingerHand) A.fingerHand = fingerHand(o.F.arm, o.hud, o.fig, A.s);
         // (den vanliga handen följer med osynlig: röken räknas ur cigaretten i den)
@@ -9088,7 +9125,8 @@ export async function figurer(canvas, opt = {}) {
     if (mal.lage === 'skratt') K.skrattSlut = t;
     let F = kanAnsikte(k, mal.lage);
     if (F && mal.stangd && F.blund) F = kanStangd(F);
-    // (tills det nya är klart: det som syns, eller som de är ritade)
+    // (tills det nya är klart: det som syns, eller som de är ritade. Jublet väntar inte: skrattet finns redan)
+    if (!F && mal.lage === 'jublar') F = kanAnsikte(k, 'skratt');
     if (!F) F = K.b || kanAnsikte(k, null);
     if (F !== K.b) {
       const p = K.a && K.dur > 0 ? (t - K.at) / K.dur : 1;
@@ -9636,15 +9674,17 @@ export async function figurer(canvas, opt = {}) {
   }
   // Ett mål ({ dl: 1, dt: -1, dj: 0 }): rätt, fel eller ingen skillnad – och
   // på vilket av de tre sätten var och en reagerar (sätt, { dl: 0|1|2 };
-  // annars efter tiden, olika för var och en).
-  function mal(vem, t, satt = {}) {
+  // annars efter tiden, olika för var och en). De kommer igång en aning efter varandra.
+  // tv: målet står på tv:n (tvPekW), sang: och sedan sjunger de.
+  function mal(vem, t, satt = {}, { tv = false, sang = true } = {}) {
     for (const k of Object.keys(vem || {})) {
       const key = k.toLowerCase();
       const v = Number(satt[k] ?? satt[key]);
-      M[key] = { k: Math.sign(vem[k]), at: t, v: [0, 1, 2].includes(v) ? v : Math.floor(hash(t * 1.37 + FIGS.findIndex((F) => F.key === key) * 7.1) * 3) };
+      const i = FIGS.findIndex((F) => F.key === key);
+      M[key] = { k: Math.sign(vem[k]), at: t + 0.4 * hash(t * 0.83 + i * 3.7), tv, v: [0, 1, 2].includes(v) ? v : Math.floor(hash(t * 1.37 + FIGS.findIndex((F) => F.key === key) * 7.1) * 3) };
     }
     // (och sedan sjunger de, om målet gick någons väg)
-    malSang(vem, t);
+    if (sang) malSang(vem, t);
   }
   // Radion på fönsterbänken (pa: på eller av, från t): gänget sjunger så länge
   // den är på (radioSang), och den lyser och spelar (radioRita).

@@ -2892,9 +2892,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // Gänget och matcherna (rum-3d.js): tv:n när någon match pågår (också med
   // dolda resultat), nag när omgången väntar på någon – från ett dygn före
   // spelstoppet och 1 den sista timmen – och ett mål när ställningen ändras
-  // medan rummet står öppet: för var och en 1 när tipset blev rätt, −1 när det
-  // blev fel och 0 annars, efter ens eget tips när det syns (annars gängets
-  // kupong). Dolda resultat ger inga mål.
+  // medan rummet står öppet: för var och en om det gick åt rätt håll (malHall),
+  // efter ens eget tips när det syns (annars gängets kupong). Dolda resultat ger inga mål.
   // Följer tv:n med (rum-bild.js) står bara armen kvar på väggen: då tittar gänget inte dit, och inget blått ljus
   // faller på dem (borta, rum-3d.js).
   function gangLage() {
@@ -2924,22 +2923,34 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const res = (sc) => SIGNS[signIdx(sc)];
     const gang = rd && rd.gang && rd.gang.length ? rd.gang : ['DL', 'DT', 'DJ'].map((id) => ({ id }));
     const was = R.ss || {};
-    const sum = {};
+    const nya = [];
     R.ss = {};
     // (ens eget tips när det syns, annars gängets kupong)
     const tecken = (g, x) => (s && s.tips && s.tips[g.id] ? s.tips[g.id].tecken[x.id] : p && p.inne && p.vem === g.id ? p.tecken[x.id] : null) || x.sign || '';
     for (const x of rows) {
-      if (x.g.state !== 'live' || !x.g.score) continue;
-      const sc = x.g.score;
-      R.ss[x.id] = sc;
       const w = was[x.id];
-      if (!w || (w.home === sc.home && w.away === sc.away)) continue;
+      // (ett sent mål kan komma i samma avläsning som slutsignalen)
+      if (!x.g.score || (x.g.state !== 'live' && !(x.g.state === 'final' && w))) continue;
+      const sc = x.g.score;
+      if (x.g.state === 'live') R.ss[x.id] = sc;
+      // (res saknas i förlängningen, som inte räknas)
+      if (!w || x.g.res == null || (w.home === sc.home && w.away === sc.away)) continue;
+      const dh = sc.home - w.home;
+      const da = sc.away - w.away;
+      // (ett mål som har dömts bort är inget att fira)
+      if (dh < 0 || da < 0) continue;
+      const vem = {};
+      let slog = 0;
       for (const g of gang) {
         const sign = tecken(g, x);
-        sum[g.id] = (sum[g.id] || 0) + (sign ? Number(sign.includes(res(sc))) - Number(sign.includes(res(w))) : 0);
+        vem[g.id] = malHall(sign, w, sc);
+        if (sign && sign.includes(res(sc)) && !sign.includes(res(w))) slog += 1;
       }
+      const kort = (n) => BOARD[n] || short(n);
+      const lag = dh && da ? `${kort(x.m.home)}-${kort(x.m.away)}` : kort(dh ? x.m.home : x.m.away);
+      nya.push({ vem, slog, lag, res: `${sc.home}-${sc.away}`, firar: Object.values(vem).filter((k) => k > 0).length });
     }
-    if (Object.keys(sum).length && R.fig && R.fig.mal) R.fig.mal(sum, now());
+    if (nya.length && R.fig && R.fig.mal) firaMal(nya);
     // humöret: hur det går för kupongen
     R.spel = spelLage(rd, rows, p);
     if (R.fig && R.fig.spel) R.fig.spel(R.spel, now());
@@ -2949,6 +2960,43 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     R.nerv = nv.vem;
     if (R.fig && R.fig.nerver) R.fig.nerver(R.nerv, now());
     if (Object.keys(nv.slut).length && R.fig && R.fig.slut) R.fig.slut(nv.slut, now());
+  }
+
+  // Åt vilket håll ett mål gick för den som har tippat sign: 1 åt rätt håll – tecknet blev rätt, kom
+  // närmare eller sitter säkrare (2–0 för den som har en etta) –, −1 när det blev fel och 0 annars, också
+  // för den som har helgarderat. malKvar: hur många mål som vänder tecknet, minus när det är fel nu.
+  function malKvar(sign, d) {
+    if (!sign || sign.length >= 3) return 0;
+    const ratt = (x) => sign.includes(x > 0 ? '1' : x < 0 ? '2' : 'X');
+    const nu = ratt(d);
+    let k = 1;
+    while (k < 30 && ratt(d + k) === nu && ratt(d - k) === nu) k += 1;
+    return nu ? k : -k;
+  }
+  function malHall(sign, fore, efter) {
+    const a = malKvar(sign, fore.home - fore.away);
+    const b = malKvar(sign, efter.home - efter.away);
+    return b > a ? 1 : a > 0 && b < 0 ? -1 : 0;
+  }
+  // Målen sedan förra ställningen, ett i taget: de som någon firar först, och högst tre (när man kommer
+  // tillbaka till rummet kan det ha blivit fler). Firar någon står målet på tv:n (mal i rum-tv.js), så att
+  // man ser vad det gäller. Sången kommer bara när ett tecken blev rätt, och efter det sista målet.
+  // { vem: { DL: 1, DT: 0, DJ: -1 }, slog: hur många tecken som blev rätt, firar: hur många som firar, lag, res }
+  const MAL_PAUS = 8600;
+  function firaMal(nya) {
+    R.malKo = [...(R.malKo || []), ...nya].sort((a, b) => Number(b.firar > 0) - Number(a.firar > 0) || b.slog - a.slog).slice(0, 3);
+    if (!R.malTid) nastaMal();
+  }
+  function nastaMal() {
+    R.malTid = 0;
+    const m = R.on && R.fig ? (R.malKo || []).shift() : null;
+    if (!m) {
+      R.malKo = [];
+      return;
+    }
+    const tv = Boolean(m.firar && R.tv && R.tv.mal(m.lag, m.res));
+    R.fig.mal(m.vem, now(), {}, { tv, sang: m.slog > 0 && !R.malKo.length });
+    R.malTid = setTimeout(nastaMal, m.firar ? MAL_PAUS : MAL_PAUS / 2);
   }
 
   // Nerverna under matcherna (rum-3d.js, nerver): hur spänd var och en är, 0–1, av matcherna som

@@ -409,6 +409,20 @@
 /* under pekaren lyser rutan upp till full styrka, som en inbjudan att gå fram */
 .rum-tv3:has(> :is(.rum-tv, .rum-del):hover) .tv-glas { filter: brightness(1.05); transition-duration: 0.25s; }
 
+/* ---------- ett mål som går åt rätt håll (malBild i rum-tv.js) ----------
+
+   I glasets egna 192 × 144, under linjerna och glansen. MÅL blinkar tre gånger, som på text-tv. */
+
+.tv-mal { position: absolute; inset: 0; pointer-events: none; }
+.tv-mal[hidden] { display: none; }
+.tv-mal svg { display: block; width: 100%; height: 100%; }
+.tv-mal path { fill: #050606; }
+.tv-mal .mal { fill: #fff23c; animation: tv-mal 0.7s steps(1) 3; }
+.tv-mal .lag { fill: #f4f3ec; }
+.tv-mal .res { fill: #45f1ff; }
+@keyframes tv-mal { 60% { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .tv-mal .mal { animation: none; } }
+
 /* ---------- AV-ingången: gänget i bild (rum-bild.js) ----------
 
    Den som visar sig med kameran står stort på rutan, två sida vid sida, med
