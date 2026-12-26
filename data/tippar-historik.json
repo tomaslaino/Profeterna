@@ -274,6 +274,33 @@
         { "id": "401880051", "match": "Wigan Athletic – Peterborough United", "avspark": "2026-12-19T15:00:00.000Z", "tips": { "DT": "1", "DJ": "1X2" }, "resultat": "1–1", "modell": [46, 27, 27] },
         { "id": "401879200", "match": "Liverpool – Tottenham Hotspur", "avspark": "2026-12-19T17:30:00.000Z", "tips": { "DT": "1X2", "DJ": "1X" }, "resultat": "2–1", "modell": [62, 21, 17] }
       ]
+    },
+    {
+      "id": "2026-12-26-st4985",
+      "namn": "Brighton lever gott på spelet",
+      "syftar": "Brighton ligger trea i Premier League och ägs av Tony Bloom, som blev rik på poker och betting – precis så som gänget själva har tänkt sig.",
+      "datum": "2026-12-26",
+      "gang": [
+        { "id": "DL", "namn": "Daniel Laino" },
+        { "id": "DT", "namn": "Daniel Tejder" },
+        { "id": "DJ", "namn": "Daniel Johansson" },
+        { "id": "HB", "namn": "Hasse Backe" }
+      ],
+      "matcher": [
+        { "id": "401879197", "match": "Everton – Sunderland", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1X2", "DJ": "12", "HB": "1" }, "motivering": { "DJ": "Sunderlan massa skador, men backar har fått täcka upp. Stark vändniing mot CP senast" } },
+        { "id": "401878734", "match": "Fulham – Brighton & Hove Albion", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "2", "HB": "2" } },
+        { "id": "401878731", "match": "Tottenham Hotspur – AFC Bournemouth", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1", "DT": "1X", "DJ": "1X2", "HB": "12" } },
+        { "id": "401879196", "match": "Ipswich Town – Brentford", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "X2", "DT": "2", "DJ": "2", "HB": "2" } },
+        { "id": "401880076", "match": "Blackburn Rovers – Birmingham City", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "2", "DT": "1X2", "DJ": "2", "HB": "12" } },
+        { "id": "401880074", "match": "Cardiff City – Millwall", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "1X", "HB": "1X2" } },
+        { "id": "401880073", "match": "Charlton Athletic – Southampton", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X", "HB": "1X2" } },
+        { "id": "401880072", "match": "Lincoln City – West Bromwich Albion", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "2", "DJ": "1X2", "HB": "12" }, "motivering": { "DJ": "Ofta röda kort hos båda lagens matcher" } },
+        { "id": "401879680", "match": "Stoke City – Wrexham", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "1", "HB": "12" } },
+        { "id": "401880070", "match": "Preston North End – Derby County", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "X2", "DJ": "1X2", "HB": "12" } },
+        { "id": "401879679", "match": "West Ham United – Norwich City", "avspark": "2026-12-26T15:00:00.000Z", "tips": { "DL": "1X2", "DT": "1X", "DJ": "X2", "HB": "1X2" }, "motivering": { "DJ": "West ham usel nedåtgående form. Norwich massa mål" } },
+        { "id": "401878733", "match": "Hull City – Liverpool", "avspark": "2026-12-26T17:30:00.000Z", "tips": { "DL": "X", "DT": "12", "DJ": "1X2", "HB": "1X2" } },
+        { "id": "401878732", "match": "Newcastle United – Manchester City", "avspark": "2026-12-26T20:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "12", "HB": "2" } }
+      ]
     }
   ]
 }
