@@ -998,7 +998,9 @@
     // samma hos alla – den någon tog fram senast (valj, eller kryssade i,
     // besluta), annars den första som går att fylla i och inte är klubbad (null: ingen
     // sådan) –, valdAv: vem som tog fram den (null = du, eller ingen), grad: {matchens id:
-    // hur överens vi är, {n: 0–4, ord, text} (grad)}}.
+    // hur överens vi är, {n: 0–4, ord, text} (grad)}, spelas: matcherna är igång och kupongen är färdig –
+    // sparad som den står, eller så går den inte längre att ändra (den första matchen är låst) –, så att
+    // kupongen i tobaksaffären visas renskriven, sparad: tecknen på den sparade kupongen, eller null}.
     gang() {
       const s = SM.data;
       if (!s || dolt(s) || !(s.tips && Object.keys(s.tips).length >= (s.visas ? 1 : 2))) return null;
@@ -1019,7 +1021,11 @@
       const k = klar(s, rows);
       const framme = SM.vald != null && rows.some((r) => r.x.id === SM.vald);
       const forst = rows.find((r) => r.open && !k.has(r.x.id));
+      const start = Math.min(...kicks(s));
+      const last = Date.now() >= start + ((KP.data && KP.data.efterAvspark) || 0) * 60000;
       return {
+        spelas: Date.now() >= start && ((same && direct) || !open || Boolean(made && last)),
+        sparad: made ? Object.fromEntries(made.matches.map((x) => [x.id, x.sign])) : null,
         strid: strid.map((r) => r.x.id),
         avvik: Object.fromEntries(strid.map((r) => [r.x.id, avvik(r)])),
         klar: [...k],

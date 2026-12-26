@@ -2370,6 +2370,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // omgången är spelad: bara Hasse Backes protokoll ligger på pulten (rum-block.js), tills nästa
     // kupong kommer måndagen efter kl. 16 (autoRound i worker/samtal.mjs)
     if (v && v.slag === 'gang' && !hand && R.summa) return RumBlock.html(R.summa, { tat: Boolean(R.smal) });
+    // matcherna är igång: gängets kupong är renskriven
+    if (v && v.ren) return renHtml(rd, rows, v, hand);
     const nr = rd && !rd.next && typeof couponNumber === 'function' && rd.ids.length ? couponNumber(rd.ids) : null;
     const first = rows.length ? Math.min(...rows.map((x) => Date.parse(x.m.kickoff))) : null;
     const order = rd ? rd.ids.map((id) => rows.find((x) => x.id === id)).filter(Boolean) : rows;
@@ -2467,6 +2469,54 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // gängets kupong på pulten ligger med baksidan upp tills den vänds
       (slag === 'gang' && !hand && p && !vand(p) ? vandHtml(band + hd + list, top, slitage(nyckel, true)) : '') +
       (stangd ? '' : `<span class="pencil${slag === 'gang' || (!v && order.some((x) => x.sign)) ? ' kula' : ''}" style="${penStyle(PEN_PULT)}"><i></i></span>`);
+  }
+
+  // Gängets kupong när matcherna är igång (v.ren, view): renskriven. Uppgörelsen är över, så strecken,
+  // orden, ringarna, prickarna, siffrorna och pennan är borta, och kvar står vad vi har tippat: våra rutor
+  // ifyllda och de andra tomma, matcherna i samma ordning som förut och på lika höga rader, och namnen som
+  // underskrifter i foten. Medan matcherna pågår står bara avsparken på raden; slutresultatet kommer på
+  // samma plats (slutRad), och utfallet ringas in. Har någon skrivit om matchen står hens porträtt på
+  // raden, och ett tryck på raden visar orden på en lapp ovanpå (sagtPa), så att inget flyttar sig.
+  // På pulten ligger den med framsidan upp. (Klassen ren på delarna, sist i rum.css.)
+  // Utfallet inringat, med ett ljust streck under pennans, så att ringen syns på en ifylld ruta också utan färg.
+  const renRing = (id, sign, res) => Papper.ring(`${id}${SIGNS[res]}`, `rum-ring${ringKlass(sign, res)}`, 25).replace(/<path d="[^"]*"\/>/, (p) => p.replace('<path', '<path class="under"') + p);
+  const LANGT = 37; // så många tecken ryms på raden, sedan lagens korta namn
+  function renHtml(rd, rows, v, hand) {
+    const nr = typeof couponNumber === 'function' ? couponNumber(rd.ids) : null;
+    const order = rd.ids.map((id) => rows.find((x) => x.id === id)).filter(Boolean);
+    // (spelas omgången över flera dagar står dagen vid tiden)
+    const dag = (x) => fWeekdayTime.format(new Date(x.m.kickoff)).split(' ')[0];
+    const dagar = new Set(order.map((x) => new Date(x.m.kickoff).toDateString())).size > 1;
+    const list = order.map((x, i) => {
+      const sign = v.tecken[x.id] || '';
+      const res = utfall(x.g);
+      const lv = slutRad(x.g, sign);
+      const label = `${x.m.home} – ${x.m.away}`;
+      const tm = hand ? 'button' : 'span';
+      return `<div class="row ren${lv ? ' startad' : ''}${label.length > LANGT ? ' langt' : ''}" data-id="${esc(x.id)}"><span class="pp-nr">${i + 1}</span>` +
+        `<span class="m"><${tm} class="pp-tm"${hand ? ` type="button" data-lagen aria-label="${esc(`${label}: lagen`)}"` : ''}>` +
+        `<span class="lang">${esc(x.m.home)}<span class="vs"> – </span>${esc(x.m.away)}</span>` +
+        `<span class="kort">${esc(short(x.m.home))}<span class="vs"> – </span>${esc(short(x.m.away))}</span></${tm}>` +
+        `<span class="sagda">${sagdaHtml(v, x.id, label, hand)}</span></span>` +
+        `<span class="tid"><span class="pp-small">${dagar ? `<i>${esc(dag(x))}</i>` : ''}${esc(fTime.format(new Date(x.m.kickoff)))}</span><span class="lv">${lv}</span></span>` +
+        SIGNS.map((s, j) => `<span class="box${sign.includes(s) ? ' x' : ''}"><i>${s}</i>${res === j ? renRing(x.id, sign, res) : ''}</span>`).join('') + '</div>';
+    }).join('');
+    const top = Samtal.pult.top();
+    return `<span class="band"><small>MATCHFIXARNA · TIPSKUPONG</small><b>${nr ? `Kupong ${nr}` : 'Kupong'}</b></span>` +
+      `<span class="hd ren"><span>Nr</span><span></span><span></span>${SIGNS.map((s) => `<span>${s}</span>`).join('')}</span>${list}` +
+      `<span class="fot ren"><span class="sm-namnen alla">${top ? top.namn : ''}</span>${rd.id ? Papper.code(rd.id) : ''}</span>` +
+      slitage(kupNyckel(rd.id || rd.ids.join(','), 'gang')) +
+      // (pennan är undanlagd: den syns inte, men kupongen i handen räknar med den)
+      `<span class="pencil kula ren" style="${penStyle(PEN_PULT)}"><i></i></span>`;
+  }
+  // Porträtten för dem som har skrivit om matchen, på den renskrivna kupongens rad.
+  function sagdaHtml(v, id, label, hand) {
+    const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
+    const vilka = gang.map((g, i) => [g, i, said(v, id, g.id)]).filter(([, , o]) => o.mot || o.eft);
+    if (!vilka.length) return '';
+    const bilder = vilka.map(([g, i]) => `<b class="sm-k${i}">${g.bild ? `<img src="${esc(g.bild)}" alt="" decoding="async" draggable="false">` : ''}</b>`).join('');
+    const namn = vilka.map(([g]) => Tippoang.kallas(g)).join(' och ');
+    return hand ? `<button type="button" data-sagt aria-label="${esc(`${namn} om ${label}`)}">${bilder}</button>` : bilder;
   }
 
   // Pennan i ett fält: samma penna som på papperet under Kupong.
@@ -2599,7 +2649,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const g = Samtal.pult.gang();
       // (spel: Stryktipset eller Europatipset – Svenska folket, oddsen och favoritskapet, när de har kommit, Folket i folket.js)
       const spel = window.Folket && p.s.spel && p.s.spel.nr ? Folket.info(p.s.spel) || { rader: {} } : null;
-      return g && { slag, vem: p.vem, tecken: g.val, who: g.who, notes: g.notes, after: g.efter, efter: p.efter, skriv: Boolean(p.skriv), g, spel };
+      // (ren: matcherna är igång och kupongen är färdig – renskriven, renHtml – om ingen har valt Ändra, R.ifyll)
+      const ren = Boolean(g && g.spelas && R.ifyll !== p.s.id);
+      return g && { slag, ren, vem: p.vem, tecken: ren && g.sparad ? g.sparad : g.val, who: g.who, notes: g.notes, after: g.efter, efter: p.efter, skriv: Boolean(p.skriv), g, spel };
     }
     const t = Samtal.pult.tips(vem);
     return t && { slag, vem, tecken: t.tecken, not: t.kommentarer, efter: t.efter, skriv: slag === 'din' && p.skriv === vem };
@@ -5906,10 +5958,21 @@ ${window.RumRegister ? RumRegister.nara() : ''}
           const g = b.querySelector(':scope > .rum-ring');
           if (g) g.remove();
         }
-        if (res != null) boxes[res].querySelector('i').insertAdjacentHTML('afterend', Papper.ring(`${id}${SIGNS[res]}`, `rum-ring${ringKlass(sign, res)}`, 25));
+        if (res != null) boxes[res].querySelector('i').insertAdjacentHTML('afterend', row.classList.contains('ren') ? renRing(id, sign, res) : Papper.ring(`${id}${SIGNS[res]}`, `rum-ring${ringKlass(sign, res)}`, 25));
         row.dataset.lv = sig;
       }
       if (!v) continue;
+      // den renskrivna: porträtten för dem som har skrivit
+      if (k.ren) {
+        const sagda = row.querySelector('.sagda');
+        const text = sagdaHtml(v, id, `${x.m.home} – ${x.m.away}`, true);
+        if (sagda.skrivet === undefined) sagda.skrivet = text;
+        if (sagda.skrivet !== text) {
+          sagda.skrivet = text;
+          sagda.innerHTML = text;
+        }
+        continue;
+      }
       const kom = row.nextElementSibling;
       if (kom && kom.classList.contains('kom')) {
         const text = komHtml(v, id);
@@ -5932,7 +5995,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         }
       }
     }
-    if (v && v.spel) {
+    if (v && v.spel && !k.ren) {
       const hd = k.el.querySelector(':scope > .hd');
       const fl = hd && hd.querySelector('.flikar');
       if (hd) hd.classList.toggle('medflik', harTal);
@@ -5985,20 +6048,21 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const fram = couponHtml(rd, rows, v, true);
     const vems = slag === 'las' ? `${v.vem}:s kupong` : slag === 'gang' ? 'Gängets kupong' : nr ? `Kupong ${nr}` : 'Kupong';
     desk.parentElement.insertAdjacentHTML('beforeend', '<div class="rum-dimma" id="rum-dimma"></div>' +
-      `<div class="rum-flat ${from ? 'rum-bak' : 'rum-kup'} rum-handen" id="rum-handen" role="dialog" aria-modal="true" aria-label="${esc(vems)}" tabindex="-1">` +
+      `<div class="rum-flat ${from ? 'rum-bak' : 'rum-kup'} rum-handen${v.ren ? ' ren' : ''}" id="rum-handen" role="dialog" aria-modal="true" aria-label="${esc(vems)}" tabindex="-1">` +
       `${from ? from.innerHTML : fram}</div>`);
     R.el.insertAdjacentHTML('beforeend', `<div class="rum-hand" id="rum-hand">${handRow(p, v)}</div>`);
     const el = document.getElementById('rum-handen');
     const k = R.kup = { el, dim: document.getElementById('rum-dimma'), rad: document.getElementById('rum-hand'), pen: el.querySelector('.pencil'), at: PEN_PULT, desk, rd,
-      slag, andra: slag === 'din' && p.andra, orig: inlamnat, tecken: { ...v.tecken }, origNot: { ...(v.not || {}) }, not: { ...(v.not || {}) },
+      slag, ren: Boolean(v.ren), andra: slag === 'din' && p.andra, orig: inlamnat, tecken: { ...v.tecken }, origNot: { ...(v.not || {}) }, not: { ...(v.not || {}) },
       efter: { ...(v.efter || {}) }, fram,
       // matcherna i kupongens ordning, till matchbladet (lagen)
       matcher: rd.ids.map((id) => rows.find((x) => x.id === id)).filter(Boolean).map((x) => x.m), kupong: nr ? `Kupong ${nr}` : 'Kupong' };
     lager('kupong', () => closeCoupon());
     // gängets kupong medan den går att fylla i: matchen ni pratar om, och gänget med sina tips i den
     // (första gången på enheten under omgången läggs kupongerna på gängets kupong, uppgorelse)
-    const forsta = slag === 'gang' && !from && !calm() && forstaGangen(rd.id);
-    if (slag === 'gang' && v.g.open) {
+    // (är den renskriven finns inget att göra upp om)
+    const forsta = slag === 'gang' && !v.ren && !from && !calm() && forstaGangen(rd.id);
+    if (slag === 'gang' && v.g.open && !v.ren) {
       skyltar(k);
       // en match i taget (bladet, visaVy) så länge någon match återstår att klubba och kupongen inte är
       // sparad som den står – första gången kommer bladet när kupongerna har lagts på hela kupongen
@@ -6062,7 +6126,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (k.skyltar) k.skyltar.show = k.skyltar.el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 700, easing: 'ease-out', fill: 'both' });
       // pennan följer med upp och rullar sedan undan till sidan
       penGo([{ ...PEN_PULT, l: 0.15, t: 420, e: 'ease-in' }, { ...PEN_VILA, l: 0.5, t: 380, e: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { ...PEN_VILA, t: 160, e: 'ease-in' }]);
-      if (slag === 'gang') uppgorelse(k, forsta);
+      if (slag === 'gang' && !v.ren) uppgorelse(k, forsta);
     }
     el.focus({ preventScroll: true });
     el.addEventListener('click', (e) => {
@@ -6085,8 +6149,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // efter ett långt tryck på en ruta kryssas den inte, och ett tryck på
       // lappen tar bort den (wireHold)
       if (k.holl || e.target.closest('.rum-ord')) {
-        if (!k.holl) ordUt(k);
+        // (på lappen kan du skriva själv, sagtPa: då står den kvar)
+        if (!k.holl && !e.target.closest('label')) ordUt(k);
         k.holl = false;
+        return;
+      }
+      // den renskrivna kupongen: raden visar vad någon har skrivit om matchen
+      if (k.ren) {
+        const rad = e.target.closest('.row');
+        if (rad) sagtPa(k, rad);
         return;
       }
       const b = e.target.closest('button.box, button[data-vem]');
@@ -6143,6 +6214,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       else if (b.dataset.gang != null) saveGang();
       else if (b.dataset.hela != null) visaVy(k, false);
       else if (b.dataset.klubba != null) klubbaBlad(k);
+      else if (b.dataset.andragang != null) bytKupong(k, true);
       else if (b.dataset.borjaom != null) startOver();
       else if (b.dataset.bort != null) removeRound();
     });
@@ -6156,7 +6228,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   //   din   Ångra och Lämna in ändringen, släckta tills något är ändrat
   //   gang  Spara gängets kupong (Spara ändringen, Sparad) medan någon match
   //         går att fylla i (till en stund efter avspark, fillable); på bladet
-  //         (en match i taget, visaVy) Hela kupongen och guldordet Klubba
+  //         (en match i taget, visaVy) Hela kupongen och guldordet Klubba;
+  //         på den renskrivna bara Ändra, så länge någon match går att fylla i
   const CHECK = '<svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   function handRow(p, v) {
     const fin = [];
@@ -6166,6 +6239,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       go = sparaHtml(p) + '<button type="button" class="guld" data-lamna>Lämna in</button>';
     } else if (v.slag === 'din' && p.andra) {
       go = '<button type="button" class="bla" data-angra disabled>Ångra</button><button type="button" class="guld" data-lamna disabled>Lämna in ändringen</button>';
+    } else if (v.ren) {
+      // renskriven: Ändra så länge någon match går att fylla i
+      if (v.g.open) fin.push('<button type="button" class="fin" data-andragang>Ändra</button>');
     } else if (v.slag === 'gang' && v.g.open) {
       // (på bladet, en match i taget: Hela kupongen, och guldordet klubbar matchen – gangState)
       fin.push('<button type="button" class="bla" data-hela hidden>Hela kupongen</button>');
@@ -6235,6 +6311,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const done = () => {
       if (R.kup !== k) return;
       R.kup = null;
+      R.ifyll = null;
       Object.assign(PEN_VILA, PENNOR[R.smal ? 'smal' : 'bred'][1]);
       // kupongen på pulten (och högen) ritas med det som fylldes i innan den syns igen
       if (R.on) fill();
@@ -6914,6 +6991,43 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     bladLage(k);
   }
 
+  // Kupongen i handen byts på plats mellan den renskrivna och den att fylla i (Ändra), och tillbaka när
+  // den är sparad. Skyltarna kommer och går med den som går att fylla i.
+  function bytKupong(k, ifyll) {
+    const p = pult();
+    if (!p || k.closing) return;
+    R.ifyll = ifyll ? p.s.id : null;
+    const v = view(p, 'gang');
+    if (!v || v.ren === k.ren) return;
+    ordUt(k);
+    lagenUt(true);
+    clearTimeout(k.idle);
+    k.ren = v.ren;
+    k.en = false;
+    k.blada = false;
+    k.tecken = { ...v.tecken };
+    k.fram = couponHtml(k.rd, roundRows(k.rd), v, true);
+    k.el.innerHTML = k.fram;
+    k.el.classList.toggle('ren', k.ren);
+    k.el.classList.remove('en', 'need', 'need-vem');
+    k.pen = k.el.querySelector('.pencil');
+    const msg = k.msg.textContent;
+    k.rad.innerHTML = handRow(p, v);
+    k.msg = k.rad.querySelector('.msg');
+    k.msg.textContent = msg;
+    k.go = k.rad.querySelector('[data-gang]');
+    k.gw = k.rad.querySelector('.hoger');
+    if (k.ren && k.skyltar) {
+      clearTimeout(k.skyltar.t);
+      k.skyltar.el.remove();
+      k.skyltar = null;
+    } else if (!k.ren && v.g.open && !k.skyltar) skyltar(k);
+    flyttaHand(k);
+    k.at = PEN_VILA;
+    Object.assign(k.pen.style, penAt(PEN_VILA));
+    k.el.focus({ preventScroll: true });
+  }
+
   // Någon annan kryssade på gängets kupong (gängets kupong i realtid, samtal.js):
   // kryssen, bockarna och foten följer med, på kupongen i handen och den på pulten.
   // I handen syns den som kryssade i sin färg en stund runt rutan, matchen ni pratar om
@@ -6927,6 +7041,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function gangLive(k, { av, vald }) {
     const g = Samtal.pult.gang();
     if (!g) return;
+    // (den renskrivna visar den sparade kupongen: rutorna följer med när någon har sparat en ändring)
+    if (k.ren) {
+      const v = view(pult(), 'gang');
+      for (const row of v ? k.el.querySelectorAll('.row') : []) {
+        const sign = (v.ren ? v.tecken : g.sparad || g.val)[row.dataset.id] || '';
+        [...row.querySelectorAll('.box')].forEach((b, j) => b.classList.toggle('x', sign.includes(SIGNS[j])));
+      }
+      return;
+    }
     const andrade = setSigns(g.val, true);
     // (någon tog fram en annan match, eller kryssade i en)
     markera(k);
@@ -7154,6 +7277,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         open.forEach((row) => bocka(k, row));
         vanta(k);
       }
+      // (matcherna är igång: kupongen renskrivs)
+      setTimeout(() => { if (R.kup === k && !k.closing && !k.busy) bytKupong(k, false); }, calm() ? 0 : 900);
       return;
     }
     const n = out.ask || 0;
@@ -7226,7 +7351,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     el.addEventListener('pointerdown', (e) => {
       k.holl = false;
       sluta();
-      if (!e.target.closest('.rum-ord')) ordUt(k);
+      // (ett tryck till på raden lappen hör till tar bara bort den, sagtPa)
+      k.ordNyss = null;
+      if (!e.target.closest('.rum-ord')) {
+        k.ordNyss = k.ord ? k.ord.dataset.id || null : null;
+        ordUt(k);
+      }
       if (e.pointerType === 'mouse' || !e.isPrimary) return;
       const box = e.target.closest('.box');
       if (!box || !box.querySelector('.sits b[class]')) return;
@@ -7275,9 +7405,52 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     return true;
   }
   function ordUt(k) {
-    if (!k.ord) return;
-    k.ord.remove();
+    const el = k.ord;
+    if (!el) return;
     k.ord = null;
+    // (det du skrev på lappen sparas när fältet lämnas)
+    const f = el.querySelector('input:focus');
+    if (f) f.blur();
+    el.remove();
+  }
+
+  // Den renskrivna kupongen: vad var och en har skrivit om matchen, på en lapp under raden (över den
+  // längst ner) – motiveringen och kommentaren i efterhand bredvid porträttet, i hens bläck – och ditt
+  // eget fält, när matchen har startat. Ett tryck till, eller bredvid, tar bort den. Har ingen skrivit
+  // och du inte kan skriva händer inget.
+  function sagtPa(k, row) {
+    const id = row.dataset.id;
+    const samma = k.ordNyss === id || Boolean(k.ord && k.ord.dataset.id === id);
+    k.ordNyss = null;
+    ordUt(k);
+    const p = pult();
+    const v = p && view(p, 'gang');
+    const m = k.matcher.find((x) => String(x.id) === id);
+    if (samma || !v || !m) return;
+    const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
+    // (din egen rad sist: det du öppnade lappen för är vad de andra har skrivit)
+    const html = gang.map((g, i) => [g, i]).sort(([a], [b]) => (a.id === v.vem) - (b.id === v.vem)).map(([g, i]) => {
+      const { mot, eft } = said(v, id, g.id);
+      const min = Boolean(v.skriv && g.id === v.vem);
+      const skrivet = (k.osparat && k.osparat[id]) || k.efter[id] || eft;
+      const falt = min && (Date.parse(m.kickoff) <= Date.now() || skrivet) ? field('eft', id, skrivet, `${m.home} – ${m.away}`, ` sm-k${i}`) : '';
+      const ord = [mot, min ? '' : eft].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('');
+      return ord || falt ? `<div class="sm-k${i}">${g.bild ? `<img src="${esc(g.bild)}" alt="${esc(g.namn || g.id)}" draggable="false">` : ''}<p>${ord}${falt}</p></div>` : '';
+    }).join('');
+    if (!html) return;
+    const el = document.createElement('div');
+    el.className = 'rum-ord sagt';
+    el.dataset.id = id;
+    el.innerHTML = html;
+    k.el.appendChild(el);
+    k.ord = el;
+    const o = spot(row);
+    const x = spot(row.querySelector('.m')).x;
+    el.style.left = `${r1(x - 8)}px`;
+    el.style.width = `${r1(o.x + row.offsetWidth - x + 8)}px`;
+    const under = o.y + row.offsetHeight - 3;
+    el.style.top = `${r1(under + el.offsetHeight < k.el.offsetHeight - 10 ? under : o.y - el.offsetHeight + 3)}px`;
+    if (!calm()) el.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'ease-out' });
   }
 
   function wireNotes(k) {
@@ -7385,11 +7558,18 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     w.classList.remove('skickar');
     if (out.ok) {
       k.efter[id] = text;
+      if (k.osparat) delete k.osparat[id];
+      if (k.ren) levande();
       w.classList.remove('fel');
       w.removeAttribute('title');
     } else {
       w.classList.add('fel');
       w.title = out.error || 'Det gick inte att spara.';
+      // (på den renskrivna kupongen kan lappen vara borta: texten står kvar till nästa gång den visas)
+      if (k.ren) {
+        k.osparat = { ...k.osparat, [id]: text };
+        k.msg.textContent = w.title;
+      }
     }
     if (out.ok && R.kup === k && document.activeElement !== f && f.value.replace(/\s+/g, ' ').trim() !== text) saveEfter(f);
   }
