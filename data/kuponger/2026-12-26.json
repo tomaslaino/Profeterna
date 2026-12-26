@@ -1,0 +1,20 @@
+{
+  "namn": "Brighton lever gott på spelet",
+  "spel": "Stryktipset",
+  "skapad": "2026-12-26T12:08:46.639Z",
+  "matcher": [
+    { "id": "401878732", "match": "Newcastle United – Manchester City", "tecken": "12" },
+    { "id": "401878733", "match": "Hull City – Liverpool", "tecken": "1X2" },
+    { "id": "401879197", "match": "Everton – Sunderland", "tecken": "12" },
+    { "id": "401878734", "match": "Fulham – Brighton & Hove Albion", "tecken": "2" },
+    { "id": "401878731", "match": "Tottenham Hotspur – AFC Bournemouth", "tecken": "1X2" },
+    { "id": "401879196", "match": "Ipswich Town – Brentford", "tecken": "2" },
+    { "id": "401880076", "match": "Blackburn Rovers – Birmingham City", "tecken": "12" },
+    { "id": "401880074", "match": "Cardiff City – Millwall", "tecken": "1X" },
+    { "id": "401880073", "match": "Charlton Athletic – Southampton", "tecken": "12" },
+    { "id": "401880072", "match": "Lincoln City – West Bromwich Albion", "tecken": "2" },
+    { "id": "401879680", "match": "Stoke City – Wrexham", "tecken": "1" },
+    { "id": "401880070", "match": "Preston North End – Derby County", "tecken": "1X2" },
+    { "id": "401879679", "match": "West Ham United – Norwich City", "tecken": "1X2" }
+  ]
+}
