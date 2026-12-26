@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T08:14:07.834Z",
+ "uppdaterad": "2026-12-26T08:37:37.903Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -512,10 +512,10 @@
     "Liverpool"
    ],
    "avspark": "2026-12-26T17:30:00.000Z",
-   "skriven": "2026-12-26T07:54:54.330Z",
-   "rubrik": "Liverpool kommer till Hull och undrar om de gillar laget",
+   "skriven": "2026-12-26T08:37:37.903Z",
+   "rubrik": "I Hull får man gärna förlora – bara Leeds faller",
    "ingress": null,
-   "summering": "Hull har ingen som håller bollen längst fram och hoppas på Ansah. Liverpool har ett anfall som inte orkar och en läktare som håller på att tappa tålamodet.",
+   "summering": "Hull saknar sin fasta punkt längst fram och har ett hål på vänsterkanten. Liverpool kommer med en anfallare som måste leverera och en läktare som tvivlar på laget.",
    "delar": [
     {
      "lag": "Hull City",
@@ -525,6 +525,13 @@
        "avsnitt": "PHIL BROWN JOINS to dissect Man City 2-1 Hull City, IFR Loan Probe & Liverpool Boxing Day Preview",
        "datum": "2026-12-21",
        "adress": "https://podcasts.apple.com/gb/podcast/the-1904-club-a-hull-city-podcast/id1310519331?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "To Hull and Back: A Hull City Podcast",
+       "avsnitt": "A Tale of Two Cities",
+       "datum": "2026-12-21",
+       "adress": "https://podcasts.apple.com/gb/podcast/to-hull-and-back-a-hull-city-podcast/id1541784769?uo=4",
        "typ": "podd"
       },
       {
@@ -604,6 +611,17 @@
           "2026-12-21"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Efter sitt första Premier League-mål mot City tror värdarna att Ilyas Ansah har spelat sig till en startplats mot Liverpool. Han är fortfarande inte fullt matchtränad.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -660,45 +678,30 @@
          "typ": "podd"
         }
        ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "En supporter tror att Liverpool inte kommer att underskatta Hull. All uppmärksamhet i medierna, och poddar som The Overlap, har redan gjort mycket av Liverpools analysarbete åt dem.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-26"
-         ],
-         "typ": "forum"
-        }
-       ]
       }
      ],
      "text": [
-      "Utan Oliver McBurnie fastnar bollen ingenstans längst fram. I podden The 1904 Club konstaterar man att Hull mot City ”aldrig kom ur trycket”, eftersom varken Mohamed Belloumi eller Sorba Thomas kan hålla i den.",
-      "Värdarna vill därför se Ilyas Ansah från start om han har hunnit återhämta sig. Han gjorde sitt första mål i engelsk fotboll på Etihad.",
-      "Phil Brown pekar på något annat: Sergej Jakirović har aldrig förlorat mer än ett par matcher i rad i Hull. Ingen vet hur han och laget reagerar om det blir fler."
+      "”Bollen fastnade inte hos Belloumi eller Thomas”, konstaterade man i podden The 1904 Club efter förlusten mot City, där Hull aldrig kom ur trycket utan Oliver McBurnie. Nu hoppas många på Ilyas Ansah, som gjorde sitt första mål i engelsk fotboll på Etihad, men frågan är om han kan pressa och hålla i bollen som McBurnie.",
+      "Den andra oron sitter på kanten. Nobel Mendy är tekniskt bättre än lagkaptenen Lewie Coyle men ”ingen ytterback”, och mot City hann han inte med yttrarna. Sergej Jakirović säger själv att han förbereder en plan B."
      ],
      "citat": {
-      "sagt": "Det tog tränaren själv upp när jag pratade med honom i lördags: vi kan inte bara fortsätta att ge bort bollen.",
-      "vem": null,
-      "podd": "The 1904 Club - a Hull City podcast",
-      "typ": "podd",
-      "datum": "2026-12-21"
+      "sagt": "Så länge vi slår Leeds får vi gärna förlora mot Liverpool.",
+      "vem": "TomHomes33",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-12-25"
      },
      "namn": [
+      "Belloumi",
+      "Thomas",
       "Oliver McBurnie",
-      "Mohamed Belloumi",
-      "Sorba Thomas",
       "Ilyas Ansah",
-      "Phil Brown",
+      "McBurnie",
+      "Nobel Mendy",
+      "Lewie Coyle",
       "Sergej Jakirović"
      ],
-     "paSpel": "Mindre än Leeds, tycker en del: förlust går bra om Leeds slås sedan."
+     "paSpel": "För en del inte mycket: Leeds på tisdag väger tyngre."
     },
     {
      "lag": "Liverpool",
@@ -706,6 +709,13 @@
       {
        "podd": "The Anfield Wrap",
        "avsnitt": "Positives, Negatives & Liverpool's Momentum | The Overview",
+       "datum": "2026-12-23",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "What Should Liverpool Do In January? | The Gutter Transfer Show",
        "datum": "2026-12-23",
        "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
        "typ": "podd"
@@ -885,9 +895,9 @@
       }
      ],
      "text": [
-      "”Gillar vi ens det här laget?” undrar en av värdarna i The Anfield Wrap. På Anfield har han hört läktaren gå hårt åt Bradley Barcola, Dominik Szoboszlai och Kerkez.",
-      "Den stora oron är att anfallarna inte orkar spela på topp match efter match. Isak kan vara världsklass ena dagen och osynlig nästa. Bara Florian Wirtz verkar ha motorn.",
-      "Mot ett Hull som bjuder på lite får Isak kanske en enda chans, och den måste han ta."
+      "I The Anfield Wrap ser man Hull borta som Alexander Isaks prov: mot ett lag som bjuder på nästan ingenting får han kanske en enda chans, och den måste sitta. Kritiken mot honom växer, eftersom han inte ger laget mycket när målen uteblir.",
+      "Han är inte ensam. En av värdarna, som oftare går på Anfield nu, undrar om supportrarna ens tycker om laget, så hårt har läktaren gått åt Bradley Barcola, Dominik Szoboszlai och Kerkez.",
+      "Mitt i allt bär tonåringen Trey Nyoni mittfältet, och oron är att hans kropp går sönder i julens matchträngsel."
      ],
      "citat": {
       "sagt": "De är riktigt välorganiserade och effektiva, man kan nästan säga motsatsen till oss.",
@@ -897,13 +907,13 @@
       "datum": "2026-12-25"
      },
      "namn": [
+      "Alexander Isak",
       "Bradley Barcola",
       "Dominik Szoboszlai",
       "Kerkez",
-      "Isak",
-      "Florian Wirtz"
+      "Trey Nyoni"
      ],
-     "paSpel": "Isaks chans att visa sitt värde mot ett lag som bjuder på lite."
+     "paSpel": "Isaks tillfälle att tysta kritiken, med kanske en enda chans att göra det."
     }
    ]
   },
