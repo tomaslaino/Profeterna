@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T09:00:41.930Z",
+ "uppdaterad": "2026-12-26T09:24:15.710Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1326,10 +1326,10 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:56:01.027Z",
-   "rubrik": "Sista draken för Brighton heter Craven Cottage",
+   "skriven": "2026-12-26T09:24:15.710Z",
+   "rubrik": "Brightons sista drake kan inte göra mål",
    "ingress": null,
-   "summering": "Fulham har en publik som tröttnat på bakåtspelet och en tränare i gungning. Brighton kommer med Gómez som motor men har aldrig vunnit en Premier League-match på den här planen.",
+   "summering": "Fulham har en läktare som buar bakåtpassningarna och en tränare vars jobb kan avgöras nu. Brighton kommer med en Gómez i högform till en arena där laget aldrig har vunnit.",
    "delar": [
     {
      "lag": "Fulham",
@@ -1338,6 +1338,13 @@
        "podd": "Fulhamish",
        "avsnitt": "This'll Catch On: The Christmas Edition",
        "datum": "2026-12-24",
+       "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "Fulhamish",
+       "avsnitt": "JAJS: Sleepwalking Into Trouble",
+       "datum": "2026-12-22",
        "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
        "typ": "podd"
       },
@@ -1452,24 +1459,13 @@
          "typ": "podd"
         },
         {
-         "t": "Fulham kan börja matcher bra, men mönstret går igen under säsongen: när motståndarna justerar sitt spel hittar Arbeloa inget svar i tid. Mot Leeds såg det bra ut i ungefär en halvtimme.",
-         "s": "o",
+         "t": "Fulham är för långsamma i uppspelen. Bernd Leno kan stå med bollen i 25 sekunder och spelarna väntar ett slag för länge, så att lägen till kontring försvinner och laget hamnar under press.",
+         "s": "h",
          "podd": [
           "Fulhamish"
          ],
          "datum": [
-          "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Högerkanten har varit ett hål sedan Oscar Bobb skadades, och Arbeloa byter spelare där i stället för att låta någon växa in i rollen. Därför kommer nästan allt anfallsspel via Iwobi till vänster.",
-         "s": "o",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-21"
+          "2026-12-22"
          ],
          "typ": "podd"
         }
@@ -1478,6 +1474,17 @@
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Supportrarna lägger huvudansvaret för krisen på styrelsen, som aldrig ersatte förra säsongens bästa spelare Harry Wilson. När Oscar Bobb skadades fanns ingen högerytter kvar.",
+         "s": "o",
+         "podd": [
+          "Fulhamish"
+         ],
+         "datum": [
+          "2026-12-22"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Tålamodet med det försiktiga passningsspelet har tagit slut även på hemmaplan. Mot Brentford sjöng stora delar av Hammersmith End ironiskt om spelet i sidled och bakåt, och buade när bollen gick hem till Leno.",
          "s": "h",
@@ -1509,22 +1516,22 @@
       }
      ],
      "text": [
-      "Hemmapubliken har börjat bua när bollen går hem till Bernd Leno. Mot Brentford sjöng stora delar av Hammersmith End ironiskt ”i sidled och bakåt, vart vi än går”, berättar podden Fulhamish.",
-      "Värdarna menar att Álvaro Arbeloas enda taktiska ändring har tätat försvaret men samtidigt tagit död på lagets eget anfallshot. Om tränaren är de oense: en vill att Brighton blir hans sista chans, en annan påpekar att ett byte inte ger tillbaka de skadade spelarna.",
-      "En strimma hopp finns ändå: ”vi är för Brighton vad Palace är för oss”."
+      "Tålamodet på Hammersmith End är slut: mot Brentford sjöng läktaren ironiskt om spelet ”i sidled och bakåt” och buade när bollen gick hem till Bernd Leno.",
+      "I podden Fulhamish menar en av värdarna att Álvaro Arbeloa har köpt sig förtroende med en enda omläggning som tätade försvaret men tog död på anfallet. Om tränaren är de oense: den ene skulle ”inte blinka” om han fick gå, den andre påpekar att ett byte inte ger tillbaka de skadade.",
+      "Hoppet hänger på historien. Brighton brukar ha svårt för Fulham, ungefär som Fulham har det mot Crystal Palace."
      ],
      "citat": {
-      "sagt": "Att inte ha en sportchef på heltid är inget annat än rena amatörnivån.",
-      "vem": "Charlie Shaw",
+      "sagt": "Men med Fulham känns det som att vi alltid ligger ett eller två slag efter. Och det kostar oss.",
+      "vem": null,
       "podd": "Fulhamish",
       "typ": "podd",
-      "datum": "2026-12-21"
+      "datum": "2026-12-22"
      },
      "namn": [
       "Bernd Leno",
       "Álvaro Arbeloa"
      ],
-     "paSpel": "Tränarens framtid: för somliga på läktaren är det Arbeloas sista chans."
+     "paSpel": "Tränarens jobb, som enligt podden hänger på Brighton och Arsenal."
     },
     {
      "lag": "Brighton & Hove Albion",
@@ -1534,6 +1541,13 @@
        "avsnitt": "Can We Break The Craven Cottage Curse? | Fulham vs Brighton | MATCH PREVIEW",
        "datum": "2026-12-24",
        "adress": "https://shows.acast.com/seagulls-social/episodes/can-we-break-the-craven-cottage-curse-fulham-vs-brighton-mat",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Albion Roar",
+       "avsnitt": "The Albion Roar - 21st December 2026 with guest Brian Owen",
+       "datum": "2026-12-21",
+       "adress": "https://audioboom.com/posts/8997193",
        "typ": "podd"
       },
       {
@@ -1614,6 +1628,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Diego Gómez har blivit mycket bättre de senaste sex till åtta veckorna. Han slarvar inte längre bort passningar, och trots att han inte är lång slår Bart Verbruggen långt mot honom på kanten för att Kostoulas ska ta nickskarvarna.",
+         "s": "o",
+         "podd": [
+          "The Albion Roar"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna tror att de snabba kontringarna bygger på att Diego Gómez och Maxim De Cuyper spelar på sina naturliga kanter. De slipper vika inåt och kan slå in bollen direkt, något Yankuba Minteh inte kan på högerkanten.",
          "s": "o",
          "podd": [
@@ -1632,17 +1657,6 @@
          ],
          "datum": [
           "2026-12-21"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "I anfallet går formen åt helt olika håll. Kostoulas är i storform, medan Rutter just nu inte lyckas med någonting.",
-         "s": "o",
-         "podd": [
-          "Seagulls Social"
-         ],
-         "datum": [
-          "2026-12-24"
          ],
          "typ": "podd"
         }
@@ -1704,22 +1718,22 @@
       }
      ],
      "text": [
-      "På forumet North Stand Chat ser man Fulham borta som den sista draken att döda, efter segern på Etihad och en vunnen match i december.",
-      "Brighton har aldrig vunnit på Craven Cottage i Premier League. I podden Seagulls Social tror man att laget åker dit uppspelt och som om saken redan vore klar.",
-      "Diego Gómez kallas helt oersättlig just nu, eftersom det är han som driver pressen. Yankuba Minteh jublade knappt efter sitt mål mot Ipswich, och värdarna läser det som ilska över att vara petad för Gómez."
+      "Brighton har aldrig vunnit på Craven Cottage i Premier League. Fabian Hürzeler har inget svar: ”Om jag visste varför skulle jag ändra på det direkt!”",
+      "På forumet North Stand Chat kallas matchen ”den sista draken att döda” efter segern på Etihad. Bäst rustad är Diego Gómez, ”helt oersättlig” i pressen och enligt en supporter förvandlad just i bortamatchen mot Fulham förra säsongen.",
+      "I podden Seagulls Social fruktar man mest den egna självgodheten inför en nära bortamatch som alla tar för given."
      ],
      "citat": {
-      "sagt": "Om jag visste varför vi aldrig har vunnit där (i Premier League) skulle jag ändra på det direkt!",
-      "vem": "Fabian Hurzeler",
-      "podd": "Brighton & Hove Albion",
-      "typ": "lokal",
-      "datum": "2026-12-23"
+      "sagt": "Vår första spelare för 150 miljoner pund. Bara inte i januari, tack.",
+      "vem": "Simster",
+      "podd": "North Stand Chat",
+      "typ": "forum",
+      "datum": "2026-12-21"
      },
      "namn": [
-      "Diego Gómez",
-      "Yankuba Minteh"
+      "Fabian Hürzeler",
+      "Diego Gómez"
      ],
-     "paSpel": "Chansen att bryta förbannelsen på Craven Cottage, med Tottenham väntande strax efter."
+     "paSpel": "Chansen att äntligen bryta förbannelsen på Craven Cottage."
     }
    ]
   },
