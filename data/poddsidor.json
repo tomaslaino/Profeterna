@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T09:45:43.580Z",
+ "uppdaterad": "2026-12-26T09:54:02.755Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2145,10 +2145,10 @@
     "Brentford"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:57:07.448Z",
-   "rubrik": "Ipswich saknar tränare men har äntligen fred på läktaren",
+   "skriven": "2026-12-26T09:54:02.755Z",
+   "rubrik": "Ipswich andas ut efter sparkningen och väntar på tränaren",
    "ingress": null,
-   "summering": "Ipswich leds av en tillfällig tränare, supportrarna är arga på Ashton och läktaren andas ut. Brentford fruktar mest sina egna röda kort och en reservmålvakt som supportrarna inte litar på.",
+   "summering": "Hos Ipswich är lättnaden över O'Neils sorti större än tron på laget, och ilskan riktas mot Ashton. Brentford oroar sig mest för sig själva: reservmålvakten och benägenheten att bli en man kort.",
    "delar": [
     {
      "lag": "Ipswich Town",
@@ -2158,6 +2158,13 @@
        "avsnitt": "🔍 IPSWICH TOWN V BRENTFORD MATCH PREVIEW | PREMIER LEAGUE | The Prematch Show",
        "datum": "2026-12-24",
        "adress": "https://shows.acast.com/bluemondaypodcast/episodes/ipswich-town-v-brentford-match-preview-premier-league-the-p",
+       "typ": "podd"
+      },
+      {
+       "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
+       "avsnitt": "679: Kings of Anglia: Our deep dive as Anthony Barry prepares to take over at Ipswich",
+       "datum": "2026-12-23",
+       "adress": "https://audioboom.com/posts/8997879",
        "typ": "podd"
       },
       {
@@ -2318,24 +2325,25 @@
       }
      ],
      "text": [
-      "Inför annandagen på Portman Road är lättnaden större än oron. På NOT606 kallar man det ett klart plus att det ”inte blir giftigt på lördag, även om vi förlorar”, nu när Gary O'Neil är sparkad.",
-      "I stället riktas ilskan uppåt. På TWTD kallas det oförlåtligt att ordföranden Mark Ashton lät tränarstaben gå och fick alla att tro att Anthony Barry nästan var klar, innan förhandlingarna bröts. Förstalagstränaren Sone Aluko leder laget och lovar bara små justeringar.",
-      "I podden Kings of Anglia ser man att laget saknar något mer än en tränare, nämligen en identitet."
+      "På forumet NOT606 är lättnaden över att Gary O'Neil är borta större än oron inför Brentford: ”Säsongen börjar här.”",
+      "Ilskan riktas i stället mot klubbchefen Mark Ashton, som på TWTD anklagas för att ha låtit alla tro att Anthony Barry var så gott som klar. Nu är förhandlingarna avbrutna, och förstalagstränaren Sone Aluko leder laget med små justeringar i stället för drastiska förändringar.",
+      "I podden Kings of Anglia oroar man sig för Julio Enciso, lagets största kvalitet, vars kroppsspråk har blivit allt sämre. Hans no look-passningar i underläge 0–2 mot Brighton har inte glömts."
      ],
      "citat": {
-      "sagt": "Det finns ingen identitet. När man ser Ipswich vet man inte riktigt vad de är för ett lag.",
-      "vem": null,
-      "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
-      "typ": "podd",
-      "datum": "2026-12-21"
+      "sagt": "Ett klart plus är att det inte blir giftigt på lördag, även om vi förlorar. Säsongen börjar här.",
+      "vem": "AlexK",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-12-24"
      },
      "namn": [
       "Gary O'Neil",
       "Mark Ashton",
       "Anthony Barry",
-      "Sone Aluko"
+      "Sone Aluko",
+      "Julio Enciso"
      ],
-     "paSpel": "En nystart utan giftig läktare, och nästan ett frikort före Coventry."
+     "paSpel": "Nästan ett frikort: den riktigt stora matchen väntar hemma mot Coventry."
     },
     {
      "lag": "Brentford",
@@ -2345,6 +2353,13 @@
        "avsnitt": "Schade Off? Toon Trauma & Tractor Boys Test | Brentford v Ipswich Preview Podcast Part 2",
        "datum": "2026-12-25",
        "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/schade-off-toon-trauma-tractor-boys-test-brentford-v-ipswich",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "(VIDEO) Ben Bloom: Ipswich Are Going To War With A Toothpick | Ipswich v Brentford Preview Podcast Part 1",
+       "datum": "2026-12-23",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/ben-bloom-ipswich-are-going-to-war-with-a-toothpick-ipswich",
        "typ": "podd"
       },
       {
@@ -2491,16 +2506,16 @@
        ]
       },
       {
-       "amne": "klubb",
+       "amne": "match",
        "punkter": [
         {
-         "t": "Enligt ett tidningsrykte kan Brentford sälja Kevin Schade redan i januari. Han har stoppat förhandlingarna om ett nytt kontrakt, som har 18 månader kvar. Värdarna tror att ryktet håller.",
-         "s": "h",
+         "t": "Brentfordsupportrarna är nervösa utan Kelleher. Senast förstamålvakten var borta blev ersättarna usla eftersom kontakten mellan backlinjen och målvakten saknades. De fruktar att samma sak händer med Valdimarsson och att det blir Ipswichs chans.",
+         "s": "o",
          "podd": [
           "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-25"
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -2508,23 +2523,23 @@
       }
      ],
      "text": [
-      "I Beesotted-podden oroar man sig inte för Ipswich utan för de egna utvisningarna. Brentford har inte förlorat någon match där laget haft elva man på planen hela tiden, och värdarna ser det mer som naivitet än som dålig disciplin.",
-      "Med Caoimhín Kelleher avstängd står Hákon Valdimarsson i målet, och misstron mot honom är tydlig. En supporter tycker att han duger i cuperna men inte är någon riktig andramålvakt. Andra påpekar att han den här gången får förbereda sig och inte kastas in kall mitt i en match.",
-      "Värdarna tror också att det ligger något i ryktet om att Kevin Schade säljs i januari."
+      "”Om Ipswich ska få någon chans är det här”, säger man i podden Beesotted, där nervositeten inför Hákon Valdimarssons första ligastart för säsongen är tydlig. Senast förstemålvakten saknades föll samspelet mellan backlinjen och målvakten ihop.",
+      "Den andra oron är disciplinen. Laget har bara förlorat med en man mindre på planen, och värdarna ser naivitet snarare än fula tag.",
+      "Kevin Schade, som enligt ett tidningsrykte kan säljas i januari, har dessutom retat upp västra läktaren genom att krama Yoane Wissa. Podden tror att ryktet håller."
      ],
      "citat": {
-      "sagt": "Så fort vi hotar att uträtta något och folk börjar prata om oss brukar vi förlora.",
+      "sagt": "Jag tycker att Valdimarsson duger i ligacupen och mot lägre lag i FA-cupen, men tyvärr har vi inte den där andramålvakten.",
       "vem": null,
       "podd": "The Beesotted Brentford Pride of West London Podcast",
       "typ": "podd",
       "datum": "2026-12-19"
      },
      "namn": [
-      "Caoimhín Kelleher",
       "Hákon Valdimarsson",
-      "Kevin Schade"
+      "Kevin Schade",
+      "Yoane Wissa"
      ],
-     "paSpel": "Valdimarssons första ligastart för säsongen och chansen att tysta tvivlarna."
+     "paSpel": "Europajakten, med en reservmålvakt som läktaren inte riktigt litar på."
     }
    ]
   },
