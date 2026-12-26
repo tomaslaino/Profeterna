@@ -40,6 +40,12 @@ window.SamtalLive = (() => {
       }
       for (const id of op.klubba || []) if (!l.klar.includes(id)) l.klar.push(id);
       if (op.sparad) l.sparad = op.sparad;
+      // den egna raden (worker/kupongen.mjs, egna)
+      if ('egen' in op && L.vem) {
+        l.egna = { ...(l.egna || {}) };
+        if (op.egen) l.egna[L.vem] = { ...(l.egna[L.vem] || {}), [op.egen.match]: op.egen.tecken };
+        else delete l.egna[L.vem];
+      }
       // matchen på lappen, tills tjänsten har räknat upp sin valdV
       if ('vald' in op) Object.assign(l, { vald: op.vald, valdAv: L.vem, valdV: `n${op.n}` });
     }

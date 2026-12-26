@@ -1260,7 +1260,7 @@ canvas.rum-svag { opacity: 0.05; }
 .rum .rum-handen.en .row.gang { transition: none; }
 .rum .rum-handen.en > .row.vald {
   --tg: 62px;
-  --th: 72px;
+  --th: 58px;
   --tb: 26px;
   position: relative;
   display: grid;
@@ -1311,8 +1311,26 @@ canvas.rum-svag { opacity: 0.05; }
 .rum .rum-handen.en .row.vald .tips .vem.sm-k2 { font: 400 24px/25px "Reenie Beanie", Caveat, cursive; }
 .rum .rum-handen.en .row.vald .tips .ru { justify-self: center; box-sizing: border-box; width: 30px; height: 17px; border: 1.2px solid var(--pp-rule); border-radius: 2px; background: color-mix(in srgb, var(--pp-box) 45%, transparent); }
 .rum .rum-handen.en .row.vald .tips .ru:not(.pa) { opacity: 0.55; }
-.rum .rum-handen.en .row.vald .tips svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.rum .rum-handen.en .row.vald .tips path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.rum .rum-handen.en .row.vald .tips .ru { position: relative; }
+.rum .rum-handen.en .row.vald .tips .kryss { left: 0; top: 0; width: 100%; height: 100%; }
+.rum .rum-handen.en .row.vald .tips .kryss path { stroke: var(--ink); stroke-width: 2.6; opacity: 1; }
+/* din egen rad, underst: stor och kryssbar medan ni pratar (tickEgen) */
+.rum .rum-handen.en .row.vald .tips.medegen { grid-template-rows: 14px repeat(2, 25px) 41px; }
+.rum .rum-handen.en .row.vald .tips .vem.min { transform: rotate(-2deg) scale(1.2); }
+.rum .rum-handen.en .row.vald .tips .ru.min { width: 100%; height: 34px; margin: 0; padding: 0; border: 2px solid var(--pp-print); border-radius: 3px; background: color-mix(in srgb, var(--pp-box) 80%, transparent); opacity: 1; }
+.rum .rum-handen.en .row.vald .tips span.ru.min { opacity: 0.5; }
+.rum .rum-handen.en .row.vald .tips button.ru { cursor: pointer; transition: background-color 0.15s; }
+.rum .rum-handen.en .row.vald .tips button.ru:focus-visible { outline: 2px solid #2146a6; outline-offset: 2px; }
+.rum .rum-handen.en .row.vald .tips .ru.min .kryss path { stroke-width: 1.4; }
+/* de andras pennor (andrasPenna): i hens bläck, med namnet på */
+.rum-andras { position: absolute; left: 0; top: 0; z-index: 9; width: 0; height: 0; transform-origin: 0 0; pointer-events: none; }
+.rum-andras i { position: absolute; left: 20px; top: -8px; width: 122px; height: 16px; border-radius: 0 5px 5px 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, #fff) 0 24%, var(--ink) 24% 72%, color-mix(in srgb, var(--ink) 60%, #000) 72%); }
+.rum-andras i::before { content: ""; position: absolute; left: -20px; top: 0; width: 20px; height: 16px; clip-path: polygon(0 50%, 100% 0, 100% 100%); background: linear-gradient(90deg, #22262e 0 14%, #d6d6cf 14% 55%, #9c9c95 55%); }
+.rum-andras b { position: absolute; left: 38px; top: -11px; color: #fff; white-space: nowrap; }
+.rum-andras.sm-k0 b { font: 400 14px/22px "Cedarville Cursive", Caveat, cursive; }
+.rum-andras.sm-k1 b { font: 400 18px/22px "Mr Dafoe", Caveat, cursive; }
+.rum-andras.sm-k2 b { font: 400 21px/22px "Reenie Beanie", Caveat, cursive; }
+.rum-handen:not(.en) .rum-andras { display: none; }
 /* gängets rad under strecket: rutorna stora, under var sin spalt, med siffrorna under */
 .rum .rum-handen.en .row.vald .box { grid-row: 5; height: calc(var(--th) + var(--luft, 0px)); margin: 10px 0 var(--tb); border-width: 2px; border-radius: 3px; }
 .rum .rum-handen.en .row.vald .box:nth-last-child(3) { grid-column: 2; }
@@ -1347,6 +1365,8 @@ canvas.rum-svag { opacity: 0.05; }
 .rum:not(.smal) .rum-handen.en .row.vald .tips .vem.sm-k1 { font-size: 24px; line-height: 31px; }
 .rum:not(.smal) .rum-handen.en .row.vald .tips .vem.sm-k2 { font-size: 29px; line-height: 31px; }
 .rum:not(.smal) .rum-handen.en .row.vald .tips .ru { width: 46px; height: 23px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips.medegen { grid-template-rows: 18px repeat(2, 29px) 43px; }
+.rum:not(.smal) .rum-handen.en .row.vald .tips .ru.min { width: 100%; height: 35px; }
 .rum:not(.smal) .rum-handen.en .row.vald .box { margin-top: 11px; }
 .rum:not(.smal) .rum-handen.en .row.vald .box i { left: 10px; top: 6px; font-size: 18px; }
 .rum:not(.smal) .rum-handen.en > .row.vald + .kom { max-height: 51px; }

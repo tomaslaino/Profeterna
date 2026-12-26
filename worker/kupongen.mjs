@@ -15,6 +15,9 @@
 //                                    att vänta på bygget
 //   → {n, vald: id | null}           matchen på lappen, samma hos alla (null =
 //                                    ingen); kan följa med ett tecken
+//   → {n, egen: {match, tecken}}     den som skickar har ändrat sig i en match ('' =
+//                                    inget): hens egen rad på gängets kupong. Kan
+//                                    följa med ett tecken. null = som inlämnat igen
 //   → {bas: {val, klar}}             kan följa med vad som helst: det sidan utgår
 //                                    från, och gäller bara när läget saknas (den
 //                                    första som kryssar utgår från förslaget)
@@ -24,6 +27,8 @@
 // lage = {id, val: {matchens id: tecken}, klar: [matchens id], v, av, t, sparad,
 //         vald, valdAv, valdV}: vald = matchen på lappen, valdAv = vem som tog fram
 //         den, valdV = räknas upp varje gång någon tar fram en match.
+//         egna: {DL: {matchens id: tecken}} = det var och en har ändrat sig till under
+//         samtalet. De inlämnade tipsen (worker/samtal.mjs) rörs aldrig.
 // Samma trovärdighet som tipsen i worker/samtal.mjs: vem man är väljer man själv,
 // och sidan kopplar upp sig först när den får se de andras tips, så att ingen ser
 // kryssen av misstag innan hen har lämnat in.
@@ -104,6 +109,19 @@ export function andra(lage, op, vem = null) {
     else delete l.val[op.match];
   }
   for (const id of matcher(op.klubba)) if (!l.klar.includes(id)) l.klar.push(id);
+  // Den egna raden: bara den som skickar ändrar sin.
+  let egna = (lage && lage.egna) || {};
+  if ('egen' in op && GANG.has(vem)) {
+    const e = op.egen;
+    if (e === null) {
+      egna = { ...egna };
+      delete egna[vem];
+    } else if (e && typeof e === 'object' && typeof e.match === 'string' && MATCH_ID.test(e.match)) {
+      const mina = { ...(egna[vem] || {}), [e.match]: normSign(e.tecken) || '' };
+      if (Object.keys(mina).length <= MATCHES_MAX) egna = { ...egna, [vem]: mina };
+    }
+  }
+  if (Object.keys(egna).length) l.egna = egna;
   const sparad = giltigSparad(op.sparad);
   if (sparad) l.sparad = sparad;
   return l;

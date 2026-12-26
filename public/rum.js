@@ -2535,15 +2535,28 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }).join('') + '</span>';
   }
   // Bladet (en match i taget): var och ens rad över gängets – namnet i sin handstil och tre små rutor
-  // med kryssen i sitt bläck, under siffrorna 1 X 2. Alla i gänget står alltid med, på samma plats.
+  // med kryssen i sitt bläck, under siffrorna 1 X 2. Alla i gänget står alltid med, på samma plats: som de
+  // sitter vid bordet (och på skyltarna, från vänster), med din egen rad underst, närmast gängets. Den är
+  // stor och går att kryssa i medan ni pratar (v.g.mina, tickEgen); har matchen startat står den stilla.
+  const VID_BORDET = ['DT', 'DJ', 'DL'];
   function tipsHtml(v, id) {
     const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
     const who = (v.who && v.who[id]) || [];
-    return '<span class="tips" aria-hidden="true"><span></span>' + SIGNS.map((s) => `<b>${s}</b>`).join('') + gang.map((g, i) =>
-      `<span class="vem sm-k${i}">${esc(Tippoang.kallas(g))}</span>` + SIGNS.map((s, j) => {
-        const pa = (who[j] || []).includes(g.id);
-        return `<span class="ru sm-k${i}${pa ? ' pa' : ''}">${pa ? `<svg viewBox="0 0 40 19" preserveAspectRatio="none">${strokes(`${id}${g.id}${s}`).map((p) => `<path d="${p.d}"/>`).join('')}</svg>` : ''}</span>`;
-      }).join('')).join('') + '</span>';
+    const plats = (g) => (g.id === v.vem ? 99 : VID_BORDET.indexOf(g.id));
+    const egen = gang.some((g) => g.id === v.vem);
+    const gar = Boolean(v.g && v.g.mina.includes(id));
+    return `<span class="tips${egen ? ' medegen' : ''}"><span></span>${SIGNS.map((s) => `<b aria-hidden="true">${s}</b>`).join('')}` +
+      gang.map((g, i) => ({ g, i })).sort((a, b) => plats(a.g) - plats(b.g)).map(({ g, i }) => {
+        const min = g.id === v.vem;
+        return `<span class="vem sm-k${i}${min ? ' min' : ''}" aria-hidden="true">${esc(Tippoang.kallas(g))}</span>` + SIGNS.map((s, j) => {
+          const pa = (who[j] || []).includes(g.id);
+          const cls = `ru sm-k${i}${min ? ' min' : ''}${pa ? ' pa' : ''}`;
+          const kryss = pa ? crossSvg(`${id}${g.id}${s}`) : '';
+          return min && gar
+            ? `<button type="button" class="${cls}" data-rad="${esc(g.id)}" data-e="${s}" aria-pressed="${pa}" aria-label="${esc(`Ditt tips: ${s}`)}">${kryss}</button>`
+            : `<span class="${cls}" data-rad="${esc(g.id)}" data-e="${s}" aria-hidden="true">${kryss}</span>`;
+        }).join('');
+      }).join('') + '</span>';
   }
   // Den som förklarar en omtvistad match, i sitt bläck – raden blir inte
   // högre, så det är en: den som avviker, annars den vars tips gängets tecken
@@ -6041,6 +6054,13 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         k.holl = false;
         return;
       }
+      // din egen rad på bladet: du ändrar dig, hos alla
+      const eg = e.target.closest('button[data-e]');
+      if (eg) {
+        if (duNu()) tickEgen(eg);
+        else vemForst(k);
+        return;
+      }
       const b = e.target.closest('button.box, button[data-vem]');
       // (har du inte sagt vem du är går kupongen bara att titta på: vemForst)
       if (b && b.dataset.vem) {
@@ -6077,6 +6097,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       else tick(b);
     });
     wireNotes(k);
+    k.v = v;
     if (slag === 'gang') wireHold(k, v);
     k.rad.addEventListener('click', (e) => {
       // Spela hos Svenska Spel: länken öppnas, och kupongen lämnas över disken
@@ -6465,6 +6486,183 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     k.idle = setTimeout(() => (strid ? vidare(k, row) : vanta(k)), 1800);
   }
 
+  // Din egen rad på bladet: en ruta kryssas i eller ur, hos alla som har kupongen framme (Samtal.pult.mitt).
+  // Skylten, stämpeln och gängets förslag i matchen följer med. De inlämnade tipsen står kvar.
+  function tickEgen(b) {
+    const k = R.kup;
+    if (k.busy) return;
+    const row = b.closest('.row');
+    const id = row.dataset.id;
+    const g0 = Samtal.pult.gang();
+    if (!g0 || !g0.mina.includes(id)) {
+      k.msg.textContent = 'Matchen har startat.';
+      return;
+    }
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    b.classList.toggle('pa', on);
+    if (on) drawCross(b, `${id}${b.dataset.rad}${b.dataset.e}`);
+    else eraseCross(b);
+    Samtal.pult.mitt(id, SIGNS.filter((s) => row.querySelector(`button[data-e="${s}"]`).getAttribute('aria-pressed') === 'true').join(''));
+    setSigns(Samtal.pult.gang().val, true);
+    omtips(k);
+    gangState();
+    levande();
+    markera(k);
+  }
+
+  // Någon har ändrat sig: det som räknas ur allas tips på gängets kupong – hur överens vi är (stämpeln, strecken
+  // och raden), prickarna i rutorna och ringarna runt de omtvistade – står på plats som om den ritats om.
+  function omtips(k) {
+    const v = view(pult(), 'gang');
+    if (!v) return;
+    // (lapparna med vem som har tecknet, ordPa, läser samma)
+    if (k.v) Object.assign(k.v, v);
+    for (const row of k.el.querySelectorAll('.row')) {
+      const id = row.dataset.id;
+      const gr = v.g.grad[id];
+      const ord = row.querySelector('.grad');
+      if (gr && ord && ord.lastElementChild.textContent + row.dataset.grad !== gr.text + gr.n) {
+        row.dataset.grad = gr.n;
+        row.style.setProperty('--gn', gr.n);
+        ord.querySelector('b').textContent = gr.ord;
+        ord.querySelector('i').textContent = gr.text;
+        const nr = k.el.querySelector(`.remsa [data-fram="${CSS.escape(id)}"]`);
+        if (nr) nr.style.setProperty('--gn', gr.n);
+      }
+      row.querySelectorAll('.box').forEach((b, j) => {
+        const s = b.querySelector('.sits');
+        const html = seats(v, id, j);
+        if (s && s.outerHTML !== html) s.outerHTML = html;
+      });
+      const strid = v.g.strid.includes(id);
+      if (strid === row.classList.contains('strid')) continue;
+      row.classList.toggle('strid', strid);
+      const ring = row.querySelector('.pp-nr .rum-strid');
+      if (ring) ring.remove();
+      if (strid) row.querySelector('.pp-nr').insertAdjacentHTML('beforeend', nrRing(id, false));
+    }
+  }
+
+  // ---------- de andras pennor ----------
+  //
+  // När någon av de andra ändrar sig i matchen ni har framme kommer hens penna in över bladet, med namnet på, och
+  // drar krysset eller suddar det på hens rad. Den ligger kvar en stund vid rutan, så att man hinner se vem det
+  // var, och går sedan ut igen. En penna per person: ändrar hen sig igen går den dit från där den är.
+  // I telefonen står den brantare, så att namnet får plats på skärmen också vid tvåan.
+  const ANDRAS = { bred: -32, smal: -68, kvar: 1500 };
+  function andrasPenna(k, vem, byten) {
+    const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
+    const i = gang.findIndex((g) => g.id === vem);
+    const forst = byten[0].box;
+    k.andras = k.andras || {};
+    let p = k.andras[vem];
+    const o0 = spot(forst);
+    const lut = R.smal ? ANDRAS.smal : ANDRAS.bred;
+    const ute = { x: k.el.offsetWidth + 30, y: o0.y - 120, a: lut, l: 1 };
+    const ny = !p;
+    if (ny) {
+      const pen = document.createElement('span');
+      pen.className = `rum-andras sm-k${i}`;
+      pen.setAttribute('aria-hidden', 'true');
+      pen.innerHTML = `<span><i></i><b>${esc(Tippoang.kallas(gang[i]))}</b></span>`;
+      Object.assign(pen.style, penAt(ute));
+      k.el.append(pen);
+      p = k.andras[vem] = { pen, at: ute, el: k.el };
+      // (tonas inuti: penGo avbryter det som rör själva pennan)
+      pen.firstElementChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+    }
+    clearTimeout(p.ut);
+    const vag = [];
+    let t = 0;
+    const ga = (x, y, l, tid, e) => { vag.push({ x, y, a: lut, l, t: tid, e }); t += tid; };
+    for (const { box, pa, key } of byten) {
+      const o = spot(box);
+      const [w, h] = [box.offsetWidth, box.offsetHeight];
+      const [sx, sy] = [w / 40, h / 19];
+      const fran = vag.length ? vag[vag.length - 1] : p.at;
+      const res = Math.round(Math.min(420, Math.max(160, Math.hypot(o.x - fran.x, o.y - fran.y) * 1.1)));
+      if (pa) {
+        const [s1, s2] = strokes(key);
+        const at = (pt, l, tid, e) => ga(o.x + pt[0] * sx, o.y + pt[1] * sy, l, tid, e);
+        at(s1.a, 0.6, res, 'cubic-bezier(0.4, 0, 0.2, 1)');
+        at(s1.a, 0, 50, 'ease-in');
+        const forsta = t;
+        at(s1.b, 0, 130, 'cubic-bezier(0.3, 0, 0.6, 1)');
+        at(s1.b, 0.4, 45, 'ease-out');
+        at(s2.a, 0.4, 90, 'ease-in-out');
+        at(s2.a, 0, 40, 'ease-in');
+        const andra = t;
+        at(s2.b, 0, 130, 'cubic-bezier(0.3, 0, 0.6, 1)');
+        for (const x of box.querySelectorAll('.kryss')) x.remove();
+        box.insertAdjacentHTML('beforeend', crossSvg(key));
+        [...box.lastElementChild.querySelectorAll('path')].forEach((path, n) => path.animate([{ strokeDashoffset: 1.05 }, { strokeDashoffset: 0 }],
+          { duration: 130, delay: [forsta, andra][n], easing: 'cubic-bezier(0.3, 0, 0.6, 1)', fill: 'backwards' }));
+      } else {
+        // suddar: fram och tillbaka över krysset, som bleknar under tiden
+        ga(o.x + w * 0.25, o.y + h * 0.5, 0.6, res, 'cubic-bezier(0.4, 0, 0.2, 1)');
+        ga(o.x + w * 0.25, o.y + h * 0.5, 0, 50, 'ease-in');
+        const borjan = t;
+        for (const x of [0.78, 0.22, 0.75, 0.3, 0.7]) ga(o.x + w * x, o.y + h * (x > 0.5 ? 0.35 : 0.65), 0, 85, 'ease-in-out');
+        for (const x of box.querySelectorAll('.kryss:not(.ut)')) {
+          x.classList.add('ut');
+          x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 425, delay: borjan, easing: 'linear', fill: 'both' }).finished.then(() => x.remove(), () => x.remove());
+        }
+      }
+    }
+    const sist = vag[vag.length - 1];
+    ga(sist.x + 7, sist.y + 3, 0.35, 160, 'ease-out');
+    penGo(vag, p);
+    p.ut = setTimeout(() => {
+      if (R.kup !== k || k.closing || !p.pen.isConnected) return;
+      p.ut = null;
+      penGo([{ ...ute, t: 420, e: 'cubic-bezier(0.5, 0, 0.8, 0.4)' }], p);
+      const ton = p.pen.firstElementChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: 260, fill: 'forwards' });
+      ton.finished.then(() => {
+        // (hen ändrade sig igen på vägen ut: pennan är på väg tillbaka)
+        if (p.ut) {
+          ton.cancel();
+          return;
+        }
+        p.pen.remove();
+        if (k.andras[vem] === p) delete k.andras[vem];
+      }, () => {});
+    }, t + ANDRAS.kvar);
+  }
+  // Pennorna bort direkt: en annan match togs fram.
+  function pennorUt(k) {
+    for (const p of Object.values(k.andras || {})) {
+      clearTimeout(p.ut);
+      p.pen.remove();
+    }
+    k.andras = null;
+  }
+  // De andras rader på bladet efter att någon har ändrat sig (samtal.js, egna) – med pennan i matchen ni har framme.
+  function andrasRader(k, egna, tyst) {
+    const per = {};
+    for (const { vem, match, nu } of egna) {
+      const row = k.el.querySelector(`.row[data-id="${CSS.escape(match)}"]`);
+      if (!row) continue;
+      const byten = [];
+      for (const box of row.querySelectorAll(`.tips .ru[data-rad="${CSS.escape(vem)}"]`)) {
+        const pa = nu.includes(box.dataset.e);
+        if (pa === box.classList.contains('pa')) continue;
+        box.classList.toggle('pa', pa);
+        if (box.matches('button')) box.setAttribute('aria-pressed', String(pa));
+        byten.push({ box, pa, key: `${match}${vem}${box.dataset.e}` });
+      }
+      if (!byten.length) continue;
+      if (!tyst && !calm() && k.en && row.classList.contains('vald') && !byten[0].box.matches('.min')) (per[vem] = per[vem] || []).push(...byten);
+      else {
+        for (const { box, pa, key } of byten) {
+          for (const x of box.querySelectorAll('.kryss')) x.remove();
+          if (pa) box.insertAdjacentHTML('beforeend', crossSvg(key));
+        }
+      }
+    }
+    for (const [vem, byten] of Object.entries(per)) andrasPenna(k, vem, byten);
+  }
+
   // ---------- uppgörelsen med pennan ----------
   //
   // Första gången gängets kupong tas i handen på enheten under omgången läggs
@@ -6832,6 +7030,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const gang = (KP.data && KP.data.samtal && KP.data.samtal.gang) || [];
     const who = (g && id && g.who[id]) || [];
     const nr = id ? k.rd.ids.indexOf(id) + 1 : 0;
+    if (s.nr !== nr) pennorUt(k);
     let n = 0;
     for (const l of s.el.querySelectorAll('.lapp')) {
       const vem = l.dataset.vem;
@@ -6876,12 +7075,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (k && k.slag === 'gang' && !k.closing) gangLive(k, e.detail);
     else if (!k) gangPult();
   });
-  function gangLive(k, { av, vald }) {
+  function gangLive(k, { av, vald, egna, tyst }) {
     const g = Samtal.pult.gang();
     if (!g) return;
     const andrade = setSigns(g.val, true);
     // (någon tog fram en annan match, eller kryssade i en)
     markera(k);
+    // (någon har ändrat sig: hens rad, hens penna och det som räknas ur allas tips)
+    if (egna && egna.length) {
+      omtips(k);
+      andrasRader(k, egna, tyst);
+    }
     let klubbat = false;
     for (const row of k.el.querySelectorAll('.row')) {
       const id = row.dataset.id;

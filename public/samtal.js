@@ -48,6 +48,7 @@
     valdV: null, // den senaste matchen från tjänsten (omgång:valdV), så att den bara följs en gång
     rumVald: false, // du har sagt vem du är under besöket (bytVem): först då är du någon i tobaksaffären (me)
     iRum: false, // tobaksaffären frågar (Samtal.pult)
+    egna: null, // det var och en har ändrat sig till i uppgörelsen: {id: omgången, val: {DL: {matchens id: tecken}}} (tecknet)
   };
   const VEM = 'profeterna.samtal.vem';
   const TIPS = 'profeterna.samtal.tips';
@@ -298,6 +299,16 @@
 
   // ---------- underlaget ----------
 
+  // Någons tecken i en match i uppgörelsen: de inlämnade, eller det hen har ändrat sig till medan ni pratar
+  // (den egna raden på gängets kupong, pult.mitt). Bara uppgörelsen följer med: de inlämnade tipsen – kupongen i
+  // högen och det som räknas i Tipsligan – står kvar, och när matchen har startat gäller de här också.
+  function tecknet(s, v, x, m, now) {
+    const t = s.tips && s.tips[v];
+    if (!t) return '';
+    const e = SM.egna && SM.egna.id === s.id && SM.egna.val[v];
+    return (e && x.id in e && Date.parse(m ? m.kickoff : x.avspark) > now ? e[x.id] : t.tecken[x.id]) || '';
+  }
+
   // Per match: vem som tippat vad, hur många som har med varje tecken och
   // hur oeniga vi är (kind; hög på papperet).
   //   0 alla olika · 1 två mot en · 2 samma grund, olika säkerhet
@@ -309,7 +320,7 @@
       const m = matchById(x.id);
       const t = {};
       for (const g of s.gang) {
-        const sign = s.tips && s.tips[g.id] && s.tips[g.id].tecken[x.id];
+        const sign = tecknet(s, g.id, x, m, now);
         if (sign) t[g.id] = sign;
       }
       const who = Object.keys(t);
@@ -354,6 +365,9 @@
   function grad(s, r) {
     const ids = s.gang.map((g) => g.id).filter((id) => r.t[id]);
     if (ids.length < 2) return null;
+    // någon har suddat hela sin rad i uppgörelsen (mitt) och inte satt något nytt än
+    const tom = SM.egna && SM.egna.id === s.id && s.gang.find((g) => !r.t[g.id] && (SM.egna.val[g.id] || {})[r.x.id] === '');
+    if (tom) return { n: 3, ord: GRAD[3], text: `${Tippoang.kallas(tom)} har inte bestämt sig.` };
     const rad = Object.fromEntries(ids.map((v) => [v, SIGNS.filter((sg) => r.t[v].includes(sg)).join('')]));
     const alla = SIGNS.filter((sg, j) => r.cov[j].length === ids.length);
     const olika = new Set(Object.values(rad)).size;
@@ -541,17 +555,28 @@
     const forrK = klar(s, rows);
     kpStore(DECIDE, { id: s.id, val: lage.val, own: true });
     sparaKlubbat(s.id, lage.klar);
+    // Någon ändrade sig: hens rad på kupongen. Det som redan stod där när man kom in är inget nytt (tyst).
+    const tyst = !SM.egna || SM.egna.id !== s.id;
+    SM.egna = { id: s.id, val: Object.fromEntries(Object.entries(lage.egna || {}).map(([v, t]) => [v, { ...t }])) };
+    const egna = [];
+    analyse(s).forEach((r, i) => {
+      for (const g of s.gang) {
+        const [a, b] = [rows[i].t[g.id] || '', r.t[g.id] || ''];
+        if (a !== b) egna.push({ vem: g.id, match: r.x.id, forr: a, nu: b });
+      }
+    });
     const sparad = Boolean(lage.sparad && addPendingFrom(lage.sparad.coupon, lage.sparad.older));
     const nu = decisions(s, rows);
     const nuK = klar(s, rows);
     const andrat = rows.filter((r) => (forr[r.x.id] || '') !== (nu[r.x.id] || '')).map((r) => r.x.id);
     const klubbat = rows.filter((r) => forrK.has(r.x.id) !== nuK.has(r.x.id)).map((r) => r.x.id);
     const kupong = andrat.length || klubbat.length || sparad;
-    if (!kupong && !lappNy) return;
+    if (!kupong && !lappNy && !egna.length) return;
     const av = egen ? null : lage.av;
     if (kupong) SM.again = false;
-    // kupongen på pulten och i handen i tobaksaffären (rum.js); vald: någon tog fram en annan match
-    dispatchEvent(new CustomEvent('gangets-kupong', { detail: { andrat, av: av && pnum(av), vald: lappNy } }));
+    // kupongen på pulten och i handen i tobaksaffären (rum.js); vald: någon tog fram en annan match, egna: vilka som
+    // har ändrat sig i vad ({vem, match, forr, nu}), tyst: innan du kom
+    dispatchEvent(new CustomEvent('gangets-kupong', { detail: { andrat, av: av && pnum(av), vald: lappNy, egna, tyst } }));
   }
   // Gängets kupong har sparats härifrån (postCoupon i kupong.js, också från Ny
   // kupong, Ändra och Ladda upp system): kryssen blir kupongens, och knappen Sparad hos alla.
@@ -709,7 +734,17 @@
       kommentarer: Object.fromEntries(s.matcher.filter((x) => (notes[x.id] || '').trim()).map((x) => [x.id, notes[x.id].trim()])),
       nyckel: d.nyckel,
     });
-    if (out.ok) kpStore(TIPS, { ...d, inne: d.inne || new Date().toISOString(), nyckel: out.nyckel });
+    if (out.ok) {
+      kpStore(TIPS, { ...d, inne: d.inne || new Date().toISOString(), nyckel: out.nyckel });
+      // det du ändrade medan ni pratade gäller inte längre: nu är det de här tipsen
+      if (SM.egna && SM.egna.id === s.id && SM.egna.val[d.vem] && SM.data) {
+        const forr = analyse(SM.data);
+        delete SM.egna.val[d.vem];
+        const egna = analyse(SM.data).map((r, i) => ({ vem: d.vem, match: r.x.id, forr: forr[i].t[d.vem] || '', nu: r.t[d.vem] || '' })).filter((x) => x.forr !== x.nu);
+        dela(SM.data, { egen: null });
+        if (egna.length) dispatchEvent(new CustomEvent('gangets-kupong', { detail: { andrat: [], av: null, vald: false, egna, tyst: true } }));
+      }
+    }
     return out;
   }
 
@@ -998,7 +1033,8 @@
     // samma hos alla – den någon tog fram senast (valj, eller kryssade i,
     // besluta), annars den första som går att fylla i och inte är klubbad (null: ingen
     // sådan) –, valdAv: vem som tog fram den (null = du, eller ingen), grad: {matchens id:
-    // hur överens vi är, {n: 0–4, ord, text} (grad)}}.
+    // hur överens vi är, {n: 0–4, ord, text} (grad)}, mina: de matcher där du kan
+    // ändra din egen rad (mitt)}.
     gang() {
       const s = SM.data;
       if (!s || dolt(s) || !(s.tips && Object.keys(s.tips).length >= (s.visas ? 1 : 2))) return null;
@@ -1029,6 +1065,7 @@
         val: { ...val },
         who: Object.fromEntries(rows.map((r) => [r.x.id, r.cov])),
         grad: Object.fromEntries(rows.map((r) => [r.x.id, grad(s, r)])),
+        mina: me() && s.tips[me()] ? rows.filter((r) => r.open && Date.parse(r.m ? r.m.kickoff : r.x.avspark) > Date.now()).map((r) => r.x.id) : [],
         notes: Object.fromEntries(rows.map((r) => [r.x.id, Object.fromEntries(r.notes.map((o) => [o.k, o.text]))])),
         efter: Object.fromEntries(rows.map((r) => [r.x.id, Object.fromEntries(afterOf(s, r.x.id, null).map((o) => [o.k, o.text]))])),
         open,
@@ -1054,6 +1091,34 @@
       SM.vald = id;
       SM.valdAv = null;
       dela(s, { match: id, tecken, vald: id });
+    },
+    // Du ändrar dig medan ni pratar: din egen rad på gängets kupong, hos alla (tecknet). Gängets förslag i matchen
+    // följer med tills den är klubbad: ett tecken som nu fler än hälften har med kryssas i, och ett som inte
+    // längre har det kryssas ur – men det sista tecknet står kvar.
+    mitt(id, tecken = '') {
+      const s = SM.data;
+      const v = me();
+      if (!s || !v || !s.tips || !s.tips[v]) return;
+      const antal = s.gang.filter((g) => s.tips[g.id]).length;
+      const flest = (rows) => {
+        const r = rows.find((x) => x.x.id === id);
+        return r ? SIGNS.filter((sg, i) => r.cov[i].length * 2 > antal) : [];
+      };
+      const rows = analyse(s);
+      const val = { ...decisions(s, rows) };
+      const forr = flest(rows);
+      if (!SM.egna || SM.egna.id !== s.id) SM.egna = { id: s.id, val: {} };
+      SM.egna.val[v] = { ...(SM.egna.val[v] || {}), [id]: tecken };
+      const nu = flest(analyse(s));
+      const har = val[id] || '';
+      const blir = SIGNS.filter((sg) => (har.includes(sg) ? !forr.includes(sg) || nu.includes(sg) : nu.includes(sg) && !forr.includes(sg))).join('');
+      const r = rows.find((x) => x.x.id === id);
+      const foljer = Boolean(r && r.open && blir && blir !== har && !klar(s, rows).has(id));
+      if (foljer) val[id] = blir;
+      kpStore(DECIDE, { id: s.id, val, own: true });
+      SM.vald = id;
+      SM.valdAv = null;
+      dela(s, { egen: { match: id, tecken }, vald: id, ...(foljer ? { match: id, tecken: blir } : {}) });
     },
     // Matchen ni pratar om (gang().vald) tas fram hos alla: ett tryck på raden på
     // kupongen i handen i tobaksaffären, och nästa omtvistade när en har klubbats.
