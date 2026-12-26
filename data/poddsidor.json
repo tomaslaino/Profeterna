@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T10:14:37.958Z",
+ "uppdaterad": "2026-12-26T10:41:59.153Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3673,10 +3673,10 @@
     "West Bromwich Albion"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:59:30.731Z",
-   "rubrik": "Lincoln siktar på kaptenen som inte vill vara högerback",
+   "skriven": "2026-12-26T10:30:26.738Z",
+   "rubrik": "Lincoln siktar på kaptenen som inte vill spela högerback",
    "ingress": null,
-   "summering": "Lincoln hoppas att Adam Reach kan pröva en motvillig högerback och att slutminuterna äntligen håller. West Brom vilar på ett försvar som sällan släpper in mer än ett mål och en mognare Molumby.",
+   "summering": "Lincoln har hittat tillbaka till sitt eget spel men tappar poäng i slutminuterna. West Brom står stadigt bakåt, men har en lagkapten på fel kant och en avslutning som inte räcker till.",
    "delar": [
     {
      "lag": "Lincoln City",
@@ -3844,9 +3844,9 @@
       }
      ],
      "text": [
-      "I The Stacey West Podcast har man redan hittat måltavlan: George Campbell, mittbacken som får fylla ut till höger i West Broms backlinje. Värdarna hoppas att Alan Sheehan ställer upp med tre mittbackar och släpper Adam Reach på honom längs vänsterkanten.",
-      "Recco Hackett-Fairchild är i en målform som få trodde på. Så sent som i halvtid mot Cardiff var en av värdarna beredd att själv skjutsa honom till en ny klubb i januari.",
-      "Oron sitter i slutminuterna. WeAreTheImps räknar till ”fem poäng bortkastade” mot Wrexham, Norwich och Derby, ofta efter egna misstag på egen planhalva."
+      "I The Stacey West Podcast har man redan hittat luckan: West Broms högerback är egentligen mittbacken George Campbell, och Adam Reach borde få gå på honom längs vänsterkanten. Det passar ett lag som enligt supportrarna har hittat hem igen under Alan Sheehan och åter spelar ”på det sätt som spelarna känner och älskar”.",
+      "Oron gäller slutminuterna. Mot Wrexham, Norwich och Derby har poäng runnit i väg efter egna misstag på egen planhalva, och sajten WeAreTheImps räknar till fem bortkastade.",
+      "Värden Charlie fruktar dessutom att West Broms tålmodiga passningsspel är just det som kan bryta ner det låga försvarsblocket."
      ],
      "citat": {
       "sagt": "Om det finns något lag som klarar att göra det på bortaplan på Sincil Bank, så är West Brom ett av dem.",
@@ -3857,15 +3857,22 @@
      },
      "namn": [
       "George Campbell",
-      "Alan Sheehan",
       "Adam Reach",
-      "Recco Hackett-Fairchild"
+      "Alan Sheehan",
+      "Charlie"
      ],
-     "paSpel": "En ny tränares fjärde match, och supportrarna tar gärna en poäng."
+     "paSpel": "Sheehans fjärde match, och på forumet skulle man gärna ta en poäng."
     },
     {
      "lag": "West Bromwich Albion",
      "kallor": [
+      {
+       "podd": "Albion Analysis",
+       "avsnitt": "Albion Analysis Special: January Transfer Targets",
+       "datum": "2026-12-23",
+       "adress": "https://albionanalysis.substack.com/",
+       "typ": "podd"
+      },
       {
        "podd": "Baggies Broadcast",
        "avsnitt": "An early Christmas present from West Brom - Baggies Broadcast (S10 E15)",
@@ -3960,45 +3967,35 @@
          "typ": "podd"
         },
         {
-         "t": "Sedan Ousmane Diakite skadades har bara Jayson Molumby och Rabby Nzingoula burit det centrala mittfältet. Det finns ingen som kan avlösa dem, och när Callum Styles har fått gå in där vill ingen se det.",
+         "t": "Albion skapar många chanser men tar inte vara på dem. Avslutningen är lagets stora brist, och därför vill Chris Hall främst förstärka anfallet.",
          "s": "o",
          "podd": [
-          "Baggies Broadcast"
+          "Albion Analysis"
          ],
          "datum": [
-          "2026-12-22"
+          "2026-12-23"
          ],
          "typ": "podd"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
+        },
         {
-         "t": "Före Sheffield United hade nästan alla Albionfans tagit en poäng, med tanke på hur uttunnad truppen var. Den storstilade segern fick dem att inse att de inte borde förvånas av det här laget längre.",
-         "s": "h",
-         "podd": [
-          "Baggies Broadcast"
-         ],
-         "datum": [
-          "2026-12-22"
-         ],
-         "typ": "podd"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Supportrarna ser de två kommande matcherna mot lag längst ner som riktiga bananskal. Där måste laget hålla samma koncentration och fokus som mot Sheffield United, och det är där det verkliga provet kommer.",
+         "t": "Jayson Molumby bör sluta ta frisparksskotten när Isaac Price är skadad. Han har inte varit i närheten av att göra mål, och Michael Johnston borde ha fått ta den senaste.",
          "s": "o",
          "podd": [
-          "Baggies Broadcast"
+          "Albion Analysis"
          ],
          "datum": [
-          "2026-12-22"
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Laget har blivit betydligt farligare framåt och har nu hot över hela planen, även om det fortfarande borde bli fler mål.",
+         "s": "o",
+         "podd": [
+          "Albion Analysis"
+         ],
+         "datum": [
+          "2026-12-23"
          ],
          "typ": "podd"
         }
@@ -4006,24 +4003,23 @@
       }
      ],
      "text": [
-      "Lagkaptenen George Campbell klarar högerbacksrollen men vill helst därifrån. Enligt Albion Analysis hoppas han att klubben värvar en högerback i januari. I Baggies Broadcast pekar man på ytan bakom honom när han kliver upp i pressen, något Sheffield United aldrig kom på.",
-      "Försvaret har också en räddare: Max O'Leary har släppt in sex mål färre än chanserna mot honom borde ha gett.",
-      "Jayson Molumby, som förr samlade på kort, drar numera själv bort lagkamrater från bråken, ett tecken på hur han har mognat under James Morrison."
+      "George Campbell fungerar som högerback för att James Morrison har byggt om rollen efter honom, men lagkaptenen vill helst tillbaka in i mittförsvaret och hoppas att klubben värvar en högerback i januari.",
+      "Det berättar en värd i Albion Analysis som träffade honom. I Baggies Broadcast ser man samma kant som en risk: en motståndare som skickar löpare in i ytan bakom honom kan skada laget.",
+      "Jayson Molumby spelar sitt livs fotboll och är alltid spelbar, men ingen har bränt fler chanser än han."
      ],
      "citat": {
-      "sagt": "Han säger: var George Campbell, men George Campbell som högerback.",
+      "sagt": "Vi skapar massor av chanser. Vi tar bara inte vara på dem. Ellis Sims skulle skicka in dem i nätet.",
       "vem": "Chris Hall",
       "podd": "Albion Analysis",
       "typ": "podd",
-      "datum": "2026-12-20"
+      "datum": "2026-12-23"
      },
      "namn": [
       "George Campbell",
-      "Max O'Leary",
-      "Jayson Molumby",
-      "James Morrison"
+      "James Morrison",
+      "Jayson Molumby"
      ],
-     "paSpel": "Ett bananskal mot ett bottenlag, och provet på om fokuset från Sheffield United håller."
+     "paSpel": "Det första av två bananskal mot bottenlag, och ett prov på fokus."
     }
    ]
   },
