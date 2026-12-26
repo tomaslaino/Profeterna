@@ -63,7 +63,7 @@
   };
   // Vem du är: den enheten minns – utom i tobaksaffären (allt i Samtal.pult), där ingen är vald när sidan
   // öppnas. Där är du ingen förrän du har klickat på dig själv vid bordet (eller valt namnet på kupongen eller
-  // hos Hasse) under besöket, och tills dess går det bara att titta: ingen kupong att fylla i, inga dolda tips
+  // hos Hasse, eller tagit kupongen i handen: minns) under besöket, och tills dess går det bara att titta: ingen kupong att fylla i, inga dolda tips
   // och inget Hasse vet om dig. Minnet avgör ändå vem du kan bli (kanByta, bytTill): har du lämnat in här kan
   // du välja dig själv igen, men ingen annan.
   const me = () => (SM.iRum && !SM.rumVald ? null : minne());
@@ -872,6 +872,9 @@
     },
     // Vem du är här (me), också utan omgång: null tills du har valt dig.
     du: () => me(),
+    // Den enheten minns, också när ingen är vald här (null: ingen har valts på enheten): kupongen som tas i
+    // handen är hens (RumFolk.minns i rum-folk.js).
+    minns: () => minne(),
     // Du är ingen igen, som när tobaksaffären öppnades (ett klick där inget går att
     // klicka, rum.js). Enheten minns ändå hen, så att du kan välja dig igen.
     // → om du var någon.

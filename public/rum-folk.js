@@ -287,6 +287,17 @@ window.RumFolk = (() => {
     egen();
     return ms || 0;
   }
+  // Kupongen tas i handen utan att någon är vald (openCoupon i rum.js): du är den enheten minns, som
+  // efter ett klick på dig själv vid bordet, så att det går att kryssa direkt. → om du blev någon.
+  function minns() {
+    const v = !jag() && window.Samtal && Samtal.pult && Samtal.pult.minns ? Samtal.pult.minns() : null;
+    if (!v || !Samtal.pult.vem(v)) return false;
+    const f = fig();
+    if (f && f.vald) f.vald(v.toLowerCase(), F.o.now());
+    vemKoll();
+    egen();
+    return true;
+  }
   // Ett klick där inget går att klicka (glomDu i rum.js): du är ingen igen, som när
   // rummet öppnades (Samtal.pult.ingen). Din figur slutar följa markören och de
   // andra ser inte längre vad du pekar på (vemKoll). → om du var någon.
@@ -609,5 +620,5 @@ window.RumFolk = (() => {
     }, 250);
   }
 
-  return { mount, on, ute, fyll, ingen, natt: () => Boolean(F.natt), nattGrad: () => F.grad || 0, somn: () => Boolean(F.somn), senast: () => (F.senast !== undefined ? F.senast : senastAv(null)), ansikte: ansikteAv };
+  return { mount, on, ute, fyll, ingen, minns, natt: () => Boolean(F.natt), nattGrad: () => F.grad || 0, somn: () => Boolean(F.somn), senast: () => (F.senast !== undefined ? F.senast : senastAv(null)), ansikte: ansikteAv };
 })();

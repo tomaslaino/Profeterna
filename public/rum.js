@@ -5906,6 +5906,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       protokollet();
       return true;
     }
+    // (är ingen vald är kupongen på pulten den enheten minns: hen ska inte behöva klicka på sig själv först)
+    if (!from && window.RumFolk && RumFolk.minns && RumFolk.minns()) fill();
     const p = pult();
     if (!p || !R.el) return false;
     let slag = null;
@@ -6360,7 +6362,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // När rummet öppnas är ingen i gänget vald (Samtal.pult.du() i samtal.js): du kan gå omkring och titta, men inte
   // fylla i kupongen, och Hasse vet inte vem du är. Klickar du på någon vid bordet (rum-folk.js), väljer namnet
   // på kupongen eller säger det till Hasse är du hen, tills du klickar där inget går att klicka (glomDu) eller
-  // sidan laddas om.
+  // sidan laddas om. Tar du kupongen på pulten i handen är du den enheten minns (RumFolk.minns).
   const duNu = () => (window.Samtal && Samtal.pult && Samtal.pult.du ? Samtal.pult.du() : null);
   // Gick det att klicka där klicket hamnade? Det som går att klicka visar en hand (cursor: pointer) eller är en
   // knapp, en länk eller ett fält, och namnet, foten och Hasse Backe sköter sina klick själva. (Bara när inget
