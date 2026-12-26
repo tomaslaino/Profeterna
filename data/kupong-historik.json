@@ -117,7 +117,12 @@
         { "match": "Stoke City – Wrexham", "tecken": "1", "resultat": "1–2", "modell": [40, 29, 31], "id": "401879680" },
         { "match": "Preston North End – Derby County", "tecken": "1X2", "resultat": "1–1", "modell": [37, 28, 35], "id": "401880070" },
         { "match": "West Ham United – Norwich City", "tecken": "1X2", "resultat": "1–1", "modell": [58, 21, 21], "id": "401879679" }
-      ]
+      ],
+      "ai": {
+        "text": "Kupongen gav 9 av 13 rätt mot väntade 9,5, medan modellens tips hade 4 av 13 rätt. Den viktigaste träffen var Brighton borta mot Fulham, där modellen gav odds 2,08, och garderingen 12 i Everton – Sunderland täckte bortasegern trots att modellen tippade 1. Det som drog ner resultatet var Stoke City på odds 2,50, Ipswich – Brentford på 1,72 och garderingen 1X för Cardiff på 1,52, som alla föll.",
+        "modell": "claude-opus-5-5",
+        "skriven": "2026-12-26T22:02:56.611Z"
+      }
     }
   ]
 }
