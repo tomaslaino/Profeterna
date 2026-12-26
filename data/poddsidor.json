@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4985
  },
- "uppdaterad": "2026-12-26T09:54:02.755Z",
+ "uppdaterad": "2026-12-26T10:14:37.958Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2552,10 +2552,10 @@
     "Birmingham City"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:57:44.067Z",
-   "rubrik": "Stansfields senaste bortamål kom på Ewood Park",
+   "skriven": "2026-12-26T10:05:40.360Z",
+   "rubrik": "Blackburn har bara räknat med poäng i en julmatch",
    "ingress": null,
-   "summering": "Blackburn bygger på kämpaglöden från Southampton och på Cantwells fötter. Birmingham hoppas att Stansfield hittar målet igen, men bakom honom står ett försvar som inte har hållit ihop sedan landslagsuppehållet.",
+   "summering": "Blackburn har pekat ut annandagen som julens poängmatch och längtar efter Morsy, medan Birminghams supportrar saknar tempot från hösten och grälar om Chris Davies framtid.",
    "delar": [
     {
      "lag": "Blackburn Rovers",
@@ -2709,22 +2709,22 @@
       }
      ],
      "text": [
-      "I The Blackburn End Podcast har värdarna hört Birminghamsupportrar själva säga att det är ”ett bra tillfälle för oss att möta dem”, och annandagen ses som julens enda match där poäng är ett krav.",
-      "Hoppet bygger på förlusten mot Southampton, som värdarna räknar till lagets bästa insatser på länge. Ett hoplappat lag visade beslutsamhet och sammanhållning, även om kvaliteten saknades. Todd Cantwell styrde spelet med en teknik som ingen annan på planen kom i närheten av.",
-      "Om Sam Morsy är man oense på forumen: en del vill ha in honom i elvan direkt, andra ser honom bara som en bra breddspelare."
+      "På forumet BRFCS ser man inga poäng i ligamatcherna efter annandagen, så Birmingham måste besegras. I podden The Blackburn End är Wrexham och Derby borta förluster som ingen skulle bli chockad av.",
+      "Supportrarna har räknat: med Sam Morsy på planen vinner laget 43 procent av matcherna, utan honom 16. Alla är inte övertygade, och flera ser honom som en breddspelare.",
+      "Bakåt håller podden med en lyssnare om att Sean McLoughlin inte klarar inlägg i straffområdet, sedan Southampton flera gånger nickat in bollen på samma sätt."
      ],
      "citat": {
-      "sagt": "Vi vinner 43 procent av matcherna när Morsy spelar. Vi vinner 16 procent när Morsy inte spelar.",
-      "vem": "onlyonejackwalker",
-      "podd": "BRFCS",
-      "typ": "forum",
-      "datum": "2026-12-25"
+      "sagt": "Jag tror att han har rätt om McLoughlin. Jag tror att han spelar för att han är skadefri och vänsterfotad.",
+      "vem": null,
+      "podd": "The Blackburn End Podcast",
+      "typ": "podd",
+      "datum": "2026-12-23"
      },
      "namn": [
-      "Todd Cantwell",
-      "Sam Morsy"
+      "Sam Morsy",
+      "Sean McLoughlin"
      ],
-     "paSpel": "Julens måste: supportrarna ser inga poäng i bortamatcherna efteråt."
+     "paSpel": "Julens enda match där supportrarna räknar med poäng, innan Wrexham och Derby borta."
     },
     {
      "lag": "Birmingham City",
@@ -2734,6 +2734,13 @@
        "avsnitt": "Blackburn Rovers v The Blues The Away End",
        "datum": "2026-12-23",
        "adress": "https://shows.acast.com/tiltontak/episodes/blackburn-rovers-v-the-blues-the-away-end",
+       "typ": "podd"
+      },
+      {
+       "podd": "Tilton Talk Birmingham City podcast",
+       "avsnitt": "Episode 16 Season 16-The Tilton Talk Show XMAS EDITION",
+       "datum": "2026-12-22",
+       "adress": "https://shows.acast.com/tiltontak/episodes/episode-16-season-16-the-tilton-talk-show-xmas-edition",
        "typ": "podd"
       },
       {
@@ -2760,8 +2767,35 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Kaptenen Christoph Klarer har enligt värdarna varit ur form i tre–fyra matcher och borde petas för sin egen skull. De vill se Dael Fry, som höll nollan mot Burnley, i mittförsvaret under julperioden.",
+         "s": "o",
+         "podd": [
+          "Tilton Talk Birmingham City podcast"
+         ],
+         "datum": [
+          "2026-12-22"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna menar att laget sedan landslagsuppehållet har gått tillbaka till långsamt, försiktigt passningsspel utan tempo. De vill tillbaka till det snabba och fria spelet som tog laget till tabelltoppen för två månader sedan.",
+         "s": "o",
+         "podd": [
+          "Tilton Talk Birmingham City podcast"
+         ],
+         "datum": [
+          "2026-12-22"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Före förra landslagsuppehållet låg Birmingham i topp med ett försvar som verkade ogenomträngligt. Efter uppehållet har försvaret fallit ihop, och även kaptenen Christoph Klarer gör nu misstag som värden tror kan bero på trötthet.",
          "s": "o",
@@ -2832,49 +2866,29 @@
           "2026-12-23"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Blackburnsupportern beskriver reservmålvakten Aynsley Pears som ojämn. Han kan göra riktigt fina räddningar men också tappa ganska enkla inlägg. Förstemålvakten Balazs Toth är borta till februari.",
-         "s": "o",
-         "podd": [
-          "Tilton Talk Birmingham City podcast"
-         ],
-         "datum": [
-          "2026-12-23"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Blackburn har haft många skador men väntas enligt uppgift få tillbaka mittbacken Hayden Carter, som de har saknat, och skyttekungen Andri Gudjohnsen till annandagen.",
-         "s": "h",
-         "podd": [
-          "Small Heath Alliance"
-         ],
-         "datum": [
-          "2026-12-24"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "Jay Stansfields senaste bortamål var en straff på Ewood Park förra säsongen, påminner man i Tilton Talk, och nu hoppas supportrarna att han bryter sviten i samma stad.",
-      "Oron finns längre bak i laget. Före landslagsuppehållet verkade försvaret ogenomträngligt, men sedan dess har det fallit isär, och även kaptenen Christoph Klarer gör nu misstag som värden tror beror på trötthet.",
-      "Från Blackburnhållet fick podden ett tips: en snabb högerytter brukar hitta ytor på hemmalagets vänstersida."
+      "I podden Tilton Talk begriper man inte varför laget sedan landslagsuppehållet har gått tillbaka till långsamt och försiktigt passningsspel, ”det här pilliga skräpet”, när det var tempot som tog det till toppen.",
+      "Om Chris Davies är värdarna oense. En tror inte att han är mannen som kan ta klubben framåt. Andra påminner om när Zola och Eustace fick gå i liknande lägen, och att det slutade illa båda gångerna.",
+      "Och en svit vill man se bruten just i Blackburn: Jay Stansfields straff på Ewood Park förra säsongen är hans senaste bortamål."
      ],
      "citat": {
-      "sagt": "Men för det första är det annandagen, och den brukar inte gå så bra för oss.",
-      "vem": null,
+      "sagt": "Det viskades om att Neumann gick bärsärk i omklädningsrummet efter Bolton-matchen. Och Neumann är inte kapten.",
+      "vem": "Craig Courtney",
       "podd": "Tilton Talk Birmingham City podcast",
       "typ": "podd",
-      "datum": "2026-12-23"
+      "datum": "2026-12-22"
      },
      "namn": [
-      "Jay Stansfield",
-      "Christoph Klarer"
+      "Chris Davies",
+      "Zola",
+      "Eustace",
+      "Jay Stansfield"
      ],
-     "paSpel": "Att bryta en usel annandagstradition och Stansfields långa väntan på ett bortamål."
+     "paSpel": "Första av tre julmatcher som enligt podden avgör om laget börjar halka ner."
     }
    ]
   },
@@ -2887,10 +2901,10 @@
     "Millwall"
    ],
    "avspark": "2026-12-26T15:00:00.000Z",
-   "skriven": "2026-12-26T07:58:19.659Z",
-   "rubrik": "Millwalls hela säsong hänger på en enda mittfältare",
+   "skriven": "2026-12-26T10:14:37.958Z",
+   "rubrik": "Hela Millwall hänger på mannen med ettårsbudet",
    "ingress": null,
-   "summering": "Cardiff bärs av en tro på laget som supportrarna inte känt på länge, men oroas av den tunna truppen. Millwall vilar på de Norres hälsa och en lagkapten som börjat bli långsam.",
+   "summering": "Cardiff bär på en sällsynt tro på laget men oroar sig för sommaren. Millwall vilar på de Norres hälsa och saknar någon som gör målen.",
    "delar": [
     {
      "lag": "Cardiff City",
@@ -3042,24 +3056,22 @@
       }
      ],
      "text": [
-      "David Turnbull har på kort tid gått från given försäljning i januari till en spelare som podden View From the Ninian vill förlänga med. Där ses han som lagets metronom, lugnare än Alex Robertson.",
-      "På forumet är tron på laget större än på länge, och många kallar Brian Barry-Murphy klubbens bästa tränare på flera år. Samtidigt fruktar de att hans envisa linje med en liten trupp kostar playoffplatsen, och att både han och Jack Moylan, mannen som bär laget, försvinner i sommar.",
-      "Själv medger tränaren att det i stort sett är samma spelare varje vecka."
+      "På Cardiffs forum minns ingen när man senast kände sig så här säker på laget. Mitt i glädjen fruktar man ändå att Brian Barry-Murphy och Jack Moylan försvinner i sommar, och att tränarens envishet med en liten trupp hinner kosta playoffplatsen. Andra skyller den tunna truppen på ledningen, som inte fick affärerna i hamn.",
+      "I podden View From the Ninian har David Turnbull på kort tid gått från given försäljning i januari till en spelare man vill ge nytt kontrakt. Värdarna kallar honom lagets metronom."
      ],
      "citat": {
-      "sagt": "För att vara rättvis: om samme man inte hade värvat Moylan skulle vi kanske ligga allra sist.",
+      "sagt": "Vi har ju tolvåringar på bänken. Vi skickar inte iväg Kpakio. Han har spelat ganska många matcher för oss i år.",
       "vem": null,
-      "podd": "Cardiff City Forum",
-      "typ": "forum",
-      "datum": "2026-12-22"
+      "podd": "View From the Ninian - A Cardiff City Podcast",
+      "typ": "podd",
+      "datum": "2026-12-21"
      },
      "namn": [
-      "David Turnbull",
-      "Alex Robertson",
       "Brian Barry-Murphy",
-      "Jack Moylan"
+      "Jack Moylan",
+      "David Turnbull"
      ],
-     "paSpel": "Playoffjakten, som supportrarna fruktar att den tunna truppen till slut kostar."
+     "paSpel": "Playoffdrömmen, som supportrarna fruktar att den tunna truppen ska kosta."
     },
     {
      "lag": "Millwall",
@@ -3069,6 +3081,13 @@
        "avsnitt": "ACHTUNG! MILLWALL 916 - A SOLO SHOW BY NICK",
        "datum": "2026-12-23",
        "adress": "https://podcasts.apple.com/gb/podcast/achtung-millwall-podcast/id1469782502?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "The 1885 Show - A Millwall Podcast",
+       "avsnitt": "HOW DID WE NOT WIN THAT?! 😱 | MILLWALL 1-1 CHARLTON | DERBY DAY FRUSTRATION | The Cool Down",
+       "datum": "2026-12-21",
+       "adress": "https://shows.acast.com/the-1885-show-a-millwall-podcast/episodes/how-did-we-not-win-that-millwall-1-1-charlton-derby-day-frus",
        "typ": "podd"
       },
       {
@@ -3164,23 +3183,23 @@
           "2026-12-23"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Nick Hart sätter sitt hopp till mittfältstrion Mathis Servais, Casper de Norre och Camiel Neghli. Tillsammans gav de ett snabbt passningsspel på en touch mot Watford, men sedan dess har de inte spelat ihop.",
-         "s": "o",
-         "podd": [
-          "Achtung! Millwall Podcast"
-         ],
-         "datum": [
-          "2026-12-23"
-         ],
-         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Jake Cooper bär kaptensbindeln men är ingen ledare, menar en av värdarna, och spelet har blivit sämre sedan han blev kapten. Den som samlar laget i underläge och organiserar vid fasta situationer är Casper de Norre.",
+         "s": "o",
+         "podd": [
+          "The 1885 Show - A Millwall Podcast"
+         ],
+         "datum": [
+          "2026-12-21"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Millwalls säsong hänger på Casper de Norre, menar supportrarna. Skadar han sig väntar sannolikt bottenstrid, håller han sig hel kan det räcka till mitten och kanske jakt på åttondeplatsen.",
          "s": "o",
@@ -3218,23 +3237,22 @@
       }
      ],
      "text": [
-      "I podden Achtung! Millwall Podcast hänger säsongen på Casper de Norre: skadar han sig väntar bottenstrid, håller han sig hel kan det räcka till mittenskiktet. Ändå undrar man på Millwall Online varför han bara erbjuds ett ettårskontrakt.",
-      "Lagkaptenen Jake Cooper kallas i podden Millwalls Beckenbauer, ”budgetvarianten snarare än lyxvarianten”, långsam och snabb med långbollen när han blir pressad.",
-      "Med Josh Coburn skadad igen fruktar supportrarna att den goda sviten vänder till en svacka. Arenan är nästan slutsåld, full av säsongskort köpta i hopp om Premier League."
+      "I Achtung! Millwall Podcast hänger hela säsongen på Casper de Norre: skadar han sig väntar sannolikt bottenstrid. I The 1885 Show är han den som samlar laget, medan kaptenen Jake Cooper inte anses vara någon ledare. Ändå går kontraktet ut i sommar, och på forumet undrar man varför han bara erbjuds ett år.",
+      "Framåt är frågan densamma som mot Charlton: ”var ska målet komma ifrån?” Mihailo Ivanovic har inte gjort mål i år, och om ryktet om 9 miljoner euro från Saint-Étienne stämmer vill supportrarna ta pengarna."
      ],
      "citat": {
-      "sagt": "Det är väldigt typiskt Millwall att låta tillfället rinna mellan fingrarna, som vi gör nu.",
-      "vem": "Nick Hart",
-      "podd": "Achtung! Millwall Podcast",
+      "sagt": "Att förlora honom vore en enorm självdestruktiv handling av klubben.",
+      "vem": null,
+      "podd": "The 1885 Show - A Millwall Podcast",
       "typ": "podd",
-      "datum": "2026-12-23"
+      "datum": "2026-12-21"
      },
      "namn": [
       "Casper de Norre",
       "Jake Cooper",
-      "Josh Coburn"
+      "Mihailo Ivanovic"
      ],
-     "paSpel": "Att inte glida ner i en svacka nu när Coburn är borta igen."
+     "paSpel": "Mycket: utan Coburn hotar en svacka, och bortalyftet ska börja här."
     }
    ]
   },
