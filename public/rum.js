@@ -5968,10 +5968,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       s.height = `${r1(h.box.height)}px`;
       return;
     }
-    // (i telefonen är kupongen smalare på bladet, sidor: orden har samma plats som under hela kupongen)
-    const kant = R.smal ? Math.min(h.box.left, innerWidth * 0.03) : h.box.left;
+    // (i telefonen är kupongen smalare på bladet, sidor: orden har samma plats som under hela kupongen. Medan man
+    // läser till sin egen kupong står de under tidningen eller datorn, som är smalare än den)
+    const { left, width } = (R.kup.tippa && R.kup.sidor && R.kup.sidor.vid && R.kup.sidor.ruta) || h.box;
+    const kant = R.smal ? Math.min(left, innerWidth * 0.03) : left;
     s.left = `${r1(kant)}px`;
-    s.width = `${r1(h.box.width + 2 * (h.box.left - kant))}px`;
+    s.width = `${r1(width + 2 * (left - kant))}px`;
     s.top = `${r1(h.box.top + h.box.height + 20)}px`;
     s.height = '';
     // på höjden i telefonen står meddelandet ovanför kupongen (rum.css)
@@ -6176,6 +6178,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         el.classList.add('en');
       }
     }
+    // din egen kupong: Helgarderat och datorn hjälper till, med rutorna i (sidor)
+    if (slag === 'fyll' && el.querySelector('button.box')) {
+      k.tippa = true;
+      sidor(k);
+    }
     mattHand(k);
     k.msg = k.rad.querySelector('.msg');
     // gängets kupong: guldordet och, när den är sparad, Spela hos Svenska Spel
@@ -6243,6 +6250,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // matchbladet sköter sig självt (rum-matchblad.js), och lagen i en rad lägger det på kupongen
       // (klickets väg, inte var målet sitter nu: Visa ändå ritar om sidan under klicket)
       if (e.composedPath().some((n) => n instanceof Element && n.matches('.rum-blad'))) return;
+      // (din egen kupong: matchen du rör vid är den tidningen och datorn slår upp)
+      const egen = k.tippa && duNu() && e.target.closest('.row');
+      if (egen) sidVald(k, egen.dataset.id);
       const t = e.target.closest('button[data-lagen]');
       if (t) {
         lagen(t.closest('.row').dataset.id);
@@ -6318,6 +6328,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (b.dataset.tillbaka == null) lagenUt(true);
       // (medan man läser lägger Lägg tillbaka undan tidningen eller datorn, och nästa gång kupongen)
       if (b.dataset.tillbaka != null) lasa(k, 0) || closeCoupon();
+      else if (b.dataset.nasta != null) sidNasta(k);
       else if (b.dataset.lamna != null) handIn();
       else if (b.dataset.spara != null) save();
       else if (b.dataset.angra != null) undo();
@@ -6344,9 +6355,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function handRow(p, v) {
     const fin = [];
     let go = '';
+    let las = '';
     if (v.slag === 'fyll') {
       if (p.bort) fin.push('<button type="button" class="fin" data-bort>Ta bort</button>');
       go = sparaHtml(p) + '<button type="button" class="guld" data-lamna>Lämna in</button>';
+      // (medan man läser i tidningen eller datorn: sidNasta)
+      las = '<span class="hoger las"><button type="button" class="guld" data-nasta>Nästa</button></span>';
     } else if (v.slag === 'din' && p.andra) {
       go = '<button type="button" class="bla" data-angra disabled>Ångra</button><button type="button" class="guld" data-lamna disabled>Lämna in ändringen</button>';
     } else if (v.ren) {
@@ -6359,7 +6373,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       go = gangHtml(v.g);
     }
     return `<span class="vanster"><button type="button" class="bla" data-tillbaka>Lägg tillbaka</button>${fin.join('')}</span>` +
-      `<p class="msg" role="status"></p><span class="hoger">${go}</span>`;
+      `<p class="msg" role="status"></p><span class="hoger">${go}</span>${las}`;
   }
   const sparaHtml = (p) => `<button type="button" class="bla${p.sparad ? ' sparad' : ''}" data-spara${p.sparad || p.tom ? ' disabled' : ''}>${p.sparad ? `${CHECK}Sparad` : 'Spara'}</button>`;
   // Gängets kupong: guldordet (Spara gängets kupong, Spara ändringen), och när
@@ -6666,6 +6680,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (f) f.outerHTML = Samtal.pult.fields(k.andra ? k.tecken : Samtal.pult.state().tecken);
     if (!k.el.querySelector('.row.tom')) k.el.classList.remove('need');
     k.msg.textContent = '';
+    // (rutorna i tidningen och datorn är samma rutor)
+    if (k.tippa) sidTips(k, on ? b.dataset.s : null);
   }
 
   // Uppgörelsen: en ruta kryssas i eller ur för gängets tecken, med
@@ -7116,11 +7132,19 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // tillbaka, Esc, bakåt och ett klick utanför går först till kupongen.
   // Båda följer matchen ni pratar om, också när någon annan tar fram nästa (markera). Vad man har framme är ens eget.
   // Datorn är den på disken: terminalen lånas ut (lana i rum-register.js) så länge kupongen är i handen.
+  //
+  // Din egen kupong (tippa, 2026-12-27: "hjälp via datorn eller Helgarderat") har samma två, men där är rutorna 1, X och 2 med i
+  // dem: på en tipskupong längst ner på tidningens sida och som tre knappar i datorn. Kryssen är kupongens egna (tick),
+  // så det spelar ingen roll var man sätter dem. Matchen är den man senast rörde vid på kupongen, och från början den
+  // första utan tecken (sidVald); den är överstruken med gult som på gängets kupong. Nästa går till raden under.
   //   kant: så mycket som syns av dem längst ut, luft: mellan dem och kupongen, vid: -1 tidningen, 0 kupongen, 1 datorn
-  const SIDA = { bred: { kant: 56, luft: 14 }, smal: { kant: 20, luft: 10 }, tid: 340 };
-  const sidMatt = () => (R.smal || R.lag ? SIDA.smal : SIDA.bred);
+  const SIDA = { bred: { kant: 56, luft: 14 }, smal: { kant: 20, luft: 10 }, hel: { kant: 14, luft: 6 } };
+  // (alla rader i telefonen: kanterna är smalare, så att kupongen blir så bred som möjligt)
+  const sidMatt = () => (R.smal && R.kup && R.kup.tippa ? SIDA.hel : R.smal || R.lag ? SIDA.smal : SIDA.bred);
+  // (syns de: på bladet, och på din egen kupong)
+  const sidPa = (k) => Boolean(k.en || k.tippa);
   // (på datorn har hela kupongen samma plats som bladet, så att inget flyttar sig emellan; i telefonen får den hela bredden)
-  const harSidor = () => Boolean(R.kup && R.kup.sidor && (R.kup.en || !(R.smal || R.lag)));
+  const harSidor = () => Boolean(R.kup && R.kup.sidor && (sidPa(R.kup) || !(R.smal || R.lag)));
   const sidKant = () => (harSidor() ? sidMatt().kant : 0);
   const sidLuft = () => (harSidor() ? sidMatt().luft : 0);
 
@@ -7135,6 +7159,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         const a = e.target.closest('a');
         if (a && (a.getAttribute('href') || '').startsWith('#')) e.preventDefault();
         if (e.target.closest('.rs-fram')) lasa(k, namn === 'tid' ? -1 : 1);
+        const t = e.target.closest('[data-tips]');
+        if (t) sidTippa(k, t.dataset.tips);
       });
       R.el.append(el);
       return el;
@@ -7144,12 +7170,87 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       dat: ny('dat', 'Datorn', '<div class="rs-in"><div class="rum-regn lan"></div></div>') };
     k.sidor.tid.hidden = k.sidor.dat.hidden = true;
     k.sidor.hjul = sidHjul(k);
+    if (k.tippa) {
+      // (i datorn läggs de i terminalen när den är lånad, sidMatch)
+      k.sidor.tips = ['tid', 'dat'].map((namn) => {
+        const t = document.createElement('div');
+        t.className = 'rs-tips';
+        t.setAttribute('role', 'group');
+        t.setAttribute('aria-label', 'Ditt tips');
+        t.innerHTML = SIGNS.map((x) => `<button type="button" data-tips="${x}" aria-pressed="false"><span><i>${x}</i></span><b></b></button>`).join('');
+        k.sidor[namn].classList.add('tippar');
+        return t;
+      });
+      k.sidor.tid.firstElementChild.after(k.sidor.tips[0]);
+      k.sidor.dat.querySelector('.rum-regn').classList.add('tippar');
+      const forst = k.el.querySelector('.row.tom button.box') || k.el.querySelector('button.box');
+      sidVald(k, forst.closest('.row').dataset.id);
+    }
     // (numret kan komma efter kupongen)
     hamtaTidning().then(() => {
       if (R.kup !== k || k.closing || !k.sidor) return;
+      const { id } = k.sidor;
       k.sidor.id = null;
-      markera(k, true);
+      if (k.tippa) sidVald(k, id);
+      else markera(k, true);
     });
+  }
+  // ---- din egen kupong: rutorna i tidningen och i datorn ----
+  const sidRad = (k) => k.sidor && k.sidor.id && k.el.querySelector(`.row[data-id="${CSS.escape(k.sidor.id)}"]`);
+  // Matchen tidningen och datorn visar. En match som har startat går inte att tippa och tas inte fram.
+  function sidVald(k, id) {
+    const rad = k.sidor && k.el.querySelector(`.row[data-id="${CSS.escape(String(id))}"]`);
+    if (!rad || !rad.querySelector('button.box')) return;
+    for (const r of k.el.querySelectorAll('.row')) r.classList.toggle('nu', r === rad);
+    sidMatch(k, rad.dataset.id);
+    const m = k.matcher.find((x) => String(x.id) === rad.dataset.id);
+    // (i datorn tavlans korta namn, som i raderna ovanför)
+    [short, (n) => BOARD[n] || short(n)].forEach((kort, i) => {
+      const namn = m ? [kort(m.home), 'Oavgjort', kort(m.away)] : ['', 'Oavgjort', ''];
+      [...k.sidor.tips[i].children].forEach((b, j) => { b.lastElementChild.textContent = namn[j]; });
+    });
+    sidTips(k);
+    const n = k.rad.querySelector('[data-nasta]');
+    if (n) n.textContent = sidEfter(k) ? 'Nästa' : 'Till kupongen';
+  }
+  // Rutorna visar det som står på kupongen; ny: tecknet som nyss kryssades i, vars streck dras.
+  function sidTips(k, ny = null) {
+    const rad = sidRad(k);
+    if (!rad) return;
+    for (const t of k.sidor.tips) {
+      for (const b of t.children) {
+        const x = b.dataset.tips;
+        const pa = rad.querySelector(`[data-s="${x}"]`).getAttribute('aria-pressed') === 'true';
+        b.setAttribute('aria-pressed', String(pa));
+        const kryss = b.querySelector('.kryss');
+        if (kryss) kryss.remove();
+        if (!pa || t !== k.sidor.tips[0]) continue;
+        b.firstElementChild.insertAdjacentHTML('beforeend', crossSvg(`${rad.dataset.id}${x}`));
+        if (x === ny && !calm()) {
+          b.querySelectorAll('.kryss path').forEach((p, i) => p.animate([{ strokeDashoffset: 1.05 }, { strokeDashoffset: 0 }], { duration: 120, delay: 170 * i, easing: 'cubic-bezier(0.3, 0, 0.6, 1)', fill: 'backwards' }));
+        }
+      }
+    }
+  }
+  function sidTippa(k, x) {
+    if (!duNu()) {
+      lasa(k, 0);
+      vemForst(k);
+      return;
+    }
+    const rad = sidRad(k);
+    const b = rad && rad.querySelector(`button.box[data-s="${x}"]`);
+    if (b) tick(b);
+  }
+  // Raden under som går att tippa; efter den sista är det kupongens tur, där den lämnas in.
+  function sidEfter(k) {
+    const rader = [...k.el.querySelectorAll('.row')].filter((r) => r.querySelector('button.box'));
+    return rader[rader.indexOf(sidRad(k)) + 1] || null;
+  }
+  function sidNasta(k) {
+    const r = sidEfter(k);
+    if (r) sidVald(k, r.dataset.id);
+    else lasa(k, 0);
   }
   // Matchen byts: tidningen och datorn slår upp den. Den man läser tonar över.
   function sidMatch(k, id) {
@@ -7162,7 +7263,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     s.tid.hidden = !html;
     s.tid.firstElementChild.scrollTop = 0;
     s.dat.hidden = !(R.reg && R.reg.lana);
-    if (!s.dat.hidden) R.reg.lana(s.dat.querySelector('.rum-regn'), id);
+    if (!s.dat.hidden) {
+      R.reg.lana(s.dat.querySelector('.rum-regn'), id);
+      const term = s.tips && s.dat.querySelector('.reg-term');
+      if (term && !term.contains(s.tips[1])) term.append(s.tips[1]);
+    }
     if (s.vid < 0 && !html) lasa(k, 0);
     stallSidor(k);
     const framme = s.vid < 0 ? s.tid : s.vid > 0 ? s.dat : null;
@@ -7174,11 +7279,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const s = k && k.sidor;
     if (!s) return;
     // (på hela kupongen är de utanför fönstret, och behåller storleken på vägen ut)
-    if (!k.en) {
+    if (!sidPa(k)) {
       sidLage(k);
       return;
     }
-    const { left, top, width, height } = h.box;
+    // (din egen kupong är bredare än hög på datorn: tidningen och datorn står mitt för den, lika breda som på bladet)
+    const { top, height } = h.box;
+    const width = k.tippa ? Math.min(h.box.width, height * 1.04) : h.box.width;
+    const left = h.box.left + (h.box.width - width) / 2;
+    s.ruta = { left, width };
     const ut = R.smal ? 8 : 0;
     const vanster = ut ? Math.min(left, ut) : left;
     const hoger = ut ? Math.max(left + width, innerWidth - ut) : left + width;
@@ -7188,6 +7297,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // hur långt det är ut till kanten, åt vänster och åt höger
     const kant = sidMatt().kant;
     s.steg = [left + width - kant, innerWidth - kant - left];
+    s.kup = [h.box.left + h.box.width - kant, innerWidth - kant - h.box.left];
     const matt = `${r1(width)}×${r1(height)}×${R.smal}`;
     if (s.matt !== matt || !s.passad) {
       s.matt = matt;
@@ -7213,7 +7323,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const s = k.sidor;
     if (!s.steg) return;
     const [v, hg] = s.steg;
-    const inne = s.inne && k.en && !k.closing;
+    const inne = s.inne && sidPa(k) && !k.closing;
     const x = (p) => ({ '-2': -v - hg, '-1': -v, 0: 0, 1: hg, 2: v + hg })[p];
     R.el.classList.toggle('sid-still', calm());
     const ut = sidMatt().kant + 30;
@@ -7222,11 +7332,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       el.classList.toggle('framme', inne && p === 0);
       el.classList.toggle('utom', !inne || Math.abs(p) > 1);
       el.firstElementChild.inert = !(inne && p === 0);
+      if (s.tips && el === s.tid) s.tips[0].inert = el.firstElementChild.inert;
     };
     satt(s.tid, -1 - s.vid, inne ? x(-1 - s.vid) : -v - ut);
     satt(s.dat, 1 - s.vid, inne ? x(1 - s.vid) : hg + ut);
     // (kupongen ligger i scenens mått)
-    const kx = inne ? x(-s.vid) + drag : 0;
+    const kx = inne ? (s.vid > 0 ? -s.kup[0] : s.vid < 0 ? s.kup[1] : 0) + drag : 0;
     k.el.style.translate = kx ? `${r1(kx / (R.k || 1))}px 0px` : '0px 0px';
     k.el.classList.toggle('undan', inne && s.vid !== 0);
   }
@@ -7241,12 +7352,19 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function lasa(k, vid) {
     const s = k && k.sidor;
     if (!s || !s.inne || k.closing || vid === s.vid || Math.abs(vid) > 1) return false;
-    if ((vid && !k.en) || (vid < 0 && s.tid.hidden) || (vid > 0 && s.dat.hidden)) return false;
+    if ((vid && !sidPa(k)) || (vid < 0 && s.tid.hidden) || (vid > 0 && s.dat.hidden)) return false;
     lagenUt(true);
     s.vid = vid;
     if (vid) lager('sida', () => lasa(k, 0));
     else lagerUt('sida');
     sidLage(k);
+    // (din egen kupong: orden byts, och ställer sig under det som är framme)
+    if (k.tippa && k.rad.classList.contains('laser') !== Boolean(vid)) {
+      k.rad.classList.toggle('laser', Boolean(vid));
+      k.msg.textContent = '';
+      placeRow(held());
+      if (!calm()) k.rad.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, easing: 'ease-out', fill: 'backwards' });
+    }
     if (!vid) k.el.focus({ preventScroll: true });
     return true;
   }
@@ -7265,6 +7383,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const s = k.sidor;
     if (!s) return;
     k.sidor = null;
+    if (s.tips) s.tips[1].remove();
     if (R.reg && R.reg.lana) R.reg.lana(null);
     R.el.removeEventListener('wheel', s.hjul, true);
     R.el.classList.remove('sid-drag', 'sid-still');
@@ -7273,7 +7392,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   const sidFri = () => {
     const k = R.kup;
-    return k && k.sidor && k.sidor.inne && k.en && !k.closing && !k.lapp ? k : null;
+    return k && k.sidor && k.sidor.inne && sidPa(k) && !k.closing && !k.lapp ? k : null;
   };
   // Två fingrar åt sidan på styrplattan: ett steg per svep.
   function sidHjul() {
@@ -7311,7 +7430,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (!at || !lasa(k, k.sidor.vid + at)) sidLage(k);
     };
     el.addEventListener('pointerdown', (e) => {
-      if (e.pointerType === 'mouse' || !e.isPrimary || !sidFri() || e.target.closest('.rum-hdr, #rum-hand')) return;
+      if (e.pointerType === 'mouse' || !e.isPrimary || !sidFri() || e.target.closest('.rum-hdr, #rum-hand, input')) return;
       Object.assign(D, { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, drar: false });
     }, true);
     el.addEventListener('pointermove', (e) => {

@@ -3698,12 +3698,13 @@ window.RumRegister = (() => {
       lanPlats();
       return true;
     }
-    // Så stor text som ryms: BRED tecken på bredden (i telefonen med dess luft), och matchakten på höjden.
+    // Så stor text som ryms: BRED tecken på bredden (i telefonen med dess luft), och matchakten på höjden (tippar: med
+    // rutorna 1, X och 2 under, din egen kupong).
     function lanPlats() {
       const v = A.lan && term.parentNode;
       if (!v || !v.clientWidth) return;
       const tel = v.classList.contains('tel');
-      const f = Math.min(v.clientWidth / ((BRED + 1.6) * TECKEN + 2 * (tel ? LUFT_TEL.sida : 1.2)), v.clientHeight / (tel ? 18.2 * LUFT_TEL.rad : 17.4 * 1.12 + 1.7));
+      const f = Math.min(v.clientWidth / ((BRED + 1.6) * TECKEN + 2 * (tel ? LUFT_TEL.sida : 1.2)), v.clientHeight / (tel ? 18.2 * LUFT_TEL.rad : (v.classList.contains('tippar') ? 18.6 : 17.4) * 1.12 + 1.7));
       term.style.setProperty('--f', `${f.toFixed(2)}px`);
       term.style.setProperty('--rest', '0px');
       if (matBredd()) visa(A.vy, false);

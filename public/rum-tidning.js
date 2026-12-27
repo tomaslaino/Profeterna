@@ -577,8 +577,11 @@
     const spel = [0, 1].map((i) => ({ lag: namn(i), t: s.delar && s.delar[i] && s.delar[i].paSpel })).filter((x) => x.t);
     const paSpel = spel.length ? `<div class="hg-paspel"><p class="hg-etikett">${esc(T.paSpel)}</p><div class="hg-paspel-par${spel.length < 2 ? ' en' : ''}">` +
       spel.map((x) => `<div><b>${esc(x.lag)}</b><p>${esc(hel(x.t))}</p></div>`).join('') + '</div></div>' : '';
+    // Rubriken blir högst så stor att det längsta ordet ryms på raden (Peterboroughpodden): --ord är dess bredd i em.
+    const langst = Math.max(...String(rubrik).split(/[\s-]+/).map((o) => o.length));
+    const ord = langst > 12 ? ` style="--ord:${(langst * 0.56).toFixed(1)}"` : '';
     return '<div class="hg-affisch">' + (over ? `<p class="hg-etikett">${esc(over)}</p>` : '') +
-      `<div class="hg-tavla-rad">${lagK(0)}${mitt}${lagK(1)}</div><h2 class="hg-rub">${esc(hel(rubrik))}</h2>` +
+      `<div class="hg-tavla-rad">${lagK(0)}${mitt}${lagK(1)}</div><h2 class="hg-rub"${ord}>${esc(hel(rubrik))}</h2>` +
       (dek ? `<p class="hg-dek">${esc(hel(dek)).replace(/[^\s-]+(?:-[^\s-]+)+/g, '<span class="hg-hel">$&</span>')}</p>` : '') + paSpel +
       (plats ? `<p class="hg-plats"><span>${esc(plats)}</span></p>` : '') + '</div>';
   }

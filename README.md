@@ -8702,6 +8702,17 @@ den renskrivna är de borta. Terminalen är den på disken, utlånad utan menyra
 rum.js. Valt bland fyra skisser (grenen `skiss/kupong-lasa-pa`): A *Sida vid sida*, B *Sakerna i affären*, C *Under
 kupongen* och D *Klippen*.
 
+**Tippa där du läser** (2026-12-27, användarens önskemål: "att det också finns med som alternativ när man ska betta …
+på något snyggt visualiserat sätt", "hjälp via datorn eller 'Helgarderat'"). Din egen kupong har samma två bredvid sig
+tills den är inlämnad, och där följer rutorna 1, X och 2 med: som en tipskupong att klippa ut längst ner på tidningens
+sida och som tre knappar under raderna i datorn. Det är kupongens egna rutor (`tick`), så ett kryss syns på alla tre
+ställena. Tidningen och datorn visar matchen man senast rörde vid på kupongen, från början den första utan tecken; raden
+är överstruken med gult som på gängets kupong. Medan man läser står *Nästa* under i stället för *Spara* och *Lämna in*:
+det går till raden under, och efter den sista står det *Till kupongen*. En match som har startat hoppas över. Har man inte
+sagt vem man är leder rutorna till kupongens *Vem är du?*. I telefonen är kanterna smalare än på bladet, för där syns alla
+raderna. Koden är `sidVald`, `sidTips`, `sidTippa` och `sidNasta` i rum.js, och kupongen har `k.tippa`. Valt av två
+skisser (grenen `skiss/egen-kupong`): A *Tippa där du läser* och B *Lappen under raden*.
+
 **Pennan visar vägen** (2026-11-07). Numren på de omtvistade matcherna är inringade med
 kulspetspennan: de som går att fylla i där vi inte har något tecken gemensamt (*Inget gemensamt*
 på papperet), där förslaget lämnar matchen tom eller där förslaget lämnar ett

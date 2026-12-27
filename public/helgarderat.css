@@ -209,7 +209,7 @@ a.hf-mitt:focus-visible { outline: 0.5px solid var(--hf-tryck); outline-offset: 
 .hg-affisch .hg-tavla-rad { align-self: stretch; }
 .hg-affisch .hg-ruta { width: calc(var(--hg-k) * 19px); height: calc(var(--hg-k) * 19px); }
 .hg-affisch .hg-ruta-tid { font-size: calc(var(--hg-k) * 6px); }
-.hg .hg-affisch .hg-rub { margin: 0; font-size: clamp(38px, calc(var(--hg-k) * 10.6px), 70px); line-height: 1.02; letter-spacing: -0.022em; }
+.hg .hg-affisch .hg-rub { margin: 0; font-size: min(clamp(38px, calc(var(--hg-k) * 10.6px), 70px), calc(100cqw / var(--ord, 1))); line-height: 1.02; letter-spacing: -0.022em; }
 .hg .hg-dek { max-width: 24em; font: 400 21px/1.45 var(--tryck); text-wrap: balance; }
 .hg-dek::before { content: ""; display: block; width: 64px; margin: 0 auto 30px; border-top: var(--linje) solid var(--rod); }
 .hg-hel { white-space: nowrap; }
@@ -344,7 +344,7 @@ a.hf-mitt:focus-visible { outline: 0.5px solid var(--hf-tryck); outline-offset: 
   .hg-ingress { font-size: 18px; }
   .hg-lagtext p { line-height: 1.55; }
   .hg-affisch { gap: 22px; }
-  .hg .hg-affisch .hg-rub { font-size: 40px; }
+  .hg .hg-affisch .hg-rub { font-size: min(40px, calc(100cqw / var(--ord, 1))); }
   .hg .hg-dek { font-size: 18.5px; }
   .hg-dek::before { margin-bottom: 22px; }
   .hs-text p { font-size: 17px; line-height: 1.55; }
