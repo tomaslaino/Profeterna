@@ -77,6 +77,7 @@ import { veckansBilder, lagenI } from '../../src/analyser/tidning-bilder.mjs';
 import { attSkriva, knuffaPoddar } from '../../src/analyser/tider.mjs';
 import { attUtvardera, utvardera } from '../../src/analyser/utvardering.mjs';
 import { tillAnalysen } from '../../src/analyser/lardomar.mjs';
+import { kortTecken, tecknen } from '../../src/analyser/tecken.mjs';
 import { skickaLoggarna } from '../../src/analyser/loggar.mjs';
 
 const require = createRequire(import.meta.url);
@@ -123,6 +124,8 @@ const FIL = {
   arkiv: path.join(dataDir, 'analys-arkiv.jsonl'),
 };
 // Missarna som redan är skrivna när en utvärdering stoppas på vägen.
+// (lagens spelade matcher i korthet, till tecknen på förhand)
+const MATCHMINNE = path.join(TILLSTAND, 'matcher');
 const UTV_DELAR = path.join(TILLSTAND, UT || !PUBLICERA ? 'utvardering-delar-lokalt.json' : 'utvardering-delar.json');
 
 const H = 3600000;
@@ -639,6 +642,19 @@ async function kommentarerna() {
 // Utvärderingen efter omgången: en gång, när den har varit klar i tippar-historiken ett par timmar
 // (vantaTimmar i config/utvardering.js). Misslyckas den försöks den igen, utan att skriva om de missar som blev klara.
 const iRepot = (f) => path.join(ROOT, 'data', f);
+// En fil i data/ som den stod i repot vid en viss tid, eller null: det gänget kunde läsa före avspark.
+const vidTiden = (() => {
+  const last = new Map();
+  return (fil, tid) => {
+    const kor = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', timeout: 60000, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+    try {
+      const c = kor('rev-list', '-1', `--before=${tid}`, 'HEAD', '--', `data/${fil}`).trim();
+      if (!c) return null;
+      if (!last.has(`${c}:${fil}`)) last.set(`${c}:${fil}`, JSON.parse(kor('show', `${c}:data/${fil}`)));
+      return last.get(`${c}:${fil}`);
+    } catch { return null; }
+  };
+})();
 function lasArkivet() {
   const fil = fs.existsSync(FIL.arkiv) ? FIL.arkiv : iRepot('analys-arkiv.jsonl');
   try {
@@ -664,7 +680,7 @@ async function utvarderingen() {
     const a = lasJson(iRepot('analyser.json'), null);
     const r = await utvardera(o, {
       historik, kuponger: (k && k.kuponger) || [], analyser: (a && a.analyser) || [], arkiv: lasArkivet(), fil: nu, site, delar,
-      sparaDelar: () => skrivJson(UTV_DELAR, { omgang: o.id, delar }), logg,
+      sparaDelar: () => skrivJson(UTV_DELAR, { omgang: o.id, delar }), minne: MATCHMINNE, lasFore: vidTiden, logg,
     });
     vantande.utvardering = { fil: r.fil, arkiv: r.arkiv };
     lyckat(nyckel);
@@ -683,8 +699,9 @@ async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { has
   try {
     const d = await fardata(`match/${id}.json`);
     if (!d) throw new Error('matchen finns inte på sajten');
-    // (lärdomarna ur tidigare omgångar, till tipset)
-    const r = await skrivAnalys(d, { rost: roster.analys, lardomar: tillAnalysen((lasUtvarderingen() || {}).lardomar) });
+    // (tecknen på förhand ur lagens matcher, och lärdomarna ur tidigare omgångar, till tipset)
+    const tecken = await tecknen(d, { minne: MATCHMINNE }).then(kortTecken).catch((err) => { logg(`tecknen inför ${namn}: ${err.message}`); return null; });
+    const r = await skrivAnalys(d, { rost: roster.analys, tecken, lardomar: tillAnalysen((lasUtvarderingen() || {}).lardomar) });
     if (!r.ok) throw new Error(r.error);
     const entry = r.entry;
     logg(`analys: ${entry.match} (${metaText(r.meta)})${r.tipError ? ` – utan tips: ${r.tipError}` : ''}`);
@@ -939,7 +956,7 @@ async function main() {
     const r = await utvarderingen();
     if (lage.stoppad || !r) process.exit(1);
     console.log(`\n${r.post.slutsats || '(ingen slutsats)'}`);
-    for (const m of r.post.missar) console.log(`\n${m.nr}. ${m.match} ${m.resultat} (${m.gang || '–'}; analysen ${m.analys || '–'}) ${m.dom}\n${m.forklaring}\n→ ${m.annorlunda}${m.kallor.map((x) => `\n   [${x.n}] ${x.source}: ${x.url}`).join('')}`);
+    for (const m of r.post.missar) console.log(`\n${m.nr}. ${m.match} ${m.resultat} (${m.gang || '–'}; analysen ${m.analys || '–'}) ${m.slag || m.dom}\n${m.forklaring}\n→ ${m.annorlunda}${m.kallor.map((x) => `\n   [${x.n}] ${x.source}: ${x.url}`).join('')}`);
     for (const l of r.fil.lardomar) console.log(`\n${l.id} (${l.lage}) ${l.mening || ''}\n   ${l.nar} ${l.da}\n   ${l.prov.map((p) => `${p.match} ${p.tecken} ${p.chans} % ${p.ratt ? 'rätt' : 'fel'}`).join('; ')}`);
     return;
   }

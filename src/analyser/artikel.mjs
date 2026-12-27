@@ -49,10 +49,11 @@ function helText(a) {
 }
 
 // d: data/match/<id>.json, rost: innehållet i prompts/analys-rost.md, lardomar: det som gäller ur
-// tidigare omgångar (tillAnalysen i src/analyser/lardomar.mjs), till tipset.
+// tidigare omgångar (tillAnalysen i src/analyser/lardomar.mjs), till tipset, tecken: tecknen på förhand
+// (kortTecken i src/analyser/tecken.mjs) eller null.
 // → {ok: true, entry, tipError, meta: {searches, fetches, seconds, dollars}} eller
 // {ok: false, error}. Fel från Claude Code kastas (src/analyser/claude.mjs).
-export async function skrivAnalys(d, { rost, lardomar = [], now = () => new Date(), claude = claudeSvar }) {
+export async function skrivAnalys(d, { rost, lardomar = [], tecken = null, now = () => new Date(), claude = claudeSvar }) {
   const base = underlag(d);
   const m = d.match;
   const seen = new Map();
@@ -62,7 +63,7 @@ export async function skrivAnalys(d, { rost, lardomar = [], now = () => new Date
   const landskamp = arLandskamp(d);
   const system = landskamp ? landSystem() : ac.systemPrompt;
   const opts = { system: `${system}\n\n${rost.trim()}`, model: ac.model, effort: ac.effort, timeoutMs: ac.timeoutMs };
-  const fraga = `Nu är det ${nowFmt.format(now())} svensk tid.\n\nMatchens siffror (JSON):\n${JSON.stringify(base)}${lardomar.length && harPrognos(d) ? `\n\n${uc.tillAnalysen}\n${JSON.stringify(lardomar)}` : ''}`;
+  const fraga = `Nu är det ${nowFmt.format(now())} svensk tid.\n\nMatchens siffror (JSON):\n${JSON.stringify(base)}${tecken && harPrognos(d) ? `\n\n${uc.teckenTillAnalysen}\n${JSON.stringify(tecken)}` : ''}${lardomar.length && harPrognos(d) ? `\n\n${uc.tillAnalysen}\n${JSON.stringify(lardomar)}` : ''}`;
 
   let r = await claude({ ...opts, prompt: fraga, tools: ac.tools, blocked: newsCfg.excludeDomains });
   let problem = null;
@@ -76,7 +77,7 @@ export async function skrivAnalys(d, { rost, lardomar = [], now = () => new Date
     if (r.dollars != null) meta.dollars += r.dollars;
     if (r.refused) return { ok: false, error: 'Claude avböjde att skriva analysen.' };
     const parts = partsOf(r.content);
-    const known = [base, read.join('\n')];
+    const known = [base, tecken, read.join('\n')];
     const artikel = parts ? problems(parts, known, { landskamp }) : ['inget svar i rätt form'];
     const tips = parts && harPrognos(d) ? tipProblems(parts.tip, known, { landskamp }) : [];
     if (parts && !artikel.length) artikelnHaller = { parts, model: r.model, attempt };

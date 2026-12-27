@@ -61,6 +61,7 @@ function stallningen(prov) {
 // Matchen så som den såg ut före avspark, ur arkivet (data/analys-arkiv.jsonl). Aldrig resultatet.
 const foreAvspark = (a, nr) => ({
   nr, match: a.match, chanser: { 1: a.chans[0], X: a.chans[1], 2: a.chans[2] },
+  ...(a.forhand ? { 'tecknen på förhand': a.forhand } : {}),
   analys: [a.ingress, ...(a.stycken || [])].filter(Boolean).join(' '), tips: a.tips,
 });
 

@@ -86,9 +86,28 @@ function blockedUrl(u) {
 // ---------- svaret ----------
 
 export const jsonOf = (content) => {
-  const s = String(content || '');
-  return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
+  const hela = String(content || '');
+  const s = hela.slice(hela.indexOf('{'), hela.lastIndexOf('}') + 1);
+  try {
+    return JSON.parse(s);
+  } catch (err) {
+    // Ibland stängs objektet för tidigt och fortsätter efter det ('… ]}, "tips": {…}}'). Då tas den klammern bort.
+    const i = slutetAv(s);
+    if (i > 0 && /^\s*,\s*"/.test(s.slice(i + 1))) return JSON.parse(s.slice(0, i) + s.slice(i + 1));
+    throw err;
+  }
 };
+// Där det första objektet i texten tar slut.
+function slutetAv(s) {
+  let djup = 0;
+  let citat = false;
+  for (let i = 0; i < s.length; i++) {
+    if (citat) { if (s[i] === '\\') i += 1; else if (s[i] === '"') citat = false; } else if (s[i] === '"') citat = true;
+    else if (s[i] === '{') djup += 1;
+    else if (s[i] === '}') { djup -= 1; if (!djup) return i; }
+  }
+  return -1;
+}
 const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
 const sourcesOf = (j) => (Array.isArray(j['källor']) ? j['källor'].filter((x) => x && typeof x.url === 'string') : []);
 

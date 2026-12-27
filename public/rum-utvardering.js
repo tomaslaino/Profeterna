@@ -3,20 +3,25 @@
 // ---------- protokollets baksida: utvärderingen ----------
 //
 // Användarens val 2026-12-27 (förslag A): Vänd bladet under protokollet (protokollet i rum.js) vänder på det, och
-// på baksidan står varför gänget missade de matcher de missade, vad de hade kunnat göra annorlunda, och lärdomarna
+// på baksidan står varför gänget missade de matcher de missade, vilka tecken på förhand de gick förbi, och lärdomarna
 // som går vidare till nästa analyser. Det går både på pulten och från korktavlan, där protokollet hänger när
 // nästa kupong har kommit.
 //
 // Texterna är färdiga: iMacen skriver dem efter omgången (src/analyser/utvardering.mjs, data/utvardering.json).
-// Domen över varje miss (Otur, Rimligt, Chansning, Felgarderat) är uträknad ur chanserna före avspark. En omgång utan
-// utvärdering har ingen baksida. Det maskinskrivna är vad som hände, och rödpennan är vad det säger om kupongen: överst
-// slutsatsen om hela omgången, och sedan domen över varje miss.
+// Fanns inget tecken står domen där i stället (Otur, Rimligt, Chansning), uträknad ur chanserna före avspark. En omgång
+// utan utvärdering har ingen baksida. Det maskinskrivna är vad som hände i matchen, och rödpennan är vad gänget hade kunnat
+// se: överst slutsatsen om hela omgången, och sedan tecknet i varje match.
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.RumUtvardering = factory();
 })(typeof self !== 'undefined' ? self : this, () => {
-  const DOM = { otur: 'Otur', rimligt: 'Rimligt', chansning: 'Chansning', fel: 'Felgarderat' };
+  // (samma ord som slag och domar i config/utvardering.js)
+  const SLAG = {
+    trotthet: 'Vilan', tranare: 'Tränarbytet', elvan: 'Laguttagningen', tillbaka: 'Återkomsten', borta: 'Frånvaron',
+    motstand: 'Motståndet', form: 'Formen', tur: 'Turen', slutet: 'Slutminuterna', laget: 'Läget',
+  };
+  const DOM = { otur: 'Otur', rimligt: 'Rimligt', chansning: 'Chansning' };
   const IGEN = 5 * 60000;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // (källornas nummer hör till filen, inte till papperet)
@@ -66,7 +71,7 @@
     const missar = o.missar.map((m) => {
       const r = sum.rader.find((x) => String(x.id) === String(m.id));
       return `<span class="ub-m"><span class="ub-h"><u>${r ? r.nr : m.nr}</u><span>${r ? `${esc(r.h)} – ${esc(r.b)}` : esc(m.match)}</span><em>${streck(m.resultat)}</em></span>` +
-        `<span class="ub-t">${text(m.forklaring)}</span><span class="ub-p"><b>${esc(DOM[m.dom] || '')}</b> ${text(m.annorlunda)}</span></span>`;
+        `<span class="ub-t">${text(m.forklaring)}</span><span class="ub-p"><b>${esc(SLAG[m.slag] || DOM[m.dom] || '')}</b> ${text(m.annorlunda)}</span></span>`;
     }).join('');
     const lard = lardomar(o.id).map((l) => `<span class="ub-l${l.struken ? ' s' : ''}"><span>${l.struken ? '<s>' : ''}${text(l.mening)}${l.struken ? '</s>' : ''}</span>` +
       `<span class="ub-n">${l.n ? `<span>${l.ratt} rätt av ${l.n}</span> <span>väntat ${tal(l.vantat)}</span>` : ''}</span></span>`).join('');

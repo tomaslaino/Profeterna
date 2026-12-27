@@ -3684,28 +3684,34 @@ omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, 
 ([src/analyser/utvardering.mjs](src/analyser/utvardering.mjs), inställningar och prompter i
 [config/utvardering.js](config/utvardering.js)). Den ligger i `data/utvardering.json` och kopieras till sajten.
 
-1. **Domen** över varje match gängets kupong missade räknas av koden ur chanserna före avspark, så att den inte kan bli
-   efterklok. `fordelningen` lägger kupongens egna spikar, halv- och helgarderingar där chanserna sa att de gjorde mest
-   nytta (spelregeln läses alltså ur kupongen, inte ur `config/kupong.js`). *Felgarderat*: då hade matchen suttit, och
-   valet kostade minst 0,05 väntade rätt. *Otur*: kupongens tecken hade minst 60 procents chans. *Chansning*: ett annat
-   tecken hade gett minst 0,1 fler väntade rätt, fast det inte heller hade suttit. *Rimligt*: resten. (Det hette *Jämnt*
-   några timmar, men stod då på en match där tvåan var klart troligast.)
-   `fordelning.hade` är hur många rätt den fördelningen hade gett i hela omgången. Den 26 december var tre av fyra
-   missar felgarderade, men den bästa fördelningen hade också gett 9 rätt: den hade missat andra matcher.
-2. **Texterna** skrivs i tre steg. Först ett anrop per miss: vad gänget tippade, vad som avgjorde, och om något i analysen,
-   anteckningarna eller chanserna talade för tecknet som kom. Underlaget är det som var känt före avspark och ESPN:s
-   matchrapport: målen med ställningen efter varje mål, korten, elvorna, statistiken, alla avslut och referatet. Sedan
-   läser ett anrop igenom alla texterna tillsammans och skriver slutsatsen om omgången (`lasIgenom`): om garderingarna
-   hade hjälpt, vad missarna har gemensamt och vilka träffar som var tur (under 60 procents chans). Sist granskas varje
-   färdig text mot hela underlaget av ett anrop som bara letar sakfel (`granska`). Koden skickar tillbaka tal och namn som
-   inte står i underlaget, orden i `undvik`, och en felgarderad match där texten inte säger hur kupongen borde ha sett ut.
-   Den regeln behövs mot efterklokhet: Claude ville halvgardera med krysset i Lincoln–West Bromwich, som slutade 0–0, fast
-   krysset var det minst troliga tecknet. Går slutsatsen inte igenom utelämnas den. Claude söker bara på nätet när matchen
-   saknar både avslut och referat: i provet hade en öppnad sida fel om när Cardiff kom till avslut, och ESPN:s händelser rätt.
+1. **Tecknen på förhand** ([src/analyser/tecken.mjs](src/analyser/tecken.mjs)). Den första versionen svarade på *hur hade vi
+   kunnat göra annorlunda* med hur garderingarna borde ha legat, och det konstaterade bara det uppenbara. Tomas ville ha
+   *"tecken som fanns där på förhand, men vi inte tagit hänsyn, tex att ett lag sett tröttkörda ut efter tätt matchande, att en
+   avgörande spelare kommit tillbaks, tränarbyte, en förväntad förändring i startelvan, ett motstånd som passar laget bra i
+   form av matchning på en kant, form, 'tur' eller liknande"*. Koden räknar därför fram dem för båda lagen ur alla deras
+   matcher den här säsongen som var slut före avspark: vilan (också hur det brukar gå efter högst fyra dagar), slitna spelare,
+   tränarbyten, mål mot xG, ledningar och sena mål, uppställningen och facit mot lag med tre mittbackar och fyrbackslinje,
+   avsluten som kommer till och släpps till (inlägg, hörnor, nick, kontring, kanterna) mot det vanliga, ordinarie spelare som är
+   borta eller tillbaka, och i utvärderingen startelvan, som är känd en timme före avspark. Källorna är ESPN (schemat och
+   matchrapporterna, sparade i korthet i `matcher/` i jobbets mapp), matchfilen (xG, spelarna) och Wikipedias lista över tränarna i den
+   version som gällde före avspark. League One och League Two har inga avslut hos ESPN, så där saknas kanterna.
+   Till det kommer tidningens notis och poddsidan så som de stod i repot vid avspark (`vidTiden` i skriv.mjs läser dem ur git),
+   och skadelistan i Premier League. Inget i underlaget kan alltså vara efterklokt, men valet av tecken är det: med så
+   många tecken går det nästan alltid att hitta ett som stämmer. Därför prövas de som lärdomar (nedan).
+2. **Texterna** skrivs i tre steg. Först ett anrop per miss: vad som avgjorde, och vilket tecken gänget gick förbi, med ett
+   av orden i `slag` (*Vilan*, *Tränarbytet*, *Frånvaron*, *Motståndet*, *Turen* …). Tecknet ska vara tydligt, höra ihop med
+   hur matchen avgjordes och säga något som tabellen inte säger. Fanns inget står *domen* där i stället, uträknad ur chanserna:
+   *Otur* (kupongens tecken hade minst 60 procents chans), *Chansning* (lika många andra tecken hade minst 10 procent större
+   chans) eller *Rimligt*. Sedan läser ett anrop igenom alla texterna tillsammans och skriver slutsatsen om omgången
+   (`lasIgenom`): vad tecknen har gemensamt. Sist granskas varje färdig text mot hela underlaget av ett anrop som bara letar
+   sakfel (`granska`), och det hittar något i ungefär hälften av texterna. Koden skickar tillbaka tal och namn som inte står i
+   underlaget och orden i `undvik`, där garderingar och spikar ingår. Går slutsatsen inte igenom utelämnas den. Claude söker bara på
+   nätet när matchen saknar både avslut och referat.
 3. **Lärdomarna** ([src/analyser/lardomar.mjs](src/analyser/lardomar.mjs)) är regler för en sorts match: *när* något känt
    före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `mening` är samma sak i en enda mening,
    och den står på sajten. Claude ser hela omgången, också
-   träffarna, och föreslår fyra. Ett annat anrop, som inte får se några resultat, säger vilka matcher i de åtta senaste
+   träffarna, med tecknen på förhand för varje match, och föreslår fyra med en gräns som går att räkna. Ett annat anrop, som
+   får samma tecken men inte ser några resultat, säger vilka matcher i de åtta senaste
    omgångarna varje förslag gäller, och koden räknar rätt mot chansen, som gängets poäng. Matcherna en lärdom kom ur
    räknas aldrig. Högst två nya per omgång och sex samtidigt sparas. De som finns prövas på varje ny omgång. Skrivs en
    omgång om får den nya lärdomar, om de gamla inte har hunnit prövas på någon senare omgång.
@@ -3714,16 +3720,23 @@ omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, 
      4 matcher efter omgången den kom ur.
    - `struken`: knappt fler rätt än väntat efter 8 matcher (under en kvarts standardavvikelse), eller ingen match på 6 omgångar. De 30 senaste sparas, så att
      samma idé inte kommer tillbaka.
-4. **Till nästa analys**: lärdomarna som gäller läggs sist i frågan till varje analys (`skrivAnalys`,
+4. **Till nästa analys**: varje analys får tecknen på förhand för sin match (`teckenTillAnalysen`), ska kontrollera det
+   tydligaste mot det den läser och säga det rakt ut i tipset, så att gänget ser det innan de tippar. Lärdomarna som gäller läggs sist i frågan till varje analys (`skrivAnalys`,
    `tillAnalysen`), med hur det har gått för dem hittills, och får bara påverka tipset. `tip.lardomar` i `data/analyser.json` visar vilka som stod i underlaget och
-   vilka analysen tyckte stämde in (`gallde`). Utan lärdomar är frågan oförändrad.
+   vilka analysen tyckte stämde in (`gallde`). 
 
 **Hjälper det?** `matning` i `data/utvardering.json` jämför analysernas tips med chanserna före avspark, före och efter att
 lärdomarna började gälla. Utgångsläget är 101 analyser från 7 november till 26 december: 72 rätt, väntat 72,0, alltså
 precis vad chanserna sa. `svar` är *for tidigt* tills 100 matcher har analyserats med lärdomar (ungefär åtta omgångar),
 och *battre* eller *samre* först när skillnaden är två standardavvikelser, vilket med 100 matcher är omkring 13
 procentenheter. Mindre än så går inte att skilja från slumpen. Analyserna som de stod vid avspark sparas i
-`data/analys-arkiv.jsonl` (bara i repot), eftersom `data/analyser.json` har två veckor; de äldre är hämtade ur git.
+`data/analys-arkiv.jsonl` (bara i repot), eftersom `data/analyser.json` har två veckor; de äldre är hämtade ur git. Tecknen på
+förhand ligger också där (`forhand`), och är uträknade i efterhand för omgångarna före den 26 december.
+
+**Säger tecknen något som chanserna inte redan säger?** Prövat 2026-12-27 på 123 matcher från den 24 oktober till den
+26 december, i poäng mot väntade poäng för laget med tecknet: lag som hade haft minst fem måls tur tog 56 mot väntade 70
+(z −1,6), lag utan en målskytt med minst fem mål från start 94 mot 107 (z −1,3), lag med ny tränare de senaste 30 dagarna 15
+mot 20 (z −1,0). Vila, otur och uppställning låg inom slumpen. Inget av det är säkert med så få matcher.
 
 ```bash
 node scripts/analyser/skriv.mjs --utvardering <omgångens id> --ut /tmp/prov   # prova en omgång utan git
@@ -11859,8 +11872,8 @@ klick utanför lägger tillbaka det (`protokollet` i rum.js).
 en egen bok på pulten, C en flik i datorn). *Vänd bladet* under protokollet vänder på det
 ([public/rum-utvardering.js](public/rum-utvardering.js), [public/rum-utvardering.css](public/rum-utvardering.css), `vandBladet` i
 rum.js), från pulten och från korktavlan, så att utvärderingen går att läsa också efter måndag kl. 16. På baksidan står
-kupongens missar: vad som hände på skrivmaskin, och med röd penna domen (*Otur*, *Rimligt*, *Chansning*, *Felgarderat*) och
-vad som hade gått att göra annorlunda. Överst står rätt mot väntat och slutsatsen om hela omgången med röd penna, och
+kupongens missar: vad som hände på skrivmaskin, och med röd penna tecknet som gänget gick förbi, i ett ord (*Vilan*, *Tränarbytet*,
+*Turen* …) och vad som gick att se på förhand. Fanns inget tecken står domen där (*Otur*, *Rimligt*, *Chansning*). Överst står rätt mot väntat och slutsatsen om hela omgången med röd penna, och
 nederst lärdomarna som de stod efter den omgången, en mening var, med antal rätt mot väntat. En lärdom som ströks då för att
 den inte höll är överstruken. En som ströks för att den aldrig gällde någon match, eller redan när den föreslogs, visas inte. Texterna kommer ur `data/utvardering.json` (se
 *Utvärderingen efter omgången och lärdomarna* under [Analyserna](#analyserna)), och en omgång utan utvärdering har ingen

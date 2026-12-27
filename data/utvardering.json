@@ -1,23 +1,19 @@
 {
- "uppdaterad": "2026-12-27T15:22:02.945Z",
+ "uppdaterad": "2026-12-27T16:22:13.581Z",
  "omgangar": [
   {
    "id": "2026-12-26-st4985",
    "namn": "Brighton lever gott på spelet",
    "datum": "2026-12-26",
-   "skriven": "2026-12-27T15:22:02.933Z",
+   "skriven": "2026-12-27T16:22:13.580Z",
    "model": "claude-opus-5-5",
-   "version": "2026-12-27.2",
+   "version": "2026-12-27.3",
    "tecken": {
     "ok": 9,
     "n": 13,
     "vantat": 9.5
    },
-   "fordelning": {
-    "bast": 10.1,
-    "hade": 9
-   },
-   "slutsats": "Omgången gick ungefär som den brukar. Bättre lagda garderingar hade gett lika många rätt: vi hade tagit Cardiff, Lincoln och Stoke men tappat Hull, Everton och West Ham i stället.",
+   "slutsats": "I två av missarna hade hemmalaget nyss bytt tränare och ställt om försvaret, och båda höll nollan. Säsongens siffror beskrev då ett annat lag än det som spelade, precis som för Millwall efter en veckas vila.",
    "missar": [
     {
      "id": "401879196",
@@ -39,17 +35,10 @@
       58
      ],
      "dom": "rimligt",
-     "forklaring": "Vi spikade tvåan, och analysen trodde också mest på Brentford. Brentford hade mer av bollen men tvingade bara Ipswichs målvakt Walton till en räddning. Ipswich höll nollan för första gången på 36 ligamatcher och kom närmast ett mål när Issa Diop nickade i ribban i slutet.",
-     "annorlunda": "Analysen och Laino ville halvgardera med krysset, och prognosen trodde mest på 1–1. Vi kan ändå stå för tvåan, för Ipswich hade släppt in mål i varje ligamatch på länge.",
-     "kallor": [
-      {
-       "n": 1,
-       "source": "ESPN",
-       "title": "Ipswich secure first clean sheet in goalless draw with Brentford",
-       "url": "https://www.espn.com/soccer/report/_/gameId/401879196",
-       "publishedAt": null
-      }
-     ]
+     "slag": "tranare",
+     "forklaring": "Vi trodde på Brentford, som hade mer av bollen men fick bara ett skott på mål. Ipswich höll nollan för första gången på 36 ligamatcher och träffade ribban i slutet.",
+     "annorlunda": "Ipswich hade sparkat Gary O'Neil sex dagar före matchen. Sone Aluko tog ut laget och gick tillbaka till fyrbackslinje efter sju insläppta mål på två matcher med tre mittbackar. Analysen nämnde att ett tränarlöst lag kan få en kick, men räknade med att Ipswich skulle släppa in mål som vanligt.",
+     "kallor": []
     },
     {
      "id": "401880074",
@@ -70,9 +59,10 @@
       25,
       34
      ],
-     "dom": "fel",
-     "forklaring": "Vi halvgarderade med ettan och krysset, och analysen var rädd för Millwalls hörnor. I stället avgjorde Mathis Servais ur spel tidigt i första halvlek. Cardiff hade mest av bollen och tolv hörnor men nickade bredvid från nära håll. Millwalls målvakt Lukas Jensen höll nollan.",
-     "annorlunda": "Enligt chanserna var tvåan troligare än krysset, och analysen påpekade att Cardiff bara hade hållit nollan en gång i ligan. Vi borde ha halvgarderat med ettan och tvåan.",
+     "dom": "otur",
+     "slag": "trotthet",
+     "forklaring": "Vi trodde att Cardiff skulle vinna eller spela oavgjort, precis som analysen. Mathis Servais gav Millwall ledningen tidigt i sin första start för säsongen. Cardiff fick inte in bollen trots många skott och hörnor.",
+     "annorlunda": "Millwall hade vunnit mer än hälften av matcherna efter längre vila men sällan efter högst fyra dagar. Nu hade laget vilat en hel vecka. Tabellen speglade mest matcherna med kort vila, så Cardiff mötte ett bättre Millwall än placeringen visade.",
      "kallor": []
     },
     {
@@ -94,9 +84,10 @@
       28,
       42
      ],
-     "dom": "fel",
-     "forklaring": "Vi spikade tvåan. Analysen hade också West Bromwich som favorit men höll krysset öppet. West Bromwich hade bollen större delen av matchen men fick bara iväg ett fåtal skott på mål. Lincolns målvakt George Wickens räddade ett avslut från nära håll efter paus.",
-     "annorlunda": "Analysen varnade för krysset och påpekade att Lincoln hade spelat oavgjort i flera av sina senaste matcher. Vi borde ha helgarderat i stället för att spika tvåan.",
+     "dom": "rimligt",
+     "slag": "tranare",
+     "forklaring": "Vi trodde på West Bromwich. Laget hade bollen tre fjärdedelar av tiden men fick bara tre skott på mål. Lincoln stod lågt och täckte skott efter skott.",
+     "annorlunda": "Lincoln hade fått en ny tränare, Alan Sheehan, och var obesegrat i hans tre matcher. Före det hade laget förlorat sex av åtta. West Bromwich hade gjort färre mål än chanserna var värda under hela säsongen.",
      "kallor": []
     },
     {
@@ -118,125 +109,86 @@
       29,
       31
      ],
-     "dom": "fel",
-     "forklaring": "Vi spikade ettan, och analysen trodde också på Stoke men tyckte att laget hade haft tur. Stoke missade flera lägen i första halvlek medan Wrexham gjorde två mål före paus. När Stoke hade reducerat räddade Wrexhams målvakt Anthony Patterson två farliga avslut.",
-     "annorlunda": "Analysen skrev att Stoke hade fått mer än chanserna talade för och att sådan tur brukar ta slut. Ettan var inte säker nog att spika, och vi borde ha helgarderat.",
-     "kallor": [
-      {
-       "n": 1,
-       "source": "ESPN",
-       "title": "Wrexham boost playoff chances with battling 2-1 win over Stoke",
-       "url": "https://www.espn.com/soccer/report/_/gameId/401879680",
-       "publishedAt": null
-      }
-     ]
+     "dom": "rimligt",
+     "slag": "motstand",
+     "forklaring": "Vi trodde på Stoke, som sköt 21 gånger men bara två gånger från nära håll. Wrexham gjorde två mål före paus på få chanser, och Wrexhams målvakt Anthony Patterson räddade fyra skott.",
+     "annorlunda": "Wrexham hade vunnit alla fyra matcher mot lag med tre mittbackar den här säsongen, men sällan vunnit mot lag med fyra backar. Stoke spelar oftast 3-4-3 och ställde upp så den här gången också.",
+     "kallor": []
     }
    ]
   }
  ],
  "lardomar": [
   {
-   "id": "L4",
-   "nar": "Hemmalaget är favorit, och bortalaget har minst fyra spelare skadade eller avstängda.",
-   "da": "Bortalaget vinner oftare än chanserna säger, eftersom analysen och oddsen räknar skadelistan dubbelt fast truppen oftast täcker upp.",
-   "mening": "Bortalag med lång skadelista vinner oftare än oddsen säger när hemmalaget är favorit.",
+   "id": "L7",
+   "nar": "Favoriten har tagit minst 0,5 poäng mindre per match med längre vila än med högst fyra dagars vila, och har nu vilat minst fem dagar.",
+   "da": "Det blir oavgjort, eftersom favoriten efter en längre paus har varit sämre än chanserna räknar med och tappar poäng.",
+   "mening": "Favoriter spelar oavgjort oftare än oddsen säger när de brukar vara sämre efter längre vila.",
    "lage": "prövas",
    "prov": [
     {
-     "omgang": "2026-11-07-st4978",
-     "id": "401931121",
-     "match": "Oxford United – Stevenage",
-     "tecken": "2",
-     "chans": 22,
+     "omgang": "2026-11-21-st4980",
+     "id": "401879236",
+     "match": "Chelsea – Leeds United",
+     "tecken": "X",
+     "chans": 23,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401878756",
+     "match": "Aston Villa – Sunderland",
+     "tecken": "X",
+     "chans": 23,
      "ratt": true
     },
     {
-     "omgang": "2026-11-14-st4979",
-     "id": "401861170",
-     "match": "Österrike – Irland",
-     "tecken": "2",
-     "chans": 18,
-     "ratt": false
-    },
-    {
-     "omgang": "2026-11-15-v65ft4",
-     "id": "401861185",
-     "match": "Tyskland – Nederländerna",
-     "tecken": "2",
-     "chans": 27,
-     "ratt": false
-    },
-    {
-     "omgang": "2026-11-15-v65ft4",
-     "id": "401861188",
-     "match": "Grekland – Serbien",
-     "tecken": "2",
-     "chans": 14,
+     "omgang": "2026-11-21-st4980",
+     "id": "401879238",
+     "match": "AFC Bournemouth – Nottingham Forest",
+     "tecken": "X",
+     "chans": 24,
      "ratt": false
     },
     {
      "omgang": "2026-11-21-st4980",
      "id": "401879235",
      "match": "Coventry City – Crystal Palace",
-     "tecken": "2",
-     "chans": 36,
-     "ratt": false
-    },
-    {
-     "omgang": "2026-11-21-st4980",
-     "id": "401880158",
-     "match": "Lincoln City – Wrexham",
-     "tecken": "2",
-     "chans": 35,
-     "ratt": true
-    },
-    {
-     "omgang": "2026-11-21-st4980",
-     "id": "401880154",
-     "match": "Sheffield United – Watford",
-     "tecken": "2",
-     "chans": 19,
+     "tecken": "X",
+     "chans": 26,
      "ratt": false
     },
     {
      "omgang": "2026-11-28-st4981",
-     "id": "401879227",
-     "match": "Leeds United – Coventry City",
-     "tecken": "2",
-     "chans": 18,
-     "ratt": false
-    },
-    {
-     "omgang": "2026-11-28-st4981",
-     "id": "401880136",
-     "match": "Birmingham City – Bolton Wanderers",
-     "tecken": "2",
-     "chans": 15,
+     "id": "401880726",
+     "match": "Luton Town – Oxford United",
+     "tecken": "X",
+     "chans": 26,
      "ratt": true
     },
     {
-     "omgang": "2026-12-12-st4983",
-     "id": "401878742",
-     "match": "Manchester City – Chelsea",
-     "tecken": "2",
-     "chans": 16,
+     "omgang": "2026-12-05-st4982",
+     "id": "401880120",
+     "match": "Charlton Athletic – Birmingham City",
+     "tecken": "X",
+     "chans": 27,
      "ratt": false
     },
     {
      "omgang": "2026-12-19-st4984",
-     "id": "401880084",
-     "match": "Middlesbrough – Portsmouth",
-     "tecken": "2",
-     "chans": 17,
-     "ratt": false
+     "id": "401880085",
+     "match": "Derby County – Lincoln City",
+     "tecken": "X",
+     "chans": 27,
+     "ratt": true
     },
     {
      "omgang": "2026-12-19-st4984",
-     "id": "401880081",
-     "match": "Southampton – Blackburn Rovers",
-     "tecken": "2",
-     "chans": 19,
-     "ratt": false
+     "id": "401880051",
+     "match": "Wigan Athletic – Peterborough United",
+     "tecken": "X",
+     "chans": 27,
+     "ratt": true
     }
    ],
    "sedd": [
@@ -253,18 +205,34 @@
    "fodd": {
     "omgang": "2026-12-26-st4985",
     "matcher": [
-     "401879197",
-     "401879680"
+     "401879196",
+     "401879679"
     ]
    }
   },
   {
-   "id": "L5",
-   "nar": "Favoriten har gjort minst fem mål fler, eller släppt in minst fem färre, än sina förväntade mål säger.",
-   "da": "Favoritens motståndare vinner oftare än chanserna säger, eftersom favoritens tabelläge och odds bygger på resultat som chanserna inte bär upp.",
-   "mening": "Favoriter förlorar oftare än oddsen säger när de har haft tur med målen tidigare under säsongen.",
+   "id": "L9",
+   "nar": "Favoriten har den här säsongen gjort fler mål och släppt in färre än chanserna var värda, sammanlagt minst sju mål.",
+   "da": "Motståndaren vinner, eftersom favoritens resultat har vilat på tur som brukar jämna ut sig, och då är favoriten svagare än chanserna säger.",
+   "mening": "Favoriter förlorar oftare än oddsen säger när de har haft minst sju måls tur under säsongen.",
    "lage": "prövas",
    "prov": [
+    {
+     "omgang": "2026-11-07-st4978",
+     "id": "401880172",
+     "match": "Birmingham City – Swansea City",
+     "tecken": "2",
+     "chans": 26,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-07-st4978",
+     "id": "401880165",
+     "match": "Preston North End – Southampton",
+     "tecken": "1",
+     "chans": 18,
+     "ratt": true
+    },
     {
      "omgang": "2026-11-07-st4978",
      "id": "401931121",
@@ -274,12 +242,20 @@
      "ratt": true
     },
     {
-     "omgang": "2026-12-05-st4982",
-     "id": "401880117",
-     "match": "Portsmouth – West Bromwich Albion",
+     "omgang": "2026-11-21-st4980",
+     "id": "401880152",
+     "match": "Stoke City – Birmingham City",
      "tecken": "1",
+     "chans": 35,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401880723",
+     "match": "Sheffield Wednesday – Reading",
+     "tecken": "2",
      "chans": 32,
-     "ratt": false
+     "ratt": true
     },
     {
      "omgang": "2026-12-05-st4982",
@@ -298,20 +274,28 @@
      "ratt": false
     },
     {
+     "omgang": "2026-12-05-st4982",
+     "id": "401878747",
+     "match": "Nottingham Forest – Brighton & Hove Albion",
+     "tecken": "1",
+     "chans": 29,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880081",
+     "match": "Southampton – Blackburn Rovers",
+     "tecken": "2",
+     "chans": 19,
+     "ratt": false
+    },
+    {
      "omgang": "2026-12-19-st4984",
      "id": "401880056",
      "match": "Leyton Orient – Notts County",
      "tecken": "2",
      "chans": 29,
      "ratt": true
-    },
-    {
-     "omgang": "2026-12-19-st4984",
-     "id": "401880051",
-     "match": "Wigan Athletic – Peterborough United",
-     "tecken": "2",
-     "chans": 27,
-     "ratt": false
     }
    ],
    "sedd": [
@@ -329,7 +313,9 @@
     "omgang": "2026-12-26-st4985",
     "matcher": [
      "401880073",
-     "401879680"
+     "401879680",
+     "401879196",
+     "401878734"
     ]
    }
   }
