@@ -11981,6 +11981,19 @@ röker släpper inte cigaretten och håller därför skylten med en hand, utom i
 så länge. Skyltens hörn och kant är genomskinliga i bilden, så att de är mjuka också utan kantutjämning. För bilder:
 `?rum-lapp=dl:kinden:kolla@2` (hållningen, vad hen gör och hur långt in).
 
+*Skylten går fri från huvudet* (2026-12-27, användarens felanmälan: Tejders ansikte stack igenom skylten). Hållningarna
+provades i november, och sedan kom tomteluvorna; hakan och näsan stack dessutom ut längre än skylten hölls. Nu prövas den
+varje bild mot huvudets yttersta punkter med allt som sitter på det (`lappSkal`, `lappFri` i rum-3d.js) och flyttas så
+mycket som fattas: med en hand ut åt sidan i en båge så långt armen når, annars framåt. Det är slutläget som rättas
+(`lappUppe`), så vägen från bordet är lika mjuk som förut, och den bågen går längre fram (`lappBage`). Med båda händerna
+hålls skylten framför den egna kroppen, halvvägs vänd mot den som tittar, för annars når inte den bortre armen, och man
+sitter rakt så länge. Den i mitten håller den högt framför tinningen (`mellan`) eller framför axeln (`axeln`) i stället för
+rakt upp, där grannens huvud skymde siffran. Uppmätt: förut var skylten inne i ett huvud i ungefär hälften av lägena, nu i
+inget av dem, med och utan högtidernas huvudbonader.
+
+En flaska som ligger, tomflaskan på fönsterbänken och DT:s dagen efter en dålig omgång, vilar på hela kroppen (`LIGG`).
+Förut lutade den några grader, så botten gick ner i bänken: glaset skymdes där, men etiketten syntes under den.
+
 Allt räknas ur omgångens data och ser likadant ut på alla enheter. Med dolda resultat (Dölj resultat) syns inget av det,
 utan stämpeln *Alla inne* ligger kvar. Protokollets texter står i `TEXT` i rum-block.js och tidningens i rum-tidning.js, och
 inte i replikfilen, eftersom de inte sägs högt; `npm run repliker` kollar dem mot det som är underkänt.

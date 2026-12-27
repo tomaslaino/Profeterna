@@ -212,17 +212,17 @@ const PILEA = { x: -62, z: 84 };
 // flaskan (sak), askkoppen (aska), cigaretten som ligger där
 // medan man väntar (cigg), kupongen när den är inne (lagg: x, z, vridning),
 // handen som vilar på bordet (vila) och DT:s extraflaska (flaska); tomma: DJ:s
-// tomflaskor på fönsterbänken (x och z i rummet och vinkeln, 0 = står) – bakom
+// tomflaskor på fönsterbänken (x och z i rummet, 0 = står, ±1 = ligger med halsen åt vänster eller höger) – bakom
 // honom på sidorna och längst till höger när han sitter bakom bordet, där de syns.
 // skylt: var skylten ligger på bordet när den är nere (lappar), i bordets axlar som
 // KOPP, och hur den är vriden i grader.
 const PLATSER = [
   { x: -338, z: 194, turn: 46, inre: 1, kupong: 1, sak: [47, 46], aska: [50, 62], cigg: [8, 58], lagg: [27.5, 52, 1.25], flaska: [80, 72],
-    tomma: [[-412, 16, 0], [-442, 30, -1.45]], skylt: [-50, -2, 5] },
+    tomma: [[-412, 16, 0], [-442, 30, -1]], skylt: [-50, -2, 5] },
   { x: -186, z: 106, turn: 2, inre: 0, kupong: 1, sak: [-27, 47], aska: [-29.7, 45], cigg: [4, 58], vila: [24.3, 48.3], lagg: [28.4, 47.4, -0.25], flaska: [54.5, 56.1],
-    tomma: [[40, 16, 0], [70, 30, 1.45]], skylt: [2, -52, -4] },
+    tomma: [[40, 16, 0], [70, 30, 1]], skylt: [2, -52, -4] },
   { x: -38, z: 194, turn: -46, inre: 0, kupong: 0, sak: [-44.5, 43.2], aska: [-50, 62], cigg: [-2.1, 55.6], lagg: [-21, 52, 0.3], flaska: [-80, 72],
-    tomma: [[40, 16, 0], [70, 30, 1.45]], skylt: [52, -4, -6] },
+    tomma: [[40, 16, 0], [70, 30, 1]], skylt: [52, -4, -6] },
 ];
 // Vem som sitter var: FIGS[i] sitter på PLATSER[(i + n) % 3]. De byter var
 // tredje dag (dagen i Stockholm ur Vader.nu(), räknat från den 25 oktober
@@ -1613,6 +1613,9 @@ export async function figurer(canvas, opt = {}) {
   })();
   const folieMat = mat('#ffffff', { map: folieTex, metalness: 0.55, roughness: 0.34, clearcoat: 0.4, envMapIntensity: 1 });
   const glass = new THREE.MeshPhysicalMaterial({ color: '#143a18', roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.88, envMapIntensity: 1.2 });
+  // (en flaska som ligger vilar på hela kroppen och är alltså vågrät: lutad gick botten ner i bänken, där
+  // glaset skymdes men etiketten syntes) LIGG: hur högt mitten är då, med etiketten och lite luft
+  const LIGG = 7.72 + 0.3;
   function bottle(parent) {
     const g = new THREE.Group();
     parent.add(g);
@@ -2833,6 +2836,7 @@ export async function figurer(canvas, opt = {}) {
   const polMat = new THREE.MeshPhysicalMaterial({ color: '#9a5a12', transparent: true, opacity: 0.78, roughness: 0.03, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false });
   function efterFig(o) {
     const F = o.F;
+    o.skal = null;
     for (const x of [...o.hc.children, ...o.fig.children, ...(o.aska ? o.aska.children : [])]) if (x.userData.efter) x.parent.remove(x);
     // papperskronan på huvudet (och på mössan), lite på sned
     if (DE.lage === 'bra' && DE.krona.includes(F.key)) {
@@ -2857,8 +2861,8 @@ export async function figurer(canvas, opt = {}) {
     // flaskan på sidan med halsen utåt, och pölen där den runnit ut
     const [fx, fz] = F.plats.flaska;
     const ut = Math.atan2(fx, fz);
-    o.extra.rotation.set(0, ut + Math.PI / 2, Math.PI / 2 + 0.1);
-    o.extra.position.set(fx, BORD.y + 7.7, fz);
+    o.extra.rotation.set(0, ut + Math.PI / 2, Math.PI / 2);
+    o.extra.position.set(fx, BORD.y + LIGG, fz);
     framsida(o.extra, o.fig);
     const hals = new THREE.Vector3(Math.sin(ut), 0, Math.cos(ut));
     const pol = new THREE.Mesh(new THREE.CircleGeometry(1, 40), polMat);
@@ -3432,8 +3436,8 @@ export async function figurer(canvas, opt = {}) {
     if (F.key === 'dj') {
       for (const [x, z, tilt] of Pl.tomma) {
         const e = bottle(fig);
-        e.rotation.z = tilt;
-        e.position.set(x - F.x, tilt ? 7.6 : 24.4, z - F.z).applyAxisAngle(UP, -F.turn * DEG);
+        e.rotation.z = tilt * Math.PI / 2;
+        e.position.set(x - F.x, tilt ? LIGG : 24.4, z - F.z).applyAxisAngle(UP, -F.turn * DEG);
         framsida(e, fig);
         e.userData.fast = true;
       }
@@ -4041,6 +4045,12 @@ export async function figurer(canvas, opt = {}) {
       roll -= lk.A.s * b.roll * w;
       yaw += lk.A.s * b.titta * w;
       twist += b.twist * w;
+      // (skylten ryms bara framför ansiktet om man sitter rakt)
+      const tv = w * Math.min(1, lk.L.tva + lk.L.fram);
+      if (tv > 0) {
+        lean += Math.min(0, -0.03 - lean) * tv;
+        pitch += Math.min(0, -0.03 - pitch) * tv;
+      }
       // ner till bordet och upp igen: man böjer sig fram och tittar ner
       const ned = lk.w * (1 - lk.lyft);
       lean += 0.2 * ned;
@@ -4366,7 +4376,7 @@ export async function figurer(canvas, opt = {}) {
   const LP = {};
   const LP_TID = 1.35;
   const LP_BORD = 0.42;
-  const LP_VILA = { tva: 0 };
+  const LP_VILA = { tva: 0, fram: 0 };
   const LAPP_P = 30;
   const LAPP_BYT = 1.3;
   const LAPP_LUCKA = [6, 17];
@@ -8026,22 +8036,33 @@ export async function figurer(canvas, opt = {}) {
     }
     return o.bild;
   }
+  // Bildens axlar vridna del av vägen (k) mot dit figuren är vänd. Med båda händerna hålls skylten framför
+  // den egna kroppen (LV_VAR), annars når inte den bortre armen, och vänds halvvägs mot den som tittar (LV_MOT).
+  const LV_VAR = 0.85;
+  const LV_MOT = 0.5;
+  function vridAxlar(o, k) {
+    const B = bildAxlar(o);
+    if (k <= 0) return B;
+    QY.setFromAxisAngle(UP, -Math.atan2(B.z.x, B.z.z) * k);
+    return { x: B.x.clone().applyQuaternion(QY), y: B.y.clone().applyQuaternion(QY), z: B.z.clone().applyQuaternion(QY) };
+  }
   // Handen som håller skylten, i figurens axlar (rum-tecken.js, LAPP_HALL).
   function lappLage(o, A, lp) {
     const L = lp.L;
-    const B = bildAxlar(o);
-    const V = (a) => B.x.clone().multiplyScalar(A.s * a[0]).addScaledVector(B.y, a[1]).addScaledVector(B.z, a[2]);
+    const i = (B) => (a) => B.x.clone().multiplyScalar(A.s * a[0]).addScaledVector(B.y, a[1]).addScaledVector(B.z, a[2]);
+    const V = i(vridAxlar(o, L.tva * LV_MOT));
+    const Vp = i(vridAxlar(o, L.tva * LV_VAR));
     const n = o.F.a + o.F.b;
     const S0 = shoulder(o, A);
     if (L.tva > 0) S0.lerp(shoulder(o, lp.B), L.tva * 0.5);
-    const d = V(L.p);
+    const d = Vp(L.p);
     if (L.tva < 0.5 && d.length() > 0.95) d.setLength(0.95);
     const y = V(L.y).normalize();
     const z = V(L.z);
     z.addScaledVector(y, -z.dot(y)).normalize();
     if (L.vrid) z.applyAxisAngle(y, L.vrid * A.s);
     if (L.vink) y.applyAxisAngle(z, L.vink * A.s);
-    return { p: S0.addScaledVector(d, n), y, z, pole: V(L.pole) };
+    return { p: S0.addScaledVector(d, n), y, z, pole: Vp(L.pole) };
   }
   // Den andra handen i skyltens andra hörn: den första speglad i skyltens mittlinje (lappStall).
   function lappAndra(o, A, lp) {
@@ -8050,7 +8071,7 @@ export async function figurer(canvas, opt = {}) {
     const p = c.hp.clone().addScaledVector(r, 2 * c.p.clone().sub(c.hp).dot(r));
     const y = new THREE.Vector3(0, 1, 0).applyQuaternion(c.hq);
     y.addScaledVector(r, -2 * y.dot(r));
-    const B = bildAxlar(o);
+    const B = vridAxlar(o, lp.L.tva * LV_VAR);
     const pole = B.x.clone().multiplyScalar(A.s * lp.L.pole[0]).addScaledVector(B.y, lp.L.pole[1]).addScaledVector(B.z, lp.L.pole[2]);
     return { p, y, z: new THREE.Vector3(0, 0, 1).applyQuaternion(c.hq), pole };
   }
@@ -8113,9 +8134,9 @@ export async function figurer(canvas, opt = {}) {
       const iLapp = lp && lp.A === A && lp.w > 0 && !(ks && ks.A === A);
       const iAndra = lp && lp.B === A && lp.L.tva > 0 && lp.lyft > 0 && lp.kort && !(ks && ks.A === A);
       if (iLapp) {
-        const upp = lp.lyft > 0 ? lappLage(o, A, lp) : null;
+        const upp = lp.lyft > 0 ? lappUppe(o, A, lp, Ks) : null;
         if (lp.lyft < 1) lp.bord = lappBord(o, A);
-        hp = lerpPose(hp, !upp ? lp.bord : lp.lyft < 1 ? lappBage(o, lerpPose(lp.bord, upp, lp.lyft), lp.lyft) : upp, lp.w);
+        hp = lerpPose(hp, !upp ? lp.bord : lp.lyft < 1 ? lappBage(o, lerpPose(lp.bord, upp, lp.lyft), lp.lyft, lp.L) : upp, lp.w);
       } else if (iAndra) hp = lerpPose(hp, lappAndra(o, A, lp), lp.L.tva * sm(0.25, 0.9, lp.lyft));
       const grepp = iLapp ? lp.w : iAndra ? lp.L.tva * sm(0.25, 0.9, lp.lyft) : 0;
       // (den som pekar på tv:n ställer ifrån sig det hen har i handen)
@@ -8311,8 +8332,9 @@ export async function figurer(canvas, opt = {}) {
     return { p: new THREE.Vector3(S.x + mot.x * r, y, S.z + mot.z * r), y: mot.clone().setY(-0.12), z: new THREE.Vector3(0, 1, 0.05), pole: new THREE.Vector3(A.s, -0.3, -0.6) };
   }
   // På vägen mellan bordet och uppe går handen framför hakan, inte genom huvudet.
-  function lappBage(o, P, lyft) {
-    P.p.add(new THREE.Vector3(0, 0, 0.3 * (o.F.a + o.F.b) * Math.sin(Math.PI * lyft)).applyAxisAngle(UP, -o.F.turn * DEG));
+  // (längst fram när den ska ut åt sidan: hålls den framför kroppen är handen redan där)
+  function lappBage(o, P, lyft, L) {
+    P.p.add(new THREE.Vector3(0, 0, (0.65 - 0.35 * L.tva - 0.5 * L.fram) * (o.F.a + o.F.b) * Math.sin(Math.PI * lyft)).applyAxisAngle(UP, -o.F.turn * DEG));
     return P;
   }
   const lappUt = new THREE.Vector3();
@@ -8361,18 +8383,7 @@ export async function figurer(canvas, opt = {}) {
     m.userData.ligger = false;
     delete m.userData.hem;
     m.visible = Boolean(syns);
-    const L = lp.L;
-    const s = lp.A.s;
-    const q = o.F.arm * H.scale.x;
-    const a = s * L.rot;
-    const sa = Math.sin(a);
-    const ca = Math.cos(a);
-    const e = q * LAPP_GREPP.under + Math.abs(ca) * (LAPP_H / 2) + Math.abs(sa) * (LAPP_V / 2);
-    const xs = s * L.x * LAPP_V;
-    // (handen under skylten: den vrids kring handen; i dess sida: ute i fingrarnas riktning)
-    m.position.set((-sa * e + ca * xs) * (1 - L.sida), (ca * e + sa * xs) * (1 - L.sida) + e * L.sida, -(q * 0.6 + 0.5)).applyQuaternion(H.quaternion).add(H.position);
-    lappRz.setFromAxisAngle(LAPP_Z, a);
-    m.quaternion.copy(H.quaternion).multiply(lappRz).multiply(lappRy);
+    lappIHand(o, lp, H, m);
     if (lp.lyft < 1) {
       const v = lappVila(o);
       // (skylten på samma avstånd från handen hela vägen, så att handen inte går igenom den)
@@ -8385,6 +8396,167 @@ export async function figurer(canvas, opt = {}) {
     }
     m.updateMatrix();
     lp.kort = { p: m.position, q: m.quaternion, hp: H.position, hq: H.quaternion };
+  }
+  // Skylten m uppe i handen H, som hållningen säger.
+  function lappIHand(o, lp, H, m) {
+    const L = lp.L;
+    const s = lp.A.s;
+    const q = o.F.arm * H.scale.x;
+    const a = s * L.rot;
+    const sa = Math.sin(a);
+    const ca = Math.cos(a);
+    const e = q * LAPP_GREPP.under + Math.abs(ca) * (LAPP_H / 2) + Math.abs(sa) * (LAPP_V / 2);
+    const xs = s * L.x * LAPP_V;
+    // (handen under skylten: den vrids kring handen; i dess sida: ute i fingrarnas riktning)
+    m.position.set((-sa * e + ca * xs) * (1 - L.sida), (ca * e + sa * xs) * (1 - L.sida) + e * L.sida, -(q * 0.6 + 0.5)).applyQuaternion(H.quaternion).add(H.position);
+    lappRz.setFromAxisAngle(LAPP_Z, a);
+    m.quaternion.copy(H.quaternion).multiply(lappRz).multiply(lappRy);
+  }
+
+  // Skylten fri från huvudet (2026-12-27). Hållningarna säger bara var handen är, och huvudena är olika
+  // stora, rör sig och har olika saker på sig: tomteluvans kant och tofs, näsan och hakan stack rakt
+  // igenom kartongen. Därför prövas den varje bild mot huvudets yttersta punkter med allt som sitter på
+  // det (lappSkal) och flyttas så mycket som fattas: med en hand utåt sidan – handen går i en båge, så
+  // långt armen når – och sedan, som med båda händerna, framåt mot den som tittar.
+  // Punkterna, i huvudets axlar: den som är längst ut åt varje håll från mitten. En gång per huvud.
+  const SKAL_A = 52;
+  const SKAL_H = 26;
+  function lappSkal(o) {
+    if (o.skal) return o.skal;
+    const langst = new Float32Array(SKAL_A * SKAL_H);
+    const punkt = new Array(SKAL_A * SKAL_H);
+    const v = new THREE.Vector3();
+    const ga = (x, M) => {
+      if (!x.visible && x !== o.earPen) return;
+      if (x !== o.hc) {
+        if (x.matrixAutoUpdate) x.updateMatrix();
+        M = M.clone().multiply(x.matrix);
+      }
+      const pos = x.isMesh && x.geometry.attributes.position;
+      if (pos) for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(M);
+        const r = v.length();
+        if (r < 1) continue;
+        const a = Math.min(SKAL_A - 1, Math.floor((Math.atan2(v.x, v.z) / (2 * Math.PI) + 0.5) * SKAL_A));
+        const k = a + SKAL_A * Math.min(SKAL_H - 1, Math.floor((Math.acos(v.y / r) / Math.PI) * SKAL_H));
+        if (r > langst[k]) { langst[k] = r; punkt[k] = [v.x, v.y, v.z]; }
+      }
+      for (const y of x.children) ga(y, M);
+    };
+    ga(o.hc, new THREE.Matrix4());
+    o.skal = new Float32Array(punkt.filter(Boolean).flat());
+    return o.skal;
+  }
+  // → vägen för handen i figurens axlar, eller null när skylten redan går fri. En punkt strax utanför
+  // skyltens kant eller strax bakom den räknas lite (LF_MJUK), så att skylten glider undan och inte hoppar.
+  const LF_LUFT = 2.5;
+  const LF_MJUK = 3;
+  const LF_BUF = [new Float32Array(0), new Float32Array(0)];
+  const LF_KORT = new THREE.Object3D();
+  // Handen uppe (lappLage) med skylten fri. Det är slutläget som rättas, så vägen från bordet är lika mjuk.
+  function lappUppe(o, A, lp, Ks) {
+    const hp = lappLage(o, A, lp);
+    if (!A.fingerHand) A.fingerHand = fingerHand(o.F.arm, o.hud, o.fig, A.s);
+    const H = A.fingerHand;
+    H.scale.setScalar(TK_STOR);
+    orient(H, hp.p, hp.y, hp.z);
+    H.updateMatrix();
+    lappIHand(o, lp, H, LF_KORT);
+    LF_KORT.updateMatrix();
+    const d = lappFri(o, lp, H, Ks);
+    if (d) hp.p.add(d);
+    return hp;
+  }
+  function lappFri(o, lp, H, Ks) {
+    const B = vridAxlar(o, lp.L.tva * LV_MOT);
+    const s = lp.A.s;
+    const ut = B.x.clone().multiplyScalar(s);
+    const axlar = [ut, B.y, B.z];
+    const m = LF_KORT;
+    const e = m.matrix.elements;
+    // skyltens halva mått och huvudets punkter från skyltens mitt: utåt, uppåt och framåt i bilden
+    const [mx, my, mz] = axlar.map((d) => LF_LUFT + Math.abs(d.x * e[0] + d.y * e[1] + d.z * e[2]) * LAPP_V / 2 + Math.abs(d.x * e[4] + d.y * e[5] + d.z * e[6]) * LAPP_H / 2);
+    const punkter = (hs, k) => {
+      let n = 0;
+      for (const [skal, M] of hs) {
+        if (LF_BUF[k].length < n + skal.length) { const x = new Float32Array(n + skal.length); x.set(LF_BUF[k].subarray(0, n)); LF_BUF[k] = x; }
+        const P = LF_BUF[k];
+        for (let i = 0; i < skal.length; i += 3) {
+          HT.set(skal[i], skal[i + 1], skal[i + 2]).applyMatrix4(M).sub(m.position);
+          P[n++] = HT.dot(ut);
+          P[n++] = HT.dot(B.y);
+          P[n++] = HT.dot(B.z);
+        }
+      }
+      return n;
+    };
+    const n = punkter([[lappSkal(o), o.huvForm.K.m]], 0);
+    const P = LF_BUF[0];
+    let u = 0;
+    let y = 0;
+    let f = 0;
+    // hur mycket som fattas åt sidan (c = 0) eller framåt (c = 2)
+    // (under noll: så mycket luft är det)
+    const fattas = (c) => {
+      let d = -99;
+      for (let i = 0; i < n; i += 3) {
+        const py = Math.abs(P[i + 1] - y) - my;
+        const px = P[i] - u;
+        const pz = P[i + 2] - f;
+        const k = c ? pz + mz - LF_MJUK * (Math.max(0, py) + Math.max(0, Math.abs(px) - mx)) : px + mx - LF_MJUK * (Math.max(0, py) + Math.max(0, -mz - pz));
+        if (k > d) d = k;
+      }
+      return d;
+    };
+    // handleden från axeln, och hur långt armen når
+    const L = lp.L;
+    const N = (o.F.a + o.F.b) * 0.97;
+    const wr = H.userData.wrist.clone().applyMatrix4(H.matrix);
+    const w = wr.clone().sub(shoulder(o, lp.A));
+    const [wx, wy, wz] = axlar.map((d) => w.dot(d));
+    const rot = (x) => Math.sqrt(Math.max(0, x));
+    // (så högt armen når dit)
+    const ner = () => { y = Math.min(0, rot(N * N - (wx + u) ** 2 - (wz + f) ** 2) - wy); };
+    const utat = (del) => {
+      for (let i = 0; i < 3; i++) {
+        const d = fattas(0) * del;
+        if (d < 0.05) return;
+        u = Math.max(u, Math.min(u + d, rot(0.94 * N * N - (wz + f) ** 2) - wx));
+        ner();
+      }
+    };
+    if (L.tva + L.fram < 1) utat((1 - L.tva) * (1 - L.fram));
+    // (den i mitten: in från grannens huvud, som är närmare kameran och annars skymmer skylten)
+    if (L.fram > 0 && Ks.length > 1) {
+      const g = punkter(Ks.slice(1).map((K) => [lappSkal(figs.find((x) => x.F.head === K.P)), K.m]), 1);
+      const G = LF_BUF[1];
+      let d = 0;
+      for (let i = 0; i < g; i += 3) if (G[i] > 0) d = Math.max(d, u + mx - G[i] - LF_MJUK * (Math.max(0, Math.abs(G[i + 1] - y) - my) + Math.max(0, -mz - G[i + 2])));
+      u -= Math.min(d, 0.3 * N) * L.fram;
+    }
+    if (L.tva < 1) {
+      for (let i = 0; i < 3; i++) {
+        const d = fattas(2);
+        if (d < 0.05) break;
+        f = Math.max(f, Math.min(f + d, rot(0.94 * N * N - (wx + u) ** 2) - wz));
+        ner();
+      }
+      f *= 1 - L.tva;
+      y *= 1 - L.tva;
+    }
+    if (L.tva > 0) {
+      // (den andra handen, i skyltens andra kant, ska också nå)
+      const r = new THREE.Vector3(1, 0, 0).applyQuaternion(H.quaternion);
+      const w2 = wr.addScaledVector(r, 2 * m.position.clone().sub(wr).dot(r)).sub(shoulder(o, lp.B));
+      const [ax, ay, az] = axlar.map((d) => w2.dot(d));
+      const d = fattas(2);
+      const nar = Math.min(rot(N * N - (wx + u) ** 2 - (wy + y) ** 2) - wz, rot(N * N - ax * ax - ay * ay) - az) - f;
+      // (når de inte: närmare, så långt det finns luft)
+      f += (d > 0 ? Math.min(d, Math.max(0, nar)) : Math.min(0, Math.max(d, nar))) * L.tva;
+    }
+    if (L.tva + L.fram < 1) utat((1 - L.tva) * (1 - L.fram));
+    if (Math.abs(u) + Math.abs(f) - y < 0.05) return null;
+    return ut.multiplyScalar(u).addScaledVector(B.y, y).addScaledVector(B.z, f);
   }
 
   // ---------- röken ----------

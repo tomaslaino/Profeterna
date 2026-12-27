@@ -144,6 +144,7 @@ export function blanda(a, b, k) {
 //           (rot −π/2), i stället för under den
 //     x     skylten i sidled i handen, i dess bredder: + åt tummen
 //     tva   1: den andra handen håller i andra hörnet
+//     fram  1: är huvudet i vägen flyttas skylten fram i första hand, annars utåt (lappFri i rum-3d.js)
 //   kropp(t) → lean, pitch, roll (+ huvudet åt skylten), titta (+ blicken åt den), twist
 //   gor: det man kan göra med den medan man håller den så
 //   LAPP_GOR: { len: sekunder, f(l) → p: läggs till, vrid, vink, rot, kropp } (l från 0)
@@ -174,7 +175,7 @@ export const LAPP_HALL = {
   },
   // Med båda händerna framför bröstet, som på häktet.
   brost: {
-    lage: (t) => ({ p: [0.2, -0.42 + 0.006 * sin(t * 0.9), 0.62], y: [0.03, 1, 0.1], z: [0, 0.1, -1], pole: [1, -1, -0.15], rot: 0, x: 0.3, tva: 1 }),
+    lage: (t) => ({ p: [0.2, -0.4 + 0.006 * sin(t * 0.9), 0.72], y: [0.03, 1, 0.1], z: [0, 0.1, -1], pole: [1, -1, -0.15], rot: 0, x: 0.3, tva: 1 }),
     kropp: () => ({ pitch: 0.05, lean: 0.03 }),
     gor: ['pump', 'skaka'],
   },
@@ -184,11 +185,17 @@ export const LAPP_HALL = {
     kropp: () => ({ roll: -0.05, pitch: 0.03, lean: 0.03 }),
     gor: ['vift', 'kolla', 'vand'],
   },
-  // Den som sitter i mitten: mellan huvudena, och över dem.
+  // Den som sitter i mitten: högt framför tinningen, så att grannens huvud inte skymmer siffran.
   mellan: {
-    lage: (t) => ({ p: [0.38, 0.76 + 0.008 * sin(t * 0.9), 0.3], y: [0.02, 1, 0.06], z: [0, 0, -1], pole: POL, rot: 0.03, x: 0, tva: 0 }),
-    kropp: () => ({ pitch: -0.02, roll: 0.03 }),
+    lage: (t) => ({ p: [0.3, 0.52 + 0.008 * sin(t * 0.9), 0.6], y: [0.02, 1, 0.06], z: [0, 0, -1], pole: POL, rot: 0.03, x: 0, fram: 1, tva: 0 }),
+    kropp: () => ({ pitch: -0.05, roll: -0.05, lean: -0.05 }),
     gor: ['vift', 'pump', 'kolla'],
+  },
+  // Och framför axeln, som ett kort man visar i dörren.
+  axeln: {
+    lage: (t) => ({ p: [0.3, -0.06 + 0.008 * sin(t * 0.7), 0.7], y: [0.06, 1, 0.05], z: [0, 0, -1], pole: [1, -0.9, -0.2], rot: 0.04 + 0.02 * sin(t * 0.6), x: 0, fram: 1, tva: 0 }),
+    kropp: () => ({ pitch: -0.02, roll: -0.03, lean: -0.03 }),
+    gor: ['pump', 'kolla', 'vand'],
   },
   // Framför ansiktet, så att bara ögonen syns över kanten: det är inget man ställer upp på.
   gom: {
@@ -206,21 +213,21 @@ export const LAPP_GOR = {
   // Skakar den med båda händerna, som för att bläcket ska torka.
   skaka: { len: 1.9, f: (l) => { const k = klock(0.05, 0.25, 1.45, 1.85, l); return { p: [0.02 * k * sin(l * 22), 0.015 * k * sin(l * 17), 0], rot: 0.035 * k * sin(l * 22), kropp: { pitch: 0.02 * k } }; } },
   // Vänder den mot sig, kontrollerar att det stämmer och nickar.
-  kolla: { len: 4.8, f: (l) => { const k = klock(0.15, 0.8, 3.7, 4.5, l); const nick = klock(2.1, 2.3, 2.8, 3.05, l); return { p: [-0.1 * k, -0.08 * k, 0.1 * k], vrid: -1.3 * k, kropp: { titta: 0.65 * k, pitch: 0.05 * k + 0.1 * nick } }; } },
+  kolla: { len: 4.8, f: (l) => { const k = klock(0.15, 0.8, 3.7, 4.5, l); const nick = klock(2.1, 2.3, 2.8, 3.05, l); return { p: [0, -0.12 * k, -0.06 * k], vrid: -1.3 * k, kropp: { titta: 0.65 * k, pitch: 0.05 * k + 0.1 * nick } }; } },
   // Armen tröttnar: skylten sjunker sakta, tills hen kommer på sig och rycker upp den.
   trott: { len: 7.2, f: (l) => { const ned = sm(0, 4.6, l) * (1 - sm(4.85, 5.05, l)); const upp = klock(4.9, 5.05, 5.2, 5.9, l); return { p: [0.03 * ned, -0.34 * ned + 0.04 * upp, 0], rot: 0.22 * ned - 0.04 * upp, kropp: { pitch: 0.05 * ned - 0.09 * upp, lean: 0.03 * ned - 0.02 * upp } }; } },
   // Har råkat vända den fel: baksidan mot en, tills hen ser efter och vänder rätt.
-  vand: { len: 4.6, f: (l) => { const k = klock(0.1, 0.65, 3.3, 3.95, l); const se = klock(1.1, 1.6, 2.7, 3.2, l); return { vrid: 3.14 * k, kropp: { titta: 0.3 * se, pitch: 0.08 * se } }; } },
+  vand: { len: 4.6, f: (l) => { const k = klock(0.1, 0.65, 3.3, 3.95, l); const se = klock(1.1, 1.6, 2.7, 3.2, l); return { p: [0.08 * k, -0.14 * k, -0.14 * k], vrid: 3.14 * k, kropp: { titta: 0.3 * se, pitch: 0.08 * se } }; } },
 };
 export const LAPP_MENY = [
   ['hogt', 'gom', 'kinden', 'lat', 'brost', 'ut'],
-  ['hogt', 'gom', 'mellan', 'brost'],
+  ['mellan', 'gom', 'axeln', 'brost'],
   ['hogt', 'gom', 'kinden', 'lat', 'brost', 'ut'],
 ];
 // Blandar två hållningar (k) och lägger till det man gör (d).
 const blandaV = (a, b, k) => (k <= 0 ? a : k >= 1 ? b : mix(a, b, k));
 export function lappBlanda(a, b, k, d) {
-  const L = { p: blandaV(a.p, b.p, k), y: blandaV(a.y, b.y, k), z: blandaV(a.z, b.z, k), pole: blandaV(a.pole, b.pole, k), rot: a.rot + (b.rot - a.rot) * k, sida: (a.sida || 0) + ((b.sida || 0) - (a.sida || 0)) * k, x: a.x + (b.x - a.x) * k, tva: a.tva + (b.tva - a.tva) * k, vrid: 0, vink: 0 };
+  const L = { p: blandaV(a.p, b.p, k), y: blandaV(a.y, b.y, k), z: blandaV(a.z, b.z, k), pole: blandaV(a.pole, b.pole, k), rot: a.rot + (b.rot - a.rot) * k, sida: (a.sida || 0) + ((b.sida || 0) - (a.sida || 0)) * k, x: a.x + (b.x - a.x) * k, tva: a.tva + (b.tva - a.tva) * k, fram: (a.fram || 0) + ((b.fram || 0) - (a.fram || 0)) * k, vrid: 0, vink: 0 };
   if (d) {
     if (d.p) L.p = L.p.map((v, i) => v + d.p[i]);
     L.rot += d.rot || 0;
