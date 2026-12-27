@@ -5,8 +5,8 @@
 // Fliken Olympen (#olympen, först Kampen – filerna heter kampen): gängets
 // inbördes kamp om tipsen, säsongen igenom.
 // Samma tips och poäng som Omgångens tippare överst (tippare.js, tippoang.js):
-// 1 för rätt minus modellens chans för tipset före avspark – plus är bättre än
-// modellen, minus sämre.
+// så stor del av svenska folket som resultatet slog ut, minus vad tecknen
+// kostade – plus är bättre än modellen, minus sämre.
 //
 // Omgångarna är de avslutade ur data/tippare.json (src/tippare.js, med
 // matcherna och allas tecken) och – medan den pågår – omgången ur
@@ -72,7 +72,8 @@ function kampLive(frozen, now) {
       if (sign) tips[p.id] = sign;
     }
     const res = st.state === 'final' && st.res != null ? Tippoang.SIGNS[st.res] : null;
-    return { id: x.id, match: teamsOf(st), ...(res ? { res } : {}), ...(model ? { model } : {}), tips };
+    const folk = tpFolket(x.id);
+    return { id: x.id, match: teamsOf(st), ...(res ? { res } : {}), ...(model ? { model } : {}), ...(folk ? { folk } : {}), tips };
   }).filter(Boolean);
   // Leder och Sist blir orakel och Ikaros först när omgången är klar.
   const people = s.people.map(({ rows, award, ...p }) => (s.done && award ? { ...p, award } : p));
@@ -94,7 +95,7 @@ function kampLive(frozen, now) {
 
 // Omgångarna i tidsordning, den som pågår sist. Var och en har people
 // [{id, name, none?, n, ok, pts, award?}], model {n, ok, pts} och matches
-// [{id, match, res?, model?, tips}] – res bara när matchen är avgjord.
+// [{id, match, res?, model?, folk?, tips}] – res bara när matchen är avgjord.
 function kampRounds(now = Date.now()) {
   const all = (TP.season && TP.season.rounds) || [];
   const hidden = all.filter(tpRoundHidden);

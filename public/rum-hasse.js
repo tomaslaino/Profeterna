@@ -2976,7 +2976,7 @@ window.RumHasse = (() => {
   // rum-hasse-repliker.js). Det som räknas är hans kupong i tävlingen om han spelade omgången
   // (data/tippare.json), annars det han sa om matcherna, alltså raderna i listan. Rättningen är
   // poängtavlans (tpRows i tippare.js), så om matcher du har valt att dölja säger han inget. Hur det gick
-  // följer poängen, antal rätt mot vad chanserna var värda (i standardavvikelser): på en hel kupong med
+  // följer poängen, mot vad som var att vänta (i standardavvikelser, Tippoang.utslag): på en hel kupong med
   // garderingar är nio rätt av tretton dåligt, och på sex ensamma tecken är fyra rätt bra. Bra kräver också
   // fler rätt än fel, även när skrällarna satt.
   const BRA = 0.6;
@@ -3018,10 +3018,9 @@ window.RumHasse = (() => {
     if (!rader.length) return null;
     if (rader.some((r) => r.state === 'hidden')) return { lage: 'dolt' };
     if (rader.some((r) => r.pts == null)) return { lage: 'pagar' };
-    const { n, ok, pts } = Tippoang.tally(rader);
-    const spridning = Math.sqrt(rader.reduce((a, r) => a + r.prob * (1 - r.prob), 0));
-    const z = spridning ? pts / spridning : 0;
-    const lage = n >= 3 && !ok ? 'inget' : n >= 3 && ok === n && spridning ? 'alla' : z >= BRA && ok * 2 > n ? 'bra' : z <= -BRA ? 'daligt' : 'mitten';
+    const { n, ok } = Tippoang.tally(rader);
+    const z = Tippoang.utslag(rader);
+    const lage = n >= 3 && !ok ? 'inget' : n >= 3 && ok === n && rader.some((r) => r.prob < 1) ? 'alla' : z >= BRA && ok * 2 > n ? 'bra' : z <= -BRA ? 'daligt' : 'mitten';
     return { lage, n, ok, plats: spelade ? hansPlats(lista) : null, exakt: sagtExakt(lista, tips) };
   }
   // Vad han gör när han har sagt sitt.
@@ -3352,12 +3351,11 @@ window.RumHasse = (() => {
     let sist = false;
     if (p) {
       ({ ok, n } = p);
-      const s = Math.sqrt((p.rows || []).reduce((a, r) => a + (r && r.prob != null ? r.prob * (1 - r.prob) : 0), 0));
-      z = s ? p.pts / s : 0;
+      z = Tippoang.utslag(p.rows || []);
       sist = p.award === 'worst';
     } else if (sum.backe && sum.backe.n) {
       ({ ok, n } = sum.backe);
-      z = sum.backe.pts / Math.sqrt(n * 0.2);
+      z = sum.backe.utslag;
     } else return null;
     return { lage: n >= 3 && !ok ? 'inget' : sist ? 'sist' : z <= -BRA ? 'daligt' : null, ok, n };
   }

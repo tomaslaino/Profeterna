@@ -12,12 +12,13 @@
 // (gradeRow i kupong.js: ställningen efter 90 minuter, liveställningen och
 // spoilerskyddet).
 //
-// Poängen (tippoang.js, samma som bygget): 1 om tipset satt (annars 0) minus
-// modellens chans för tipset före avspark – för en gardering chanserna ihop.
-// Mätt med modellens egna sannolikheter är det väntade 0 vad man än tippar, så
-// summan visar hur mycket bättre (plus) eller sämre (minus) än modellen man
-// tippade. Modellens eget tips (det troligaste utfallet) räknas likadant och
-// står med som jämförelse.
+// Poängen (tippoang.js, samma som bygget): så stor del av svenska folket som
+// resultatet slog ut om tipset satt, minus vad tecknen kostade. Kostnaden är
+// vad tecknen är värda i snitt med modellens egna sannolikheter, så det väntade
+// är 0 vad man än tippar och summan visar hur mycket bättre (plus) eller sämre
+// (minus) än modellen man tippade. Modellens eget tips (det troligaste utfallet)
+// räknas likadant och står med som jämförelse. Svenska folket kommer från
+// Svenska Spel (folket.js, tpFolket).
 //
 // Säsongen är de avslutade omgångarna som bygget har frusit in
 // (src/tippare.js → data/tippare.json), med poängen per person redan räknad –
@@ -25,7 +26,7 @@
 //
 // Läses efter kupong.js och tippoang.js och använder deras hjälpare (KP,
 // gradeRow, matchById, teamsOf, scoreText, dateRange, loadCoupons,
-// whenMatches, kpNum, Tippoang).
+// whenMatches, Tippoang) och Folket (folket.js).
 
 const TP = {
   round: null, // omgången som GET …/samtal visar den, eller null
@@ -33,6 +34,7 @@ const TP = {
   busy: null,
   open: false, // Poäng per match utfälld
   season: null, // data/tippare.json
+  folk: null, // matchens id → Svenska folket, ur säsongen (tpFolket)
   html: null,
   pol: null, // polaroiderna på förstasidan
 };
@@ -71,15 +73,31 @@ function tpModelSigns(round) {
   return out;
 }
 
+// Svenska folket för en match, [1, X, 2] i procent, eller null: ur säsongens omgångar
+// (data/tippare.json, som de stod vid spelstoppet), annars ur omgången som spelas
+// (Folket, som rummet hämtar, fill i rum.js). Tills de har kommit räknar poängen med modellen.
+function tpFolket(id) {
+  const k = String(id);
+  if (TP.season && TP.folkAv !== TP.season) {
+    TP.folkAv = TP.season;
+    TP.folk = new Map((TP.season.rounds || []).flatMap((r) => (r.matches || []).filter((m) => m.folk).map((m) => [String(m.id), m.folk])));
+  }
+  const sparat = TP.folk && TP.folk.get(k);
+  if (sparat) return sparat;
+  const spel = TP.round && TP.round.spel;
+  const i = spel && spel.nr && window.Folket ? Folket.info(spel) : null;
+  return (i && i.rader[k] && i.rader[k].folket) || null;
+}
+
 // Tecknen per match → rättade rader med poäng (null = inget tips i matchen).
 function tpRows(round, signs, now) {
   return round.matcher.map((x) => {
     const sign = Tippoang.sign(signs && signs[x.id]);
     if (!sign) return null;
     const r = gradeRow({ id: x.id, sign, label: x.match }, now);
-    const prob = Tippoang.chance(sign, r.p);
     const done = r.state === 'final' && r.hit != null;
-    return { ...r, prob, pts: done ? Tippoang.points(r.hit, prob) : null };
+    const { prob, pts, varians } = Tippoang.rattat(sign, { res: done ? r.res : null, model: r.pr, folk: tpFolket(x.id) });
+    return { ...r, prob, pts, varians };
   });
 }
 
@@ -98,7 +116,7 @@ function tpHasse(round) {
 
 function tpScore(round, now) {
   // Omgångens läge, oberoende av tecknen.
-  const status = round.matcher.map((x) => gradeRow({ id: x.id, sign: '1X2', label: x.match }, now));
+  const status = round.matcher.map((x) => ({ ...gradeRow({ id: x.id, sign: '1X2', label: x.match }, now), folk: tpFolket(x.id) }));
   const counted = status.filter((r) => r.state !== 'off' && r.state !== 'missing');
   const s = {
     status,
@@ -136,7 +154,7 @@ function tpScore(round, now) {
 
 const tpPts = (x) => {
   const v = Tippoang.runda(x);
-  return v > 0 ? `+${kpNum(v)}` : v < 0 ? `−${kpNum(-v)}` : kpNum(0);
+  return v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
 };
 
 // Omgångens namn (som AI:n gav den, src/tippare.js och samtal.js). I

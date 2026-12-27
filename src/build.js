@@ -62,7 +62,7 @@ const { elvaFor } = require('./startelvor');
 const { teamFiles } = require('./teamstats');
 const { readCoupons, REPO, BRANCH } = require('./coupons');
 const { buildHistory } = require('./history');
-const { buildTippare, fetchSamtal, roundNames, roundNotes } = require('./tippare');
+const { buildTippare, fetchSamtal, fetchFolket, roundNames, roundNotes } = require('./tippare');
 const { highlightsByMatch, youtubeByMatch } = require('./hojdpunkter');
 const { minifySite, packaBinart } = require('./minify');
 const { buntaSidan } = require('./bunta');
@@ -85,10 +85,10 @@ const UPDATE_EVERY_MINUTES = 30;
 // couponEndpoint: Spara-knappen för kupongen – undefined = enligt
 // config/kupong.js, null = ingen (bara GitHub-länken), annars adressen.
 // samtal: omgången och den förra ur GET …/samtal (hämtas av build() med
-// --journal, src/tippare.js).
+// --journal, src/tippare.js), och folket Svenska folket till dem som saknar det.
 // minify: JavaScript och CSS i mindre form (src/minify.js), som på GitHub
 // Actions; lokalt står koden kvar som den är skriven.
-function writeSite(outDir = OUT, { journal = false, couponEndpoint, samtal = null, minify = false } = {}) {
+function writeSite(outDir = OUT, { journal = false, couponEndpoint, samtal = null, folket = {}, minify = false } = {}) {
   const tmp = `${outDir}.tmp`;
   fs.rmSync(tmp, { recursive: true, force: true });
   fs.cpSync(PUBLIC, tmp, { recursive: true });
@@ -319,7 +319,7 @@ function writeSite(outDir = OUT, { journal = false, couponEndpoint, samtal = nul
   // data/tippar-historik.json.
   let tippare;
   try {
-    tippare = buildTippare({ samtal, matches: list.matches, freeze: journal });
+    tippare = buildTippare({ samtal, folket, matches: list.matches, freeze: journal });
   } catch (err) {
     console.error('[build] tipparna:', err);
     tippare = { rounds: [], errors: [String(err.message || err)], added: [], frozen: [] };
@@ -399,9 +399,8 @@ function couponSaveInfo(override) {
 }
 
 // Inför samtalet: gängets egna tips ligger i samma tjänst (…/kupong →
-// …/samtal, lokalt /api/samtal), gang är vilka som tippar och regel hur
-// många spikar och garderingar en kupong har (config/kupong.js). Omgångens
-// namn ligger i data/omgangsnamn.json. rummet är tjänsten som visar tobaksaffären vilka i gänget som
+// …/samtal, lokalt /api/samtal), gang är vilka som tippar och regel vad en
+// kupong får kosta (config/kupong.js). Omgångens namn ligger i data/omgangsnamn.json. rummet är tjänsten som visar tobaksaffären vilka i gänget som
 // har den öppen och vad de pekar på (worker/rummet.mjs), null = ingen.
 function samtalInfo(override) {
   const save = couponSaveInfo(override);
@@ -428,7 +427,8 @@ async function build({ force = false, fetch = true, journal = false, couponEndpo
   // Gängets egna tips hämtas bara när de ska frysas in (src/tippare.js).
   const s = journal ? samtalInfo(couponEndpoint) : null;
   const samtal = s ? await fetchSamtal(s.endpoint) : null;
-  const site = writeSite(OUT, { journal, couponEndpoint, samtal, minify });
+  const folket = s ? await fetchFolket(s.endpoint, { samtal }) : {};
+  const site = writeSite(OUT, { journal, couponEndpoint, samtal, folket, minify });
   return { results, site };
 }
 

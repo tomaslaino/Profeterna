@@ -73,29 +73,22 @@
   const pnum = (id) => Math.max(0, gang().findIndex((g) => g.id === id));
   const rader = (signs) => signs.reduce((a, s) => a * Math.max(1, s.length), 1);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-  // Gängets regel (config/kupong.js): så många spikar, halvgarderingar och
-  // helgarderingar har en kupong – på Stryktipsets tretton 4, 5 och 4. Gäller
-  // omgångar med lika många matcher som regeln. → {spik, halv, hel} | null.
+  // Gängets regel (config/kupong.js): så mycket får en kupong kosta. Gäller omgångar med
+  // lika många matcher som regeln. → {pris, matcher, system} | null.
   const regel = (s) => (s && info() ? Tippoang.regelFor(info().regel, s.matcher.length) : null);
-  // [nyckel, antal tecken, ett, flera, etiketten i foten (gängets ord)]
-  const SLAG = [['spik', 1, 'spik', 'spikar', 'Spikar'], ['halv', 2, 'halvgardering', 'halvgarderingar', 'Halvgard'],
-    ['hel', 3, 'helgardering', 'helgarderingar', 'Helgard']];
-  // Hur många spikar, halvgarderingar och helgarderingar tecknen i t
-  // ({matchens id: tecken}) har.
-  const slag = (s, t) => Tippoang.slag(s.matcher.map((x) => t[x.id]));
-  const och = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} och ${xs[xs.length - 1]}` : xs[0]);
-  const regelText = (r) => och(SLAG.map(([k, , one, many]) => plural(r[k], one, many)));
-  // Det i t som bryter mot regeln: fler spikar eller garderingar än den
-  // tillåter. Med alla matcher tippade är det samma sak som att inte ha
-  // precis regelns, och medan några är tomma går resten fortfarande att
-  // fylla i enligt den. → en mening, eller '' om t följer regeln.
+  // Vad tecknen i t ({matchens id: tecken}) kostar, i kronor (0 innan något är tippat), hur många
+  // garderingar de har och om det är för dyrt.
+  function kostar(s, r, t) {
+    const signs = s.matcher.map((x) => t[x.id]);
+    const n = Tippoang.slag(signs);
+    return { ...n, pris: signs.some(Boolean) ? Tippoang.pris(r, n) : 0, dyr: Tippoang.regelOver(r, signs) };
+  }
+  // Är t för dyr: en mening om det, annars ''. En kupong som inte är färdig går att fylla i
+  // utan att den blir dyrare.
   function brott(s, t) {
     const r = regel(s);
-    if (!r) return '';
-    const n = slag(s, t);
-    const for_ = Tippoang.regelOver(r, s.matcher.map((x) => t[x.id]));
-    const over = SLAG.filter(([k]) => for_.includes(k));
-    return over.length ? `${och(over.map(([k, , one, many]) => plural(n[k], one, many)))} – regeln är ${regelText(r)}.` : '';
+    const k = r && kostar(s, r, t);
+    return k && k.dyr ? `Kupongen kostar ${k.pris.toLocaleString('sv-SE')} kronor, och taket är ${r.pris}.` : '';
   }
   const kicks = (s) => s.matcher.map((x) => Date.parse(x.avspark)).filter(Number.isFinite);
   const over = (s) => Date.now() >= Math.max(...kicks(s));
@@ -407,11 +400,12 @@
 
   // Förslaget efter regeln, ur allas tips: varje tecken får det gänget har
   // med av det – en spik väger 3, en halvgardering 2 och en helgardering 1 –
-  // och spikarna, halvgarderingarna och helgarderingarna läggs så att så
-  // mycket som möjligt av det kommer med. De mest eniga matcherna blir
-  // spikar och de mest oeniga helgarderingar. Står två tecken lika där ett
-  // av dem ska bort lämnas matchen åt uppgörelsen, som förut när alla tippat
-  // olika; ett tecken som ingen har med kommer inte med.
+  // och garderingarna läggs så att så mycket som möjligt av det kommer med
+  // utan att kupongen blir för dyr. De mest eniga matcherna blir spikar och de
+  // mest oeniga helgarderingar. Får två förslag med lika mycket blir det det
+  // billigare. Står två tecken lika där ett av dem ska bort lämnas matchen åt
+  // uppgörelsen, som förut när alla tippat olika; ett tecken som ingen har med
+  // kommer inte med.
   function fit(rows, r) {
     const per = rows.map((row) => {
       const sup = SIGNS.map((sg) => Object.values(row.t).reduce((a, t) => a + (t.includes(sg) ? 4 - t.length : 0), 0));
@@ -423,25 +417,23 @@
       const got = (k) => order.slice(0, k).reduce((a, i) => a + sup[i], 0) - (tie(k) ? 0.01 : 0);
       return { sup, order, tie, got };
     });
-    // Alla sätt att fördela spikarna och garderingarna, match för match, med
-    // det bästa för varje antal spikar och halvgarderingar hittills.
-    let best = new Map([['0,0', { v: 0, ks: [] }]]);
-    per.forEach((p, i) => {
+    // Alla sätt att fördela garderingarna som ryms i priset, match för match, med
+    // det bästa för varje antal halvgarderingar och helgarderingar hittills.
+    let best = new Map([['0,0', { v: 0, halv: 0, hel: 0, ks: [] }]]);
+    for (const p of per) {
       const next = new Map();
-      for (const [key, b] of best) {
-        const [spik, halv] = key.split(',').map(Number);
+      for (const b of best.values()) {
         for (const k of [1, 2, 3]) {
-          const n = [spik + (k === 1), halv + (k === 2), i - spik - halv + (k === 3)];
-          if (n[0] > r.spik || n[1] > r.halv || n[2] > r.hel) continue;
+          const n = { halv: b.halv + (k === 2), hel: b.hel + (k === 3) };
+          if (Tippoang.pris(r, n) > r.pris) continue;
           const v = b.v + p.got(k);
-          const nk = `${n[0]},${n[1]}`;
-          if (!next.has(nk) || next.get(nk).v < v) next.set(nk, { v, ks: [...b.ks, k] });
+          const nk = `${n.halv},${n.hel}`;
+          if (!next.has(nk) || next.get(nk).v < v) next.set(nk, { v, ...n, ks: [...b.ks, k] });
         }
       }
       best = next;
-    });
-    const end = best.get(`${r.spik},${r.halv}`);
-    if (!end) return;
+    }
+    const end = [...best.values()].reduce((a, b) => (b.v > a.v + 1e-9 || (b.v > a.v - 1e-9 && Tippoang.pris(r, b) < Tippoang.pris(r, a)) ? b : a));
     end.ks.forEach((k, i) => {
       const { sup, order, tie } = per[i];
       rows[i].proposal = tie(k) ? '' : SIGNS.filter((sg, j) => order.indexOf(j) < k && sup[j] > 0).join('');
@@ -651,6 +643,9 @@
   // Det du har tippat och skrivit, för att se om kupongen är sparad som den är.
   const sig = (s, d) => s.matcher.map((x) => `${d.tecken[x.id] || ''}:${(d.kommentarer[x.id] || '').trim()}`).join('|');
 
+  // Ringen runt ett för högt pris, dragen med rödpennan.
+  const DYR = '<svg viewBox="0 0 60 26" preserveAspectRatio="none" role="img" aria-label="för dyrt"><path d="M8 15C6 6 22 1 36 3S58 9 55 16 34 25 20 23 3 17 9 9"/></svg>';
+
   // Fälten i foten för tecknen i mine ({matchens id: tecken}): hur många
   // som är tippade, garderingarna, kombinationerna (priset på Stryktipset,
   // delat på folk) och oddset för hela raden. På papperet, i uppgörelsen
@@ -659,13 +654,17 @@
     const signs = s.matcher.map((x) => mine[x.id]).filter(Boolean);
     const odds = signs.length ? radOdds(s, mine) : null;
     const oddsField = ['Odds', odds ? oddsText(odds) : '–', `Oddset för att alla ${folk ? 'gängets' : 'dina'} tecken går in – matchernas odds gånger varandra`];
-    // Med regeln spikarna och garderingarna mot den, rött när de är för
-    // många, och oddset – fyra fält på en rad. Priset står inte där: med
-    // regeln är det alltid detsamma.
+    // Med regeln garderingarna, priset mot det högsta och oddset – fyra fält på
+    // en rad. Blir det för dyrt är priset inringat i rött, utan att något flyttar sig.
     const r = regel(s);
     if (r) {
-      const n = slag(s, mine);
-      return [...SLAG.map(([k, , , many, label]) => [label, `${n[k] > r[k] ? `<em class="sm-over">${n[k]}</em>` : n[k]}/${r[k]}`, `${cap(many)} – regeln är ${r[k]}`]), oddsField];
+      const k = kostar(s, r, mine);
+      return [
+        ['Halvgard', k.halv],
+        ['Helgard', k.hel],
+        ['Pris', `<span class="sm-pris">${k.pris}${k.dyr ? DYR : ''}</span>/${r.pris}`, 'Det billigaste systemet med tolv rätts garanti som raden ryms i'],
+        oddsField,
+      ];
     }
     const gard = signs.filter((x) => x.length > 1).length;
     return [
@@ -696,7 +695,7 @@
   // Lämnar in dina tips d – från papperet här och från kupongen på pulten i
   // tobaksaffären (Samtal.pult) – och minns på enheten att du har lämnat in.
   async function handIn(s, d) {
-    // Regeln: inte fler spikar eller garderingar än den har.
+    // Regeln: inte dyrare än den tillåter.
     const fel = brott(s, d.tecken);
     if (fel) return { ok: false, error: fel };
     const notes = d.kommentarer || {};

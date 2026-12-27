@@ -279,8 +279,10 @@ button.sm-who:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px
 
 /* foten: hur långt du har kommit */
 .sm-foot { margin-top: 18px; }
-/* fler spikar eller garderingar än regeln har – också på kupongen på pulten */
-.sm-over { font-style: normal; color: var(--pp-no, #cf2a20); }
+/* priset i foten: för dyrt är det inringat med rödpennan – också på kupongen på pulten */
+.sm-pris { position: relative; display: inline-block; }
+.sm-pris svg { position: absolute; left: -7px; top: -4px; width: calc(100% + 14px); height: calc(100% + 6px); overflow: visible; pointer-events: none; }
+.sm-pris path { fill: none; stroke: var(--pp-no, #cf2a20); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .sm-m .vs { margin: 0 0.35em; }
 /* matchnamnet öppnar matchrutan */
 .sm-r a.pp-t { color: inherit; text-decoration: none; }

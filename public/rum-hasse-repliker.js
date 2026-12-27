@@ -1599,7 +1599,7 @@
         '{namn} kom sist, och jag försöker minnas hur det känns, men det går inte.',
       ],
       sistLika: [
-        '{namn} hade lika många rätt som en av de andra men sämre poäng, och poängen räknas som de alltid har räknats.',
+        '{namn} hade lika många rätt som en av de andra men sämre poäng, och det är poängen som räknas.',
         '{namn} kom sist trots lika många rätt som en av de andra, så skillnaden mellan lätta och svåra rätt får vi gå igenom igen.',
         '{namn} hade lika många rätt som en av de andra och kom ändå sist, och jag förstår att det känns orättvist.',
       ],
@@ -2377,20 +2377,16 @@
       'Jag suddar, och vi talar inte mer om det.',
       'Det där har jag suddat bort.',
     ],
-    // Din inlämnade kupong: ändringen lämnas in när den följer gängets regel (4 spikar, 5 halvgarderingar
-    // och 4 helgarderingar). Gör den inte det säger han vad som är för många och vad som fattas
-    // (för-fattas, eller bara för när en match saknar tecken), och väntar med att lämna in den.
-    regel: {
-      'halv-hel': 'Nu har du för många halvgarderingar. Helgardera en av de andra, så lämnar jag in den.',
-      'halv-spik': 'Nu har du för många halvgarderingar. Spika en av de andra, så lämnar jag in den.',
-      'hel-halv': 'Nu har du för många helgarderingar. Halvgardera en av de andra, så lämnar jag in den.',
-      'hel-spik': 'Nu har du för många helgarderingar. Spika en av de andra, så lämnar jag in den.',
-      'spik-halv': 'Nu har du för många spikar. Halvgardera en av de andra, så lämnar jag in den.',
-      'spik-hel': 'Nu har du för många spikar. Helgardera en av de andra, så lämnar jag in den.',
-      halv: 'Nu har du för många halvgarderingar. Så lämnar jag inte in den.',
-      hel: 'Nu har du för många helgarderingar. Så lämnar jag inte in den.',
-      spik: 'Nu har du för många spikar. Så lämnar jag inte in den.',
-    },
+    // Din inlämnade kupong: ändringen lämnas in när den ryms i gängets regel (högst så många kronor,
+    // config/kupong.js). Blir den för dyr säger han det, och väntar med att lämna in den.
+    dyr: [
+      'Nu blir den för dyr. Ta bort en gardering, så lämnar jag in den.',
+      'Nu kostar den för mycket. Stryk ett tecken, så lämnar jag in den.',
+      'Där sprack budgeten. Stryk ett tecken någonstans, så lämnar jag in den.',
+      'Så mycket pengar har ni inte. Ta bort en gardering, så lämnar jag in den.',
+      'Det där har du inte råd med. Spika en av de andra, så lämnar jag in den.',
+      'Nu blir den för dyr. Så lämnar jag inte in den.',
+    ],
     // när den går ihop igen, och han lämnar in den
     inne: [
       'Nu går den ihop. Jag lämnar in den åt dig.',
@@ -2458,10 +2454,10 @@
       'Antalet rätt säger bara hur ofta du hade rätt, inte hur svårt det var.',
       'Det är det poängen gör.',
     ], [
-      'För varje match får du en poäng om tipset satt, och från den drar jag datorns chans för det du tippade.',
-      'En favorit på 70 % ger alltså 0,3 om den vinner och kostar 0,7 om den inte gör det.',
-      'En skräll på 20 % ger 0,8 om den sitter och kostar bara 0,2 om den spricker.',
-      'Garderar du läggs chanserna ihop, så en helgardering ger alltid noll.',
+      'När ett tips sitter får du en poäng för varje procent av svenska folket som åker ut.',
+      'En favorit som 70 % har spelat ger 30, och en skräll som bara 10 % har spelat ger 90.',
+    ], [
+      'Men varje tecken du sätter kostar poäng, så skrällen ger mest på en spik och minst på en helgardering.',
     ], [
       'Den som inte vet mer än datorn hamnar runt noll, vad den än tippar.',
       'Plus betyder att du tippade bättre än datorn, och minus att du tippade sämre.',

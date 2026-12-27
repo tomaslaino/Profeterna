@@ -177,7 +177,7 @@ window.Kronan = (() => {
   }
 
   // s = omgångens poäng (tpScore i tippare.js): ranked med award best/worst.
-  const fmt0 = (x) => String(Math.round(x * 10) / 10);
+  const fmt0 = (x) => String(Math.round(x));
 
   function stage(best, worst, done, pts, lines, start) {
     const [a, b] = lines || [];

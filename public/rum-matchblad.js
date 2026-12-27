@@ -508,7 +508,7 @@ window.RumMatchblad = (() => {
     // rubriken och hur många som hade rätt står på samma rad som kolumnernas namn
     const ratt = x.r.tecken && x.av ? `<span class="rr-av">${x.ratt} av ${x.av} rätt</span>` : '';
     const huvud = `<span class="rr-rad rr-huvud"><span class="rr-rub"><span class="rl-rub">Tipsen</span>${ratt}</span>${sp('Tecken')}` +
-      `${sp('Chans', 'Datorns chans för tecknet före avspark')}${sp('Poäng', '1 om tipset satt, minus datorns chans för tecknet')}${sp('Kassan', '10 kr på tipset till datorns odds')}</span>`;
+      `${sp('Chans', 'Datorns chans för tecknet före avspark')}${sp('Poäng', 'Så stor del av svenska folket som resultatet slog ut, minus vad tecknen kostade')}${sp('Kassan', '10 kr på tipset till datorns odds')}</span>`;
     const forfattare = String((a && a.author) || 'analysen').replace(/\s*\(påhittad\)\s*$/, '');
     const rad = (t, k) => {
       const vem = t.id === 'D' ? '<span class="rr-ik dator" aria-hidden="true"><i></i></span>'

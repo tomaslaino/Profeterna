@@ -462,8 +462,8 @@ function omgangar() {
 }
 
 // Ställningen efter omgångarna rs, i Tipsligans ordning (Tippoang.season:
-// poängen med en decimal, sedan antal rätt) → [{ id, name, pts, ok }].
-const nyckel = (p) => (typeof Tippoang !== 'undefined' ? Tippoang.key(p) : Math.round(p.pts * 10) * 1000 + p.ok);
+// poängen, sedan antal rätt) → [{ id, name, pts, ok }].
+const nyckel = (p) => (typeof Tippoang !== 'undefined' ? Tippoang.key(p) : Math.round(p.pts) * 1000 + p.ok);
 function stallning(rs) {
   if (typeof Tippoang !== 'undefined') return Tippoang.season(rs).people;
   const o = {};
@@ -760,7 +760,7 @@ function framat(rows, alla, kortNamn) {
     }
   }
   const st = stallning(alla);
-  if (alla.length >= 2 && st.length >= 2 && st[0].pts - st[1].pts >= 0.5) {
+  if (alla.length >= 2 && st.length >= 2 && st[0].pts - st[1].pts >= 30) {
     const N = namnAv(st[0]);
     const d = tal(st[0].pts - st[1].pts);
     const tva = namnAv(st[1]);

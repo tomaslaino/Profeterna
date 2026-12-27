@@ -2028,6 +2028,15 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   matcher eller kryss; det djärvaste var Swindon hemma mot Grimsby på 3,22. Nu lottas skrällen i ungefär var femte match med en
   tydlig men inte överlägsen favorit, cirka två per kupong och någon gång ingen. Då tippar han
   det andra laget och letar fram skälen i analysen. Sedan 2026-12-27 lottas den inte längre (nästa punkt).
+- **Raden får kosta 288 kronor, och poängen följer svenska folket (2026-12-27, önskemål från gänget):** "Istället för att
+  begränsas till ett visst antal hel- och halvgarderingar så ska antalet tecken begränsas utifrån svenska spel R-
+  systemspel, där 12 rätts garanti finns", "det ska vara möjligt att lägga färre tecken än vad som resulterar i 288. Det
+  ska i sin tur i så fall vägas in i poängen", och "poängen ska i högre grad motsvara antalet motspelare i svenska folket
+  som slås ut av ett resultat". Regeln är nu ett pris i stället för fasta antal, foten på kupongen visar *Pris* mot 288, och
+  en träff ger en poäng för varje procent av svenska folket som åker ut medan varje tecken kostar. Användaren valde: en
+  skräll ger mer på en halvgardering än på en helgardering, poängen *Utslagna* bland tre förslag, hela säsongen omräknad och
+  priset i foten bland skisser i rummet. Se *Regeln* under [Inför uppgörelsen](#inför-uppgörelsen) och
+  [Omgångens tippare](#omgångens-tippare).
 - **Hasses tre skrällar (2026-12-27, önskemål från gänget):** "Hasse ska identifiera de tre bästa skrällchanserna på
   kupongen, och tydligt motivera varför." Han väljer dem när omgångens matcher är analyserade, i ordning och med ett
   skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och han tar en skräll i taget
@@ -4290,8 +4299,8 @@ under omgången.
    initialer (*Vem är du?* – sparas på enheten, de ringas in), kryssar i sin kolumn med
    modellens odds under rutorna och kan skriva en kort motivering under matchen man just
    tippade (högst 140 tecken). I telefonen står matchens nummer före lagen. Raden med initialerna står kvar överst när man bläddrar.
-   Nederst hur många matcher som är tippade, garderingar och rader (med regeln spikarna och
-   garderingarna mot den och oddset, se *Regeln* nedan), med streckkoden och
+   Nederst hur många matcher som är tippade, garderingar och rader (med regeln garderingarna,
+   priset mot taket och oddset, se *Regeln* nedan), med streckkoden och
    omgångens id till höger (som på kupongen på pulten i tobaksaffären), och under dem raden
    med allt man gör med kupongen, som står kvar nederst medan man bläddrar (som raden med
    initialerna överst): till höger *Spara* och *Lämna in*, till vänster
@@ -4399,7 +4408,7 @@ under omgången.
    *Klubbas utan snack*. När sidan öppnas är lappen framme för den första omtvistade matchen, och
    *Klubba* tar fram nästa; *Nästa* hoppar över till nästa ej klubbade, och krysset eller ett
    tryck till på raden stänger lappen. *Spara gängets kupong* blir huvudknappen först när inget är
-   kvar att klubba, och foten – Spikar, Halvgard, Helgard och Odds – står i raden längst ner.
+   kvar att klubba, och foten – Halvgard, Helgard, Pris och Odds – står i raden längst ner.
    Regeln visas där och stoppar inget (se *Regeln*).
 
    På lappen står också Svenska folket, Svenska Spels odds och favoritskapet (`spelLapp`, 2026-11-09).
@@ -4445,33 +4454,47 @@ under omgången.
    Motiveringarna och kommentarerna sparas i tipparhistoriken och står sedan under matcherna
    i Grupparbetena (se [Kuponghistoriken](#kuponghistoriken)).
 
-**Regeln** (2026-10-25): gänget spelar Stryktipset med 4 spikar, 5 halvgarderingar och 4
-helgarderingar (2 592 rader) – `regel: {spik: 4, halv: 5, hel: 4}` i
-[config/kupong.js](config/kupong.js), som bygget skriver i `data/kuponger.json` under
-`samtal.regel` ([public/samtal.js](public/samtal.js), `regel`, `brott` och `fit`). Den gäller
-omgångar med lika många matcher som regeln (tretton); `regel: null` stänger av den. Med regeln:
+**Regeln** (2026-12-27; från 2026-10-25 till dess 4 spikar, 5 halvgarderingar och 4 helgarderingar): en rad får kosta högst
+288 kronor. Den står som `regel: {pris, matcher, system}` i [config/kupong.js](config/kupong.js), som bygget skriver i
+`data/kuponger.json` under `samtal.regel` ([public/samtal.js](public/samtal.js), `regel`, `brott` och `fit`). Den gäller
+omgångar med lika många matcher som regeln (tretton); `regel: null` stänger av den.
+
+*Priset* är det billigaste sättet att spela raden på Svenska Spel med garanti på 12 rätt (`pris` i
+[public/tippoang.js](public/tippoang.js)): ett av de reducerade systemen i `system` – R 4-0-9 (9 kr), R 0-7-16 (16 kr),
+R 3-3-24 (24 kr) och R 4-4-144 (144 kr) – där varje halvgardering utöver systemet dubblar priset och varje helgardering
+tredubblar det, eller hela raden som matematiskt system om det är billigare. Ett system får användas också när raden har färre
+garderingar än det, så priset sjunker aldrig när man lägger till ett tecken. Systemen är kontrollerade mot hurbra.se,
+stryktips.nu och r-system.se; Svenska Spels egna sidor gick inte att läsa på datorn. De största raderna för 288 kronor:
+
+| Spikar | Halvgarderingar | Helgarderingar | Pris |
+|---|---|---|---|
+| 2 | 11 | 0 | 256 kr |
+| 3 | 8 | 2 | 288 kr |
+| 4 | 5 | 4 | 288 kr |
+| 5 | 3 | 5 | 216 kr |
+| 6 | 0 | 7 | 243 kr |
+
+Den gamla regeln (4-5-4) kostar precis 288 kronor, så rader som lämnades in under den är giltiga också nu. Färre tecken går
+alltid bra och ger bättre poäng när tipset sitter (se [Omgångens tippare](#omgångens-tippare)). Med regeln:
 
 - **Foten** på papperet, i uppgörelsen och på kupongen på pulten i tobaksaffären visar
-  *Spikar*, *Halvgard* och *Helgard* mot regeln (t.ex. 3/4) och *Odds* – fyra fält på en rad.
-  Siffran blir röd när det är fler än regeln har. *Tippat*, *Garderingar* och priset står inte
-  där: med regeln är priset alltid detsamma.
-- **Lämna in** (på papperet och på pulten) går bara när kupongen har precis regelns spikar och
-  garderingar; annars står t.ex. *6 spikar – regeln är 4 spikar, 5 halvgarderingar och 4
-  helgarderingar.* En ändring av inlämnade tips får lämna matcher tomma, men inte ha fler av
-  något slag än regeln.
+  *Halvgard*, *Helgard*, *Pris* mot taket (*144/288*) och *Odds* – fyra fält på en rad.
+  Blir raden för dyr ringas priset in med röd penna (`.sm-pris`), så att det syns också utan färg, och inget flyttar sig.
+- **Lämna in** (på papperet och på pulten) går bara när kupongen är hel och ryms i priset; annars står t.ex. *Kupongen
+  kostar 576 kronor, och taket är 288.* En ändring av inlämnade tips får lämna matcher tomma, men inte bli för dyr.
 - **Förslaget** till gängets kupong följer regeln, ur allas tips: varje tecken får det gänget
-  har med av det – en spik väger 3, en halvgardering 2 och en helgardering 1 – och spikarna,
-  halvgarderingarna och helgarderingarna läggs så att så mycket som möjligt av det kommer med.
+  har med av det – en spik väger 3, en halvgardering 2 och en helgardering 1 – och bland alla rader som ryms i
+  priset tas den där så mycket som möjligt av det kommer med, och den billigaste om flera är lika bra.
   De mest eniga matcherna blir spikar och de mest oeniga helgarderingar. Står två tecken lika
   där ett av dem ska bort lämnas matchen tom åt uppgörelsen; ett tecken som ingen har med kommer
   inte med. *Börja om* går tillbaka till förslaget.
-- **Spara gängets kupong** (på papperet och på pulten) stoppas inte av regeln: har den fler av
-  något slag än regeln säger sidan det, och ett tryck till sparar ändå – gängets kupong ska vara
+- **Spara gängets kupong** (på papperet och på pulten) stoppas inte av regeln: är den för dyr
+  säger sidan det, och ett tryck till sparar ändå – gängets kupong ska vara
   den som spelades (sedan 2026-11-03; förut gick den inte att spara).
 - Regeln kontrolleras på sidan, inte i tjänsten, som litar på gänget (se [Säkerhet](#säkerhet)).
 - Regeln gäller också Hasse Backe när han tävlar (se [Hasse Backe tävlar](#hasse-backe-tävlar)). All
-  kontroll av den står i [public/tippoang.js](public/tippoang.js) (`regelFor`, `slag`, `regelOver`,
-  `regelKlar`), som kupongen, pulten och bygget delar. Nya förutsättningar läggs där.
+  kontroll av den står i [public/tippoang.js](public/tippoang.js) (`regelFor`, `slag`, `pris`,
+  `regelOver`, `regelKlar`), som kupongen, pulten och bygget delar. Nya förutsättningar läggs där.
 
 **Tjänsten** är samma som sparar kupongen (*profeterna-kupong*, adressen i
 [config/kupong.js](config/kupong.js) med `/samtal` i stället för `/kupong`; bygget skriver
@@ -4635,25 +4658,42 @@ med samma rättning som kupongen: ställningen efter 90 minuter, liveställninge
 spoilerskyddet. Själva poängen, placeringen och bäst/sämst finns i
 [public/tippoang.js](public/tippoang.js), som bygget också använder för säsongen.
 
-**Poäng per match = 1 om tipset satt (annars 0) − modellens chans för tipset före avspark**
-(journalen om den finns, annars sajtens prognos; för en gardering chanserna ihop, så att en
-helgardering alltid ger 0). Poängen läggs ihop för omgången.
+**Poängen heter *Utslagna*** (sedan 2026-12-27, och hela säsongen är omräknad med den). Den räknas per match i tre steg
+(`rattat` i tippoang.js) och läggs ihop för omgången:
 
-| Tips | Modellens chans | Rätt | Fel |
-|---|---|---|---|
-| Storfavorit | 70 % | +0,30 | −0,70 |
-| Jämn match | 40 % | +0,60 | −0,40 |
-| Skräll | 20 % | +0,80 | −0,20 |
+1. **Sitter tipset** får man en poäng för varje procent av svenska folket som åker ut, alltså 100 minus deras andel på
+   tecknet som kom.
+2. **Varje tecken man har satt kostar** det som det väntas ge: modellens chans för tecknet gånger poängen det skulle ge. Det
+   dras alltid, vare sig tipset sitter eller inte.
+3. Summan avrundas till ett heltal per match, så att matcherna alltid går ihop med omgången och säsongen.
+
+När svenska folket har 70 % på favoriten, 20 % på krysset och 10 % på skrällen, och modellen tror som de:
+
+| Tips | Skrällen kommer | Favoriten vinner |
+|---|---|---|
+| Spik på skrällen | +81 | −9 |
+| Spik på favoriten | −21 | +9 |
+| Favoriten och skrällen | +60 | 0 |
+| Krysset och skrällen | +65 | −25 |
+| Favoriten och krysset | −37 | −7 |
+| Helgardering | +44 | −16 |
+
+I en jämn match (40, 30 och 30 %) ger ettan +36 på en spik, +15 på en halvgardering och −6 på en helgardering. En skräll
+under en stor favorit är alltså värd mycket mer än rätt tecken i en jämn match, och färre tecken ger mer.
 
 - Räknat med modellens egna sannolikheter blir det väntade 0, vad man än tippar. Plus
-  betyder alltså bättre än modellen och minus sämre. Att alltid ta favoriten eller att jaga
-  skrällar lönar sig inte i sig – det som ger poäng är att ha rätt där modellen tvekade. Det
-  är samma tanke som kupongens betyg (rätt − väntat), men per person.
+  betyder alltså bättre än modellen och minus sämre. Att alltid ta favoriten, att jaga
+  skrällar eller att gardera mycket lönar sig inte i sig.
+- **Svenska folket** är Stryktipsets streckprocent vid spelstopp, minst 1 % per tecken. Medan omgången pågår läser sidan dem
+  som kupongen gör (`tpFolket` i tippare.js), och sedan står de i historiken (se [Säsongens tippare](#säsongens-tippare)).
+  Saknas de för en match används modellen i stället, saknas modellen används folket, och saknas båda en tredjedel var.
+- Fram till 2026-12-27 var poängen 1 om tipset satt minus modellens chans för tipset. En helgardering gav då alltid noll, och
+  en skräll var värd lika mycket vad svenska folket än hade spelat.
 - Ren oddspoäng (1/chansen vid rätt) valdes bort: med 6–10 matcher per omgång skulle en
   enda skräll avgöra.
 - **Modellen** räknas likadant med sitt troligaste utfall och står med som jämförelse,
   utan placering.
-- Placering efter poängen med en decimal, sedan antal rätt. Högst blir *Omgångens
+- Placering efter poängen, sedan antal rätt. Högst blir *Omgångens
   orakel* och lägst *Omgångens Ikaros*. Medan matcher återstår står det *Leder* och *Sist*,
   och rutan är märkt *Preliminärt*. Har alla samma poäng delas inga etiketter ut. Den som
   inte lämnade in står under listan och placeras inte.
@@ -4675,8 +4715,7 @@ helgardering alltid ger 0). Poängen läggs ihop för omgången.
   ur scenerna (som utan rörelse: Ikaros mitt i fallet), som spelas när man pekar på dem,
   och de leder till Olympen. Färgövergångarna i dem har egna id:n, så att de inte hämtas
   ur Olympens ruta när den är dold.
-- Saknas modellen för en match används kuponghistorikens schablon: 45 % för ett tecken,
-  75 % för två. Uppskjutna och inställda matcher räknas inte.
+- Uppskjutna och inställda matcher räknas inte.
 - *Poäng per match* (utfällbar) visar varje tips med poängen.
 
 Bara den pågående omgången finns i `GET …/samtal`. När nästa omgång startas försvinner
@@ -4741,8 +4780,8 @@ omgången skrivs in. En fryst omgång från innan regeln, där han tippade utan 
 15–16 november), står kvar i filen men hans tips räknas bort när sidan byggs (`utanHasse`), och en
 omgång som ingen i gänget tippade visas inte alls.
 
-Han spelar under samma regel som alla (`regel` i [config/kupong.js](config/kupong.js), 4 spikar,
-5 halvgarderingar och 4 helgarderingar). Kupongen byggs vid bygget (`hasseKupong` i
+Han spelar under samma regel som alla (`regel` i [config/kupong.js](config/kupong.js), högst
+288 kronor). Kupongen byggs vid bygget (`hasseKupong` i
 [src/tippare.js](src/tippare.js)) av det han säger vid disken (`hasse.tecken` och `hasse.resultat` i
 `data/analyser.json`), utan något extra anrop till Claude:
 
@@ -4750,11 +4789,13 @@ Han spelar under samma regel som alla (`regel` i [config/kupong.js](config/kupon
 - De säkraste matcherna blir spikar: ensamt tecken och störst målskillnad i hans resultat (3–0 före
   2–1 före 1–1), vid lika det modellen tror mest på. De nästa blir halvgarderingar (hans tecken och
   det troligaste av de andra), och de osäkraste helgarderingar.
+- Hur många det blir av varje avgör modellen: av alla fördelningar som ryms i priset tar han den som ger störst chans till
+  alla rätt, och den billigaste om flera är lika bra. I omgångarna hittills hade det blivit 4-5-4 eller 6-0-7.
 - Han tippar alla matcher. En match han inte har analyserat får det modellen tror mest på och läggs
   sist, och det gäller också om datorn som skriver analyserna inte har hunnit med någon alls.
   Misslyckas en omskrivning ligger det han sa senast kvar, och när omgången har börjat skrivs det
   han har sagt inte om ([scripts/analyser/skriv.mjs](scripts/analyser/skriv.mjs)).
-- Ändras antalen i regeln följer kupongen med. Klarar en kupong inte `regelKlar` spelar han inte, hellre
+- Ändras priset eller systemen i regeln följer kupongen med. Klarar en kupong inte `regelKlar` spelar han inte, hellre
   än att bryta mot regeln. **Läggs en ny förutsättning in i `regelKlar` ska `hasseKupong` lära sig den
   samtidigt**, annars står han över tills den gör det.
 - Kupongen följer analyserna fram till omgångens första avspark, när var och ens egna tips också
@@ -4777,8 +4818,8 @@ före sin första omgång) står där utan poäng, och på Tipsligan i tobaksaff
 Säsongen står i Olympen ([public/kampen.js](public/kampen.js)): ställningen som en
 prispall med summan av omgångarnas poäng, antal rätt av de spelade matcherna och antal
 gånger som *Omgångens orakel* (bäst) och *Omgångens Ikaros* (sämst), som märken under
-namnet, och modellen som jämförelse, utan placering. Placering efter summan med en
-decimal, sedan antal rätt. En omgång räknas för den som tippade i den – Hasse Backe bara när
+namnet, och modellen som jämförelse, utan placering. Placering efter summan,
+sedan antal rätt. En omgång räknas för den som tippade i den – Hasse Backe bara när
 hela gänget tippade (se [Hasse Backe tävlar](#hasse-backe-tävlar)). Tabellen
 *Omgångarna* visar varje omgång med orakel och Ikaros inramade i guld och rött. Döljer
 spoilerskyddet någon match i en omgång räknas hela omgången bort, med *Visa ändå*. (Fram
@@ -4812,7 +4853,7 @@ startas. En omgång som ersattes innan tipsen visades räknas inte.
       ],
       "klar": "2026-10-18T18:07:00.000Z",
       "matcher": [
-        { "id": "401878771", "match": "Everton – Chelsea", "avspark": "2026-10-17T11:30:00.000Z", "tips": { "DL": "2", "DT": "X", "DJ": "1X" }, "motivering": { "DL": "Chelsea vinner alltid där" }, "efter": { "DT": "Typiskt" }, "resultat": "0–2", "modell": [35, 26, 39] }
+        { "id": "401878771", "match": "Everton – Chelsea", "avspark": "2026-10-17T11:30:00.000Z", "tips": { "DL": "2", "DT": "X", "DJ": "1X" }, "motivering": { "DL": "Chelsea vinner alltid där" }, "efter": { "DT": "Typiskt" }, "resultat": "0–2", "modell": [35, 26, 39], "folket": [28, 27, 45] }
       ]
     }
   ]
@@ -4821,7 +4862,11 @@ startas. En omgång som ersattes innan tipsen visades räknas inte.
 
 - `resultat` är ställningen efter 90 minuter, `slut` förlängning och straffar, `struken`:
   `true` en match som inte spelades (räknas inte). `modell` är 1 · X · 2 i hela procent
-  (journalen om den finns, annars sajtens prognos); saknas den används schablonen.
+  (journalen om den finns, annars sajtens prognos). `folket` är svenska folkets streck på 1 · X · 2 i hela procent.
+- **Svenska folket** hämtas av bygget ur kupongtjänsten (`GET …/stryktipset?nr=`, `fetchFolket` i src/tippare.js) när spelet
+  har stängt, och skrivs in med omgången. Svarar tjänsten inte byggs sidan ändå, och bygget försöker igen i fjorton dagar.
+  För omgångarna före 2026-12-27 är de ifyllda i efterhand ur samma källa. Omgången med
+  landskamper 15–16 november var inget Stryktips och har inga, så där räknas poängen med modellen.
 - Saknas ställningen efter 90 minuter tre dagar efter avspark fryses raden utan resultat.
 - Bygget skriver poängen per omgång och person i `data/tippare.json`
   ([src/tippare.js](src/tippare.js)); sidan lägger ihop dem. Varje omgång har också
@@ -4836,16 +4881,16 @@ Kampen först, och `#kampen` leder hit) följer
 gängets inbördes kamp om tipsen säsongen igenom. Underlaget är detsamma som Säsongens
 tippare: de avslutade omgångarna i `data/tippare.json` och – medan den pågår – omgången ur
 `GET …/samtal`, preliminärt och rättad som kupongen (ställningen efter 90 minuter, aktuell
-ställning, Dölj resultat). Poängen är också densamma, 1 för rätt minus modellens chans
-för tipset före avspark ([public/tippoang.js](public/tippoang.js)).
+ställning, Dölj resultat). Poängen är också densamma, se
+[Omgångens tippare](#omgångens-tippare) ([public/tippoang.js](public/tippoang.js)).
 
 - **Ställningen:** summan av omgångarnas poäng med avståndet till ledaren, antal rätt och
   antal gånger som orakel och Ikaros. Den pågående omgången räknas med och står vid namnet
-  (*+0,4 i omgången*); orakel och Ikaros delas ut först när den är klar.
+  (*+40 i omgången*); orakel och Ikaros delas ut först när den är klar.
 - **Omgång för omgång:** poängen hittills efter varje omgång, en linje per tippare och
   modellen streckad. Ritas i sidans bredd. Den pågående omgången är prickad (*nu*).
 - **Inbördes:** för varje par antal omgångar som var och en vann, med samma ordning som
-  placeringen (poängen med en decimal, sedan antal rätt), lika och poängen mot varandra – i
+  placeringen (poängen, sedan antal rätt), lika och poängen mot varandra – i
   de avslutade omgångar som båda tippade.
 - **Spelkassan:** som om var och en satsat 10 kr per match på sitt tips till modellens odds
   före avspark (samma odds som sajten visar). En gardering delar tian så att vinsten blir
@@ -11412,10 +11457,9 @@ ut som förut, med *Jag gissar*.
 *Din inlämnade kupong.* Där skriver han bara det du väljer, och efter en analys föreslår han inget: alla rader har
 redan tecken, så han säger vad han tycker om dem. Ändringen lämnas
 in direkt (`Samtal.pult.lamnaIn`) när kupongen följer gängets regel (`regel` i [config/kupong.js](config/kupong.js),
-4 spikar, 5 halvgarderingar och 4 helgarderingar) och alla matcher har tecken. Följer den inte regeln säger han vad som
-är för många och vad som fattas (*Nu har du för många halvgarderingar. Helgardera en av de andra, så lämnar jag in
-den.*) och väntar, och när den går ihop igen säger han det och lämnar in den. En helgardering som blir 1X behöver
-alltså en halvgardering som blir helgardering någon annanstans; vilken är upp till dig. Det som väntar sparas på
+högst 288 kronor) och alla matcher har tecken. Blir den för dyr säger han det (*Nu blir den för dyr. Ta bort en gardering, så
+lämnar jag in den.*, `fyller.dyr`) och väntar, och när den går ihop igen säger han det och lämnar in den. Vilket tecken som
+ska bort är upp till dig. Det som väntar sparas på
 enheten (`profeterna.hasse.andring`, med det inlämnade som grund: ändras det någon annanstans gäller det inte längre)
 och står också på kupongen när du tar den ur högen vid pulten, med *Ångra* och *Lämna in ändringen* tända. *Ångra*
 eller en inlämning där tar bort det. Går inlämningen inte igenom säger han till (*Den gick inte igenom. Lämna in den
@@ -11821,8 +11865,7 @@ den ordning man vill veta hur det gick:
   streckad linje datorns tecken (det troligaste före avspark, som *Modellen* i Olympen) och tipset i analysen när det är
   skrivet före avspark (Sixten Bråvalls, `tip` i `data/analyser.json`). Tecknet står på skrivmaskin som i protokollet,
   överstruket med märkpennan när det satt och svagare när det inte satt (att ingen annan i gänget hade rätt står när man
-  pekar på raden), och efter det datorns chans för tecknet före avspark, poängen (samma regel som raden Poäng: rätt minus
-  chansen) och spelkassan (10 kr till datorns odds, som i Olympen). Överst hur många som hade
+  pekar på raden), och efter det datorns chans för tecknet före avspark, poängen (samma regel som raden Poäng) och spelkassan (10 kr till datorns odds, som i Olympen). Överst hur många som hade
   rätt. Under tipsen datorn och spelbolagen före avspark sida vid sida (under varandra i telefonen) i kupongens rutor, med
   chansen på skrivmaskin under varje ruta och facit överstruket med märkpennan: hur troligt datorn tyckte att det var och vad
   det betalade. Bladet efter matchen har bara protokollets färger (papperet, skrivmaskinens svart, tryckets terrakotta, den
@@ -11848,8 +11891,8 @@ så lutar han sig in från baren och svarar som vid anslagstavlan (*Ropa till Ha
 delarna, talet och hans plats i [public/rum-hasse-svar.js](public/rum-hasse-svar.js)). Han säger att antalet rätt inte säger
 hur svårt det var, hur poängen räknas (samma regel som i [public/tippoang.js](public/tippoang.js), se
 [Omgångens tippare](#omgångens-tippare)), ger ett exempel ur omgången och säger vad han själv gör med det. Exemplet
-(`RumBlock.exempel`) handlar bara om gänget, aldrig om honom själv: hade flera lika många rätt men olika poäng fick den mest
-som datorn trodde minst på, annars tar han det enskilda tips som gav mest. Svaret står till vänster om bladet, som glider
+(`RumBlock.exempel`) handlar bara om gänget, aldrig om honom själv: hade flera lika många rätt men olika poäng säger han vad
+som skilde (rätten som slog ut flest av svenska folket, eller tecknen som kostade mindre), annars tar han det enskilda tips som gav mest. Svaret står till vänster om bladet, som glider
 åt höger så långt som behövs (bubblan upp till 520 px bred när det finns plats, så att svaret ryms ovanför hans huvud),
 eller över bladet med knapparna under bubblan när det inte ryms bredvid, i telefonen och i smala fönster (`protHasse` och
 `protHassePlats` i rum.js). *Tack, Hasse*, Esc eller ett klick utanför tystar honom, och sedan lägger Esc och ett klick

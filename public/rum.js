@@ -2889,7 +2889,16 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // (Helgarderats nummer, högst var femte minut: omslaget står i det)
     hamtaTidning();
     levande();
-    if (p && p.gang && p.s.spel && window.Folket) Folket.hamta(p.s.spel).then((ny) => { if (ny && R.on) levande(); });
+    // Svenska folket: på gängets kupong, och i poängen, så när någon match har spelats räknas protokollet
+    // och Tipsligans tavla om när de har kommit
+    const spel = (p && p.gang && p.s.spel) || (TP.round && TP.round.visas && TP.round.spel);
+    if (spel && window.Folket) {
+      Folket.hamta(spel).then((ny) => {
+        if (!ny || !R.on) return;
+        if (rows.some((x) => x.g && x.g.res != null)) fill();
+        else levande();
+      });
+    }
     const pa = document.getElementById('rum-kupong');
     if (pa) {
       pa.setAttribute('aria-label', R.summa ? 'Protokollet' : 'Kupong');

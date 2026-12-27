@@ -10,7 +10,7 @@
 // Ämnena räknas på alla avgjorda tips i Olympens omgångar (samma som
 // ställningen, med omgången som pågår):
 // - Träffsäkerhet: andel rätt.
-// - Skarpsinne: poängen i Olympen per match – fler rätt än modellen väntade.
+// - Skarpsinne: poängen i Olympen per match (tippoang.js) – bättre än modellen.
 // - Mod: snittoddset för tipsen (modellens odds före avspark).
 // - Lagkänsla: andel av lagets rätt som man själv hade – lagets rätt är de
 //   matcher där gängets kupong satt, och utan kupong de där någon i gänget
@@ -35,10 +35,9 @@ window.Betyg = (() => {
   const MERIT = { A: 20, B: 17.5, C: 15, D: 12.5, E: 10, F: 0 };
   const INSATS = 10;
   const esc2 = (s) => (typeof esc === 'function' ? esc(s) : String(s));
-  const num1 = (x) => x.toLocaleString('sv-SE', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const signed = (x) => {
     const v = Tippoang.runda(x);
-    return v > 0 ? `+${num1(v)}` : v < 0 ? `−${num1(-v)}` : num1(0);
+    return v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
   };
   const odds = (o) => (typeof fmtOdds === 'function' ? fmtOdds(o) : o.toFixed(2).replace('.', ','));
   const kr = (x) => {
@@ -68,8 +67,8 @@ window.Betyg = (() => {
     {
       key: 'skarp',
       name: 'Skarpsinne',
-      what: 'Poängen i Olympen: fler rätt än modellen väntade sig',
-      steps: [0.04, 0.02, 0, -0.02, -0.04],
+      what: 'Poängen i Olympen: bättre än modellen',
+      steps: [2.4, 1.2, 0, -1.2, -2.4],
       value: (s) => s.pts / s.n,
       text: (s) => signed(s.pts),
       at: (v, s) => signed(v * s.n),
@@ -213,12 +212,11 @@ window.Betyg = (() => {
         for (const [id, sign] of tips) {
           const s = by.get(id);
           if (!s) continue;
-          const prob = Tippoang.chance(sign, Tippoang.pct(sign, m.model || null));
-          const hit = sign.includes(m.res);
+          const { prob, hit, pts } = Tippoang.rattat(sign, { res: Tippoang.SIGNS.indexOf(m.res), model: m.model, folk: m.folk });
           s.n += 1;
           s.prob += prob;
           if (hit) { s.ok += 1; s.back += INSATS / prob; }
-          s.pts += Tippoang.points(hit, prob);
+          s.pts += pts;
           if (teamOk && id !== Tippoang.HASSE.id) { s.team += 1; if (hit) s.gave += 1; }
         }
       }

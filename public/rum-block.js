@@ -38,8 +38,7 @@
   const medBacke = (sum) => Boolean(sum.backe);
   const poang = (x) => {
     const v = Tippoang.runda(x);
-    const t = String(Math.abs(v)).replace('.', ',');
-    return v > 0 ? `+${t}` : v < 0 ? `−${t}` : t;
+    return v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
   };
   // lagen utan tillägg, där raden är smal
   const namnet = (kort, lag) => kort(lag).replace(/^(Nott'm|AFC|FC) /, '').replace(/ (Alexandra|North End|Wanderers|Dons)$/, '').replace(/^Middlesbrough$/, 'Boro');
@@ -48,8 +47,9 @@
   const TEXT = {
     // exemplet i Hasses svar om poängen (exempel här, protokollet i rum.js)
     exempel: {
-      lika: (vilka, antal, bast) => `${vilka} hade ${antal} rätt var, men ${bast} fick mest poäng, eftersom datorn trodde minst på just de tecknen.`,
-      mest: (vem, tecken, h, b, chans, pts) => `Mest för ett enda tips fick ${vem}, med ${tecken} i ${h}–${b}. Datorn gav det ${chans} %, så det blev ${pts} poäng.`,
+      folket: (vilka, antal, bast) => `${vilka} hade ${antal} rätt var, men ${bast} hade de rätt som slog ut flest av svenska folket och fick mest poäng.`,
+      tecken: (vilka, antal, bast) => `${vilka} hade ${antal} rätt var, men ${bast} fick mest poäng, eftersom tecknen kostade mindre.`,
+      mest: (vem, tecken, h, b, folk, pts) => `Mest för ett enda tips fick ${vem}, med ${tecken} i ${h}–${b}. Bara ${folk} % av svenska folket hade rätt där, och när tecknen var betalda blev det ${pts} poäng.`,
     },
   };
 
@@ -91,7 +91,7 @@
       const [hemma, borta] = [m.home, m.away];
       return {
         id: x.id, nr: i + 1, hemma, borta, h: namnet(kort, hemma || ''), b: namnet(kort, borta || ''), mal: st.score ? `${st.score.home}–${st.score.away}` : '',
-        goals: st.score ? st.score.home + st.score.away : 0, res, tecken: res == null ? '' : SIGNS[res], pr: st.pr || null, kol, ratt: ratt.map((p) => p.id),
+        goals: st.score ? st.score.home + st.score.away : 0, res, tecken: res == null ? '' : SIGNS[res], pr: st.pr || null, folk: st.folk || null, kol, ratt: ratt.map((p) => p.id),
       };
     });
     for (const p of folk) p.ensam = rader.filter((r) => r.kol[p.id].ensam);
@@ -103,7 +103,7 @@
       id: round.id, nr, namn: namn || null, n: score.n, folk, sista: avspark.length ? Math.max(...avspark) : null,
       kupong: { ok: kup.filter((r) => r.kol.K.ok).length, n: kup.length },
       dator: { ok: (score.model && score.model.ok) || 0, pts: (score.model && score.model.pts) || 0, n: (score.model && score.model.n) || 0 },
-      backe: backeRader ? Tippoang.tally(backeRader) : null,
+      backe: backeRader ? { ...Tippoang.tally(backeRader), utslag: Tippoang.utslag(backeRader) } : null,
       rader,
     };
     for (const p of folk) p.betyg = betyg(p);
@@ -114,7 +114,7 @@
   // som vann omgången och ett mindre för den som kom sist.
   function betyg(p) {
     if (p.none) return 1;
-    const b = Math.round(3.5 + p.pts / 1.5) + (p.award === 'best' ? 1 : p.award === 'worst' ? -1 : 0);
+    const b = Math.round(3.5 + p.pts / 90) + (p.award === 'best' ? 1 : p.award === 'worst' ? -1 : 0);
     return Math.max(1, Math.min(5, b));
   }
 
@@ -131,7 +131,7 @@
     const utanKupong = !score.people.some((p) => p.id === HASSE);
     const modell = utanKupong && analyser && typeof tpModelSigns === 'function' ? tpModelSigns(round) : {};
     const sagt = utanKupong && analyser ? Object.fromEntries(round.matcher.map((x) => [x.id, Tippoang.hasseSagt(analyser.get(String(x.id))) || modell[x.id] || ''])) : null;
-    const k = JSON.stringify([round.id, namn, nr, score.status.map((r) => [r.res, r.score]), val, score.people.map((p) => [p.id, p.ok, p.pts]), utanKupong, sagt]);
+    const k = JSON.stringify([round.id, namn, nr, score.status.map((r) => [r.res, r.score, r.folk]), val, score.people.map((p) => [p.id, p.ok, p.pts]), utanKupong, sagt]);
     if (k === minne.k) return minne.sum;
     const kupongRader = val && typeof tpRows === 'function' ? tpRows(round, val, now) : null;
     const backeRader = !utanKupong ? null : sagt && typeof tpRows === 'function' ? tpRows(round, sagt, now) : [];
@@ -142,7 +142,7 @@
 
   // Protokollet för en omgång som är fryst (data/tippare.json, src/tippare.js): de som hänger på korktavlan.
   // Samma blad som på pulten, men allt står redan i omgången – resultatet efter 90 minuter, modellens chans
-  // före avspark och allas tecken – så att det går att räkna också när matcherna inte finns i spelprogrammet.
+  // före avspark, Svenska folket och allas tecken – så att det går att räkna också när matcherna inte finns i spelprogrammet.
   // round: omgången som säsongen har den ({ id, name, matches, people }), kupong: gängets kupong ur
   // kuponghistoriken (Historik.coupons) eller null. Matcherna står i kupongens ordning när den har dem alla,
   // annars efter avsparken. Hasses spalt utan egen kupong står bara när analyserna har något han sa i omgången.
@@ -157,16 +157,12 @@
     const rader = (tecken) => matcher.map((m) => {
       const sign = Tippoang.sign(tecken(m));
       if (!sign) return null;
-      const res = resOf(m);
-      const prob = Tippoang.chance(sign, Tippoang.pct(sign, m.model || null));
-      if (res == null) return { sign, hit: null, prob, pts: null };
-      const hit = sign.includes(SIGNS[res]);
-      return { sign, hit, prob, pts: Tippoang.points(hit, prob) };
+      return Tippoang.rattat(sign, { res: resOf(m), model: m.model, folk: m.folk });
     });
     const status = matcher.map((m) => {
       const [hemma, borta] = String(m.match || '').split(' – ');
       const s = /^(\d+)\s*[-–]\s*(\d+)$/.exec(String(m.score || '').trim());
-      return { m: { home: hemma || '', away: borta || '' }, res: resOf(m), score: s ? { home: +s[1], away: +s[2] } : null, pr: m.model || null };
+      return { m: { home: hemma || '', away: borta || '' }, res: resOf(m), score: s ? { home: +s[1], away: +s[2] } : null, pr: m.model || null, folk: m.folk || null };
     });
     const people = round.people.map((p) => {
       const rows = rader((m) => m.tips && m.tips[p.id]);
@@ -287,14 +283,14 @@
   //
   // När Hasse dömer någon i gänget (doma i rum-hasse.js) tar han upp det som sticker ut på just den kupongen, det
   // viktigaste först, och säger vad han tycker om det. Kupongen visar han inte. Ett tips räknas med datorns chans
-  // före avspark, som poängen (prob, tippoang.js).
+  // före avspark (prob, tippoang.js).
   //   skrall  tipset med lägst chans som satt: en spik på högst 40 %, en halvgardering på högst 55 %
   //           (ensam: ingen annan i gänget hade rätt där)
   //   miss    tipset med högst chans som inte satt, minst 60 %
   //   ensam   där ingen annan hade rätt, utom skrällen och helgarderingarna: en match, eller antal för flera
   //   raddad  en helgardering där det kom ett utfall som datorn gav högst 20 % (chans: det utfallets)
   //   spikar  alla spikar satt (minst tre; alla), ingen (minst två) eller bara en (minst tre)
-  //   datorn  rätt mot de rätt datorn väntade sig av kupongen (summan av chanserna), när poängen är minst ±1,5
+  //   datorn  rätt mot de rätt datorn väntade sig av kupongen (summan av chanserna), när det skiljer minst 1,5
   //   spik    spikarna annars: det som alltid går att säga
   // vikt: hur mycket det sticker ut. → [{ typ, vikt, r?, t?, prob?, chans?, spik?, ensam?, alla?, antal?,
   // vantat?, fler? }], viktigast först, eller [] för den som inte lämnade in.
@@ -332,8 +328,10 @@
     else if (spikar.length >= 2 && !satt) ut.push({ typ: 'spikar', vikt: 0.85, alla: false });
     else if (spikar.length >= 3 && satt === 1) ut.push({ typ: 'spikar', vikt: 0.65, alla: false });
     else ut.push({ typ: 'spik', vikt: 0.3 });
-    const vantat = Math.round(p.ok - p.pts);
-    if (Math.abs(p.pts) >= 1.5 && vantat !== p.ok && vantat >= 2 && vantat < TAL.length) ut.push({ typ: 'datorn', vikt: 0.35 + 0.15 * Math.abs(p.pts), vantat, fler: p.ok > vantat });
+    const chanser = mina.reduce((a, x) => a + x.prob, 0);
+    const mer = Math.abs(p.ok - chanser);
+    const vantat = Math.round(chanser);
+    if (mer >= 1.5 && vantat !== p.ok && vantat >= 2 && vantat < TAL.length) ut.push({ typ: 'datorn', vikt: 0.35 + 0.15 * mer, vantat, fler: p.ok > vantat });
     return ut.sort((a, b) => b.vikt - a.vikt);
   }
 
@@ -509,9 +507,9 @@
     const klar = r.res != null;
     const tips = (t, ok, extra) => {
       if (!t) return { t: '', ok: false, fel: false, prob: null, pts: null, kassa: null, ensam: false, ...extra };
-      const prob = Tippoang.chance(t, Tippoang.pct(t, pr));
+      const { prob, pts } = Tippoang.rattat(t, { res: r.res, model: pr, folk: r.folk });
       return {
-        t, ok: klar && ok, fel: klar && !ok, prob, schablon: !pr, pts: klar ? Tippoang.points(ok, prob) : null,
+        t, ok: klar && ok, fel: klar && !ok, prob, schablon: !pr, pts,
         kassa: klar ? (ok ? KASSA / prob : 0) - KASSA : null, ensam: false, ...extra,
       };
     };
@@ -540,30 +538,36 @@
   // ---------- Hasses exempel ----------
 
   // Ett exempel ur omgången till hans svar om poängen (protokollet i rum.js): hade flera i gänget lika
-  // många rätt men olika poäng fick den mest som datorn trodde minst på (poängen är rätt minus datorns
-  // chanser för alla ens tecken), annars det enskilda tips som gav mest. Bara gänget, så att han aldrig
-  // talar om sig själv. → en mening, eller null.
+  // många rätt men olika poäng fick den mest vars rätt slog ut fler av folket, eller vars tecken kostade
+  // mindre, annars det enskilda tips som gav mest. Bara gänget, så att han aldrig talar om sig själv.
+  // → en mening, eller null.
   function exempel(sum) {
     const T = TEXT.exempel;
     const med = sum.folk.filter((p) => p.id !== HASSE && !p.none && p.n);
+    // hur stor del av folket som hade resultatet på raden, i procent
+    const hade = (r) => (r.folk && r.res != null ? r.folk[r.res] : null);
+    const alla = sum.rader.every((r) => r.res == null || hade(r) != null);
+    const slogUt = (p) => sum.rader.reduce((a, r) => a + (p.rows[r.nr - 1] && p.rows[r.nr - 1].hit ? 100 - hade(r) : 0), 0);
     const grupper = new Map();
     for (const p of med) grupper.set(p.ok, [...(grupper.get(p.ok) || []), p]);
     const lika = [...grupper.values()].filter((g) => g.length > 1).sort((a, b) => b[0].ok - a[0].ok);
-    for (const g of lika) {
-      const v = g.map((p) => Tippoang.runda(p.pts));
-      const topp = Math.max(...v);
-      if (v.filter((x) => x === topp).length !== 1) continue;
-      return T.lika(lista(g.map((p) => p.namn)), g[0].ok === 1 ? 'ett' : ordet(g[0].ok), g[v.indexOf(topp)].namn);
+    for (const g of alla ? lika : []) {
+      const topp = g.reduce((a, p) => (p.pts > a.pts ? p : a));
+      const ovr = g.filter((p) => p !== topp);
+      if (ovr.some((p) => p.pts === topp.pts)) continue;
+      const text = ovr.every((p) => slogUt(topp) > slogUt(p)) ? T.folket : ovr.every((p) => slogUt(topp) <= slogUt(p)) ? T.tecken : null;
+      if (text) return text(lista(g.map((p) => p.namn)), g[0].ok === 1 ? 'ett' : ordet(g[0].ok), topp.namn);
     }
     let bast = null;
     for (const r of sum.rader) {
+      if (hade(r) == null) continue;
       for (const p of med) {
         const c = p.rows[r.nr - 1];
-        if (c && c.hit && c.pts != null && (!bast || c.pts > bast.pts)) bast = { p, r, pts: c.pts, sign: c.sign };
+        if (c && c.hit && (!bast || c.pts > bast.pts)) bast = { p, r, pts: c.pts, sign: c.sign };
       }
     }
-    if (!bast || Tippoang.runda(bast.pts) <= 0) return null;
-    return T.mest(bast.p.namn, bast.sign, bast.r.h, bast.r.b, Math.round((1 - bast.pts) * 100), poang(bast.pts).replace('+', ''));
+    if (!bast || bast.pts <= 0) return null;
+    return T.mest(bast.p.namn, bast.sign, bast.r.h, bast.r.b, Math.round(hade(bast.r)), bast.pts);
   }
 
   return { rakna, fryst, lappar, mandagEfter, bygg, gang, saker, poang, kr, RING, strykning, html, match, portratt, exempel, betyg, TEXT };

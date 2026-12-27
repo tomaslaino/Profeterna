@@ -20,7 +20,7 @@
 //             "tips": { "DL": "2", "DT": "1X", "DJ": "X" },
 //             "motivering": { "DT": "Chelsea vinner alltid där" },   (valfritt)
 //             "efter": { "DL": "Där satt den" },                     (valfritt)
-//             "resultat": "1–2", "modell": [27, 24, 49] }
+//             "resultat": "1–2", "modell": [27, 24, 49], "folket": [15, 21, 64] }
 //         ]
 //       }
 //     ]
@@ -43,11 +43,14 @@
 // resultat.
 //
 // Filen skrivs bara av bygget på GitHub Actions (--journal), som också
-// committar den. Lokalt visas en omgång vars matcher är spelade ändå, bara
+// committar den. "folket" är Svenska folket, 1 · X · 2 i procent som de stod vid
+// spelstoppet, som poängen räknas med (fetchFolket hämtar dem från tjänsten,
+// GET …/stryktipset?nr=…, när spelet har stängt). Gick det inte att hämta dem den
+// gången försöker nästa bygge igen, också för en omgång som är klar. Lokalt visas en omgång vars matcher är spelade ändå, bara
 // inte fryst. Poängen räknas med public/tippoang.js, samma som sidan.
 //
 // Hasse Backe tävlar också, under samma regel som alla (regel i config/kupong.js,
-// Tippoang.regelFor). Hans kupong byggs av det han säger vid disken (hasse.tecken
+// Tippoang.regelKlar). Hans kupong byggs av det han säger vid disken (hasse.tecken
 // och hasse.resultat i data/analyser.json, hasseKupong nedan) och skrivs in här, som
 // en tippare till i omgångens gang och tips. Den följer analyserna fram till omgångens
 // första avspark, då var och ens egna tips också stänger, och står sedan kvar. I
@@ -199,7 +202,8 @@ function readHasse(file = ANALYSER_FILE) {
 // hans tecken finns alltid med. Säkrast är ett ensamt tecken med störst målskillnad i
 // hans resultat (3–0 före 2–1 före 1–1), sedan det modellen tror mest på. De säkraste
 // blir spikar, de nästa halvgarderingar (hans tecken och det troligaste av de andra)
-// och de osäkraste helgarderingar. Ändras antalen i regeln följer kupongen med.
+// och de osäkraste helgarderingar. Hur många av varje: det som ryms i regelns pris och
+// ger störst chans till alla rätt enligt modellen, och vid lika det billigaste.
 // rows: [{id, sagt: {tecken, resultat} | undefined, modell: [1, X, 2] | null}]. Han tippar
 // alla matcher: en match han inte har analyserat får det modellen tror mest på och läggs
 // sist. Utan regel (ett annat antal matcher) gäller det han har sagt, och annars modellen.
@@ -213,19 +217,28 @@ function hasseKupong(rows, regel) {
     const egna = SIGNS.filter((s) => x.sagt && x.sagt.tecken.includes(s)).sort((a, b) => tro(x, b) - tro(x, a));
     const andra = SIGNS.filter((s) => !egna.includes(s)).sort((a, b) => tro(x, b) - tro(x, a) || (b === 'X') - (a === 'X'));
     const mal = x.sagt && parseScore(x.sagt.resultat);
+    const ordning = [...egna, ...andra];
     return {
       id: x.id,
-      ordning: [...egna, ...andra],
+      // tecknen när matchen får ett, två eller tre av dem
+      med: [1, 2, 3].map((n) => Tippoang.sign(ordning.slice(0, n).join(''))),
+      modellen: x.modell,
       sakerhet: !x.sagt ? -1 : egna.length > 1 ? 0 : 1 + (mal ? Math.abs(mal.home - mal.away) : 0),
       modell: x.modell ? tro(x, egna[0] || andra[0]) : 0,
     };
   }).sort((a, b) => b.sakerhet - a.sakerhet || b.modell - a.modell || a.id.localeCompare(b.id));
-  const out = {};
-  rankade.forEach((x, i) => {
-    const antal = i < r.spik ? 1 : i < r.spik + r.halv ? 2 : 3;
-    out[x.id] = Tippoang.sign(x.ordning.slice(0, antal).join(''));
-  });
-  return Tippoang.regelKlar(r, Object.values(out)) ? out : null;
+  let bast = null;
+  for (let hel = 0; hel <= r.matcher; hel++) {
+    for (let halv = 0; hel + halv <= r.matcher; halv++) {
+      const pris = Tippoang.pris(r, { halv, hel });
+      if (pris > r.pris) continue;
+      const spik = r.matcher - halv - hel;
+      const tecken = rankade.map((x, i) => x.med[i < spik ? 0 : i < spik + halv ? 1 : 2]);
+      const chans = rankade.reduce((a, x, i) => a * Tippoang.chance(tecken[i], Tippoang.pct(tecken[i], x.modellen)), 1);
+      if (!bast || chans > bast.chans * (1 + 1e-9) || (chans > bast.chans * (1 - 1e-9) && pris < bast.pris)) bast = { tecken, chans, pris };
+    }
+  }
+  return Tippoang.regelKlar(r, bast.tecken) ? Object.fromEntries(rankade.map((x, i) => [x.id, bast.tecken[i]])) : null;
 }
 
 // Har hela gänget tippat i omgången, så att Hasse får vara med?
@@ -262,6 +275,16 @@ function withHasse(f, { sagt, prev, regel, modellAv, now }) {
     gang: [...f.gang, { id: HASSE.id, namn: HASSE.namn }],
     matcher: f.matcher.map((row) => (kupong[row.id] ? { ...row, tips: { ...row.tips, [HASSE.id]: kupong[row.id] } } : row)),
   };
+}
+
+// Omgången med Svenska folket i varje match (folket: matchens id → [1, X, 2], fetchFolket),
+// eller som den stod i filen (prev), när en omgång som inte är klar skrivs om ur tjänsten.
+// Det som redan står i raden ändras inte.
+function withFolket(r, folket, prev = null) {
+  const was = new Map(((prev && prev.matcher) || []).map((x) => [String(x.id), x.folket]));
+  const fatt = (row) => row.folket || was.get(String(row.id)) || folket[String(row.id)] || null;
+  if (!r.matcher.some((row) => !row.folket && fatt(row))) return r;
+  return { ...r, matcher: r.matcher.map((row) => (!row.folket && fatt(row) ? { ...row, folket: fatt(row) } : row)) };
 }
 
 // En klar omgång (r) med motiveringarna och kommentarerna i efterhand som
@@ -335,10 +358,7 @@ function scoreRows(r, signOf) {
     const sign = Tippoang.sign(signOf(row));
     if (!sign) return null;
     const res = resOf(row);
-    const prob = Tippoang.chance(sign, Tippoang.pct(sign, validModel(row.modell)));
-    if (res == null) return { sign, hit: null, prob, pts: null };
-    const hit = sign.includes(SIGNS[res]);
-    return { sign, hit, prob, pts: Tippoang.points(hit, prob) };
+    return Tippoang.rattat(sign, { res, model: validModel(row.modell), folk: validModel(row.folket) });
   });
 }
 
@@ -360,10 +380,11 @@ function summarize(fryst) {
     from: kicks[0] || null,
     to: kicks[kicks.length - 1] || null,
     // Matcherna för spoilerskyddet (döljs någon av dem döljs omgången) och för
-    // Kampen (public/kampen.js): utfallet, modellens prognos och allas tecken.
+    // Kampen (public/kampen.js): utfallet, modellens prognos, Svenska folket och allas tecken.
     matches: r.matcher.map((row) => {
       const res = resOf(row);
       const model = validModel(row.modell);
+      const folk = validModel(row.folket);
       return {
         id: String(row.id),
         kickoff: row.avspark,
@@ -371,6 +392,7 @@ function summarize(fryst) {
         match: String(row.match || ''),
         ...(res != null ? { res: SIGNS[res], score: row.resultat } : {}),
         ...(model ? { model } : {}),
+        ...(folk ? { folk } : {}),
         tips: row.tips && typeof row.tips === 'object' ? row.tips : {},
       };
     }),
@@ -384,10 +406,11 @@ function summarize(fryst) {
 
 // samtal: omgången ur GET …/samtal, eller en lista med den och den förra
 // (fetchSamtal), eller null. Med freeze (bygget på GitHub Actions) skrivs nya
-// omgångar och färdiga resultat in i filen. Tillbaka: de avslutade
+// omgångar och färdiga resultat in i filen. folket: Svenska folket per match
+// (fetchFolket). Tillbaka: de avslutade
 // omgångarna för sidan, nyaste först, och Hasse Backes kupong (hasse) i omgångarna
 // som tjänsten visar, som sidan lägger till i tävlingen (tpScore i public/tippare.js).
-function buildTippare({ samtal = null, matches = [], freeze = false, file = FILE, now = Date.now(), hasseFile = ANALYSER_FILE, regel = kupongCfg.regel } = {}) {
+function buildTippare({ samtal = null, folket = {}, matches = [], freeze = false, file = FILE, now = Date.now(), hasseFile = ANALYSER_FILE, regel = kupongCfg.regel } = {}) {
   const h = readRounds(file);
   const sagt = readHasse(hasseFile);
   const byId = new Map(matches.map((m) => [String(m.id), m]));
@@ -403,7 +426,7 @@ function buildTippare({ samtal = null, matches = [], freeze = false, file = FILE
     const was = s && stored.get(String(s.id));
     const utan = entryFromSamtal(s, was);
     if (!utan) continue;
-    const f = withHasse(utan, { sagt, prev: was, regel, modellAv, now });
+    const f = withFolket(withHasse(utan, { sagt, prev: was, regel, modellAv, now }), folket, was);
     fresh.set(f.id, f);
     if (!known.has(f.id)) {
       known.add(f.id);
@@ -417,7 +440,7 @@ function buildTippare({ samtal = null, matches = [], freeze = false, file = FILE
   const changed = [];
   const raw = h.raw.map((r) => {
     const f = valid.has(r) ? fresh.get(String(r.id)) : null;
-    const next = f && (r.klar ? withNotes(r, f) : f);
+    const next = valid.has(r) ? withFolket(f ? (r.klar ? withNotes(r, f) : f) : r, folket) : null;
     if (!next || JSON.stringify(next) === JSON.stringify(r)) return r;
     valid.add(next);
     changed.push(next.id);
@@ -494,6 +517,44 @@ async function fetchSamtal(endpoint, { namesFile = NAMES_FILE, fetchImpl = fetch
   }
 }
 
+// Svenska folket till omgångarna som saknar dem: matchens id → [1, X, 2] i procent. samtal: som
+// till buildTippare. Numret hos Svenska Spel står i omgången från tjänsten (spel), och annars i
+// omgångens id (2026-12-26-st4985, worker/samtal.mjs). Siffrorna tas först när spelet har stängt,
+// för sedan ändras de inte. En klar omgång söks i två veckor. endpoint: …/samtal; siffrorna
+// finns bredvid, i …/stryktipset. Ett fel stoppar inget – nästa bygge försöker igen.
+async function fetchFolket(endpoint, { samtal = null, file = FILE, fetchImpl = fetch, now = Date.now(), log = console.log } = {}) {
+  if (!endpoint || !/^https?:/.test(endpoint)) return {};
+  const { linkDraw } = await import('../worker/stryktipset.mjs');
+  const omgangar = new Map(readRounds(file).rounds.map((r) => [String(r.id), r]));
+  for (const s of [].concat(samtal || [])) {
+    if (s && s.id && s.visas && Array.isArray(s.matcher)) omgangar.set(String(s.id), { ...(omgangar.get(String(s.id)) || { matcher: s.matcher }), spel: s.spel });
+  }
+  const ut = {};
+  for (const r of omgangar.values()) {
+    if (r.matcher.every((row) => row.folket || row.struken)) continue;
+    if (r.klar && Date.parse(r.klar) < now - 14 * DAY) continue;
+    const kort = /-(st|et)(\d+)$/.exec(String(r.id)) || [];
+    const nr = (r.spel && Number(r.spel.nr)) || Number(kort[2]);
+    const europa = r.spel ? r.spel.namn === 'Europatipset' : kort[1] === 'et';
+    if (!nr) continue;
+    try {
+      const url = `${endpoint.replace(/\/samtal$/, '/stryktipset')}?nr=${nr}${europa ? '&spel=europatipset' : ''}`;
+      const res = await fetchImpl(url, { headers: { accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+      const j = await res.json().catch(() => null);
+      if (!res.ok || !j || !j.ok || !j.omgang) throw new Error((j && j.error) || `HTTP ${res.status}`);
+      if (!(Date.parse(j.omgang.stang) < now)) continue;
+      const egna = r.matcher.map((row) => {
+        const [home, away] = String(row.match || '').split(' – ');
+        return { id: String(row.id), home, away: away || '', kickoff: row.avspark };
+      });
+      for (const x of linkDraw(j.omgang, egna)) if (x.m && x.folket) ut[x.m.id] = x.folket;
+    } catch (err) {
+      log(`[tippare] Svenska folket för ${r.id}: ${err.message || err}`);
+    }
+  }
+  return ut;
+}
+
 // Omgångarnas namn med sina matcher – ur filen och ur tjänsten (samtal) –
 // så att gängets kupong i historiken kan få namnet på omgången den gjordes ur
 // (src/history.js).
@@ -528,4 +589,4 @@ function roundNotes({ samtal = null, file = FILE } = {}) {
   });
 }
 
-module.exports = { FILE, readRounds, writeRounds, serialize, entryFromSamtal, hasseKupong, finish, summarize, buildTippare, fetchSamtal, roundNames, roundNotes };
+module.exports = { FILE, readRounds, writeRounds, serialize, entryFromSamtal, hasseKupong, finish, summarize, buildTippare, fetchSamtal, fetchFolket, roundNames, roundNotes };

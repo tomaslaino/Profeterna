@@ -397,31 +397,25 @@ window.RumHasseKupong = (ctx) => {
 
   // ---------- din inlämnade kupong ----------
 
-  // Gängets regel (config/kupong.js, som brott i samtal.js): så många spikar, halvgarderingar och
-  // helgarderingar. Det som är för många och det som fattas i t, eller null när t följer den.
-  function regeln(t) {
+  // Kostar tecknen i t mer än gängets regel tillåter (config/kupong.js, som brott i samtal.js)?
+  function forDyr(t) {
     const p = pult();
     // (KP är en const i kupong.js, inte window.KP)
     const r = p && typeof KP !== 'undefined' && KP.data && KP.data.samtal && Tippoang.regelFor(KP.data.samtal.regel, p.s.matcher.length);
-    if (!r) return null;
-    const tecken = p.s.matcher.map((x) => t[x.id]);
-    const n = Tippoang.slag(tecken);
-    const for_ = Tippoang.regelOver(r, tecken)[0];
-    return for_ ? { for: for_, till: Tippoang.SLAG.find((k) => n[k] < r[k]) || null } : null;
+    return Boolean(r) && Tippoang.regelOver(r, p.s.matcher.map((x) => t[x.id]));
   }
-  // Vad han säger när han har skrivit en ändring i din inlämnade kupong: följer den inte regeln lämnar han
+  // Vad han säger när han har skrivit en ändring i din inlämnade kupong: blir den för dyr lämnar han
   // inte in den, och säger vad som behövs; går den ihop efter det (vantade: den gjorde inte det förut)
   // lämnar han in den och säger det. Annars som vanligt (sagt), och den lämnas in medan han skriver.
   // Saknar en match tecken väntar den också, utan att han säger något mer.
   function omAndringen(sagt, vantade) {
     const r = REP().fyller;
     const t = tecknen();
-    const fel = regeln(t);
-    if (fel) return r.regel[fel.till ? `${fel.for}-${fel.till}` : fel.for];
+    if (forDyr(t)) return lott(r.dyr);
     if (vantade && pult().s.matcher.every((x) => t[x.id])) return lott(r.inne);
     return sagt;
   }
-  // Ändringen lämnas in, när den följer regeln och alla matcher har tecken. En i taget; ändras den medan
+  // Ändringen lämnas in, när den inte är för dyr och alla matcher har tecken. En i taget; ändras den medan
   // den lämnas in lämnas den in igen efteråt. Går det inte står den kvar och han säger till när han har
   // skrivit klart (och vid pulten står Lämna in ändringen tänd).
   async function lamna() {
@@ -430,7 +424,7 @@ window.RumHasseKupong = (ctx) => {
     const andring = api().andring();
     if (!p || !p.andra || !Object.keys(andring).length) return;
     const t = { ...p.tecken, ...andring };
-    if (regeln(t) || !p.s.matcher.every((x) => t[x.id])) return;
+    if (forDyr(t) || !p.s.matcher.every((x) => t[x.id])) return;
     K.lamnar = true;
     const out = await Samtal.pult.lamnaIn(t);
     K.lamnar = false;
@@ -616,7 +610,7 @@ window.RumHasseKupong = (ctx) => {
       avbryt(J);
     }
     const av = din(id).includes(s);
-    const vantade = inne() && Boolean(regeln(tecknen()));
+    const vantade = inne() && forDyr(tecknen());
     andra(id, s, av);
     const vad = inne() ? omAndringen(av ? suddat : sagt, vantade) : av ? suddat : sagt;
     K.ko.push({ id, tecken: [{ s, av }], hit: true, sagt: vad, tok, sen });
