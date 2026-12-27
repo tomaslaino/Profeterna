@@ -2027,7 +2027,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   hade tippat spelbolagens favorit i 26 av 34 matcher, och de åtta andra var nästan bara jämna
   matcher eller kryss; det djärvaste var Swindon hemma mot Grimsby på 3,22. Nu lottas skrällen i ungefär var femte match med en
   tydlig men inte överlägsen favorit, cirka två per kupong och någon gång ingen. Då tippar han
-  det andra laget och letar fram skälen i analysen. Se [Hasse Backe](#hasse-backe), *Skrällen*.
+  det andra laget och letar fram skälen i analysen. Sedan 2026-12-27 lottas den inte längre (nästa punkt).
+- **Hasses tre skrällar (2026-12-27, önskemål från gänget):** "Hasse ska identifiera de tre bästa skrällchanserna på
+  kupongen, och tydligt motivera varför." Han väljer dem när omgångens matcher är analyserade, i ordning och med ett
+  skäl var, och tippar det han pekar ut. Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
 - **Hasse Backe med Tomas röst, och tyst tills man slår på ljudet (2026-11-04, användarens
   beslut):** Hasse Backe talar med Tomas egen röst, klonad med Chatterbox Multilingual på
   iMacen, i stället för Azures Mattias. Ett launchd-jobb läser upp allt han säger, ett
@@ -3053,7 +3056,7 @@ och anropar aldrig någon språkmodell. (Fram till 2026-11-04 skrevs texterna vi
 launchd               →  scripts/analyser/skriv.mjs  →  claude -p (en gång per match)
                                      ↓
        data/analyser.json, data/omgangsnamn.json, data/kupong-historik.json, data/tidning.json,
-                      data/sista-sidan.json, data/lopsedel.json
+                      data/sista-sidan.json, data/lopsedel.json, data/skrallar.json
                                      ↓
           commit och push till main  →  GitHub Actions  →  matchfixarna.se
 ```
@@ -3074,7 +3077,9 @@ de flesta körningar har inget att göra och anropar inte Claude.
   Hasse Backe fick vänta till fredag); kommer en tid inom tre timmar (`vantaTimmar`) och börjar matchen efter
   den, väntar den på tiden, så att den inte skrivs två gånger i rad. Har matcherna ändrats skrivs de nya vid
   nästa kontroll.
-- **Hasse Backes text** direkt efter varje analys.
+- **Hasses tre skrällar** när kandidaternas analyser är skrivna, vid varje tid (se *Hasses tre skrällar* under
+  [Hasse Backe](#hasse-backe)). Kandidaternas analyser skrivs därför först.
+- **Hasse Backes text** direkt efter varje analys, och till kandidaterna när skrällarna är valda.
 - **Tidningen inför omgången** så snart omgången finns och en gång till fredag 16.00, med det
   supporterpoddarna, supporterforumen och de insatta medierna har gett sedan dess (se nedan; användarens
   beslut 2026-11-10, före det också måndag 17.00 och efter varje genomgång med nya uppgifter).
@@ -11430,26 +11435,50 @@ omgången 2026-11-07: 13 ensamma tecken, emot spelbolagens favorit i fyra matche
 mot Cardiff som saknar fyra mittbackar, kryss mot West Ham, Middlesbrough och West Brom), och
 resultat som 3–0 och 2–2.
 
-**Skrällen** (2026-11-16, `bubblare` i [config/hasse.js](config/hasse.js)). Av sig själv gick han
-nästan bara emot favoriten i jämna matcher, så nu lottas skrällen: i en match där spelbolagen har en
-favorit och det andra lagets seger har odds mellan 3,2 och 6,5 får han den med chansen 0,22,
-med egen slump efter matchens id och `promptVersion` (samma match ger samma lott, och fraserna
-lottas som förut). Det blir ungefär två skrällar på en kupong med 13 matcher och någon gång
-ingen; överlägsna favoriter (som Arsenal mot Hull, 1,15) och jämna matcher är aldrig med. Han
-får veta det i uppdraget, med båda lagens odds, och personan säger hur han ser en skräll:
-organisation, orsak och verkan, ett lag som står kompakt eller har publiken i ryggen, en favorit
-som saknar folk bakåt eller tror att matchen redan är vunnen. Sakuppgifterna ska stå i analysen,
-slutsatsen är hans. En av tolv färdiga rader om skrällen lottas med ("Oddsen har aldrig spelat en
-match.", "Spelbolagen räknar. Jag tittar på fotboll.") och han tar den där den passar.
-`granska` kräver att det andra lagets seger är med i hans tecken och att favoritens inte är det. Med
-ett ensamt tecken och störst målskillnad blir skrällen gärna en spik på hans tävlingskupong
-(`hasseKupong` i [src/tippare.js](src/tippare.js) är oförändrad). Lotten sparas i
-`hasse.uppdrag.bubblare`.
+**Hasses tre skrällar** (2026-12-27; gränserna och uppdraget i [config/skrallar.js](config/skrallar.js), koden i
+[src/analyser/skrallar.mjs](src/analyser/skrallar.mjs)). En skräll är att det svagare laget vinner. En bra
+skrällchans är en match där spelbolagen ger laget en rimlig chans som Svenska folket inte har sett. Koden tar fram
+högst sex kandidater ur siffrorna: laget har minst 20 procents chans enligt oddsen (utan marginal), högst 25 procent av
+raderna, favoriten har minst 45 procent av dem, och chansen är minst tre procentenheter större än folkets andel. Störst
+skillnad står först. Utan Svenska folket (en egen omgång, eller när tjänsten inte svarar) gäller en chans på 20–30
+procent. Sedan läser Claude med Hasses persona kandidaternas analyser och väljer de tre som analyserna ger bäst skäl för,
+den bästa först, med ett skäl på högst 30 ord ur analysen, utan odds och procent. Ser han skäl för färre än tre säger han
+färre. Kontrollerna är som för hans andra texter (`granskaSkrallar`).
+
+*Så träffsäkert är det.* På de sju kuponger som har sparade analyser (4978–4985 utom 4983) pekade han ut 21
+skrällar: 7 satt och 4 blev oavgjorda. Enligt oddsen var 5,6 väntat och enligt Svenska folket 4,1. Siffrorna
+utan Hasse gav också 7 av 21, och på alla tio kuponger som finns 9 av 30 (7,9 väntat). Han träffar alltså inte bättre än
+siffrorna; det han tillför är skälet. Ungefär en av tre sitter, och 21 matcher är för få för att säga mer än att det
+inte är sämre än oddsen. Folkets andel i provet är den vid spelstoppet, men han väljer på fredagen, då den kan se
+annorlunda ut. Sajtens modell är inte med: på 26 978 matcher 2004–2026 där det svagare laget hade 14–31 procents
+chans vann det i 24,2 procent mot oddsens 24,0, och där modellen trodde mer på laget än oddsen vann det inte oftare.
+
+*Han säger inte emot sig själv.* Fram till 2026-12-27 lottades en skräll i ungefär var femte match med tydlig favorit
+(ungefär två per kupong, 2026-11-16). Nu är det de tre han har pekat ut: i de matcherna får han veta vad han har sagt, och
+`granska` kräver att det andra lagets seger är med i hans tecken och att favoritens inte är det. Kupongen han tävlar med
+byggs av tecknen (`hasseKupong` i [src/tippare.js](src/tippare.js) är oförändrad), så skrällarna är med där också. En av
+tolv färdiga rader om skrällen lottas med i matchens text ("Oddsen har aldrig spelat en match.", `bubblare` i
+[config/hasse.js](config/hasse.js)), och personan säger hur han ser en skräll: organisation, orsak och verkan, en favorit
+som saknar folk bakåt eller tror att matchen redan är vunnen.
+
+*När.* Jobbet skriver kandidaternas analyser först, väljer skrällarna och skriver hans texter till de matcherna, och
+sparar alltihop samtidigt; de andra matchernas texter skrivs som förut. De väljs om vid varje tid i `tider` (måndag och
+fredag) tills den första matchen har börjat, sedan ändras de inte. Misslyckas en kandidats analys väntar valet på nya
+försök. Går valet inte efter tre försök blir `skrallar` null, och texterna skrivs utan skräll. `node
+scripts/analyser/skriv.mjs --skrallar --ut <mapp>` väljer dem ur analyserna i mappen, oavsett tid. `data/skrallar.json`,
+som bygget kopierar till sajten:
+
+```json
+{ "omgang": "2026-12-26-st4985", "version": "…", "tid": 1798210800000, "tips": { "401880073": "…" },
+  "skrallar": [ { "id": "401880073", "tecken": 0, "favorit": 2, "lag": "Charlton Athletic", "mot": "Southampton",
+                  "odds": 4.1, "favoritOdds": 1.87, "chans": 0.236, "folket": 0.2, "varde": 0.036, "skal": "…" } ],
+  "model": "…", "skriven": "…" }
+```
 
 **Kontrollerna** (`granska`): inga tal, citat eller namn utanför analysen och oddsen, högst 135
 ord, inga källor ("enligt …"), ingen kollega och inget "i morgon", tecknen som "1", "X", "2" och i
 ord i sista stycket, resultatet med högst 4 mål per lag och inom
-tecknen men inte i texten, skrällens tecken med och favoritens inte när skrällen är lottad, och
+tecknen men inte i texten, skrällens tecken med och favoritens inte när matchen är en av hans skrällar, och
 inget ur den påhittade tränarens värld.
 Klarar svaret inte det får Claude skriva om en gång, och annars visas analysen som den är. Koden ser
 inte om en mening ändrar betydelse utan att ett tal ändras. Texten ligger i analysens post i
