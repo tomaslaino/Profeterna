@@ -2817,7 +2817,7 @@ window.RumHasse = (() => {
     l.insertAdjacentHTML('beforebegin', spalter(lista, tips, facit));
     l.textContent = '';
     let forsta = null;
-    const vag = skrallraden(lista, facit);
+    const vag = skrallraden(lista);
     if (vag) l.append(vag);
     lista.forEach((m) => {
       const b = document.createElement('button');
@@ -3600,7 +3600,7 @@ window.RumHasse = (() => {
   // Hans tre bästa skrällchanser på kupongen, utvalda och motiverade i förväg (data/skrallar.json, README, Hasses
   // tre skrällar). Vägen dit är den första raden i listan, och han tar en i taget: den bästa först, med laget i guld
   // som domen. Alla tre ligger på samma plats (rh-bunt), så att inget flyttar sig när man bläddrar. När matcherna
-  // har börjat säger raden över laget om skrällen sitter; döljer du resultat står det som före avspark.
+  // har börjat säger raden över laget hur det går; döljer du resultat står det som före avspark.
   const SKRALL_MS = 5 * 60000;
   let skrallAt = 0;
   let skrallReq = null;
@@ -3636,22 +3636,22 @@ window.RumHasse = (() => {
     return ut;
   }
   // Hur det går för skrällen: { slut, sitter, res }, eller null före avspark och när resultatet är dolt.
-  function skrallfacit(x, f = slutade(x.m) || star(x.m)) {
+  function skrallfacit(x) {
+    const f = slutade(x.m) || star(x.m);
     if (!f) return null;
     const utfall = f.star ? (f.h > f.b ? 0 : f.h === f.b ? 1 : 2) : f.utfall;
     return { slut: !f.star, sitter: utfall === x.tecken, res: `${f.h}–${f.b}` };
   }
   // Raden i listan. Före avspark finns den alltid, så att den inte dyker upp sedan: är de inte valda säger han det.
-  function skrallraden(lista, facit) {
+  function skrallraden(lista) {
     const id = omgangen();
     if (!id) return null;
     const ut = H.skrallar && H.skrallar.id === id ? H.skrallar.ut : null;
     if (!(ut && ut.length) && lista.some((m) => Date.parse(m.avspark) <= Date.now())) return null;
-    const f = (ut || []).map((x) => skrallfacit(x, facit.get(x.m.id) || null));
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'rh-skvag';
-    b.textContent = !f.some(Boolean) ? 'Var sitter skrällarna?' : f.every((x) => x && x.slut) ? 'Satt skrällarna?' : 'Sitter skrällarna?';
+    b.textContent = 'Hasses skrällar';
     b.addEventListener('click', (e) => {
       H.listaTopp = $('.rh-lista').scrollTop;
       skrallen(lista, e);
@@ -3679,7 +3679,7 @@ window.RumHasse = (() => {
     const pct = (x) => `${Math.round(x * 100)}\u00a0%`;
     // (raden över laget: vilken i ordningen, av hur många om de inte är tre, och hur det går)
     const vilken = (x, i, f) => (n === 1 ? (f ? 'Skrällen' : 'Den enda skrällen') : `Skräll nummer ${tal[i + 1]}${n < 3 && !f ? ` av ${tal[n]}` : ''}`) +
-      (!f ? '' : f.slut ? (f.sitter ? ' satt' : ' satt inte') : f.sitter ? ' sitter just nu' : ' sitter inte just nu');
+      (!f ? '' : f.slut ? (f.sitter ? ' gick in' : ' sprack') : f.sitter ? ' är på väg in' : ' har inte kommit än');
     const om = (x, f) => [`${x.tecken === 0 ? 'hemma' : 'borta'} mot ${lagKort(x.mot)}`, `odds\u00a0${x.odds.toFixed(2).replace('.', ',')}`,
       f ? `${f.slut ? 'slutade' : 'står'}\u00a0${f.res}` : x.folket != null ? `folket\u00a0${pct(x.folket)}` : ''].filter(Boolean).join(' · ');
     const facit = sk.map((x) => skrallfacit(x));

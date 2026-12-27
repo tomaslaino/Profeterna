@@ -11505,15 +11505,15 @@ tolv färdiga rader om skrällen lottas med i matchens text ("Oddsen har aldrig 
 [config/hasse.js](config/hasse.js)), och personan säger hur han ser en skräll: organisation, orsak och verkan, en favorit
 som saknar folk bakåt eller tror att matchen redan är vunnen.
 
-*Så visas de* (`skrallen` i [public/rum-hasse.js](public/rum-hasse.js)). Den första raden i hans matchlista är *Var sitter
-skrällarna?* Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
+*Så visas de* (`skrallen` i [public/rum-hasse.js](public/rum-hasse.js)). Den första raden i hans matchlista är *Hasses
+skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
 utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
 från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
 plats i sidan, så knapparna står stilla fast skälen är olika långa. Är de färre än tre säger raden över laget hur många de är.
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
-[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget om skrällen
-sitter, med ställningen i folkets ställe, och ett lag som inte vann är struket. Raden i listan heter då *Sitter skrällarna?*
-och sedan *Satt skrällarna?*, och den finns bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
+[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
+det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
+lag som inte vann är struket. Raden i listan finns då bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
 är spelad visar listan gängets resultat i stället, utan raden. En skräll som inte stämmer med hans tecken i matchen visas inte.
 Provat i rummet på dator (1440 × 900, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande) och med tangentbordet, med en,
 två, tre, inga och ej valda skrällar, före, under och efter matcherna.

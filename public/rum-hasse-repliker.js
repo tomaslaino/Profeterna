@@ -1265,7 +1265,7 @@
     },
   },
 
-  // Raden Var sitter skrällarna? i matchlistan (skrallen i rum-hasse.js), när det inte finns några att visa:
+  // Raden Hasses skrällar i matchlistan (skrallen i rum-hasse.js), när det inte finns några att visa:
   // de är inte valda än, eller så såg han ingen. Ovanför listan finns plats för två rader, högst 56 tecken.
   skrallar: {
     ejKlara: [
