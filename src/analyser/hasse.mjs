@@ -103,7 +103,7 @@ const utanRef = (t) => String(t || '').replace(REF_RE, '').trim();
 export function kallan(article) {
   return { rubrik: article.title, ingress: utanRef(article.lead), stycken: (article.paragraphs || []).map(utanRef), tips: { text: utanRef(article.tip && article.tip.text), marginal: article.tip && article.tip.note } };
 }
-const texten = (k) => [k.rubrik, k.ingress, ...k.stycken, k.tips.text, k.tips.marginal].filter(Boolean).join('\n');
+export const texten = (k) => [k.rubrik, k.ingress, ...k.stycken, k.tips.text, k.tips.marginal].filter(Boolean).join('\n');
 
 // Skrällen: lottas med egen slump (så att fraserna inte ändras av den) i en match där
 // spelbolagen har en favorit och det andra lagets seger har odds inom hc.bubblare.odds.
@@ -144,10 +144,10 @@ export function talI(t) {
   return s;
 }
 const enkel = (t) => t.toLowerCase().replace(/[.,!?…:;]/g, ' ').replace(/\s+/g, ' ').trim();
-const har = (t, fras) => enkel(t).includes(enkel(fras));
+export const har = (t, fras) => enkel(t).includes(enkel(fras));
 
 // Namnen: ord med stor bokstav mitt i en mening.
-function namnI(t) {
+export function namnI(t) {
   const ut = new Set();
   for (const mening of t.split(/(?<=[.!?…:])\s+|\n+/)) {
     const ord = mening.trim().replace(/^["“”«]+/, '').split(/\s+/);
