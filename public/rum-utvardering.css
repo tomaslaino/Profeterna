@@ -15,6 +15,8 @@
 .ub-t { display: block; margin-top: 6px; font: 400 11.6px/1.42 var(--skriv); }
 .ub-p { display: block; margin-top: 5px; font: 600 17px/1.12 Caveat, cursive; color: #c8281e; }
 .ub-p b { margin-right: 4px; font-weight: 700; font-size: 1.12em; text-decoration: underline; text-decoration-thickness: 1.6px; text-underline-offset: 3px; }
+/* slutsatsen om omgången, över hela bladet */
+.ub-s { padding: 6px 0 9px; border-bottom: 1px solid var(--pp-line); font-size: 18.5px; }
 .ub-l { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--pp-line); font: 400 12px/1.42 var(--skriv); }
 .ub-l s { color: rgba(34, 31, 27, 0.55); text-decoration-color: #c8281e; text-decoration-thickness: 1.5px; }
 .ub-n { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
@@ -27,6 +29,7 @@
 .tat .ub-g, .tat .ub-l { grid-template-columns: minmax(0, 1fr); }
 .tat .ub-t, .tat .ub-l { font-size: 12.2px; }
 .tat .ub-p { margin-top: 7px; font-size: 18px; }
+.tat .ub-s { font-size: 19px; }
 .tat .ub-l { row-gap: 5px; }
 .tat .ub-n { text-align: left; }
 .tat .ub-n > span { display: inline; margin-right: 12px; }

@@ -2,7 +2,7 @@
 // när de håller eller stryks. Körs av scripts/analyser/skriv.mjs efter en färdig omgång, genom
 // src/analyser/utvardering.mjs, och läses av src/analyser/artikel.mjs när nästa analyser skrivs.
 //
-// En lärdom: { id: 'L3', nar, da, fodd: { omgang, matcher: [id] }, lage: 'prövas' | 'håller' | 'struken',
+// En lärdom: { id: 'L3', nar, da, mening (så som den står på sajten), fodd: { omgang, matcher: [id] }, lage: 'prövas' | 'håller' | 'struken',
 //   prov: [{ omgang, id, match, tecken, chans, ratt }], sedd: [omgångarna den är prövad mot], struken?: { omgang, varfor } }
 //
 // Provet: ett anrop som inte får se resultaten säger vilka matcher lärdomen gäller och vilket tecken den
@@ -33,7 +33,7 @@ export function stallning(prov) {
 export function avgor(l, omgang) {
   if (!galler(l)) return l;
   const s = stallning(l.prov);
-  if (s.n >= L.minstMatcher && s.ratt <= s.vantat) return { ...l, lage: 'struken', struken: { omgang, varfor: 'höll inte' } };
+  if (s.n >= L.minstMatcher && s.z < L.strykUnder) return { ...l, lage: 'struken', struken: { omgang, varfor: 'höll inte' } };
   // (de senaste omgångarna den har prövats mot utan att gälla någon match)
   const sista = l.sedd.slice(-L.vilarOmgangar);
   if (sista.length >= L.vilarOmgangar && !l.prov.some((p) => sista.includes(p.omgang))) return { ...l, lage: 'struken', struken: { omgang, varfor: 'gällde aldrig' } };
@@ -48,7 +48,12 @@ export function tillAnalysen(lardomar) {
   return (lardomar || []).filter(galler)
     .sort((a, b) => (b.lage === 'håller') - (a.lage === 'håller'))
     .slice(0, L.hogst)
-    .map((l) => ({ id: l.id, när: l.nar, då: l.da, läge: l.lage }));
+    .map((l) => ({ id: l.id, när: l.nar, då: l.da, läge: l.lage, ...(l.prov.length ? { hittills: stallningen(l.prov) } : {}) }));
+}
+// "3 rätt av 10, väntat 2,2"
+function stallningen(prov) {
+  const s = stallning(prov);
+  return `${s.ratt} rätt av ${s.n}, väntat ${s.vantat.toFixed(1).replace('.', ',')}`;
 }
 
 // ---------- provet ----------
@@ -110,21 +115,22 @@ const TECKENORD = /\b(oavgjort|kryss\w*|hemmalag\w*|hemmaseger\w*|hemmavinst\w*|
 // Det som är fel i en ny lärdom. namn: lagen (och delar av deras namn) som inte får stå där.
 export function lardomsProblem(l, namn) {
   const why = [];
-  if (!str(l.när) || !str(l.då)) return ['när eller då saknas'];
+  if (!str(l.när) || !str(l.då) || !str(l.mening)) return ['när, då eller mening saknas'];
   for (const k of ['när', 'då']) if (ordAntal(l[k]) > L.ord * 1.3) why.push(`${k} har för många ord (${ordAntal(l[k])})`);
-  const text = `${l.när} ${l.då}`;
+  if (ordAntal(l.mening) > L.ordMening * 1.3) why.push(`mening har för många ord (${ordAntal(l.mening)})`);
+  const text = `${l.när} ${l.då} ${l.mening}`;
   const lag = namn.find((n) => new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(text));
   if (lag) why.push(`ett lag vid namn (${lag})`);
-  if (!TECKENORD.test(l.då)) why.push('då säger inte vilket tecken det gäller');
+  for (const k of ['då', 'mening']) if (!TECKENORD.test(l[k])) why.push(`${k} säger inte vilket tecken det gäller`);
   return why;
 }
 
 // Föreslår nya. underlag: omgångens matcher (utvardering.mjs), lardomar: alla som finns.
-// → { nya: [{ nar, da, matcher: [nr] }], meta }.
+// → { nya: [{ nar, da, mening, matcher: [nr] }], meta }.
 export async function foreslaNya(underlag, lardomar, { antal, namn, claude = claudeSvar }) {
   const kort = (l) => {
     const s = stallning(l.prov);
-    return { när: l.nar, då: l.da, ...(l.struken ? { varför: l.struken.varfor } : {}), ...(s.n ? { prövad: `${s.ratt} rätt av ${s.n}, väntat ${s.vantat.toFixed(1).replace('.', ',')}` } : {}) };
+    return { när: l.nar, då: l.da, ...(l.struken ? { varför: l.struken.varfor } : {}), ...(s.n ? { prövad: stallningen(l.prov) } : {}) };
   };
   const data = { matcherna: underlag, gäller: lardomar.filter(galler).map(kort), strukna: lardomar.filter((l) => !galler(l)).slice(-L.strukna).map(kort) };
   const system = L.nyaPrompt.replace('{ANTAL}', String(antal));
@@ -137,11 +143,11 @@ export async function foreslaNya(underlag, lardomar, { antal, namn, claude = cla
     try { j = jsonOf(r.content); } catch { /* prövas igen */ }
     const lista = j && Array.isArray(j.nya) ? j.nya.slice(0, antal) : null;
     const why = lista ? lista.flatMap((l, k) => lardomsProblem(l, namn).map((x) => `lärdom ${k + 1}: ${x}`)) : ['inget svar i rätt form'];
-    if (!why.length) return { nya: lista.map((l) => ({ nar: str(l.när), da: str(l.då), matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger) })), meta: r };
+    if (!why.length) return { nya: lista.map((l) => ({ nar: str(l.när), da: str(l.då), mening: str(l.mening), matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger) })), meta: r };
     // Sista försöket: de som går igenom får vara med.
     if (i === uc.attempts && lista) {
       const ok = lista.filter((l) => !lardomsProblem(l, namn).length);
-      return { nya: ok.map((l) => ({ nar: str(l.när), da: str(l.då), matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger) })), meta: r };
+      return { nya: ok.map((l) => ({ nar: str(l.när), da: str(l.då), mening: str(l.mening), matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger) })), meta: r };
     }
     prompt = `${JSON.stringify(data)}\n\nDitt förra svar:\n${r.content}\n\nDet hade fel: ${why.join('; ')}. Skriv om det och svara bara med samma JSON.`;
   }
