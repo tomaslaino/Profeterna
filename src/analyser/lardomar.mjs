@@ -124,7 +124,7 @@ export function lardomsProblem(l, namn) {
 export async function foreslaNya(underlag, lardomar, { antal, namn, claude = claudeSvar }) {
   const kort = (l) => {
     const s = stallning(l.prov);
-    return { när: l.nar, då: l.da, ...(s.n ? { prövad: `${s.ratt} rätt av ${s.n}, väntat ${s.vantat.toFixed(1).replace('.', ',')}` } : {}) };
+    return { när: l.nar, då: l.da, ...(l.struken ? { varför: l.struken.varfor } : {}), ...(s.n ? { prövad: `${s.ratt} rätt av ${s.n}, väntat ${s.vantat.toFixed(1).replace('.', ',')}` } : {}) };
   };
   const data = { matcherna: underlag, gäller: lardomar.filter(galler).map(kort), strukna: lardomar.filter((l) => !galler(l)).slice(-L.strukna).map(kort) };
   const system = L.nyaPrompt.replace('{ANTAL}', String(antal));

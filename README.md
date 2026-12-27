@@ -3056,7 +3056,8 @@ och anropar aldrig någon språkmodell. (Fram till 2026-11-04 skrevs texterna vi
 launchd               →  scripts/analyser/skriv.mjs  →  claude -p (en gång per match)
                                      ↓
        data/analyser.json, data/omgangsnamn.json, data/kupong-historik.json, data/tidning.json,
-                      data/sista-sidan.json, data/lopsedel.json, data/skrallar.json
+                      data/sista-sidan.json, data/lopsedel.json, data/skrallar.json,
+                      data/utvardering.json, data/analys-arkiv.jsonl
                                      ↓
           commit och push till main  →  GitHub Actions  →  matchfixarna.se
 ```
@@ -3665,6 +3666,48 @@ efter en timme, högst tre gånger per tid (`forsok.json`; ta bort posten för a
 abonnemanget sin gräns pausar jobbet en timme. Går det inte att pusha ligger texten kvar till nästa
 körning. Spelade matcher faller bort ur filen efter 14 dagar. Loggen står i
 `~/Library/Logs/Matchfixarna/analyser.log`, och launchds egen i `launchd.log` bredvid.
+
+**Utvärderingen efter omgången och lärdomarna** (2026-12-27, gängets önskemål: *"Varför prickade vi inte de matcher
+som vi missade. Vad var förklaringen, och hur hade vi kunnat göra annorlunda. Slutsatserna ska gå in i en loop-feed som
+påverkar analyserna till kommande matcher, så att de löpande blir bättre och mer träffsäkra"*). Två timmar efter att
+omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, en gång per omgång
+([src/analyser/utvardering.mjs](src/analyser/utvardering.mjs), inställningar och prompter i
+[config/utvardering.js](config/utvardering.js)). Den ligger i `data/utvardering.json` och kopieras till sajten.
+
+1. **Domen** över varje match gängets kupong missade räknas av koden ur chanserna före avspark, så att den inte kan bli
+   efterklok. `fordelningen` lägger kupongens egna spikar, halv- och helgarderingar där chanserna sa att de gjorde mest
+   nytta (spelregeln läses alltså ur kupongen, inte ur `config/kupong.js`). *Felgarderat*: då hade matchen suttit, och
+   valet kostade minst 0,05 väntade rätt. *Otur*: kupongens tecken hade minst 60 procents chans. *Jämnt*: resten.
+   `fordelning.hade` är hur många rätt den fördelningen hade gett i hela omgången. Den 26 december var tre av fyra
+   missar felgarderade, men den bästa fördelningen hade också gett 9 rätt: den hade missat andra matcher.
+2. **Förklaringen** och vad som hade gått att göra annorlunda skriver Claude, ett anrop per miss, ur ESPN:s matchrapport:
+   målen, korten, elvorna, statistiken, alla avslut minut för minut och referatet. Tal och namn som inte står där skickas
+   tillbaka. Claude söker bara på nätet när matchen saknar både avslut och referat: i provet hade en öppnad sida fel om
+   när Cardiff kom till avslut, och ESPN:s händelser rätt.
+3. **Lärdomarna** ([src/analyser/lardomar.mjs](src/analyser/lardomar.mjs)) är regler för en sorts match: *när* något känt
+   före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. Claude ser hela omgången, också
+   träffarna, och föreslår fyra. Ett annat anrop, som inte får se några resultat, säger vilka matcher i de åtta senaste
+   omgångarna varje förslag gäller, och koden räknar rätt mot chansen, som gängets poäng. Matcherna en lärdom kom ur
+   räknas aldrig. Högst två nya per omgång och sex samtidigt sparas. De som finns prövas på varje ny omgång.
+   - `prövas`: gäller, men har inte visat något.
+   - `håller`: minst 8 matcher, minst en standardavvikelse fler rätt än väntat, och fler rätt än väntat också i minst
+     4 matcher efter omgången den kom ur.
+   - `struken`: inte fler rätt än väntat efter 8 matcher, eller ingen match på 6 omgångar. De 30 senaste sparas, så att
+     samma idé inte kommer tillbaka.
+4. **Till nästa analys**: lärdomarna som gäller läggs sist i frågan till varje analys (`skrivAnalys`,
+   `tillAnalysen`) och får bara påverka tipset. `tip.lardomar` i `data/analyser.json` visar vilka som stod i underlaget och
+   vilka analysen tyckte stämde in (`gallde`). Utan lärdomar är frågan oförändrad.
+
+**Hjälper det?** `matning` i `data/utvardering.json` jämför analysernas tips med chanserna före avspark, före och efter att
+lärdomarna började gälla. Utgångsläget är 101 analyser från 7 november till 26 december: 72 rätt, väntat 72,0, alltså
+precis vad chanserna sa. `svar` är *for tidigt* tills 100 matcher har analyserats med lärdomar (ungefär åtta omgångar),
+och *battre* eller *samre* först när skillnaden är två standardavvikelser, vilket med 100 matcher är omkring 13
+procentenheter. Mindre än så går inte att skilja från slumpen. Analyserna som de stod vid avspark sparas i
+`data/analys-arkiv.jsonl` (bara i repot), eftersom `data/analyser.json` har två veckor; de äldre är hämtade ur git.
+
+```bash
+node scripts/analyser/skriv.mjs --utvardering <omgångens id> --ut /tmp/prov   # prova en omgång utan git
+```
 
 **Landskamperna** (2026-11-13, när Stryktipset tog in Nations League; användarens önskemål: "Stryktipset verkar
 innehålla en massa matcher nu som vi inte har lyckats lägga till än på olika ställen … Uppdatera hela hemsidan utefter

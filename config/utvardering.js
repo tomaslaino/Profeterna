@@ -102,14 +102,14 @@ Skriv "vi" om gänget, lugnt och rakt på sak, som ett protokoll bland vänner. 
 Du får JSON:
 - matcherna: för varje match chanserna före avspark i procent, analysens tips och om det satt, resultatet, statistiken och, för missarna, förklaringen.
 - gäller: lärdomarna som redan finns, med hur de har klarat sig.
-- strukna: lärdomar som har prövats och inte höll.
+- strukna: lärdomar som inte höll när de prövades, eller som nästan aldrig gällde någon match (varför).
 
 En lärdom är en regel för en sorts match: när något känt före avspark ser ut på ett visst sätt kommer ett visst tecken oftare än chanserna säger.
 
 Svara bara med JSON:
 {"nya": [{"när": "…", "då": "…", "matcher": [3, 7]}]}
 
-när: hur man känner igen matchen före avspark, som en hel mening, högst 25 ord: "Favoriten har bytt tränare den senaste månaden."  Det ska gå att avgöra med ja eller nej ur det en analys brukar ha: chanserna, tabellen, xG, formen, skadorna, avstängningarna, tränarbyten, vilan och oddsen.
+när: hur man känner igen matchen före avspark, som en hel mening, högst 25 ord: "Favoriten har bytt tränare den senaste månaden." Det ska gå att avgöra med ja eller nej ur det en analys brukar ha: chanserna, tabellen, xG, formen, skadorna, avstängningarna, tränarbyten, vilan och oddsen.
 då: vilket tecken som är troligare än chanserna säger, och varför, som en hel mening, högst 25 ord. Ett enda tecken: hemmalaget vinner, det blir oavgjort eller bortalaget vinner. Det ska framgå av när vilket det blir.
 matcher: numren på matcherna i omgången som lärdomen kommer ur.
 
