@@ -1040,7 +1040,8 @@ window.RumHasse = (() => {
     if (!(H.hog || lagt()) || !tx || tx.scrollHeight <= tx.clientHeight + 4) return;
     tx.classList.add('kragen');
     H.vy.classList.add('kragen');
-    const rull = H.hog ? tx : s;
+    // (skrällarna bläddrar man mellan: där står knapparna kvar och bara texten rullar)
+    const rull = H.hog || tx.classList.contains('rh-skal') ? tx : s;
     if (H.hog) {
       samtalet();
       // (texten själv: scrollHeight blir aldrig mindre än rutan)
@@ -3635,12 +3636,14 @@ window.RumHasse = (() => {
     H.skrallar = { id, ut };
     return ut;
   }
-  // Hur det går för skrällen: { slut, sitter, res }, eller null före avspark och när resultatet är dolt.
+  // Hur det går för skrällen: { slut, sitter, res, ord: listan i REP().skrallar }, eller null före avspark och när resultatet är dolt.
   function skrallfacit(x) {
     const f = slutade(x.m) || star(x.m);
     if (!f) return null;
     const utfall = f.star ? (f.h > f.b ? 0 : f.h === f.b ? 1 : 2) : f.utfall;
-    return { slut: !f.star, sitter: utfall === x.tecken, res: `${f.h}–${f.b}` };
+    const slut = !f.star;
+    const sitter = utfall === x.tecken;
+    return { slut, sitter, res: `${f.h}–${f.b}`, ord: !slut ? (sitter ? 'leder' : 'vantar') : sitter ? 'gickIn' : utfall === 1 ? 'kryss' : 'sprack' };
   }
   // Raden i listan. Före avspark finns den alltid, så att den inte dyker upp sedan: är de inte valda säger han det.
   function skrallraden(lista) {
@@ -3686,7 +3689,7 @@ window.RumHasse = (() => {
     const bunt = (del) => sk.map((x, i) => `<div${facit[i] && facit[i].slut && !facit[i].sitter ? ' class="fel"' : ''}>${del(x, i, facit[i])}</div>`).join('');
     s.innerHTML = `<div class="rh-match rh-bunt">${bunt((x, i, f) => esc(vilken(x, i, f)))}</div>` +
       `<div class="rh-dom rh-bunt vantar">${bunt((x) => esc(lagKort(x.lag)))}</div>` +
-      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p><p>${esc(x.skal)}</p>`)}</div>` +
+      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p>${f ? `<p>${esc(lott(REP().skrallar[f.ord]))}</p>` : ''}<p>${esc(x.skal)}</p>`)}</div>` +
       `<div class="rh-slut">${n > 1 ? '<button type="button" class="rh-knapp huvud rh-nasta"></button>' : ''}<button type="button" class="rh-knapp${n > 1 ? '' : ' huvud'} rh-alla">Alla matcher</button></div>`;
     const dom = s.querySelector('.rh-dom');
     // (ett långt lagnamn krymper, som i listan)

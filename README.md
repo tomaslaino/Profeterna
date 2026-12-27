@@ -11500,8 +11500,17 @@ högst sex kandidater ur siffrorna: laget har minst 20 procents chans enligt odd
 raderna, favoriten har minst 45 procent av dem, och chansen är minst tre procentenheter större än folkets andel. Störst
 skillnad står först. Utan Svenska folket (en egen omgång, eller när tjänsten inte svarar) gäller en chans på 20–30
 procent. Sedan läser Claude med Hasses persona kandidaternas analyser och väljer de tre som analyserna ger bäst skäl för,
-den bästa först, med ett skäl på högst 30 ord ur analysen, utan odds och procent. Ser han skäl för färre än tre säger han
+den bästa först, och säger varför på högst 50 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han
 färre. Kontrollerna är som för hans andra texter (`granskaSkrallar`).
+
+*Så låter han* (användarens önskan 2026-12-27: språket ska vara "lika bra som hans tal i hans övriga dialoger"). De första
+skälen var referat av analysen ("Stoke har gjort fler mål och släppt in färre än chanserna talar för"). Nu säger uppdraget att
+han pratar som om en match: ett skäl i taget som han pratar klart om, en torr kommentar och vad han själv tror ("Tur är skönt
+att ha, men det går inte att träna på den."). Sedan läser en redaktör utan personan de tre bredvid varandra (`granskning` i
+[config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, luckor i resonemanget, referat och vändningar som
+återkommer, och då skriver han om. En första version slutade varje text med en levnadsregel ("Ett lag som …"), så det är nu
+uttryckligen fel. Provat på åtta omgångar i fem varv. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
+(`samma` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
 
 *Så träffsäkert är det.* På de sju kuponger som har sparade analyser (4978–4985 utom 4983) pekade han ut 21
 skrällar: 7 satt och 4 blev oavgjorda. Enligt oddsen var 5,6 väntat och enligt Svenska folket 4,1. Siffrorna
@@ -11527,7 +11536,8 @@ plats i sidan, så knapparna står stilla fast skälen är olika långa. Är de 
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
 [public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
 det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
-lag som inte vann är struket. Raden i listan finns då bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
+lag som inte vann är struket. Före skälet säger han då vad han tycker om saken (`leder`, `vantar`, `gickIn`, `kryss` och
+`sprack` i samma block: "Jag hade rätt. Det var matchen som hade fel."). Raden i listan finns då bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
 är spelad visar listan gängets resultat i stället, utan raden. En skräll som inte stämmer med hans tecken i matchen visas inte.
 Provat i rummet på dator (1440 × 900, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande) och med tangentbordet, med en,
 två, tre, inga och ej valda skrällar, före, under och efter matcherna.

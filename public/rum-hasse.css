@@ -436,6 +436,8 @@
   .rum-hasse-vy:not(.hog).kragen .rh-samtal::-webkit-scrollbar { display: none; }
   .rum-hasse-vy:not(.hog).kragen .rh-samtal > * { flex-shrink: 0; }
   .rum-hasse-vy:not(.hog).kragen .rh-text { flex: none; overflow: visible; }
+  .rum-hasse-vy:not(.hog).kragen .rh-text.rh-skal { flex: 0 1 auto; overflow-y: auto; }
+  .rum-hasse-vy:not(.hog).kragen .rh-text.rh-skal.mer { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); }
   .rum-hasse-vy:not(.hog).kragen .rh-samtal.mer { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); }
 }
 /* vems kupong: efternamnen i rutornas ställe, lika höga */

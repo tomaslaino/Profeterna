@@ -151,6 +151,18 @@ export function namnI(t) {
   return ut;
 }
 
+// Den längsta följden av ord som två texter har gemensam.
+function samma(a, b) {
+  const [x, y] = [a, b].map((t) => enkel(t).split(' '));
+  let bast = [];
+  x.forEach((_, i) => y.forEach((__, j) => {
+    let n = 0;
+    while (i + n < x.length && x[i + n] === y[j + n]) n++;
+    if (n > bast.length) bast = x.slice(i, i + n);
+  }));
+  return bast;
+}
+
 // svar: {stycken, tecken, resultat} som Claude skrev dem; odds: raderna ur oddsen().
 // → en lista med vad som är fel (tom = godkänd).
 export function granska(svar, article, u, odds = []) {
@@ -174,6 +186,9 @@ export function granska(svar, article, u, odds = []) {
   if (!signs) fel.push('tecken ska vara "1", "X", "2", två av dem eller "1X2"');
   else for (const n of signs) if (!TECKEN_RE[n].test(sista)) fel.push(`${ORD[n]} står inte i sista stycket`);
   const b = u.bubblare;
+  // (skälet till skrällen har man redan läst bland hans skrällar)
+  const redan = b ? samma(text, b.skal) : [];
+  if (redan.length > 7) fel.push(`"${redan.join(' ')}" har du redan sagt om skrällen: säg det med andra ord`);
   if (b && signs && !signs.includes(b.tecken)) fel.push(`det här är matchen där du ser skrällen: ringa in ${ORD[b.tecken]}, att ${b.lag} vinner`);
   if (b && signs && signs.includes(b.favorit)) fel.push(`det här är matchen där du ser skrällen: ringa inte in ${ORD[b.favorit]}, att ${b.mot} vinner`);
   if (!res) fel.push('resultat ska vara hemmalagets och bortalagets mål, som "3–1"');
@@ -215,13 +230,13 @@ export const hasseKlar = (h, article, skrall = null) => Boolean(h && article.tip
 
 // Det som inte är svenska i texten, som rader att skriva om efter. Tomt om allt är i
 // ordning, och också om granskningen inte går att få: den får aldrig stoppa en text.
-export async function sprakfel(stycken, { claude = claudeSvar } = {}) {
+export async function sprakfel(stycken, { claude = claudeSvar, system = hc.sprak.system } = {}) {
   try {
     const egna = [...hc.fraser, ...hc.kryddor, ...(hc.kryddorLand || []), ...((hc.bubblare && hc.bubblare.rader) || []), hc.bielsaCitat, hc.bielsaTillbaka].join(' · ');
-    const r = await claude({ system: `${hc.sprak.system}\n\nHans egna uttryck: ${egna}`, prompt: stycken.join('\n\n'), model: hc.model, effort: hc.sprak.effort, timeoutMs: hc.sprak.timeoutMs, tools: [] });
+    const r = await claude({ system: `${system}\n\nHans egna uttryck: ${egna}`, prompt: stycken.join('\n\n'), model: hc.model, effort: hc.sprak.effort, timeoutMs: hc.sprak.timeoutMs, tools: [] });
     const lista = jsonOf(r.content).fel;
     if (!Array.isArray(lista)) return [];
-    return lista.filter((f) => f && f.mening).map((f) => `"${f.mening}" är inte svenska: ${f.varfor || 'det säger man inte'}${f.forslag ? ` (till exempel "${f.forslag}")` : ''}`);
+    return lista.filter((f) => f && f.mening).map((f) => `"${f.mening}" ${system === hc.sprak.system ? 'är inte svenska' : 'är inte bra'}: ${f.varfor || 'det säger man inte'}${f.forslag ? ` (till exempel "${f.forslag}")` : ''}`);
   } catch (e) {
     if (e instanceof Stopp) throw e;
     return [];
@@ -242,7 +257,7 @@ export async function skrivHasse(id, article, { persona, match = null, skrall = 
     land && hc.landskamp,
     `Analysen:\n${JSON.stringify(kallan(article))}`,
     ...odds,
-    b && `Det här är en av dina tre skrällar på kupongen. Alla andra tippar ${b.mot} (odds ${odds2(b.favoritOdds)}), men du tror att ${b.lag} vinner (odds ${odds2(b.odds)}). Så här har du redan sagt om den: "${b.skal}" Håll fast vid det skälet, men säg det med andra ord och bygg på med det andra i analysen som talar för ${b.lag} och som spelbolagen har underskattat. Ringa in ${ORD[b.tecken]}, helst ensam och aldrig tillsammans med ${ORD[b.favorit]}.${b.rad ? ` En rad om skrällen som du gärna får lägga in ordagrant, där den passar: ${b.rad}` : ''}`,
+    b && `Det här är en av dina tre skrällar på kupongen. Alla andra tippar ${b.mot} (odds ${odds2(b.favoritOdds)}), men du tror att ${b.lag} vinner (odds ${odds2(b.odds)}). Så här har du redan sagt om den: "${b.skal}" Håll fast vid det skälet, men den som lyssnar har redan hört de meningarna, så säg det med andra ord och bygg på med det andra i analysen som talar för ${b.lag} och som spelbolagen har underskattat. Ringa in ${ORD[b.tecken]}, helst ensam och aldrig tillsammans med ${ORD[b.favorit]}.${b.rad ? ` En rad om skrällen som du gärna får lägga in ordagrant, där den passar: ${b.rad}` : ''}`,
     `Uttryck du kan ta till där de passar, annars inte alls: ${u.fraser.join(' · ')}.`,
     u.krydda && `En rad du gärna får lägga in ordagrant: ${u.krydda}`,
     u.bielsa.length && `Dina Bielsa-ord, för något som står i analysen: ${u.bielsa.join(', ')}. Den enda Bielsa-repliken du citerar är din favorit: "${hc.bielsaCitat}"`,

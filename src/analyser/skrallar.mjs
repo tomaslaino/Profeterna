@@ -13,8 +13,9 @@
 // någon och null när de inte gick att välja. När omgången har börjat ändras filen inte.
 //
 // Kontrollerna (granskaSkrallar): inga tal, citat eller namn utanför analysen, inga källor, ingen
-// kollega, inget "i morgon", inga procent eller odds, och högst ord[1] ord. Klarar svaret inte det
-// får Claude skriva om det en gång. Språket (sprakfel i hasse.mjs) fäller aldrig en text.
+// kollega, inget "i morgon", inga procent eller odds, inget resultat, och högst ord[1] ord. Klarar svaret inte det
+// får Claude skriva om det en gång. Sedan läser en redaktör texterna (granskning i config/skrallar.js, sprakfel i
+// hasse.mjs) och pekar ut dålig svenska, luckor och referat. Den fäller aldrig en text.
 
 import sc from '../../config/skrallar.js';
 import ac from '../../config/analyser.js';
@@ -110,6 +111,9 @@ export function granskaSkrallar(svar, kand, analyser) {
     const nya = [...talI(t)].filter((x) => !tillat.has(x));
     if (nya.length) fel.push(`${vad}: talen ${nya.join(', ')} står inte i analysen`);
     if (/%|\bprocent\w*|\bodds\w*/i.test(t)) fel.push(`${vad}: inga odds och inga procent`);
+    // (resultatet säger han när han tippar matchen, och där kan det bli ett annat)
+    const sist = t.split(/(?<=[.!?…])\s+/).pop();
+    if (/\d\s?[–-]\s?\d/.test(sist) || /\buddamål|\bvinner med \S+ mål/i.test(t)) fel.push(`${vad}: säg inte hur matchen slutar`);
     if (/\benligt\b/i.test(t)) fel.push(`${vad}: nämn inga källor, inget "enligt"`);
     if (/\bkolleg/i.test(t)) fel.push(`${vad}: nämn inte kollegan`);
     if (/\bi ?(morgon|dag|kväll)\b/i.test(t)) fel.push(`${vad}: säg inte vilken dag matchen spelas`);
@@ -165,7 +169,7 @@ export async function valjSkrallar(kand, analyser, { persona, claude = claudeSva
         meta: r,
         skrallar: svar.map((s) => ({ ...kand[s.nr - 1], skal: s.skal.trim().replace(/\s+/g, ' ').replace(/([^.?!…"”])$/, '$1.') })),
       };
-      fel = n < 3 && svar.length ? await sprakfel(svar.map((s) => s.skal), { claude }) : [];
+      fel = n < 3 && svar.length ? await sprakfel(svar.map((s) => { const k = kand[s.nr - 1]; return `${k.lag} vinner ${k.tecken === 0 ? 'hemma' : 'borta'} mot ${k.mot}: ${s.skal}`; }), { claude, system: sc.granskning }) : [];
       if (!fel.length) return reserv;
     }
     if (n === 2 && !reserv) break;

@@ -1265,8 +1265,9 @@
     },
   },
 
-  // Raden Hasses skrällar i matchlistan (skrallen i rum-hasse.js), när det inte finns några att visa:
-  // de är inte valda än, eller så såg han ingen. Ovanför listan finns plats för två rader, högst 56 tecken.
+  // Raden Hasses skrällar i matchlistan (skrallen i rum-hasse.js). ejKlara och inga: när det inte finns några att
+  // visa, för att de inte är valda än eller för att han inte såg någon. Ovanför listan finns plats för två rader,
+  // högst 56 tecken. Skälen skrivs för varje omgång (config/skrallar.js).
   skrallar: {
     ejKlara: [
       'Jag har inte läst klart än. Fråga mig igen lite senare.',
@@ -1285,6 +1286,58 @@
       'Favoriterna ser friska ut. Jag har tittat på allihop.',
       'Här finns ingen skräll, och jag hittar inte på någon.',
       'Den här kupongen är för snäll. Jag hittar ingen skräll.',
+    ],
+    // Sedan matchen har börjat säger han först hur han ser på saken, och under det står skälet han gav före
+    // avspark. Raden över laget har redan sagt hur det går. En rad per skräll, högst 62 tecken (två rader i
+    // telefonen). leder: skrällen är på väg in, vantar: det står lika eller laget ligger under, och sedan gickIn,
+    // kryss och sprack (favoriten vann).
+    leder: [
+      'Det går som jag sa, och jag är inte förvånad.',
+      'Nu börjar folk undra hur jag kunde veta det.',
+      'Jag dricker mitt kaffe i lugn och ro.',
+      'Allt går enligt planen, och planen är min.',
+      'Spelbolagen har börjat skruva på sig.',
+      'Nu ska de bara stå rätt tills domaren blåser av.',
+      'Så här ser det ut när ett lag vet vad det ska göra.',
+      'Det är lugnt. Jag har sett den här matchen förut.',
+    ],
+    vantar: [
+      'En match är nittio minuter lång, och den här är inte slut.',
+      'Jag ändrar ingenting. Det gör inte laget heller.',
+      'De har inte förstått planen än, men det kommer.',
+      'Det ser värre ut än det är. Jag har sett det förr.',
+      'En skräll ska komma sent. Annars hinner folk vänja sig.',
+      'Laget väntar på sitt läge, och det gör jag också.',
+      'Jag har legat under i större matcher än den här.',
+      'Favoriten tror att det är klart. Det är då det händer.',
+    ],
+    gickIn: [
+      'Jag sa det före avspark, och ingen lyssnade.',
+      'Alla andra kallar det en skräll. Jag kallar det hemläxa.',
+      'Jag tänker inte göra någon stor sak av att jag hade rätt.',
+      'Spelbolagen får gärna ringa om de undrar något.',
+      'Det var ingen tur. Jag hade läst på.',
+      'Jag blev inte förvånad, men det blev favoriten.',
+      'Den borde fler ha sett komma.',
+      'Så går det när man tittar på fotboll och inte på oddsen.',
+    ],
+    kryss: [
+      'Det blev kryss. Jag hade rätt om allt utom målen.',
+      'Det saknades ett mål. Allt annat stämde.',
+      'Ett kryss är en skräll som inte hann bli färdig.',
+      'De förlorade i alla fall inte, och det hade ingen annan trott.',
+      'Matchen skulle ha varit fem minuter längre.',
+      'Favoriten vann inte. Där hade jag rätt.',
+    ],
+    sprack: [
+      'Jag hade rätt. Det var matchen som hade fel.',
+      'Skälet håller fortfarande. Det var laget som inte höll.',
+      'Hade de lyssnat på mig hade det gått bättre.',
+      'Favoriten vann, och så tråkigt kan det vara.',
+      'Jag står för skälet men inte för resultatet.',
+      'Den matchen talar vi inte mer om.',
+      'Planen var bra. Det var spelarna som inte följde den.',
+      'Det där var otur, och otur går inte att träna bort.',
     ],
   },
 
