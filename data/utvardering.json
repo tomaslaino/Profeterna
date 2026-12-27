@@ -1,1 +1,398 @@
-{"uppdaterad":null,"omgangar":[],"lardomar":[],"matning":{"omgangar":[{"id":"2026-11-07-st4978","n":13,"ok":7,"vantat":9.31,"var":2.58,"med":0},{"id":"2026-11-14-st4979","n":13,"ok":8,"vantat":8.95,"var":2.74,"med":0},{"id":"2026-11-15-v65ft4","n":9,"ok":9,"vantat":6.77,"var":1.64,"med":0},{"id":"2026-11-21-st4980","n":13,"ok":10,"vantat":9.01,"var":2.67,"med":0},{"id":"2026-11-28-st4981","n":13,"ok":9,"vantat":8.98,"var":2.72,"med":0},{"id":"2026-12-05-st4982","n":13,"ok":10,"vantat":9.35,"var":2.6,"med":0},{"id":"2026-12-12-st4983","n":1,"ok":1,"vantat":0.84,"var":0.13,"med":0},{"id":"2026-12-19-st4984","n":13,"ok":9,"vantat":9.2,"var":2.62,"med":0}],"fore":{"n":88,"ok":63,"vantat":62.41,"var":17.7},"efter":{"n":0,"ok":0,"vantat":0,"var":0},"svar":"for tidigt"}}
+{
+ "uppdaterad": "2026-12-27T14:49:45.792Z",
+ "omgangar": [
+  {
+   "id": "2026-12-26-st4985",
+   "namn": "Brighton lever gott på spelet",
+   "datum": "2026-12-26",
+   "skriven": "2026-12-27T14:49:45.792Z",
+   "model": "claude-opus-5-5",
+   "version": "2026-12-27.1",
+   "tecken": {
+    "ok": 9,
+    "n": 13,
+    "vantat": 9.5
+   },
+   "fordelning": {
+    "bast": 10.1,
+    "hade": 9
+   },
+   "missar": [
+    {
+     "id": "401879196",
+     "nr": 6,
+     "match": "Ipswich Town – Brentford",
+     "gang": "2",
+     "tips": {
+      "DL": "X2",
+      "DT": "2",
+      "DJ": "2"
+     },
+     "analys": "X2",
+     "utfall": "X",
+     "resultat": "0–0",
+     "chans": 58,
+     "chansen": [
+      20,
+      22,
+      58
+     ],
+     "dom": "jamnt",
+     "forklaring": "Brentford hade mer av bollen men fick bara ett skott på mål, och Ipswich höll nollan för första gången på 36 matcher i högsta serien [1]. Närmast kom Issa Diop, vars nick tog i ribban i slutet.",
+     "annorlunda": "Valet av 2 var rimligt eftersom det var det klart troligaste tecknet. Analysen och Laino hade även X med, men vi kunde inte veta att oavgjort skulle komma.",
+     "kallor": [
+      {
+       "n": 1,
+       "source": "ESPN",
+       "title": "Ipswich secure first clean sheet in goalless draw with Brentford",
+       "url": "https://www.espn.com/soccer/report/_/gameId/401879196",
+       "publishedAt": null
+      }
+     ]
+    },
+    {
+     "id": "401880074",
+     "nr": 8,
+     "match": "Cardiff City – Millwall",
+     "gang": "1X",
+     "tips": {
+      "DL": "1X2",
+      "DT": "1X",
+      "DJ": "1X"
+     },
+     "analys": "1X",
+     "utfall": "2",
+     "resultat": "0–1",
+     "chans": 66,
+     "chansen": [
+      41,
+      25,
+      34
+     ],
+     "dom": "fel",
+     "forklaring": "Millwall gjorde matchens enda mål tidigt i första halvlek genom Mathis Servais i spel, inte på en fast situation. Cardiff hade bollen och tolv hörnor men nickade antingen bredvid eller på Lukas Jensen, som räddade allt som kom på mål.",
+     "annorlunda": "Efter chanserna borde kupongen ha haft 12, eftersom Millwall var troligare än kryss. Garderingen hade kunnat flyttas från krysset till tvåan, och då hade vi tagit matchen.",
+     "kallor": []
+    },
+    {
+     "id": "401880072",
+     "nr": 10,
+     "match": "Lincoln City – West Bromwich Albion",
+     "gang": "2",
+     "tips": {
+      "DL": "1X2",
+      "DT": "2",
+      "DJ": "1X2"
+     },
+     "analys": "X2",
+     "utfall": "X",
+     "resultat": "0–0",
+     "chans": 42,
+     "chansen": [
+      30,
+      28,
+      42
+     ],
+     "dom": "fel",
+     "forklaring": "West Bromwich hade bollen nästan hela matchen men fick bara tre skott på mål, eftersom Lincoln blockerade avslut efter avslut. Wickens räddade Morgans skott från nära håll efter paus, och Lincoln själva hotade nästan aldrig.",
+     "annorlunda": "Vi borde ha helgarderat här, eftersom tvåan bara hade 42 procents chans. Garderingarna hade kunnat tas från Hull–Liverpool, men då hade vi missat den matchen.",
+     "kallor": []
+    },
+    {
+     "id": "401879680",
+     "nr": 11,
+     "match": "Stoke City – Wrexham",
+     "gang": "1",
+     "tips": {
+      "DL": "1X",
+      "DT": "1",
+      "DJ": "1"
+     },
+     "analys": "1X",
+     "utfall": "2",
+     "resultat": "1–2",
+     "chans": 40,
+     "chansen": [
+      40,
+      29,
+      31
+     ],
+     "dom": "fel",
+     "forklaring": "Stoke hade bollen och sköt mer än dubbelt så många skott, men slarvade bort lägena i första halvlek [1]. Wrexham gjorde två mål mot spelets gång före paus, och efter reduceringen räddade Anthony Patterson flera gånger [1].",
+     "annorlunda": "Efter chanserna borde kupongen ha haft helgardering, eftersom alla tre utfallen låg nära varandra. Garderingen hade kunnat tas från West Ham–Norwich, men då hade vi missat den matchen.",
+     "kallor": [
+      {
+       "n": 1,
+       "source": "ESPN",
+       "title": "Wrexham boost playoff chances with battling 2-1 win over Stoke",
+       "url": "https://www.espn.com/soccer/report/_/gameId/401879680",
+       "publishedAt": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lardomar": [
+  {
+   "id": "L1",
+   "nar": "Bortalaget är inte favorit och saknar minst fyra spelare genom skador eller avstängningar.",
+   "da": "Bortalaget vinner oftare än chanserna säger, eftersom analysen och oddsen straffar en lång skadelista hårdare än den förtjänar.",
+   "lage": "prövas",
+   "prov": [
+    {
+     "omgang": "2026-11-07-st4978",
+     "id": "401931121",
+     "match": "Oxford United – Stevenage",
+     "tecken": "2",
+     "chans": 22,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-14-st4979",
+     "id": "401880744",
+     "match": "Wigan Athletic – Barnsley",
+     "tecken": "2",
+     "chans": 33,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-14-st4979",
+     "id": "401861170",
+     "match": "Österrike – Irland",
+     "tecken": "2",
+     "chans": 18,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-15-v65ft4",
+     "id": "401861185",
+     "match": "Tyskland – Nederländerna",
+     "tecken": "2",
+     "chans": 27,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-15-v65ft4",
+     "id": "401861188",
+     "match": "Grekland – Serbien",
+     "tecken": "2",
+     "chans": 14,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401879235",
+     "match": "Coventry City – Crystal Palace",
+     "tecken": "2",
+     "chans": 36,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401880158",
+     "match": "Lincoln City – Wrexham",
+     "tecken": "2",
+     "chans": 35,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401880154",
+     "match": "Sheffield United – Watford",
+     "tecken": "2",
+     "chans": 19,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401879227",
+     "match": "Leeds United – Coventry City",
+     "tecken": "2",
+     "chans": 18,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401880136",
+     "match": "Birmingham City – Bolton Wanderers",
+     "tecken": "2",
+     "chans": 15,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-12-12-st4983",
+     "id": "401878742",
+     "match": "Manchester City – Chelsea",
+     "tecken": "2",
+     "chans": 16,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880084",
+     "match": "Middlesbrough – Portsmouth",
+     "tecken": "2",
+     "chans": 17,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880081",
+     "match": "Southampton – Blackburn Rovers",
+     "tecken": "2",
+     "chans": 19,
+     "ratt": false
+    }
+   ],
+   "sedd": [
+    "2026-12-26-st4985",
+    "2026-11-07-st4978",
+    "2026-11-14-st4979",
+    "2026-11-15-v65ft4",
+    "2026-11-21-st4980",
+    "2026-11-28-st4981",
+    "2026-12-05-st4982",
+    "2026-12-12-st4983",
+    "2026-12-19-st4984"
+   ],
+   "fodd": {
+    "omgang": "2026-12-26-st4985",
+    "matcher": [
+     "401879197",
+     "401879680"
+    ]
+   }
+  },
+  {
+   "id": "L3",
+   "nar": "Hemmalaget är inte favorit men har förlorat högst två av sina hemmamatcher i ligan den här säsongen.",
+   "da": "Hemmalaget vinner oftare än chanserna säger, eftersom oddsen bygger mer på tabelläget än på hur starkt laget är på hemmaplan.",
+   "lage": "prövas",
+   "prov": [
+    {
+     "omgang": "2026-11-07-st4978",
+     "id": "401880169",
+     "match": "Cardiff City – Burnley",
+     "tecken": "1",
+     "chans": 34,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401880120",
+     "match": "Charlton Athletic – Birmingham City",
+     "tecken": "1",
+     "chans": 28,
+     "ratt": true
+    }
+   ],
+   "sedd": [
+    "2026-12-26-st4985",
+    "2026-11-07-st4978",
+    "2026-11-14-st4979",
+    "2026-11-15-v65ft4",
+    "2026-11-21-st4980",
+    "2026-11-28-st4981",
+    "2026-12-05-st4982",
+    "2026-12-12-st4983",
+    "2026-12-19-st4984"
+   ],
+   "fodd": {
+    "omgang": "2026-12-26-st4985",
+    "matcher": [
+     "401880073"
+    ]
+   }
+  }
+ ],
+ "matning": {
+  "omgangar": [
+   {
+    "id": "2026-11-07-st4978",
+    "n": 13,
+    "ok": 7,
+    "vantat": 9.31,
+    "var": 2.58,
+    "med": 0
+   },
+   {
+    "id": "2026-11-14-st4979",
+    "n": 13,
+    "ok": 8,
+    "vantat": 8.95,
+    "var": 2.74,
+    "med": 0
+   },
+   {
+    "id": "2026-11-15-v65ft4",
+    "n": 9,
+    "ok": 9,
+    "vantat": 6.77,
+    "var": 1.64,
+    "med": 0
+   },
+   {
+    "id": "2026-11-21-st4980",
+    "n": 13,
+    "ok": 10,
+    "vantat": 9.01,
+    "var": 2.67,
+    "med": 0
+   },
+   {
+    "id": "2026-11-28-st4981",
+    "n": 13,
+    "ok": 9,
+    "vantat": 8.98,
+    "var": 2.72,
+    "med": 0
+   },
+   {
+    "id": "2026-12-05-st4982",
+    "n": 13,
+    "ok": 10,
+    "vantat": 9.35,
+    "var": 2.6,
+    "med": 0
+   },
+   {
+    "id": "2026-12-12-st4983",
+    "n": 1,
+    "ok": 1,
+    "vantat": 0.84,
+    "var": 0.13,
+    "med": 0
+   },
+   {
+    "id": "2026-12-19-st4984",
+    "n": 13,
+    "ok": 9,
+    "vantat": 9.2,
+    "var": 2.62,
+    "med": 0
+   },
+   {
+    "id": "2026-12-26-st4985",
+    "n": 13,
+    "ok": 9,
+    "vantat": 9.56,
+    "var": 2.48,
+    "med": 0
+   }
+  ],
+  "fore": {
+   "n": 101,
+   "ok": 72,
+   "vantat": 71.97,
+   "var": 20.18
+  },
+  "efter": {
+   "n": 0,
+   "ok": 0,
+   "vantat": 0,
+   "var": 0
+  },
+  "svar": "for tidigt"
+ }
+}
