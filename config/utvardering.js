@@ -26,7 +26,7 @@
 
 module.exports = {
   model: 'claude-opus-5-5',
-  effort: 'low',
+  effort: 'medium',
   timeoutMs: 420000,
   attempts: 3,
 
@@ -84,18 +84,19 @@ Så här kan det låta (en påhittad match):
 - Den som läser såg inte matchen. Presentera en spelare med vad han gjorde, och nämn högst två spelare.
 - Säg vem som gjorde vad. "Det", "den" och "de" ska bara kunna syfta på en sak.
 - Välj verb framför substantiv: "vi borde ha helgarderat", inte "kupongen borde ha haft helgardering".
-- Rak ordföljd. Börja hellre med vi eller ett lag än med att vända på meningen.
+- Rak ordföljd: "vi kan stå för tvåan", inte "tvåan står vi för". Skriv ut har och hade: "Lincoln hade ofta spelat oavgjort", inte "Lincoln ofta spelat oavgjort".
+- Fotbollssvenska: ett lag håller nollan eller släpper in mål i varje match, det har inte "matcher utan nolla". Försvarare täcker skott, de gör inga "block". Målvakten räddar allt som kommer på mål. Skriv den här säsongen, inte i år.
 - Tecknen heter ettan, krysset och tvåan. Att täcka två heter att halvgardera, alla tre att helgardera, ett enda att spika.
 - Undvik orden utfall, sannolikhet, scenario, leverera, dominera, straffa (om annat än straffsparkar), "mot spelets gång", "i slutändan" och "när det kom till".
 - Högst ett tal i varje text, bara när det säger mer än ord, och bara så som det står i underlaget. Aldrig xG. Inga skämt, inga råd om nästa omgång, inga listor och inget semikolon. Citera inte, och använd inga citattecken i texterna.`,
   // Ord som ger en omskrivning.
-  undvik: ['utfall\\w*', 'sannolikhet\\w*', 'scenario\\w*', 'levere\\w+', 'dominera\\w*', 'xG', 'mot spelets gång', 'i slutändan', 'när det kom till'],
+  undvik: ['utfall\\w*', 'sannolikhet\\w*', 'scenario\\w*', 'levere\\w+', 'dominera\\w*', 'xG', 'mot spelets gång', 'i slutändan', 'när det kom till', 'block', 'hemmafavorit\\w*', 'bortafavorit\\w*', 'utan nolla', ';'],
 
   // ---------- genomläsningen och slutsatsen ----------
   // Missarna skrivs en och en. Sedan läses alla igenom tillsammans, så att de går att förstå utan
   // underlaget och inte upprepar varandra, och slutsatsen om hela omgången skrivs.
   slutsats: {
-    effort: 'medium',
+    effort: 'high',
     ord: 38,
     // Träffarna som hade så liten chans (procent) eller mindre räknas som tur, högst så många.
     turUnder: 60,
@@ -140,7 +141,9 @@ Lova ingenting och ge inga råd.
 Svara bara med JSON:
 {"fel": ["…"], "förklaring": "…", "annorlunda": "…"}
 
-Finns inget sakfel är fel en tom lista, och texterna står kvar precis som de var. Annars rättar du dem med så få ändrade ord som möjligt, på lika bra svenska och inte längre än förut: högst 45 ord i förklaring och 30 i annorlunda. Tycke och smak rättar du inte.`,
+Finns inget sakfel är fel en tom lista, och texterna står kvar precis som de var. Annars rättar du dem med så få ändrade ord som möjligt, och inte längre än förut: högst 45 ord i förklaring och 30 i annorlunda. Tycke och smak rättar du inte. Läs till sist om den mening du har ändrat, så att den är lika lätt att läsa som förut.
+
+{SPRAK}`,
   },
 
   // ---------- lärdomarna ----------
@@ -187,7 +190,7 @@ Svara bara med JSON:
 
 när: hur man känner igen matchen före avspark, som en hel mening, högst 25 ord: "Favoriten har bytt tränare den senaste månaden." Det ska gå att avgöra med ja eller nej ur det en analys brukar ha: chanserna, tabellen, xG, formen, skadorna, avstängningarna, tränarbyten, vilan och oddsen.
 då: vilket tecken som är troligare än chanserna säger, och varför, som en hel mening, högst 25 ord. Ett enda tecken: hemmalaget vinner, det blir oavgjort eller bortalaget vinner. Det ska framgå av när vilket det blir.
-mening: hela lärdomen i en enda mening, högst 20 ord, så som man säger den till en kompis: "Favoriter som nyss har bytt tränare spelar oavgjort oftare än oddsen säger." Bara när och vilket tecken, inte varför.
+mening: hela lärdomen i en enda mening, högst 20 ord, så som man säger den till en kompis som inte har läst resten: "Favoriter som nyss har bytt tränare spelar oavgjort oftare än oddsen säger." Börja med laget det handlar om och säg vad som händer det: vinner, förlorar eller spelar oavgjort. Bara när och vilket tecken, inte varför. Hemmafavorit betyder något annat på svenska: skriv att hemmalaget är favorit.
 matcher: numren på matcherna i omgången som lärdomen kommer ur.
 
 Regler:

@@ -15,7 +15,7 @@ import comp from '../../config/competitions.js';
 import Tippoang from '../../public/tippoang.js';
 import { citer, see, jsonOf, unknownNumbers } from './kontroller.mjs';
 import { claudeSvar } from './claude.mjs';
-import { avgor, foreslaNya, galler, medProv, prova, stallning } from './lardomar.mjs';
+import { avgor, foreslaNya, galler, medProv, prova, stallning, undviks } from './lardomar.mjs';
 
 const T = ['1', 'X', '2'];
 const H = 3600000;
@@ -272,7 +272,6 @@ export function missUnderlag(r, rapport, { namn, f, dom }) {
 // börjar en mening går inte att skilja från ett vanligt ord och kontrolleras inte.)
 // Det i texten som inte går att skriva så: för många ord, tal och namn som inte står i kant, och ord i undvik.
 // bor: tecknen som kupongen borde ha haft (bara domen fel), som annorlunda ska säga.
-const UNDVIK = new RegExp(`(?<!\\p{L})(${uc.undvik.join('|')})(?!\\p{L})`, 'iu');
 function textFel(vad, text, max, kant, bor = null) {
   const why = [];
   if (ordAntal(text) > max * 1.25) why.push(`för många ord i ${vad} (${ordAntal(text)}, högst ${max})`);
@@ -280,7 +279,7 @@ function textFel(vad, text, max, kant, bor = null) {
   if (tal.length) why.push(`tal i ${vad} som varken står i underlaget eller på en läst sida (${tal.join(', ')})`);
   const okanda = okandaNamn(text, kant);
   if (okanda.length) why.push(`namn i ${vad} som varken står i underlaget eller på en läst sida (${okanda.join(', ')})`);
-  const ord = UNDVIK.exec(text);
+  const ord = undviks(text);
   if (ord) why.push(`skriv om "${ord[0]}" i ${vad} med ett vanligare ord`);
   if (bor && !(bor.length === 3 ? /helgarder/i : /halvgarder|ettan|krysset|tvåan/i).test(text)) why.push(`${vad} säger inte att vi borde ha ${bor.length === 3 ? 'helgarderat' : `tippat ${bor}`}`);
   return why;
@@ -423,7 +422,7 @@ export async function granska(r, rapport, m, text, { namn = {}, f = null, claude
   const fel = [];
   let prompt = data;
   for (let i = 1; i <= uc.attempts; i++) {
-    const svar = await claude({ system: g.prompt, prompt, tools: [], model: uc.model, effort: g.effort, timeoutMs: uc.timeoutMs });
+    const svar = await claude({ system: g.prompt.replace('{SPRAK}', uc.sprak), prompt, tools: [], model: uc.model, effort: g.effort, timeoutMs: uc.timeoutMs });
     for (const k of Object.keys(meta)) meta[k] += svar[k] || 0;
     let j = null;
     try { j = jsonOf(svar.content); } catch { /* frågas igen */ }

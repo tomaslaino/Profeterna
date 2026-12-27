@@ -110,7 +110,11 @@ export function medProv(l, prov, omgangar) {
 
 // ---------- nya lärdomar ----------
 
-const TECKENORD = /\b(oavgjort|kryss\w*|hemmalag\w*|hemmaseger\w*|hemmavinst\w*|bortalag\w*|bortaseger\w*|bortavinst\w*|favorit\w*|laget|motståndar\w*|vinner|vinna)\b/i;
+// Ett ord i texten som ska skrivas om (config/utvardering.js, undvik), eller null.
+const UNDVIK = new RegExp(`(?<!\\p{L})(${uc.undvik.join('|')})(?!\\p{L})`, 'iu');
+export const undviks = (text) => UNDVIK.exec(text);
+
+const TECKENORD = /\b(oavgjort|kryss\w*|hemmalag\w*|hemmaseger\w*|hemmavinst\w*|bortalag\w*|bortaseger\w*|bortavinst\w*|favorit\w*|laget|motståndar\w*|vinner|vinna|förlorar|förlora)\b/i;
 
 // Det som är fel i en ny lärdom. namn: lagen (och delar av deras namn) som inte får stå där.
 export function lardomsProblem(l, namn) {
@@ -121,6 +125,8 @@ export function lardomsProblem(l, namn) {
   const text = `${l.när} ${l.då} ${l.mening}`;
   const lag = namn.find((n) => new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(text));
   if (lag) why.push(`ett lag vid namn (${lag})`);
+  const ord = undviks(l.mening);
+  if (ord) why.push(`skriv om "${ord[0]}" i mening med ett vanligare ord`);
   for (const k of ['då', 'mening']) if (!TECKENORD.test(l[k])) why.push(`${k} säger inte vilket tecken det gäller`);
   return why;
 }
