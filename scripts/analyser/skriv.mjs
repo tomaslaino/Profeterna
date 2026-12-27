@@ -12,6 +12,8 @@
 //     ur den. Misslyckas en match
 //     sparas de andra, en gammal analys ligger kvar tills en ny finns, och nästa
 //     körning försöker igen med högst perMatch försök per tid.
+//   - Hasses tre skrällar på kupongen i data/skrallar.json: när kandidaternas analyser är skrivna
+//     (de skrivs först), och sedan hans texter till de matcherna (src/analyser/skrallar.mjs).
 //   - Tidningen inför omgången (Hasse Backe läser den): en notis per match i
 //     data/tidning.json, när omgången kommer och sedan på tiderna i config/tidning.js,
 //     med en bild från veckan per lag (src/analyser/tidning-bilder.mjs, utan Claude).
@@ -39,6 +41,7 @@
 //   node scripts/analyser/skriv.mjs --ut <mapp>          filerna där i stället för i data/
 //   node scripts/analyser/skriv.mjs --torrt              visar vad som skulle göras
 //   node scripts/analyser/skriv.mjs --tvinga             skriver om omgångens analyser
+//   node scripts/analyser/skriv.mjs --skrallar           bara Hasses skrällar, ur analyserna som finns
 //   node scripts/analyser/skriv.mjs --tidning            bara tidningen, oavsett tid
 //   node scripts/analyser/skriv.mjs --tidning-bilder     bara veckans bilder till tidningen
 //                                                        som finns, utan Claude
@@ -59,6 +62,7 @@ import poddCfg from '../../config/poddar.js';
 import { betalvagar, inloggning, Stopp } from '../../src/analyser/claude.mjs';
 import { skrivAnalys } from '../../src/analyser/artikel.mjs';
 import { skrivHasse, hasseKlar } from '../../src/analyser/hasse.mjs';
+import { kandidater, raderna, skrallarKlara, skrallfilen, valjSkrallar } from '../../src/analyser/skrallar.mjs';
 import { skrivNamn, namnNyckel } from '../../src/analyser/namn.mjs';
 import { skrivKommentar } from '../../src/analyser/kommentar.mjs';
 import { skrivTidning, attSkrivaTidning } from '../../src/analyser/tidning.mjs';
@@ -82,6 +86,7 @@ const PUBLICERA = flagga('--publicera');
 const TORRT = flagga('--torrt');
 const TVINGA = flagga('--tvinga');
 const EN_MATCH = varde('--en-match');
+const BARA_SKRALLAR = flagga('--skrallar');
 const BARA_TIDNING = flagga('--tidning');
 const BARA_BILDER = flagga('--tidning-bilder');
 const BARA_SISTA = flagga('--sista-sidan');
@@ -107,6 +112,7 @@ const FIL = {
   sista: path.join(dataDir, 'sista-sidan.json'),
   lopsedel: path.join(dataDir, 'lopsedel.json'),
   familj: path.join(dataDir, 'familjesidan.json'),
+  skrallar: path.join(dataDir, 'skrallar.json'),
 };
 
 const H = 3600000;
@@ -114,6 +120,7 @@ const MINUT = 60000;
 const MAX_LOGG = 1024 * 1024;
 const site = String(process.env.ANALYSER_SAJT || kupongCfg.site).replace(/\/+$/, '');
 const samtalUrl = kupongCfg.endpoint.replace(/kupong$/, 'samtal');
+const stryktipsetUrl = kupongCfg.endpoint.replace(/kupong$/, 'stryktipset');
 
 // ---------- logg, filer och lås ----------
 
@@ -180,10 +187,11 @@ function rensaForsok() {
 
 // Får saken försökas nu? Högst perMatch försök, med nyttForsokMinuter emellan.
 function far(nyckel) {
-  if (EN_MATCH || TVINGA || BARA_TIDNING) return true;
+  if (EN_MATCH || TVINGA || BARA_TIDNING || BARA_SKRALLAR) return true;
   const f = forsok.poster[nyckel];
   return !f || (f.n < ac.perMatch && Date.now() - Date.parse(f.senast) >= ac.nyttForsokMinuter * MINUT);
 }
+const uttomt = (nyckel) => Boolean(forsok.poster[nyckel] && forsok.poster[nyckel].n >= ac.perMatch);
 function misslyckat(nyckel, error) {
   const f = forsok.poster[nyckel] || { n: 0 };
   forsok.poster[nyckel] = { n: f.n + 1, senast: new Date().toISOString(), fel: String(error).slice(0, 200) };
@@ -217,10 +225,10 @@ const fardata = (p) => hamta(`${site}/data/${p}?t=${Date.now()}`);
 
 // ---------- det som väntar på att sparas ----------
 
-const tomtVantande = () => ({ analyser: {}, hasse: {}, namn: {}, kommentarer: {}, omgang: null, tidning: null, poddsidor: null, sista: null, lopsedel: null, familj: null });
+const tomtVantande = () => ({ analyser: {}, hasse: {}, namn: {}, kommentarer: {}, omgang: null, tidning: null, poddsidor: null, sista: null, lopsedel: null, familj: null, skrallar: null });
 let vantande = { ...tomtVantande(), ...lasJson(VANTANDE, {}) };
 const sparaVantande = () => skrivJson(VANTANDE, vantande);
-const finnsVantande = () => Boolean(vantande.omgang || vantande.tidning || vantande.poddsidor || vantande.sista || vantande.lopsedel || vantande.familj) || ['analyser', 'hasse', 'namn', 'kommentarer'].some((k) => Object.keys(vantande[k]).length);
+const finnsVantande = () => Boolean(vantande.omgang || vantande.tidning || vantande.poddsidor || vantande.sista || vantande.lopsedel || vantande.familj || vantande.skrallar) || ['analyser', 'hasse', 'namn', 'kommentarer'].some((k) => Object.keys(vantande[k]).length);
 
 function lasAnalyser() {
   const d = lasJson(FIL.analyser, null) || {};
@@ -259,6 +267,7 @@ function laggIn() {
   if (vantande.sista) skrivJson(FIL.sista, vantande.sista);
   if (vantande.lopsedel) skrivJson(FIL.lopsedel, vantande.lopsedel);
   if (vantande.familj) skrivJson(FIL.familj, vantande.familj);
+  if (vantande.skrallar) skrivJson(FIL.skrallar, vantande.skrallar);
 
   const ids = Object.keys(vantande.kommentarer);
   if (ids.length) {
@@ -298,7 +307,7 @@ function spara(vad) {
       tillMain();
       laggIn();
       // (tidning.json finns inte förrän den första tidningen är skriven)
-      git('add', '--', ...['analyser.json', 'omgangsnamn.json', 'kupong-historik.json', 'tidning.json', 'poddsidor.json', 'sista-sidan.json', 'lopsedel.json', 'familjesidan.json'].map((f) => `data/${f}`).filter((f) => fs.existsSync(path.join(ROOT, f))));
+      git('add', '--', ...['analyser.json', 'omgangsnamn.json', 'kupong-historik.json', 'tidning.json', 'poddsidor.json', 'sista-sidan.json', 'lopsedel.json', 'familjesidan.json', 'skrallar.json'].map((f) => `data/${f}`).filter((f) => fs.existsSync(path.join(ROOT, f))));
       if (git('status', '--porcelain', '--', 'data').trim()) {
         git('commit', '-q', '-m', vad);
         git('push', '-q', 'origin', 'HEAD:main');
@@ -614,8 +623,8 @@ async function kommentarerna() {
 }
 
 // hasseNyckel: försöken med Hasses text. borjad: omgången har börjat, så att det han redan
-// har sagt står fast.
-async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { hasseNyckel, borjad = false } = {}) {
+// har sagt står fast. vanta: hans text skrivs sedan, när skrällarna är valda.
+async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { hasseNyckel, borjad = false, vanta = false } = {}) {
   try {
     const d = await fardata(`match/${id}.json`);
     if (!d) throw new Error('matchen finns inte på sajten');
@@ -626,7 +635,7 @@ async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { has
     // Hasses text ur den nya analysen. Blir den inte av sparas analysen ändå, och det han sa
     // senast ligger kvar: han ska ha tippat alla matcher när omgången börjar.
     const gamla = gammal && gammal.hasse;
-    const ny = entry.tip && !(borjad && gamla) ? await hasseText(id, entry, roster, d, hasseNyckel) : null;
+    const ny = entry.tip && !vanta && !(borjad && gamla) ? await hasseText(id, entry, roster, d, hasseNyckel) : null;
     if (ny || gamla) entry.hasse = ny || gamla;
     vantande.analyser[id] = entry;
     lyckat(nyckel);
@@ -643,7 +652,7 @@ async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { has
 async function hasseText(id, entry, roster, d = null, nyckel = `hasse:${id}`) {
   try {
     const match = d || await fardata(`match/${id}.json`).catch(() => null);
-    const h = await skrivHasse(id, entry, { persona: roster.hasse, match });
+    const h = await skrivHasse(id, entry, { persona: roster.hasse, match, skrall: skrallen(id) });
     if (!h.ok) throw new Error(h.error);
     lyckat(nyckel);
     logg(`hasse: ${entry.match} (${h.meta.seconds} s)`);
@@ -654,6 +663,42 @@ async function hasseText(id, entry, roster, d = null, nyckel = `hasse:${id}`) {
   }
 }
 
+// Hasses skrällar på kupongen, som de står nu, och matchen bland dem (eller null).
+const skrallfil = () => vantande.skrallar || lasJson(FIL.skrallar, null);
+const skrallen = (id) => ((skrallfil() || {}).skrallar || []).find((s) => s.id === String(id)) || null;
+
+// Kandidaterna till Hasses skrällar: Svenska Spels odds och folket, annars oddsen på sajten.
+async function skrallkandidater(round) {
+  const spel = round.spel && round.spel.nr ? `?nr=${round.spel.nr}&spel=${encodeURIComponent(round.spel.namn || 'Stryktipset')}` : null;
+  const [omgang, filer] = await Promise.all([
+    spel ? hamta(`${stryktipsetUrl}${spel}`).then((j) => (j && j.omgang) || null).catch((err) => { logg(`Svenska folket gick inte att läsa: ${err.message}`); return null; }) : null,
+    matchfilerna(round),
+  ]);
+  return kandidater(raderna(round, omgang, filer));
+}
+
+// Väljer skrällarna ur kandidaternas analyser. Går det inte sparas de som null när försöken är slut, och
+// hans texter skrivs utan skräll. → true när valet är gjort
+async function valjSkrallarna(round, kand, per, tid, roster) {
+  const nyckel = `skrallar:${round.id}:${tid}`;
+  const med = kand.filter((k) => { const a = per.get(k.id); return a && a.tip && a.version === ac.promptVersion; });
+  let val = null;
+  if (far(nyckel)) {
+    try {
+      const r = await valjSkrallar(med, Object.fromEntries(med.map((k) => [k.id, per.get(k.id)])), { persona: roster.hasse });
+      if (!r.ok) throw new Error(r.error);
+      lyckat(nyckel);
+      logg(`skrällar: ${round.id}, ${r.skrallar.map((s) => s.lag).join(', ') || 'inga'} (av ${med.length} kandidater, ${r.meta.seconds} s)`);
+      val = r;
+    } catch (err) {
+      hanteraFel(err, nyckel, `Hasses skrällar för ${round.id}`);
+    }
+  }
+  if (!val && !uttomt(nyckel)) return false;
+  vantande.skrallar = skrallfilen(round, tid, med, per, val);
+  return true;
+}
+
 async function analyserna(round, roster) {
   const per = new Map(lasAnalyser().analyser.map((a) => [String(a.id), a]));
   for (const [id, a] of Object.entries(vantande.analyser)) per.set(id, a);
@@ -661,36 +706,79 @@ async function analyserna(round, roster) {
   const nyckel = (x) => `analys:${x.id}:${v.tid}`;
   // (Hasses försök räknas per tid, som analysernas: tre misslyckade får inte stänga av honom i en vecka)
   const hasseNyckel = (x) => `hasse:${x.id}:${v.tid}`;
-  const att = v.att.filter((x) => far(nyckel(x)));
+  const att = BARA_SKRALLAR ? [] : v.att.filter((x) => far(nyckel(x)));
   // När omgången har börjat står hans tips fast, också för matcher som inte har startat (18:30-matchen).
   const borjad = round.matcher.some((x) => Date.parse(x.avspark) <= Date.now());
-  // Analyser som fick sin text men inte Hasses.
-  const hasse = v.kvar.filter((x) => {
-    const a = per.get(String(x.id));
-    return a && a.version === ac.promptVersion && a.tip && !v.att.includes(x) && !(borjad && a.hasse) && !hasseKlar(a.hasse, a) && far(hasseNyckel(x));
+  // Skrällarna väljs när kandidaternas analyser är skrivna, och hans texter till de matcherna (och till dem han
+  // pekade ut förra gången) väntar på det, så att han aldrig pekar ut en skräll och tippar favoriten.
+  let valda = borjad || (!BARA_SKRALLAR && skrallarKlara(skrallfil(), round, per, v.tid));
+  const skrivna = new Set();
+  const provade = new Set();
+  // Analyser som fick sin text men inte Hasses, eller där han har pekat ut en skräll sedan dess. (En analys som
+  // ska skrivas om väntar på det.)
+  const utanHasse = (vantar = new Set()) => v.kvar.filter((x) => {
+    const id = String(x.id);
+    const a = per.get(id);
+    return a && a.version === ac.promptVersion && a.tip && !vantar.has(id) && (BARA_SKRALLAR || !v.att.includes(x) || skrivna.has(id) || uttomt(nyckel(x))) && !(borjad && a.hasse) && !hasseKlar(a.hasse, a, skrallen(id)) && far(hasseNyckel(x));
   });
+  const hasse = valda ? utanHasse() : [];
   const nasta = v.nasta ? new Date(v.nasta).toISOString() : 'okänt';
-  if (!att.length && !hasse.length) {
+  if (!att.length && !hasse.length && valda) {
     logg(`kontroll: ${round.id}, ${v.klara.length} av ${v.kvar.length} analyser aktuella, nästa tid ${nasta}`);
     return;
   }
-  logg(`kontroll: ${round.id}, ${att.length} analyser och ${hasse.length} Hasse-texter att skriva, ${v.klara.length} av ${v.kvar.length} aktuella`);
+  logg(`kontroll: ${round.id}, ${att.length} analyser och ${hasse.length} Hasse-texter att skriva, ${v.klara.length} av ${v.kvar.length} aktuella${valda ? '' : ', skrällarna ska väljas'}`);
   if (TORRT) {
     for (const x of att) logg(`skulle skriva analysen av ${x.match}`);
     return;
   }
-  for (const x of att) {
-    if (lage.stoppad) return;
-    await enAnalys(String(x.id), x.match, per.get(String(x.id)), roster, nyckel(x), { hasseNyckel: hasseNyckel(x), borjad });
-  }
-  for (const x of hasse) {
-    if (lage.stoppad) return;
-    const a = per.get(String(x.id));
-    const t = await hasseText(String(x.id), a, roster, null, hasseNyckel(x));
-    if (t) {
-      vantande.hasse[String(x.id)] = t;
-      spara(`Hasse Backe: ${a.match}`);
+  const analysen = async (x, vanta) => {
+    const id = String(x.id);
+    const a = await enAnalys(id, x.match, per.get(id), roster, nyckel(x), { hasseNyckel: hasseNyckel(x), borjad, vanta });
+    provade.add(id);
+    if (a) { per.set(id, a); skrivna.add(id); }
+  };
+  const texterna = async (lista) => {
+    for (const x of lista) {
+      if (lage.stoppad) return;
+      const id = String(x.id);
+      const t = await hasseText(id, per.get(id), roster, null, hasseNyckel(x));
+      if (t) {
+        per.get(id).hasse = t;
+        vantande.hasse[id] = t;
+      }
     }
+  };
+  // Kandidaterna först. Skrällarna och texterna till dem sparas tillsammans.
+  let vantar = new Set();
+  if (!valda) {
+    const kand = await skrallkandidater(round);
+    const nu = skrallfil();
+    vantar = new Set([...kand, ...((nu && nu.omgang === round.id && nu.skrallar) || [])].map((k) => k.id));
+    for (const x of att.filter((y) => vantar.has(String(y.id)))) {
+      if (lage.stoppad) return;
+      await analysen(x, true);
+    }
+    if (lage.stoppad) return;
+    // En kandidat vars analys misslyckades får sina försök först.
+    const saknas = v.att.some((x) => kand.some((k) => k.id === String(x.id)) && forsok.poster[nyckel(x)] && !uttomt(nyckel(x)));
+    valda = (BARA_SKRALLAR || !saknas) && await valjSkrallarna(round, kand, per, v.tid, roster);
+    if (lage.stoppad && !valda) return;
+    if (valda) {
+      await texterna(utanHasse().filter((x) => vantar.has(String(x.id))));
+      spara(`Hasses skrällar: ${(vantande.skrallar.skrallar || []).map((s) => s.lag).join(', ') || 'inga'}`);
+      vantar = new Set();
+    }
+    if (BARA_SKRALLAR) return;
+  }
+  for (const x of att.filter((y) => !provade.has(String(y.id)))) {
+    if (lage.stoppad) return;
+    await analysen(x, false);
+  }
+  for (const x of utanHasse(vantar)) {
+    if (lage.stoppad) return;
+    await texterna([x]);
+    if (vantande.hasse[String(x.id)]) spara(`Hasse Backe: ${x.match}`);
   }
 }
 
@@ -779,6 +867,15 @@ async function main() {
     console.log(`\n${entry.text}\n`);
     for (const s of entry.sources) console.log(`[${s.n}] ${s.source}: ${s.title}\n    ${s.url}`);
     if (entry.hasse) console.log(`\n--- Hasse Backe (${(entry.hasse.tecken || entry.tip.signs).map((i) => '1X2'[i]).join('')}, ${entry.hasse.resultat || '–'}; kollegan ${entry.tip.signs.map((i) => '1X2'[i]).join('')})\n${entry.hasse.stycken.join('\n\n')}`);
+    return;
+  }
+
+  if (BARA_SKRALLAR) {
+    if (!round) { logg('ingen omgång just nu, så inga skrällar'); return; }
+    await analyserna(round, roster);
+    if (lage.stoppad) process.exit(1);
+    const f = lasJson(FIL.skrallar, null);
+    if (f && f.omgang === round.id) for (const [i, k] of (f.skrallar || []).entries()) console.log(`\n${i + 1}. ${k.lag} mot ${k.mot} (${k.odds})\n${k.skal}`);
     return;
   }
 

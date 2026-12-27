@@ -4,14 +4,14 @@
 // sajtens prognos och kollegans tecken (oddsen), personan i prompts/hasse-backe.md och
 // två lottade uttryck ur frasbanken (config/hasse.js) och skriver utan verktyg. Tecknen
 // och resultatet bestämmer han själv, och han får gå emot både oddsen och kollegan när
-// han har skäl. Ibland lottas skrällen (bubblare i config/hasse.js): i en match med en
-// tydlig men inte överlägsen favorit tippar han då det andra laget och letar fram skälen
-// i analysen. På sajten låtsas han analysera (public/rum-hasse.js).
+// han har skäl. Är matchen en av hans tre skrällar på kupongen (data/skrallar.json,
+// src/analyser/skrallar.mjs) tippar han det andra laget, av samma skäl som han har sagt
+// där. På sajten låtsas han analysera (public/rum-hasse.js).
 //
 // Kontrollerna (granska): inga tal, citat eller namn utanför analysen och oddsen, högst
 // maxOrd ord, inga källor ("enligt …"), ingen kollega och inget "i morgon", tecknen som
 // "1", "X", "2" och i ord i sista stycket, resultatet 0–4 mål per lag inom tecknen och
-// inte i texten, skrällens tecken med och favoritens inte när skrällen är lottad,
+// inte i texten, skrällens tecken med och favoritens inte när matchen är en skräll,
 // Bielsa-orden bara om de lottats och inget ur den påhittade kollegans värld. Klarar svaret inte det får
 // Claude skriva om en gång, och annars blir det ingen text.
 //
@@ -105,30 +105,22 @@ export function kallan(article) {
 }
 export const texten = (k) => [k.rubrik, k.ingress, ...k.stycken, k.tips.text, k.tips.marginal].filter(Boolean).join('\n');
 
-// Skrällen: lottas med egen slump (så att fraserna inte ändras av den) i en match där
-// spelbolagen har en favorit och det andra lagets seger har odds inom hc.bubblare.odds.
-// → {tecken (det andra lagets seger), favorit, lag, mot, odds, favoritOdds, rad} eller null.
-export function bubblare(id, d) {
-  const b = hc.bubblare;
-  const o = bolagsOdds(d);
-  const m = d && d.match;
-  if (!b || !o || !m) return null;
-  const favorit = o[0] < o[2] ? 0 : 2;
-  const tecken = 2 - favorit;
-  if (o[1] < o[favorit] || o[tecken] < b.odds[0] || o[tecken] > b.odds[1]) return null;
-  const sl = lotter(`${id}:${hc.promptVersion}:bubblare`);
-  if (sl() >= b.chans) return null;
-  const namn = [m.home, null, m.away];
-  return { tecken, favorit, lag: namn[tecken], mot: namn[favorit], odds: o[tecken], favoritOdds: o[favorit], rad: ta(b.rader, 1, sl)[0] };
+// Skrällen: s är matchens post i data/skrallar.json (en av hans tre på kupongen), eller null. En av
+// raderna i hc.bubblare lottas med, med egen slump så att fraserna inte ändras av den.
+// → {tecken (det andra lagets seger), favorit, lag, mot, odds, favoritOdds, skal, rad} eller null.
+export function bubblare(id, s) {
+  if (!s) return null;
+  const { tecken, favorit, lag, mot, odds, favoritOdds, skal } = s;
+  return { tecken, favorit, lag, mot, odds, favoritOdds, skal, rad: ta(hc.bubblare.rader, 1, lotter(`${id}:${hc.promptVersion}:bubblare`))[0] };
 }
 
-// land: en landskamp (kryddan ur kryddorLand). d: matchens fil, för skrällen.
-export function uppdrag(id, article, land = false, d = null) {
+// land: en landskamp (kryddan ur kryddorLand). skrall: matchens post i data/skrallar.json.
+export function uppdrag(id, article, land = false, skrall = null) {
   const sl = lotter(`${id}:${hc.promptVersion}`);
   const fraser = ta(hc.fraser, 2, sl);
   const krydda = sl() < hc.kryddaChans ? ta(land ? hc.kryddorLand : hc.kryddor, 1, sl)[0] : null;
   const bielsa = new RegExp(hc.bielsaNar, 'i').test(texten(kallan(article))) ? ta(hc.bielsaOrd, sl() < 0.5 ? 1 : 2, sl) : [];
-  return { fraser, krydda, bielsa, bubblare: bubblare(id, d) };
+  return { fraser, krydda, bielsa, bubblare: bubblare(id, skrall) };
 }
 
 // ---------- kontrollerna ----------
@@ -216,8 +208,10 @@ export function granska(svar, article, u, odds = []) {
 
 const jsonOf = (s) => JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1));
 
-// Är texten skriven för det här tipset och den här versionen?
-export const hasseKlar = (h, article) => Boolean(h && article.tip && h.tips === article.tip.writtenAt && h.version === hc.promptVersion);
+// Är texten skriven för det här tipset, den här versionen och hans skrällar på kupongen? skrall: matchens
+// post i data/skrallar.json, eller null när han inte har pekat ut den.
+const skrallI = (x) => (x ? `${x.tecken} ${x.skal}` : '');
+export const hasseKlar = (h, article, skrall = null) => Boolean(h && article.tip && h.tips === article.tip.writtenAt && h.version === hc.promptVersion && skrallI(h.uppdrag && h.uppdrag.bubblare) === skrallI(skrall));
 
 // Det som inte är svenska i texten, som rader att skriva om efter. Tomt om allt är i
 // ordning, och också om granskningen inte går att få: den får aldrig stoppa en text.
@@ -235,19 +229,20 @@ export async function sprakfel(stycken, { claude = claudeSvar } = {}) {
 }
 
 // Texten för analysen. persona: innehållet i prompts/hasse-backe.md; match: matchens fil
-// på sajten (data/match/<id>.json) för oddsen, eller null.
+// på sajten (data/match/<id>.json) för oddsen, eller null; skrall: matchens post i
+// data/skrallar.json, eller null.
 // → {ok: true, hasse, meta} eller {ok: false, error}.
-export async function skrivHasse(id, article, { persona, match = null, now = () => new Date(), claude = claudeSvar }) {
+export async function skrivHasse(id, article, { persona, match = null, skrall = null, now = () => new Date(), claude = claudeSvar }) {
   // (en landskamp: landslagen, inte klubbarna, se config/hasse.js)
   const land = Boolean(match && match.match && match.match.type === 'intl');
-  const u = uppdrag(id, article, land, match);
+  const u = uppdrag(id, article, land, skrall);
   const odds = oddsen(match, article);
   const b = u.bubblare;
   const rader = [
     land && hc.landskamp,
     `Analysen:\n${JSON.stringify(kallan(article))}`,
     ...odds,
-    b && `Det här är matchen där du ser skrällen. Alla andra tippar ${b.mot} (odds ${odds2(b.favoritOdds)}), men du tror att ${b.lag} vinner (odds ${odds2(b.odds)}). Leta i analysen efter det som talar för ${b.lag} och som spelbolagen har underskattat, och grunda ditt tips på det. Ringa in ${ORD[b.tecken]}, helst ensam och aldrig tillsammans med ${ORD[b.favorit]}.${b.rad ? ` En rad om skrällen som du gärna får lägga in ordagrant, där den passar: ${b.rad}` : ''}`,
+    b && `Det här är en av dina tre skrällar på kupongen. Alla andra tippar ${b.mot} (odds ${odds2(b.favoritOdds)}), men du tror att ${b.lag} vinner (odds ${odds2(b.odds)}). Så här har du redan sagt om den: "${b.skal}" Håll fast vid det skälet, men säg det med andra ord och bygg på med det andra i analysen som talar för ${b.lag} och som spelbolagen har underskattat. Ringa in ${ORD[b.tecken]}, helst ensam och aldrig tillsammans med ${ORD[b.favorit]}.${b.rad ? ` En rad om skrällen som du gärna får lägga in ordagrant, där den passar: ${b.rad}` : ''}`,
     `Uttryck du kan ta till där de passar, annars inte alls: ${u.fraser.join(' · ')}.`,
     u.krydda && `En rad du gärna får lägga in ordagrant: ${u.krydda}`,
     u.bielsa.length && `Dina Bielsa-ord, för något som står i analysen: ${u.bielsa.join(', ')}. Den enda Bielsa-repliken du citerar är din favorit: "${hc.bielsaCitat}"`,

@@ -15,7 +15,7 @@ för lätt, som en backlinje som saknas, ett lag som tappar sent eller ett lag s
 inte gör mål, går du emot dem och säger varför. Men du hittar aldrig på ett skäl för att
 vara annorlunda: pekar allt åt samma håll håller du med, lika säkert.
 
-Ibland får du veta att det här är matchen där du ser skrällen som ingen annan ser. Då
+Ibland får du veta att matchen är en av dina tre skrällar på kupongen, som ingen annan ser. Då
 tippar du inte favoriten, inte ens när det mesta talar för den. Du letar i analysen efter
 det som alla andra har underskattat och grundar ditt tips på det, med en gammal tränares
 blick: organisation, orsak och verkan, och vilket lag som vet vad det ska göra. Det kan vara

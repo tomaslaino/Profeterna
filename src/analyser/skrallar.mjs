@@ -1,15 +1,16 @@
 // Hasses tre skrällar på kupongen. Koden tar fram kandidaterna ur siffrorna (kandidater):
 // matcherna där spelbolagen ger det svagare laget en rimlig chans som Svenska folket inte
 // har sett. Sedan väljer Claude med Hasses röst de tre som analyserna ger bäst skäl för och
-// skriver varför (skrivSkrallar), utan verktyg. Gränserna och uppdraget står i
+// skriver varför (valjSkrallar), utan verktyg. Gränserna och uppdraget står i
 // config/skrallar.js, och varför siffrorna är de här står i README (Hasses tre skrällar).
 //
 // Skrivs på iMacen när kandidaternas analyser är klara (scripts/analyser/skriv.mjs), och
 // Hasses texter till de matcherna skrivs efteråt, så att han tippar det han pekar ut.
 //
-// Sparas i data/skrallar.json: {omgang, version, tips ({matchens id: när analysen den bygger på
-// skrevs}), kandidater ([id]), skrallar ([{id, tecken (0 = 1, 2 = 2), lag, mot, odds, chans,
-// folket, skal}], den bästa först), model, skriven}. skrallar är tom när han inte ser någon.
+// Sparas i data/skrallar.json: {omgang, version, tid (analysernas tid den hör till), tips ({kandidatens
+// id: när analysen skrevs}), skrallar ([{id, tecken (0 = 1, 2 = 2), favorit, lag, mot, odds, favoritOdds,
+// chans, folket, varde, skal}], den bästa först), model, skriven}. skrallar är tom när han inte ser
+// någon och null när de inte gick att välja. När omgången har börjat ändras filen inte.
 //
 // Kontrollerna (granskaSkrallar): inga tal, citat eller namn utanför analysen, inga källor, ingen
 // kollega, inget "i morgon", inga procent eller odds, och högst ord[1] ord. Klarar svaret inte det
@@ -39,6 +40,23 @@ export function folketAv(omgang, matcher) {
   });
   return Object.fromEntries(linkDraw(omgang, egna).filter((x) => x.m).map((x) => [x.m.id, { odds: x.odds || null, folket: x.folket || null }]));
 }
+
+// Gäller skrällarna i filen fortfarande? Annars väljs de om: efter varje av analysernas tider, och när
+// en kandidats analys har skrivits om. nu: data/skrallar.json, per: match-id → analysen, tid: attSkriva().
+const skrevs = (a) => (a && ((a.tip && a.tip.writtenAt) || a.writtenAt)) || null;
+export const skrallarKlara = (nu, round, per, tid) => Boolean(nu && nu.omgang === round.id && nu.version === sc.promptVersion && nu.tid === tid
+  && Object.entries(nu.tips || {}).every(([id, t]) => skrevs(per.get(id)) === t));
+
+// Filen data/skrallar.json. val: {skrallar, model} eller null när de inte gick att välja.
+export const skrallfilen = (round, tid, kand, per, val) => ({
+  omgang: round.id,
+  version: sc.promptVersion,
+  tid,
+  tips: Object.fromEntries(kand.map((k) => [k.id, skrevs(per.get(k.id))])),
+  skrallar: val && val.skrallar,
+  model: val && val.model,
+  skriven: new Date().toISOString(),
+});
 
 // Kandidaterna, den mest underskattade först. rader: [{id, home, away, odds, folket}] (folket i
 // procent eller null). → [{id, tecken, favorit, lag, mot, odds, chans, folket (0–1 | null), varde}]

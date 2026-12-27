@@ -36,7 +36,7 @@ module.exports = {
   utanFolket: { chans: [0.2, 0.3] },
 
   // Skälet: så här många ord, prompten säger det första och koden släpper igenom det andra.
-  ord: [40, 50],
+  ord: [30, 38],
 
   // Står efter personan (prompts/hasse-backe.md): uppdraget och svarets form.
   uppdrag: `Nu ska du gå igenom hela kupongen och peka ut de tre bästa skrällchanserna. En skräll är att det svagare laget vinner. Du får kandidaterna, alltså de matcher där spelbolagen ger det svagare laget en större chans än vad folk i allmänhet tror, med analysen av varje match. Kandidaterna är redan ordnade så att den mest underskattade står först.
@@ -46,7 +46,7 @@ Välj de tre där analysen ger dig de bästa skälen att tro på det svagare lag
 Svara bara med JSON: {"skrallar": [{"nr": 1, "skal": "…"}]}
 
 nr: kandidatens nummer.
-skal: varför det laget vinner, i två eller tre meningar och högst 40 ord. Säg vad som talar för laget eller mot favoriten, så konkret att den som inte har läst analysen förstår och kan hålla med eller säga emot. Den första meningen är det starkaste skälet. Laget och matchen står redan ovanför, men skriv ut lagens namn där det behövs för att man ska veta vem du talar om. Skriv inga odds och inga procent, och räkna inte upp siffror. Säg inte att det är en skräll, det vet alla, och börja inte alla tre på samma sätt.
+skal: varför det laget vinner, i en eller två meningar och högst 30 ord. Säg vad som talar för laget eller mot favoriten, så konkret att den som inte har läst analysen förstår och kan hålla med eller säga emot. Ta det starkaste skälet, inte alla. Laget och matchen står redan ovanför, men skriv ut lagens namn där det behövs för att man ska veta vem du talar om. Skriv inga odds och inga procent, och räkna inte upp siffror. Säg inte att det är en skräll, det vet alla, och börja inte alla tre på samma sätt.
 
 Analyserna är skrivna av en kollega med egna uttryck och historier ur sitt liv. Ta bara sakuppgifterna om matchen och aldrig hans uttryck, historier, klubbar eller namn. Nämn aldrig kollegan, hans tips, tidningar eller källor. Säg inte heller vilken dag matchen spelas, för texten står kvar fram till avspark. Använd inga Bielsa-ord den här gången.`,
 };
