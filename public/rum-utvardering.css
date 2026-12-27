@@ -1,0 +1,53 @@
+/* Protokollets baksida: utvärderingen (rum-utvardering.js). Samma papper och band som framsidan (rum-block.css). Det
+   som hände står på skrivmaskin, och rödpennan säger om det var otur eller fel tecken och vad som hade gått att göra.
+   Domen är understruken och en struken lärdom överstruken, så att det går att läsa också i svartvitt. */
+.rum-block.ub { white-space: normal; }
+.ub-in { display: block; }
+.ub-e { font: 700 10px/1 var(--tryck); letter-spacing: 0.16em; text-transform: uppercase; color: var(--pp-print); }
+.ub-r { display: flex; align-items: baseline; gap: 10px; height: 26px; margin: 12px 0 0; border-bottom: 1.5px solid var(--pp-rule); }
+.ub-r > b { font: 400 14px/1 var(--skriv); }
+.ub-r > b + .ub-e { margin-left: auto; }
+.ub-g { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; }
+.ub-m { display: block; padding: 11px 0 12px; border-bottom: 1px solid var(--pp-line); }
+.ub-h { display: flex; align-items: baseline; gap: 7px; font: 400 14.5px/1.2 var(--skriv); }
+.ub-h u { flex: none; text-decoration: none; color: var(--pp-print); font: 700 13px/1 var(--tryck); font-variant-numeric: tabular-nums; }
+.ub-h em { flex: none; margin-left: auto; font-style: normal; }
+.ub-t { display: block; margin-top: 6px; font: 400 11.6px/1.42 var(--skriv); }
+.ub-p { display: block; margin-top: 5px; font: 600 17px/1.12 Caveat, cursive; color: #c8281e; }
+.ub-p b { margin-right: 4px; font-weight: 700; font-size: 1.12em; text-decoration: underline; text-decoration-thickness: 1.6px; text-underline-offset: 3px; }
+.ub-l { display: grid; grid-template-columns: 1fr auto; column-gap: 20px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--pp-line); font: 400 12px/1.42 var(--skriv); }
+.ub-l s { color: rgba(34, 31, 27, 0.55); text-decoration-color: #c8281e; text-decoration-thickness: 1.5px; }
+.ub-n { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.ub-n > span { display: block; }
+
+/* den smala: en spalt, och lärdomens siffror på en egen rad */
+.tat.ub { padding-bottom: 20px; }
+.tat .ub-e { font-size: 8.5px; letter-spacing: 0.1em; }
+.tat .ub-r > b { font-size: 12.5px; }
+.tat .ub-g, .tat .ub-l { grid-template-columns: minmax(0, 1fr); }
+.tat .ub-t, .tat .ub-l { font-size: 12.2px; }
+.tat .ub-p { margin-top: 7px; font-size: 18px; }
+.tat .ub-l { row-gap: 5px; }
+.tat .ub-n { text-align: left; }
+.tat .ub-n > span { display: inline; margin-right: 12px; }
+
+/* Protokollet som har en baksida (.har-bak): raden med knapparna ligger still längst ned i fönstret på båda sidor, också
+   när baksidan är längre än fönstret och rullar under den. Lägg tillbaka står mitt i, med Hasse och Vänd bladet på var
+   sin sida, och i telefonen på raden under. På korktavlan har en omgång utan baksida en tom plats där. */
+.rum-protokoll.har-bak { padding-bottom: 0; }
+.har-bak > .rp-rad:not(.fast) { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-self: stretch; margin: 0 -12px; padding: 14px 12px 6px; pointer-events: none; }
+/* (det mörka som bladet rullar in under kommer först när bladet ligger framme, .framme i rum.js) */
+.har-bak > .rp-rad:not(.fast)::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(14, 10, 6, 0), rgb(14, 10, 6) 14px); opacity: 0; transition: opacity 0.2s; }
+.har-bak.framme > .rp-rad:not(.fast) { z-index: 1; }
+.har-bak.framme > .rp-rad:not(.fast)::before { opacity: 1; }
+.har-bak > .rum-block { margin-bottom: auto; }
+.har-bak > .rp-rad > * { pointer-events: auto; }
+.har-bak .rp-vand { justify-self: start; }
+.har-bak [data-rp="hasse"] { justify-self: end; }
+.rp-vand:disabled { visibility: hidden; }
+/* (när Hasse svarar över bladet har han raden för sig själv) */
+.rp-rad.fast > .rp-vand { display: none; }
+@media (max-width: 554px) {
+  .har-bak > .rp-rad:not(.fast) { grid-template-columns: auto auto; justify-content: center; row-gap: 10px; padding-bottom: 14px; }
+  .har-bak > .rp-rad > :is(.rt-tillbaka, .rp-blad) { grid-area: 1 / 1 / 2 / -1; justify-self: center; }
+}

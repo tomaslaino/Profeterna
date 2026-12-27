@@ -11766,6 +11766,25 @@ person längst ner (ändrat 2026-11-08). I telefonen försvinner namnen under po
 Ett klick på blocket eller K lyfter det från pulten och lägger fram det stort över rummet, och *Lägg tillbaka*, Esc eller ett
 klick utanför lägger tillbaka det (`protokollet` i rum.js).
 
+**Baksidan: utvärderingen** (2026-12-27, gängets önskemål; användarens val bland tre förslag i den riktiga scenen: A baksidan, B
+en egen bok på pulten, C en flik i datorn). *Vänd bladet* under protokollet vänder på det
+([public/rum-utvardering.js](public/rum-utvardering.js), [public/rum-utvardering.css](public/rum-utvardering.css), `vandBladet` i
+rum.js), från pulten och från korktavlan, så att utvärderingen går att läsa också efter måndag kl. 16. På baksidan står
+kupongens missar: vad som hände på skrivmaskin, och med röd penna domen (*Otur*, *Jämnt*, *Felgarderat*) och vad som hade
+gått att göra annorlunda. Överst hur många rätt samma garderingar hade gett om de hade lagts efter chanserna, och nederst
+lärdomarna som de stod efter den omgången, med antal rätt mot väntat. En lärdom som ströks då för att den inte höll är
+överstruken. En som ströks för att den aldrig gällde någon match visas inte. Texterna kommer ur `data/utvardering.json` (se
+*Utvärderingen efter omgången och lärdomarna* under [Analyserna](#analyserna)), och en omgång utan utvärdering har ingen
+knapp. Den kommer ett par timmar efter sista matchen.
+
+Inget flyttar sig när bladet vänds: baksidan är samma papper, lika stort och med överkanten på samma ställe, och
+knapparna ligger still längst ned i fönstret med *Lägg tillbaka* i mitten. Texten blir så stor som får plats (`passa`). Ryms den
+inte i läsbar storlek, som i telefonen, blir bladet längre och rullar in under knapparna. Bläddrar man på korktavlan med
+baksidan uppe visas nästa omgångs baksida, om den har en. Bladet läggs alltid tillbaka med protokollet uppåt, och ropar man till
+Hasse vänds det först, eftersom poängen står på framsidan. Provat i headless Chrome i 1440 × 900, 1500 × 722, 860 × 390,
+412 × 915 och 360 × 640, med åtta missar, Esc mitt i vändningen och flera snabba klick. Inte provat i Safari eller i en
+riktig telefon.
+
 **Matchbladet efter matchen** (2026-11-10, användarens önskemål: "klicka på matcherna för att få någon form av redogörelse
 av hur det gick med bettningen och bettingrekommendationen som datorn gav"). När bladet är framme – från pulten eller
 korktavlan – är varje rad en väg in: ett klick var som helst på raden, eller på matchen, som är en knapp, lägger fram
