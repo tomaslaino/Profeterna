@@ -1,0 +1,38 @@
+.egen .rum-handen.en .row.vald :is(.pp-tm, .grad, .tips, .box, .not), .egen .rum-handen.en > .row.vald + .kom { display: none !important; }
+.egen .rum-handen .pencil { display: none; }
+.eg { position: absolute; left: 46px; right: 22px; top: 116px; }
+.smal .eg { left: 36px; right: 16px; top: 112px; }
+.eg-rad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.smal .eg-rad { gap: 10px; }
+.eg-sp { display: flex; flex-direction: column; align-items: center; }
+.eg-ruta { position: relative; box-sizing: border-box; width: 100%; border: 2px solid var(--pp-print); border-radius: 3px; background: color-mix(in srgb, var(--pp-box) 55%, transparent); display: grid; place-items: center; }
+.eg-ruta > i { position: absolute; left: 10px; top: 7px; font: 700 20px/1 var(--tryck); color: var(--pp-print); }
+.eg-x { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eg-x path { fill: none; stroke: #3b3a38; stroke-width: 5.5; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.86; }
+.eg-A .eg-ruta { height: 232px; }
+.smal .eg-A .eg-ruta { height: 190px; }
+.eg-A img { width: 104px; height: 104px; object-fit: contain; filter: grayscale(1) contrast(1.05); mix-blend-mode: multiply; }
+.smal .eg-A img { width: 68px; height: 68px; }
+.eg-par { display: flex; gap: 8px; }
+.eg-A .eg-par img { width: 62px; height: 62px; }
+.smal .eg-A .eg-par img { width: 40px; height: 40px; }
+.eg-A b { margin-top: 14px; font: 400 21px/26px var(--skriv); color: var(--pp-ink); }
+.smal .eg-A b { margin-top: 12px; font-size: 19px; }
+.eg-A em { margin-top: 4px; font: 400 17px/22px var(--skriv); color: var(--pp-ink); opacity: 0.7; }
+.eg-namn { font: 400 26px/32px var(--skriv); color: var(--pp-ink); }
+.smal .eg-namn { font-size: 23px; line-height: 28px; }
+.eg-B .eg-ruta { height: 92px; }
+.smal .eg-B .eg-ruta { height: 78px; }
+.eg-st { display: flex; align-items: flex-end; justify-content: center; gap: 8px; width: 100%; margin-top: 14px; }
+.eg-st span { position: relative; width: 52px; box-sizing: border-box; }
+.smal .eg-st span { width: 36px; }
+.eg .od { background: #2b2722; }
+.eg .fo { border: 2px solid #2b2722; border-bottom: 0; background: repeating-linear-gradient(135deg, #2b2722 0 1.5px, transparent 1.5px 7px); }
+.eg-st u { position: absolute; left: -10px; right: -10px; bottom: calc(100% + 4px); text-align: center; text-decoration: none; font: 400 15px/1 var(--skriv); color: var(--pp-ink); }
+.eg-ord { display: flex; justify-content: center; gap: 26px; margin-top: 14px; font: 600 11px/14px var(--tryck); letter-spacing: 0.18em; text-transform: uppercase; color: var(--pp-ink); }
+.eg-ord span { display: flex; align-items: center; gap: 8px; }
+.eg-ord s { width: 14px; height: 14px; box-sizing: border-box; }
+.eg-ord .fo { border-bottom: 2px solid #2b2722; }
+.remsa q { display: block; quotes: none; margin-top: 1px; height: 18px; font: 400 15px/18px "Cedarville Cursive", Caveat, cursive; color: #2146a6; }
+
+.eg-B { margin-top: -10px; }
