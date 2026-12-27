@@ -93,6 +93,7 @@ const LISTOR = ['oppning', 'oppningNamn', 'tillbaka', 'tillbakaNamn', 'nasta', '
   'fyller.foreslar', 'fyller.hit', 'fyller.skriver.1', 'fyller.skriver.X', 'fyller.skriver.2', 'fyller.gardera', 'fyller.medhall', 'fyller.emot',
   'fyller.suddar', 'fyller.inne', 'fyller.fel',
   'kupong.samma', 'kupong.farre', 'kupong.fler', 'kupong.korsar', 'kupong.skilda',
+  'skrallar.ejKlara', 'skrallar.inga',
   'efter.ratt', 'efter.rattAlla', 'efter.rattNoll', 'efter.alla', 'efter.bra', 'efter.mitten', 'efter.daligt', 'efter.inget', 'efter.forst', 'efter.sist', 'efter.exakt', 'efter.pagar', 'efter.dolt', 'efter.ofragad',
   'domar.fraga', 'domar.igen', 'domar.alla', 'domar.glomt', 'domar.du.forst', 'domar.du.hort', 'domar.du.inte', 'domar.ledig', 'domar.revisorn', 'domar.borta', 'domar.forsakring',
   ...['forst', 'alla', 'mitten', 'sist', 'sistLika', 'inget'].map((k) => `domar.in.${k}`),
@@ -191,6 +192,8 @@ for (const vag of ['efter.ratt', 'efter.rattAlla', 'efter.rattNoll']) {
     if (lang.length > 56) fel.push(`${vag}: "${t}" är för lång: högst 56 tecken med de längsta talen (${lang.length}), annars ryms den inte på två rader ovanför listan`);
   }
 }
+// Det han säger när det inte finns några skrällar att visa står också där.
+for (const vag of ['skrallar.ejKlara', 'skrallar.inga']) for (const t of varde(vag) || []) if (t.length > 56) fel.push(`${vag}: "${t}" är för lång: högst 56 tecken (${t.length}), annars ryms den inte på två rader ovanför listan`);
 // Till gruppen säger han ni och er: det är bara ni som använder sidan (Tomas 2026-11-09).
 for (const [vag, t] of alla) if (/\bgäng/i.test(t)) fel.push(`${vag}: "${t}" säger gänget. Skriv ni, er eller allihop.`);
 for (const [vag, t] of alla) if (vag.startsWith('domar.') && t.split(/(?<=[.?!])\s+/).length > 1 && !FRAGOR.includes(vag)) fel.push(`${vag}: "${t}" är två meningar. Domen läses upp mening för mening, så skriv en.`);

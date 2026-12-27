@@ -2030,7 +2030,8 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   det andra laget och letar fram skälen i analysen. Sedan 2026-12-27 lottas den inte längre (nästa punkt).
 - **Hasses tre skrällar (2026-12-27, önskemål från gänget):** "Hasse ska identifiera de tre bästa skrällchanserna på
   kupongen, och tydligt motivera varför." Han väljer dem när omgångens matcher är analyserade, i ordning och med ett
-  skäl var, och tippar det han pekar ut. Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
+  skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och han tar en skräll i taget
+  (användarens val bland tre bilder). Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
 - **Hasse Backe med Tomas röst, och tyst tills man slår på ljudet (2026-11-04, användarens
   beslut):** Hasse Backe talar med Tomas egen röst, klonad med Chatterbox Multilingual på
   iMacen, i stället för Azures Mattias. Ett launchd-jobb läser upp allt han säger, ett
@@ -11503,6 +11504,19 @@ byggs av tecknen (`hasseKupong` i [src/tippare.js](src/tippare.js) är oföränd
 tolv färdiga rader om skrällen lottas med i matchens text ("Oddsen har aldrig spelat en match.", `bubblare` i
 [config/hasse.js](config/hasse.js)), och personan säger hur han ser en skräll: organisation, orsak och verkan, en favorit
 som saknar folk bakåt eller tror att matchen redan är vunnen.
+
+*Så visas de* (`skrallen` i [public/rum-hasse.js](public/rum-hasse.js)). Den första raden i hans matchlista är *Var sitter
+skrällarna?* Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
+utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
+från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
+plats i sidan, så knapparna står stilla fast skälen är olika långa. Är de färre än tre säger raden över laget hur många de är.
+Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
+[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget om skrällen
+sitter, med ställningen i folkets ställe, och ett lag som inte vann är struket. Raden i listan heter då *Sitter skrällarna?*
+och sedan *Satt skrällarna?*, och den finns bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
+är spelad visar listan gängets resultat i stället, utan raden. En skräll som inte stämmer med hans tecken i matchen visas inte.
+Provat i rummet på dator (1440 × 900, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande) och med tangentbordet, med en,
+två, tre, inga och ej valda skrällar, före, under och efter matcherna.
 
 *När.* Jobbet skriver kandidaternas analyser först, väljer skrällarna och skriver hans texter till de matcherna, och
 sparar alltihop samtidigt; de andra matchernas texter skrivs som förut. De väljs om vid varje tid i `tider` (måndag och

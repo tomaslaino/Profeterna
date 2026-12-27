@@ -1696,6 +1696,7 @@ window.RumHasse = (() => {
     if (H.on || H.oppnar || H.svanger) return;
     H.oppnar = true;
     H.utSen = false;
+    skrallfilen();
     if (window.RumBak) RumBak.fram('hasse', bak);
     vakna();
     clearTimeout(H.ner);
@@ -2769,7 +2770,8 @@ window.RumHasse = (() => {
         H.prat = ledigt();
       }
     };
-    if (igang) Promise.resolve(vanta).then(() => hansRader(lista, fragat)).then(fram);
+    // (raden till skrällarna finns efter första avsparken bara när han har pekat ut några)
+    if (igang) Promise.resolve(vanta).then(() => Promise.all([hansRader(lista, fragat), skrallarna(lista)])).then(([tips]) => fram(tips));
     else if (vanta) vanta.then(() => fram(fragat));
     klick();
   }
@@ -2815,6 +2817,8 @@ window.RumHasse = (() => {
     l.insertAdjacentHTML('beforebegin', spalter(lista, tips, facit));
     l.textContent = '';
     let forsta = null;
+    const vag = skrallraden(lista, facit);
+    if (vag) l.append(vag);
     lista.forEach((m) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -3589,6 +3593,135 @@ window.RumHasse = (() => {
     const slut = s.querySelector('.rh-slut');
     slut.querySelector('.rh-tillbaka').addEventListener('click', () => fraga());
     klick();
+  }
+
+  // ---------- skrällarna ----------
+  //
+  // Hans tre bästa skrällchanser på kupongen, utvalda och motiverade i förväg (data/skrallar.json, README, Hasses
+  // tre skrällar). Vägen dit är den första raden i listan, och han tar en i taget: den bästa först, med laget i guld
+  // som domen. Alla tre ligger på samma plats (rh-bunt), så att inget flyttar sig när man bläddrar. När matcherna
+  // har börjat säger raden över laget om skrällen sitter; döljer du resultat står det som före avspark.
+  const SKRALL_MS = 5 * 60000;
+  let skrallAt = 0;
+  let skrallReq = null;
+  function skrallfilen() {
+    if (skrallReq && Date.now() - skrallAt < SKRALL_MS) return skrallReq;
+    skrallAt = Date.now();
+    skrallReq = typeof getJSON === 'function' ? getJSON('data/skrallar.json').catch(() => null) : Promise.resolve(null);
+    return skrallReq;
+  }
+  // Gängets omgång på kupongen: dess id, eller tomt när kupongen är en annan (då finns inga skrällar).
+  function omgangen() {
+    const p = window.Samtal && Samtal.pult ? Samtal.pult.state() : null;
+    const r = p ? p.s : typeof TP !== 'undefined' ? TP.round : null;
+    return r && r.matcher && r.matcher.length && r.id ? String(r.id) : '';
+  }
+  // → [{ …ur filen, m: matchen i listan }], tom när han inte ser någon, eller null när de inte är valda än. Bara de
+  // som han också tippar: medan hans texter skrivs om kan de vara äldre än valet.
+  async function skrallarna(lista) {
+    const f = await skrallfilen();
+    const id = omgangen();
+    let ut = null;
+    if (id && f && f.omgang === id && Array.isArray(f.skrallar)) {
+      const alla = await Promise.all(f.skrallar.map(async (x) => {
+        const m = lista.find((y) => y.id === String(x.id));
+        const a = m ? await analysen(m.id) : null;
+        const t = a && a.tip ? hansTecken(a) : [];
+        return t.includes(x.tecken) && !t.includes(x.favorit) ? { ...x, m } : null;
+      }));
+      ut = alla.filter(Boolean);
+      if (alla.length && !ut.length) ut = null;
+    }
+    H.skrallar = { id, ut };
+    return ut;
+  }
+  // Hur det går för skrällen: { slut, sitter, res }, eller null före avspark och när resultatet är dolt.
+  function skrallfacit(x, f = slutade(x.m) || star(x.m)) {
+    if (!f) return null;
+    const utfall = f.star ? (f.h > f.b ? 0 : f.h === f.b ? 1 : 2) : f.utfall;
+    return { slut: !f.star, sitter: utfall === x.tecken, res: `${f.h}–${f.b}` };
+  }
+  // Raden i listan. Före avspark finns den alltid, så att den inte dyker upp sedan: är de inte valda säger han det.
+  function skrallraden(lista, facit) {
+    const id = omgangen();
+    if (!id) return null;
+    const ut = H.skrallar && H.skrallar.id === id ? H.skrallar.ut : null;
+    if (!(ut && ut.length) && lista.some((m) => Date.parse(m.avspark) <= Date.now())) return null;
+    const f = (ut || []).map((x) => skrallfacit(x, facit.get(x.m.id) || null));
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rh-skvag';
+    b.textContent = !f.some(Boolean) ? 'Var sitter skrällarna?' : f.every((x) => x && x.slut) ? 'Satt skrällarna?' : 'Sitter skrällarna?';
+    b.addEventListener('click', (e) => {
+      H.listaTopp = $('.rh-lista').scrollTop;
+      skrallen(lista, e);
+    });
+    return b;
+  }
+  async function skrallen(lista, klick) {
+    const fran = H.fraga;
+    vakna();
+    const sk = await skrallarna(lista);
+    if (H.fraga !== fran) return;
+    if (!sk || !sk.length) {
+      rad(lott(sk ? REP().skrallar.inga : REP().skrallar.ejKlara));
+      if (H.prat) H.prat.nasta = performance.now() + H.prat.gang;
+      return;
+    }
+    const s = $('.rh-samtal');
+    H.fraga = {};
+    H.fas = 'klar';
+    H.prat = null;
+    H.sagt = null;
+    H.talMal = 0;
+    const n = sk.length;
+    const tal = REP().tal;
+    const pct = (x) => `${Math.round(x * 100)}\u00a0%`;
+    // (raden över laget: vilken i ordningen, av hur många om de inte är tre, och hur det går)
+    const vilken = (x, i, f) => (n === 1 ? (f ? 'Skrällen' : 'Den enda skrällen') : `Skräll nummer ${tal[i + 1]}${n < 3 && !f ? ` av ${tal[n]}` : ''}`) +
+      (!f ? '' : f.slut ? (f.sitter ? ' satt' : ' satt inte') : f.sitter ? ' sitter just nu' : ' sitter inte just nu');
+    const om = (x, f) => [`${x.tecken === 0 ? 'hemma' : 'borta'} mot ${lagKort(x.mot)}`, `odds\u00a0${x.odds.toFixed(2).replace('.', ',')}`,
+      f ? `${f.slut ? 'slutade' : 'står'}\u00a0${f.res}` : x.folket != null ? `folket\u00a0${pct(x.folket)}` : ''].filter(Boolean).join(' · ');
+    const facit = sk.map((x) => skrallfacit(x));
+    const bunt = (del) => sk.map((x, i) => `<div${facit[i] && facit[i].slut && !facit[i].sitter ? ' class="fel"' : ''}>${del(x, i, facit[i])}</div>`).join('');
+    s.innerHTML = `<div class="rh-match rh-bunt">${bunt((x, i, f) => esc(vilken(x, i, f)))}</div>` +
+      `<div class="rh-dom rh-bunt vantar">${bunt((x) => esc(lagKort(x.lag)))}</div>` +
+      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p><p>${esc(x.skal)}</p>`)}</div>` +
+      `<div class="rh-slut">${n > 1 ? '<button type="button" class="rh-knapp huvud rh-nasta"></button>' : ''}<button type="button" class="rh-knapp${n > 1 ? '' : ' huvud'} rh-alla">Alla matcher</button></div>`;
+    const dom = s.querySelector('.rh-dom');
+    // (ett långt lagnamn krymper, som i listan)
+    for (const x of dom.children) if (x.scrollWidth > x.clientWidth) x.style.fontSize = `${(x.clientWidth / x.scrollWidth - 0.01).toFixed(3)}em`;
+    const nasta = s.querySelector('.rh-nasta');
+    let i = 0;
+    const visa = () => {
+      for (const b of s.querySelectorAll('.rh-bunt')) [...b.children].forEach((x, j) => x.classList.toggle('nu', j === i));
+      s.querySelector('.rh-text').scrollTop = 0;
+      if (nasta) nasta.textContent = i < n - 1 ? 'Nästa skräll' : 'Från början';
+    };
+    visa();
+    tillKragen();
+    // Den första slår han i disken, som domen. Sedan står laget där direkt, och han pratar med händerna.
+    const fram = () => dom.classList.remove('vantar');
+    const slag = ettAv('dom', 'slag');
+    spela(slag, { vid: [(GEST[slag] ? GEST[slag].dom : 5) - 0.02, fram] });
+    setTimeout(fram, 3000);
+    const sist = H.ko.length ? H.ko[H.ko.length - 1] : H.klipp;
+    if (Math.abs((sist ? sist.vila : H.T) - GEST.hem.vila) > 0.01) spela('hem');
+    if (nasta) nasta.addEventListener('click', () => {
+      i = (i + 1) % n;
+      fram();
+      visa();
+      gest(talGest(sk[i].skal));
+    });
+    s.querySelector('.rh-alla').addEventListener('click', (e) => {
+      fraga();
+      const l = $('.rh-lista');
+      if (!l) return;
+      l.scrollTop = H.listaTopp || 0;
+      const b = l.querySelector('.rh-skvag');
+      if (b && !e.detail) b.focus({ preventScroll: true });
+    });
+    if (!klick.detail) s.querySelector('.huvud').focus({ preventScroll: true });
   }
 
   // Du pekar ut en match och han frågar tillbaka. Först när du ber om det kommer analysen

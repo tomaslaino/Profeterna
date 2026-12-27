@@ -1265,6 +1265,29 @@
     },
   },
 
+  // Raden Var sitter skrällarna? i matchlistan (skrallen i rum-hasse.js), när det inte finns några att visa:
+  // de är inte valda än, eller så såg han ingen. Ovanför listan finns plats för två rader, högst 56 tecken.
+  skrallar: {
+    ejKlara: [
+      'Jag har inte läst klart än. Fråga mig igen lite senare.',
+      'Skrällar tar tid att hitta. Kom tillbaka om en stund.',
+      'Jag har mina misstankar, men jag säger inget än.',
+      'Först läser jag på. Sedan skräller det.',
+      'Jag har en känsla, men jag vill ha skäl också.',
+      'Jag letar fortfarande. De gömmer sig bra den här gången.',
+      'Kaffet är inte urdrucket än. Skrällarna får vänta.',
+      'Skrällar gissar man inte fram. Jag läser på först.',
+    ],
+    inga: [
+      'Den här gången ser inte ens jag någon skräll.',
+      'Folket har rätt den här gången. Det var inte i går.',
+      'Det finns ingen skräll på kupongen. Jag har letat.',
+      'Favoriterna ser friska ut. Jag har tittat på allihop.',
+      'Här finns ingen skräll, och jag hittar inte på någon.',
+      'Den här kupongen är för snäll. Jag hittar ingen skräll.',
+    ],
+  },
+
   // Radion på fönsterbänken hörs också hos honom (omRadion i rum-hasse.js): en gång per station säger han
   // något om den, i stället för en rad medan han väntar, och nickar med när det är musik. brus är när radion
   // står mellan stationerna. Varje rad sägs ensam, efter det han sa förut, så den ska säga vad den handlar om.

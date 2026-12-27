@@ -123,6 +123,8 @@
 .rh-vem.k1 .rh-namn { font: 400 16px/1 "Mr Dafoe", Caveat, cursive; }
 .rh-vem.k2 .rh-namn { font: 400 20px/1 "Reenie Beanie", Caveat, cursive; }
 .rh-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Raden till hans skrällar, först i listan (skrallraden i rum-hasse.js), lika hög som matcherna */
+.rh-lista .rh-skvag { grid-template-columns: 1fr; justify-items: center; color: #ffd86b; font: 700 0.86em/1.65 Fraunces, Georgia, serif; letter-spacing: 0.17em; text-indent: 0.17em; text-transform: uppercase; }
 @media (hover: hover) { .rh-lista button:hover:not(:disabled) { color: #ffd86b; border-bottom-color: #ffd86b; } }
 /* Gänget efter omgången (gangLista i rum-hasse.js): var och ens porträtt i sin färg och namnet i sin handstil,
    som på kupongen, sida vid sida i gängets ordning och utan siffror. Ordet han
@@ -198,6 +200,19 @@
 .rh-domen p:first-child { font-weight: 600; }
 .rh-domen p:not(:first-child):not(:last-child) { padding-left: 0.85em; border-left: 2px solid rgba(255, 216, 107, 0.5); }
 .rh-domen p:last-child:not(:first-child) { font-style: italic; }
+/* Skrällarna, en i taget (skrallen i rum-hasse.js): alla ligger på samma plats och bara en syns, så att platsen räcker
+   till den längsta och knapparna står stilla när man bläddrar. Laget står som domen; satt det inte är det struket,
+   som tecknen i listan. */
+.rh-bunt { display: grid; align-content: start; }
+.rh-bunt > div { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+.rh-bunt:not(.vantar) > .nu { visibility: visible; }
+.rh-dom.rh-bunt { align-items: end; font-size: clamp(46px, 5.4vw, 82px); white-space: nowrap; }
+.rh-dom.rh-bunt > .fel { opacity: 0.6; text-decoration: line-through; text-decoration-thickness: 0.07em; }
+.rh-skal p:first-child { margin-bottom: 0.45em; font-size: 0.9em; opacity: 0.74; }
+.rh-skal p:last-child { margin-bottom: 0; text-wrap: pretty; }
+.rum-hasse-vy:not(.hog) .rh-skal { flex: 0 1 auto; }
+.rum-hasse-vy:not(.hog) .rh-skal + .rh-slut { padding-top: 1.3em; }
+.rh-nasta { min-width: calc(12ch + 2.6em); }
 .rh-rep { color: rgba(246, 239, 220, 0.66); }
 .rh-rep.nu, .rh-klar .rh-rep { color: #f6efdc; }
 .rh-orsak { opacity: 0.72; }
@@ -262,6 +277,7 @@
 .rum-hasse-vy.hog .rh-sagt { font-size: 1.4em; margin-bottom: 0.2em; }
 .rum-hasse-vy.hog .rh-dom { font-size: 46px; }
 .rum-hasse-vy.hog .rh-dom.lang { font-size: 34px; }
+.rum-hasse-vy.hog .rh-dom.rh-bunt { font-size: 44px; }
 .rum-hasse-vy.hog .rh-match { font-size: 0.86em; }
 .rum-hasse-vy.hog .rh-vem { --a: 24px; }
 .rum-hasse-vy.hog .rh-slut { padding-top: 0.3em; }
