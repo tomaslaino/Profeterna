@@ -1,13 +1,13 @@
 {
- "uppdaterad": "2026-12-27T14:49:45.792Z",
+ "uppdaterad": "2026-12-27T15:22:02.945Z",
  "omgangar": [
   {
    "id": "2026-12-26-st4985",
    "namn": "Brighton lever gott på spelet",
    "datum": "2026-12-26",
-   "skriven": "2026-12-27T14:49:45.792Z",
+   "skriven": "2026-12-27T15:22:02.933Z",
    "model": "claude-opus-5-5",
-   "version": "2026-12-27.1",
+   "version": "2026-12-27.2",
    "tecken": {
     "ok": 9,
     "n": 13,
@@ -17,6 +17,7 @@
     "bast": 10.1,
     "hade": 9
    },
+   "slutsats": "Omgången gick ungefär som den brukar. Bättre lagda garderingar hade gett lika många rätt: vi hade tagit Cardiff, Lincoln och Stoke men tappat Hull, Everton och West Ham i stället.",
    "missar": [
     {
      "id": "401879196",
@@ -37,9 +38,9 @@
       22,
       58
      ],
-     "dom": "jamnt",
-     "forklaring": "Brentford hade mer av bollen men fick bara ett skott på mål, och Ipswich höll nollan för första gången på 36 matcher i högsta serien [1]. Närmast kom Issa Diop, vars nick tog i ribban i slutet.",
-     "annorlunda": "Valet av 2 var rimligt eftersom det var det klart troligaste tecknet. Analysen och Laino hade även X med, men vi kunde inte veta att oavgjort skulle komma.",
+     "dom": "rimligt",
+     "forklaring": "Vi spikade tvåan, och analysen trodde också mest på Brentford. Brentford hade mer av bollen men tvingade bara Ipswichs målvakt Walton till en räddning. Ipswich höll nollan för första gången på 36 ligamatcher och kom närmast ett mål när Issa Diop nickade i ribban i slutet.",
+     "annorlunda": "Analysen och Laino ville halvgardera med krysset, och prognosen trodde mest på 1–1. Vi kan ändå stå för tvåan, för Ipswich hade släppt in mål i varje ligamatch på länge.",
      "kallor": [
       {
        "n": 1,
@@ -70,8 +71,8 @@
       34
      ],
      "dom": "fel",
-     "forklaring": "Millwall gjorde matchens enda mål tidigt i första halvlek genom Mathis Servais i spel, inte på en fast situation. Cardiff hade bollen och tolv hörnor men nickade antingen bredvid eller på Lukas Jensen, som räddade allt som kom på mål.",
-     "annorlunda": "Efter chanserna borde kupongen ha haft 12, eftersom Millwall var troligare än kryss. Garderingen hade kunnat flyttas från krysset till tvåan, och då hade vi tagit matchen.",
+     "forklaring": "Vi halvgarderade med ettan och krysset, och analysen var rädd för Millwalls hörnor. I stället avgjorde Mathis Servais ur spel tidigt i första halvlek. Cardiff hade mest av bollen och tolv hörnor men nickade bredvid från nära håll. Millwalls målvakt Lukas Jensen höll nollan.",
+     "annorlunda": "Enligt chanserna var tvåan troligare än krysset, och analysen påpekade att Cardiff bara hade hållit nollan en gång i ligan. Vi borde ha halvgarderat med ettan och tvåan.",
      "kallor": []
     },
     {
@@ -94,8 +95,8 @@
       42
      ],
      "dom": "fel",
-     "forklaring": "West Bromwich hade bollen nästan hela matchen men fick bara tre skott på mål, eftersom Lincoln blockerade avslut efter avslut. Wickens räddade Morgans skott från nära håll efter paus, och Lincoln själva hotade nästan aldrig.",
-     "annorlunda": "Vi borde ha helgarderat här, eftersom tvåan bara hade 42 procents chans. Garderingarna hade kunnat tas från Hull–Liverpool, men då hade vi missat den matchen.",
+     "forklaring": "Vi spikade tvåan. Analysen hade också West Bromwich som favorit men höll krysset öppet. West Bromwich hade bollen större delen av matchen men fick bara iväg ett fåtal skott på mål. Lincolns målvakt George Wickens räddade ett avslut från nära håll efter paus.",
+     "annorlunda": "Analysen varnade för krysset och påpekade att Lincoln hade spelat oavgjort i flera av sina senaste matcher. Vi borde ha helgarderat i stället för att spika tvåan.",
      "kallor": []
     },
     {
@@ -118,8 +119,8 @@
       31
      ],
      "dom": "fel",
-     "forklaring": "Stoke hade bollen och sköt mer än dubbelt så många skott, men slarvade bort lägena i första halvlek [1]. Wrexham gjorde två mål mot spelets gång före paus, och efter reduceringen räddade Anthony Patterson flera gånger [1].",
-     "annorlunda": "Efter chanserna borde kupongen ha haft helgardering, eftersom alla tre utfallen låg nära varandra. Garderingen hade kunnat tas från West Ham–Norwich, men då hade vi missat den matchen.",
+     "forklaring": "Vi spikade ettan, och analysen trodde också på Stoke men tyckte att laget hade haft tur. Stoke missade flera lägen i första halvlek medan Wrexham gjorde två mål före paus. När Stoke hade reducerat räddade Wrexhams målvakt Anthony Patterson två farliga avslut.",
+     "annorlunda": "Analysen skrev att Stoke hade fått mer än chanserna talade för och att sådan tur brukar ta slut. Ettan var inte säker nog att spika, och vi borde ha helgarderat.",
      "kallor": [
       {
        "n": 1,
@@ -135,9 +136,10 @@
  ],
  "lardomar": [
   {
-   "id": "L1",
-   "nar": "Bortalaget är inte favorit och saknar minst fyra spelare genom skador eller avstängningar.",
-   "da": "Bortalaget vinner oftare än chanserna säger, eftersom analysen och oddsen straffar en lång skadelista hårdare än den förtjänar.",
+   "id": "L4",
+   "nar": "Hemmalaget är favorit, och bortalaget har minst fyra spelare skadade eller avstängda.",
+   "da": "Bortalaget vinner oftare än chanserna säger, eftersom analysen och oddsen räknar skadelistan dubbelt fast truppen oftast täcker upp.",
+   "mening": "Bortalag med lång skadelista vinner oftare än oddsen säger när hemmalaget är favorit.",
    "lage": "prövas",
    "prov": [
     {
@@ -147,14 +149,6 @@
      "tecken": "2",
      "chans": 22,
      "ratt": true
-    },
-    {
-     "omgang": "2026-11-14-st4979",
-     "id": "401880744",
-     "match": "Wigan Athletic – Barnsley",
-     "tecken": "2",
-     "chans": 33,
-     "ratt": false
     },
     {
      "omgang": "2026-11-14-st4979",
@@ -265,26 +259,59 @@
    }
   },
   {
-   "id": "L3",
-   "nar": "Hemmalaget är inte favorit men har förlorat högst två av sina hemmamatcher i ligan den här säsongen.",
-   "da": "Hemmalaget vinner oftare än chanserna säger, eftersom oddsen bygger mer på tabelläget än på hur starkt laget är på hemmaplan.",
+   "id": "L5",
+   "nar": "Favoriten har gjort minst fem mål fler, eller släppt in minst fem färre, än sina förväntade mål säger.",
+   "da": "Favoritens motståndare vinner oftare än chanserna säger, eftersom favoritens tabelläge och odds bygger på resultat som chanserna inte bär upp.",
+   "mening": "Favoriter förlorar oftare än oddsen säger när de har haft tur med målen tidigare under säsongen.",
    "lage": "prövas",
    "prov": [
     {
      "omgang": "2026-11-07-st4978",
-     "id": "401880169",
-     "match": "Cardiff City – Burnley",
-     "tecken": "1",
-     "chans": 34,
+     "id": "401931121",
+     "match": "Oxford United – Stevenage",
+     "tecken": "2",
+     "chans": 22,
      "ratt": true
     },
     {
      "omgang": "2026-12-05-st4982",
-     "id": "401880120",
-     "match": "Charlton Athletic – Birmingham City",
+     "id": "401880117",
+     "match": "Portsmouth – West Bromwich Albion",
+     "tecken": "1",
+     "chans": 32,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401880115",
+     "match": "Stoke City – Queens Park Rangers",
+     "tecken": "2",
+     "chans": 29,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401880748",
+     "match": "Peterborough United – Oxford United",
      "tecken": "1",
      "chans": 28,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880056",
+     "match": "Leyton Orient – Notts County",
+     "tecken": "2",
+     "chans": 29,
      "ratt": true
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880051",
+     "match": "Wigan Athletic – Peterborough United",
+     "tecken": "2",
+     "chans": 27,
+     "ratt": false
     }
    ],
    "sedd": [
@@ -301,7 +328,8 @@
    "fodd": {
     "omgang": "2026-12-26-st4985",
     "matcher": [
-     "401880073"
+     "401880073",
+     "401879680"
     ]
    }
   }

@@ -190,7 +190,7 @@ Svara bara med JSON:
 
 när: hur man känner igen matchen före avspark, som en hel mening, högst 25 ord: "Favoriten har bytt tränare den senaste månaden." Det ska gå att avgöra med ja eller nej ur det en analys brukar ha: chanserna, tabellen, xG, formen, skadorna, avstängningarna, tränarbyten, vilan och oddsen.
 då: vilket tecken som är troligare än chanserna säger, och varför, som en hel mening, högst 25 ord. Ett enda tecken: hemmalaget vinner, det blir oavgjort eller bortalaget vinner. Det ska framgå av när vilket det blir.
-mening: hela lärdomen i en enda mening, högst 20 ord, så som man säger den till en kompis som inte har läst resten: "Favoriter som nyss har bytt tränare spelar oavgjort oftare än oddsen säger." Börja med laget det handlar om och säg vad som händer det: vinner, förlorar eller spelar oavgjort. Bara när och vilket tecken, inte varför. Hemmafavorit betyder något annat på svenska: skriv att hemmalaget är favorit.
+mening: hela lärdomen i en enda mening, högst 20 ord, så som man säger den till en kompis som inte har läst resten: "Favoriter som nyss har bytt tränare spelar oavgjort oftare än oddsen säger." Börja med laget det handlar om och säg vad som händer det: vinner, förlorar eller spelar oavgjort. Står villkoret i vägen för verbet kommer det sist: "Favoriter förlorar oftare än oddsen säger när de har haft tur med målen tidigare." Bara när och vilket tecken, inte varför. Hemmafavorit betyder något annat på svenska: skriv att hemmalaget är favorit.
 matcher: numren på matcherna i omgången som lärdomen kommer ur.
 
 Regler:
