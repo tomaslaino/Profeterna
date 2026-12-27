@@ -8633,6 +8633,20 @@ redan fanns för lappen på papperet), så ingen ny tjänst behövdes. Ett tryck
 framme klubbar den, och när en omtvistad match har klubbats tas nästa fram hos alla efter en
 stund (`vidare`), av den som klubbade.
 
+**Läsa på om matchen** (2026-12-27, användarens önskemål: "att - när vi går igenom match för match - … vi har
+möjlighet att läsa på matcherna i datorn och i tidningen 'Helgarderat' på ett smidigt sätt"). På bladet, en match i
+taget, ligger tidningens uppslag om matchen till vänster om kupongen och datorn med matchakten till höger. Bara en sak i
+taget är framme, och av de andra syns kanten längst ut i fönstret, mörk ("Det blir alldeles för mycket information på
+skärmen att ha allting sida vid sida - det blir svårt att koncentrera sig"). I telefonen sveper man åt sidan. På datorn
+drar ett klick på kanten, ←/→ eller två fingrar på styrplattan fram den, och kupongen glider åt andra hållet; ↑/↓
+rullar det man läser. Skyltarna och orden under står kvar, så att det går att klubba medan man läser. *Lägg tillbaka*,
+Esc, bakåt och ett klick utanför går först till kupongen. Båda visar alltid matchen ni pratar om, också när någon annan
+tar fram nästa; vad man har framme är ens eget. Finns matchen inte i numret syns ingen tidning. På hela kupongen och på
+den renskrivna är de borta. Terminalen är den på disken, utlånad utan menyrad och sökrad (`lana` i
+[public/rum-register.js](public/rum-register.js)), uppslaget kommer ur `RumTidning.uppslag`, och resten är `sidor` i
+rum.js. Valt bland fyra skisser (grenen `skiss/kupong-lasa-pa`): A *Sida vid sida*, B *Sakerna i affären*, C *Under
+kupongen* och D *Klippen*.
+
 **Pennan visar vägen** (2026-11-07). Numren på de omtvistade matcherna är inringade med
 kulspetspennan: de som går att fylla i där vi inte har något tecken gemensamt (*Inget gemensamt*
 på papperet), där förslaget lämnar matchen tom eller där förslaget lämnar ett
@@ -12389,6 +12403,7 @@ varje bildruta, och saken under musen tändes medan den krympte. Med `prefers-re
 
 Bakåtgesten i telefonen och bakåtknappen i datorn lägger bort det översta som ligger framme och stannar
 i rummet ([public/rum-bak.js](public/rum-bak.js)). Lagren, från det översta: spelarkortet, matchbladet,
+tidningen eller datorn bredvid gängets kupong,
 Hasses svar om en lapp, en lapp på anslagstavlan eller ett kort i registret, kupongen i handen (också
 hos Hasse), rutan i hela fönstret på videon, och sist tv:n, videon, en närbild, anslagstavlan,
 kortregistret, tidningen, fasaden eller Hasses vy. Med inget framme lämnar bakåt sajten, som vanligt.

@@ -220,3 +220,16 @@
   .reg-mark { animation: none; }
   .reg-term .live { animation: none; }
 }
+
+/* ---------- utlånad: bredvid gängets kupong i handen (lana i rum-register.js, sidor i rum.js) ---------- */
+
+/* Matchens flikar och rader, utan menyraden och sökraden. Raden längst ner är tom tills man har gått vidare från
+   matchen, och tar sin plats hela tiden så att inget flyttar sig. */
+.rum-regn.lan { position: relative; inset: auto; width: 100%; height: 100%; visibility: inherit; pointer-events: auto; }
+.rum-regn.lan .reg-term { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0.9em calc(1.2em + var(--rest, 0px)) 0.7em; border-radius: 9px; cursor: default; }
+.rum-regn.lan.tel .reg-term { padding: 0.7em calc(0.6em + var(--rest, 0px)) 0.5em; border-radius: 5px; }
+.rum-regn.lan :is(.tr.meny, .tr.meny + .tr, .reg-in) { display: none; }
+.rum-regn.lan .reg-rull { touch-action: pan-y; }
+.rum-regn.lan .reg-fot { min-height: 1.12em; }
+.rum-regn.lan.tel .reg-fot { min-height: 1.6em; }
+.rum-regn.lan .reg-fot:empty { visibility: hidden; }

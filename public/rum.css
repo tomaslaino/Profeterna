@@ -1433,3 +1433,36 @@ canvas.rum-svag { opacity: 0.05; }
 .rum.smal .rum-handen.ren .row.ren .pp-tm { font-size: 13.5px; }
 .rum.smal .rum-handen.ren .row.ren .box { font-size: 17px; }
 .rum.smal .rum-handen.ren .row.ren .sagda b { width: 13px; height: 13px; }
+
+/* ---------- sidorna: tidningen och datorn bredvid kupongen i handen (sidor i rum.js) ---------- */
+
+/* En sak i taget är framme. De andra syns som en mörk kant längst ut i fönstret (.rs-fram är mörkret och knappen), och
+   de glider åt sidan när man byter. */
+.rum-sida { position: absolute; z-index: 1; box-sizing: border-box; transition: translate 0.34s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s; pointer-events: auto; }
+.rum-sida[hidden] { display: none; }
+.rum-sida.utom { visibility: hidden; transition: translate 0.34s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s 0.34s; }
+.rs-in { position: absolute; inset: 0; }
+.rs-fram { position: absolute; inset: 0; z-index: 5; margin: 0; padding: 0; border: 0; border-radius: inherit; background: rgba(9, 6, 3, 0.62); cursor: pointer; transition: opacity 0.34s; }
+.rum-sida.framme .rs-fram { opacity: 0; pointer-events: none; }
+.rs-fram:focus-visible { outline: 2px solid #a9c8fb; outline-offset: 3px; }
+@media (hover: hover) { .rum-sida:not(.framme) .rs-fram:hover { opacity: 0.45; } }
+.rum.smal .rs-fram { background: rgba(9, 6, 3, 0.35); }
+.rum-handen { transition: translate 0.34s cubic-bezier(0.3, 0, 0.2, 1), opacity 0.34s; }
+.rum-handen.undan { opacity: 0.42; cursor: pointer; }
+.rum.smal .rum-handen.undan { opacity: 0.68; }
+.rum-handen.undan > * { pointer-events: none; }
+@media (hover: hover) { .rum-handen.undan:hover { opacity: 0.7; } }
+.rum:is(.sid-drag, .sid-still) :is(.rum-sida, .rum-handen, .rs-fram) { transition: none; }
+
+/* tidningen: matchens uppslag, sida efter sida, på ett ark som är lika högt som kupongen och rullar */
+.rum-sida.tid { box-shadow: 0 34px 80px rgba(0, 0, 0, 0.6); }
+.rum-sida.tid .rs-in { overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; background: #f1e8d5; }
+.rum-sida.tid .rs-in::-webkit-scrollbar { display: none; }
+.rum-sida.tid .hg { width: 100%; gap: 0; cursor: default; }
+.rum-sida.tid .hg-ark { box-shadow: none; }
+
+/* datorn: kåpan och bildröret, med terminalen från rum-register.js */
+.rum-sida.dat { padding: 0; border-radius: 16px; background: linear-gradient(165deg, #d9d2c2, #bcb29e 60%, #9f957f); box-shadow: 0 34px 80px rgba(0, 0, 0, 0.6), inset 0 1.5px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(40, 32, 18, 0.35); }
+.rum-sida.dat .rs-in { inset: 20px; padding: 9px; box-sizing: border-box; border-radius: 15px; background: #080807; box-shadow: 0 0 0 5px #8b826f, 0 0 0 6px rgba(50, 42, 28, 0.6), inset 0 4px 14px #000; }
+.rum.smal .rum-sida.dat { border-radius: 11px; }
+.rum.smal .rum-sida.dat .rs-in { inset: 7px; padding: 3px; border-radius: 8px; box-shadow: 0 0 0 1.5px #8b826f, inset 0 2px 8px #000; }

@@ -5864,7 +5864,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const sida = R.lag ? 190 : 0;
     let top = R.lag ? 14 : R.smal ? 58 : 84;
     const foot = R.lag ? 14 : R.smal ? 96 : 78;
-    const bredd = R.lag ? innerWidth - sida - 48 : innerWidth * (R.smal ? 0.94 : 0.8);
+    // (tidningens och datorns kanter sticker in från sidorna: B är det som är kvar mellan dem, sidor)
+    const kika = sidKant() + sidLuft();
+    const B = innerWidth - 2 * kika;
+    const bredd = Math.min(R.lag ? innerWidth - sida - 48 : innerWidth * (R.smal ? 0.94 : 0.8), B - sida);
     const zoom = () => Math.min(2.2, (innerHeight - top - foot) / (h * k), bredd / (w * k));
     // Skyltarna (skyltar) står ovanför kupongen där det finns höjd över – i telefonen på höjden alltid, och
     // då så höga som det blir över när kupongen är så bred som den kan bli, minst SKYLT.min (då är kupongen
@@ -5884,10 +5887,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     let cx = (innerWidth - sida) / 2;
     let skyltX = 0;
     if (bredvid) {
-      z = Math.min(z, (innerWidth - bredvid - 3 * SKYLT.luft - 12) / (w * k));
-      const kant = (innerWidth - w * z * k) / 2;
+      z = Math.min(z, (B - bredvid - 3 * SKYLT.luft - 12) / (w * k));
+      const kant = (B - w * z * k) / 2;
       // (i kanten: mitt i den; annars börjar de två tillsammans lika långt från fönstrets kanter)
-      if (kant < bredvid + 2 * SKYLT.luft) cx = (innerWidth - bredvid - 2 * SKYLT.luft) / 2;
+      if (kant < bredvid + 2 * SKYLT.luft) cx = kika + (B - bredvid - 2 * SKYLT.luft) / 2;
       skyltX = kant < bredvid + 2 * SKYLT.luft ? cx + (w / 2) * z * k + 2 * SKYLT.luft : cx + (w / 2) * z * k + (kant - bredvid) / 2;
     }
     const cy = top + (innerHeight - top - foot) / 2;
@@ -5947,6 +5950,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // Orden under kupongen, i fönstrets mått.
   function placeRow(h) {
     stallSkyltar(R.kup, h);
+    stallSidor(R.kup, h);
     const s = R.kup.rad.style;
     if (R.lag) {
       s.left = `${r1(h.box.left + h.box.width + 28)}px`;
@@ -5955,8 +5959,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       s.height = `${r1(h.box.height)}px`;
       return;
     }
-    s.left = `${r1(h.box.left)}px`;
-    s.width = `${r1(h.box.width)}px`;
+    // (i telefonen är kupongen smalare på bladet, sidor: orden har samma plats som under hela kupongen)
+    const kant = R.smal ? Math.min(h.box.left, innerWidth * 0.03) : h.box.left;
+    s.left = `${r1(kant)}px`;
+    s.width = `${r1(h.box.width + 2 * (h.box.left - kant))}px`;
     s.top = `${r1(h.box.top + h.box.height + 20)}px`;
     s.height = '';
     // på höjden i telefonen står meddelandet ovanför kupongen (rum.css)
@@ -6188,6 +6194,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       inHand(el, h);
       Object.assign(k.pen.style, penAt(PEN_VILA));
       k.at = PEN_VILA;
+      sidorFram(k);
     } else if (from) {
       // lyfts ur högen och vänds på vägen upp; pennan ligger redan bredvid
       const [a, b] = flipFrames(k.slot, h);
@@ -6213,6 +6220,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.fade = k.dim.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease', fill: 'both' });
       k.show = k.rad.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 780, easing: 'ease-out', fill: 'both' });
       if (k.skyltar) k.skyltar.show = k.skyltar.el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 700, easing: 'ease-out', fill: 'both' });
+      // (tidningens och datorns kanter kommer in när kupongen är framme)
+      if (k.sidor) k.sidor.t = setTimeout(() => sidorFram(k), 900);
       // pennan följer med upp och rullar sedan undan till sidan
       penGo([{ ...PEN_PULT, l: 0.15, t: 420, e: 'ease-in' }, { ...PEN_VILA, l: 0.5, t: 380, e: 'cubic-bezier(0.3, 0, 0.3, 1)' }, { ...PEN_VILA, t: 160, e: 'ease-in' }]);
       if (slag === 'gang' && !v.ren) uppgorelse(k, forsta);
@@ -6220,6 +6229,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     el.focus({ preventScroll: true });
     el.addEventListener('click', (e) => {
       if (k.closing) return;
+      // (kupongens kant medan man läser: den tas fram igen)
+      if (lasa(k, 0)) return;
       // matchbladet sköter sig självt (rum-matchblad.js), och lagen i en rad lägger det på kupongen
       // (klickets väg, inte var målet sitter nu: Visa ändå ritar om sidan under klicket)
       if (e.composedPath().some((n) => n instanceof Element && n.matches('.rum-blad'))) return;
@@ -6296,7 +6307,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (!b || b.disabled || k.closing) return;
       // det man gör med kupongen syns på kupongen: matchbladet tas bort först
       if (b.dataset.tillbaka == null) lagenUt(true);
-      if (b.dataset.tillbaka != null) closeCoupon();
+      // (medan man läser lägger Lägg tillbaka undan tidningen eller datorn, och nästa gång kupongen)
+      if (b.dataset.tillbaka != null) lasa(k, 0) || closeCoupon();
       else if (b.dataset.lamna != null) handIn();
       else if (b.dataset.spara != null) save();
       else if (b.dataset.angra != null) undo();
@@ -6383,6 +6395,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.later = true;
       return;
     }
+    sidorUt(k, now);
     lagerUt('kupong');
     // en kommentar i efterhand som du skriver sparas när fältet lämnas
     const f = k.el.querySelector('input.pen-in:focus');
@@ -6409,6 +6422,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.dim.remove();
       k.rad.remove();
       if (k.skyltar) k.skyltar.el.remove();
+      sidorBort(k);
       if (calm()) setCam(R.mx, R.my);
     };
     // Inlämnad (k.vem): till högen, och på pulten ligger en ny. Din plats i
@@ -6880,6 +6894,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }
     const mjukt = !calm() && !(k.anim && k.anim.playState === 'running');
     const fore = mjukt ? { m: getComputedStyle(k.el).transform, s: k.skyltar.el.getBoundingClientRect() } : null;
+    lasa(k, 0);
     k.en = en;
     k.el.classList.toggle('en', en);
     gangState(k.msg.textContent);
@@ -6967,6 +6982,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }).join('');
     R.el.append(el);
     k.skyltar = { el, text: {} };
+    if (!k.sidor) sidor(k);
     // (bilden tas när kupongen har lämnat pulten: då har kameran hunnit ställa sig rakt framför)
     if (calm()) skyltBild(k);
     else k.skyltar.t = setTimeout(() => skyltBild(k), 420);
@@ -7078,6 +7094,244 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }
     s.nr = nr;
     bladLage(k);
+    sidMatch(k, id);
+  }
+
+  // ---------- sidorna: läsa om matchen ni pratar om ----------
+  //
+  // På bladet (en match i taget) ligger Helgarderats uppslag om matchen till vänster om kupongen och datorn med
+  // matchakten till höger, men bara en sak i taget är framme: av de andra syns kanten längst ut i fönstret, mörk, så
+  // att det finns ett enda ställe att titta på (2026-12-27, "Det blir alldeles för mycket information på skärmen att
+  // ha allting sida vid sida"). Ett tryck på kanten, ett svep åt sidan eller ←/→ drar fram den, och kupongen glider åt
+  // andra hållet. Skyltarna och orden under kupongen står kvar, så att det går att klubba medan man läser. Lägg
+  // tillbaka, Esc, bakåt och ett klick utanför går först till kupongen.
+  // Båda följer matchen ni pratar om, också när någon annan tar fram nästa (markera). Vad man har framme är ens eget.
+  // Datorn är den på disken: terminalen lånas ut (lana i rum-register.js) så länge kupongen är i handen.
+  //   kant: så mycket som syns av dem längst ut, luft: mellan dem och kupongen, vid: -1 tidningen, 0 kupongen, 1 datorn
+  const SIDA = { bred: { kant: 56, luft: 14 }, smal: { kant: 20, luft: 10 }, tid: 340 };
+  const sidMatt = () => (R.smal || R.lag ? SIDA.smal : SIDA.bred);
+  // (på datorn har hela kupongen samma plats som bladet, så att inget flyttar sig emellan; i telefonen får den hela bredden)
+  const harSidor = () => Boolean(R.kup && R.kup.sidor && (R.kup.en || !(R.smal || R.lag)));
+  const sidKant = () => (harSidor() ? sidMatt().kant : 0);
+  const sidLuft = () => (harSidor() ? sidMatt().luft : 0);
+
+  function sidor(k) {
+    const ny = (namn, etikett, inre) => {
+      const el = document.createElement('section');
+      el.className = `rum-sida ${namn} utom`;
+      el.setAttribute('aria-label', etikett);
+      el.innerHTML = `${inre}<button type="button" class="rs-fram" aria-label="${etikett}"></button>`;
+      // (en länk i tidningen: källorna i en ny flik som annars, namnet leder ingenstans här)
+      el.addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (a && (a.getAttribute('href') || '').startsWith('#')) e.preventDefault();
+        if (e.target.closest('.rs-fram')) lasa(k, namn === 'tid' ? -1 : 1);
+      });
+      R.el.append(el);
+      return el;
+    };
+    k.sidor = { vid: 0, id: null, inne: false,
+      tid: ny('tid', 'Helgarderat', '<div class="rs-in"><div class="hg"></div></div>'),
+      dat: ny('dat', 'Datorn', '<div class="rs-in"><div class="rum-regn lan"></div></div>') };
+    k.sidor.tid.hidden = k.sidor.dat.hidden = true;
+    k.sidor.hjul = sidHjul(k);
+    // (numret kan komma efter kupongen)
+    hamtaTidning().then(() => {
+      if (R.kup !== k || k.closing || !k.sidor) return;
+      k.sidor.id = null;
+      markera(k, true);
+    });
+  }
+  // Matchen byts: tidningen och datorn slår upp den. Den man läser tonar över.
+  function sidMatch(k, id) {
+    const s = k.sidor;
+    if (!s || !id || s.id === id) return;
+    s.id = id;
+    const html = hgNumret && window.RumTidning && RumTidning.uppslag ? RumTidning.uppslag(hgNumret, id) : '';
+    const hg = s.tid.querySelector('.hg');
+    hg.innerHTML = html;
+    s.tid.hidden = !html;
+    s.tid.firstElementChild.scrollTop = 0;
+    s.dat.hidden = !(R.reg && R.reg.lana);
+    if (!s.dat.hidden) R.reg.lana(s.dat.querySelector('.rum-regn'), id);
+    if (s.vid < 0 && !html) lasa(k, 0);
+    stallSidor(k);
+    const framme = s.vid < 0 ? s.tid : s.vid > 0 ? s.dat : null;
+    if (framme && !calm()) framme.firstElementChild.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+  }
+  // Storleken: som kupongen. I telefonen går den man läser ända ut till skärmkanten på sin sida, så att texten blir
+  // så stor som möjligt.
+  function stallSidor(k, h = held()) {
+    const s = k && k.sidor;
+    if (!s) return;
+    // (på hela kupongen är de utanför fönstret, och behåller storleken på vägen ut)
+    if (!k.en) {
+      sidLage(k);
+      return;
+    }
+    const { left, top, width, height } = h.box;
+    const ut = R.smal ? 8 : 0;
+    const vanster = ut ? Math.min(left, ut) : left;
+    const hoger = ut ? Math.max(left + width, innerWidth - ut) : left + width;
+    const ruta = (el, x, b) => Object.assign(el.style, { left: `${r1(x)}px`, top: `${r1(top)}px`, width: `${r1(b)}px`, height: `${r1(height)}px` });
+    ruta(s.tid, vanster, left + width - vanster);
+    ruta(s.dat, left, hoger - left);
+    // hur långt det är ut till kanten, åt vänster och åt höger
+    const kant = sidMatt().kant;
+    s.steg = [left + width - kant, innerWidth - kant - left];
+    const matt = `${r1(width)}×${r1(height)}×${R.smal}`;
+    if (s.matt !== matt || !s.passad) {
+      s.matt = matt;
+      s.passad = Boolean(s.id);
+      s.dat.querySelector('.rum-regn').classList.toggle('tel', Boolean(R.smal));
+      if (window.RumTidning) RumTidning.passa(s.tid.querySelector('.hg'), left + width - vanster, height);
+      if (R.reg && R.reg.passaLan) R.reg.passaLan();
+    }
+    // (första gången, också från hela kupongen: in från kanten, inte över kupongen)
+    if (!s.stalld) {
+      const { inne } = s;
+      Object.assign(s, { stalld: true, inne: false });
+      R.el.classList.add('sid-drag');
+      sidLage(k);
+      void s.tid.offsetWidth;
+      R.el.classList.remove('sid-drag');
+      s.inne = inne;
+    }
+    sidLage(k);
+  }
+  // Var de tre står: den som är framme (vid) i mitten och grannen i kanten. drag: fingrets väg i ett svep.
+  function sidLage(k, drag = 0) {
+    const s = k.sidor;
+    if (!s.steg) return;
+    const [v, hg] = s.steg;
+    const inne = s.inne && k.en && !k.closing;
+    const x = (p) => ({ '-2': -v - hg, '-1': -v, 0: 0, 1: hg, 2: v + hg })[p];
+    R.el.classList.toggle('sid-still', calm());
+    const ut = sidMatt().kant + 30;
+    const satt = (el, p, px) => {
+      el.style.translate = `${r1(px + drag)}px 0px`;
+      el.classList.toggle('framme', inne && p === 0);
+      el.classList.toggle('utom', !inne || Math.abs(p) > 1);
+      el.firstElementChild.inert = !(inne && p === 0);
+    };
+    satt(s.tid, -1 - s.vid, inne ? x(-1 - s.vid) : -v - ut);
+    satt(s.dat, 1 - s.vid, inne ? x(1 - s.vid) : hg + ut);
+    // (kupongen ligger i scenens mått)
+    const kx = inne ? x(-s.vid) + drag : 0;
+    k.el.style.translate = kx ? `${r1(kx / (R.k || 1))}px 0px` : '0px 0px';
+    k.el.classList.toggle('undan', inne && s.vid !== 0);
+  }
+  function sidorFram(k) {
+    if (!k.sidor || R.kup !== k || k.closing || k.sidor.inne) return;
+    // (från sin plats utanför fönstret)
+    void k.sidor.tid.offsetWidth;
+    k.sidor.inne = true;
+    sidLage(k);
+  }
+  // Tidningen (-1), kupongen (0) eller datorn (1) tas fram. → om något hände.
+  function lasa(k, vid) {
+    const s = k && k.sidor;
+    if (!s || !s.inne || k.closing || vid === s.vid || Math.abs(vid) > 1) return false;
+    if ((vid && !k.en) || (vid < 0 && s.tid.hidden) || (vid > 0 && s.dat.hidden)) return false;
+    lagenUt(true);
+    s.vid = vid;
+    if (vid) lager('sida', () => lasa(k, 0));
+    else lagerUt('sida');
+    sidLage(k);
+    if (!vid) k.el.focus({ preventScroll: true });
+    return true;
+  }
+  // Kupongen läggs tillbaka: kanterna glider ut, och datorn får tillbaka sin terminal.
+  function sidorUt(k, nu) {
+    const s = k.sidor;
+    if (!s) return;
+    clearTimeout(s.t);
+    if (s.vid) lagerUt('sida');
+    s.vid = 0;
+    s.inne = false;
+    sidLage(k);
+    if (nu) sidorBort(k);
+  }
+  function sidorBort(k) {
+    const s = k.sidor;
+    if (!s) return;
+    k.sidor = null;
+    if (R.reg && R.reg.lana) R.reg.lana(null);
+    R.el.removeEventListener('wheel', s.hjul, true);
+    R.el.classList.remove('sid-drag', 'sid-still');
+    s.tid.remove();
+    s.dat.remove();
+  }
+  const sidFri = () => {
+    const k = R.kup;
+    return k && k.sidor && k.sidor.inne && k.en && !k.closing && !k.lapp ? k : null;
+  };
+  // Två fingrar åt sidan på styrplattan: ett steg per svep.
+  function sidHjul() {
+    const V = { t: 0, s: 0, tagen: false };
+    const f = (e) => {
+      const k = sidFri();
+      if (!k || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
+      e.preventDefault();
+      if (e.timeStamp - V.t > 140) Object.assign(V, { s: 0, tagen: false });
+      V.t = e.timeStamp;
+      if (V.tagen) return;
+      V.s += e.deltaX;
+      if (Math.abs(V.s) < 50) return;
+      V.tagen = true;
+      lasa(k, k.sidor.vid + Math.sign(V.s));
+    };
+    R.el.addEventListener('wheel', f, { passive: false, capture: true });
+    return f;
+  }
+  // Svepet: de tre följer fingret åt sidan och stannar på den man drog fram. Upp och ner rullar som vanligt.
+  function sidSvep(el) {
+    const D = { id: null, drar: false, tyst: 0 };
+    const slut = (e, vidare) => {
+      if (e.pointerId !== D.id) return;
+      D.id = null;
+      if (!D.drar) return;
+      D.drar = false;
+      D.tyst = e.timeStamp;
+      R.el.classList.remove('sid-drag');
+      const k = sidFri();
+      if (!k) return;
+      const dx = e.clientX - D.x;
+      const fart = dx / Math.max(16, e.timeStamp - D.t);
+      const at = vidare && (Math.abs(dx) > 70 || (Math.abs(dx) > 24 && Math.abs(fart) > 0.35)) ? -Math.sign(dx) : 0;
+      if (!at || !lasa(k, k.sidor.vid + at)) sidLage(k);
+    };
+    el.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' || !e.isPrimary || !sidFri() || e.target.closest('.rum-hdr, #rum-hand')) return;
+      Object.assign(D, { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, drar: false });
+    }, true);
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== D.id) return;
+      const k = sidFri();
+      const dx = e.clientX - D.x;
+      const dy = e.clientY - D.y;
+      if (!D.drar) {
+        if (Math.hypot(dx, dy) < 9) return;
+        if (!k || Math.abs(dx) < Math.abs(dy) * 1.2) { D.id = null; return; }
+        D.drar = true;
+        R.el.classList.add('sid-drag');
+      }
+      if (!k) return;
+      // (finns inget mer åt det hållet följer de med bara lite)
+      const s = k.sidor;
+      const till = s.vid - Math.sign(dx);
+      const finns = Math.abs(till) <= 1 && !(till < 0 && s.tid.hidden) && !(till > 0 && s.dat.hidden);
+      sidLage(k, finns ? dx : dx * 0.2);
+    }, true);
+    el.addEventListener('pointerup', (e) => slut(e, true), true);
+    el.addEventListener('pointercancel', (e) => slut(e, false), true);
+    // (ett svep som börjar på en ruta kryssar inte i den)
+    el.addEventListener('click', (e) => {
+      if (!D.tyst || e.timeStamp - D.tyst > 350) return;
+      D.tyst = 0;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
   }
 
   // Kupongen i handen byts på plats mellan den renskrivna och den att fylla i (Ändra), och tillbaka när
@@ -7090,6 +7344,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (!v || v.ren === k.ren) return;
     ordUt(k);
     lagenUt(true);
+    // (renskriven finns ingen match att läsa på om: tidningen och datorn läggs undan)
+    if (v.ren) sidorUt(k, true);
     clearTimeout(k.idle);
     k.ren = v.ren;
     k.en = false;
@@ -7112,6 +7368,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       k.skyltar = null;
     } else if (!k.ren && v.g.open && !k.skyltar) skyltar(k);
     flyttaHand(k);
+    sidorFram(k);
     k.at = PEN_VILA;
     Object.assign(k.pen.style, penAt(PEN_VILA));
     k.el.focus({ preventScroll: true });
@@ -7923,6 +8180,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function wire() {
     const el = R.el;
     swipe(el);
+    sidSvep(el);
     el.addEventListener('mouseover', (e) => {
       const a = !R.kup && sakVid(e.target, '.rum-sak, .rum-tag');
       hot(a ? a.dataset.nav : null);
@@ -7945,11 +8203,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (R.kup) {
         // klickets väg, inte var målet sitter nu: ett matchblad som klicket
         // tog bort (lagenUt, nästa blad) sitter inte längre i kupongen
-        if (e.composedPath().some((n) => n instanceof Element && n.matches('#rum-handen, #rum-hand, #rum-skyltar, .rum-hdr'))) return;
+        if (e.composedPath().some((n) => n instanceof Element && n.matches('#rum-handen, #rum-hand, #rum-skyltar, .rum-sida, .rum-hdr'))) return;
         e.preventDefault();
         // med matchbladet ovanpå tar klicket bort bladet först
         if (R.kup.lapp) lagenUt();
-        else closeCoupon();
+        // (medan man läser: till kupongen först)
+        else if (!lasa(R.kup, 0)) closeCoupon();
         return;
       }
       // kortregistret sköter sina kort själv (rum-register.js)
@@ -8067,7 +8326,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
           R.kup.lapp.flik(pil);
         }
       } else if (R.kup) {
+        // på bladet drar ←/→ fram tidningen, kupongen och datorn, och ↑/↓ rullar den man läser (sidor)
+        const s = R.kup.sidor;
+        if (k === 'escape' && lasa(R.kup, 0)) return;
         if (k === 'k' || k === 'escape') closeCoupon();
+        else if (s && (k === 'arrowleft' || k === 'arrowright')) {
+          e.preventDefault();
+          lasa(R.kup, s.vid + pil);
+        } else if (s && s.vid && pil) {
+          e.preventDefault();
+          (s.vid < 0 ? s.tid.firstElementChild : s.dat.querySelector('.reg-rull')).scrollBy({ top: pil * 90, behavior: calm() ? 'auto' : 'smooth' });
+        }
       } else if (R.reg && R.reg.on()) {
         if (R.reg.key(e.key)) e.preventDefault();
         else if (k === 'r' || k === 'escape') register(false);

@@ -40,6 +40,7 @@
 // RumTidning.hamta() → Promise: upplagan, eller null
 // RumTidning.upplaga(data, prov, sista, familj) → upplagan (det som behövs för att rita tidningen), eller null
 // RumTidning.tidning(upplaga) → html: omslaget, innehållet, matchbladen, familjesidan och sista sidan, i ett element med klassen hg
+// RumTidning.uppslag(upplaga, id) → html: en matchs uppslag, eller '' (bredvid kupongen i handen, rum.js)
 // RumTidning.forsta(upplaga) → omslaget ensamt, utan länkar (pulten). Utan upplaga står bara namnet.
 // RumTidning.overst(upplaga) → raden överst på omslaget (Nr 1 · Vecka 46), som också står på löpsedeln (rum-affischer.js)
 // RumTidning.omslag(upplaga) → omslagets och sista sidans ord som text, för Hasse Backes tidning (rum-hasse-tidning.js)
@@ -636,5 +637,11 @@
     return u ? omslag + kupong(u) + u.sidor.map((s) => matchblad(u, s)).join('') + (u.familj ? familj(u) : '') + (u.sista ? sista(u) : '') : omslag;
   }
 
-  return { hamta, upplaga, tidning, forsta, omslag, passa, nummer, overst, TEXT };
+  // Matchens uppslag ensamt, bredvid gängets kupong i handen (sidor i rum.js). Tomt när numret inte har matchen.
+  function uppslag(u, id) {
+    const s = u && u.sidor.find((x) => String(x.id) === String(id));
+    return s ? matchblad(u, s) : '';
+  }
+
+  return { hamta, upplaga, tidning, uppslag, forsta, omslag, passa, nummer, overst, TEXT };
 });

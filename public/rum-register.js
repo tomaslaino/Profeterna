@@ -112,7 +112,7 @@
 //
 // RumRegister.html() → länken på disken med duken (i planet -600 i rum.js)
 // RumRegister.nara() → närbilden
-// RumRegister.mount(root, { calm, kort, close, tur }) → { fill(ms, all), ready(), wait(), at(), open(on, från), on(), lift(text), key(k) }
+// RumRegister.mount(root, { calm, kort, close, tur }) → { fill(ms, all), ready(), wait(), at(), open(on, från), on(), lift(text), key(k), lana(vard, id) }
 
 window.RumRegister = (() => {
   const TZ = 'Europe/Stockholm';
@@ -3154,6 +3154,8 @@ window.RumRegister = (() => {
 
     // Tangenterna längst ner: tryckbara, med tangentens namn när det finns ett tangentbord
     function fotHtml(R) {
+      // (utlånad: matchen väljs på kupongen, så här finns bara vägen tillbaka till den)
+      if (A.lan) return A.bak.length ? '<span class="a" data-q="#bak">◄ TILLBAKA</span>' : '';
       const k = mus.matches;
       const b = [];
       const rot = !A.bak.length && A.vy.flik !== 'sok';
@@ -3184,7 +3186,7 @@ window.RumRegister = (() => {
       // en vald match börjar med markören i flikraden, användarens önskemål
       // 2026-11-17 – med tangentbord, och står inte flikarna där än för att
       // matchen inte har kommit väntar markören på dem, A.menyVanta)
-      const mf = A.menyKvar || (vy.mote && mus.matches ? 'flik' : null);
+      const mf = A.lan ? null : A.menyKvar || (vy.mote && mus.matches ? 'flik' : null);
       A.menyKvar = null;
       A.meny = null;
       A.menyVanta = null;
@@ -3595,7 +3597,7 @@ window.RumRegister = (() => {
     // och terminalen slutar ovanför tangentbordet när det är framme.
     function lagg() {
       const P = A.plats;
-      if (!P) return;
+      if (!P || A.lan) return;
       let ner = P.top + P.height;
       let rad = ner + 36;
       if (P.tel) {
@@ -3618,7 +3620,7 @@ window.RumRegister = (() => {
     // går under linjen: ett komma utan sin svans ser ut som en punkt (+0,21
     // blev +0.21 längst ner i en lista).
     function helaRader() {
-      if (!ov.classList.contains('framme')) return;
+      if (!A.lan && !ov.classList.contains('framme')) return;
       Object.assign(rull.style, { flex: '', height: '', marginBottom: '' });
       const p = document.createElement('div');
       p.className = 'tr';
@@ -3660,7 +3662,64 @@ window.RumRegister = (() => {
       return true;
     }
 
+    // Terminalen utlånad (sidor i rum.js): bredvid gängets kupong i handen står datorn med matchen ni pratar om. Det
+    // är samma terminal, flyttad till vard, med matchens flikar men utan menyraden, sökraden och Förra och Nästa,
+    // eftersom kupongen bestämmer matchen. En ny match behåller fliken. Utan vard lämnas den tillbaka, och datorn
+    // på disken visar det den visade förut.
+    function lana(vard, id) {
+      if (!vard) {
+        const l = A.lan;
+        if (!l) return false;
+        fkStang();
+        A.sk++;
+        A.lan = null;
+        A.on = false;
+        term.style.cssText = l.stil;
+        Object.assign(rull.style, { flex: '', height: '', marginBottom: '' });
+        l.hem.insertBefore(term, l.fore);
+        Object.assign(A, { vy: l.vy, bak: l.bak, bred: l.bred });
+        A.skarm = '';
+        draw();
+        return true;
+      }
+      if (A.on && !A.lan) return false;
+      if (!A.lan) {
+        A.lan = { hem: term.parentNode, fore: term.nextSibling, stil: term.style.cssText, vy: A.vy, bak: A.bak, bred: A.bred };
+        A.on = true;
+        A.vy = { flik: 'kupongen' };
+        inp.value = '';
+        term.style.cssText = '';
+        vard.append(term);
+        loadMatches();
+        loadPlayers();
+      }
+      A.bak = [];
+      visa({ flik: 'kupongen', mote: String(id), ...(A.vy.mote && A.vy.del ? { del: A.vy.del } : {}) }, false);
+      lanPlats();
+      return true;
+    }
+    // Så stor text som ryms: BRED tecken på bredden (i telefonen med dess luft), och matchakten på höjden.
+    function lanPlats() {
+      const v = A.lan && term.parentNode;
+      if (!v || !v.clientWidth) return;
+      const tel = v.classList.contains('tel');
+      const f = Math.min(v.clientWidth / ((BRED + 1.6) * TECKEN + 2 * (tel ? LUFT_TEL.sida : 1.2)), v.clientHeight / (tel ? 18.2 * LUFT_TEL.rad : 17.4 * 1.12 + 1.7));
+      term.style.setProperty('--f', `${f.toFixed(2)}px`);
+      term.style.setProperty('--rest', '0px');
+      if (matBredd()) visa(A.vy, false);
+      // (raderna mitt i röret: det som blir över på bredden delas lika på sidorna, med en bildpunkt kvar så att
+      // den längsta raden inte bryts)
+      const p = document.createElement('span');
+      p.textContent = 'M'.repeat(A.bred);
+      p.style.cssText = 'position:absolute; visibility:hidden; white-space:pre';
+      ut.appendChild(p);
+      term.style.setProperty('--rest', `${Math.max(0, (ut.clientWidth - p.getBoundingClientRect().width) / 2 - 1).toFixed(1)}px`);
+      p.remove();
+      helaRader();
+    }
+
     function open(on, from) {
+      if (A.lan) lana(null);
       if (on === A.on || !A.L) return Promise.resolve();
       A.on = on;
       fkStang();
@@ -3721,11 +3780,19 @@ window.RumRegister = (() => {
       return A.L.open(false, o.calm() ? null : from || at()).then(end);
     }
     addEventListener('resize', () => {
+      if (A.lan) { lanPlats(); return; }
       if (!A.on || !A.L) return;
       placera(A.L.resize());
       if (matBredd()) visa(A.vy, false);
     });
 
+    // (utlånad: bitarna går att trycka på som annars, och rutan med förklaringen stängs bredvid den)
+    term.addEventListener('click', (e) => {
+      if (!A.lan) return;
+      const q = e.target.closest('[data-q]');
+      if (q) tryck(q.dataset.q);
+      else if (A.fk && !e.target.closest('.reg-fk')) fkStang();
+    });
     ov.addEventListener('click', (e) => {
       if (!A.on || !ov.classList.contains('framme')) return;
       if (e.target.closest('a[href], .sp-show')) return;
@@ -3764,7 +3831,9 @@ window.RumRegister = (() => {
       wait: () => A.Lp,
       at,
       open,
-      on: () => A.on,
+      on: () => A.on && !A.lan,
+      lana,
+      passaLan: lanPlats,
       // en fråga, som om den skrevs, eller en vy (#mote:…, #flik:omgangen …)
       // – för bilder: ?rum-register=isak
       lift(text) {
