@@ -28,6 +28,8 @@
 //     besked som klubbarna väntar på) i data/familjesidan.json: som löpsedeln, ur
 //     matchbladens underlag (src/analyser/familjesidan.mjs).
 //   - Kommentarerna till färdiga kuponger: i data/kupong-historik.json.
+//   - Utvärderingen efter en färdig omgång och lärdomarna till nästa analyser: i
+//     data/utvardering.json och data/analys-arkiv.jsonl (src/analyser/utvardering.mjs).
 //
 // Publicering: varje färdig text sparas först i vantande.json utanför repot, sedan
 // commitas och pushas den till main, och GitHub Actions bygger om sajten. Går det
@@ -48,6 +50,7 @@
 //   node scripts/analyser/skriv.mjs --sista-sidan        bara Helgarderats sista sida, oavsett tid
 //   node scripts/analyser/skriv.mjs --lopsedel           bara veckans löpsedel, oavsett tid
 //   node scripts/analyser/skriv.mjs --familjesidan       bara Helgarderats familjesida, oavsett tid
+//   node scripts/analyser/skriv.mjs --utvardering <id>   bara utvärderingen av den omgången, oavsett tid
 
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -72,6 +75,8 @@ import { skrivFamilj, attSkrivaFamilj } from '../../src/analyser/familjesidan.mj
 import { poddsidor } from '../../src/analyser/poddar.mjs';
 import { veckansBilder, lagenI } from '../../src/analyser/tidning-bilder.mjs';
 import { attSkriva, knuffaPoddar } from '../../src/analyser/tider.mjs';
+import { attUtvardera, utvardera } from '../../src/analyser/utvardering.mjs';
+import { tillAnalysen } from '../../src/analyser/lardomar.mjs';
 import { skickaLoggarna } from '../../src/analyser/loggar.mjs';
 
 const require = createRequire(import.meta.url);
@@ -92,6 +97,7 @@ const BARA_BILDER = flagga('--tidning-bilder');
 const BARA_SISTA = flagga('--sista-sidan');
 const BARA_LOPSEDEL = flagga('--lopsedel');
 const BARA_FAMILJ = flagga('--familjesidan');
+const UTVARDERA = varde('--utvardering');
 const UT = varde('--ut');
 
 const HEM = os.homedir();
@@ -113,7 +119,11 @@ const FIL = {
   lopsedel: path.join(dataDir, 'lopsedel.json'),
   familj: path.join(dataDir, 'familjesidan.json'),
   skrallar: path.join(dataDir, 'skrallar.json'),
+  utvardering: path.join(dataDir, 'utvardering.json'),
+  arkiv: path.join(dataDir, 'analys-arkiv.jsonl'),
 };
+// Missarna som redan är skrivna när en utvärdering stoppas på vägen.
+const UTV_DELAR = path.join(TILLSTAND, UT || !PUBLICERA ? 'utvardering-delar-lokalt.json' : 'utvardering-delar.json');
 
 const H = 3600000;
 const MINUT = 60000;
@@ -225,10 +235,10 @@ const fardata = (p) => hamta(`${site}/data/${p}?t=${Date.now()}`);
 
 // ---------- det som väntar på att sparas ----------
 
-const tomtVantande = () => ({ analyser: {}, hasse: {}, namn: {}, kommentarer: {}, omgang: null, tidning: null, poddsidor: null, sista: null, lopsedel: null, familj: null, skrallar: null });
+const tomtVantande = () => ({ analyser: {}, hasse: {}, namn: {}, kommentarer: {}, omgang: null, tidning: null, poddsidor: null, sista: null, lopsedel: null, familj: null, skrallar: null, utvardering: null });
 let vantande = { ...tomtVantande(), ...lasJson(VANTANDE, {}) };
 const sparaVantande = () => skrivJson(VANTANDE, vantande);
-const finnsVantande = () => Boolean(vantande.omgang || vantande.tidning || vantande.poddsidor || vantande.sista || vantande.lopsedel || vantande.familj || vantande.skrallar) || ['analyser', 'hasse', 'namn', 'kommentarer'].some((k) => Object.keys(vantande[k]).length);
+const finnsVantande = () => Boolean(vantande.omgang || vantande.tidning || vantande.poddsidor || vantande.sista || vantande.lopsedel || vantande.familj || vantande.skrallar || vantande.utvardering) || ['analyser', 'hasse', 'namn', 'kommentarer'].some((k) => Object.keys(vantande[k]).length);
 
 function lasAnalyser() {
   const d = lasJson(FIL.analyser, null) || {};
@@ -268,6 +278,10 @@ function laggIn() {
   if (vantande.lopsedel) skrivJson(FIL.lopsedel, vantande.lopsedel);
   if (vantande.familj) skrivJson(FIL.familj, vantande.familj);
   if (vantande.skrallar) skrivJson(FIL.skrallar, vantande.skrallar);
+  if (vantande.utvardering) {
+    skrivJson(FIL.utvardering, vantande.utvardering.fil);
+    fs.writeFileSync(FIL.arkiv, vantande.utvardering.arkiv.map((r) => `${JSON.stringify(r)}\n`).join(''));
+  }
 
   const ids = Object.keys(vantande.kommentarer);
   if (ids.length) {
@@ -307,7 +321,7 @@ function spara(vad) {
       tillMain();
       laggIn();
       // (tidning.json finns inte förrän den första tidningen är skriven)
-      git('add', '--', ...['analyser.json', 'omgangsnamn.json', 'kupong-historik.json', 'tidning.json', 'poddsidor.json', 'sista-sidan.json', 'lopsedel.json', 'familjesidan.json', 'skrallar.json'].map((f) => `data/${f}`).filter((f) => fs.existsSync(path.join(ROOT, f))));
+      git('add', '--', ...['analyser.json', 'omgangsnamn.json', 'kupong-historik.json', 'tidning.json', 'poddsidor.json', 'sista-sidan.json', 'lopsedel.json', 'familjesidan.json', 'skrallar.json', 'utvardering.json', 'analys-arkiv.jsonl'].map((f) => `data/${f}`).filter((f) => fs.existsSync(path.join(ROOT, f))));
       if (git('status', '--porcelain', '--', 'data').trim()) {
         git('commit', '-q', '-m', vad);
         git('push', '-q', 'origin', 'HEAD:main');
@@ -622,13 +636,55 @@ async function kommentarerna() {
   }
 }
 
+// Utvärderingen efter omgången: en gång, när den har varit klar i tippar-historiken ett par timmar
+// (vantaTimmar i config/utvardering.js). Misslyckas den försöks den igen, utan att skriva om de missar som blev klara.
+const iRepot = (f) => path.join(ROOT, 'data', f);
+function lasArkivet() {
+  const fil = fs.existsSync(FIL.arkiv) ? FIL.arkiv : iRepot('analys-arkiv.jsonl');
+  try {
+    return fs.readFileSync(fil, 'utf8').split('\n').filter(Boolean).map((r) => JSON.parse(r));
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+    return [];
+  }
+}
+const lasUtvarderingen = () => (vantande.utvardering && vantande.utvardering.fil) || lasJson(FIL.utvardering, null) || lasJson(iRepot('utvardering.json'), null);
+async function utvarderingen() {
+  const historik = lasJson(iRepot('tippar-historik.json'), null);
+  const nu = lasUtvarderingen();
+  const o = attUtvardera(historik, nu, { id: UTVARDERA });
+  if (!o) { if (UTVARDERA) logg(`omgången ${UTVARDERA} finns inte eller är inte klar`); return null; }
+  const nyckel = `utvardering:${o.id}`;
+  if (!UTVARDERA && !far(nyckel)) return null;
+  if (TORRT) { logg(`skulle utvärdera ${o.id}`); return null; }
+  try {
+    const sparat = lasJson(UTV_DELAR, null);
+    const delar = sparat && sparat.omgang === o.id ? sparat.delar : {};
+    const k = lasJson(iRepot('kupong-historik.json'), null);
+    const a = lasJson(iRepot('analyser.json'), null);
+    const r = await utvardera(o, {
+      historik, kuponger: (k && k.kuponger) || [], analyser: (a && a.analyser) || [], arkiv: lasArkivet(), fil: nu, site, delar,
+      sparaDelar: () => skrivJson(UTV_DELAR, { omgang: o.id, delar }), logg,
+    });
+    vantande.utvardering = { fil: r.fil, arkiv: r.arkiv };
+    lyckat(nyckel);
+    logg(`utvärdering: ${o.id}, ${r.post.missar.length} missar${r.saknas.length ? ` (${r.saknas.length} utan text)` : ''}, ${r.fil.lardomar.filter((l) => l.lage !== 'struken').length} lärdomar gäller (${r.meta.anrop} anrop, ${metaText(r.meta)})`);
+    if (spara(`Utvärdering av omgången ${o.id}`)) fs.rmSync(UTV_DELAR, { force: true });
+    return r;
+  } catch (err) {
+    hanteraFel(err, nyckel, `utvärderingen av ${o.id}`);
+    return null;
+  }
+}
+
 // hasseNyckel: försöken med Hasses text. borjad: omgången har börjat, så att det han redan
 // har sagt står fast. vanta: hans text skrivs sedan, när skrällarna är valda.
 async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { hasseNyckel, borjad = false, vanta = false } = {}) {
   try {
     const d = await fardata(`match/${id}.json`);
     if (!d) throw new Error('matchen finns inte på sajten');
-    const r = await skrivAnalys(d, { rost: roster.analys });
+    // (lärdomarna ur tidigare omgångar, till tipset)
+    const r = await skrivAnalys(d, { rost: roster.analys, lardomar: tillAnalysen((lasUtvarderingen() || {}).lardomar) });
     if (!r.ok) throw new Error(r.error);
     const entry = r.entry;
     logg(`analys: ${entry.match} (${metaText(r.meta)})${r.tipError ? ` – utan tips: ${r.tipError}` : ''}`);
@@ -879,6 +935,14 @@ async function main() {
     return;
   }
 
+  if (UTVARDERA) {
+    const r = await utvarderingen();
+    if (lage.stoppad || !r) process.exit(1);
+    for (const m of r.post.missar) console.log(`\n${m.nr}. ${m.match} ${m.resultat} (${m.gang || '–'}; analysen ${m.analys || '–'}) ${m.dom}\n${m.forklaring}\n→ ${m.annorlunda}${m.kallor.map((x) => `\n   [${x.n}] ${x.source}: ${x.url}`).join('')}`);
+    for (const l of r.fil.lardomar) console.log(`\n${l.id} (${l.lage}) ${l.nar} ${l.da}\n   ${l.prov.map((p) => `${p.match} ${p.tecken} ${p.chans} % ${p.ratt ? 'rätt' : 'fel'}`).join('; ')}`);
+    return;
+  }
+
   if (BARA_TIDNING) {
     if (!round) { logg('ingen omgång just nu, så ingen tidning'); return; }
     await tidningen(round);
@@ -941,6 +1005,7 @@ async function main() {
     logg('kontroll: ingen omgång just nu');
   }
   if (!lage.stoppad) await kommentarerna();
+  if (!lage.stoppad) await utvarderingen();
 }
 
 main().catch((err) => {

@@ -110,7 +110,10 @@ export function partsOf(content) {
 function tipPartsOf(j) {
   if (!j || typeof j !== 'object') return null;
   const text = str(j.analys);
-  return text ? { text, tip: tipOf(j.tecken, j.marginal), sources: sourcesOf(j) } : null;
+  if (!text) return null;
+  // (lärdomarna som stämde in på matchen, src/analyser/lardomar.mjs)
+  const lardomar = Array.isArray(j['lärdomar']) ? j['lärdomar'].map((x) => String((x && x.id) || x)) : [];
+  return { text, tip: tipOf(j.tecken, j.marginal), sources: sourcesOf(j), lardomar };
 }
 
 // "1X" → {signs: [0, 1], note: 'halvgardera'}. Marginalen är Claudes egen

@@ -7,6 +7,7 @@
 
 import ac from '../../config/analyser.js';
 import newsCfg from '../../config/news.js';
+import uc from '../../config/utvardering.js';
 import { payloadOf, arLandskamp } from './underlag.mjs';
 import { citer, see, partsOf, problems, tipProblems } from './kontroller.mjs';
 import { claudeSvar } from './claude.mjs';
@@ -47,10 +48,11 @@ function helText(a) {
   return [a.title, a.lead, ...a.paragraphs, ...tip].filter(Boolean).join('\n\n');
 }
 
-// d: data/match/<id>.json, rost: innehållet i prompts/analys-rost.md.
+// d: data/match/<id>.json, rost: innehållet i prompts/analys-rost.md, lardomar: det som gäller ur
+// tidigare omgångar (tillAnalysen i src/analyser/lardomar.mjs), till tipset.
 // → {ok: true, entry, tipError, meta: {searches, fetches, seconds, dollars}} eller
 // {ok: false, error}. Fel från Claude Code kastas (src/analyser/claude.mjs).
-export async function skrivAnalys(d, { rost, now = () => new Date(), claude = claudeSvar }) {
+export async function skrivAnalys(d, { rost, lardomar = [], now = () => new Date(), claude = claudeSvar }) {
   const base = underlag(d);
   const m = d.match;
   const seen = new Map();
@@ -60,7 +62,7 @@ export async function skrivAnalys(d, { rost, now = () => new Date(), claude = cl
   const landskamp = arLandskamp(d);
   const system = landskamp ? landSystem() : ac.systemPrompt;
   const opts = { system: `${system}\n\n${rost.trim()}`, model: ac.model, effort: ac.effort, timeoutMs: ac.timeoutMs };
-  const fraga = `Nu är det ${nowFmt.format(now())} svensk tid.\n\nMatchens siffror (JSON):\n${JSON.stringify(base)}`;
+  const fraga = `Nu är det ${nowFmt.format(now())} svensk tid.\n\nMatchens siffror (JSON):\n${JSON.stringify(base)}${lardomar.length && harPrognos(d) ? `\n\n${uc.tillAnalysen}\n${JSON.stringify(lardomar)}` : ''}`;
 
   let r = await claude({ ...opts, prompt: fraga, tools: ac.tools, blocked: newsCfg.excludeDomains });
   let problem = null;
@@ -78,7 +80,7 @@ export async function skrivAnalys(d, { rost, now = () => new Date(), claude = cl
     const artikel = parts ? problems(parts, known, { landskamp }) : ['inget svar i rätt form'];
     const tips = parts && harPrognos(d) ? tipProblems(parts.tip, known, { landskamp }) : [];
     if (parts && !artikel.length) artikelnHaller = { parts, model: r.model, attempt };
-    if (!artikel.length && !tips.length) return { ok: true, meta, entry: bygg(d, parts, seen, r.model, attempt, now) };
+    if (!artikel.length && !tips.length) return { ok: true, meta, entry: bygg(d, parts, seen, r.model, attempt, now, lardomar) };
     const why = [...artikel, ...tips];
     problem = `Svaret hade ${why.join(' och ')}.`;
     if (attempt === 2) break;
@@ -94,7 +96,7 @@ export async function skrivAnalys(d, { rost, now = () => new Date(), claude = cl
 
 // Posten i data/analyser.json. id, text och writtenAt är hela analysen; resten är
 // samma delar som matchbladet ritar.
-function bygg(d, parts, seen, model, attempts, now) {
+function bygg(d, parts, seen, model, attempts, now, lardomar = []) {
   const m = d.match;
   const { fix, list } = citer(parts.sources, seen);
   const at = now().toISOString();
@@ -118,6 +120,8 @@ function bygg(d, parts, seen, model, attempts, now) {
   if (parts.tip && parts.tip.tip) {
     const t = citer(parts.tip.sources, seen);
     entry.tip = { text: t.fix(parts.tip.text), signs: parts.tip.tip.signs, note: parts.tip.tip.note, sources: t.list, model, version: ac.promptVersion, writtenAt: at, attempts };
+    // Lärdomarna som stod i underlaget, och vilka av dem som stämde in på matchen.
+    if (lardomar.length) entry.tip.lardomar = lardomar.map((l) => ({ id: l.id, gallde: (parts.tip.lardomar || []).includes(l.id) }));
   }
   entry.text = helText(entry);
   return entry;
