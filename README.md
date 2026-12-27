@@ -11509,7 +11509,7 @@ han pratar som om en match: ett skäl i taget som han pratar klart om, en torr k
 att ha, men det går inte att träna på den."). Sedan läser en redaktör utan personan de tre bredvid varandra (`granskning` i
 [config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, luckor i resonemanget, referat och vändningar som
 återkommer, och då skriver han om. En första version slutade varje text med en levnadsregel ("Ett lag som …"), så det är nu
-uttryckligen fel. Provat på åtta omgångar i fem varv. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
+uttryckligen fel. Provat på sju omgångar i fem varv. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
 (`samma` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
 
 *Så träffsäkert är det.* På de sju kuponger som har sparade analyser (4978–4985 utom 4983) pekade han ut 21
