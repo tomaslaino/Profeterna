@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:22:16.498Z",
+ "uppdaterad": "2026-12-28T16:23:55.435Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -3019,6 +3019,102 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-28T16:20:45.393Z",
     "attempts": 3
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879188",
+   "match": "Manchester United – Sunderland",
+   "avspark": "2026-12-30T19:30Z",
+   "writtenAt": "2026-12-28T16:23:17.315Z",
+   "text": "Old Trafford tar emot ett lag som trivs borta\n\nManchester United tog sig upp ur nedflyttningsstrecket mot Nottingham Forest och har nu tre dagar på sig att visa att det inte var en slump. Sunderland kommer till Old Trafford utan förlust i ligan på fyra matcher, men med halva mittfältet på behandlingsbänken.\n\nMauricio Pochettino har haft laget i sex veckor. Mot Forest kom hans andra seger, och United höll nollan för första gången i ligan den här säsongen, enligt ESPN [1]. Han vill inte prata om placeringen. ”I don't want to see the table”, sa han och lade till att det väntar ”another massive game on Wednesday”, och att laget måste vara redo [1]. Paul Merson kallade de två hemmamatcherna mot Forest och Sunderland för ”two of the biggest matches they've played in 20-odd years” och sa att han inte tror att United åker ur [2]. United skjuter mer än nästan alla andra men gör färre mål än chanserna är värda. Det där löser man med en hink bollar och en lång tisdag.\n\nSunderland vann med 2–0 borta mot Everton på annandagen. Ändå reser Régis Le Bris till Manchester utan Granit Xhaka, Brian Brobbey och Chemsdine Talbi, och Nilson Angulo är avstängd. Laget skjuter sällan och slår nästan inga inlägg, men har hållit nollan sex gånger. När Sunderland väl tar ledningen brukar de hålla den. Bakåt finns det en svaghet, för de släpper till ovanligt många nickar efter fasta situationer. Där har United Bruno Fernandes, som slår deras inlägg. Hur man står på en hörna avgör sådana här kvällar. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nTipset: 1X (halvgardera)\n\nPrognosen ger United lite mer än hälften av chansen, och Merson tror också på hemmaseger [1]. Det som talar tydligast emot United är att de har tagit mindre än en poäng per match mot lag med fyra backar, och Sunderland brukar ställa upp så. United har dessutom bara hållit nollan två gånger och släpper in lika många mål som de gör under de sista femton minuterna. När Sunderland tar ledningen vinner de oftast. Å andra sidan saknar Sunderland Xhaka, Brobbey och Angulo, och Pochettino har fått sin första nolla [2]. Jag ringar in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Old Trafford tar emot ett lag som trivs borta",
+   "lead": "Manchester United tog sig upp ur nedflyttningsstrecket mot Nottingham Forest och har nu tre dagar på sig att visa att det inte var en slump. Sunderland kommer till Old Trafford utan förlust i ligan på fyra matcher, men med halva mittfältet på behandlingsbänken.",
+   "paragraphs": [
+    "Mauricio Pochettino har haft laget i sex veckor. Mot Forest kom hans andra seger, och United höll nollan för första gången i ligan den här säsongen, enligt ESPN [1]. Han vill inte prata om placeringen. ”I don't want to see the table”, sa han och lade till att det väntar ”another massive game on Wednesday”, och att laget måste vara redo [1]. Paul Merson kallade de två hemmamatcherna mot Forest och Sunderland för ”two of the biggest matches they've played in 20-odd years” och sa att han inte tror att United åker ur [2]. United skjuter mer än nästan alla andra men gör färre mål än chanserna är värda. Det där löser man med en hink bollar och en lång tisdag.",
+    "Sunderland vann med 2–0 borta mot Everton på annandagen. Ändå reser Régis Le Bris till Manchester utan Granit Xhaka, Brian Brobbey och Chemsdine Talbi, och Nilson Angulo är avstängd. Laget skjuter sällan och slår nästan inga inlägg, men har hållit nollan sex gånger. När Sunderland väl tar ledningen brukar de hålla den. Bakåt finns det en svaghet, för de släpper till ovanligt många nickar efter fasta situationer. Där har United Bruno Fernandes, som slår deras inlägg. Hur man står på en hörna avgör sådana här kvällar. Så gjorde vi i Tjäderfors, och där regnade det in."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "ESPN",
+     "title": "Mauricio Pochettino: Man United must 'stay calm' after win over Nottingham Forest",
+     "url": "https://www.espn.com/soccer/story/_/id/50899140/man-united-nottingham-forest-win-mauricio-pochettino",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Sky Sports",
+     "title": "Man Utd's next two games against Nottingham Forest and Sunderland are their biggest in 20 years, says Paul Merson",
+     "url": "https://www.skysports.com/football/news/13626460/man-utds-next-two-games-against-nottingham-forest-and-sunderland-are-their-biggest-in-20-years-says-paul-merson",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger United lite mer än hälften av chansen, och Merson tror också på hemmaseger [1]. Det som talar tydligast emot United är att de har tagit mindre än en poäng per match mot lag med fyra backar, och Sunderland brukar ställa upp så. United har dessutom bara hållit nollan två gånger och släpper in lika många mål som de gör under de sista femton minuterna. När Sunderland tar ledningen vinner de oftast. Å andra sidan saknar Sunderland Xhaka, Brobbey och Angulo, och Pochettino har fått sin första nolla [2]. Jag ringar in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "halvgardera",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sky Sports",
+      "title": "Man Utd's next two games against Nottingham Forest and Sunderland are their biggest in 20 years, says Paul Merson",
+      "url": "https://www.skysports.com/football/news/13626460/man-utds-next-two-games-against-nottingham-forest-and-sunderland-are-their-biggest-in-20-years-says-paul-merson",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "ESPN",
+      "title": "Mauricio Pochettino: Man United must 'stay calm' after win over Nottingham Forest",
+      "url": "https://www.espn.com/soccer/story/_/id/50899140/man-united-nottingham-forest-win-mauricio-pochettino",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:23:17.315Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Sunderland kommer till Old Trafford utan förlust på fyra ligamatcher, men de saknar Xhaka, Brobbey och Talbi, och Angulo är avstängd. Halva mittfältet sitter alltså på läktaren. Ett lag som skjuter sällan och knappt slår några inlägg blir inte farligare av det.",
+     "Det som avgör matchen är de fasta situationerna. Sunderland släpper till ovanligt många nickar efter hörnor och frisparkar, och United har Bruno Fernandes som slår dem. Orsak och verkan. United skjuter mer än nästan alla andra lag och borde ha gjort fler mål. Förr eller senare går en nick in.",
+     "United släpper in mål sent, så Sunderland får nog ett. Det är lugnt. Pochettino har fått ordning på backlinjen, och jag spikar ettan."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–1",
+    "tips": "2026-12-28T16:23:17.315Z",
+    "uppdrag": {
+     "fraser": [
+      "Det är lugnt",
+      "Orsak och verkan"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:23:46.772Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
