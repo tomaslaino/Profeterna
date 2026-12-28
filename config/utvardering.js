@@ -78,7 +78,7 @@ module.exports = {
     // Strecken i tabellen som något står på spel vid: den sista platsen ovanför.
     streck: {
       pl: [{ plats: 1, namn: 'förstaplatsen' }, { plats: 4, namn: 'platserna till Champions League' }, { plats: 17, namn: 'nedflyttningsstrecket' }],
-      ch: [{ plats: 2, namn: 'de direkta uppflyttningsplatserna' }, { plats: 6, namn: 'kvalplatserna' }, { plats: 21, namn: 'nedflyttningsstrecket' }],
+      ch: [{ plats: 2, namn: 'de direkta uppflyttningsplatserna' }, { plats: 8, namn: 'kvalplatserna' }, { plats: 21, namn: 'nedflyttningsstrecket' }],
       l1: [{ plats: 2, namn: 'de direkta uppflyttningsplatserna' }, { plats: 6, namn: 'kvalplatserna' }, { plats: 20, namn: 'nedflyttningsstrecket' }],
       l2: [{ plats: 3, namn: 'de direkta uppflyttningsplatserna' }, { plats: 7, namn: 'kvalplatserna' }, { plats: 22, namn: 'nedflyttningsstrecket' }],
     },
