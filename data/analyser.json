@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:25:34.087Z",
+ "uppdaterad": "2026-12-28T16:27:17.210Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2860,6 +2860,109 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-28T16:14:09.866Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879670",
+   "match": "Southampton – West Ham United",
+   "avspark": "2026-12-29T20:15Z",
+   "writtenAt": "2026-12-28T16:26:42.513Z",
+   "text": "Saints är bättre hemma än borta, milt uttryckt\n\nSouthampton har inte förlorat en ligamatch på St. Mary's den här säsongen, men har förlorat tre raka bortamatcher. Nu kommer West Ham dit utan sin kapten Jarrod Bowen, med Scott Parker på bänken och med en förlust mot just Saints som fortfarande svider.\n\nSouthampton är två olika lag. Hemma har de nio vinster och två oavgjorda i ligan, och borta har de bara vunnit två av elva. Senast blev det 2–1 i Charlton, där Matty Godden gjorde båda målen och Finn Azaz kvitterade i den 47:e minuten. Det var deras tredje raka bortaförlust i Championship, enligt Yahoo Sports [1]. Tonda Eckert bytte in Mads Roerslev, Caspar Jander och Leo Scienza och spelade med Cyle Larin ensam på topp [1]. Så kan man inte hålla på. Ett lag som bara orkar hemma har ett problem med uppvärmningen, och det ser du redan där.\n\nWest Ham har stått utan Jarrod Bowen sedan han tvingades kliva av tidigt mot Stoke med en skada i underbenet. East London Times skrev då att han skulle bli borta i ungefär tre månader [2]. Inför annandagen sa Scott Parker att kaptenen läker fortare än väntat. ”Jarrod is coming on alright, to be fair”, sa han enligt Dave [3]. Ändå talade han bara om lätt träning på gräs, och ingen återkomst.\n\nLagen har redan mötts två gånger i höst. I augusti vann West Ham med 4–1 på St. Mary's i ligacupen, och i oktober vann Southampton med 3–2 på London Stadium [2]. Parker har bara haft laget sedan början av november, och det här är en bra kväll att visa vad han har byggt.\n\nTipset: 1X (hemmaplan, inte mer)\n\nPrognosen ger lagen samma chans, och spelbolaget håller West Ham en aning högre. Det som talar tydligast emot Southampton är bakåt. De har släppt in ungefär sju mål färre än chanserna mot dem var värda, och de har förlorat tre raka bortamatcher med många insläppta mål [1]. Den turen tar slut någon gång. Å andra sidan har de inte förlorat en ligamatch hemma, och West Ham saknar fortfarande Jarrod Bowen, som är ligans bästa passningsläggare [2]. Därför ringar jag in etta och kryss och låter bortalaget stå utan.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Saints är bättre hemma än borta, milt uttryckt",
+   "lead": "Southampton har inte förlorat en ligamatch på St. Mary's den här säsongen, men har förlorat tre raka bortamatcher. Nu kommer West Ham dit utan sin kapten Jarrod Bowen, med Scott Parker på bänken och med en förlust mot just Saints som fortfarande svider.",
+   "paragraphs": [
+    "Southampton är två olika lag. Hemma har de nio vinster och två oavgjorda i ligan, och borta har de bara vunnit två av elva. Senast blev det 2–1 i Charlton, där Matty Godden gjorde båda målen och Finn Azaz kvitterade i den 47:e minuten. Det var deras tredje raka bortaförlust i Championship, enligt Yahoo Sports [1]. Tonda Eckert bytte in Mads Roerslev, Caspar Jander och Leo Scienza och spelade med Cyle Larin ensam på topp [1]. Så kan man inte hålla på. Ett lag som bara orkar hemma har ett problem med uppvärmningen, och det ser du redan där.",
+    "West Ham har stått utan Jarrod Bowen sedan han tvingades kliva av tidigt mot Stoke med en skada i underbenet. East London Times skrev då att han skulle bli borta i ungefär tre månader [2]. Inför annandagen sa Scott Parker att kaptenen läker fortare än väntat. ”Jarrod is coming on alright, to be fair”, sa han enligt Dave [3]. Ändå talade han bara om lätt träning på gräs, och ingen återkomst.",
+    "Lagen har redan mötts två gånger i höst. I augusti vann West Ham med 4–1 på St. Mary's i ligacupen, och i oktober vann Southampton med 3–2 på London Stadium [2]. Parker har bara haft laget sedan början av november, och det här är en bra kväll att visa vad han har byggt."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Yahoo Sports",
+     "title": "Saints handed third successive away defeat at Charlton despite Azaz strike",
+     "url": "https://uk.sports.yahoo.com/news/saints-handed-third-successive-away-164900310.html",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "East London Times",
+     "title": "West Ham Look to Southampton Amid Bowen Injury London 2026",
+     "url": "https://eastlondontimes.co.uk/sports/west-ham-united/west-ham-eye-southampton-blueprint-after-jarrod-bowen-injury-london-2026/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Dave",
+     "title": "West Ham Talking Points: Bowen, Fredrick and Yuri Alberto",
+     "url": "https://dave.sport/daily-talking-points/west-ham-talking-points-26-december-2026",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger lagen samma chans, och spelbolaget håller West Ham en aning högre. Det som talar tydligast emot Southampton är bakåt. De har släppt in ungefär sju mål färre än chanserna mot dem var värda, och de har förlorat tre raka bortamatcher med många insläppta mål [1]. Den turen tar slut någon gång. Å andra sidan har de inte förlorat en ligamatch hemma, och West Ham saknar fortfarande Jarrod Bowen, som är ligans bästa passningsläggare [2]. Därför ringar jag in etta och kryss och låter bortalaget stå utan.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "hemmaplan, inte mer",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Yahoo Sports",
+      "title": "Saints handed third successive away defeat at Charlton despite Azaz strike",
+      "url": "https://uk.sports.yahoo.com/news/saints-handed-third-successive-away-164900310.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Dave",
+      "title": "West Ham Talking Points: Bowen, Fredrick and Yuri Alberto",
+      "url": "https://dave.sport/daily-talking-points/west-ham-talking-points-26-december-2026",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:26:42.513Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Southampton är ett helt annat lag på hemmaplan. Där har de nio vinster och två oavgjorda i ligan och har inte förlorat en enda gång. Borta har de förlorat tre raka, men den här matchen spelas inte borta.",
+     "West Ham saknar fortfarande Jarrod Bowen, och han är ligans bästa passningsläggare. Tränaren pratar om lätt träning på gräs, och det betyder att han inte spelar. Scott Parker har bara haft laget sedan början av november, så organisationen är inte färdig. Southampton har släppt in färre mål än chanserna mot dem borde ge, och de kommer att släppa in ett. Lugn nu, de gör två själva. Jag ringar in ettan och bara ettan."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–1",
+    "tips": "2026-12-28T16:26:42.513Z",
+    "uppdrag": {
+     "fraser": [
+      "Lugn nu",
+      "Då är jag jävligt snäll"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:27:07.191Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
