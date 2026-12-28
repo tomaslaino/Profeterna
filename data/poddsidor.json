@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T18:28:30.971Z",
+ "uppdaterad": "2026-12-28T18:57:20.567Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2447,14 +2447,21 @@
     "Sunderland"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-28T16:11:06.471Z",
-   "rubrik": "Sunderland fruktar domaren mer än United",
+   "skriven": "2026-12-28T18:46:13.476Z",
+   "rubrik": "Uniteds nya oro: att segrarna sparar Ratcliffes pengar",
    "ingress": null,
-   "summering": "United lever på en sällsynt nolla och kräver seger hemma. Sunderland grälar om Xhaka och oroar sig för både anfallarnas ork och domaren.",
+   "summering": "United har ett mittfält i Mainoo att glädjas åt men oroar sig för kanalerna bakåt och ägarnas plånbok. Sunderland reser utan press, med O'Nien som oväntad klippa.",
    "delar": [
     {
      "lag": "Manchester United",
      "kallor": [
+      {
+       "podd": "No Question About That - a Manchester United podcast",
+       "avsnitt": "A Clean Sheet at Last",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/no-question-about-that-a-manchester-united-podcast/id327751771?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "United v Whoever - match thread.",
@@ -2465,31 +2472,139 @@
      ],
      "grupper": [
       {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Kobbie Mainoo var enligt värdarna bäst på planen. Han tar sig ur trånga ytor och väljer nästan alltid rätt passning. Något samarbete med Youri Tielemans på mittfältet ser de däremot inte.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ytan mellan mittback och ytterback har varit lagets svaga punkt hela säsongen, och där har många mål släppts in på sistone. Mest oroliga är värdarna för kanalen kring Luke Shaw och Patrick Dorgu.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Laget saknar en riktig nia i straffområdet. Varken Bryan Mbeumo eller Marcus Rashford är det. Värdarna menar att Benjamin Sesko, trots att han inte har visat sig på topp än, skulle ge laget en helt annan dimension.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Trots disciplinproblem och två misslyckade lån har Old Trafford aldrig vänt sig mot Rashford, inte ens när han har spelat dåligt. Hans mål mot Forest var säsongens mest omtyckta på arenan.",
+         "s": "h",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna har svårt att ge spelarna förtroende, eftersom samma grupp först lät Rúben Amorim och sedan Michael Carrick ta smällen. Ändå menar de att spelarna inte försöker förlora, de är bara inte tillräckligt bra för United.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna oroar sig för att segern, och en eventuell seger mot Sunderland, får ägarna att strunta i förstärkningar i januari, trots att laget saknar en nia och en snabb vänsterfotad mittback.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mauricio Pochettino sa öppet före matchen hur han skulle stoppa Forests anfall, och det fungerade. Värdarna tror att hans värde som tränare kan vara det som skiljer mellan att åka ur och att klara sig.",
+         "s": "o",
+         "podd": [
+          "No Question About That - a Manchester United podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "match",
        "punkter": [
         {
-         "t": "Supportrarna ser den första hållna nollan på 17 matcher som något nästan overkligt. Därför tycker de att hemmamatchen mot Sunderland måste vinnas.",
+         "t": "Sunderland kommer med självförtroende efter segern mot Everton och har inget att förlora. De spelar direkt och fysiskt med tre mittbackar. Enligt värdarna brukar sådana motståndare passa United dåligt.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "No Question About That - a Manchester United podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På NOT606 beskrivs den första hållna nollan på 17 matcher som något nästan overkligt: ”Otänkbart!”",
-      "Slutsatsen är lika rak: hemmamatchen mot Sunderland måste vinnas."
+      "Kobbie Mainoo var bäst på planen enligt podden No Question About That, där man beundrar hur han tar sig ur trånga ytor och nästan alltid väljer rätt passning. Något samarbete med Youri Tielemans ser värdarna däremot inte.",
+      "Bakom honom läcker det. Kanalen mellan mittback och ytterback har varit ett problem hela säsongen, och oron är störst kring Luke Shaw och Patrick Dorgu, som inte är någon naturlig försvarare.",
+      "Den största rädslan gäller ändå vintern: att segrarna får ägarna att strunta i förstärkningar, trots att laget saknar både en nia och en snabb vänsterfotad mittback."
      ],
-     "paSpel": "Att följa upp en sällsynt nolla med en seger hemma."
+     "citat": {
+      "sagt": "Jim Ratcliffe sitter säkert i Monaco och tänker: vi kanske inte behöver lägga så mycket pengar i vinter ändå.",
+      "vem": null,
+      "podd": "No Question About That - a Manchester United podcast",
+      "typ": "podd",
+      "datum": "2026-12-28"
+     },
+     "namn": [
+      "Kobbie Mainoo",
+      "Youri Tielemans",
+      "Luke Shaw",
+      "Patrick Dorgu"
+     ],
+     "paSpel": "Att bevisa att nollan inte var ett lyckokast, utan att ägarna slutar handla."
     },
     {
      "lag": "Sunderland",
      "kallor": [
+      {
+       "podd": "Wise Men Say",
+       "avsnitt": "MONDAY SHOW | Lovely Little Win, Man Utd Next Up",
+       "datum": "2026-12-28",
+       "adress": "https://shows.acast.com/wisemensay/episodes/monday-show-lovely-little-win-man-utd-next-up",
+       "typ": "podd"
+      },
       {
        "podd": "Ready To Go",
        "avsnitt": "Manchester United (A) · Team v Man Utd · Is O’Nien a better captain than Xhaka ?",
@@ -2507,22 +2622,6 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Nu när det finns friska anfallare vill supportrarna se Malick Fofana starta. Om Tymur Tutierov ändå håller honom utanför laget anser de att Fofana inte har någon framtid i klubben.",
-         "s": "o",
-         "podd": [
-          "Ready To Go"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
@@ -2535,6 +2634,50 @@
           "2026-12-28"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "Supportrarna vill att Régis Le Bris håller fast vid tre mittbackar med Trai Hume som vingback. De tycker att han har vågat pröva något nytt och hittat en uppställning som fungerar, till skillnad från David Moyes som aldrig ändrar något.",
+         "s": "o",
+         "podd": [
+          "Wise Men Say"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Jules Ahoka ses som fönstrets enda lyckade värvning. Han kastades in direkt eftersom det inte fanns någon annan och har klarat det. Mittfältet med Sadiki, Ahoka och Diarra upplevs som välbalanserat för kontringsspel.",
+         "s": "o",
+         "podd": [
+          "Wise Men Say"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Nilson Angulo får beröm för arbetsviljan, men han tänker för mycket och vänder hellre tillbaka än att gå på sin man. Rollen precis bakom anfallaren tvingar honom att spela framåt. Malick Fofanas inställning ifrågasätts däremot.",
+         "s": "o",
+         "podd": [
+          "Wise Men Say"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Anfallet är lagets uppenbara problem. Den ordinarie anfallaren sliter och drar isär försvaret, men han sätter inte sina lägen och anses inte hålla Premier League-nivå. Värdarna tror att det är synd inför en match mot ett skakigt United-försvar.",
+         "s": "o",
+         "podd": [
+          "Wise Men Say"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         },
         {
          "t": "Pressen bygger på att båda forwardsen jobbar hela tiden. Supportrarna tvivlar på att det passar Isidor, som nu väntas ersätta Angulo.",
@@ -2562,28 +2705,6 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Enligt tränaren berodde vändningen mot Palace till stor del på spelarnas eget samtal i omklädningsrummet i halvtid, där supportrarna tror att O'Nien tog ledningen.",
-         "s": "b",
-         "podd": [
-          "Ready To Go"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Luke O'Nien hade spelat under 150 minuter i början av oktober. På grund av skador har han sedan startat nästan varje match och sett ut som en riktig Premier League-back.",
-         "s": "o",
-         "podd": [
-          "Ready To Go"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -2591,34 +2712,23 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Supportrarna tror att Uniteds backlinje går att knäcka med press och snabbhet. Sunderland får inte stå av och vänta som Forest gjorde.",
+         "t": "Värdarna tror inte att Manchester United blir en konkurrent i botten. Mauricio Pochettino ses som en bra tränare med bra spelare, och United anses inte vara döda. Samtidigt påminner de om att Sunderland bara har vunnit en ligamatch på Old Trafford i Premier League.",
          "s": "o",
          "podd": [
-          "Ready To Go"
+          "Wise Men Say"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att United faller ihop när de pressas och vill att laget går på dem från start. Samtidigt tvivlar de på att den försiktige tränaren vågar det.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Ready To Go har Xhakas kroppsspråk blivit veckans fråga, och flera menar att laget har blivit bättre sedan han gick av mot Chelsea. Andra påminner om att han nästan ensam bar laget förra säsongen.",
-      "Pressen med två anfallare kvävde Everton, men den kräver att båda sliter hela matchen. Med Angulo borta tvivlar man på att det passar Isidor, och man väntar sig att den försiktige tränaren går tillbaka till en ensam anfallare.",
-      "Mest nervös är man ändå för domaren Stuart Atwell, ”den värsta inkompetenta hemmadomaren som finns”."
+      "Luke O'Nien hade spelat under 150 minuter i början av oktober, och på forumet Ready To Go ser man honom nu som en riktig Premier League-back. Skadorna har tvingat in honom i nästan varje match, och supportrarna tror att det var han som ledde halvtidssamtalet som enligt tränaren vände matchen mot Palace.",
+      "Xhaka får däremot kritik för sitt kroppsspråk. Laget anses ha blivit bättre sedan han gick av mot Chelsea.",
+      "Inför onsdagen vill man att laget går på United från start, men tvivlar på att den försiktige tränaren vågar."
      ],
      "citat": {
       "sagt": "Uniteds backlinje kommer att vika sig när pressen och snabbheten drar isär den. Vi kan inte stå av dem som Forest gjorde.",
@@ -2628,12 +2738,10 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Xhaka",
-      "Angulo",
-      "Isidor",
-      "Stuart Atwell"
+      "Luke O'Nien",
+      "Xhaka"
      ],
-     "paSpel": "Inte allt: supportrarna vill spara Diarra till matchen mot Hull."
+     "paSpel": "Ingen press: en poäng räcker gott, med Hull hemma strax efter."
     }
    ]
   },
@@ -2646,10 +2754,10 @@
     "Brentford"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-28T16:11:29.717Z",
-   "rubrik": "”Måste jag verkligen?” – Coventry tar emot Brentford",
+   "skriven": "2026-12-28T18:47:41.267Z",
+   "rubrik": "”Måste jag verkligen?” Coventry tar sig an onsdagen av plikt",
    "ingress": null,
-   "summering": "Coventry går in i matchen med tung stämning, en sårbar backlinje och ingen given anfallare. Brentford hade bollen men inga idéer mot Ipswich, och uppspelen bakifrån haltade.",
+   "summering": "Coventry saknar en anfallare som kan hålla upp bollen och hoppas att Thiago fortsätter vara ur form. Brentford är svårslaget så länge ingen blir utvisad, och det är irritation i leden.",
    "delar": [
     {
      "lag": "Coventry City",
@@ -2787,9 +2895,9 @@
       }
      ],
      "text": [
-      "På forumet Sky Blues Talk ser flera supportrar fram emot onsdagen mer av plikt än av lust. Efter ännu en nedslående eftermiddag mot Chelsea känns den som en ”måste jag verkligen?”.",
-      "Coventry Telegraph ser ett mönster bakåt: mittbackarna har haft svårt mot snabba, rörliga anfallare, och nu väntar Igor Thiago. På forumet tror man däremot att Thiago är rejält ur form och att det är Damsgaard som ”drar i alla trådar” hos Brentford.",
-      "Framåt saknar laget Taiwo Awoniyi enormt, skriver tidningens reporter. Ingen annan i truppen kan hålla upp bollen som han."
+      "Efter ännu en tung eftermiddag mot Chelsea går många på forumet Sky Blues Talk till onsdagens match mer av plikt än av lust: ”måste jag verkligen?” Ändå ser de den som det bästa tillfället att ta poäng av de tre närmaste matcherna, och det vore enormt inför Ipswich.",
+      "Lokaltidningen skriver att laget saknar Taiwo Awoniyi oerhört, eftersom ingen annan i truppen kan hålla upp bollen som han.",
+      "Tidningen påpekar också att mittbackarna har haft svårt mot snabba och rörliga anfallare, och nu kommer Igor Thiago. Supportrarna tror ändå att han är ur form och att poängen hänger på att stänga Mikkel Damsgaard."
      ],
      "citat": {
       "sagt": "Det här laget skriker ju uppenbart efter en riktig anfallare.",
@@ -2799,16 +2907,22 @@
       "datum": "2026-12-28"
      },
      "namn": [
+      "Taiwo Awoniyi",
       "Igor Thiago",
-      "Thiago",
-      "Damsgaard",
-      "Taiwo Awoniyi"
+      "Mikkel Damsgaard"
      ],
-     "paSpel": "Poäng som ska ge luft inför den viktiga matchen mot Ipswich."
+     "paSpel": "Att slippa tre raka förluster inför den viktiga matchen mot Ipswich."
     },
     {
      "lag": "Brentford",
      "kallor": [
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "Schade Off? Toon Trauma & Tractor Boys Test | Brentford v Ipswich Preview Podcast Part 2",
+       "datum": "2026-12-25",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/schade-off-toon-trauma-tractor-boys-test-brentford-v-ipswich",
+       "typ": "podd"
+      },
       {
        "podd": "BeesBreakdown",
        "avsnitt": "Ipswich Breakdown",
@@ -2845,38 +2959,108 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Brentford hade svårt att spela sig ut bakifrån mot Ipswich. Enligt analysen berodde det dels på motståndarnas nya försvarsuppställning, dels på felpassningar från målvakten Ellery Balcombe.",
-         "s": "h",
+         "t": "En av värdarna tycker att laget såg helt ordinärt och läckande ut utan Caoimhín Kelleher och att mycket av stabiliteten kommer från honom. Andra invänder att det var bytet mitt i matchen som störde försvaret. Kelleher är tillbaka efter sin avstängning till Coventrymatchen.",
+         "s": "o",
          "podd": [
-          "BeesBreakdown"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-25"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Även när Brentford tog sig förbi Ipswichs mittblock lyckades laget inte hitta varandra i sista tredjedelen. Laget hade 59 procent bollinnehav men skapade få lägen mot ett kompakt försvar.",
-         "s": "h",
+         "t": "Lainey undrar om Schade någonsin blir jämn i Brentfordtröjan. Hon har sett honom förstöra försvar och sedan krypa in i sitt skal, och hon tror att hans offensiva lekfullhet har tränats bort samtidigt som försvarsspelet har blivit stabilt.",
+         "s": "o",
          "podd": [
-          "BeesBreakdown"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-25"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Brentford är obesegrat i de 13 ligamatcher som laget har avslutat med elva spelare och har förlorat alla tre där någon blev utvisad. Supportrarna tror inte att det är ett disciplinproblem. De menar att spelarna är naiva och låter sig lockas in i utvisningarna.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-25"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "En av värdarna ser Schade allt oftare se frustrerad ut på planen. Han tror att spelsystemet inte passar honom, och att påståendet att Schade filmar för att få frisparkar är en myt.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-25"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mot Liverpool och Brighton satte sig laget och försvarade sig med tio man. Supportrarna tror att Keith Andrews därför valde att anfalla med tio man mot Newcastle, men inte heller det fungerade.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-25"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Enligt ett rykte kan Brentford sälja Kevin Schade redan i januari om ett tillräckligt bud kommer. Han har inte skrivit på ett nytt kontrakt och har 18 månader kvar, och värdarna tror att klubben inte vill vänta tills avtalet bara har ett år kvar.",
+         "s": "h",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-25"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om Schade. Sherlock vill behålla honom: för första gången i Premier League har Brentford en bred trupp med alternativ överallt, och det är fel att sälja en nyckelspelare mitt i jakten på en Europaplats.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2026-12-25"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Mot Ipswich hade Brentford bollen men fick inte ut mycket av den: 59 procent bollinnehav och få lägen mot ett kompakt försvar.",
-      "Analyssajten BeesBreakdown pekar på uppspelen. Ipswichs nya försvarsuppställning och felpassningar från målvakten Ellery Balcombe gjorde det svårt att föra bollen framåt.",
-      "När laget väl tog sig förbi mittblocket hittade spelarna inte varandra i sista tredjedelen."
+      "Med elva man på planen har Brentford inte förlorat en enda ligamatch, men laget har förlorat varje match där någon har blivit utvisad. I podden Beesotted ser man ändå inget disciplinproblem.",
+      "Podden räknar med att Caoimhín Kelleher är tillbaka i målet, och en av värdarna tycker att laget såg helt ordinärt ut utan honom. Andra menar att det var bytet mitt i matchen som rubbade försvaret.",
+      "En supporter som stod bakom målet såg Kristoffer Ajer skälla ilsket på Igor Thiago när denne sköt i stolpen i stället för att passa. Så hårda ord mellan lagkamrater hade han aldrig sett i Brentford."
      ],
+     "citat": {
+      "sagt": "Jag tror att vi blir lurade in i de här utvisningarna lite grann. Det kan handla om naivitet.",
+      "vem": null,
+      "podd": "The Beesotted Brentford Pride of West London Podcast",
+      "typ": "podd",
+      "datum": "2026-12-25"
+     },
      "namn": [
-      "Ellery Balcombe"
-     ]
+      "Caoimhín Kelleher",
+      "Kristoffer Ajer",
+      "Igor Thiago"
+     ],
+     "paSpel": "Att hålla elva man på planen mitt i jakten på en Europaplats."
     }
    ]
   },
@@ -2889,10 +3073,10 @@
     "AFC Bournemouth"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-28T16:11:47.652Z",
-   "rubrik": "Äntligen ett Palace som håller hela matchen",
+   "skriven": "2026-12-28T18:57:20.567Z",
+   "rubrik": "Bortaklacken sjöng för mannen på bänken",
    "ingress": null,
-   "summering": "Palace har en backlinje som äntligen håller och en tränare som har läktaren med sig, men utan Mateta tvivlar supportrarna fortfarande på att det räcker.",
+   "summering": "Palace har fått tillbaka tron under Frank men saknar Mateta. I Bournemouth har pressen och glädjen försvunnit, och supportrarna vill se Evanilson från start.",
    "delar": [
     {
      "lag": "Crystal Palace",
@@ -3016,29 +3200,155 @@
       }
      ],
      "text": [
-      "Mot Arsenal höll trebackslinjen äntligen koncentrationen i alla 95 minuter, och på Holmesdale Online lyfter man fram Kamada, som pressade Arsenals mittfält så att det aldrig fick andas.",
-      "Frank har fått forumet med sig, även om många tycker att laget har lämnat poäng efter sig som borde ha tagits.",
-      "Oron heter Mateta. En supporter skriver rakt ut att laget inte är bättre än någon av bottenkonkurrenterna ”utan Mateta”. Enligt ryktet är skadan i alla fall inte långvarig."
+      "Ingen kan längre påstå att det var bättre under Sage, skriver man på Holmesdale Online, där Frank får äran för att ha gjort laget riktigt svårslaget. Mot Arsenal höll trebackslinjen koncentrationen i hela 95 minuter, och Kamada lät aldrig Arsenals mittfält pusta ut.",
+      "Optimismen har dock en gräns, och den heter Mateta. En supporter tror inte att laget är bättre än något av bottenlagen så länge anfallaren saknas. Enligt ett rykte på forumet är skadan inte långvarig."
      ],
      "citat": {
-      "sagt": "Han har gjort oss riktigt svårslagna. Ingen kan längre påstå att vi hade det bättre med Sage.",
-      "vem": "Canterbury Palace",
+      "sagt": "Kanske några bra värvningar i januari. Parish vet att det är nu eller aldrig.",
+      "vem": "Save Dwindlehurst",
       "podd": "Holmesdale Online",
       "typ": "forum",
-      "datum": "2026-12-27"
+      "datum": "2026-12-28"
      },
      "namn": [
-      "Kamada",
+      "Sage",
       "Frank",
+      "Kamada",
       "Mateta"
      ],
-     "paSpel": "Chansen att bygga vidare på Arsenalpoängen och dra ifrån botten."
+     "paSpel": "Att visa att poängen mot Arsenal var en början, inte en bonus."
     },
     {
      "lag": "AFC Bournemouth",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+       "avsnitt": "447 - From Chaos To Choreographed! How Spurs Exposed AFC Bournemouth",
+       "datum": "2026-12-27",
+       "adress": "https://www.afcbpodcast.com/podcasts/447-from-chaos-to-choreographed-how-spurs-exposed-afc-bournemouth",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Segerserien byggde på att Evanilson och Kluivert pressade motståndarna till misstag. Nu spelar Kluivert på kanten och Kroupi och Rayan i mitten, och då försvinner pressen helt. Rayan vill värdarna se på högerkanten där han kan driva, inte med ryggen mot mål.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna har Bournemouth inte vunnit någon av de tio ligamatcher Alex Scott har startat, men sex av sju utan honom. De ser det som ett tecken på att laget fungerar bättre med Ryan Christie, som överallt håller ihop omställningsspelet.",
+         "s": "h",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna tycker att Rose experimenterar för mycket med spelare på fel positioner och lagbyggen som inte fungerar. De menar att han beter sig som om laget låg näst sist, fast det inte finns någon anledning till panik.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Marcus Tavernier och Adrien Truffert har varit lagets pålitligaste spelare men har dykt samtidigt. Värdarna gissar på trötthet, men menar också att förändringarna runt dem har slagit ut dem.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Det kaos som gjorde Bournemouth svårläst har ersatts av ett försiktigt, inövat och förutsägbart spel med samma passningsmönster varje vecka. En av värdarna säger att han för första gången på länge tyckte att laget var tråkigt att se på.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Det enda som har hållit är António Silva, som värdarna kallar lagets bästa spelare i varje match. Mot Spurs ville en av dem hellre släppa in ett andra mål än se Silva få ett gult kort, så viktig anser han att mittbacken är.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Bortasektionen i London var nästan tyst, delvis för att många som inte var Bournemouthfans hade kommit över biljetter. Det enda riktiga ropet kom när Kroupi eller Rayan tappade bollen och klacken började sjunga Evanilsons sång.",
+         "s": "h",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Före matchen sa Rose att glädjen hade försvunnit ur Evanilsons spel. Det tolkar värdarna som att anfallaren är missnöjd och petades för att han surat. En av dem tycker att det är inkonsekvent att samtidigt spela Scott, som är på väg bort.",
+         "s": "b",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "När Kroupi eller Rayan tappade bollen mot Spurs i London började den annars nästan tysta bortaklacken sjunga Evanilsons sång. Rose har sagt att glädjen har försvunnit ur anfallarens spel, och i podden Back Of The Net tolkar man det som att han petades för att han surat. Värdarna kräver att han startar på onsdag, längst fram.",
+      "Segerserien byggde på att Evanilson och Kluivert pressade motståndarna till misstag. Med Kroupi och Rayan i mitten och Kluivert på kanten är pressen ”borta”. Det enda som håller är mittbacken António Silva, ”vår bästa spelare i varje match just nu”."
+     ],
+     "citat": {
+      "sagt": "Det är sådana små saker. Jag tycker helt enkelt att vi är ett bättre lag med en sådan som Christie i laget.",
+      "vem": null,
+      "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+      "typ": "podd",
+      "datum": "2026-12-27"
+     },
+     "namn": [
+      "Kroupi",
+      "Rayan",
+      "Evanilson",
+      "Rose",
+      "Kluivert",
+      "António Silva"
+     ],
+     "paSpel": "Om Rose slutar mixtra och ger Evanilson platsen längst fram tillbaka."
     }
    ]
   },
