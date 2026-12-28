@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T16:58:54.897Z",
+ "uppdaterad": "2026-12-28T17:27:48.119Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1113,14 +1113,21 @@
     "Liverpool"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-28T16:09:03.498Z",
-   "rubrik": "Villa tänker inte låta Liverpool spela basket",
+   "skriven": "2026-12-28T17:27:48.119Z",
+   "rubrik": "Liverpool får vinna varje match två gånger",
    "ingress": null,
-   "summering": "Villa går in med guldtro och en plan att strypa tempot, men med ett mittfält som saknar fart. Liverpool skapar lägen men slarvar bort dem, och truppen är både sjuk och trött.",
+   "summering": "Villas trupp är så bred att rotationen blivit ett vapen, men farten på mittfältet oroar. Liverpool skapar mycket, håller sällan en ledning och vet inte riktigt vad det ska tro om Isak.",
    "delar": [
     {
      "lag": "Aston Villa",
      "kallor": [
+      {
+       "podd": "The Villa Filler Podcast",
+       "avsnitt": "13 GAMES UNBEATEN! Aston Villa 2-0 Leeds REACTION - The Villa Filler Podcast",
+       "datum": "2026-12-27",
+       "adress": "https://podcasters.spotify.com/pod/show/thevillafiller/episodes/13-GAMES-UNBEATEN--Aston-Villa-2-0-Leeds-REACTION---The-Villa-Filler-Podcast-e3v5vt4",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Villa",
        "avsnitt": "Aston Villa vs. Liverpool Wed 12/30/26 15:15 Eastern Standard Time *8:15 GMT ;-) · Aston Villa v Leeds, Saturday 26th December 2026, 12.30pm · The Alejandro Garnacho Thread",
@@ -1138,24 +1145,63 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "En supporter har hört att Liverpool saknar Kerkez (avstängd), Van Dijk och Gravenberch, och att Gakpo och Barcola är stora frågetecken.",
-         "s": "h",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "För några månader sedan visste varken supportrarna eller Unai Emery vilken som var den bästa elvan, och rotationen var en del av problemet. Nu ser värdarna rotationen som en av lagets största styrkor, och det är mest spelarnas förtjänst.",
+         "s": "o",
+         "podd": [
+          "The Villa Filler Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Villa vann mot Leeds på halvfart. För några månader sedan straffades laget i just sådana matcher och tappade poäng i slarviga hemmaoavgjorda. Nu räcker andra eller tredje växeln.",
+         "s": "o",
+         "podd": [
+          "The Villa Filler Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Samarbetet mellan Johan Manzambi och Nicolas Jackson har blivit lagets vapen. Lagkamraterna har lärt sig när Jackson drar iväg på djupet och slår passningen i rätt ögonblick.",
+         "s": "h",
+         "podd": [
+          "The Villa Filler Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ross Barkley var ett oväntat val mot Leeds höga press, men han löste den med lugna, korta passningar. Värdarna menar att en del fans håller hans prydliga spelstil emot honom fast den är just det som behövs under press.",
+         "s": "o",
+         "podd": [
+          "The Villa Filler Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Boubacar Kamara har efter en ojämn period börjat likna sig själv från före skadan. Mittfältet, som var lagets svaga punkt för några månader sedan, håller nu även utan den avstängde João Gomes.",
+         "s": "h",
+         "podd": [
+          "The Villa Filler Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Det som oroar mest inför Liverpool är bristen på fart på mittfältet. Boubacar Kamara och Ross Barkley var bra mot Leeds men klarade inte tempot när en inhoppare sprang rakt igenom laget två gånger.",
          "s": "o",
@@ -1166,33 +1212,6 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "John McGinn kom tyst in i säsongen men är nu inne i en av sina toppformer. Han var lysande i första halvlek mot Leeds.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-12-26"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "klubb",
-       "punkter": [
-        {
-         "t": "Villa ligger bara nio poäng efter ett hackande Arsenal, och supportrarna börjar tro på ligaguld redan i år. Laget är bäst i ligan på bortaplan, men hemmasegrarna måste börja komma.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -1200,75 +1219,60 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Unai Emery brukar lyckas mot Iraola, eftersom hans lag tappar udden när matchen inte får bli fram och tillbaka. Får Kamara stopp på Szoboszlais distansskott tror supportrarna att det ordnar sig.",
-         "s": "o",
+         "t": "Värdarna tyckte att Villa ibland verkade spara på krafterna mot Leeds med Liverpoolmatchen i tankarna.",
+         "s": "h",
          "podd": [
-          "Vital Villa"
+          "The Villa Filler Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna fruktar att Alexander Isak, den dyra anfallaren som inte har hittat formen, ska vakna till liv just mot Villa. De vill hellre att han blir petad.",
+         "t": "Supportrarna ser Liverpool som det verkliga provet på var laget står. Med en seger går Villa förbi Liverpool i tabellen, och julperioden de bävade för för några månader sedan ser de nu fram emot.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "The Villa Filler Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Liverpools elva ser svag ut jämfört med det Klopp brukade ställa på plan. Supportrarna kallar värvningarna vårdslösa och tror inte att det blir bättre nu när Edwards kliver av.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Villa är ligans formlag och slog ett Leeds som låg femma utan att behöva växla upp. Därför tror supportrarna på laget, även om Liverpool kan höja sig.",
-         "s": "o",
-         "podd": [
-          "Vital Villa"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Vital Villa har man börjat prata om ligaguld redan i år, med ett hackande Arsenal bara nio poäng före. Inför Liverpool litar supportrarna på att Unai Emery än en gång ska kunna stoppa Iraolas lag genom att inte låta matchen bli ”en basketmatch”.",
-      "Oron gäller mittfältet. Boubacar Kamara och Ross Barkley var bra mot Leeds, men en inhoppare sprang ändå rakt igenom laget två gånger.",
-      "Den mörkaste farhågan är att den formsvage Alexander Isak ska vakna till liv just på onsdag."
+      "I The Villa Filler Podcast har rotationen gått från att vara en del av problemet till att bli en av lagets största styrkor. Leeds besegrades på halvfart, och värdarna anade att laget spelade med ”Liverpoolmatchen i bakhuvudet”.",
+      "Vapnet framåt är samarbetet mellan Johan Manzambi och Nicolas Jackson, där lagkamraterna har lärt sig exakt när Jackson drar iväg på djupet. På forumet Vital Villa oroar man sig i stället för farten på mittfältet.",
+      "Boubacar Kamara och Ross Barkley var bra mot Leeds, men en inhoppare sprang rakt igenom laget två gånger."
      ],
      "citat": {
-      "sagt": "En dyr anfallare ur form som sedan möter oss, det har alla kännetecken på att han plötsligt hittar formen.",
-      "vem": "Chieftoast",
-      "podd": "Vital Villa",
-      "typ": "forum",
-      "datum": "2026-12-28"
+      "sagt": "Att vinna den här utan att någonsin behöva trampa gasen i botten och spela för fullt tycker jag är väldigt lovande.",
+      "vem": "Dan Wiseman",
+      "podd": "The Villa Filler Podcast",
+      "typ": "podd",
+      "datum": "2026-12-27"
      },
      "namn": [
-      "Unai Emery",
+      "Johan Manzambi",
+      "Nicolas Jackson",
       "Boubacar Kamara",
-      "Ross Barkley",
-      "Alexander Isak"
+      "Ross Barkley"
      ],
-     "paSpel": "Ett steg mot guldet som supportrarna börjat tro på, och efterlängtade hemmapoäng."
+     "paSpel": "Lackmustestet på om guldtron som börjar gro bland supportrarna håller."
     },
     {
      "lag": "Liverpool",
      "kallor": [
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "Misfiring Liverpool Drop More Points | The Anfield Wrap",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Hull v Liverpool · The SIR Kenny Dalglish Public House · Injury update 2026/2027",
@@ -1341,28 +1345,6 @@
           "2026-12-28"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Florian Wirtz, Bradley Barcola och Cody Gakpo är osäkra efter skador och sjukdom. Barcola och Gakpo fanns inte ens i matchtruppen mot Hull.",
-         "s": "h",
-         "podd": [
-          "Anfield Index"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Milos Kerkez är avstängd mot Aston Villa efter sitt femte gula kort i ligan mot Hull. Kostas Tsimikas väntas ta hans plats som vänsterback.",
-         "s": "b",
-         "podd": [
-          "Liverpool Australia"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -1370,59 +1352,81 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Supportrarna ser ett återkommande mönster: när något går emot Liverpool tappar laget plan och lugn och tar för lång tid på sig att återta kontrollen. De vill också att Alexander Isak tar sig i kragen.",
-         "s": "o",
+         "t": "Liverpool har tagit ledningen med 1–0 i sex av de senaste åtta matcherna men gjort nästa mål bara en gång. Laget kan inte hålla en ledning och tvingas därför vinna varje match två gånger.",
+         "s": "h",
          "podd": [
-          "NOT606"
+          "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Liverpool skapar mycket men gör för få mål, och supportrarna tycker att laget sedan verkar förvånat över att det inte räckte till seger.",
+         "t": "Högerkanten med Jeremie Frimpong och Rio Ngumoha på rätt fot var förödande mot Hull. Värdarna tycker att kritiken mot Frimpong har varit orättvis och tror att Ngumoha kan bli lagets bästa spelare vid säsongens slut.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Rio Ngumoha och Jeremie Frimpong ställde till det rejält för motståndarna på sin kant mot Hull, och supportrarna förstår inte varför tränaren bytte ut Ngumoha.",
+         "t": "En av värdarna menar att Alexander Isak är en ojämn målskytt som laget ändå är helt beroende av. Ingen kan ersätta honom när han missar, och efter den stora missen mot Hull verkade han tveka i allt.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Trots enorma summor på anfallsspelare har Liverpool bara gjort ett mål mer än Hull den här säsongen. Arne Slots efterträdare har samtidigt tätat försvaret kraftigt, och laget har bara förlorat en bortamatch.",
+         "s": "h",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Var och en ser sitt eget problem bekräftat varje vecka: slarv med chanserna i första halvlek, ett lag som inte kan spela med ledning, en för tunn bänk. Samma mönster upprepas, och supportrarna driver sig själva till vansinne.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Forumet NOT606 och Anfield Index ser samma sak: Liverpool skapar lägen i mängd, gör för få mål och verkar sedan ”förvånade över att vi inte vann”. När något går emot laget tappar det dessutom lugnet och tar alldeles för lång tid på sig att återta kontrollen.",
-      "Mycket av ilskan riktas mot Alexander Isak, och Anfield Index tror att Víctor Muñoz kan få leda anfallet medan Isak letar självförtroende.",
-      "Ljuspunkten mot Hull, i en vecka då febern gått runt i truppen, var Rio Ngumoha och Jeremie Frimpong på samma kant, tills Ngumoha byttes ut."
+      "I The Anfield Wrap har man hittat säsongens formel: ta ledningen och vinn sedan matchen en gång till. Ledningsmålen kommer ofta sent i första halvlek, lag och läktare andas ut, och efter paus är momentet borta.",
+      "Alexander Isak delar studion: en värd kallar honom en opålitlig målskytt som laget ändå hänger på, medan en annan tyckte att han var farlig hela första halvlek mot Hull. Ljuspunkten är högerkanten, där Jeremie Frimpong och Rio Ngumoha var förödande.",
+      "Podden tror att Ngumoha kan bli lagets bästa spelare, och på forumet NOT606 begriper ingen varför han byttes ut."
      ],
      "citat": {
-      "sagt": "Jag förstår inte varför Rio byttes ut när han och Frimpong härjade fritt på den kanten.",
-      "vem": "Solid Air",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-12-26"
+      "sagt": "När jag tittar på Liverpool ser jag bara ett lag som ännu inte riktigt vet vad det är.",
+      "vem": null,
+      "podd": "The Anfield Wrap",
+      "typ": "podd",
+      "datum": "2026-12-28"
      },
      "namn": [
       "Alexander Isak",
-      "Víctor Muñoz",
-      "Rio Ngumoha",
-      "Jeremie Frimpong"
-     ]
+      "Jeremie Frimpong",
+      "Rio Ngumoha"
+     ],
+     "paSpel": "Att ta sig helskinnad från Villa Park inför Coventry och Sunderland."
     }
    ]
   },
