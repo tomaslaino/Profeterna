@@ -150,9 +150,14 @@ export async function gym(o) {
   const Qn = () => new THREE.Quaternion();
   const UPP = V(0, 1, 0);
   const delade = v.delade();
-  await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px VT323'].map((f) => document.fonts.load(f).catch(() => {})));
-  const L = await lokal(v, { TEL, MATT });
+  // (skulden, typsnitten och bilden av rummet hämtas samtidigt som gänget byggs)
+  let forsta = o.data(); forsta.catch(() => {});
+  const typsnitt = Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px VT323'].map((f) => document.fonts.load(f).catch(() => {})));
+  await typsnitt;
+  const L = lokal(v, { TEL, MATT });
   const { scen, ror, kast } = L;
+  const kam = new THREE.PerspectiveCamera(MATT.kamera.fov, 1, 10, 6000);
+  const byggs = L.bygg(kam);
 
   // ---------- vi tre ----------
 
@@ -219,7 +224,7 @@ export async function gym(o) {
     return p;
   }
   const folk = [];
-  for (const i of [0, 1, 2]) { folk.push(v.grovt(0.6, () => figur(i))); if (o.andas) await o.andas(); }
+  for (const i of [0, 1, 2]) { folk.push(v.grovt(0.6, () => figur(i))); byggs.push(...L.bygg(kam, folk[i].g.fig)); if (o.andas) await o.andas(); }
   const [DL, DT, DJ] = folk;
 
   // ---------- ställningarna ----------
@@ -958,7 +963,6 @@ export async function gym(o) {
 
   // ---------- kameran och duken ----------
 
-  const kam = new THREE.PerspectiveCamera(MATT.kamera.fov, 1, 10, 6000);
   // Bildpunkterna: så skarpt som enheten orkar, och glesare om bilderna tar för lång tid (kanna)
   let glesare = 1;
   let W = 0; let H = 0;
@@ -979,7 +983,7 @@ export async function gym(o) {
     stangarna(); L.tick(t);
     for (const o1 of folk) visa(o1);
     skugga();
-    L.rita(kam);
+    L.mala(kam);
   }
   // Det som skymmer ljuset nära en yta (klot i rum-gym-lokal.js): fötterna, bålen, huvudet och händerna, och skivorna.
   const kl1 = V(0, 0, 0);
@@ -987,7 +991,7 @@ export async function gym(o) {
     let n = 0; const satt = (p, rad) => L.klot(n++, p.x, p.y, p.z, rad);
     for (const o1 of folk) {
       const { P, F } = o1;
-      for (const f of P.f) satt(kl1.set(0, -2, 5).applyQuaternion(f.q).add(f.p), 13);
+      for (const f of P.f) satt(kl1.set(0, -3, 8).applyQuaternion(f.q).add(f.p), 17);
       satt(kl1.copy(P.h), F.w * 0.86); satt(kl1.set(0, F.torso * 0.62, 0).applyQuaternion(P.q).add(P.h), F.w * 0.96);
       satt(huvudet(o1), F.head.rx * 0.95);
       for (const a of P.a) satt(a.p, 8);
@@ -1110,14 +1114,12 @@ export async function gym(o) {
   let hamtT = 0;
   async function hamta() {
     clearTimeout(hamtT);
-    try { const d = await o.data(); if (!SK.streck) { SK.data = skulden(d.rounds, d.gjort); tavlan(); if (o.calm || o.frys != null) bild(); } } catch { /* tavlan står kvar som den var */ }
+    const d0 = forsta || o.data(); forsta = null;
+    try { const d = await d0; if (!SK.streck) { SK.data = skulden(d.rounds, d.gjort); tavlan(); if (pa && (o.calm || o.frys != null)) bild(); } } catch { /* tavlan står kvar som den var */ }
     if (pa && o.frys == null) hamtT = setTimeout(hamta, 20000);
   }
 
-  storlek();
   L.klocka.satt('1:30'); L.bandspelare.pa(o.radio.pa());
-  await hamta();
-  try { await Promise.all(L.bygg(kam)); } catch { /* då byggs de med första bilden */ }
   addEventListener('resize', nyStorlek);
   let nyT = 0;
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
@@ -1125,8 +1127,8 @@ export async function gym(o) {
   const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { visa, tavlan, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
   if (prov) window.__gym = prov;
 
-  return {
-    start() { pa = true; bild(); if (o.calm || o.frys != null) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); },
+  const har = {
+    start() { pa = true; storlek(); bild(); if (o.calm || o.frys != null) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); },
     ut() {
       pa = false; cancelAnimationFrame(raf); clearTimeout(hamtT); clearTimeout(nyT); clearTimeout(stillaT);
       removeEventListener('resize', nyStorlek); document.removeEventListener('visibilitychange', synlig);
@@ -1145,4 +1147,7 @@ export async function gym(o) {
       r.renderLists.dispose();
     },
   };
+  // (svarar tjänsten långsamt skrivs skulden på tavlan när den kommer; går bilden av rummet inte att hämta går man ut igen)
+  try { await Promise.all([Promise.race([hamta(), new Promise((k) => setTimeout(k, 900))]), ...byggs, ...L.bygg(kam)]); } catch (fel) { har.ut(); har.kasta(); throw fel; }
+  return har;
 }

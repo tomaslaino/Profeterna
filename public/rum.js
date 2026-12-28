@@ -5124,11 +5124,27 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const p = f.port();
     f.el.style.setProperty('--port-x', `${Math.round(p.x)}px`);
     f.el.style.setProperty('--port-y', `${Math.round(p.y)}px`);
-    // (modulerna hämtas medan man går mot porten)
-    const mod = import('./rum-gym.js');
-    mod.catch(() => {});
+    // Modulerna hämtas och gymmet byggs medan man går mot porten. Duken visar fasaden så länge: gymmet rör den först när
+    // det startar.
+    const bygg = async () => {
+      const m = await import('./rum-gym.js');
+      if (R.gym !== G) return null;
+      const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
+      return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null, takt: () => (KVAL[R.kval] || KVAL[0]).takt,
+        ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
+        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+    };
+    let bygge = null;
     const inne = async () => {
-      if (R.gym !== G) return;
+      if (R.gym !== G) {
+        // (man hann gå ut medan det byggdes)
+        const g = await bygge.catch(() => null);
+        if (g) {
+          g.ut();
+          g.kasta();
+        }
+        return;
+      }
       glas(f, false);
       f.vila(true);
       el.style.background = '';
@@ -5136,18 +5152,13 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       G.hem = { c, foralder: c.parentNode, fore: c.nextSibling, stil: c.style.cssText };
       c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;transform:none;filter:none;opacity:1;visibility:visible;z-index:0';
       el.prepend(c);
-      const v = R.fig.verkstad();
-      v.lana(true);
-      const m = await mod;
-      if (R.gym !== G) return;
-      const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
-      const g = await m.gym({ v, el, duk: c, calm: calm(), frys: still() ? R.frozen : null, takt: () => (KVAL[R.kval] || KVAL[0]).takt,
-        ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
-        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+      R.fig.verkstad().lana(true);
+      const g = await bygge;
       if (R.gym !== G) {
-        // (man hann gå ut medan det byggdes)
-        g.ut();
-        g.kasta();
+        if (g) {
+          g.ut();
+          g.kasta();
+        }
         return;
       }
       G.g = g;
@@ -5161,11 +5172,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     });
     if (!glid) {
       G.morker.classList.add('pa');
+      bygge = bygg();
       prova();
     } else {
       f.el.classList.add('till-porten');
       void G.morker.offsetWidth;
       G.morker.classList.add('pa');
+      // (när förstoringen har kommit i gång: den går på grafikkortet och stannar inte av bygget)
+      bygge = new Promise((k) => setTimeout(k, 50)).then(bygg);
+      bygge.catch(() => {});
       setTimeout(prova, 430);
     }
     return true;

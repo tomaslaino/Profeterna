@@ -44,8 +44,19 @@ function hamta(namn) {
   }
   return hamtade.get(namn);
 }
+// Uppackad till bildpunkter, vid sidan av allt annat. Den första gången är det gjort innan man är inne. (En telefon på
+// tvären visar datorns vy i en liten ruta: halva bilden räcker.)
+const uppackade = new Map();
+function packaUpp(namn, bredd = 0) {
+  const k = `${namn}|${bredd}`; const l = uppackade.get(k) || hamta(namn).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(bredd ? { resizeWidth: bredd, resizeQuality: 'high' } : {}) }));
+  uppackade.delete(k);
+  return l;
+}
 const vyNamn = (TEL) => (TEL ? 'tel' : 'dator');
-if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) for (const s of ['', '-ljus']) hamta(`gym-${vyNamn(innerHeight > innerWidth)}${s}`).catch(() => {});
+if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) {
+  const n = vyNamn(innerHeight > innerWidth);
+  for (const s of ['', '-ljus']) { if (n === 'dator' && Math.min(innerWidth, innerHeight) < 500) hamta(`gym-${n}${s}`).catch(() => {}); else { const l = packaUpp(`gym-${n}${s}`); l.catch(() => uppackade.delete(`gym-${n}${s}|0`)); uppackade.set(`gym-${n}${s}|0`, l); } }
+}
 
 // ---------- former ----------
 
@@ -176,7 +187,7 @@ const BRUS = 'float brus(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0
 const SKUGGAN = `
 #include <common>
 #include <packing>
-uniform vec4 uKlot[${KLOT}]; uniform vec3 uL;
+uniform vec4 uKlot[${KLOT}]; uniform vec3 uL; uniform vec3 uRor[2]; // lysrören
 #ifdef KARTA
 uniform sampler2D uSk; uniform vec4 uSkK; // kartans storlek, nära, bort, tangens av halva vinkeln
 #endif
@@ -202,9 +213,13 @@ float synligt() {
 void main() {
   vec3 n = normalize(vN); float nara = 1.0; float rakt = 1.0;
   vec3 tl = uL - vW; float dl = length(tl); tl /= dl; float vand = max(0.0, dot(n, tl));
+  float ror[2]; vec3 rl[2]; for (int j = 0; j < 2; j++) { ror[j] = 1.0; rl[j] = normalize(uRor[j] - vW); }
   for (int i = 0; i < ${KLOT}; i++) {
     vec4 k = uKlot[i]; vec3 v = k.xyz - vW; float d2 = dot(v, v); float r2 = k.w * k.w;
-    if (r2 < 1.0 || d2 > r2 * 60.0) continue;
+    if (r2 < 1.0) continue;
+    // skuggan av ett klot under ett lysrör: mjukare ju längre bort klotet är
+    for (int j = 0; j < 2; j++) { float b = dot(v, rl[j]); if (b > 0.0) { float w = 5.0 + b * 0.34; ror[j] *= 1.0 - min(1.0, r2 * 1.6 / (w * w)) * (1.0 - smoothstep(-0.6, 0.7, (sqrt(max(0.0, d2 - b * b)) - k.w) / w)); } }
+    if (d2 > r2 * 60.0) continue;
     float d = sqrt(d2);
     nara *= 1.0 - 0.86 * clamp(dot(n, v) / d * 0.75 + 0.25, 0.0, 1.0) * min(1.0, r2 / d2);
 #ifndef KARTA
@@ -215,7 +230,12 @@ void main() {
 #ifdef KARTA
   rakt = synligt();
 #endif
-  gl_FragColor = vec4(1.0 - (1.0 - rakt) * smoothstep(0.0, 0.12, vand), nara, 0.0, 1.0);
+  rakt = 1.0 - (1.0 - rakt) * smoothstep(0.0, 0.12, vand) * 0.45;
+  // (var och en av lamporna skymmer så mycket av ljuset som den ger just där)
+  float a = 0.0; float g = 1e-9;
+  for (int j = 0; j < 2; j++) { vec3 q = uRor[j] - vW; float w = max(0.0, dot(n, rl[j])) / dot(q, q); a += w * ror[j]; g += w; }
+  rakt *= mix(1.0, a / g, min(1.0, g * 4e5));
+  gl_FragColor = vec4(rakt * rakt, pow(nara, 1.9), 0.0, 1.0);
 }`;
 const FRAG = `
 uniform sampler2D uHel; uniform sampler2D uLjus; uniform sampler2D uSkugga; uniform vec2 uSkP; uniform vec4 uBlink; uniform vec2 uRes; uniform float uTopp;
@@ -239,7 +259,7 @@ void main() {
   gl_FragColor.rgb += (brus(gl_FragCoord.xy + 17.0) - 0.5) / 255.0;
 }`;
 
-export async function lokal(v, { TEL, MATT }) {
+export function lokal(v, { TEL, MATT }) {
   const { THREE, r, mergeGeometries, LATT, canvasTex } = v;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const { TAK, BAK } = MATT;
@@ -262,18 +282,19 @@ export async function lokal(v, { TEL, MATT }) {
   // ---------- rummet, som en bild ----------
 
   const namn = vyNamn(TEL); const vy = VY[namn];
-  const bilden = async (n, o) => {
-    const b = await hamta(n);
-    // (en telefon på tvären visar datorns vy i en liten ruta: halva bilden räcker)
-    const liten = LATT && !TEL;
-    const im = await createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(liten ? { resizeWidth: Math.round(vy.W / 2), resizeQuality: 'high' } : {}) });
-    const t = new THREE.Texture(im); Object.assign(t, { flipY: false, generateMipmaps: !LATT, minFilter: LATT ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter, needsUpdate: true, ...o });
-    // (när den ligger på grafikkortet behövs den inte i datorns minne också)
-    t.onUpdate = () => { if (im.close) im.close(); t.onUpdate = null; };
+  const pa = [];
+  const bilden = (n, o) => {
+    const t = new THREE.Texture(); Object.assign(t, { flipY: false, generateMipmaps: !LATT, minFilter: LATT ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter, ...o });
+    pa.push(packaUpp(n, LATT && !TEL ? Math.round(vy.W / 2) : 0).then((im) => {
+      t.image = im; t.needsUpdate = true;
+      // (när den ligger på grafikkortet behövs den inte i datorns minne också)
+      t.onUpdate = () => { if (im.close) im.close(); t.onUpdate = null; };
+      r.initTexture(t);
+    }));
     kast.push(t);
     return t;
   };
-  const [hel, ljus] = await Promise.all([bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }), bilden(`gym-${namn}-ljus`, {})]);
+  const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {});
   const bk = bakKamera(THREE, MATT, vy);
   const LJ = MATT.ljus;
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
@@ -288,7 +309,7 @@ export async function lokal(v, { TEL, MATT }) {
   const skuggYta = new THREE.ShaderMaterial({
     vertexShader: SKUGG_VERT, fragmentShader: SKUGGAN, toneMapped: false,
     defines: { ...(karta ? { KARTA: 1 } : {}), LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
-    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) } },
+    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uRor: { value: (TEL ? [-55, 55] : [-250, 270]).map((x) => V(x, TAK - 64, 40)) } },
   });
   const skuggScen = new THREE.Scene(); kast.push(skuggYta);
   {
@@ -343,7 +364,7 @@ export async function lokal(v, { TEL, MATT }) {
   }
   scen.matrixWorldAutoUpdate = false;
   const klar0 = new THREE.Color();
-  function rita(kam) {
+  function mala(kam) {
     scen.updateMatrixWorld();
     if (karta) {
       scen.traverse((x) => { if (x.isMesh) { if (x.castShadow) x.layers.enable(1); else x.layers.disable(1); } });
@@ -554,7 +575,13 @@ export async function lokal(v, { TEL, MATT }) {
   // topp: hur långt ner det är mörkare upptill, i bildpunkter
   const storlek = (W, H, topp = 0) => { yta.uniforms.uRes.value.set(W, H); yta.uniforms.uTopp.value = topp; const w = Math.round(W * SKUGG_DEL); const h = Math.round(H * SKUGG_DEL); skuggRut.setSize(w, h); yta.uniforms.uSkP.value.set(1 / w, 1 / h); };
 
-  const bygg = (kam) => [r.compileAsync(scen, kam), r.compileAsync(skuggScen, kam)];
+  // Grafikkortets program byggs medan resten görs i ordning: x är det som just blev klart, och utan x allt.
+  const bygg = (kam, x = null) => {
+    if (x) return [r.compileAsync(x, kam, scen)];
+    const ut = [...pa, r.compileAsync(scen, kam)];
+    r.setRenderTarget(skuggRut); ut.push(r.compileAsync(skuggScen, kam)); if (karta) ut.push(r.compileAsync(new THREE.Mesh(droppe.geometry, djup), kam, scen)); r.setRenderTarget(null);
+    return ut;
+  };
 
-  return { scen, bygg, ror, stang, hantel, tavla, klocka, bandspelare, klot, storlek, rita, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+  return { scen, bygg, ror, stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }
