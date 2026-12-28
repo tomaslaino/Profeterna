@@ -8895,6 +8895,20 @@ sätt:
 | Tabellen | Matchrutans *Tabellen* (`leagueTable`): samma kolumner och rader, men bara utdraget runt lagen | `data/teams/<division>.json` |
 | Mötena | Kortregistrets kort om mötet (`motet` i rum-register.js) | `meetings`, `pastMeetings` |
 
+**En tidigare match** (2026-12-28, användarens önskemål: "när man klickar på en av de tidigare matcherna … ska man komma
+till en informationssida"). Rutorna i *Form* går att klicka på, och matchens eget blad läggs ovanpå matchbladet. Krysset,
+Esc, ett klick utanför och bakåt tar bort det först, och då är man tillbaka vid samma ruta. *Matchen* visar målen med
+ställningen i mitten, minuten, målgöraren och assist, straff eller självmål, och därtill röda kort (*tio man i 45 min*),
+missade straffar och spelare som byttes ut skadade. Under det står xG, stora chanser, skott, skott på mål och bollinnehav
+och spelbolagens odds före avspark med utfallet struket under (*1 betalade 3,22*). *Startelvor* är samma sida som i
+matchbladet. Gula kort, hörnor och vanliga byten är utelämnade med flit, eftersom de inte hjälper nästa tips.
+
+Bygget lägger bara till vilken match rutan gäller (`teams.*.senaste[].match`, `matchRef` i src/matches.js), och rapporten
+hämtas i webbläsaren vid klicket (`tidigare` i [public/matchruta.js](public/matchruta.js)): händelserna ur ESPN och
+siffrorna ur 365Scores, som matchen hittas i på lagen och avsparken. En ruta utan match hos ESPN (National League) och ett
+dolt resultat går inte att klicka på. Målen i rapporten är räknade mot slutresultatet i 112 matcher, och alla stämde.
+ESPN svarar inte en huvudlös webbläsare, så bladet provas i ett vanligt fönster.
+
 **Landskamperna i matchbladet** (2026-11-13, användarens önskemål: "Uppdatera hela hemsidan utefter detta"). För en
 landskamp står tiden och under den tävlingen och gruppen, *Nations League · Grupp B4*, mellan lagen; ett namn som då
 inte ryms (*Bosnien & Hercegovina*) står med det kortare (`trangt`). På Lagen heter delen *Nations League hittills*, med
