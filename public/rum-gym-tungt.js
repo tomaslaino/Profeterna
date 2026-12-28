@@ -249,12 +249,11 @@ export function tungt(G) {
   // p: en ställning innan den blir rummets (varld). m: hur mycket.
   function trott(o1, p, m = Math.max(o1.slut, o1.motv || 0)) {
     if (m < 0.01) return p;
-    const a = Math.sin(G.nu() * andfart(o1) + o1.fas);
+    const a = G.andas(o1);
     p.hoft[0] -= o1.F.legs * 0.035 * m - 0.7 * a * o1.slut; p.lut = (p.lut || 0) + 0.2 * m + 0.035 * a * o1.slut;
     if (p.huvud) p.huvud = [p.huvud[0] + 0.2 * m - 0.1 * a * o1.slut, p.huvud[1], p.huvud[2]];
     return p;
   }
-  const andfart = (o1) => 3.6 + 3.6 * o1.slut;
 
   // ---------- betala ----------
 
@@ -262,7 +261,7 @@ export function tungt(G) {
   const skvatt = (o1, n, kraft = 1) => { for (let i = 0; i < n; i++) dropp1(o1, kraft); };
   function* betala(o1) {
     const { blanda, hall } = G; const F = o1.F;
-    const an = () => Math.sin(G.nu() * andfart(o1) + o1.fas);
+    const an = () => G.andas(o1);
     // (munnen går med andningen: öppen in, rund ut)
     const flasa = () => { o1.minNu = an() > -0.1 ? 'flam' : 'pust'; };
     const q = { u: 0, s: 0, v: 0, n: 0.12, r: 0, ut: 0 };
@@ -361,7 +360,7 @@ export function tungt(G) {
   }
   // Hämtar andan vid sidan av mattan: dubbelvikt, rätar på sig, och ner igen.
   function* andan(o1, tid, bryt) {
-    const { blanda } = G; const fran = G.nu(); const an = () => Math.sin(G.nu() * andfart(o1) + o1.fas);
+    const { blanda } = G; const fran = G.nu(); const an = () => G.andas(o1);
     yield* blanda(o1, () => knahand(o1, an(), 0.92, o1), 0.9);
     while (G.nu() - fran < tid && !bryt()) { o1.minNu = 'bas'; o1.P = knahand(o1, an(), 0.92 + 0.05 * Math.sin((G.nu() - fran) * 0.9), o1); yield; }
     yield* blanda(o1, () => G.star(o1), 1.2);
@@ -375,11 +374,11 @@ export function tungt(G) {
   // Minen när hen inte gör något särskilt: flåsar så länge hen är slut, och ser tung ut på väg till mattan.
   function minen(o1) {
     const m = o1.minNu || 'bas'; if (m !== 'bas' && !(m === 'skratt' && o1.slut > 0.35)) return m;
-    if (o1.slut > 0.3) return Math.sin(G.nu() * andfart(o1) + o1.fas) > -0.1 ? 'flam' : 'pust';
+    if (o1.slut > 0.3) return G.andas(o1) > -0.1 ? 'flam' : 'pust';
     return o1.motvillig || o1.slut > 0.14 ? 'tungt' : m;
   }
   // Bröstkorgen: vidgas med varje andetag.
-  function brostet(o1) { const m = Math.max(o1.slut, o1.flas * 0.5); const a = Math.sin(G.nu() * andfart(o1) + o1.fas); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
+  function brostet(o1) { const m = 0.24 + 0.76 * Math.max(o1.slut, o1.flas * 0.5); const a = G.andas(o1); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
 
   function ny(o1) { Object.assign(o1.min, miner(o1.k)); Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
   return { ny, betala, andan, vila, minen, trott, brostet, droppar };
