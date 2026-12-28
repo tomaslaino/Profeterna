@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:17:33.660Z",
+ "uppdaterad": "2026-12-28T16:19:33.743Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -3065,6 +3065,96 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-28T16:10:57.343Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879194",
+   "match": "Aston Villa – Liverpool",
+   "avspark": "2026-12-30T20:15Z",
+   "writtenAt": "2026-12-28T16:18:43.753Z",
+   "text": "Villa obesegrade i tolv, Liverpool saknar halva backlinjen\n\nAston Villa har inte förlorat på tolv ligamatcher och tar emot ett Liverpool som kommer från oavgjort mot Hull. Förra gången lagen möttes på Villa Park blev det sex mål, och Liverpools mittback gjorde båda bortalagets. Nu sitter han troligen på läktaren.\n\nSenast Liverpool kom till Villa Park, i maj, blev det 4–2 till Villa. Morgan Rogers gav hemmalaget ledningen precis före paus, Ollie Watkins satte två och John McGinn skruvade in ett, och Virgil van Dijk nickade in båda Liverpools mål [1]. Efteråt sa Arne Slot att \"We cannot concede as many set-pieces as we've conceded this season\" [1]. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nDen här gången har van Dijk en knäskada och bara 25 procents chans att spela, Milos Kerkez är avstängd och Conor Bradley borta, och Dominik Szoboszlai kan få spela högerback igen [2]. Liverpool har alltså två ordinarie backar borta och en tredje som tveksam. Ronald Araujo är däremot tillbaka efter sin avstängning [2]. Liverpool har slagit många avslut den här säsongen men gjort långt färre mål än chanserna var värda, och mot Hull blev det bara 1–1.\n\nVilla har inte förlorat på tolv ligamatcher och vann med 2–0 på Stamford Bridge, där Alysson gjorde båda målen trots att João Gomes blev utvisad [2]. Gomes är fortfarande avstängd, och Victor Lindelöf, Leon Goretzka och Amadou Onana saknas också [2]. Unai Emery får lappa mittfältet, och både McGinn och Alysson har fyra gula kort [2]. Villa skapar mycket på hörnor och frisparkar. Mot ett Liverpool utan sin bästa huvudspelare säger det mer än tabellen, där lagen skiljs åt av två poäng.\n\nTipset: 1X (tunn kant)\n\nPrognosen gör Liverpool till en knapp favorit, men skillnaden är så liten att den nästan inte syns. Det som talar tydligast mot Liverpool är backlinjen. Kerkez är avstängd, Bradley skadad och van Dijk högst tveksam [1], och därmed försvinner både den vänsterkant som laget skapar mest från och huvudspelet på fasta situationer, som Villa är starka på. Villa har inte förlorat på tolv matcher [1], men en del av målen har kommit på tur, och det drar åt andra hållet. Jag ringar ändå in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Villa obesegrade i tolv, Liverpool saknar halva backlinjen",
+   "lead": "Aston Villa har inte förlorat på tolv ligamatcher och tar emot ett Liverpool som kommer från oavgjort mot Hull. Förra gången lagen möttes på Villa Park blev det sex mål, och Liverpools mittback gjorde båda bortalagets. Nu sitter han troligen på läktaren.",
+   "paragraphs": [
+    "Senast Liverpool kom till Villa Park, i maj, blev det 4–2 till Villa. Morgan Rogers gav hemmalaget ledningen precis före paus, Ollie Watkins satte två och John McGinn skruvade in ett, och Virgil van Dijk nickade in båda Liverpools mål [1]. Efteråt sa Arne Slot att \"We cannot concede as many set-pieces as we've conceded this season\" [1]. Så gjorde vi i Tjäderfors, och där regnade det in.",
+    "Den här gången har van Dijk en knäskada och bara 25 procents chans att spela, Milos Kerkez är avstängd och Conor Bradley borta, och Dominik Szoboszlai kan få spela högerback igen [2]. Liverpool har alltså två ordinarie backar borta och en tredje som tveksam. Ronald Araujo är däremot tillbaka efter sin avstängning [2]. Liverpool har slagit många avslut den här säsongen men gjort långt färre mål än chanserna var värda, och mot Hull blev det bara 1–1.",
+    "Villa har inte förlorat på tolv ligamatcher och vann med 2–0 på Stamford Bridge, där Alysson gjorde båda målen trots att João Gomes blev utvisad [2]. Gomes är fortfarande avstängd, och Victor Lindelöf, Leon Goretzka och Amadou Onana saknas också [2]. Unai Emery får lappa mittfältet, och både McGinn och Alysson har fyra gula kort [2]. Villa skapar mycket på hörnor och frisparkar. Mot ett Liverpool utan sin bästa huvudspelare säger det mer än tabellen, där lagen skiljs åt av två poäng."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Liverpoolfc.com",
+     "title": "aston villa 4 2 liverpool arne slots post match press conference",
+     "url": "https://www.liverpoolfc.com/news/aston-villa-4-2-liverpool-arne-slots-post-match-press-conference",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Football Dream",
+     "title": "aston villa vs liverpool gw18 premier league 2026 27",
+     "url": "https://www.footballdream.in/blog/aston-villa-vs-liverpool-gw18-premier-league-2026-27",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen gör Liverpool till en knapp favorit, men skillnaden är så liten att den nästan inte syns. Det som talar tydligast mot Liverpool är backlinjen. Kerkez är avstängd, Bradley skadad och van Dijk högst tveksam [1], och därmed försvinner både den vänsterkant som laget skapar mest från och huvudspelet på fasta situationer, som Villa är starka på. Villa har inte förlorat på tolv matcher [1], men en del av målen har kommit på tur, och det drar åt andra hållet. Jag ringar ändå in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "tunn kant",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Football Dream",
+      "title": "aston villa vs liverpool gw18 premier league 2026 27",
+      "url": "https://www.footballdream.in/blog/aston-villa-vs-liverpool-gw18-premier-league-2026-27",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:18:43.753Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Liverpool saknar halva backlinjen. Kerkez är avstängd, Bradley är borta och van Dijk har en knäskada som troligen sätter honom på läktaren. Senast lagen möttes på Villa Park nickade han in båda Liverpools mål, så nu försvinner både en mittback och hela huvudspelet på fasta situationer.",
+     "Villa har inte förlorat på tolv ligamatcher och skapar mycket på hörnor och frisparkar. Möter de ett lag som saknar sin bästa nickspelare, då blir det orsak och verkan. Det här pratade vi om redan i Manchester City, Svennis och jag.",
+     "Emery får visserligen lappa ihop mittfältet, men Liverpool har många avslut och gör långt färre mål än chanserna är värda. Det räcker inte borta mot ett lag som har gått obesegrat i tolv matcher. Jag ringar in en ren etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–1",
+    "tips": "2026-12-28T16:18:43.753Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är jag jävligt snäll",
+      "Orsak och verkan"
+     ],
+     "krydda": "Det här pratade vi om redan i Manchester City, Svennis och jag.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:19:33.181Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
