@@ -14,7 +14,8 @@
 //
 // Samma tjänst håller gängets kupong i realtid (GET /kupong, worker/kupongen.mjs)
 // och för vidare det som behövs för att gänget ska se varandra på tv:n medan de
-// pratar i telefon (GET /bild, worker/bilden.mjs).
+// pratar i telefon (GET /bild, worker/bilden.mjs). Vad var och en har gjort i gymmet sparas
+// också här (GET och POST /skuld, worker/skulden.mjs).
 //
 // Driftsätts för hand: npx wrangler@4.147.0 deploy --config worker/rummet.toml
 
@@ -23,6 +24,7 @@ import { giltigVem, giltigtFonster } from './bilden.mjs';
 
 export { Kupongen } from './kupongen.mjs';
 export { Bilden } from './bilden.mjs';
+export { Skulden } from './skulden.mjs';
 
 const GANG = new Set(['DL', 'DT', 'DJ']);
 const MOT = /^[a-z0-9]{1,16}$/;
@@ -33,6 +35,7 @@ const ORIGIN = /^(https:\/\/(www\.)?matchfixarna\.se|https:\/\/tomaslaino\.githu
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/skuld') return skuld(req, env);
     if (!['/rum', '/kupong', '/bild'].includes(url.pathname)) return new Response('Inte här', { status: 404 });
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Bara websocket', { status: 426 });
     const origin = req.headers.get('Origin') || '';
@@ -49,6 +52,17 @@ export default {
     return rum.fetch(req);
   },
 };
+
+// Skulden i gymmet (worker/skulden.mjs): vanliga anrop, bara från sajten.
+async function skuld(req, env) {
+  const origin = req.headers.get('Origin') || '';
+  if (!ORIGIN.test(origin)) return new Response('Fel ursprung', { status: 403 });
+  const h = { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Cache-Control': 'no-store', Vary: 'Origin' };
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+  if (req.method !== 'GET' && req.method !== 'POST') return new Response('Nej', { status: 405, headers: h });
+  const r = await env.SKULDEN.get(env.SKULDEN.idFromName('ak-tretton')).fetch(req);
+  return new Response(r.body, { status: r.status, headers: { ...h, 'Content-Type': 'application/json' } });
+}
 
 export class Rummet {
   constructor(state) {

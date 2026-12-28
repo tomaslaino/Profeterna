@@ -2637,6 +2637,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   telefon- och datorstorlek, liggande telefon och utan 3D, och med tre telefoner mot en lokal ersättare för
   realtidstjänsten (samma lägesräkning, `andra` i worker/kupongen.mjs): matchen som en tog fram, kryssen och
   det klubbade stod likadant hos alla, också hos den som kom in sent. Inte provat i ett riktigt samtal.
+- **Gymmet AK Tretton (2026-12-28, användarens önskemål):** "Kan du fixa så att vi tre får en tyngdlyftningslokal och
+  lyfter vikter om man klickar in sig i dörren till vänster om baren. Det ska vara nån unken 90-talskänsla." Tre förslag
+  ritades i den riktiga scenen (A Träningskupongen, B Stången, C Skulden), och användaren valde C, "och vi vill ha en
+  bänkpress också. Gubbarna ska ju självklart flytta lite på sig också. De ska passa åt varandra". Se [Gymmet](#gymmet).
 
 ## Arkitektur
 
@@ -8588,6 +8592,45 @@ per bild), eftersom kopieringen inte längre tar tid av det (`GANG_ANDEL`); där
 ritar i mjukvara (1 550–2 210 → 2 380–2 560 ms/s). Minnet är detsamma. Snabbt ut och in, ut och genast in igen och att
 lämna rummet medan man står ute ger samma duk i rummet efteråt, och en fast bild (`?rum-t`) har gänget i fönstret. Inte
 provat i en riktig telefon.
+
+### Gymmet
+*AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
+[fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
+går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i linnen, bälte och pannband.
+
+- **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
+  omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
+  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
+  tryck på en rad och den personen går till mattan och gör tio i lugn takt, så att man kan göra dem samtidigt; klockan
+  räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
+  och ett tryck på de strukna strecken tar tillbaka ett. Trycker man på flera rader gör de sina i tur och ordning.
+- **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
+  (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
+- **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
+  stången, hen nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen,
+  eller med hantlar i telefonen. Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
+  som passade lyfter, och den tredje lägger sig på bänken. Går någon till mattan lägger hen tillbaka stången först, och
+  de andra två fortsätter med varandra.
+- **Så rör de sig:** var och en är en generator (`liv`) som ger en ställning per bild i rummets egna axlar (`varld`): höft,
+  bål, huvud, fötter och händer. Benen och armarna räknas ut därifrån, så att två ställningar alltid går att blanda utan
+  hopp (`blanda`), och den fot som bär står still (`ga`). Vägarna mellan redskapen (`MATTEN.vag`) är lagda så att de inte
+  går genom varandra. Armarna är 1,2 gånger längre än i affären, annars når ingen stången över de stora huvudena.
+- **En WebGL, inte två:** gymmet lånar gängets duk och figurbyggare (`verkstad` i rum-3d.js), eftersom telefonen inte klarar
+  två. Fasaden släpper sina dukar så länge (`vila` i rum-fasad.js), och när man går ut kastas allt som bara gymmet använde
+  (`kasta`). Provat fyra gånger in och ut: lika många geometrier varje gång, och texturerna gick från 64 till 71 och
+  stannade där. Koden hämtas först när
+  någon går in.
+- **Tjänsten:** det gjorda sparas i profeterna-rummet, i ett eget Durable Object
+  ([worker/skulden.mjs](worker/skulden.mjs), `GET` och `POST /skuld`): bara antal per person och omgång. Utan nät ligger det
+  kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
+- **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
+  knappt en fjärdedel mindre.
+- **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
+  klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
+- **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
+  `?rum-gym-skuld=<adress>` byter tjänst, och `?rum-gym-prov` lägger allt i `window.__gym` (`spola(s)` går framåt utan att
+  rita). Provat i headless Chrome i dator- och telefonstorlek och med åtta minuters gång där ingen gick in i någon annan.
+  Inte provat i en riktig telefon.
 
 ### Kupongen i handen
 

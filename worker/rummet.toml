@@ -36,5 +36,14 @@ class_name = "Bilden"
 tag = "v3"
 new_sqlite_classes = ["Bilden"]
 
+# Skulden i gymmet AK Tretton (worker/skulden.mjs)
+[[durable_objects.bindings]]
+name = "SKULDEN"
+class_name = "Skulden"
+
+[[migrations]]
+tag = "v4"
+new_sqlite_classes = ["Skulden"]
+
 # Cloudflares TURN, så att bilden kommer fram också på mobilnät (valfritt;
 # utan dem bara STUN): wrangler secret put TURN_ID / TURN_NYCKEL --config worker/rummet.toml
