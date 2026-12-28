@@ -62,8 +62,8 @@ export function tjanst(adress) {
   async function skicka() {
     for (let l = las(); l.length && adress; l = las()) {
       const r = await fetch(adress, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(l[0]) });
-      // (ett nej är ett nej: det som inte går att spara ligger inte kvar och stoppar resten)
-      if (!r.ok && r.status >= 500) throw new Error(String(r.status));
+      // (bara det som tjänsten inte kan läsa, 400, kastas; annars ligger det kvar till nästa gång)
+      if (!r.ok && r.status !== 400) throw new Error(String(r.status));
       if (r.ok) gjort = (await r.json()).omg || {};
       skriv(las().slice(1));
     }
