@@ -4633,10 +4633,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     p.blad = RumMatchblad.fram({
       inom: R.el, matcher, id: String(sum.rader[i].id), kupong: sum.nr ? `Kupong ${sum.nr}` : 'Kupong', tillbaka: 'protokollet',
       smal: () => Boolean(R.smal), calm, efter: sum,
-      nar: () => {
+      nar: (id) => {
         p.blad = null;
         if (p.ut) return;
-        const k = p.b.querySelector(`.rb-mk[data-rad="${i}"]`);
+        // (raden för matchen man lade bort, som kan vara en annan efter ett svep)
+        const k = p.b.querySelector(`.rb-mk[data-rad="${sum.rader.findIndex((r) => String(r.id) === id)}"]`);
         (k || p.el).focus({ preventScroll: true });
       },
     });
@@ -6532,7 +6533,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const k = R.kup;
     if (!k || k.closing || !window.RumMatchblad) return;
     if (k.lapp) return;
-    k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm });
+    k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm,
+      // (din egen kupong: tidningen och datorn slår upp matchen man har svept till)
+      bytt: (ny) => { if (R.kup === k && !k.closing && k.tippa && duNu()) sidVald(k, ny); } });
   }
   function lagenUt(now = false) {
     const k = R.kup;

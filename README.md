@@ -8871,9 +8871,15 @@ Efter matchen finns samma blad med andra sidor, från raderna i protokollet (se 
 [Sammanställningen efter omgången](#sammanställningen-efter-omgången)).
 
 En sida som inte ryms flyttas med hjulet eller fingret inom bladet och tonar bort mot papperet nederst.
-Bladet gäller en match: man bläddrar inte mellan matcherna (2026-11-08: "Man gör inte det"), utan lägger
-bort bladet och tar fram ett annat, och bladet har ingen fot. Sidan man har framme följer med nästa gång
-bladet tas fram under besöket. Piltangenterna byter sida; det runda krysset i bandet, Esc eller ett klick
+Bladen ligger under varandra i kupongens ordning (2026-12-28, användarens önskemål: "Jag vill att man ska kunna
+swipea ner till nästa match"; 2026-11-08 var det tvärtom, "Man gör inte det"): ett svep uppåt med fingret, eller neråt
+med två fingrar på styrplattan, för fram nästa match nerifrån, och åt andra hållet kommer förra uppifrån. Sidan man
+har framme är densamma på nästa blad. Remsan följer fingret, och släpper man för tidigt glider den tillbaka. Går sidan
+att rulla rullar den först, och nästa svep vid kanten byter match; ett svep på bandet eller lagen byter alltid. Före
+den första och efter den sista matchen tar det stopp. Det gäller överallt där bladet finns: på kupongen i handen,
+hos Hasse, från tv:n och från protokollet. På din egen kupong följer tidningen och datorn med till matchen
+(`bytt` i rum.js). Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
+besöket. Piltangenterna byter sida; det runda krysset i bandet, Esc eller ett klick
 utanför tar bort bladet, och K lägger tillbaka kupongen. Det man
 gör med kupongen under den (*Spara*, *Lämna in* …) tar bort bladet först. Matchens fil hämtas när
 bladet läggs fram (*Hämtar …* för hand så länge) och sparas medan sidan är öppen. Dolda resultat står

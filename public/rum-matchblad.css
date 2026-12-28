@@ -462,6 +462,11 @@ button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; bor
 .rum-bladlager { position: absolute; inset: 0; z-index: 60; pointer-events: auto; }
 .rum-bladdimma { position: absolute; inset: 0; background: rgba(10, 6, 3, 0.66); }
 .rum-bladhand { position: absolute; left: 50%; top: 50%; }
+/* kupongen under bladen medan man sveper mellan dem: lika mörk som resten av rummet */
+.rb-sloja { position: absolute; z-index: 3; inset: 0; background: rgba(10, 6, 3, 0.8); opacity: 0; pointer-events: none; }
+/* (orden under kupongen har en egen animering på hela raden, och därför tonas delarna) */
+.rum-hand > *, .rum-hdr > * { transition: opacity 0.18s; }
+.rum.blad-svep :is(.rum-hand, .rum-hdr) > * { opacity: 0; transition-duration: 0.09s; }
 /* efter matchen ligger bladet över protokollet (protMatch i rum.js) */
 .rum-protokoll ~ .rum-bladlager { z-index: 62; }
 
