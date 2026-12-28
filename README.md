@@ -9083,12 +9083,24 @@ telefonen, så det blir inget eko och inget som krockar med samtalet.
   profeterna-rummet ([worker/rummet.mjs](worker/rummet.mjs), samma som rummet och kupongen i realtid) har ett tredje
   Durable Object, *Bilden* ([worker/bilden.mjs](worker/bilden.mjs), websocketen `/bild?vem=DT&id=<fönstret>`), som
   säger vilka som är med (`alla`: fönster, vem, kamera, med) och för vidare erbjudandena och vägarna mellan
-  fönstren – ingen bild går genom den, och inget sparas. Krockar två erbjudanden ger det fönster efter som har det högre
+  fönstren, och inget sparas. Krockar två erbjudanden ger det fönster efter som har det högre
   id:t ("perfect negotiation"), med erbjudandet, svaret och backningen uttryckliga för äldre Safari. Webbläsarna hittar
   varandra med STUN (Cloudflares och Googles). Bakom mobiloperatörernas adressöversättning räcker det inte alltid; då
-  behövs TURN, som tjänsten hämtar från Cloudflare när den har en nyckel (`TURN_ID` och `TURN_NYCKEL`, se nedan).
+  tar *Reservvägen* över.
+- **Reservvägen (2026-12-28).** Användaren: "TV:n funkade inte för dogge" och "Jag vill ju att alla ska se och kunna vara
+  med på video". Tjänsten hade ingen TURN-nyckel, så när två nät inte nådde varandra direkt stod det *Dogge ser dig* hos
+  den som visade sig och bara snö hos den andra. Nu räknar den som tittar varje sekund rutorna som har kommit direkt
+  (`koll`, `framesDecoded`), och har ingen kommit på fyra sekunder (en, om reservvägen behövdes nyss) ber den om bilden
+  genom tjänsten. Den som visar sig skickar då stillbilder ur kameran över websocketen: JPEG med längsta sidan 320, högst
+  tio i sekunden och högst tre på väg till var och en, så att ett segt nät ger färre rutor och inte en bild som släpar.
+  Rutorna är krypterade mellan de två fönstren (ECDH P-256 och AES-GCM, `gemensam`), så tjänsten för bara vidare något
+  den inte kan öppna, som med WebRTC. Kommer den direkta bilden igång tar den över och rutorna upphör. Samma väg används
+  när telefonen inte låter videon spela (iPhone i strömsparläge). Tjänsten är oförändrad: rutorna är vanliga `sig`, och
+  `RUTA_MAX` håller dem under dess gräns på 32 000 tecken.
+- **Kameran går inte att starta medan någon annan syns:** felet står över bilden i tolv sekunder. Förut stod det bara på
+  den blå rutan, som inte syns då, så ett tryck på *Visa dig på tv:n* såg ut att inte göra något.
 - **Driftsättning:** tjänsten driftsätts för hand som förut (`npx wrangler@4.147.0 deploy --config worker/rummet.toml`,
-  migreringen `v3` lägger till *Bilden*). TURN är valfritt: skapa en TURN-nyckel under *Realtime → TURN* i Cloudflares
+  migreringen `v3` lägger till *Bilden*). TURN är valfritt (reservvägen klarar sig utan, men TURN ger rörligare bild): skapa en TURN-nyckel under *Realtime → TURN* i Cloudflares
   panel och lägg in den med `npx wrangler@4.147.0 secret put TURN_ID --config worker/rummet.toml` och `… secret put
   TURN_NYCKEL …` (nyckelns id och token). Utan dem används bara STUN.
 - **För prov:** `?rum-bild=ws://127.0.0.1:8787/bild` (tjänsten lokalt, `wrangler dev --config worker/rummet.toml`) och
@@ -9101,6 +9113,12 @@ bredden) med *Vem är du?*, tryck med fingret och foten uppe till höger; utan k
 ▲ och raden på 300; fliken dold och visad igen (kameran tänds själv, båda ser varandra igen inom en sekund, också när
 båda gör det samtidigt och erbjudandena krockar) och en sida som laddas om. Inte provat: riktiga kameror, Safari i
 iPhone, två olika nät (mobilnät utan TURN) och tjänsten driftsatt.
+
+Reservvägen provad 2026-12-28 mot tjänsten lokalt med den direkta vägen spärrad (`iceTransportPolicy: 'relay'` utan
+TURN): förut snö för alltid, nu bild efter fem–sex sekunder, alla tre samtidigt med 8–10 rutor i sekunden, i affären i
+1280 × 800 och 390 × 844 och med tv:n som följer med. Också att den direkta bilden försvinner och kommer tillbaka, att
+videon nekas spela, att inga rutor skickas när kameran är släckt eller den direkta vägen fungerar, och WebKit (WKWebView
+på Mac) som tittare på båda vägarna. Inte provat: riktiga telefoner på mobilnät.
 
 **Tv:n följer med (2026-11-18).** Användaren: "Kan du ordna så att man kan välja om man vill få med TVapparaten där man
 ser de andra på en liten bild i ett hörn i mobilen (uppe till höger) när man surfar runt på andra ställen på sidan", och
@@ -12737,5 +12755,6 @@ Gänget i bild på tv:n ([worker/bilden.mjs](worker/bilden.mjs), [public/rum-bil
 på samma sätt: tjänsten släpper bara in sajtens egna ursprung och någon av DL, DT och DJ, men vem man är väljer man
 själv. Därför syns det på tv:n vilka som ser en (*Tejder ser dig*, porträtten under *ser på*), och kameran är bara tänd
 när man själv har tänt den – med en röd lampa i foten och i den egna bilden – och släcks när fliken döljs. Bilden går
-direkt mellan webbläsarna, krypterad (WebRTC) och, med TURN, genom Cloudflare utan att sparas; tjänsten ser bara vem
-som är med och erbjudandena (SDP och ICE), och sparar inget.
+direkt mellan webbläsarna, krypterad (WebRTC), eller på reservvägen genom tjänsten, krypterad mellan de två fönstren så
+att tjänsten inte kan öppna den (och, med TURN, genom Cloudflare). Tjänsten ser bara vem som är med och erbjudandena (SDP
+och ICE), och sparar inget.
