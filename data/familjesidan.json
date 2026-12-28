@@ -15,35 +15,35 @@
   "401879670",
   "401879669"
  ],
- "skriven": "2026-12-28T16:44:21.300Z",
+ "skriven": "2026-12-28T19:45:58.478Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-28T16:37:36.312Z",
- "rubrik": "En leder tills vidare, två sitter löst och Derby väntar besked",
+ "underlag": "2026-12-28T19:34:41.255Z",
+ "rubrik": "En leder tillfälligt, två sitter löst och Derby väntar på besked",
  "notiser": [
   {
    "slag": "tillforordnad",
    "lag": "Ipswich Town",
    "namn": "Sone Aluko",
-   "text": "leder laget som tillförordnad tränare mot Chelsea om inget annat besked kommer och lever från dag till dag medan klubbledningen fortsätter leta efter en ny tränare."
+   "text": "leder laget även mot Chelsea om inget annat besked kommer. Han lever från dag till dag medan klubbledningen fortsätter att leta efter en ny tränare."
   },
   {
    "slag": "sitter_lost",
    "lag": "Everton",
-   "namn": "Moyes",
-   "text": "har enligt The Blue Room uppåt nio av tio supportrar emot sig. De som vill behålla honom gör det mest för att det saknas alternativ och pengar till nya spelare i januari."
+   "namn": "David Moyes",
+   "text": "har uppåt nio av tio supportrar emot sig enligt The Blue Room. De som vill behålla honom gör det mest för att det saknas alternativ och pengar i januari."
   },
   {
    "slag": "sitter_lost",
    "lag": "Fulham",
    "namn": "Arbeloa",
-   "text": "säger efter förlusten att han fortfarande känner ägarnas stöd och att de förstår vad som måste göras i januarifönstret. Supportrarna har däremot tappat tron på honom."
+   "text": "har tappat supportrarnas förtroende. En av dem skriver att han inte bara har tappat omklädningsrummet utan aldrig har haft det."
   },
   {
    "slag": "besked",
    "lag": "Derby County",
    "namn": "Derby County",
-   "text": "väntar på Turki Alalshikh, som drog sig ur i augusti men åter vill köpa klubben och har utlovat ett ”stort besked” inom två veckor."
+   "text": "kan få nya ägare. Turki Alalshikh, som drog sig ur i augusti, vill åter köpa klubben och har skrivit att ett stort besked kommer inom två veckor."
   }
  ]
 }
