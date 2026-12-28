@@ -147,6 +147,12 @@
 .rl-lag + .rl-lag { margin-top: 4px; }
 .rl-bana { grid-column: 1; align-self: start; height: 22px; font-family: var(--tryck); font-size: 9px; line-height: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pp-faint); }
 .rl-m { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+/* en ruta leder till bladet om matchen: den mörknar under pekaren och står still */
+button.rl-m { position: relative; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.rl-m::before { content: ""; position: absolute; inset: -3px -2.5px; }
+button.rl-m b { transition: box-shadow 0.12s; }
+button.rl-m:hover b, button.rl-m:active b { box-shadow: inset 0 0 0 1.5px currentColor; }
+button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; border-radius: 3px; }
 /* formens stämplade rutor (matchblad.css): grön vinst, grå oavgjort, röd förlust */
 .rl-m b, .rb-mote b {
   display: block;
@@ -386,6 +392,46 @@
 .rum-blad .mr-facts { grid-column: 2; margin: 6px 0 0; padding-top: 5px; border-top: 1px solid var(--pp-line); font-size: 11.5px; color: var(--pp-ink-soft); }
 .rum-blad .mr-facts b { font-weight: 400; color: var(--pp-ink); }
 
+/* ---------- en tidigare match, från Form ---------- */
+
+/* bladet ligger snett åt andra hållet, så att man ser att det är ett papper till ovanpå det första */
+.rum-blad.tidigare { transform: translate(-3px, 3px) rotate(0.8deg); }
+.rb-flikar.tva { justify-content: center; gap: 48px; }
+
+/* målen, utvisningarna och skadorna runt ställningen: ikonen och minuten närmast mitten, på samma ställe i alla rader */
+.rt-rad { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); align-items: start; padding: 2px 0; }
+.rt-st { font: 400 15px/18px var(--display); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--pp-ink); }
+.rt-cell { isolation: isolate; display: flex; gap: 7px; min-width: 0; font-size: 12.5px; line-height: 18px; }
+.rt-rad.h .rt-cell { flex-direction: row-reverse; text-align: right; }
+.rt-cell > i { flex: none; align-self: flex-start; width: 12px; height: 12px; margin-top: 3px; box-sizing: border-box; }
+.rt-cell > .mr-b.rc { width: 9px; height: 12px; margin: 3px 1.5px 0; }
+.rt-min { flex: none; min-width: 22px; color: var(--pp-print); font-variant-numeric: tabular-nums; }
+.rt-rad.h .rt-min { text-align: right; }
+.rt-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 7px; min-width: 0; }
+.rt-rad.h .rt-text { justify-content: flex-end; }
+.rt-text b { font-weight: 400; color: var(--pp-ink); }
+.rt-text small { font-size: 10.5px; line-height: 14px; color: var(--pp-faint); }
+/* andra gula: det gula kortet sticker fram bakom det röda */
+.rt-cell > .rt-andra { position: relative; }
+.rt-andra::before { content: ""; position: absolute; z-index: -1; left: -3px; top: -2.5px; width: 100%; height: 100%; border-radius: 1px; background: #dcbc52; box-shadow: 0 0 0 1px rgba(34, 31, 27, 0.35); }
+/* missad straff: bollen överstruken; skadad: ett kors i en ring (formen skiljer dem åt utan färg) */
+.rt-miss { position: relative; border: 1.2px solid var(--pp-ink); border-radius: 50%; }
+.rt-miss::after { content: ""; position: absolute; left: -2.5px; right: -2.5px; top: 50%; height: 1.4px; margin-top: -0.7px; background: var(--pp-ink); transform: rotate(-45deg); }
+.rt-skada { background: linear-gradient(var(--pp-no), var(--pp-no)) 50% 50% / 3.4px 11px no-repeat, linear-gradient(var(--pp-no), var(--pp-no)) 50% 50% / 11px 3.4px no-repeat; }
+.rt-linje { display: flex; align-items: center; gap: 10px; height: 16px; }
+.rt-linje::before, .rt-linje::after { content: ""; flex: 1; border-top: 1px dashed var(--pp-line); }
+.rt-linje span { font: 700 9px/16px var(--tryck); letter-spacing: 0.14em; text-transform: uppercase; color: var(--pp-faint); }
+
+/* siffrorna runt sitt namn, och staplarna utåt från dem: den som hade mest mörk, den andra ljus */
+.rt-siffra { display: grid; grid-template-columns: minmax(0, 1fr) 50px 104px 50px minmax(0, 1fr); align-items: center; height: 19px; }
+.rt-siffra b { font: 400 14px/19px var(--display); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--pp-ink-soft); }
+.rt-siffra.h b:first-of-type, .rt-siffra.a b:last-of-type { color: var(--pp-ink); }
+.rt-siffra span { font-size: 11px; text-align: center; white-space: nowrap; color: var(--pp-ink-soft); }
+.rt-siffra i { display: flex; height: 6px; }
+.rt-siffra i:first-child { justify-content: flex-end; }
+.rt-siffra u { display: block; height: 100%; border-radius: 1px; background: var(--pp-ink); opacity: 0.16; }
+.rt-siffra.h i:first-child u, .rt-siffra.a i:last-child u { opacity: 0.55; }
+
 /* ---------- orden i tryck ---------- */
 
 .rl-vag { display: inline-flex; align-items: center; gap: 0.35em; margin: 0; padding: 0 2px; border: 0; background: none; color: var(--pp-print); font: 700 10.5px/1 Fraunces, Georgia, serif; letter-spacing: 0.17em; text-transform: uppercase; text-decoration: none; text-shadow: none; cursor: pointer; }
@@ -472,3 +518,11 @@
 .rum.smal .rum-blad .mr-matchen .mr-events { grid-row: auto; }
 .rum.smal .rum-blad .mr-matchen .card + .card { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--pp-line); }
 .rum.smal .rum-blad .mr-facts { grid-column: 1; }
+/* en tidigare match: samma rader, med mer luft åt fingret och smalare mitt */
+.rum.smal .rb-flikar.tva { justify-content: center; gap: 40px; }
+.rum.smal .rt-rad { grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr); padding: 3px 0; }
+.rum.smal .rt-cell { gap: 5px; }
+.rum.smal .rt-text { flex-direction: column; }
+.rum.smal .rt-rad.h .rt-text { align-items: flex-end; }
+.rum.smal .rt-siffra { grid-template-columns: minmax(0, 1fr) 46px 98px 46px minmax(0, 1fr); height: 23px; }
+.rum.smal .rt-siffra span { font-size: 11.5px; }

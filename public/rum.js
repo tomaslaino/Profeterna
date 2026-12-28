@@ -6418,6 +6418,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const k = R.kup;
     const b = k && k.lapp;
     if (!b) return;
+    // en tidigare match ovanpå bladet läggs bort först
+    if (!now && b.bak && b.bak()) return;
     k.lapp = null;
     const id = b.id;
     b.ut(now);

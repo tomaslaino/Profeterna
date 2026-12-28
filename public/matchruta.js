@@ -28,6 +28,9 @@
   // 2026-11-13: UEFA Nations League 7016 och Friendly International 570 –
   // EM-kvalet har inget id än, det börjar i mars 2027).
   const COMP365 = { pl: 7, ch: 1, l1: 2, l2: 3, fac: 8, lc: 9, unl: 7016, vsk: 570 };
+  // (en tidigare match i en annan tävling, efter ESPN:s ligakod: Europacuperna
+  // och de äldre landskamperna, verifierat 2026-12-28)
+  const SLUG365 = { 'uefa.champions': 572, 'uefa.europa': 573, 'uefa.europa.conf': 7685, 'uefa.nations': 7016, 'fifa.friendly': 570 };
   // Landslagen heter på engelska hos 365Scores ("Sweden"), på sajten som hos
   // Svenska Spel ("Sverige"): ESPN:s namn (land.en) jämförs i stället.
   const enNames = new Map(); // matchid → [hemma, borta]
@@ -49,6 +52,8 @@
 
   // matchid → senaste svaret { at, data } eller { at, error }
   const games = new Map(); // matchid → Promise med 365Scores-id (eller null)
+  const hemma365 = new Map(); // 365Scores-id → hemmalagets id där
+  const rapporter = new Map(); // matchid → en tidigare match (tidigare nedan)
   const lineups = new Map();
   const summaries = new Map();
   const absent = new Map(); // matchid → frånvaron från app.js (FPL) { home, away }
@@ -85,7 +90,7 @@
   // minst ett av lagen måste stämma helt.
   function findGame(m) {
     if (!games.has(m.id)) {
-      const c = COMP365[m.comp];
+      const c = COMP365[m.comp] || SLUG365[m.espn];
       const t = Date.parse(m.kickoff);
       const p = !c ? Promise.resolve(null) : getJSON(`${S365}/games/?${P365}&competitions=${c}&startDate=${dmy(t - 86400000)}&endDate=${dmy(t + 86400000)}`)
         .then((d) => {
@@ -97,7 +102,9 @@
             const s = teamSim(h, g.homeCompetitor || {}) + teamSim(a, g.awayCompetitor || {});
             if (s > bs) { bs = s; best = g; }
           }
-          return best && bs >= 1 ? best.id : null;
+          if (!best || bs < 1) return null;
+          hemma365.set(best.id, (best.homeCompetitor || {}).id);
+          return best.id;
         });
       p.catch(() => games.delete(m.id));
       games.set(m.id, p);
@@ -697,6 +704,118 @@
     return h;
   }
 
+  // ---------- en tidigare match (Form i matchbladet i tobaksaffären) ----------
+
+  // Det man vill veta om en spelad match inför nästa: målen med assist, missade
+  // straffar, utvisningar och dem som byttes ut skadade (ESPN), lagens siffror
+  // (365Scores, som har xG och stora chanser också i cuperna; annars ESPN:s) och
+  // oddsen före avspark. m = { id, comp, espn, kickoff, home, away, land }.
+  //
+  // { handelser: [{ typ: mal | miss | rott | skada, hemma, min: '45+3', bas: 45,
+  //   namn, assist, straff, sjalvmal, andra (andra gula), h, a (ställningen) }],
+  //   stats: { xg, chanser, skott, mal, boll: [hemma, borta] eller null },
+  //   odds: [1, X, 2] eller null }, eller { error }.
+  const SIFFROR = [['xg', 76], ['chanser', 24], ['skott', 3], ['mal', 4], ['boll', 10]];
+
+  async function siffror(m) {
+    const id = await findGame(m);
+    if (id == null) return {};
+    const d = await getJSON(`${S365}/game/stats/?${P365}&games=${id}`);
+    const hemma = hemma365.get(id);
+    const ut = {};
+    for (const [k, nr] of SIFFROR) {
+      const rader = (d.statistics || []).filter((s) => s.id === nr);
+      const tal = (s) => (s ? Number.parseFloat(s.value) : NaN);
+      const par = [tal(rader.find((s) => s.competitorId === hemma)), tal(rader.find((s) => s.competitorId !== hemma))];
+      if (par.every(Number.isFinite)) ut[k] = par;
+    }
+    return ut;
+  }
+
+  // Efternamnen ur matchens trupper, som på planen; heter två i samma lag likadant
+  // står initialen med. En spelare som saknas där får det sista ordet i sitt namn.
+  function efternamnen(d) {
+    const ut = new Map();
+    for (const t of d.rosters || []) {
+      const lag = (t.roster || []).map((p) => p.athlete).filter(Boolean);
+      const namn = (p) => p.lastName || p.displayName || '';
+      for (const p of lag) ut.set(p.displayName, lag.some((q) => q !== p && namn(q) === namn(p)) ? p.shortName || p.displayName : namn(p));
+    }
+    return (s) => ut.get(s) || String(s || '').split(' ').pop();
+  }
+
+  function handelserna(d, homeId) {
+    const kort = efternamnen(d);
+    let h = 0;
+    let a = 0;
+    const ut = [];
+    for (const e of d.keyEvents || []) {
+      const t = (e.type && e.type.type) || '';
+      if (e.shootout || !e.team) continue;
+      const skada = t === 'substitution' && /because of an injury/i.test(e.text || '');
+      const typ = e.scoringPlay ? 'mal' : /^penalty/.test(t) ? 'miss' : t === 'red-card' ? 'rott' : skada ? 'skada' : null;
+      if (!typ) continue;
+      const hemma = String(e.team.id) === homeId;
+      if (typ === 'mal') { if (hemma) h++; else a++; }
+      const ps = (e.participants || []).map((p) => (p.athlete && p.athlete.displayName) || '');
+      const min = String((e.clock && e.clock.displayValue) || '').replace(/['’′\s]/g, '');
+      const sjalvmal = t === 'own-goal';
+      const straff = typ === 'mal' && /penalty/.test(t);
+      ut.push({
+        typ, hemma, min, bas: Number.parseInt(min, 10) || 0, h, a, straff, sjalvmal,
+        // (vid ett byte står den som kom in först)
+        namn: kort(skada ? ps[1] : ps[0]),
+        assist: typ === 'mal' && !sjalvmal && !straff ? kort(ps[1]) : '',
+        andra: typ === 'rott' && /second yellow/i.test(e.text || ''),
+      });
+    }
+    return ut;
+  }
+
+  // Oddsen före avspark hos ESPN, amerikanska (+230, -120) i decimalform.
+  function oddsenESPN(d) {
+    const dec = (x) => { const v = Number(x && x.moneyLine); return v ? (v > 0 ? 1 + v / 100 : 1 - 100 / v) : null; };
+    for (const o of d.pickcenter || []) {
+      const x = [dec(o.homeTeamOdds), dec(o.drawOdds), dec(o.awayTeamOdds)];
+      if (x.every((v) => v > 1)) return x;
+    }
+    return null;
+  }
+
+  function tidigare(m) {
+    if (rapporter.has(m.id)) return rapporter.get(m.id);
+    const p = (async () => {
+      const klubb = m.land ? null : siffror(m).catch(() => ({}));
+      const r = await loadSummary(m, m.espn);
+      if (!r.data) return { error: r.error || 'okänt' };
+      const d = r.data;
+      const lag = ((((d.header || {}).competitions || [])[0] || {}).competitors || []);
+      const namn = (sida) => (lag.find((c) => c.homeAway === sida) || {}).team || {};
+      // landslagen heter på svenska på bladet: ESPN:s namn hittar dem hos 365Scores
+      if (m.land) enNames.set(m.id, [namn('home').displayName, namn('away').displayName]);
+      const homeId = String(namn('home').id || '');
+      const stats = (await (klubb || siffror(m).catch(() => ({})))) || {};
+      const box = (d.boxscore && d.boxscore.teams) || [];
+      const espn = (k) => {
+        const par = [box.find((t) => String(t.team && t.team.id) === homeId), box.find((t) => String(t.team && t.team.id) !== homeId)]
+          .map((t) => Number.parseFloat((((t && t.statistics) || []).find((s) => s.name === k) || {}).displayValue));
+        return par.every(Number.isFinite) ? par : null;
+      };
+      return {
+        handelser: handelserna(d, homeId),
+        stats: {
+          xg: stats.xg || null, chanser: stats.chanser || null, skott: stats.skott || espn('totalShots'),
+          mal: stats.mal || espn('shotsOnTarget'), boll: stats.boll || espn('possessionPct'),
+        },
+        odds: oddsenESPN(d),
+      };
+    })();
+    rapporter.set(m.id, p);
+    // (det som inte gick att hämta prövas igen nästa gång)
+    p.then((r) => { if (r.error || !r.stats.xg) rapporter.delete(m.id); }, () => rapporter.delete(m.id));
+    return p;
+  }
+
   // ---------- rutan ----------
 
   function fill(kind) {
@@ -739,6 +858,7 @@
       return `<div class="mr-lineups" data-mr-lineups="${esc(m.id)}"><p class="mr-wait">Hämtar startelvorna …</p></div>`;
     },
     eventsPane: (m) => `<div class="mr-matchen" data-mr-events="${esc(m.id)}"><p class="mr-wait">Hämtar matchen …</p></div>`,
+    tidigare,
     hydrate(root, d, espn) {
       const same = current && current.m.id === d.match.id;
       const sq = d.squads || {};

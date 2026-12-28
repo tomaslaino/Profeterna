@@ -212,7 +212,7 @@ function landData() {
   const landHist = [];
   for (const t of (hc && hc.data && hc.data.turneringar) || []) {
     for (const m of t.matches) {
-      if (keep(m)) landHist.push({ ...landMatch(m, null), turnering: { namn: t.namn, short: t.short } });
+      if (keep(m)) landHist.push({ ...landMatch(m, null), turnering: { namn: t.namn, short: t.short, slug: t.slug } });
     }
   }
   landHist.sort((a, b) => a.kickoff.localeCompare(b.kickoff));
@@ -720,13 +720,15 @@ function teamProfile(D, k, before, S = null) {
       decided: x.shootout ? 'straffar' : x.status === 'STATUS_FINAL_AET' ? 'förlängning' : null,
       opp: opponentStrength(D, S, leagueId, k, x),
       xg: x.comp === leagueId && xgSrc ? xgSrc.of(x.home ? k : x.oppKey, x.home ? x.oppKey : k, x.home) : null,
+      match: matchRef(x, competition(x.comp)),
     };
   });
   p.schedule = schedule(D, cal, before, leagueId);
   // Formen (fem) som förut, utan xG; de tio senaste med lagets och
   // motståndarnas xG i ligamatcherna (null i cuperna) och, sedan 2026-11-16,
-  // motståndets styrka (xG-fliken i datorn).
-  p.form = form.slice(-FORM_N).reverse().map(({ xg, ...x }) => x);
+  // motståndets styrka (xG-fliken i datorn). Med match (sedan 2026-12-28)
+  // öppnar rutan i formen bladet om hur det gick (rum-matchblad.js).
+  p.form = form.slice(-FORM_N).reverse().map(({ xg, match, ...x }) => x);
   p.senaste = form.slice(-SENASTE_N).reverse();
   // xG i ligan hittills, summerat, ur samma källa som matcherna ovan
   // (lagets och motståndarnas, n = matcher med xG).
@@ -816,6 +818,20 @@ function calendar(D, k) {
   out.sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   D.calendars.set(k, out);
   return out;
+}
+
+// Det som behövs för att hämta matchens rapport i webbläsaren: ESPN:s id och
+// ligakod, tävlingens namn, och avsparken, som matchen hittas på hos 365Scores.
+// Avgjordes den efter 90 minuter följer slutresultatet och straffarna med
+// (hemmalaget först). null för matcher som inte finns hos ESPN (National League).
+function matchRef(x, c) {
+  if (!x.id || !c || !c.espn) return null;
+  const par = (s) => (s && s.home != null ? [s.home, s.away] : null);
+  const over = x.shootout || x.status === 'STATUS_FINAL_AET';
+  return {
+    id: String(x.id), comp: x.comp || null, namn: c.name, espn: c.espn, kickoff: x.kickoff,
+    ...(over ? { slut: par(x.score), straffar: par(x.shootout) } : {}),
+  };
 }
 
 const SCHEDULE_DAYS = 14;
@@ -1040,9 +1056,10 @@ function landProfile(D, k, before, team) {
       result: !r ? null : r.gf > r.ga ? 'V' : r.gf < r.ga ? 'F' : 'O',
       decided: x.shootout ? 'straffar' : x.status === 'STATUS_FINAL_AET' ? 'förlängning' : null,
       opp: landOpponentStrength(D, k, x.oppKey),
+      match: matchRef(x, { espn: x.slug, name: x.name }),
     };
   });
-  p.form = form.slice(-FORM_N).reverse();
+  p.form = form.slice(-FORM_N).reverse().map(({ match, ...x }) => x);
   // (de tio senaste med motståndets styrka, sedan 2026-11-16: xG-fliken i datorn)
   p.senaste = form.slice(-SENASTE_N).reverse().map((x) => ({ ...x, xg: null }));
   const brief = (x, days) => (x ? { date: x.kickoff.slice(0, 10), comp: x.short, compName: x.name, home: x.home, opponent: x.opponent, days, played: x.completed } : null);
@@ -1067,11 +1084,11 @@ function landCalendar(D, k) {
   if (!D.landCalendars) D.landCalendars = new Map();
   if (D.landCalendars.has(k)) return D.landCalendars.get(k);
   const out = [];
-  const add = (m, short, name) => {
+  const add = (m, short, name, slug) => {
     if (m.hk !== k && m.ak !== k) return;
     const home = m.hk === k;
     out.push({
-      id: m.id, neutral: !!m.neutral, kickoff: m.kickoff, comp: m.comp, short, name, home,
+      id: m.id, neutral: !!m.neutral, kickoff: m.kickoff, comp: m.comp, short, name, slug, home,
       opponent: home ? m.away.name : m.home.name, oppKey: home ? m.ak : m.hk,
       completed: m.completed, status: m.status, score: m.score, score90: m.score90, shootout: m.shootout,
     });
@@ -1080,9 +1097,9 @@ function landCalendar(D, k) {
   for (const m of D.land) {
     const c = competition(m.comp);
     seen.add(m.id);
-    add(m, c.short, c.name);
+    add(m, c.short, c.name, c.espn);
   }
-  for (const m of D.landHist) if (!seen.has(m.id)) add(m, m.turnering.short, m.turnering.namn);
+  for (const m of D.landHist) if (!seen.has(m.id)) add(m, m.turnering.short, m.turnering.namn, m.turnering.slug);
   out.sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   D.landCalendars.set(k, out);
   return out;

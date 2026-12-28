@@ -51,6 +51,17 @@
 //   Prognos, Analys (tipset rättat), Startelvor och Tabellen som förut
 // Sidan man har framme efter matchen följer med på samma sätt, för sig.
 //
+// En tidigare match (tidigare, sedan 2026-12-28): ett klick på en ruta i Form på Lagen lägger
+// ett eget blad om den matchen ovanpå, på samma papper och med samma delar:
+//   Matchen     målen med assist, utvisningarna och hur länge laget fick spela med en man
+//               mindre, missade straffar och dem som byttes ut skadade, runt ställningen i
+//               mitten; xG, stora chanser, skott och bollinnehav; och oddsen före avspark med
+//               facit överstruket (Matchruta.tidigare i matchruta.js)
+//   Startelvor  matchrutans startelvor med betygen, som efter matchen
+// Krysset, Esc, bakåt och ett klick utanför lägger bort det översta bladet, och man är kvar
+// i Form där man var. Rutan i formen behöver bara data-tidigare="h:0" (laget och platsen i
+// d.teams.<lag>.senaste) och matchens match ur src/matches.js.
+//
 // RumMatchblad.load(id) → Promise med matchens fil (null om den inte går att hämta)
 // RumMatchblad.fram({ inom, matcher, id, kupong, tillbaka, smal, calm, nar, efter }) → blad: bladet för sig,
 //   mitt i fönstret (hos Hasse Backe, från tv:n och från protokollet), se fram nedan
@@ -61,7 +72,7 @@
 //   tillbaka  dit krysset i bandet leder (kupongen, Hasse), ut() när man trycker på det
 //   efter     protokollets sammanställning (RumBlock), matcher i dess ordning: bladet efter matchen
 //   blad.flik(n)  nästa eller förra sida, blad.ut(nu)  tar bort bladet, blad.el  bladet,
-//   blad.id  dess match
+//   blad.id  dess match, blad.bak()  lägger bort en tidigare match som ligger ovanpå (sant om det fanns en)
 
 window.RumMatchblad = (() => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -71,6 +82,8 @@ window.RumMatchblad = (() => {
   const MAN = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
   const dag = (s) => `${Number(s.slice(8, 10))} ${MAN[Number(s.slice(5, 7)) - 1]}`;
   const ar = (s) => `${dag(s)} ${s.slice(0, 4)}`;
+  const fDag = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', day: 'numeric', month: 'long' });
+  const dagen = (s) => (Number.isFinite(Date.parse(s)) ? fDag.format(new Date(s)) : '');
   const hides = (date) => Boolean(window.Spoiler && Spoiler.hidesDay && Spoiler.hidesDay(date));
   const g = (name) => (typeof window[name] === 'function' ? window[name] : null);
   const TZ = 'Europe/Stockholm';
@@ -80,13 +93,16 @@ window.RumMatchblad = (() => {
   const SIDOR = [['lagen', 'Lagen'], ['prognos', 'Prognos'], ['analys', 'Analys'], ['elvor', 'Startelvor'], ['tabellen', 'Tabellen'], ['moten', 'Mötena']];
   // efter matchen, från protokollet: hur det gick först
   const EFTER = [['rattning', 'Rättningen'], ['matchen', 'Matchen'], ['prognos', 'Prognos'], ['analys', 'Analys'], ['elvor', 'Startelvor'], ['tabellen', 'Tabellen']];
+  // en tidigare match, från Form: alltid Matchen först
+  const TIDIGARE = [['matchen', 'Matchen'], ['elvor', 'Startelvor']];
   let flik = 'lagen';
   let flikEfter = 'rattning';
   // bladets sidor och den som är framme, före eller efter matchen
-  const sidor = (ctx) => (ctx.efter ? EFTER : SIDOR);
-  const vald = (ctx) => (ctx.efter ? flikEfter : flik);
+  const sidor = (ctx) => (ctx.tidigare ? TIDIGARE : ctx.efter ? EFTER : SIDOR);
+  const vald = (ctx) => (ctx.tidigare ? ctx.flik : ctx.efter ? flikEfter : flik);
   const valj = (ctx, id) => {
-    if (ctx.efter) flikEfter = id;
+    if (ctx.tidigare) ctx.flik = id;
+    else if (ctx.efter) flikEfter = id;
     else flik = id;
   };
 
@@ -214,7 +230,7 @@ window.RumMatchblad = (() => {
   }
 
   // Formen: en kolumn per match, nyast till vänster; hemmamatcherna i övre
-  // raden och bortamatcherna i den undre.
+  // raden och bortamatcherna i den undre. En ruta leder till bladet om matchen.
   function form(name, t, cls) {
     const list = (t && t.senaste) || [];
     const ruta = (x, i) => {
@@ -225,8 +241,9 @@ window.RumMatchblad = (() => {
       const tip = `${dag(x.date)} · ${x.comp} · ${where}${score ? ` · ${score}` : ''}` +
         `${x.decided ? `, avgjord ${x.decided === 'straffar' ? 'på straffar' : 'i förlängning'}` : ''}` +
         `${x.xg ? ` · xG ${dec(x.xg[0])}–${dec(x.xg[1])}` : ''}`;
-      return `<span class="rl-m" style="${at}" title="${esc(`${RES[x.result] || 'Resultat saknas'}: ${tip}`)}">` +
-        `<b class="${x.result || ''}">${score || '?'}</b>${x.xg ? `<small>${dec(x.xg[0])}–${dec(x.xg[1])}</small>` : ''}</span>`;
+      const [tagg, till] = x.match && score && window.Matchruta && Matchruta.tidigare ? ['button', ` type="button" data-tidigare="${cls}:${i}"`] : ['span', ''];
+      return `<${tagg} class="rl-m"${till} style="${at}" title="${esc(`${RES[x.result] || 'Resultat saknas'}: ${tip}`)}">` +
+        `<b class="${x.result || ''}">${score || '?'}</b>${x.xg ? `<small>${dec(x.xg[0])}–${dec(x.xg[1])}</small>` : ''}</${tagg}>`;
     };
     const banor = list.length
       ? '<span class="rl-bana" style="grid-row:1">Hemma</span><span class="rl-bana" style="grid-row:2">Borta</span>' + list.map(ruta).join('')
@@ -367,7 +384,7 @@ window.RumMatchblad = (() => {
   // vilka som saknas. Domaren står sist, som i matchrutan.
   function elvor(d, m) {
     if (!window.Matchruta) return tom('Startelvorna går inte att visa just nu.');
-    const alt = g('absentees') ? absentees(d) : null;
+    const alt = d.teams && !d.tidigare && g('absentees') ? absentees(d) : null;
     const dom = d.referee && !d.referee.unknown && d.referee.name ? `<p class="rb-domare"><span>Domare</span> ${esc(d.referee.name)}</p>` : '';
     return Matchruta.lineupPane(m, alt) + dom;
   }
@@ -526,6 +543,16 @@ window.RumMatchblad = (() => {
     return del(`<div class="rr-tips">${huvud}${x.tips.map(rad).join('')}</div>`, 'rr-tipsen');
   }
 
+  // Spelbolagens odds före avspark (b = { name, title, x: [1, X, 2] }) i kupongens rutor, med
+  // facit (res 0–2) överstruket och vad det betalade till höger om rubriken.
+  function bolagen(b, lab, res, key) {
+    const inv = b.x.map((v) => 1 / v);
+    const sum = inv[0] + inv[1] + inv[2];
+    const odd = (v) => (g('odds') ? odds(v) : dec(v, 2));
+    return rubrad(b.name, res == null ? '' : `<b>${'1X2'[res]}</b> betalade ${odd(b.x[res])}`, b.title) +
+      trio(lab, b.x.map(odd), hela(inv.map((v) => v / sum)), res, key);
+  }
+
   // Datorn och spelbolagen före avspark, sida vid sida i kupongens rutor (som på Prognos och Lagen), med facit
   // överstruket: hur troligt datorn tyckte att det var, och vad det betalade.
   function fore(ctx, x, d) {
@@ -541,13 +568,7 @@ window.RumMatchblad = (() => {
     else {
       const b = d && g('bookOdds') ? bookOdds(d) : null;
       if (!b || !b.x || !b.x.every((v) => v > 1)) bolag = `${rubrad('Spelbolagen')}<p class="rb-inga">${esc((d && d.odds && d.odds.note) || 'Inga odds för matchen.')}</p>`;
-      else {
-        const inv = b.x.map((v) => 1 / v);
-        const sum = inv[0] + inv[1] + inv[2];
-        const odd = (v) => (g('odds') ? odds(v) : dec(v, 2));
-        bolag = rubrad(b.name, res == null ? '' : `<b>${'1X2'[res]}</b> betalade ${odd(b.x[res])}`, b.title) +
-          trio(lab, b.x.map(odd), hela(inv.map((v) => v / sum)), res, `${key}b`);
-      }
+      else bolag = bolagen(b, lab, res, `${key}b`);
     }
     return del(`<div class="rl-halvor rr-fore"><div>${dator}</div><div>${bolag}</div></div>`);
   }
@@ -573,6 +594,82 @@ window.RumMatchblad = (() => {
     Matchruta.hydrate(sida, d && d.match ? d : { match: m, squads: {} }, c.espn);
   }
 
+  // ---------- en tidigare match, från Form ----------
+
+  // Matchen som en rad i formen gäller, med det som bladet behöver. t = lagets del i
+  // matchens fil, namn = laget på bladet, x = raden i t.senaste.
+  function tidigareMatch(t, namn, x) {
+    const s = x.match.slut || (x.home ? [x.gf, x.ga] : [x.ga, x.gf]);
+    const xg = x.xg && (x.home ? x.xg : [x.xg[1], x.xg[0]]);
+    return {
+      id: x.match.id, comp: x.match.comp, espn: x.match.espn, kickoff: x.match.kickoff, land: Boolean(t.land),
+      home: x.home ? namn : x.opponent, away: x.home ? x.opponent : namn,
+      completed: true, status: 'STATUS_FULL_TIME', score: { home: s[0], away: s[1] },
+      // efter 90 minuter, som tipset rättas: 0–2
+      res: x.result === 'O' ? 1 : (x.result === 'V') === x.home ? 0 : 2,
+      namn: x.match.namn, avgjord: x.decided, straffar: x.match.straffar || null, xg: xg || null,
+    };
+  }
+
+  // Händelserna runt ställningen: hemmalagets till vänster och bortalagets till höger, i
+  // tidsordning, med halvtid (och förlängningen) som en linje.
+  function forloppet(m, lista) {
+    const slut = m.avgjord ? 120 : 90;
+    const ute = { true: 0, false: 0 };
+    const MAN_KVAR = ['tio man', 'nio man', 'åtta man', 'sju man'];
+    const linje = (t) => `<div class="rt-linje"><span>${t}</span></div>`;
+    const IK = {
+      mal: '<i class="mr-b goal"></i>', sjalvmal: '<i class="mr-b goal own"></i>', rott: '<i class="mr-b rc"></i>', andra: '<i class="mr-b rc rt-andra" title="Andra gula kortet"></i>',
+      miss: '<i class="rt-miss"></i>', skada: '<i class="rt-skada"></i>',
+    };
+    const rad = (e) => {
+      let under = '';
+      if (e.typ === 'mal') under = e.sjalvmal ? 'självmål' : e.straff ? 'straff' : e.assist ? `assist ${esc(e.assist)}` : '';
+      else if (e.typ === 'miss') under = 'missad straff';
+      else if (e.typ === 'skada') under = 'skadad';
+      else {
+        const kvar = slut - e.bas;
+        const man = MAN_KVAR[ute[e.hemma]++] || '';
+        if (man && kvar > 0) under = `${man} i ${kvar} min`;
+      }
+      const cell = `<div class="rt-cell">${IK[e.sjalvmal ? 'sjalvmal' : e.andra ? 'andra' : e.typ]}<span class="rt-min">${esc(e.min)}′</span>` +
+        `<span class="rt-text"><b>${esc(e.namn)}</b>${under ? `<small>${under}</small>` : ''}</span></div>`;
+      return `<div class="rt-rad ${e.hemma ? 'h' : 'a'}">${e.hemma ? cell : '<div></div>'}<b class="rt-st">${e.typ === 'mal' ? `${e.h}–${e.a}` : ''}</b>${e.hemma ? '<div></div>' : cell}</div>`;
+    };
+    let h = '';
+    let delat = 0;
+    for (const e of lista) {
+      if (delat < 1 && e.bas > 45) { h += linje('Halvtid'); delat = 1; }
+      if (delat < 2 && e.bas > 90) { h += linje('Förlängning'); delat = 2; }
+      h += rad(e);
+    }
+    if (delat < 1) h += linje('Halvtid');
+    if (m.avgjord && delat < 2) h += linje('Förlängning');
+    if (m.straffar) h += linje(`Straffar ${m.straffar[0]}–${m.straffar[1]}`);
+    const mal = m.score.home + m.score.away;
+    return !lista.some((e) => e.typ === 'mal') && mal ? '<p class="rb-inga">Målen går inte att hämta för matchen.</p>' + (lista.length ? h : '') : h;
+  }
+
+  // Lagens siffror mot varandra, med en stapel åt var sitt håll: hur stor del av båda lagens
+  // som var lagets. Den som hade mest är mörk.
+  function siffrorna(m, s) {
+    const rader = [['xG', m.xg || s.xg, 2], ['Stora chanser', s.chanser], ['Skott', s.skott], ['Skott på mål', s.mal], ['Bollinnehav', s.boll, null]];
+    const tal = (v, d) => (d === null ? `${Math.round(v)}&nbsp;%` : d ? dec(v, d) : String(v));
+    return rader.filter(([, v]) => v).map(([namn, [h, a], d]) => {
+      const del1 = (v) => (h + a > 0 ? (v / (h + a)) * 100 : 0).toFixed(1);
+      return `<div class="rt-siffra${h > a ? ' h' : a > h ? ' a' : ''}"><i><u style="width:${del1(h)}%"></u></i><b>${tal(h, d)}</b><span>${namn}</span><b>${tal(a, d)}</b><i><u style="width:${del1(a)}%"></u></i></div>`;
+    }).join('');
+  }
+
+  function tidigareSida(ctx) {
+    const { m, r, d } = ctx;
+    if (!r || r.error) return tom('Matchen går inte att hämta just nu.');
+    const sif = siffrorna(m, r.stats);
+    const b = (d && g('bookOdds') && bookOdds(d)) || (r.odds ? { name: 'Spelbolagen', x: r.odds } : null);
+    return del(forloppet(m, r.handelser), 'rt-forlopp') + (sif ? del(rubrad('Statistik') + sif) : '') +
+      (b && b.x && b.x.every((v) => v > 1) ? del(bolagen(b, [m.home, 'Oavgjort', m.away], m.res, `tid${m.id}`)) : '');
+  }
+
   // ---------- bladet ----------
 
   // Mellan lagen: tiden och tävlingen, och över dem resultatet när matchen är spelad
@@ -582,6 +679,8 @@ window.RumMatchblad = (() => {
     // (en match ur ett gammalt protokoll kan sakna avsparken)
     const t = Date.parse(m.kickoff);
     const klart = m.completed && m.score && !(window.Spoiler && Spoiler.hidden(m));
+    // en tidigare match: dagen står i bandet, och hur den avgjordes om det inte var på 90 minuter
+    if (m.espn) return `<b>${m.score.home}–${m.score.away}</b><small>${esc(m.avgjord === 'straffar' ? 'efter straffar' : m.avgjord ? 'efter förlängning' : Number.isFinite(t) ? fNar.format(new Date(t)) : '')}</small>`;
     // en landskamp: tävlingen och gruppen utskrivna (Nations League · Grupp B4) under tiden
     if (arLand(m) && comp) {
       const grupp = [comp.name, m.round || m.group || ''].filter(Boolean).join(' · ');
@@ -603,11 +702,16 @@ window.RumMatchblad = (() => {
 
   function topp(ctx) {
     const { m, nr, kupong } = ctx;
-    return `<span class="band"><small>MATCHFIXARNA · ${esc(kupong ? kupong.toUpperCase() : 'KUPONG')}</small><b>Match ${nr}</b>` +
+    // (en tidigare match: tävlingen och dagen, kortare i telefonen)
+    const tavling = esc((m.namn || 'Tidigare match').toUpperCase());
+    const band = ctx.tidigare
+      ? `<small><span class="lang">MATCHFIXARNA · ${tavling}</span><span class="kort">${tavling}</span></small><b><span class="lang">${esc(dagen(m.kickoff))}</span><span class="kort">${esc(dag(m.kickoff))}</span></b>`
+      : `<small>MATCHFIXARNA · ${esc(kupong ? kupong.toUpperCase() : 'KUPONG')}</small><b>Match ${nr}</b>`;
+    return `<span class="band">${band}` +
       `<button type="button" class="rl-stang" data-ut aria-label="${esc(`Tillbaka till ${ctx.tillbaka}`)}" title="${esc(`Tillbaka till ${ctx.tillbaka}`)}"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9"/></svg></button></span>` +
       `<div class="rl-topp"><span class="rl-t h">${crest(m.home)}<b>${lagnamn(m.home)}</b></span>` +
       `<span class="rl-nar">${mellan(m)}</span><span class="rl-t a"><b>${lagnamn(m.away)}</b>${crest(m.away)}</span></div>` +
-      `<div class="rb-flikar${ctx.efter ? ' efter' : ''}" role="tablist" aria-label="Matchbladet">${sidor(ctx).map(([id, namn]) =>
+      `<div class="rb-flikar${ctx.efter ? ' efter' : ''}${ctx.tidigare ? ' tva' : ''}" role="tablist" aria-label="Matchbladet">${sidor(ctx).map(([id, namn]) =>
         `<button type="button" role="tab" data-flik="${id}" aria-selected="${id === vald(ctx)}"${id === vald(ctx) ? '' : ' tabindex="-1"'}>${namn}</button>`).join('')}</div>` +
       '<div class="rb-sida" role="tabpanel" tabindex="-1"></div>';
   }
@@ -637,13 +741,17 @@ window.RumMatchblad = (() => {
       if (kvar()) sida.innerHTML = rattningen(ctx, ctx.d, ctx.a);
       return;
     }
+    if (nu === 'matchen' && ctx.tidigare) {
+      sida.innerHTML = ctx.r === undefined ? '<p class="rl-vant">Hämtar …</p>' : tidigareSida(ctx);
+      return;
+    }
     if (nu === 'matchen') {
       matchenSida(sida, ctx, d);
       return;
     }
     if (d === undefined) sida.innerHTML = '<p class="rl-vant">Hämtar …</p>';
-    else if (!d || !d.teams) sida.innerHTML = '<p class="rl-vant">Siffrorna går inte att hämta just nu.</p>';
-    if (!d || !d.teams) return;
+    else if (!ctx.tidigare && (!d || !d.teams)) sida.innerHTML = '<p class="rl-vant">Siffrorna går inte att hämta just nu.</p>';
+    if (!d || !(d.teams || ctx.tidigare)) return;
     if (nu === 'lagen') sida.innerHTML = lagen(d, m);
     else if (nu === 'prognos') sida.innerHTML = prognos(d, m, ctx);
     else if (nu === 'moten') sida.innerHTML = moten(d, m);
@@ -655,7 +763,7 @@ window.RumMatchblad = (() => {
       }
       sida.innerHTML = elvor(d, m);
       const c = g('compOf') ? compOf(m.comp) : {};
-      if (window.Matchruta) Matchruta.hydrate(sida, d, c.espn);
+      if (window.Matchruta) Matchruta.hydrate(sida, d, m.espn || c.espn);
     } else if (nu === 'analys') {
       sida.innerHTML = analys(d, m, undefined, ctx);
       const a = await analysen(m.id);
@@ -673,18 +781,19 @@ window.RumMatchblad = (() => {
     if (window.Matchruta && !document.querySelector('dialog.mr-modal[open]')) Matchruta.stop();
   }
 
-  function oppna({ host, matcher, id, kupong, tillbaka, ut, calm = () => false, efter = null }) {
-    const B = { el: null, id: null, ctx: null };
+  function oppna({ host, matcher, id, kupong, tillbaka, ut, calm = () => false, efter = null, tidigare = false }) {
+    const B = { el: null, id: null, ctx: null, over: null };
+    const lager = tidigare ? 'tidigare' : 'blad';
     function lagg() {
       const i = matcher.findIndex((x) => String(x.id) === String(id));
       const m = matcher[i];
       if (!m) return;
-      const ctx = { m, nr: i + 1, kupong, tillbaka, d: undefined, efter: efter ? { sum: efter, i } : null, a: undefined };
+      const ctx = { m, nr: i + 1, kupong, tillbaka, d: undefined, efter: efter ? { sum: efter, i } : null, a: undefined, tidigare, flik: 'matchen', r: undefined };
       const el = document.createElement('div');
-      el.className = 'rum-blad';
+      el.className = `rum-blad${tidigare ? ' tidigare' : ''}`;
       el.tabIndex = -1;
       el.setAttribute('role', 'dialog');
-      el.setAttribute('aria-label', `${efter ? 'Efter matchen' : 'Matchbladet'}: ${m.home} – ${m.away}`);
+      el.setAttribute('aria-label', `${tidigare ? 'Tidigare match' : efter ? 'Efter matchen' : 'Matchbladet'}: ${m.home} – ${m.away}`);
       el.dataset.id = String(m.id);
       el.innerHTML = topp(ctx);
       host.appendChild(el);
@@ -694,9 +803,13 @@ window.RumMatchblad = (() => {
       koppla(el, ctx);
       el.focus({ preventScroll: true });
       rita(el, ctx);
-      load(String(m.id)).then((d) => {
+      // (en tidigare match: rapporten och matchens fil, som har oddsen vid avspark, på en gång,
+      // så att sidan inte hoppar; Europacuperna och de äldre landskamperna har ingen fil)
+      const rapport = tidigare ? Matchruta.tidigare(m).catch((err) => ({ error: String(err) })) : null;
+      Promise.all([load(String(m.id)), rapport]).then(([d, r]) => {
         if (B.el !== el) return;
-        ctx.d = d;
+        ctx.d = tidigare ? { ...(d || { squads: {} }), match: m, tidigare: true } : d;
+        ctx.r = r;
         rita(el, ctx);
       });
       if (!calm()) {
@@ -720,6 +833,12 @@ window.RumMatchblad = (() => {
           ut();
           return;
         }
+        // en ruta i formen: bladet om den matchen
+        const f2 = e.target.closest('[data-tidigare]');
+        if (f2) {
+          tidigareFram(f2, ctx);
+          return;
+        }
         // dolda resultat i tabellen: Visa ändå
         const v = e.target.closest('[data-visa]');
         if (v && window.Spoiler) {
@@ -728,8 +847,37 @@ window.RumMatchblad = (() => {
         }
       });
     }
+    // En tidigare match ovanpå bladet, som ligger kvar under och inte går att klicka på så länge
+    // (ett klick på det som sticker fram räknas som utanför).
+    function tidigareFram(knapp, ctx) {
+      if (B.over || !ctx.d || !ctx.d.teams) return;
+      const [cls, i] = knapp.dataset.tidigare.split(':');
+      const t = ctx.d.teams[cls === 'h' ? 'home' : 'away'];
+      const x = t && t.senaste && t.senaste[Number(i)];
+      if (!x || !x.match) return;
+      const m = tidigareMatch(t, cls === 'h' ? ctx.m.home : ctx.m.away, x);
+      B.el.inert = true;
+      B.over = oppna({ host, matcher: [m], id: m.id, tillbaka: 'formen', ut: (nu) => B.bak(nu), calm, tidigare: true });
+      B.fran = knapp;
+    }
+    B.bak = (nu = false) => {
+      const o = B.over;
+      if (!o) return false;
+      B.over = null;
+      o.ut(nu);
+      if (B.el) {
+        B.el.inert = false;
+        const k = B.fran && B.fran.isConnected ? B.fran : B.el;
+        k.focus({ preventScroll: true });
+      }
+      return true;
+    };
     // piltangenterna (rum.js och rum-hasse.js): förra eller nästa sida
     B.flik = (n) => {
+      if (B.over) {
+        B.over.flik(n);
+        return;
+      }
       if (!B.el) return;
       const S = sidor(B.ctx);
       const i = S.findIndex(([s]) => s === vald(B.ctx)) + n;
@@ -738,7 +886,8 @@ window.RumMatchblad = (() => {
       rita(B.el, B.ctx);
     };
     B.ut = (nu = false) => {
-      if (window.RumBak) RumBak.bort('blad');
+      B.bak(true);
+      if (window.RumBak) RumBak.bort(lager);
       const el = B.el;
       B.el = null;
       slappElvor();
@@ -752,7 +901,7 @@ window.RumMatchblad = (() => {
     };
     lagg();
     // bakåt (rum-bak.js) lägger bort bladet, som krysset
-    if (window.RumBak) RumBak.fram('blad', (nu) => ut(nu));
+    if (window.RumBak) RumBak.fram(lager, (nu) => ut(nu));
     return B;
   }
 
@@ -782,7 +931,7 @@ window.RumMatchblad = (() => {
     if (!calm()) lager.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
     let B = null;
     const ut = (nu = false) => {
-      if (!B || B.borta) return;
+      if (!B || B.borta || (!nu && inre.bak())) return;
       B.borta = true;
       removeEventListener('resize', passa);
       inre.ut(nu);
