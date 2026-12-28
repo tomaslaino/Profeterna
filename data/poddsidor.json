@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T16:37:36.312Z",
+ "uppdaterad": "2026-12-28T16:58:54.897Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -431,14 +431,21 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-29T19:30:00.000Z",
-   "skriven": "2026-12-28T16:07:56.654Z",
-   "rubrik": "Spurs väntar fortfarande på en straff, och får Gillett",
+   "skriven": "2026-12-28T16:58:54.897Z",
+   "rubrik": "Spurs plockar fram armbågarna mot Brighton",
    "ingress": null,
-   "summering": "Tottenhams supportrar ser domaren som en extra motståndare och undrar var målen ska komma ifrån. I Brighton vilar Kostoulas troligen inför lördagen, och supportrarna är oense om huruvida Rutter duger i hans ställe.",
+   "summering": "Tottenham hänger på Maddisons minuter och en plan med armbågar. Brighton väger Kostoulas krafter mot lördagens match och fruktar Kudus på sin vänsterkant.",
    "delar": [
     {
      "lag": "Tottenham Hotspur",
      "kallor": [
+      {
+       "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
+       "avsnitt": "S16E42 - Chopping Up Cherries",
+       "datum": "2026-12-27",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-fighting-c-k-tottenham-hotspur-podcast/id575912069?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Spurs Community",
        "avsnitt": "Player watch - George Abbott. · The Regeneration of Tottenham Thread · Do we need to be tougher on the referees as a club….. in particular John brooks..",
@@ -514,55 +521,44 @@
           "2026-12-28"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Omar Marmoush var inte med i truppen mot Bournemouth eftersom han inte var i fysisk form, men Roberto De Zerbi antydde att han kan vara tillbaka mot Brighton.",
-         "s": "b",
-         "podd": [
-          "To The Lane And Back"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Tränaren säger att Destiny Udogie, som spelade 90 minuter senast, är tillgänglig. En sista kontroll på matchdagen avgör om han startar, sitter på bänken eller hamnar på läktaren.",
-         "s": "b",
-         "podd": [
-          "Tottenham Hotspur"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Omar Marmoush är tillbaka i truppen efter att ha petats mot Bournemouth. Tränaren De Zerbi säger öppet att det han har visat hittills inte räcker.",
-         "s": "b",
-         "podd": [
-          "Tottenham Hotspur"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "lokal"
         }
        ]
       },
       {
-       "amne": "elva",
+       "amne": "spel",
        "punkter": [
         {
-         "t": "En supporter vill inte se Bentancur ersätta Mateus Fernandes. Laget har redan för lite målhot, och Fernandes ger kontroll så att laget inte behöver släcka bränder hela tiden.",
-         "s": "o",
+         "t": "Sedan matchen mot Manchester United släpper Tottenham till de sämsta målchanserna i hela ligan. Värdarna ser det som ett lag som hittade sig självt efter kvitteringen med tio man på Old Trafford.",
+         "s": "h",
          "podd": [
-          "Glory-Glory"
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Mateus Fernandes var lysande när laget jagade och tvingade fram misstag mot Bournemouth. Värdarna anser att han måste spela varje match, eftersom han tappar så mycket när han står utanför.",
+         "s": "o",
+         "podd": [
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om Dominic Solanke. En av dem tyckte att han var utmärkt mot Bournemouth. En annan ser honom som en mittback i anfallet, som håller bollen och vinner luftdueller men är värdelös framför mål.",
+         "s": "o",
+         "podd": [
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -570,52 +566,75 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Bland supportrarna är tron utbredd att domarna är emot Spurs. De pekar på att laget inte har fått en straff borta på tre och ett halvt år och inte hemma på 18 månader.",
+         "t": "Supportrarna känner att klubben går åt rätt håll. Trots elfteplatsen finns en stilla belåtenhet på läktaren, kanske för att laget slutade sjuttonde och tolfte de två senaste säsongerna.",
          "s": "o",
          "podd": [
-          "Spurs Community"
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna står bakom Dominic Solanke eftersom han ger allt, men många anser att laget behöver en bättre anfallare. I övergångstrådarna efterlyses en ny anfallare desperat.",
+         "t": "Med bara en frisk anfallare i truppen menar en av värdarna att det vore närmast vårdslöst att inte värva i januari. Ett hinder är att truppen är full, så en utländsk spelare måste avregistreras först.",
          "s": "o",
          "podd": [
-          "Proper Spursy"
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
          ],
          "datum": [
-          "2026-12-22"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Värdarna ser Brighton som ligans bästa lag. De tror att Tottenham måste göra matchen fysisk och gå på spelarna direkt, eftersom några i Brightonlaget inte trivs när man kommer nära dem.",
+         "s": "o",
+         "podd": [
+          "The Fighting Cock (Tottenham Hotspur Podcast)"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Spurs Community har domarna blivit en trosfråga. Laget har inte fått en straff hemma på 18 månader, och nu dömer Jarred Gillett, enligt en supporter ”den sämsta domaren ett lag kan få”. En annan märkte att spelarna gick hårdare åt domaren mot Bournemouth och undrar om det var en order från ledningen eller om de äldre spelarna tog saken i egna händer.",
-      "Längre fram är tonen kärvare. Supportrarna uppskattar att Dominic Solanke ger allt, men i övergångstrådarna efterlyses en ny anfallare. Roberto De Zerbi kallar honom avgörande för gruppen, men om Omar Marmoush säger han rakt ut att det han gjort hittills inte räcker."
+      "I podden The Fighting Cock beskrivs James Maddison som den som ”rör om i drinken”: han spelar sin karriärs bästa fotboll, och utan honom vinner laget inte. Ändå antyder Roberto De Zerbi att han bara får spela en del av matchen.",
+      "Mot ett Brighton som värdarna ser som ligans bästa lag vill de göra det ”lite bökigt”, eftersom flera av gästerna inte trivs när man går nära dem.",
+      "På forumen är man övertygad om att domarna har något emot Spurs. Mot Bournemouth var spelarna märkbart mer högljudda mot domaren, och enligt en supporter dömer Jarred Gillett, ”den sämsta domaren ett lag kan få”."
      ],
      "citat": {
-      "sagt": "Och det gäller Solanke i hans nuvarande läge. Men någon gång måste man säga att vi behöver något bättre.",
-      "vem": "Style And Glory",
-      "podd": "Proper Spursy",
-      "typ": "forum",
-      "datum": "2026-12-22"
+      "sagt": "Chanserna som motståndarna får mot Tottenham håller lägst kvalitet i hela Premier League.",
+      "vem": null,
+      "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
+      "typ": "podd",
+      "datum": "2026-12-27"
      },
      "namn": [
-      "Jarred Gillett",
-      "Dominic Solanke",
+      "James Maddison",
       "Roberto De Zerbi",
-      "Omar Marmoush"
+      "Jarred Gillett"
      ],
-     "paSpel": "Säsongens tuffaste hemmaprov, med en domare som läktaren redan dömt ut."
+     "paSpel": "Säsongens tuffaste hemmaprov, och ett test av läktarens nyvunna belåtenhet."
     },
     {
      "lag": "Brighton & Hove Albion",
      "kallor": [
+      {
+       "podd": "Seagulls Social",
+       "avsnitt": "Hinshelwood Bags Boxing Day Brace | Fulham 0-4 Brighton | MATCH REACTION",
+       "datum": "2026-12-27",
+       "adress": "https://shows.acast.com/seagulls-social/episodes/hinshelwood-bags-boxing-day-brace-fulham-0-4-brighton-match",
+       "typ": "podd"
+      },
       {
        "podd": "North Stand Chat",
        "avsnitt": "Fab's pre-Spurs presser · Team to beat Spurs · Is it time to park this nonsense about needing another Striker?",
@@ -632,44 +651,6 @@
       }
      ],
      "grupper": [
-      {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Tränaren Fabian Hurzeler sa på presskonferensen att Kaoru Mitoma är tillbaka i träning efter sin långa skada, men inte fullt ut. Belastningen anpassas, och Hurzeler ville inte ge något datum för comebacken.",
-         "s": "b",
-         "podd": [
-          "Brighton & Hove Albion"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Pascal Gross gick direkt till spelartunneln vid slutsignalen mot Fulham i stället för att fira, och på presskonferensen frågade ingen om nya skador. En annan supporter tror att det handlade om ett gräl med domaren efter att Gross tagits i ett grepp om halsen.",
-         "s": "h",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Enligt Fabian Hürzeler gör Kaoru Mitoma framsteg i små steg men har inget datum för comeback. Kroppen måste vänja sig vid ligans tempo och det tog hårt mentalt att missa VM. Supportrarna räknar inte med honom på länge.",
-         "s": "b",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
       {
        "amne": "elva",
        "punkter": [
@@ -690,40 +671,40 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Supportrarna ger Hürzeler beröm för att han bytte in Jack Hinshelwood i mittfältet efter fyra matcher utan mål, i stället för att hålla fast vid samma elva. Bytet har gett laget mer närvaro i straffområdet.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Efter den målsnåla perioden har laget slutat överspela. Nu slår spelarna oftare till direkt, och därför tycker supportrarna att turen har vänt.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Charalambos Kostoulas har gått från att bli offentligt kritiserad av Hürzeler förra säsongen till att vara en bärande spelare. Supportrarna tycker att det allt mer ser ut som ett rätt beslut att satsa på honom i stället för Danny Welbeck.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna oroar sig för att målen tar slut så fort Kostoulas är borta, som de såg nyligen. Laget saknar en riktig nia som kan hålla i bollen, och Promise David, som värvades för den rollen, anses vara långt ifrån nivån.",
-         "s": "o",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter försvarar Rutter. Han har fem assist den här säsongen och problemet är att han får spela ur position som nia när Kostoulas saknas. Som tia skulle han bidra med betydligt mer.",
-         "s": "o",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Andra ser det tvärtom. Enligt dem har de senaste tre månaderna tydligt visat att Rutter inte är i närheten av Kostoulas nivå, och de skulle hellre se en ung spelare få chansen.",
-         "s": "o",
-         "podd": [
-          "North Stand Chat"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter tror att Stefanos Tzimas är nära comeback och att han var huvudskälet till att Danny Welbeck fick lämna. Med David, en återvändande Evan Ferguson och Ibrahim Osman tycker han att laget har gott om anfallare.",
          "s": "o",
          "podd": [
           "North Stand Chat"
@@ -734,26 +715,72 @@
          "typ": "forum"
         }
        ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna har olika syn på vad framgången bygger på. Den ene ger tränaren och systemet stor del av äran och erkänner att han själv tvivlade på Hürzeler. Den andre tycker att det är respektlöst att kalla truppen medelmåttor som tränaren lyft.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Inför Tottenham finns en oro för att Mohammed Kudus ställs mot Olivier Boscagli, en mittback som spelar vänsterback. Värdarna återger en kommentar som de tyckte var rolig och säger att de får se.",
+         "s": "o",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Luka Vuskovic hyllas som helt överlägsen i backlinjen. En Tottenhamsupporter som en av värdarna pratade med på väg till matchen tyckte att Spurs borde ha behållit honom.",
+         "s": "h",
+         "podd": [
+          "Seagulls Social"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        }
+       ]
       }
      ],
      "text": [
-      "På North Stand Chat räknar många med att Georginio Rutter startar i stället för Charalambos Kostoulas, som tros sparas till lördagens match mot Manchester United. Han ska vara ”pigg när vi kör över Manchester United”, skriver en supporter, men andra fruktar att målen tar slut utan honom.",
-      "Om Rutter är forumet kluvet. En supporter ser en tia som tvingas spela nia, en annan skriver att han inte är ”i samma klass” som Kostoulas.",
-      "Fabian Hürzeler räknar Tottenhams trupp till ligans bästa och vill att Brighton ska vara ”väldigt irriterande” i varje fas av matchen."
+      "I podden Seagulls Social får Fabian Hürzeler beröm för att han vågade ”svälja stoltheten” och flytta in Jack Hinshelwood på mittfältet när målen uteblev. Laget har slutat överspela och slår nu till direkt.",
+      "Inför matchen oroar man sig för Mohammed Kudus mot Olivier Boscagli, en mittback som spelar vänsterback.",
+      "På forumet North Stand Chat tror flera att Charalambos Kostoulas får vila till förmån för Georginio Rutter, och man är oense om huruvida Rutter duger som ersättare. Senast Kostoulas var borta tog målen slut."
      ],
      "citat": {
-      "sagt": "Det är så konstigt att ha ett Brighton under Hürzeler där man vet vilken startelvan är.",
-      "vem": "Uh_huh_him",
-      "podd": "North Stand Chat",
-      "typ": "forum",
-      "datum": "2026-12-28"
+      "sagt": "Jag pratade med en Spurs-supporter på vägen dit, och han sa: ja, vi borde ha behållit honom.",
+      "vem": null,
+      "podd": "Seagulls Social",
+      "typ": "podd",
+      "datum": "2026-12-27"
      },
      "namn": [
-      "Georginio Rutter",
+      "Fabian Hürzeler",
+      "Jack Hinshelwood",
+      "Mohammed Kudus",
+      "Olivier Boscagli",
       "Charalambos Kostoulas",
-      "Fabian Hürzeler"
+      "Georginio Rutter"
      ],
-     "paSpel": "Första av tre tunga matcher på åtta dagar, och Kostoulas sparas till lördag."
+     "paSpel": "Mindre än lördagen: Kostoulas kan sparas till Manchester United."
     }
    ]
   },
