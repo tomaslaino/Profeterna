@@ -204,7 +204,14 @@ Finns inget sakfel är fel en tom lista, och texterna står kvar precis som de v
     strukna: 30,
     // Flest ord i när och då, och i meningen som står på sajten.
     ord: 25,
-    ordMening: 20,
+    ordMening: 24,
+    // Så får facit låta: hur det gick i matcherna, med {N} där sajten skriver "5 av 10".
+    facit: [
+      'Favoriten vann {N} sådana matcher.', 'Favoriten förlorade {N} sådana matcher.', 'Laget vann {N} sådana matcher.', 'Laget förlorade {N} sådana matcher.',
+      'Hemmalaget vann {N} sådana matcher.', 'Bortalaget vann {N} sådana matcher.', 'Det blev oavgjort i {N} sådana matcher.',
+    ],
+    // Det som gör meningen till statistik i stället för ett råd ger en omskrivning. (Siffrorna står i facit.)
+    undvik: ['odds\\w*', 'chanserna (?:säger|sa|var)', 'procent\\w*', 'poäng per', 'villkor\\w*', '\\d+'],
 
     nyaPrompt: `Du hjälper ett gäng svenska kompisar, Matchfixarna, att tippa engelsk fotboll bättre. Före varje omgång skriver någon en analys per match, med ett tips. Nu är en omgång spelad, och du letar efter lärdomar som kan göra nästa omgångs analyser mer träffsäkra.
 
@@ -216,11 +223,27 @@ Du får JSON:
 En lärdom är en regel för en sorts match: när något känt före avspark ser ut på ett visst sätt kommer ett visst tecken oftare än chanserna säger.
 
 Svara bara med JSON:
-{"nya": [{"när": "…", "då": "…", "mening": "…", "matcher": [3, 7]}]}
+{"nya": [{"när": "…", "då": "…", "slag": "…", "mening": "…", "facit": "…", "matcher": [3, 7]}]}
 
 när: hur man känner igen matchen före avspark, som en hel mening, högst 25 ord: "Favoriten har gjort minst fem mål fler än chanserna var värda den här säsongen." Det ska gå att avgöra med ja eller nej ur tecknen på förhand och chanserna, och två personer ska svara lika. Säg därför gränsen: hur många mål, matcher, dagar eller poäng. Går det inte att räkna, som en ny tränare eller en målskytt som är borta, säger du exakt vad som räknas.
 då: vilket tecken som är troligare än chanserna säger, och varför, som en hel mening, högst 25 ord. Ett enda tecken: hemmalaget vinner, det blir oavgjort eller bortalaget vinner. Det ska framgå av när vilket det blir.
-mening: hela lärdomen i en enda mening, högst 20 ord, så som man säger den till en kompis som inte har läst resten: "Favoriter som nyss har bytt tränare spelar oavgjort oftare än oddsen säger." Börja med laget det handlar om och säg vad som händer det: vinner, förlorar eller spelar oavgjort. Står villkoret i vägen för verbet kommer det sist: "Favoriter förlorar oftare än oddsen säger när de har haft tur med målen tidigare." Bara när och vilket tecken, inte varför. Hemmafavorit betyder något annat på svenska: skriv att hemmalaget är favorit.
+slag: vad lärdomen handlar om, ett av orden {SLAG}. "trotthet" är vilan, åt båda hållen, "motstand" är när motståndarens sätt att spela passar laget, "laget" vad som står på spel, "slutet" att ett lag brukar tappa eller avgöra sent, "form" att spelet är bättre eller sämre än resultaten, "tur" att målen är fler eller färre än chanserna. Ordet står som rubrik på sajten.
+
+mening och facit är det enda gänget ser av lärdomen. De har inte läst när och då, och de kan ingen statistik. De ska förstå den direkt, första gången de läser den, och veta vad de ska se upp med.
+
+mening: rådet, så som du säger det till en kompis på puben, två korta meningar, högst 24 ord. Säg först vilka lag det gäller och vad det är med dem, och sedan vad som brukar hända. Skälet ska framgå. Inga siffror och ingenting om odds. Gränsen i när gör du om till vanliga ord: minst sju mål fler än chanserna var värda är "har haft tur med målen", fem dagars vila är "har fått vila". Skriv "oftare än man tror", inte "ofta" eller "alltid". Jämför aldrig utan att säga med vad: inte "är sämre efter längre vila" utan "spelar bäst när matcherna kommer tätt".
+
+facit: hur det gick i matcherna som lärdomen gällde. Välj den av de här meningarna som säger samma sak som då, ordagrant och med {N} kvar, så fyller datorn i "5 av 10":
+{FACIT}
+"Laget" är laget som mening handlar om. "Förlorade" betyder att motståndaren vann, inte att det blev oavgjort.
+
+Så här kan mening och facit låta:
+- tur: "Se upp med favoriter som har haft tur med målen. De är sämre än tabellen visar och förlorar oftare än man tror." – "Favoriten förlorade {N} sådana matcher."
+- tranare: "Lag som nyss har bytt tränare börjar med att täta försvaret. Därför blir det oavgjort oftare än man tror." – "Det blev oavgjort i {N} sådana matcher."
+- borta: "En favorit utan sin bästa målskytt har svårt att få hål på motståndaren. Därför förlorar den oftare än man tror." – "Favoriten förlorade {N} sådana matcher."
+- trotthet: "Vissa lag är mycket bättre när de har fått vila. Möter ett utvilat sådant lag en favorit vinner det oftare än man tror." – "Laget vann {N} sådana matcher."
+Så här får de inte låta: "Favoriter spelar oavgjort oftare än oddsen säger när de brukar vara sämre efter längre vila." Det är en uträkning, inte ett råd, och ingen förstår den.
+
 matcher: numren på matcherna i omgången som lärdomen kommer ur.
 
 Regler:

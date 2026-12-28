@@ -3718,8 +3718,12 @@ omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, 
    underlaget och orden i `undvik`, där garderingar och spikar ingår. Går slutsatsen inte igenom utelämnas den. Claude söker bara på
    nätet när matchen saknar både avslut och referat.
 3. **Lärdomarna** ([src/analyser/lardomar.mjs](src/analyser/lardomar.mjs)) är regler för en sorts match: *när* något känt
-   före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `mening` är samma sak i en enda mening,
-   och den står på sajten. Claude ser hela omgången, också
+   före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `när` och `då` är till för datorn. På sajten
+   står i stället `slag` (samma rubrikord som i missarna), `mening` (rådet, som man säger det till en kompis, utan siffror och
+   odds) och `facit` (hur det gick, en av meningarna i `lardomar.facit`), så här: *Turen: Se upp med favoriter som har haft tur med
+   målen. De är sämre än tabellen visar och förlorar oftare än man tror. Favoriten förlorade 5 av 10 sådana matcher. Normalt är 3
+   av 10.* *Normalt* är det väntade antalet i hela matcher, och med färre än tre matcher står inget facit. (2026-12-28, efter
+   *"Jag fattar ingenting av lärdomarna"*: förut stod regeln där i en mening, med *4 rätt av 8, väntat 2,0*.) Claude ser hela omgången, också
    träffarna, med tecknen på förhand för varje match, och föreslår fyra med en gräns som går att räkna. Ett annat anrop, som
    får samma tecken men inte ser några resultat, säger vilka matcher i de åtta senaste
    omgångarna varje förslag gäller, och koden räknar rätt mot chansen, som gängets poäng. Matcherna en lärdom kom ur

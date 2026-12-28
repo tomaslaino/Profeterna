@@ -123,7 +123,9 @@
    "id": "L7",
    "nar": "Favoriten har tagit minst 0,5 poäng mindre per match med längre vila än med högst fyra dagars vila, och har nu vilat minst fem dagar.",
    "da": "Det blir oavgjort, eftersom favoriten efter en längre paus har varit sämre än chanserna räknar med och tappar poäng.",
-   "mening": "Favoriter spelar oavgjort oftare än oddsen säger när de brukar vara sämre efter längre vila.",
+   "slag": "trotthet",
+   "mening": "Vissa lag spelar bäst när matcherna kommer tätt. När ett sådant lag är favorit efter lång vila blir det ofta oavgjort.",
+   "facit": "Det blev oavgjort i {N} sådana matcher.",
    "lage": "prövas",
    "prov": [
     {
@@ -214,7 +216,9 @@
    "id": "L9",
    "nar": "Favoriten har den här säsongen gjort fler mål och släppt in färre än chanserna var värda, sammanlagt minst sju mål.",
    "da": "Motståndaren vinner, eftersom favoritens resultat har vilat på tur som brukar jämna ut sig, och då är favoriten svagare än chanserna säger.",
-   "mening": "Favoriter förlorar oftare än oddsen säger när de har haft minst sju måls tur under säsongen.",
+   "slag": "tur",
+   "mening": "Se upp med favoriter som har haft tur med målen. De är sämre än tabellen visar och förlorar oftare än man tror.",
+   "facit": "Favoriten förlorade {N} sådana matcher.",
    "lage": "prövas",
    "prov": [
     {
