@@ -1,9 +1,54 @@
 {
  "omgang": "2026-12-29-et2637",
  "version": "2026-12-27.5",
- "tid": 1798210800000,
- "tips": {},
- "skrallar": [],
- "model": null,
- "skriven": "2026-12-28T15:02:22.923Z"
+ "tid": 1798473600000,
+ "tips": {
+  "401878730": "2026-12-28T16:07:36.518Z",
+  "401879187": "2026-12-28T16:06:04.162Z",
+  "401879669": "2026-12-28T16:09:13.594Z",
+  "401879674": "2026-12-28T16:08:25.593Z"
+ },
+ "skrallar": [
+  {
+   "id": "401879187",
+   "tecken": 2,
+   "favorit": 0,
+   "lag": "Nottingham Forest",
+   "mot": "Newcastle United",
+   "odds": 3.5,
+   "favoritOdds": 2.17,
+   "chans": 0.28,
+   "folket": 0.12,
+   "varde": 0.16,
+   "skal": "Newcastle har tagit nio poäng på nio hemmamatcher och nästan dubbelt så många borta. Det laget verkar trivas bäst när det slipper sin egen publik. Nottingham Forest behöver inte spela vackert på St James' Park, bara stå emot tills Newcastle tappar tålamodet. Det har jag sett hända förr."
+  },
+  {
+   "id": "401878730",
+   "tecken": 0,
+   "favorit": 2,
+   "lag": "Coventry City",
+   "mot": "Brentford",
+   "odds": 4.25,
+   "favoritOdds": 1.83,
+   "chans": 0.231,
+   "folket": 0.15,
+   "varde": 0.081,
+   "skal": "Brentford saknar fyra backar, och hela säsongen har de släppt in färre mål än de har förtjänat. Coventry hade en ribbträff och en räddning på mållinjen mot Chelsea. Jag tror att Brentfords tur försvann med försvaret. Man kan spela utan backar, men helst mot någon som inte märker det."
+  },
+  {
+   "id": "401879669",
+   "tecken": 2,
+   "favorit": 0,
+   "lag": "Queens Park Rangers",
+   "mot": "Swansea City",
+   "odds": 3.1,
+   "favoritOdds": 2.33,
+   "chans": 0.312,
+   "folket": 0.18,
+   "varde": 0.132,
+   "skal": "Swansea har bara tre dagars vila, och med så kort vila mellan matcherna har de mest förlorat i år. Utan mittfältaren Marko Stamenic ser Swanseas mittfält ut som korpen en söndag. Queens Park Rangers vinner sällan borta, men i oktober slog de Swansea med 5–0. Det minns båda lagen, tror jag."
+  }
+ ],
+ "model": "claude-opus-5-5",
+ "skriven": "2026-12-28T16:10:44.703Z"
 }

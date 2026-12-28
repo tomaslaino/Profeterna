@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:09:14.147Z",
+ "uppdaterad": "2026-12-28T16:12:38.170Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2434,7 +2434,31 @@
      }
     ]
    },
-   "hasse": null,
+   "hasse": {
+    "stycken": [
+     "Derby har inte förlorat på fem matcher, och folk tror att laget har vänt. Det köper jag aldrig. Under de senaste tio matcherna har motståndarna fått skjuta mer än arton gånger per match, och Derby har släppt in sex mål färre än chanserna var värda. Den turen tar slut, och den brukar ta slut hemma.",
+     "Sheffield United har också haft flyt framåt, och Cooper saknades i målet senast. Men laget vet vad det ska göra. Burrows slår inlägg från vänsterkanten och Phillips lägger fasta situationer, och mot ett lag som släpper till så mycket räcker det.",
+     "Derby har dessutom mest förlorat mot lag med fyra backar. Går Sheffield United tillbaka till sin vanliga uppställning blir det tungt för Derby. Jag tar en ren bortaseger."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-28T16:08:25.593Z",
+    "uppdrag": {
+     "fraser": [
+      "Det köper jag aldrig",
+      "Lugn nu"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:11:50.133Z",
+    "attempts": 1
+   },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
@@ -2506,7 +2530,40 @@
      }
     ]
    },
-   "hasse": null,
+   "hasse": {
+    "stycken": [
+     "Swansea har en ny tränare som fortfarande väntar på sin första hemmaseger, och efter 1–1 mot Preston buade publiken. Nu är det match igen innan benen har hunnit återhämta sig. När schemat har varit så tätt har Swansea förlorat sex gånger av nio i år. Orsak och verkan.",
+     "Stamenic, Fulton och Franco är skadade allihop, så ingen kan lugna spelet när orken tar slut. Det mittfältet är ikke noget at tale om, som man säger i Aalborg. QPR kan få tillbaka Dembélé och Kone, och sedan oktober vet de hur man tar sig igenom det här försvaret.",
+     "Favoritskapet är tyngre att bära än man tror, särskilt inför en publik som redan har tappat tålamodet. Jag ringar in tvåan, och den står ensam."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-28T16:09:13.594Z",
+    "uppdrag": {
+     "fraser": [
+      "Äsch",
+      "Orsak och verkan"
+     ],
+     "krydda": "Ikke noget at tale om, som man säger i Aalborg.",
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 2,
+      "favorit": 0,
+      "lag": "Queens Park Rangers",
+      "mot": "Swansea City",
+      "odds": 3.1,
+      "favoritOdds": 2.33,
+      "skal": "Swansea har bara tre dagars vila, och med så kort vila mellan matcherna har de mest förlorat i år. Utan mittfältaren Marko Stamenic ser Swanseas mittfält ut som korpen en söndag. Queens Park Rangers vinner sällan borta, men i oktober slog de Swansea med 5–0. Det minns båda lagen, tror jag.",
+      "rad": "Favoritskapet är tyngre att bära än man tror."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:12:29.547Z",
+    "attempts": 2
+   },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
@@ -2565,7 +2622,40 @@
      }
     ]
    },
-   "hasse": null,
+   "hasse": {
+    "stycken": [
+     "Brentford har hela säsongen släppt in ungefär nio mål färre än chanserna mot dem har varit värda. Nu är Hickey, Collins, Schuster och Henry borta, och Wilson är också skadad. När backlinjen töms brukar flytet följa med ut genom dörren.",
+     "Alla tittar på Coventrys insläppta mål och slutar titta där. Men laget skapade riktiga lägen mot Chelsea, med ett skott i ribban och en boll som räddades på mållinjen, och de har vunnit fyra matcher på hemmaplan. Får de fortsätta skjuta mot en ihoplappad backlinje med publiken bakom sig går bollen in till slut. Här luktar det skräll.",
+     "Lugn nu. Jag har sett det förr, i Manchester. Det gick bra då också. Jag ringar in ettan, och bara ettan."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "2–1",
+    "tips": "2026-12-28T16:07:36.518Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är jag jävligt snäll",
+      "Lugn nu"
+     ],
+     "krydda": "Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 0,
+      "favorit": 2,
+      "lag": "Coventry City",
+      "mot": "Brentford",
+      "odds": 4.25,
+      "favoritOdds": 1.83,
+      "skal": "Brentford saknar fyra backar, och hela säsongen har de släppt in färre mål än de har förtjänat. Coventry hade en ribbträff och en räddning på mållinjen mot Chelsea. Jag tror att Brentfords tur försvann med försvaret. Man kan spela utan backar, men helst mot någon som inte märker det.",
+      "rad": "Här luktar det skräll."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:11:33.419Z",
+    "attempts": 2
+   },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 2
@@ -2644,7 +2734,40 @@
      }
     ]
    },
-   "hasse": null,
+   "hasse": {
+    "stycken": [
+     "Newcastle har svårt att vinna på egen plan. Laget har bara tagit nio poäng på nio hemmamatcher, och borta går det betydligt bättre. När publiken vill ha mål och inget händer blir laget otåligt, och då lämnar det luckor bakåt.",
+     "Dessutom har Newcastle haft tur. Laget har gjort fler mål och släppt in färre än chanserna har varit värda, och sådant jämnar ut sig förr eller senare. Nottingham Forest skapar mer än det får utdelning för, och Nicolás Domínguez är tillbaka efter tio veckors skada. Visst har Forest skadebekymmer efter förra matchen, men det räcker att laget står kompakt och väntar på sitt läge.",
+     "Alla andra tittar på oddsen och tar ettan. Det är så här skrällar ser ut innan de händer. Jag ringar in tvåan, och bara tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–1",
+    "tips": "2026-12-28T16:06:04.162Z",
+    "uppdrag": {
+     "fraser": [
+      "Glöm det",
+      "Äsch"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 2,
+      "favorit": 0,
+      "lag": "Nottingham Forest",
+      "mot": "Newcastle United",
+      "odds": 3.5,
+      "favoritOdds": 2.17,
+      "skal": "Newcastle har tagit nio poäng på nio hemmamatcher och nästan dubbelt så många borta. Det laget verkar trivas bäst när det slipper sin egen publik. Nottingham Forest behöver inte spela vackert på St James' Park, bara stå emot tills Newcastle tappar tålamodet. Det har jag sett hända förr.",
+      "rad": "Det är så här skrällar ser ut innan de händer."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:10:57.343Z",
+    "attempts": 1
+   },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
