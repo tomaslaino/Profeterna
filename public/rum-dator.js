@@ -574,7 +574,14 @@ export async function dator(o) {
     g.fillStyle = FARG.bak;
     g.fillRect(0, 0, c.width, c.height);
     if (rader) {
-      const L = lage || RADER;
+      let L = lage || RADER;
+      // (raderna som är bredare än skärmen, KURVANS paneler med pilarna: texten
+      // så mycket mindre att de ryms, ungefär som i terminalen)
+      if (!lage) {
+        g.font = `${L.f}px "VT323", monospace`;
+        const langst = Math.max(...rader.filter((r) => !r.kl).map((r) => r.reduce((s, [t]) => s + t.length, 0))) * g.measureText('M').width;
+        if (langst > L.hoger - L.x) L = { ...L, f: (L.f * (L.hoger - L.x)) / langst };
+      }
       const f = L.f;
       const lh = f * L.rad;
       const k34 = f / RADER.f;
@@ -698,14 +705,19 @@ export async function dator(o) {
   // över fig.k rader – de vågräta strecken, fälten och linjerna med sitt sken
   // (mot ett mittenlag sedan 2026-11-19: mittenlagets linje prickad, fältet
   // ljust där laget var bättre och svagt där det var sämre)
-  const KURV_FARG = { kg: 'rgba(65,255,110,.2)', k0: null, kf: 'rgba(65,255,110,.16)', kfo: 'rgba(201,255,215,.2)', kfs: 'rgba(65,255,110,.07)' };
+  const KURV_FARG = { kl: 'rgba(65,255,110,.12)', kg: 'rgba(65,255,110,.2)', k0: null, kf: 'rgba(65,255,110,.16)', kfo: 'rgba(201,255,215,.2)', kfs: 'rgba(65,255,110,.07)' };
   function kurva(g, fig, x0, y0, bredd, lh, k34) {
     const { w, k } = fig;
-    const n = fig.N;
-    const X = (i) => x0 + ((n > 1 ? 0.5 + (i * (w - 1)) / (n - 1) : w / 2) / w) * bredd;
+    const X = (i) => x0 + ((fig.x0 + i * fig.dx) / w) * bredd;
     const Y = (v) => y0 + Math.max(0.05, Math.min(k - 0.05, fig.y0 - v * fig.ry)) * lh;
     g.save();
+    // (matcherna före och efter dem som syns klipps vid panelens kanter)
+    g.beginPath();
+    g.rect(x0, y0 - lh, bredd, (k + 2) * lh);
+    g.clip();
     g.shadowColor = 'transparent';
+    g.fillStyle = KURV_FARG.kl;
+    for (const i of fig.lod) g.fillRect(X(i) - k34 / 2, y0, k34, k * lh);
     for (const [v, kl] of fig.vagar) {
       const h = (kl === 'k0' ? 1.5 : 1) * k34;
       g.fillStyle = KURV_FARG[kl] || FARG.d;

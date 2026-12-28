@@ -9803,6 +9803,14 @@ som ett som har varit jämnt hela hösten.
   den gröna motståndarnas, och fältet mellan dem är fyllt där laget skapade mer än det släppte till. Varje punkt är
   snittet av tre matcher (de två första av en och två), så att en enstaka match inte drar iväg. Den första matchen
   står till vänster, och under kurvan står månaderna mitt under sina matcher.
+- **Motståndarna och pilarna** (2026-12-28, användarens önskemål): under varje punkt står motståndaren i den matchen
+  med tre bokstäver, med ett svagt lodrätt streck från punkten. Punkten är fortfarande snittet av tre matcher, så
+  motståndaren är den i den sista av dem. Varje match tar fyra tecken, så bara de senaste ryms: sju per lag på datorn,
+  åtta i telefonen och tio till tolv bredvid gängets kupong. Med pilarna ◄ och ► på var sida om raden går man bakåt
+  och framåt i säsongen, båda lagen på en gång och med en match kvar från den förra sidan (`#kurv:-1`, `#kurv:1` och
+  `A.kurv` i [public/rum-register.js](public/rum-register.js)). Linjen går ut till kanten där det finns fler matcher,
+  och pilen är svag när det inte finns fler. En ny match börjar vid den senaste. Ryms alla matcher finns inga pilar.
+  Förkortningarna är ESPN:s, utom de som är svåra att läsa ut ([config/forkortningar.js](config/forkortningar.js)).
 - **Mot ett mittenlag** (2026-11-19, se nedan) i ligorna: den ljusa linjen är lagets xG-skillnad (skapat minus
   släppt till) och den prickade vad ett mittenlag hade fått mot samma motståndare, hemma eller borta. Den prickade
   ligger högt mot lätta motståndare och lågt mot svåra, och fältet mellan linjerna är ljust där laget var bättre än
@@ -9810,17 +9818,17 @@ som ett som har varit jämnt hela hösten.
   förut.
 - **På datorn** står lagen sida vid sida under sina namn, med värdena i etiketternas spalt mellan dem: nio rader.
   Mot ett mittenlag står nollan i mitten med *+1,0* och *-1,0* två rader upp och ner (över ±2,2 står linjen i
-  taket eller golvet); i Nations League *0*, *1,0* och *2,0*, tre rader per 1,0 xG. Sidan är tolv rader och ryms
-  utan att rulla.
-  **I telefonen** står lagen under varandra med namnet över och värdena till vänster: sex rader, en per 1,0 mot ett
-  mittenlag och två per 1,0 i Nations League.
+  taket eller golvet); i Nations League *0*, *1,0* och *2,0*, tre rader per 1,0 xG. Panelerna går utåt så långt
+  skärmen räcker. Sidan är tretton rader och ryms utan att rulla.
+  **I telefonen** står lagen under varandra med namnet över och värdena till vänster: fem rader, en per 1,0, mot ett
+  mittenlag och sex rader, två per 1,0, i Nations League.
 - **Datan** är `fd.serie` i `data/teams/<division>.json`: `[datum, lagets xG, motståndarens xG, vad ett mittenlag
   brukar skapa, vad det brukar släppa till]` för varje ligamatch med xG, äldst först (`serieAv` i
   [src/teamstats.js](src/teamstats.js)). Mittenlagets värden är modellens väntade mål för ett lag med divisionens
   snittanfall och snittförsvar (geometriska medel av lagens anfall och försvar i modellen) mot samma motståndare,
   med hemmafördelen där matchen spelades; saknas motståndaren i modellen har matchen bara de tre första fälten. Den kommer ur samma rader i
   football-data.co.uk som lagets övriga xG och släpar alltså en omgång som de. För landslagen är det Nations Leagues
-  matcher ur 365Scores (`data/teams/unl.json`). Färre än tre matcher ger *FÖR FÅ MATCHER* och ett lag utan xG
+  matcher ur 365Scores (`data/teams/unl.json`). `fd.mot` är motståndarnas förkortningar i samma ordning (`motAv`). Färre än tre matcher ger *FÖR FÅ MATCHER* och ett lag utan xG
   *INGEN xG*; har inget av lagen xG finns ingen sida. Med dolda resultat står ett ?.
 - **Motståndet** syntes först (2026-11-19) som en stapel per match under kurvan och sedan som motståndarens
   svårighet i tal (0–100, samma skala som *MOTSTÅNDET*) med matchens motståndare sist. Användaren tyckte att det

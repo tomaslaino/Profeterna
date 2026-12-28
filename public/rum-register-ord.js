@@ -184,8 +184,8 @@
       // (mot ett mittenlag när lagfilens serie har mittenlagets värden, sedan
       // 2026-11-19; annars, som i Nations League, lagets och motståndarnas xG)
       t: ({ m }) => (m && ['unl', 'emk', 'vsk'].includes(m.comp)
-        ? 'Lagets chanser i Nations League match för match, med den första matchen till vänster och den senaste till höger. Varje punkt är snittet av tre matcher, så att en enstaka match inte drar iväg. Den ljusa linjen är lagets egen xG och den gröna motståndarnas. Där den ljusa ligger över den gröna är fältet mellan dem fyllt: där skapade laget mer än det släppte till.'
-        : 'Lagets xG-skillnad i ligan match för match – det laget skapade minus det laget släppte till – med den första matchen till vänster och den senaste till höger. Varje punkt är snittet av tre matcher. Den prickade linjen är vad ett mittenlag hade fått mot samma motståndare, hemma eller borta, enligt modellen: den ligger högt mot lätta motståndare och lågt mot svåra. Där lagets linje ligger över den prickade är fältet ljust – där spelade laget bättre än ett mittenlag hade gjort mot samma lag – och där den ligger under är det svagt.'),
+        ? 'Lagets chanser i Nations League match för match. Varje punkt är snittet av tre matcher, så att en enstaka match inte drar iväg, och under den står motståndaren i den sista av dem. Den ljusa linjen är lagets egen xG och den gröna motståndarnas. Där den ljusa ligger över den gröna är fältet mellan dem fyllt: där skapade laget mer än det släppte till.'
+        : 'Lagets xG-skillnad i ligan match för match, alltså det laget skapade minus det laget släppte till. Varje punkt är snittet av tre matcher, och under den står motståndaren i den sista av dem. Den prickade linjen är vad ett mittenlag hade fått mot samma motståndare, hemma eller borta, enligt modellen: den ligger högt mot lätta motståndare och lågt mot svåra. Där lagets linje ligger över den prickade var laget bättre än så och fältet är ljust, annars är det svagt.'),
       ex: ({ namn, t }) => {
         const l = t && t.fd && t.fd.serie;
         if (!l || l.length < 6) return null;

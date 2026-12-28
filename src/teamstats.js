@@ -29,6 +29,7 @@
 
 const { COMPETITIONS, INTERNATIONAL, SEASON } = require('../config/competitions');
 const { svenskt } = require('../config/landslag');
+const { forkortning } = require('../config/forkortningar');
 const { readCache } = require('./store');
 const { keyOf, espnKey } = require('./teams');
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -148,14 +149,29 @@ function add(e, r, s, strengthOf, oppKey) {
 // divisionens snittanfall och snittförsvar mot samma motståndare, på samma
 // plan: vantat(motståndare, hemma) ger dem. Utan vantat, eller när
 // motståndaren saknas i modellen, har matchen bara de tre första fälten.
+const iOrdning = (e) => [...e.serie].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
 function serieAv(e, vantat) {
   if (!e.serie.length) return null;
-  return [...e.serie]
-    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
-    .map(([d, f, a, o, hemma]) => {
-      const v = vantat && o != null ? vantat(o, hemma) : null;
-      return v ? [d, f, a, r2(v[0]), r2(v[1])] : [d, f, a];
-    });
+  return iOrdning(e).map(([d, f, a, o, hemma]) => {
+    const v = vantat && o != null ? vantat(o, hemma) : null;
+    return v ? [d, f, a, r2(v[0]), r2(v[1])] : [d, f, a];
+  });
+}
+// Motståndarna i samma matcher och ordning som serien, med tre bokstäver var
+// (sedan 2026-12-28, raden under kurvan); null för en motståndare utan
+// förkortning. koder: motståndarens nyckel → förkortningen.
+function motAv(e, koder) {
+  return e.serie.length ? iOrdning(e).map(([, , , o]) => koder.get(o) || null) : null;
+}
+// (lagens förkortningar ur ESPN:s spelprogram, som är det enda stället där
+// divisionernas lag har dem; nyckel ger lagets nyckel i serien)
+function koderAv(id, nyckel) {
+  const fx = readCache(`espn_fixtures_${id}`);
+  const ut = new Map();
+  for (const m of (fx && fx.data && fx.data.matches) || []) {
+    for (const t of [m.home, m.away]) if (t && t.name) ut.set(nyckel(t), forkortning(t.name, t.abbr));
+  }
+  return ut;
 }
 
 function divisionTeams(div, strengthAll) {
@@ -231,6 +247,10 @@ function divisionTeams(div, strengthAll) {
     ? (k, hemma) => { const o = ab.get(k); return o && o.a > 0 && o.b > 0 ? [A0 * o.b * (hemma ? hf : 1), o.a * B0 * (hemma ? 1 : hf)] : null; }
     : null;
 
+  // (ett lag som bara finns hos football-data.co.uk får sina tre första bokstäver)
+  const koder = koderAv(div.id, (t) => espnKey(t.name));
+  for (const [k, e] of byKey) if (!koder.has(k)) koder.set(k, forkortning(e.name));
+
   const hb = hemmaBorta(div, teams, rows);
   const out = teams.map((t, i) => {
     const e = t.e;
@@ -253,6 +273,7 @@ function divisionTeams(div, strengthAll) {
         mkt: e.mkt.n ? { n: e.mkt.n, xp: r2(e.mkt.xp), pts: e.mkt.pts, ret: r2(e.mkt.ret), fav: e.mkt.fav } : null,
         opp: e.opp.n && expOpp != null ? r3(e.opp.sum / e.opp.n - expOpp) : null,
         serie: serieAv(e, vantat),
+        mot: motAv(e, koder),
       } : null,
       hb: hb.get(t.key) || null,
     };
@@ -342,6 +363,7 @@ function landTeams() {
     return byId.get(t.espnId);
   };
   const none = () => null;
+  const koder = koderAv(UNL.id, (t) => t.espnId);
   const played = fx.data.matches.filter((m) => m.completed && (m.score90 || m.score));
   let withStats = 0;
   let withOdds = 0;
@@ -362,8 +384,8 @@ function landTeams() {
       Object.assign(r, { AvgCH: o.home, AvgCD: o.draw, AvgCA: o.away });
     }
     if (!last || m.kickoff > last) last = m.kickoff;
-    add(get(m.home), r, 'H', none, null);
-    add(get(m.away), r, 'A', none, null);
+    add(get(m.home), r, 'H', none, m.away.espnId);
+    add(get(m.away), r, 'A', none, m.home.espnId);
   }
 
   // Grupperna i ordning (A1–D2), lagen i tabellens ordning.
@@ -392,6 +414,7 @@ function landTeams() {
           mkt: e.mkt.n ? { n: e.mkt.n, xp: r2(e.mkt.xp), pts: e.mkt.pts, ret: r2(e.mkt.ret), fav: e.mkt.fav } : null,
           opp: null,
           serie: serieAv(e),
+          mot: motAv(e, koder),
         } : null,
       });
     }
