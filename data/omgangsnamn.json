@@ -138,6 +138,21 @@
    ],
    "model": "claude-opus-5-5",
    "generatedAt": "2026-12-21T16:48:14.927Z"
+  },
+  {
+   "key": "2026-12-29-et2637:401878730,401879186,401879187,401879188,401879189,401879190,401879191,401879192,401879193,401879194,401879669,401879670,401879674",
+   "id": "2026-12-29-et2637",
+   "namn": "Pochettino fick drömjobbet till slut",
+   "syftar": "Pochettino har varit på tal för United i flera år och fick till slut jobbet i november, när laget ligger sjuttonde, slåss för att hålla sig kvar och fansen protesterar.",
+   "forslag": [
+    "Pochettino fick drömjobbet till slut",
+    "Old Trafford tar emot ett topplag",
+    "United har mycket att spela för",
+    "Eddie Howe har julledigt i år",
+    "Hull ser ner på Tottenham"
+   ],
+   "model": "claude-opus-5-5",
+   "generatedAt": "2026-12-28T15:02:20.032Z"
   }
  ]
 }
