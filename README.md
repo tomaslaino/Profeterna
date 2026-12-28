@@ -3585,6 +3585,13 @@ redaktörens kontroll. Citatet står på artikelns språk och prövas mot texten
 matchbladet och tidningen tar dem som de tar lokaltidningens. Ett blad som har skrivits för hand för samma omgång går
 före jobbets (`poddsidor` i src/analyser/poddar.mjs).
 
+**Bara engelska Europatips** (2026-12-28, användarens önskemål: "att vi bara kör europatipset de omgångar som de bara
+innehåller engelska matcher"): Europatipset blir gängets omgång bara när alla matcher på kupongen spelas i en engelsk
+tävling, alltså när ligans land hos Svenska Spel är `ENG` (`baraEngelska` i [worker/samtal.mjs](worker/samtal.mjs),
+`land` i worker/stryktipset.mjs). Landskamper och skotska ligan räknas inte dit. Annars väntar omgången på nästa
+Stryktips, och det gäller också om Svenska Spel skulle sluta skicka med landet. Den som väljer matcherna för hand kan
+fortfarande ta vilka som helst, och det är sådana omgångar som avsnitten om Europatips med andra ligor gäller.
+
 Europatipset har inga fasta dagar, så för en omgång i ett annat spel än Stryktipset går poddjobbet också första
 natten efter att omgången har startats och igen när det är mindre än 30 timmar kvar till första avsparken
 (`foreAvspark` i config/poddar.js, `egenTid` i src/analyser/tider.mjs, med den senast genomgångna omgången i
@@ -12270,7 +12277,8 @@ lokala grenen `skiss/helgarderat-mer-information`; Vädret vid avspark ströks i
 alla tretton arenor den lördagen, och det flyttar sällan ett tecken).
 
 **Numret kommer med kupongen** (2026-11-17, användarens önskemål: "Jag vill att nästa tidning ska släppas när nästa
-stryktipskupong (europatipskupong också) släpps!"). När Svenska Spel öppnar nästa Stryktips eller Europatips blir det
+stryktipskupong (europatipskupong också) släpps!"). När Svenska Spel öppnar nästa Stryktips eller Europatips (sedan
+2026-12-28 bara Europatips med enbart engelska matcher) blir det
 gängets omgång av sig själv (tidigast måndagen efter förra omgången kl. 16, `autoRound` i
 [worker/samtal.mjs](worker/samtal.mjs)), och nattjobbets nästa körning, högst en kvart senare, lägger ut nästa nummer:
 omslaget med omgångens dagar och innehållet med kupongens alla matcher, bleka och utan sidnummer tills deras matchblad
