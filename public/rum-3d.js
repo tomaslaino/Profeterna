@@ -10341,6 +10341,8 @@ export async function figurer(canvas, opt = {}) {
       miljo: () => scene.environment,
       enkel: () => Q.enkel,
       takt: () => prNu / PR,
+      // (figurer som syns mindre än vid disken klarar sig med ett grövre nät: x är hur stor del av detaljerna)
+      grovt(x, f) { const d = DET; DET = d * x; try { return f(); } finally { DET = d; } },
       bygg(F, D) {
         const o = build(F, D);
         root.remove(o.fig);

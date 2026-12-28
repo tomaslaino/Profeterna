@@ -208,7 +208,7 @@ export async function gym(o) {
     return p;
   }
   const folk = [];
-  for (const i of [0, 1, 2]) { folk.push(figur(i)); if (o.andas) await o.andas(); }
+  for (const i of [0, 1, 2]) { folk.push(v.grovt(0.6, () => figur(i))); if (o.andas) await o.andas(); }
   const [DL, DT, DJ] = folk;
 
   // ---------- ställningarna ----------
@@ -789,7 +789,7 @@ export async function gym(o) {
     stangarna(); L.tick(t);
     for (const o1 of folk) visa(o1);
     skugga();
-    r.render(scen, kam);
+    L.rita(kam);
   }
   // Det som skymmer ljuset nära en yta (klot i rum-gym-lokal.js): fötterna, bålen, huvudet och händerna, och skivorna.
   const kl1 = V(0, 0, 0);
@@ -927,7 +927,7 @@ export async function gym(o) {
   storlek();
   L.klocka.satt('1:30'); L.bandspelare.pa(o.radio.pa());
   await hamta();
-  try { await r.compileAsync(scen, kam); } catch { /* då byggs de med första bilden */ }
+  try { await Promise.all(L.bygg(kam)); } catch { /* då byggs de med första bilden */ }
   addEventListener('resize', nyStorlek);
   let nyT = 0;
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }

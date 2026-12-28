@@ -157,23 +157,31 @@ export const FONSTER = [190, 74];
 // ---------- rummets yta ----------
 
 const KLOT = 27;
+const SKUGG_DEL = 0.4; // skuggornas bild, som del av skärmens
 const VERT = `
-uniform mat4 uBak; uniform mat4 uSkM; uniform float uSkN;
-varying vec4 vB; varying vec3 vW; varying vec3 vN; varying vec4 vS;
+uniform mat4 uBak;
+varying vec4 vB; varying vec3 vW;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vB = uBak * w; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const SKUGG_VERT = `
+uniform mat4 uSkM; uniform float uSkN;
+varying vec3 vW; varying vec3 vN; varying vec4 vS;
 void main() {
   vec4 w = modelMatrix * vec4(position, 1.0);
-  vN = normalize(mat3(modelMatrix) * normal); vW = w.xyz; vB = uBak * w; vS = uSkM * vec4(w.xyz + vN * uSkN, 1.0);
+  vN = normalize(mat3(modelMatrix) * normal); vW = w.xyz; vS = uSkM * vec4(w.xyz + vN * uSkN, 1.0);
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
-const FRAG = `
+const BRUS = 'float brus(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }';
+// Gängets skuggor på rummet, i en liten bild för sig: r hur mycket av lysröret som syns, g hur fritt det är omkring.
+// De är mjuka, så de behöver inte räknas i varje bildpunkt på skärmen.
+const SKUGGAN = `
 #include <common>
 #include <packing>
-uniform sampler2D uHel; uniform sampler2D uLjus; uniform vec4 uKlot[${KLOT}]; uniform vec3 uL; uniform vec4 uBlink; uniform vec2 uRes; uniform float uTopp;
+uniform vec4 uKlot[${KLOT}]; uniform vec3 uL;
 #ifdef KARTA
 uniform sampler2D uSk; uniform vec4 uSkK; // kartans storlek, nära, bort, tangens av halva vinkeln
 #endif
-varying vec4 vB; varying vec3 vW; varying vec3 vN; varying vec4 vS;
-float brus(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+varying vec3 vW; varying vec3 vN; varying vec4 vS;
+${BRUS}
 #ifdef KARTA
 float langd(vec2 u) { return -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(uSk, u)), uSkK.y, uSkK.z); }
 // Hur mycket av lysröret som syns (1: allt). Skuggan är skarp där fötterna står och mjukare ju längre bort det är som
@@ -192,8 +200,6 @@ float synligt() {
 }
 #endif
 void main() {
-  vec2 u = vB.xy / vB.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y;
-  vec3 c = texture2D(uHel, u, -0.6).rgb; float del = texture2D(uLjus, u).r;
   vec3 n = normalize(vN); float nara = 1.0; float rakt = 1.0;
   vec3 tl = uL - vW; float dl = length(tl); tl /= dl; float vand = max(0.0, dot(n, tl));
   for (int i = 0; i < ${KLOT}; i++) {
@@ -209,12 +215,23 @@ void main() {
 #ifdef KARTA
   rakt = synligt();
 #endif
+  gl_FragColor = vec4(1.0 - (1.0 - rakt) * smoothstep(0.0, 0.12, vand), nara, 0.0, 1.0);
+}`;
+const FRAG = `
+uniform sampler2D uHel; uniform sampler2D uLjus; uniform sampler2D uSkugga; uniform vec2 uSkP; uniform vec4 uBlink; uniform vec2 uRes; uniform float uTopp;
+varying vec4 vB; varying vec3 vW;
+${BRUS}
+void main() {
+  vec2 u = vB.xy / vB.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y;
+  vec2 s = gl_FragCoord.xy / uRes;
+  vec3 c = texture2D(uHel, u, -0.6).rgb; float del = texture2D(uLjus, u).r;
+  vec2 sk = 0.25 * (texture2D(uSkugga, s + uSkP * vec2(0.75, 0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.25, 0.75)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.75, -0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(0.25, -0.75)).rg);
   // (skuggan är svalare än ljuset, som i ett rum med två lysrör)
-  c *= mix(vec3(1.0), vec3(0.2, 0.23, 0.26), (1.0 - rakt) * min(0.94, del * 1.7) * smoothstep(0.0, 0.12, vand));
-  c *= mix(vec3(0.1, 0.1, 0.1), vec3(1.0), nara);
+  c *= mix(vec3(1.0), vec3(0.2, 0.23, 0.26), (1.0 - sk.r) * min(0.94, del * 1.7));
+  c *= mix(vec3(0.1), vec3(1.0), sk.g);
   c *= 1.0 - uBlink.w * exp(-distance(vW, uBlink.xyz) / 420.0);
   // mörkare ut mot kanterna, och upptill i telefonen så att namnet går att läsa
-  vec2 s = gl_FragCoord.xy / uRes; float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
+  float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
   c *= mix(1.0, 0.36, smoothstep(0.5, 1.05, kant)); c *= exp(-dot(utanfor, vec2(1.0)) * 30.0);
   if (uTopp > 0.0) c *= mix(0.2, 1.0, smoothstep(0.35, 1.0, (uRes.y - gl_FragCoord.y) / uTopp));
   gl_FragColor = vec4(c, 1.0);
@@ -260,24 +277,28 @@ export async function lokal(v, { TEL, MATT }) {
   const bk = bakKamera(THREE, MATT, vy);
   const LJ = MATT.ljus;
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
+  const skuggRut = new THREE.WebGLRenderTarget(4, 4, { generateMipmaps: false }); kast.push(skuggRut);
   const yta = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, toneMapped: false,
-    defines: { ...(karta ? { KARTA: 1 } : {}), LETA: LATT ? 6 : 10, PROV: LATT ? 12 : 20 },
     uniforms: {
       uHel: { value: hel }, uLjus: { value: ljus }, uBak: { value: new THREE.Matrix4().multiplyMatrices(bk.projectionMatrix, bk.matrixWorldInverse) },
-      uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() },
-      uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uBlink: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector2(1, 1) }, uTopp: { value: 0 },
+      uSkugga: { value: skuggRut.texture }, uSkP: { value: new THREE.Vector2(1, 1) }, uBlink: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector2(1, 1) }, uTopp: { value: 0 },
     },
   });
+  const skuggYta = new THREE.ShaderMaterial({
+    vertexShader: SKUGG_VERT, fragmentShader: SKUGGAN, toneMapped: false,
+    defines: { ...(karta ? { KARTA: 1 } : {}), LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
+    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) } },
+  });
+  const skuggScen = new THREE.Scene(); kast.push(skuggYta);
   {
     const S = stomme(v, { TEL, MATT }, () => yta).grupp;
     S.updateMatrixWorld(true);
     const l = []; S.traverse((x) => { if (x.isMesh) { const g = x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); l.push(g.applyMatrix4(x.matrixWorld)); x.geometry.dispose(); } });
     const rum = new THREE.Mesh(mergeGeometries(l, false), yta); for (const g of l) g.dispose();
     rum.frustumCulled = false; rum.matrixAutoUpdate = false;
-    // (skuggkartan finns först när gängets skuggor är räknade)
-    rum.onBeforeRender = () => { if (karta && L1.shadow.map) yta.uniforms.uSk.value = L1.shadow.map.texture; };
-    scen.add(rum);
+    const sk = new THREE.Mesh(rum.geometry, skuggYta); sk.frustumCulled = false; sk.matrixAutoUpdate = false;
+    scen.add(rum); skuggScen.add(sk);
   }
 
   // ---------- ljuset på det som rör sig ----------
@@ -303,13 +324,37 @@ export async function lokal(v, { TEL, MATT }) {
   L1.castShadow = karta;
   L1.shadow.mapSize.set(LATT ? 1024 : 2048, LATT ? 1024 : 2048);
   L1.shadow.bias = -0.0008; L1.shadow.normalBias = 0.9; L1.shadow.radius = 5; L1.shadow.camera.near = 60; L1.shadow.camera.far = 1500;
-  yta.uniforms.uSkM.value = L1.shadow.matrix;
-  yta.uniforms.uSkK.value.set(L1.shadow.mapSize.x, 60, 1500, Math.tan(LJ.vinkel * DEG));
+  skuggYta.uniforms.uSkM.value = L1.shadow.matrix;
+  skuggYta.uniforms.uSkK.value.set(L1.shadow.mapSize.x, 60, 1500, Math.tan(LJ.vinkel * DEG));
   scen.add(L1, L1.target);
   const hemi = new THREE.HemisphereLight('#e6e4bd', '#6f6a55', enkel ? 2.2 : 0.35);
   const framf = new THREE.DirectionalLight('#fff0cc', 0.62); framf.position.set(-260, 300, 900);
   const kant = new THREE.DirectionalLight('#dcf2e4', 1.7); kant.position.set(320, 620, -420);
   scen.add(hemi, framf, kant);
+  // Skuggkartan ritas här och inte av three.js, för rummets skuggor behöver den innan själva bilden ritas. Det som kastar
+  // skugga är med i lager 1 (och lamporna, annars byggs alla material om varje gång).
+  const djup = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.BackSide }); kast.push(djup);
+  if (karta) {
+    const m = L1.shadow.mapSize; const rt = new THREE.WebGLRenderTarget(m.x, m.y, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    L1.shadow.map = rt; kast.push(rt); skuggYta.uniforms.uSk.value = rt.texture;
+    for (const l of [L1, hemi, framf, kant]) l.layers.enable(1);
+    L1.shadow.camera.layers.set(1);
+    scen.updateMatrixWorld(true); L1.shadow.updateMatrices(L1);
+  }
+  scen.matrixWorldAutoUpdate = false;
+  const klar0 = new THREE.Color();
+  function rita(kam) {
+    scen.updateMatrixWorld();
+    if (karta) {
+      scen.traverse((x) => { if (x.isMesh) { if (x.castShadow) x.layers.enable(1); else x.layers.disable(1); } });
+      r.shadowMap.autoUpdate = r.shadowMap.needsUpdate = false;
+      const a = r.getClearAlpha(); r.getClearColor(klar0); r.setClearColor('#ffffff', 1);
+      scen.overrideMaterial = djup; r.setRenderTarget(L1.shadow.map); r.render(scen, L1.shadow.camera); scen.overrideMaterial = null;
+      r.setClearColor(klar0, a);
+    }
+    r.setRenderTarget(skuggRut); r.render(skuggScen, kam);
+    r.setRenderTarget(null); r.render(scen, kam);
+  }
 
   // ---------- fönstret i trottoarens höjd: benen som går förbi ----------
 
@@ -507,7 +552,9 @@ export async function lokal(v, { TEL, MATT }) {
   }
   const klot = (i, x, y, z, rad) => { klotet[i].set(x, y, z, rad); };
   // topp: hur långt ner det är mörkare upptill, i bildpunkter
-  const storlek = (W, H, topp = 0) => { yta.uniforms.uRes.value.set(W, H); yta.uniforms.uTopp.value = topp; };
+  const storlek = (W, H, topp = 0) => { yta.uniforms.uRes.value.set(W, H); yta.uniforms.uTopp.value = topp; const w = Math.round(W * SKUGG_DEL); const h = Math.round(H * SKUGG_DEL); skuggRut.setSize(w, h); yta.uniforms.uSkP.value.set(1 / w, 1 / h); };
 
-  return { scen, ror, stang, hantel, tavla, klocka, bandspelare, klot, storlek, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+  const bygg = (kam) => [r.compileAsync(scen, kam), r.compileAsync(skuggScen, kam)];
+
+  return { scen, bygg, ror, stang, hantel, tavla, klocka, bandspelare, klot, storlek, rita, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }
