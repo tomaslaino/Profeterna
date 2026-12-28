@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T18:57:20.567Z",
+ "uppdaterad": "2026-12-28T19:13:49.381Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3361,10 +3361,10 @@
     "Sheffield United"
    ],
    "avspark": "2026-12-29T19:45:00.000Z",
-   "skriven": "2026-12-28T16:12:24.321Z",
-   "rubrik": "Utan Cooper darrar Sheffield United vid varje hörna",
+   "skriven": "2026-12-28T19:01:54.954Z",
+   "rubrik": "Sheffield United litar på allt utom reservmålvakten",
    "ingress": null,
-   "summering": "Derby väntar på ett ägarbesked och har slitna ben efter Preston. I Sheffield handlar oron om vem som står i målet när Derbys inlägg kommer.",
+   "summering": "Derby går in tunnkört och med ägarfrågan hängande i luften. Sheffield United har ett spel som till och med skeptikerna köper, men nerverna sitter i det egna straffområdet.",
    "delar": [
     {
      "lag": "Derby County",
@@ -3473,9 +3473,9 @@
       }
      ],
      "text": [
-      "Turki Alalshikh, som drog sig ur i augusti, vill köpa Derby igen och har lovat ett ”stort besked” inom två veckor, skriver The Eleven Points. Ägarfrågan kan alltså avgöras precis när januarifönstret öppnar.",
-      "På planen handlar det mer om trötta ben. John Eustace säger till Derbyshire Live att några spelare gick hela andra halvlek mot Preston fast de borde ha bytts ut, och att lagvalet på tisdag blir intressant.",
-      "Ljuspunkten: när Ryan Hedges gick av med en hamstringsskada i halvtid gjorde Eiran Cashin det bra som vänster vingback igen."
+      "Hos John Eustace är det tröttheten som styr: två eller tre spelare gick hela andra halvlek mot Preston fast de, med hans egna ord, ”nog borde ha gått av”.",
+      "Tre dagar senare väntar han sig därför ett intressant lagval. Lokaltidningen noterar att han på nytt berömde Eiran Cashin som vänster vingback, sedan Ryan Hedges fått känning i baksida lår.",
+      "Utanför planen är ägarfrågan i rörelse igen. Enligt The Eleven Points är Turki Alalshikh, som drog sig ur i augusti, tillbaka vid förhandlingsbordet och har utlovat ett ”stort besked” lagom till januarifönstret."
      ],
      "citat": {
       "sagt": "Det är något vi har tvingats göra alldeles för mycket den här säsongen, och det har utan tvekan kostat oss poäng.",
@@ -3485,15 +3485,22 @@
       "datum": "2026-12-26"
      },
      "namn": [
-      "Turki Alalshikh",
       "John Eustace",
+      "Eiran Cashin",
       "Ryan Hedges",
-      "Eiran Cashin"
+      "Turki Alalshikh"
      ]
     },
     {
      "lag": "Sheffield United",
      "kallor": [
+      {
+       "podd": "Sheff United Way",
+       "avsnitt": "5 Things We Learned About The Blades Beating Boro",
+       "datum": "2026-12-28",
+       "adress": "https://www.youtube.com/SheffUnitedWay",
+       "typ": "podd"
+      },
       {
        "podd": "S24SU",
        "avsnitt": "Pre-Match View From Derby · Genuine Keeper Question · Sheffield United v. Middlesbrough - 26th December 2027",
@@ -3544,48 +3551,48 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "En gammal målvakt bland supportrarna menar att Davies blir stående på linjen vid hörnor, tappar bollen ur sikte och slår svagt efter den. Han kallar Davies en risk på fasta situationer.",
+         "t": "Värden menar att Sheffield United tvingar varje motståndare att spela på deras villkor. De täpper till mitten, gör matchen fysisk och låter aldrig ett snabbt lag få den öppna match det vill ha.",
          "s": "o",
          "podd": [
-          "S24SU"
+          "Sheff United Way"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En supporter som har sett om matchen mot Middlesbrough menar att målet kom ur en inövad plan. Davies sköt utsparkarna mot bröstet på Patrick Bamford, som stod med ryggen mot mål och nickade vidare.",
-         "s": "h",
-         "podd": [
-          "S24SU"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna förstår inte varför samma elva kan se helt olika ut från match till match, som mot West Brom och mot Middlesbrough. Det beror enligt dem inte på laguttagningen.",
+         "t": "Länge har laget tappat mot slutet av matcherna, säger värden. Att samma elva orkade hela matchen mot serieledaren utan byten ser han som ett stort steg framåt.",
          "s": "o",
          "podd": [
-          "S24SU"
+          "Sheff United Way"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna ser Jordan Ayew som den som bär laget. Han håller i bollen och står emot stora mittbackar, och det har betytt mycket för lagets uppgång.",
+         "t": "Hamza Choudhury är stark på högerkanten när matchen är intensiv och han kan gå in i varje närkamp. Men han får problem när en motståndare klarar att ta sig förbi honom en mot en, och det var så det gick fel mot West Brom.",
          "s": "o",
          "podd": [
-          "Vital Blades"
+          "Sheff United Way"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Rhys Norrington-Davies såg ut att inte ha någon framtid i klubben. Nu har han enligt värden satt sig som vänster mittback och påminner om lagets kämpaglöd under Paul Heckingbottom.",
+         "s": "o",
+         "podd": [
+          "Sheff United Way"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -3593,15 +3600,26 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Flera supportrar menar att Michael Cooper är avgörande för laget. Eftersom United släpper till så få chanser behövs en målvakt som räddar de skott som ändå kommer.",
+         "t": "Värden har tvivlat på Chris Wilder ända sedan han kom tillbaka 2020. Nu medger han att han kan ha haft fel, eftersom Wilder vann den taktiska kampen mot Middlesbrough med en plan för varje hot.",
          "s": "o",
          "podd": [
-          "S24SU"
+          "Sheff United Way"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Förra säsongen gav laget upp så fort det låg under, säger värden. Nu ser han en mental styrka: efter den slappaste insatsen på flera år, mot West Brom, kom svaret direkt.",
+         "s": "o",
+         "podd": [
+          "Sheff United Way"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -3618,41 +3636,30 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna varnar för att ta Derby lätt. Derbys segersvit har kommit mot svaga lag, men i mötet på Bramall Lane var Derby klart bättre tills de fick en spelare utvisad.",
-         "s": "o",
-         "podd": [
-          "S24SU"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På S24SU är det inte Derbys form som skrämmer, utan tanken på inlägg mot Carlton Morris med Adam Davies i målet i stället för den skadade Michael Cooper.",
-      "En gammal målvakt på forumet ser Davies ”stå fastvuxen” på linjen vid hörnor, tappa bollen ur sikte och slå svagt efter den. Laget släpper till få chanser och behöver därför en målvakt som räddar de skott som ändå kommer.",
-      "Den som bär laget framåt är Jordan Ayew, som på Vital Blades hyllas för hur han håller i bollen och står emot stora mittbackar."
+      "Försvaret håller, men oron sitter längst bak: med Adam Davies sannolikt i mål i stället för Michael Cooper fruktar man på forumet S24SU Derbys inlägg mot Carlton Morris.",
+      "En före detta målvakt bland supportrarna beskriver hur Davies blir stående ”fastvuxen” på linjen vid hörnor och slår svagt efter bollen.",
+      "I podden Sheff United Way gör värden avbön. Han har tvivlat på Chris Wilder ända sedan återkomsten 2020, men efter en matchplan mot Middlesbrough som hade svar på varje hot medger han att han kan ha haft fel."
      ],
      "citat": {
-      "sagt": "Precis som förra säsongen: är Cooper borta ett tag kan vi glömma alla playoffdrömmar.",
-      "vem": "KMC-1889",
-      "podd": "S24SU",
-      "typ": "forum",
-      "datum": "2026-12-27"
+      "sagt": "Det spelar ingen roll vilka vi möter. Vi får dem att spela vårt spel. Vi dras väldigt, väldigt sällan in i deras.",
+      "vem": null,
+      "podd": "Sheff United Way",
+      "typ": "podd",
+      "datum": "2026-12-28"
      },
      "namn": [
-      "Carlton Morris",
       "Adam Davies",
       "Michael Cooper",
+      "Carlton Morris",
       "Davies",
-      "Jordan Ayew"
+      "Chris Wilder"
      ],
-     "paSpel": "Inte nödvändigtvis segern: en del supportrar vore nöjda med oavgjort igen."
+     "paSpel": "Inte så mycket, menar somliga: oavgjort, som på Bramall Lane, vore gott nog."
     }
    ]
   },
@@ -3665,14 +3672,21 @@
     "West Ham United"
    ],
    "avspark": "2026-12-29T20:15:00.000Z",
-   "skriven": "2026-12-28T16:12:56.783Z",
-   "rubrik": "St. Mary's skrämmer, även West Hams egna supportrar",
+   "skriven": "2026-12-28T19:13:49.381Z",
+   "rubrik": "Saints fruktar fasta situationer, fast ingen släpper in färre",
    "ingress": null,
-   "summering": "Southampton litar på sin hemmaplan men grälar om Eckerts taktik och de brända chanserna. West Ham kommer med ett ungt, tungspelat lag vars supportrar i bästa fall hoppas på kryss.",
+   "summering": "I Southampton grälar supportrarna om Eckerts krångliga spel och oroar sig för West Hams fysik. I West Ham vet ingen riktigt hur bra laget är, och Parker tycker själv att det ser platt ut.",
    "delar": [
     {
      "lag": "Southampton",
      "kallor": [
+      {
+       "podd": "Total Saints Podcast",
+       "avsnitt": "Charlton 2–1 Southampton: Same Old Problems for Saints | TSP 410",
+       "datum": "2026-12-28",
+       "adress": "https://shows.acast.com/totalsaintspod/episodes/charlton-21-southampton-same-old-problems-for-saints-tsp-410",
+       "typ": "podd"
+      },
       {
        "podd": "SaintsWeb",
        "avsnitt": "Saints v West Ham - Tuesday 8.15pm · Tonda Eckert · Valenciennes",
@@ -3693,6 +3707,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Tonda Eckert låter båda ytterbackarna gå högt med bara två mittbackar kvar hemma. Då dras Schlotterbeck ut på kanten. Det kostade första målet mot Charlton och har hänt förut, bland annat mot Middlesbrough.",
+         "s": "o",
+         "podd": [
+          "Total Saints Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "En som åker på bortamatcherna menar att laget blir utarbetat och utkämpat varje gång. Han lägger skulden på Eckerts överkomplicerade taktik: inverterade ytterbackar, kortkopplade yttrar och omställningar så långsamma att motståndet hinner gå hem.",
          "s": "o",
          "podd": [
@@ -3704,59 +3729,26 @@
          "typ": "forum"
         },
         {
-         "t": "En supporter går emot rädslan för fasta situationer. Laget gör visserligen färre mål på dem än i fjol, men har släppt in minst mål på fasta situationer i hela ligan.",
+         "t": "Finn Azaz är ensam om att skapa något i anfallet och bär hela lagets offensiv. Ändå valde han ofta fel mot Charlton och sköt när han borde ha passat.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Léo Scienza vill ha bollen ute på kanten en mot en men dras in centralt, och det är ytterbackarna som står för bredden. Det lämnar laget vidöppet i omställningarna. Nathan Wood hålls utanför trots att laget ser fysiskt svagare ut.",
+         "t": "Southamptons yttrar slussas in mot mitten i stället för att spela på kanten. När Tom Fellows byttes in mot Charlton och fick order att spela som en riktig ytter kom inläggen direkt, och värdarna förstår inte varför det inte görs från start.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "En motröst menar att problemet varken är taktiken eller spionaget utan avsluten. Mot Bolton, Burnley, Wrexham och Charlton missade laget chanser att vinna bekvämt, och Lewis Dobbin är den värste syndaren.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Bara Finn Azaz och Daniel Peretz håller samma nivå som i fjol. Mittfältet har tappat rörlighet, yttrarna producerar inget och Cyle Larin är ende anfallare och kämpar med konditionen.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Enligt en supporter har Eckert i år blivit så upptagen av att stoppa motståndarnas styrkor att han glömt lagets egna. Att flera spelare saknas i truppen visar hur lite han litar på dem.",
-         "s": "o",
-         "podd": [
-          "SaintsWeb"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -3764,15 +3756,37 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna ser två olika lag: ett som håller hemma och ett som ser ut som ett veteranlag på bortaplan. Sviten känns inte längre som en tillfällig svacka.",
-         "s": "o",
+         "t": "Léo Scienza har i en intervju sagt att han är missnöjd med taktiken. Supportrarna läser det som att Eckert tvingar in honom i trängseln centralt, fast han är som bäst ett mot ett mot ytterbacken.",
+         "s": "b",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Den tydlighet Eckert gav laget när han tog över en klubb i kris har gått förlorad. Bortaformen är numera ett mönster och inte en tillfällighet, och värdarna vill att han går tillbaka till ett enklare spel.",
+         "s": "o",
+         "podd": [
+          "Total Saints Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Eckert säger att han har full tilltro till hela truppen, men han byter sent och sällan. Mot Charlton visste alla att Max Little, Princewill Ehibhatiomhan och Nathanael Boot inte skulle komma in, och supportrarna kallar hans prat om tillit för gaslighting.",
+         "s": "o",
+         "podd": [
+          "Total Saints Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -3780,36 +3794,36 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Rädslan inför tisdagen är att West Ham är fysiskt överlägsna och kommer att ta över på fasta situationer. Det kan bli säsongens första hemmaförlust.",
+         "t": "West Ham är seriens bästa lag på fasta situationer, med Konstantinos Mavropanos och en återställd Tomás Soucek. Mot dem ser ett Southampton utan Flynn Downes och James Bree litet och lättviktigt ut.",
          "s": "o",
          "podd": [
-          "SaintsWeb"
+          "Total Saints Podcast"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På SaintsWeb ser man två lag: ett som håller hemma och ett som på bortaplan ser ut som ”ett veteranlag”.",
-      "Inför tisdagen fruktar flera att ett fysiskt starkare West Ham ska köra över dem på fasta situationer och ge laget säsongens första hemmaförlust. En supporter påminner dock om att inget lag i ligan har släppt in färre mål på fasta situationer.",
-      "Om Eckert råder oenighet. Kritikerna menar att inverterade ytterbackar, inklämda yttrar och långsamma omställningar gör att laget blir utspelat borta, medan andra lägger skulden på avsluten och pekar ut Lewis Dobbin som värste syndare."
+      "Léo Scienza har i en intervju sagt att han är missnöjd med taktiken, och supportrarna förstår honom. Han är som bäst ett mot ett på kanten men tvingas in i trängseln centralt.",
+      "I Total Saints Podcast ser man samma krångel bakåt: när båda ytterbackarna går högt dras Keven Schlotterbeck ut till vänsterbacksplatsen.",
+      "Inför tisdagen fruktar forumet West Hams fysik på fasta situationer. En motröst påminner om att inget lag i ligan har släppt in färre mål på dem."
      ],
      "citat": {
-      "sagt": "Man kan inte skylla på tränaren när värvningarna för tio miljoner bränner chans efter chans.",
-      "vem": "benjii",
+      "sagt": "Inverterade ytterbackar, fjättrade yttrar, överspel, spel utan fart och anfallare som får korta passningar med ryggen mot mål.",
+      "vem": "Toussaint",
       "podd": "SaintsWeb",
       "typ": "forum",
       "datum": "2026-12-27"
      },
      "namn": [
-      "Eckert",
-      "Lewis Dobbin"
+      "Léo Scienza",
+      "Keven Schlotterbeck"
      ],
-     "paSpel": "Att fortsätta hålla St. Mary's: ingen gästande tränare har vunnit där än."
+     "paSpel": "Hemmaformen, det sista som fortfarande håller när bortaspelet har rasat."
     },
     {
      "lag": "West Ham United",
@@ -3952,9 +3966,9 @@
       }
      ],
      "text": [
-      "För en del West Ham-supportrar var det hemmaförlusten mot Southampton som fick dem att inse att laget ”faktiskt inte är särskilt bra”.",
-      "Andra på KUMB kallar den olycklig: laget bjöd på ett mål, Southampton satte en drömträff och West Ham borde ha gjort tre före paus.",
-      "Scott Parker anses överkompensera för försvarsbristerna med ett tungt mittfält och hoppas på magi eller en fast situation. Själv medger han att hans unga lag ibland ser ”lite platta ut” och att bollfarten inte håller."
+      "På KUMB var det hemmaförlusten mot just Southampton som fick vissa att inse att laget ”faktiskt inte är särskilt bra”. Andra kallar den förlusten olycklig och menar att West Ham borde ha gjort tre mål före paus.",
+      "Scott Parker anses överkompensera för försvarets brister med ett tungt mittfält och hoppas på magi eller en fast situation. Själv medger han att det unga laget ibland ser platt ut.",
+      "Med Léo Scienza i tankarna vill några ge unge Golambeckis vila och ta in rutinerade Veltman som högerback."
      ],
      "citat": {
       "sagt": "Vi ser helt slutkörda ut och de har ett bättre lag än vi just nu. Jag väntar mig ingenting.",
@@ -3964,9 +3978,12 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Scott Parker"
+      "Scott Parker",
+      "Léo Scienza",
+      "Golambeckis",
+      "Veltman"
      ],
-     "paSpel": "Revansch för hemmaförlusten, och ett svar på om laget alls håller måttet."
+     "paSpel": "Revansch för hemmaförlusten, och Parker vill bli förste att vinna på St Mary's."
     }
    ]
   },
