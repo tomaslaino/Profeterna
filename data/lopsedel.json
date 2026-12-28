@@ -1,43 +1,43 @@
 {
- "omgang": "2026-12-26-st4985",
+ "omgang": "2026-12-29-et2637",
  "matcher": [
-  "401878732",
-  "401878733",
-  "401879197",
-  "401878734",
-  "401878731",
-  "401879196",
-  "401880076",
-  "401880074",
-  "401880073",
-  "401880072",
-  "401879680",
-  "401880070",
-  "401879679"
+  "401879192",
+  "401879186",
+  "401879190",
+  "401879194",
+  "401879191",
+  "401879189",
+  "401879187",
+  "401879188",
+  "401878730",
+  "401879193",
+  "401879674",
+  "401879670",
+  "401879669"
  ],
- "skriven": "2026-12-26T11:15:33.542Z",
+ "skriven": "2026-12-28T16:44:03.615Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-26T11:01:18.872Z",
+ "underlag": "2026-12-28T16:37:36.312Z",
  "rubrik": {
-  "id": "401878732",
-  "kick": "MANCHESTER CITY",
+  "id": "401879191",
+  "kick": "FULHAM",
   "rad": [
    [
-    "SPELARNA",
+    "FULHAMFANS",
     0
    ],
    [
-    "UNDVIKER",
+    "SPANAR PÅ",
     0
    ],
    [
-    "DONNARUMMA",
+    "ÄGARENS PLAN",
     1
    ]
   ],
-  "under": "Fem misstag som lett till mål i ligan – fler än någon annan. Egna fansen vill bänka honom.",
-  "plus": "VAN DIJK HAR INTE TRÄNAT",
-  "plusId": "401878733"
+  "under": "Khans Bombardier 7500 syns på flygradarn, och fansen hoppas att Arbeloa får gå",
+  "plus": "EVERTONFANS SJÖNG MOT MOYES",
+  "plusId": "401879192"
  }
 }
