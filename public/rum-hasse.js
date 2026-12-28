@@ -226,17 +226,18 @@ window.RumHasse = (() => {
       dra = null;
       if (ledigt()) forbered();
     }, true);
-    // handen läggs på pulten när rummet är klart, sist av allt
+    // handen läggs på pulten när rummet är klart, sist av allt (och när ljuset har tänts, tand i rum.js: i datorn
+    // byggdes den förut mitt i det som ljuset väntar på)
     const vanta = setInterval(() => {
-      if (!rum.querySelector('canvas.rum-saker')) return;
+      if (!rum.querySelector('canvas.rum-saker') || rum.querySelector('.rum-mork.start')) return;
       clearInterval(vanta);
-      setTimeout(() => { H.handP = H.handP || hand(); }, 800);
+      setTimeout(() => { H.handP = H.handP || hand(); }, 500);
       // och hans bilder och kod hämtas i lugn och ro, så att det första klicket inte väntar på nätet
       setTimeout(() => {
         if (window.requestIdleCallback) requestIdleCallback(hamtaForst, { timeout: 5000 });
         else hamtaForst();
       }, 4000);
-    }, 400);
+    }, 200);
     if (/[?&]rum-hasse\b/.test(location.search)) setTimeout(oppna, 1500);
   }
 

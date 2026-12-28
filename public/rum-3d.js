@@ -168,7 +168,7 @@
 // också från början)
 // (nx, ny, −1…1 i duken) eller null och huvud var vems huvud är.
 import * as THREE from 'three';
-import { utanSkuggor, felkoll } from './rum-gpu.js';
+import { utanSkuggor, grafikkort, felkoll, matt, fraga } from './rum-gpu.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -449,13 +449,15 @@ export async function figurer(canvas, opt = {}) {
   let DET = opt.detalj || 1;
   const seg = (n, min) => Math.max(min, Math.round(n * DET));
   // (kantutjämning efter vad enheten klarar, kantutjamning i rum.js)
-  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: opt.kant !== false });
-  felkoll(r);
   // (i telefonen på höjden står rummet längre bort, fit i rum.js: gänget är mindre på skärmen och blir
   // lika skarpt med färre bildpunkter)
   const PR = LATT ? (innerWidth < 600 && innerHeight > innerWidth ? 1.2 : 1.5) : Math.min(window.devicePixelRatio || 1, 2);
-  r.setPixelRatio(PR);
-  r.setSize(W, H, false);
+  // (bildpunkterna i steget rummet börjar på, KVAL i rum.js: kval byter dem sedan)
+  const prSteg = (pr = 1) => Math.max(0.75, Math.min(PR, PR * pr));
+  let prNu = prSteg(opt.pr);
+  const r = new THREE.WebGLRenderer({ canvas: matt(canvas, W, H, prNu), alpha: true, antialias: opt.kant !== false });
+  felkoll(r);
+  r.setDrawingBufferSize(W, H, prNu);
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
   const POWERVR = utanSkuggor(r);
@@ -9468,6 +9470,8 @@ export async function figurer(canvas, opt = {}) {
     hemi.intensity = hemiDag * (Q.enkel ? HEMI_ENKEL : 1) * (1 - 0.55 * natt);
     const tv = S.borta ? 0 : Math.max(tvW(t), 0.55 * natt);
     tvLjus.intensity = tv > 0 ? TVLJUS * tv * (0.86 + 0.08 * Math.sin(t * 2.3) + 0.06 * Math.sin(t * 13.1 + Math.sin(t * 3.7))) : 0;
+    // (nya grafikprogram byggs, kval: den förra bilden står kvar)
+    if (BYTER) return;
     if (UTE.kam) r.render(scene, UTE.kam);
     else {
       inneStorlek();
@@ -9589,7 +9593,6 @@ export async function figurer(canvas, opt = {}) {
   // ritas, med pr bildpunkter per dukens punkt. Duken läggs över just den delen, så att gänget står kvar
   // och rör sig i närbildens skärpa och resten av rummet inte kostar något. null: hela duken igen.
   // Allt görs före nästa bild, så att duken aldrig hinner visas tom.
-  let prNu = PR;
   const T0 = parseFloat(getComputedStyle(canvas).top) || 0;
   function narbild(ruta) {
     if (!ruta && !NARA) return;
@@ -9700,14 +9703,35 @@ export async function figurer(canvas, opt = {}) {
     return null;
   }
 
-  function kval({ pr = 1, skugga = 1, detalj = 1, enkel = false } = {}) {
-    if (enkel && !Q.enkel) enkeltLjus();
+  // Grafikprogrammen för scenen som den är nu, byggda i bakgrunden (går det inte byggs de när gänget ritas).
+  async function program() {
+    try { await r.compileAsync(scene, cam); } catch (err) { /* när gänget ritas */ }
+    fraga(r);
+  }
+  // Det enkla ljuset kräver nya grafikprogram till alla material. De byggdes när nästa bild ritades, och
+  // sidan stod stilla så länge – fem sekunder på en dator som redan hade för mycket att göra, och det är
+  // just då rummet går ner till det enkla ljuset. Nu står den senaste bilden av gänget kvar medan de
+  // byggs (BYTER), högst tio sekunder.
+  let BYTER = null;
+  function kval(K = {}) {
+    const { detalj = 1, enkel = false } = K;
+    const byt = enkel && !Q.enkel;
+    if (byt) enkeltLjus();
     if (detalj !== DET) {
       DET = detalj;
       for (const o of figs) o.key = null;
       ute(vNu);
     }
-    const p = Math.max(0.75, Math.min(PR, PR * pr));
+    if (!byt && !BYTER) return kvalDuk(K);
+    const nu = BYTER = {};
+    Promise.race([program(), new Promise((ok) => setTimeout(ok, 10000))]).then(() => {
+      if (BYTER !== nu) return;
+      BYTER = null;
+      kvalDuk(K);
+    });
+  }
+  function kvalDuk({ pr = 1, skugga = 1 } = {}) {
+    const p = prSteg(pr);
     if (p !== prNu) {
       prNu = p;
       // (krympt till glaset eller utlånad, utifran: storleken inne kommer med inneStorlek)
@@ -10322,13 +10346,13 @@ export async function figurer(canvas, opt = {}) {
   if (opt.enkel) enkelMaterial(scene);
   // Grafikprogrammen byggs i bakgrunden innan gänget ritas första gången: annars
   // står huvudtråden still medan grafikdrivern arbetar, och rummet svarar inte på
-  // fingret så länge.
-  try {
-    await r.compileAsync(scene, cam);
-  } catch (err) { /* då byggs de när gänget ritas, som förut */ }
-  // och ansiktena efter känslan när gänget syns första gången (rum.js: nu), en kort stund – annars
-  // syns de som de är ritade och glider sedan över
-  await Promise.race([kanKlar(opt.nu ? opt.nu() : 0), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {});
+  // fingret så länge. Under tiden hämtas ansiktena efter känslan när gänget syns första gången
+  // (rum.js: nu), en kort stund – annars syns de som de är ritade och glider sedan över. (Förut
+  // hämtades de först när programmen var klara.)
+  await Promise.all([
+    program(),
+    Promise.race([kanKlar(opt.nu ? opt.nu() : 0), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {}),
+  ]);
   ANS.ute = true;
   // Samma duk och samma byggare i ett annat rum (gymmet, rum-gym.js): i stället för en WebGL till, som telefonen
   // inte har minne för, ritar gymmet i gängets duk medan rummet inte syns, med figurer ur samma byggare.
@@ -10365,5 +10389,5 @@ export async function figurer(canvas, opt = {}) {
       },
     };
   }
-  return { draw, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
+  return { gpu: () => grafikkort(r), draw, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
 }
