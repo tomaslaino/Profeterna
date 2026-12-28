@@ -11,6 +11,10 @@
 // Fanns inget tecken står domen där i stället (Otur, Rimligt, Chansning), uträknad ur chanserna före avspark. En omgång
 // utan utvärdering har ingen baksida. Det maskinskrivna är vad som hände i matchen, och rödpennan är vad gänget hade kunnat
 // se: överst slutsatsen om hela omgången, och sedan tecknet i varje match.
+//
+// Lärdomarna har samma form (2026-12-28, användaren: "Jag fattar ingenting av lärdomarna"): rådet i rödpenna under samma
+// ord som i matcherna, och under det hur det faktiskt gick, på skrivmaskin: "Favoriten förlorade 5 av 10 sådana matcher.
+// Normalt är 3 av 10."
 
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -58,10 +62,18 @@
         const bort = s && s.omgang <= id;
         if (bort && (s.omgang !== id || s.varfor !== 'höll inte' || l.fodd.omgang === id)) return null;
         const prov = l.prov.filter((p) => p.omgang <= id);
-        return { mening: l.mening || `${l.nar} ${l.da}`, struken: Boolean(bort), n: prov.length, ratt: prov.filter((p) => p.ratt).length, vantat: prov.reduce((a, p) => a + p.chans / 100, 0) };
+        return { slag: l.slag, mening: l.mening || `${l.nar} ${l.da}`, facit: l.facit || 'Det stämde i {N} matcher.', struken: Boolean(bort), n: prov.length, ratt: prov.filter((p) => p.ratt).length, vantat: prov.reduce((a, p) => a + p.chans / 100, 0) };
       })
       .filter(Boolean)
       .sort((a, b) => a.struken - b.struken);
+  }
+
+  // (färre matcher än så säger ingenting om en lärdom)
+  const MINST_FACIT = 3;
+  // → html: hur det gick i matcherna som lärdomen gällde, bredvid det som är vanligt med sådana chanser (i hela matcher).
+  function facit(l) {
+    const vanligt = Math.round(l.vantat);
+    return `${text(l.facit.replace('{N}', `${l.ratt} av ${l.n}`))} <span>Normalt är ${vanligt ? `${vanligt} av ${l.n}` : 'ingen'}.</span>`;
   }
 
   // → html för baksidan. sum: protokollets sammanställning (RumBlock), som har lagens korta namn. tat: den smala.
@@ -73,12 +85,12 @@
       return `<span class="ub-m"><span class="ub-h"><u>${r ? r.nr : m.nr}</u><span>${r ? `${esc(r.h)} – ${esc(r.b)}` : esc(m.match)}</span><em>${streck(m.resultat)}</em></span>` +
         `<span class="ub-t">${text(m.forklaring)}</span><span class="ub-p"><b>${esc(SLAG[m.slag] || DOM[m.dom] || '')}</b> ${text(m.annorlunda)}</span></span>`;
     }).join('');
-    const lard = lardomar(o.id).map((l) => `<span class="ub-l${l.struken ? ' s' : ''}"><span>${l.struken ? '<s>' : ''}${text(l.mening)}${l.struken ? '</s>' : ''}</span>` +
-      `<span class="ub-n">${l.n ? `<span>${l.ratt} rätt av ${l.n}</span> <span>väntat ${tal(l.vantat)}</span>` : ''}</span></span>`).join('');
+    const lard = lardomar(o.id).map((l) => `<span class="ub-l${l.struken ? ' s' : ''}"><span class="ub-p">${SLAG[l.slag] ? `<b>${SLAG[l.slag]}</b> ` : ''}${text(l.mening)}</span>` +
+      `${l.n >= MINST_FACIT ? `<span class="ub-t">${facit(l)}</span>` : ''}</span>`).join('');
     return `<span class="rum-block ub${tat ? ' tat' : ''}"><span class="rb-band"><small>Matchfixarna${sum.nr ? ` · Kupong ${sum.nr}` : ''}</small><b>Utvärdering</b></span>` +
       `<span class="ub-in"><span class="ub-r"><span class="ub-e">Rätt</span><b>${o.tecken.ok} av ${o.tecken.n}</b><span class="ub-e">Väntat</span><b>${tal(o.tecken.vantat)}</b></span>` +
       (o.slutsats ? `<span class="ub-p ub-s">${text(o.slutsats)}</span>` : '') +
-      `<span class="ub-g">${missar}</span>${lard ? `<span class="ub-r"><span class="ub-e">Lärdomar</span></span>${lard}` : ''}</span></span>`;
+      `<span class="ub-g">${missar}</span>${lard ? `<span class="ub-r"><span class="ub-e">Lärdomar</span></span><span class="ub-g">${lard}</span>` : ''}</span></span>`;
   }
 
   // Baksidan är samma papper som framsidan: lika hög (hojd, i bladets egna mått), och texten så stor som får plats.

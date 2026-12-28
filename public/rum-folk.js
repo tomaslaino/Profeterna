@@ -256,8 +256,9 @@ window.RumFolk = (() => {
     const f = fig();
     // (pingklockan och det som ligger på pulten är framför gängets ben, som står bakom pulten, och tidningen och
     // protokollet ligger över hela rummet: klicket i dem gick annars till den i gänget som stod bakom, så att
-    // länkarna i tidningens innehåll inte ledde någonstans där någon stod)
-    if (mal && mal.closest && mal.closest('.rum-tag, #rum-kupong, .rum-tidningen, .rum-protokoll')) return null;
+    // länkarna i tidningens innehåll inte ledde någonstans där någon stod; likadant matchbladet från tv:n
+    // och gymmet, som har gängets duk)
+    if (mal && mal.closest && mal.closest('.rum-tag, #rum-kupong, .rum-tidningen, .rum-protokoll, .rum-bladlager, .rum-gym')) return null;
     const c = F.el && F.el.querySelector('#rum-3d');
     if (!f || !f.under || !c || F.o.nara()) return null;
     const r = c.getBoundingClientRect();
@@ -416,8 +417,8 @@ window.RumFolk = (() => {
     // fönsterbänken: kameran går fram till den
     el.addEventListener('click', (e) => {
       // (inte klicket efter ett drag, som rum.js redan har stoppat, och inte i
-      // Hasses vy eller ute på trottoaren (fasaden), som står framför gänget)
-      if (e.defaultPrevented || e.target.closest('.rum-hasse-vy, .rum-fasad')) return;
+      // Hasses vy, ute på trottoaren (fasaden) eller i gymmet, som är framför gänget)
+      if (e.defaultPrevented || e.target.closest('.rum-hasse-vy, .rum-fasad, .rum-gym')) return;
       // (radion: hela rutan runt den räknas, också där strålen går mellan handtaget och lådan)
       const k = e.target.id === 'rum-radio' ? 'radio' : vemUnder(e.clientX, e.clientY, e.target);
       // (ett klick på något annat: kupongen tas inte i handen)

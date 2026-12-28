@@ -14,7 +14,8 @@
 //                             (sedan 2026-11-15 blir också det omgångens kupong,
 //                             worker/samtal.mjs)
 //   → 200 {ok, omgang: {spel, nr, vecka, stang, lage, folketTid, oddsTid,
-//          matcher: [{nr, hemma, borta, avspark, liga, folket, odds, fav,
+//          matcher: [{nr, hemma, borta, avspark, liga, land (ligans: "ENG",
+//          "SCO", "INT" …), folket, odds, fav,
 //          startodds (alla [1, X, 2] | null), oddsSlag}]}}
 //          omgang = null när ingen omgång är öppen (mellan spelstoppet och
 //          nästa omgång)
@@ -87,6 +88,7 @@ export function trimDraw(d, namn = 'Stryktipset') {
           borta: team('away') || away || null,
           avspark: iso(m.matchStart),
           liga: (m.league && m.league.name) || null,
+          land: (m.league && m.league.country && m.league.country.isoCode) || null,
           ...(e.cancelled ? { struken: true } : {}),
           folket: tre(e.svenskaFolket),
           odds: tre(e.odds),

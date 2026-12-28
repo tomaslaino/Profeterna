@@ -9,7 +9,7 @@
 //                 när den ersattes (så att bygget hinner spara den i
 //                 tipparhistoriken, src/tippare.js). Pågår ingen omgång
 //                 och Svenska Spel har öppnat veckans Stryktips (eller
-//                 Europatipset) startar det
+//                 ett Europatips med bara engelska matcher) startar det
 //                 som omgång av sig själv (autoRound)
 //   POST /samtal {gor: "starta", matcher: [id], ersatt: <id> | null, spel}
 //                 ny omgång. Pågår en omgång (någon match har inte startat)
@@ -105,10 +105,14 @@ const NY_KUPONG_NARA_MS = 3 * 24 * 3600000;
 // Fanns inte alla Stryktipsets matcher på sajten prövas det igen efter en
 // timme (spelprogrammet byggs om under dagen).
 const AUTO_RETRY_MS = 3600000;
-// Europatipset (sedan 2026-11-15) har ofta matcher från ligor som sajten inte
-// har. Saknas högst så här många blir det ändå omgång, med de andra matcherna
-// i Europatipsets ordning.
+// Europatipset (sedan 2026-11-15) kan ha matcher från ligor som sajten inte
+// har, också engelska (National League, damerna). Saknas högst så här många
+// blir det ändå omgång, med de andra matcherna i Europatipsets ordning.
 const EURO_SAKNAS_MAX = 3;
+// Europatipset blir omgång bara när alla matcher på kupongen är engelska
+// (2026-12-28, användarens önskemål): ligans land hos Svenska Spel. Landskamper
+// ("INT") och skotska ligan ("SCO") räknas inte dit.
+const baraEngelska = (draw) => draw.matcher.length > 0 && draw.matcher.every((x) => x.land === 'ENG');
 // Europatipset blir omgång bara om det är färdigspelat minst ett dygn innan
 // en öppen Stryktipsomgång stänger – Stryktipset går före.
 const STRYK_FORE_MS = 24 * 3600000;
@@ -260,9 +264,9 @@ async function replaceRound(store, round, tips, gang, ms, next) {
 // omgång nära helgen ligger protokollet kvar till måndagen kl. 16
 // (nyKupongFran) – bara ett spel som stänger före dess tar över tidigare.
 // Är båda spelen öppna blir det som stänger först omgång, men Europatipset
-// bara om det hinner spelas färdigt i god tid före Stryktipset
-// (STRYK_FORE_MS). Matcherna går att ändra som vanligt tills någon har lämnat
-// in. Varje omgång hos Svenska Spel startas bara en gång (autoKey), så en som
+// bara om alla matcher är engelska (baraEngelska) och det hinner spelas
+// färdigt i god tid före Stryktipset (STRYK_FORE_MS). Matcherna går att ändra
+// som vanligt tills någon har lämnat in. Varje omgång hos Svenska Spel startas bara en gång (autoKey), så en som
 // tas bort eller ersätts kommer inte tillbaka. Finns inte Stryktipsets alla
 // matcher på sajten (andra ligor) eller har någon startat blir det ingen
 // omgång – då väljer någon matcherna, med Stryktipset ifyllt. Europatipset
@@ -288,6 +292,7 @@ async function autoRound(round, { store, gang, auto, t }) {
     if (ms < fran && !(Date.parse(draw.stang) < fran)) continue;
     if (round && round.spel && (round.spel.namn || 'Stryktipset') === draw.spel && round.spel.nr === draw.nr) continue;
     const euro = draw.spel !== 'Stryktipset';
+    if (euro && !baraEngelska(draw)) continue;
     if (euro && stryk) {
       const sist = Math.max(...draw.matcher.map((x) => Date.parse(x.avspark)).filter(Number.isFinite));
       if (!(sist + AUTO_AFTER_MS + STRYK_FORE_MS <= Date.parse(stryk.stang))) continue;

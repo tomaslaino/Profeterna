@@ -2637,6 +2637,15 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   telefon- och datorstorlek, liggande telefon och utan 3D, och med tre telefoner mot en lokal ersättare för
   realtidstjänsten (samma lägesräkning, `andra` i worker/kupongen.mjs): matchen som en tog fram, kryssen och
   det klubbade stod likadant hos alla, också hos den som kom in sent. Inte provat i ett riktigt samtal.
+- **Gymmet AK Tretton (2026-12-28, användarens önskemål):** "Kan du fixa så att vi tre får en tyngdlyftningslokal och
+  lyfter vikter om man klickar in sig i dörren till vänster om baren. Det ska vara nån unken 90-talskänsla." Tre förslag
+  ritades i den riktiga scenen (A Träningskupongen, B Stången, C Skulden), och användaren valde C, "och vi vill ha en
+  bänkpress också. Gubbarna ska ju självklart flytta lite på sig också. De ska passa åt varandra". Se [Gymmet](#gymmet).
+- **Jobbigt för förlorarna (2026-12-28, användarens önskemål):** "Gör så att det ser jobbigt ut för förlorarna." Den som
+  betalade sin skuld skrattade sig igenom hälften av armhävningarna och reste sig glad och utvilad. Nu blir det tyngre för
+  varje, och hen är slut länge efteråt, se *Det ska kännas att förlora* under [Gymmet](#gymmet). Provat i headless Chrome i
+  dator- och telefonstorlek: tjugo simulerade minuter var med avbrott och kö utan fel, och ett helt pass i verklig tid i 60
+  bilder i sekunden utan en tappad. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -3585,6 +3594,13 @@ redaktörens kontroll. Citatet står på artikelns språk och prövas mot texten
 matchbladet och tidningen tar dem som de tar lokaltidningens. Ett blad som har skrivits för hand för samma omgång går
 före jobbets (`poddsidor` i src/analyser/poddar.mjs).
 
+**Bara engelska Europatips** (2026-12-28, användarens önskemål: "att vi bara kör europatipset de omgångar som de bara
+innehåller engelska matcher"): Europatipset blir gängets omgång bara när alla matcher på kupongen spelas i en engelsk
+tävling, alltså när ligans land hos Svenska Spel är `ENG` (`baraEngelska` i [worker/samtal.mjs](worker/samtal.mjs),
+`land` i worker/stryktipset.mjs). Landskamper och skotska ligan räknas inte dit. Annars väntar omgången på nästa
+Stryktips, och det gäller också om Svenska Spel skulle sluta skicka med landet. Den som väljer matcherna för hand kan
+fortfarande ta vilka som helst, och det är sådana omgångar som avsnitten om Europatips med andra ligor gäller.
+
 Europatipset har inga fasta dagar, så för en omgång i ett annat spel än Stryktipset går poddjobbet också första
 natten efter att omgången har startats och igen när det är mindre än 30 timmar kvar till första avsparken
 (`foreAvspark` i config/poddar.js, `egenTid` i src/analyser/tider.mjs, med den senast genomgångna omgången i
@@ -3711,8 +3727,12 @@ omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, 
    underlaget och orden i `undvik`, där garderingar och spikar ingår. Går slutsatsen inte igenom utelämnas den. Claude söker bara på
    nätet när matchen saknar både avslut och referat.
 3. **Lärdomarna** ([src/analyser/lardomar.mjs](src/analyser/lardomar.mjs)) är regler för en sorts match: *när* något känt
-   före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `mening` är samma sak i en enda mening,
-   och den står på sajten. Claude ser hela omgången, också
+   före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `när` och `då` är till för datorn. På sajten
+   står i stället `slag` (samma rubrikord som i missarna), `mening` (rådet, som man säger det till en kompis, utan siffror och
+   odds) och `facit` (hur det gick, en av meningarna i `lardomar.facit`), så här: *Turen: Se upp med favoriter som har haft tur med
+   målen. De är sämre än tabellen visar och förlorar oftare än man tror. Favoriten förlorade 5 av 10 sådana matcher. Normalt är 3
+   av 10.* *Normalt* är det väntade antalet i hela matcher, och med färre än tre matcher står inget facit. (2026-12-28, efter
+   *"Jag fattar ingenting av lärdomarna"*: förut stod regeln där i en mening, med *4 rätt av 8, väntat 2,0*.) Claude ser hela omgången, också
    träffarna, med tecknen på förhand för varje match, och föreslår fyra med en gräns som går att räkna. Ett annat anrop, som
    får samma tecken men inte ser några resultat, säger vilka matcher i de åtta senaste
    omgångarna varje förslag gäller, och koden räknar rätt mot chansen, som gängets poäng. Matcherna en lärdom kom ur
@@ -8578,6 +8598,53 @@ ritar i mjukvara (1 550–2 210 → 2 380–2 560 ms/s). Minnet är detsamma. Sn
 lämna rummet medan man står ute ger samma duk i rummet efteråt, och en fast bild (`?rum-t`) har gänget i fönstret. Inte
 provat i en riktig telefon.
 
+### Gymmet
+*AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
+[fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
+går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i linnen, bälte och pannband.
+
+- **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
+  omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
+  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
+  tryck på en rad och den personen går till mattan och gör tio på ungefär 35 sekunder, så att man kan göra dem samtidigt;
+  klockan räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
+  och ett tryck på de strukna strecken tar tillbaka ett. Trycker man på flera rader gör de sina i tur och ordning.
+- **Det ska kännas att förlora** ([public/rum-gym-tungt.js](public/rum-gym-tungt.js)): motvilligt fram och en suck, och
+  sedan tyngre för varje armhävning. Höften sjunker, ena armen kommer upp före den andra, det fastnar halvvägs, rumpan åker
+  upp i en paus, och en gång viker sig armarna så att hen ligger på mattan mitt i alltihop. Var och en har sina svårigheter
+  (`MANUS`), i ny ordning varje gång. Efter den tionde: raklång med kinden i mattan, upp på alla fyra, händerna på knäna,
+  och bredvid mattan för att hämta andan (`MATTEN.andan`). Tröttheten (`o1.slut`, 1 → 0 på ett par minuter) följer med i
+  gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
+  droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
+  dropparna ritas bara när någon svettas.
+- **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
+  (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
+- **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
+  stången, hen nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen,
+  eller med hantlar i telefonen. Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
+  som passade lyfter, och den tredje lägger sig på bänken. Går någon till mattan lägger hen tillbaka stången först, och
+  de andra två fortsätter med varandra.
+- **Så rör de sig:** var och en är en generator (`liv`) som ger en ställning per bild i rummets egna axlar (`varld`): höft,
+  bål, huvud, fötter och händer. Benen och armarna räknas ut därifrån, så att två ställningar alltid går att blanda utan
+  hopp (`blanda`), och den fot som bär står still (`ga`). Vägarna mellan redskapen (`MATTEN.vag`) är lagda så att de inte
+  går genom varandra. Armarna är 1,2 gånger längre än i affären, annars når ingen stången över de stora huvudena.
+- **En WebGL, inte två:** gymmet lånar gängets duk och figurbyggare (`verkstad` i rum-3d.js), eftersom telefonen inte klarar
+  två. Fasaden släpper sina dukar så länge (`vila` i rum-fasad.js), och när man går ut kastas allt som bara gymmet använde
+  (`kasta`). Provat fyra gånger in och ut: lika många geometrier varje gång, och texturerna gick från 64 till 71 och
+  stannade där. Koden hämtas först när
+  någon går in.
+- **Tjänsten:** det gjorda sparas i profeterna-rummet, i ett eget Durable Object
+  ([worker/skulden.mjs](worker/skulden.mjs), `GET` och `POST /skuld`): bara antal per person och omgång. Utan nät ligger det
+  kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
+- **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
+  knappt en fjärdedel mindre.
+- **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
+  klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
+- **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
+  `?rum-gym-skuld=<adress>` byter tjänst, och `?rum-gym-prov` lägger allt i `window.__gym` (`spola(s)` går framåt utan att
+  rita). Provat i headless Chrome i dator- och telefonstorlek och med åtta minuters gång där ingen gick in i någon annan.
+  Inte provat i en riktig telefon.
+
 ### Kupongen i handen
 
 Allt man gör med kupongen på papperet under Kupong görs också i rummet, med kupongen i
@@ -8870,6 +8937,17 @@ tredjedelar (1 X 2) eller halvor (hemma och borta).
 Efter matchen finns samma blad med andra sidor, från raderna i protokollet (se *Matchbladet efter matchen* under
 [Sammanställningen efter omgången](#sammanställningen-efter-omgången)).
 
+*Tippa under alla flikar* (2026-12-28, A av tre skisser: Rutorna under flikarna, Talongen längst ner, Lagen är
+rutorna; grenen `skiss/matchblad-tippa`). Under flikarna står på alla sidor oddsen i rutorna 1, X och 2, som går att
+kryssa i, och under dem *Favoritskap* och *Svenska folket* som två staplar ("precis som på Svenska Spel"). Kryssen är
+kupongens egna (`bladTips` i rum.js): på kupongen i handen kryssas rutan i matchens rad, så tidningen, datorn, foten och
+gänget följer med, och från tv:n och hos Hasse är det kupongen på pulten – din egen tills du har lämnat in, gängets
+under uppgörelsen. Går raden inte att fylla i visar rutorna bara vad som står där. På gängets kupong klubbas inget och
+ingen ny match tas fram av sig själv medan bladet ligger ovanpå. Siffrorna är Svenska Spels, samma som på gängets kupong
+(`Folket` i folket.js); saknas de är oddsen och favoritskapet spelbolagens. Rutorna har tagit platsen från
+spelbolagens del på *Lagen*, som bara står kvar för matcher utanför omgången. På raderna på din egen kupong står Svenska
+folket fortfarande inte.
+
 En sida som inte ryms flyttas med hjulet eller fingret inom bladet och tonar bort mot papperet nederst.
 Bladen ligger under varandra i kupongens ordning (2026-12-28, användarens önskemål: "Jag vill att man ska kunna
 swipea ner till nästa match"; 2026-11-08 var det tvärtom, "Man gör inte det"): ett svep uppåt med fingret, eller neråt
@@ -9072,12 +9150,24 @@ telefonen, så det blir inget eko och inget som krockar med samtalet.
   profeterna-rummet ([worker/rummet.mjs](worker/rummet.mjs), samma som rummet och kupongen i realtid) har ett tredje
   Durable Object, *Bilden* ([worker/bilden.mjs](worker/bilden.mjs), websocketen `/bild?vem=DT&id=<fönstret>`), som
   säger vilka som är med (`alla`: fönster, vem, kamera, med) och för vidare erbjudandena och vägarna mellan
-  fönstren – ingen bild går genom den, och inget sparas. Krockar två erbjudanden ger det fönster efter som har det högre
+  fönstren, och inget sparas. Krockar två erbjudanden ger det fönster efter som har det högre
   id:t ("perfect negotiation"), med erbjudandet, svaret och backningen uttryckliga för äldre Safari. Webbläsarna hittar
   varandra med STUN (Cloudflares och Googles). Bakom mobiloperatörernas adressöversättning räcker det inte alltid; då
-  behövs TURN, som tjänsten hämtar från Cloudflare när den har en nyckel (`TURN_ID` och `TURN_NYCKEL`, se nedan).
+  tar *Reservvägen* över.
+- **Reservvägen (2026-12-28).** Användaren: "TV:n funkade inte för dogge" och "Jag vill ju att alla ska se och kunna vara
+  med på video". Tjänsten hade ingen TURN-nyckel, så när två nät inte nådde varandra direkt stod det *Dogge ser dig* hos
+  den som visade sig och bara snö hos den andra. Nu räknar den som tittar varje sekund rutorna som har kommit direkt
+  (`koll`, `framesDecoded`), och har ingen kommit på fyra sekunder (en, om reservvägen behövdes nyss) ber den om bilden
+  genom tjänsten. Den som visar sig skickar då stillbilder ur kameran över websocketen: JPEG med längsta sidan 320, högst
+  tio i sekunden och högst tre på väg till var och en, så att ett segt nät ger färre rutor och inte en bild som släpar.
+  Rutorna är krypterade mellan de två fönstren (ECDH P-256 och AES-GCM, `gemensam`), så tjänsten för bara vidare något
+  den inte kan öppna, som med WebRTC. Kommer den direkta bilden igång tar den över och rutorna upphör. Samma väg används
+  när telefonen inte låter videon spela (iPhone i strömsparläge). Tjänsten är oförändrad: rutorna är vanliga `sig`, och
+  `RUTA_MAX` håller dem under dess gräns på 32 000 tecken.
+- **Kameran går inte att starta medan någon annan syns:** felet står över bilden i tolv sekunder. Förut stod det bara på
+  den blå rutan, som inte syns då, så ett tryck på *Visa dig på tv:n* såg ut att inte göra något.
 - **Driftsättning:** tjänsten driftsätts för hand som förut (`npx wrangler@4.147.0 deploy --config worker/rummet.toml`,
-  migreringen `v3` lägger till *Bilden*). TURN är valfritt: skapa en TURN-nyckel under *Realtime → TURN* i Cloudflares
+  migreringen `v3` lägger till *Bilden*). TURN är valfritt (reservvägen klarar sig utan, men TURN ger rörligare bild): skapa en TURN-nyckel under *Realtime → TURN* i Cloudflares
   panel och lägg in den med `npx wrangler@4.147.0 secret put TURN_ID --config worker/rummet.toml` och `… secret put
   TURN_NYCKEL …` (nyckelns id och token). Utan dem används bara STUN.
 - **För prov:** `?rum-bild=ws://127.0.0.1:8787/bild` (tjänsten lokalt, `wrangler dev --config worker/rummet.toml`) och
@@ -9090,6 +9180,12 @@ bredden) med *Vem är du?*, tryck med fingret och foten uppe till höger; utan k
 ▲ och raden på 300; fliken dold och visad igen (kameran tänds själv, båda ser varandra igen inom en sekund, också när
 båda gör det samtidigt och erbjudandena krockar) och en sida som laddas om. Inte provat: riktiga kameror, Safari i
 iPhone, två olika nät (mobilnät utan TURN) och tjänsten driftsatt.
+
+Reservvägen provad 2026-12-28 mot tjänsten lokalt med den direkta vägen spärrad (`iceTransportPolicy: 'relay'` utan
+TURN): förut snö för alltid, nu bild efter fem–sex sekunder, alla tre samtidigt med 8–10 rutor i sekunden, i affären i
+1280 × 800 och 390 × 844 och med tv:n som följer med. Också att den direkta bilden försvinner och kommer tillbaka, att
+videon nekas spela, att inga rutor skickas när kameran är släckt eller den direkta vägen fungerar, och WebKit (WKWebView
+på Mac) som tittare på båda vägarna. Inte provat: riktiga telefoner på mobilnät.
 
 **Tv:n följer med (2026-11-18).** Användaren: "Kan du ordna så att man kan välja om man vill få med TVapparaten där man
 ser de andra på en liten bild i ett hörn i mobilen (uppe till höger) när man surfar runt på andra ställen på sidan", och
@@ -11609,18 +11705,29 @@ skrällchans är en match där spelbolagen ger laget en rimlig chans som Svenska
 högst sex kandidater ur siffrorna: laget har minst 20 procents chans enligt oddsen (utan marginal), högst 25 procent av
 raderna, favoriten har minst 45 procent av dem, och chansen är minst tre procentenheter större än folkets andel. Störst
 skillnad står först. Utan Svenska folket (en egen omgång, eller när tjänsten inte svarar) gäller en chans på 20–30
-procent. Sedan läser Claude med Hasses persona kandidaternas analyser och väljer de tre som analyserna ger bäst skäl för,
-den bästa först, och säger varför på högst 50 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han
-färre. Kontrollerna är som för hans andra texter (`granskaSkrallar`).
+procent. Sedan läser Claude med Hasses persona kandidaternas analyser och det som de som följer lagen säger (matchbladen,
+`data/poddsidor.json`), väljer de tre som underlaget ger bäst skäl för, den bästa först, och säger varför i två stycken på
+75–90 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han färre. Kontrollerna är som för hans
+andra texter (`granskaSkrallar`).
 
-*Så låter han* (användarens önskan 2026-12-27: språket ska vara "lika bra som hans tal i hans övriga dialoger"). De första
-skälen var referat av analysen ("Stoke har gjort fler mål och släppt in färre än chanserna talar för"). Nu säger uppdraget att
-han pratar som om en match: ett skäl i taget som han pratar klart om, en torr kommentar och vad han själv tror ("Tur är skönt
-att ha, men det går inte att träna på den."). Sedan läser en redaktör utan personan de tre bredvid varandra (`granskning` i
-[config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, luckor i resonemanget, referat och vändningar som
-återkommer, och då skriver han om. En första version slutade varje text med en levnadsregel ("Ett lag som …"), så det är nu
-uttryckligen fel. Provat på sju omgångar i fem varv. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
+*Så låter han* (användarens önskan 2026-12-28: "just nu är de ganska platta", "på bättre svenska", "lite vassare" och
+"mer hasse-backe-aktig"). De första skälen var högst 50 ord ur bara den torra analysen, och han fick inte använda sina egna
+uttryck. Nu letar han efter det udda och det mänskliga (Swanseas publik som buar fast laget leder, Forest som motståndarnas
+tränare kan beskriva i förväg) och berättar på ett sätt i varje text: *Så går matchen* (i presens, som om han redan har sett
+den), *Den udda detaljen* och *Medge och vända* (det sämsta om det egna laget först). Han får tre lottade uttryck, en färdig
+rad och Bielsa-ord till de matcher där ett lag pressar (`uttrycken`, ur frasbanken i [config/hasse.js](config/hasse.js));
+Bielsa-orden kommer i högst en av texterna. Sedan läser en redaktör utan personan de tre bredvid varandra tillsammans med
+underlaget (`granskning` i [config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, oklar syftning, luckor,
+referat och påståenden som underlaget inte stöder ("Queens Park Rangers kontrar", fast de har slutat med det). `rosten`
+kollar att han säger jag i varje text och har med något av sina egna uttryck i minst två. Då skriver han om, men varken
+redaktören eller `rosten` fäller en text. Exemplen i uppdraget är veckans texter från 2026-12-29, godkända av användaren;
+mer än fem ord i följd ur dem räknas som avskrivet. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
 (`samma` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
+
+*Matchbladen kommer efter valet.* Han väljer när kandidaternas analyser är skrivna, men poddjobbet blir klart några timmar
+senare. Då skriver han om de tre texterna en gång, med samma lag (`nyttStoff`, `skrallarnasTexter` i
+[scripts/analyser/skriv.mjs](scripts/analyser/skriv.mjs)), och hans texter till de matcherna följer med. `blad` i filen säger
+vilka matchblad texterna bygger på. `last: true` låser texter som är godkända för hand: då väljs inget om och inget skrivs om.
 
 *Så träffsäkert är det.* På de sju kuponger som har sparade analyser (4978–4985 utom 4983) pekade han ut 21
 skrällar: 7 satt och 4 blev oavgjorda. Enligt oddsen var 5,6 väntat och enligt Svenska folket 4,1. Siffrorna
@@ -11642,7 +11749,8 @@ som saknar folk bakåt eller tror att matchen redan är vunnen.
 skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
 utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
 från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
-plats i sidan, så knapparna står stilla fast skälen är olika långa. Är de färre än tre säger raden över laget hur många de är.
+plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir texten lite mindre så att den får
+plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`). Är de färre än tre säger raden över laget hur många de är.
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
 [public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
 det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
@@ -11661,6 +11769,7 @@ som bygget kopierar till sajten:
 
 ```json
 { "omgang": "2026-12-26-st4985", "version": "…", "tid": 1798210800000, "tips": { "401880073": "…" },
+  "blad": { "401880073": "…" },
   "skrallar": [ { "id": "401880073", "tecken": 0, "favorit": 2, "lag": "Charlton Athletic", "mot": "Southampton",
                   "odds": 4.1, "favoritOdds": 1.87, "chans": 0.236, "folket": 0.2, "varde": 0.036, "skal": "…" } ],
   "model": "…", "skriven": "…" }
@@ -12270,7 +12379,8 @@ lokala grenen `skiss/helgarderat-mer-information`; Vädret vid avspark ströks i
 alla tretton arenor den lördagen, och det flyttar sällan ett tecken).
 
 **Numret kommer med kupongen** (2026-11-17, användarens önskemål: "Jag vill att nästa tidning ska släppas när nästa
-stryktipskupong (europatipskupong också) släpps!"). När Svenska Spel öppnar nästa Stryktips eller Europatips blir det
+stryktipskupong (europatipskupong också) släpps!"). När Svenska Spel öppnar nästa Stryktips eller Europatips (sedan
+2026-12-28 bara Europatips med enbart engelska matcher) blir det
 gängets omgång av sig själv (tidigast måndagen efter förra omgången kl. 16, `autoRound` i
 [worker/samtal.mjs](worker/samtal.mjs)), och nattjobbets nästa körning, högst en kvart senare, lägger ut nästa nummer:
 omslaget med omgångens dagar och innehållet med kupongens alla matcher, bleka och utan sidnummer tills deras matchblad
@@ -12725,5 +12835,6 @@ Gänget i bild på tv:n ([worker/bilden.mjs](worker/bilden.mjs), [public/rum-bil
 på samma sätt: tjänsten släpper bara in sajtens egna ursprung och någon av DL, DT och DJ, men vem man är väljer man
 själv. Därför syns det på tv:n vilka som ser en (*Tejder ser dig*, porträtten under *ser på*), och kameran är bara tänd
 när man själv har tänt den – med en röd lampa i foten och i den egna bilden – och släcks när fliken döljs. Bilden går
-direkt mellan webbläsarna, krypterad (WebRTC) och, med TURN, genom Cloudflare utan att sparas; tjänsten ser bara vem
-som är med och erbjudandena (SDP och ICE), och sparar inget.
+direkt mellan webbläsarna, krypterad (WebRTC), eller på reservvägen genom tjänsten, krypterad mellan de två fönstren så
+att tjänsten inte kan öppna den (och, med TURN, genom Cloudflare). Tjänsten ser bara vem som är med och erbjudandena (SDP
+och ICE), och sparar inget.

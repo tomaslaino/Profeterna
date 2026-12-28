@@ -209,9 +209,11 @@
 .rh-dom.rh-bunt { align-items: end; font-size: clamp(46px, 5.4vw, 82px); white-space: nowrap; }
 .rh-dom.rh-bunt > .fel { opacity: 0.6; text-decoration: line-through; text-decoration-thickness: 0.07em; }
 .rh-skal p:first-child { margin-bottom: 0.45em; font-size: 0.9em; opacity: 0.74; }
-.rh-skal p:last-child { margin-bottom: 0; text-wrap: pretty; }
+.rh-skal p:not(:first-child) { text-wrap: pretty; }
+.rh-skal p:last-child { margin-bottom: 0; }
 .rum-hasse-vy:not(.hog) .rh-skal { flex: 0 1 auto; }
 .rum-hasse-vy:not(.hog) .rh-skal + .rh-slut { padding-top: 1.3em; }
+.rum-hasse-vy:not(.hog) .rh-skal.mer { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); }
 .rh-nasta { min-width: calc(12ch + 2.6em); }
 .rh-rep { color: rgba(246, 239, 220, 0.66); }
 .rh-rep.nu, .rh-klar .rh-rep { color: #f6efdc; }

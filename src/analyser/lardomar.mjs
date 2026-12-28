@@ -2,7 +2,8 @@
 // när de håller eller stryks. Körs av scripts/analyser/skriv.mjs efter en färdig omgång, genom
 // src/analyser/utvardering.mjs, och läses av src/analyser/artikel.mjs när nästa analyser skrivs.
 //
-// En lärdom: { id: 'L3', nar, da, mening (så som den står på sajten), fodd: { omgang, matcher: [id] }, lage: 'prövas' | 'håller' | 'struken',
+// En lärdom: { id: 'L3', nar, da, slag, mening, facit (så som den står på sajten: rubriken, rådet och hur det gick, med {N}
+//   där antalet ska stå), fodd: { omgang, matcher: [id] }, lage: 'prövas' | 'håller' | 'struken',
 //   prov: [{ omgang, id, match, tecken, chans, ratt }], sedd: [omgångarna den är prövad mot], struken?: { omgang, varfor } }
 //
 // Provet: ett anrop som inte får se resultaten säger vilka matcher lärdomen gäller och vilket tecken den
@@ -112,35 +113,43 @@ export function medProv(l, prov, omgangar) {
 // ---------- nya lärdomar ----------
 
 // Ett ord i texten som ska skrivas om (config/utvardering.js, undvik), eller null.
-const UNDVIK = new RegExp(`(?<!\\p{L})(${uc.undvik.join('|')})(?!\\p{L})`, 'iu');
+const orden = (lista) => new RegExp(`(?<!\\p{L})(${lista.join('|')})(?!\\p{L})`, 'iu');
+const UNDVIK = orden(uc.undvik);
+const STATISTIK = orden(L.undvik);
 export const undviks = (text) => UNDVIK.exec(text);
 
-const TECKENORD = /\b(oavgjort|kryss\w*|hemmalag\w*|hemmaseger\w*|hemmavinst\w*|bortalag\w*|bortaseger\w*|bortavinst\w*|favorit\w*|laget|motståndar\w*|vinner|vinna|förlorar|förlora)\b/i;
+const TECKENORD = /(?<!\p{L})(oavgjort|kryss\w*|hemmalag\w*|hemmaseger\w*|hemmavinst\w*|bortalag\w*|bortaseger\w*|bortavinst\w*|favorit\w*|laget|motståndar\p{L}*|vinner|vinna|vann|förlorar|förlora|förlorade)(?!\p{L})/iu;
 
 // Det som är fel i en ny lärdom. namn: lagen (och delar av deras namn) som inte får stå där.
 export function lardomsProblem(l, namn) {
   const why = [];
-  if (!str(l.när) || !str(l.då) || !str(l.mening)) return ['när, då eller mening saknas'];
+  if (!str(l.när) || !str(l.då) || !str(l.mening) || !str(l.facit)) return ['när, då, mening eller facit saknas'];
   for (const k of ['när', 'då']) if (ordAntal(l[k]) > L.ord * 1.3) why.push(`${k} har för många ord (${ordAntal(l[k])})`);
   if (ordAntal(l.mening) > L.ordMening * 1.3) why.push(`mening har för många ord (${ordAntal(l.mening)})`);
+  if (!L.facit.includes(str(l.facit))) why.push('facit är inte en av meningarna');
+  if (!Object.hasOwn(uc.slag, l.slag || '')) why.push(`slag är inte ett av orden (${l.slag})`);
   const text = `${l.när} ${l.då} ${l.mening}`;
   const lag = namn.find((n) => new RegExp(`(?<![\\p{L}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'u').test(text));
   if (lag) why.push(`ett lag vid namn (${lag})`);
-  const ord = undviks(l.mening);
-  if (ord) why.push(`skriv om "${ord[0]}" i mening med ett vanligare ord`);
+  const ord = undviks(l.mening) || STATISTIK.exec(l.mening);
+  if (ord) why.push(`skriv om "${ord[0]}" i mening med vanliga ord`);
   for (const k of ['då', 'mening']) if (!TECKENORD.test(l[k])) why.push(`${k} säger inte vilket tecken det gäller`);
   return why;
 }
 
 // Föreslår nya. underlag: omgångens matcher (utvardering.mjs), lardomar: alla som finns.
-// → { nya: [{ nar, da, mening, matcher: [nr] }], meta }.
+// → { nya: [{ nar, da, slag, mening, facit, matcher: [nr] }], meta }.
 export async function foreslaNya(underlag, lardomar, { antal, namn, claude = claudeSvar }) {
   const kort = (l) => {
     const s = stallning(l.prov);
     return { när: l.nar, då: l.da, ...(l.struken ? { varför: l.struken.varfor } : {}), ...(s.n ? { prövad: stallningen(l.prov) } : {}) };
   };
   const data = { matcherna: underlag, gäller: lardomar.filter(galler).map(kort), strukna: lardomar.filter((l) => !galler(l)).slice(-L.strukna).map(kort) };
-  const system = L.nyaPrompt.replace('{ANTAL}', String(antal));
+  const som = (l) => ({
+    nar: str(l.när), da: str(l.då), slag: l.slag, mening: str(l.mening), facit: str(l.facit),
+    matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger),
+  });
+  const system = L.nyaPrompt.replace('{ANTAL}', String(antal)).replace('{SLAG}', Object.keys(uc.slag).map((x) => `"${x}"`).join(', ')).replace('{FACIT}', () => L.facit.map((x) => `- ${x}`).join('\n'));
   let prompt = JSON.stringify(data);
   let sist = null;
   for (let i = 1; i <= uc.attempts; i++) {
@@ -150,11 +159,11 @@ export async function foreslaNya(underlag, lardomar, { antal, namn, claude = cla
     try { j = jsonOf(r.content); } catch { /* prövas igen */ }
     const lista = j && Array.isArray(j.nya) ? j.nya.slice(0, antal) : null;
     const why = lista ? lista.flatMap((l, k) => lardomsProblem(l, namn).map((x) => `lärdom ${k + 1}: ${x}`)) : ['inget svar i rätt form'];
-    if (!why.length) return { nya: lista.map((l) => ({ nar: str(l.när), da: str(l.då), mening: str(l.mening), matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger) })), meta: r };
+    if (!why.length) return { nya: lista.map(som), meta: r };
     // Sista försöket: de som går igenom får vara med.
     if (i === uc.attempts && lista) {
       const ok = lista.filter((l) => !lardomsProblem(l, namn).length);
-      return { nya: ok.map((l) => ({ nar: str(l.när), da: str(l.då), mening: str(l.mening), matcher: (Array.isArray(l.matcher) ? l.matcher : []).map(Number).filter(Number.isInteger) })), meta: r };
+      return { nya: ok.map(som), meta: r };
     }
     prompt = `${JSON.stringify(data)}\n\nDitt förra svar:\n${r.content}\n\nDet hade fel: ${why.join('; ')}. Skriv om det och svara bara med samma JSON.`;
   }
