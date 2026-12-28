@@ -8659,6 +8659,7 @@ går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i li
   vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
   samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
+  Den som passar böjer sig så långt som stången kräver, och räcker inte det går hen upp på tå (`passar`): DT är kortast.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
