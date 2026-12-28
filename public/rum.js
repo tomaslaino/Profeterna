@@ -49,7 +49,8 @@
 // ?rum-sak=ur|skar|ram|kort|pokal|kork|vm94|ifk|nacional|chelsea|kupong|radio en närbild,
 // ?rum-fasad affären utifrån (rum-fasad.js; också ?rum-sak=dorr; ?rum-fasad=sedel löpsedelsstället nära;
 // ?rum-fasad-vem=inlines vilka som går förbi),
-// ?rum-gym gymmet bakom porten på fasaden (rum-gym.js; med ?rum-t=40 en fast bild fyrtio sekunder in),
+// ?rum-gym gymmet bakom porten på fasaden (rum-gym.js; med ?rum-t=40 en fast bild fyrtio sekunder in;
+// ?rum-gym-lokal=b…i en annan lokal, rum-gym-lokaler.js),
 // ?rum-radio-lage=fm:104.3 hur kassettradion står inställd (utan ljud).
 //
 // Läses efter kupong.js, samtal.js, tippare.js och kronan.js och använder
@@ -5026,7 +5027,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const m = await mod;
       if (R.gym !== G) return;
       const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
-      const g = await m.gym({ v, el, duk: c, calm: calm(), frys: still() ? R.frozen : null, takt: () => (KVAL[R.kval] || KVAL[0]).takt,
+      const g = await m.gym({ v, el, duk: c, calm: calm(), frys: still() ? R.frozen : null, lokal: R.q.get('rum-gym-lokal'), takt: () => (KVAL[R.kval] || KVAL[0]).takt,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
         radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
       if (R.gym !== G) {

@@ -140,13 +140,15 @@ export async function gym(o) {
   const { v, el, duk } = o;
   const { THREE, r, LATT, tex, knit, denim } = v;
   const TEL = innerHeight > innerWidth;
-  const MATT = TEL ? MATTEN.tel : MATTEN.dator;
+  // (?rum-gym-lokal=b … i: en annan lokal runt samma redskap)
+  const skal = o.lokal && o.lokal !== 'a' ? (await import('./rum-gym-lokaler.js')).lokalen(o.lokal, TEL) : null;
+  const MATT = { ...(TEL ? MATTEN.tel : MATTEN.dator), ...(skal ? skal.matt : null) };
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const Qn = () => new THREE.Quaternion();
   const UPP = V(0, 1, 0);
   const delade = v.delade();
   await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px VT323'].map((f) => document.fonts.load(f).catch(() => {})));
-  const L = lokal(v, { TEL, MATT });
+  const L = lokal(v, { TEL, MATT, skal });
   const { scen, ror } = L;
   const kast = [];
 
