@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:12:38.170Z",
+ "uppdaterad": "2026-12-28T16:14:16.264Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2562,6 +2562,109 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-28T16:12:29.547Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879192",
+   "match": "Everton – Manchester City",
+   "avspark": "2026-12-29T20:15Z",
+   "writtenAt": "2026-12-28T16:13:54.167Z",
+   "text": "Everton tar emot Grealishs klubb, fast utan Grealish\n\nEverton har tagit två poäng på sju ligamatcher, och David Moyes får ta emot Manchester City utan sin bästa spelare, eftersom Jack Grealish inte får möta klubben som lånat ut honom. Hemmalaget har ligans minsta trupp. Gästerna har ett målvaktsproblem och en Haaland som gör mål varje december.\n\nMoyes tog det lugnt, och det gör jag också. \"Obviously Jack is not available but it's part and parcel\", sa han enligt Yahoo Sports [1]. Läget är ändå besvärligt. Everton har enligt samma sida bara 18 seniora utespelare, Christian Nørgaard är borta efter en operation i hälsenan och de närmaste matcherna är City, Leeds och Aston Villa. James Garner är tillbaka efter sin avstängning, och det betyder mer än man tror. Han slår de flesta av Evertons inlägg, och laget nickar oftare mot mål än de flesta i ligan. Det löser man med en hink bollar, och den behöver Moyes inte gå långt för att hämta.\n\nEnzo Maresca varnar för ett \"upset\" Everton och tror att det blir lika krångligt som i Newcastle, där City vann med 2–1 [2]. Hans eget problem står i målet. Gianluigi Donnarumma har gjort fem misstag som lett till mål den här säsongen, och Roundtable Sports tror att Gerónimo Rulli får starta [3]. Erling Haaland har gjort mål i sina sju senaste matcher, och City har inte förlorat mot Everton på 19 möten [3].\n\nMoyes påminner om att Everton \"played really well against them here last year and probably should have beaten them\" [1]. Det slutade 3–3. Lagen möts dessutom i en semifinal i ligacupen i januari [3], så det blir ett möte med en framtid. Bollen har aldrig läst en tabell.\n\nTipset: X2 (halvgardera)\n\nPrognosen ger City drygt hälften av chansen, och det är rimligt. Det tydligaste tecknet mot favoriten är ändå Everton självt. Laget har varit bättre med kort vila än med lång, och nu har det bara gått tre dagar sedan förra matchen. Med Garner tillbaka [1] är huvudspelet och de fasta situationerna ett riktigt vapen, och City släpper inte in många skott men fler nickar än man skulle tro. Lägg till ett målvaktsläge där Donnarumma har gjort fem misstag som lett till mål [2] och ett 3–3 från förra säsongen [1]. Jag ringar in City, men jag skriver till krysset.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Everton tar emot Grealishs klubb, fast utan Grealish",
+   "lead": "Everton har tagit två poäng på sju ligamatcher, och David Moyes får ta emot Manchester City utan sin bästa spelare, eftersom Jack Grealish inte får möta klubben som lånat ut honom. Hemmalaget har ligans minsta trupp. Gästerna har ett målvaktsproblem och en Haaland som gör mål varje december.",
+   "paragraphs": [
+    "Moyes tog det lugnt, och det gör jag också. \"Obviously Jack is not available but it's part and parcel\", sa han enligt Yahoo Sports [1]. Läget är ändå besvärligt. Everton har enligt samma sida bara 18 seniora utespelare, Christian Nørgaard är borta efter en operation i hälsenan och de närmaste matcherna är City, Leeds och Aston Villa. James Garner är tillbaka efter sin avstängning, och det betyder mer än man tror. Han slår de flesta av Evertons inlägg, och laget nickar oftare mot mål än de flesta i ligan. Det löser man med en hink bollar, och den behöver Moyes inte gå långt för att hämta.",
+    "Enzo Maresca varnar för ett \"upset\" Everton och tror att det blir lika krångligt som i Newcastle, där City vann med 2–1 [2]. Hans eget problem står i målet. Gianluigi Donnarumma har gjort fem misstag som lett till mål den här säsongen, och Roundtable Sports tror att Gerónimo Rulli får starta [3]. Erling Haaland har gjort mål i sina sju senaste matcher, och City har inte förlorat mot Everton på 19 möten [3].",
+    "Moyes påminner om att Everton \"played really well against them here last year and probably should have beaten them\" [1]. Det slutade 3–3. Lagen möts dessutom i en semifinal i ligacupen i januari [3], så det blir ett möte med en framtid. Bollen har aldrig läst en tabell."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Yahoo Sports",
+     "title": "Everton forced to do without Grealish against Man City",
+     "url": "https://sports.yahoo.com/soccer/articles/everton-forced-without-grealish-against-134651296.html",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Yahoo Sports",
+     "title": "Maresca tells Man City to beware 'upset' Everton",
+     "url": "https://sports.yahoo.com/soccer/articles/maresca-tells-man-city-beware-142552894.html",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Yahoo Sports",
+     "title": "Predicted Starting XI: Everton vs Manchester City (Premier League)",
+     "url": "https://sports.yahoo.com/soccer/articles/predicted-starting-xi-everton-vs-063027467.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger City drygt hälften av chansen, och det är rimligt. Det tydligaste tecknet mot favoriten är ändå Everton självt. Laget har varit bättre med kort vila än med lång, och nu har det bara gått tre dagar sedan förra matchen. Med Garner tillbaka [1] är huvudspelet och de fasta situationerna ett riktigt vapen, och City släpper inte in många skott men fler nickar än man skulle tro. Lägg till ett målvaktsläge där Donnarumma har gjort fem misstag som lett till mål [2] och ett 3–3 från förra säsongen [1]. Jag ringar in City, men jag skriver till krysset.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "halvgardera",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Yahoo Sports",
+      "title": "Everton forced to do without Grealish against Man City",
+      "url": "https://sports.yahoo.com/soccer/articles/everton-forced-without-grealish-against-134651296.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Yahoo Sports",
+      "title": "Predicted Starting XI: Everton vs Manchester City (Premier League)",
+      "url": "https://sports.yahoo.com/soccer/articles/predicted-starting-xi-everton-vs-063027467.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:13:54.167Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Everton har tagit två poäng på sju ligamatcher och har bara 18 seniora utespelare. Nu saknas Grealish, som inte får spela mot klubben som lånat ut honom, och Nørgaard är borta efter en operation i hälsenan. Då har man inte mycket att byta med när det blir tungt efter en timme.",
+     "James Garner är tillbaka och slår inläggen, och Everton nickar mot mål oftare än de flesta. Där kan de göra ett mål, särskilt som Manchester City har ett målvaktsproblem. Men Haaland har gjort mål i sju raka matcher, och City har inte förlorat mot Everton på 19 möten. Orsak och verkan. Ett lag med kort bänk och utan sin bästa spelare håller inte undan i nittio minuter. Jag tar tvåan, rakt av."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-28T16:13:54.167Z",
+    "uppdrag": {
+     "fraser": [
+      "Orsak och verkan",
+      "Så är det bara"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:14:09.866Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
