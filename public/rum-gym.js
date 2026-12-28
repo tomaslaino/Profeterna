@@ -90,7 +90,7 @@ export function tjanst(adress) {
 
 // I cm, med golvet i y = 0 och z mot en. bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
 // de går runt sakerna och inte genom varandra: ut från platsen, och vidare till nästa.
-const MATTEN = {
+export const MATTEN = {
   dator: {
     TAK: 560, BAK: -330, SB: 760, namn: { x: -446, y: 432, fs: 56 }, fonster: { x: 560, y: 452, s: 1 },
     bank: { x: 336, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
@@ -99,7 +99,7 @@ const MATTEN = {
     ribbstol: -648, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], sack: { x: 700, z: 40, y0: 120, y1: 330 },
     hink: { x: 660, z: -240 }, affisch: { x: 662, y: 300 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
-    kamera: { fov: 27, p: [0, 270, 1500], m: [0, 232, 0] },
+    kamera: { fov: 27, p: [0, 270, 1500], m: [0, 232, 0] }, ljus: { p: [40, 900, 380], m: [0, 0, -30], styrka: 4.4, vinkel: 47 },
     // vägarna mellan redskapen (vagen): höger om bänken till pallen, vänster om den därifrån, från pallen till mattan (hit)
     // och bakom allt till den tredje platsen (fran), och fram därifrån; från mattan till bänken, och bredvid mattan.
     // vila: där man väntar.
@@ -116,7 +116,7 @@ const MATTEN = {
     matta: { x: 0, z: 268, w: 170, d: 250 },
     lutade: [[-110, 20]], hink: { x: -236, z: -292 }, sack: null,
     tavla: { x: -84, y: 580, w: 330, h: 270 }, klocka: { x: 172, y: 545, s: 0.96 }, band: { x: 172, y: 372, z: -300, hylla: true },
-    kamera: { fov: 34, p: [0, 470, 1540], m: [0, 325, -40] },
+    kamera: { fov: 34, p: [0, 470, 1540], m: [0, 325, -40] }, ljus: { p: [40, 980, 420], m: [0, 0, -20], styrka: 4.8, vinkel: 32 },
     vag: {
       runt: [[214, 28], [236, -70], [232, -190], [176, -272]], vanster: [[-16, -262], [-70, -190], [-72, -40]], hit: [[-16, -262], [-72, -190], [-78, -40]], fran: [[-50, -278], [-180, -220], [-226, -90]],
       fram: [[-112, 70], [-24, 62]], framfor: [[104, 130]], bredvid: [],
@@ -146,9 +146,8 @@ export async function gym(o) {
   const UPP = V(0, 1, 0);
   const delade = v.delade();
   await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px VT323'].map((f) => document.fonts.load(f).catch(() => {})));
-  const L = lokal(v, { TEL, MATT });
-  const { scen, ror } = L;
-  const kast = [];
+  const L = await lokal(v, { TEL, MATT });
+  const { scen, ror, kast } = L;
 
   // ---------- ansiktena när det tar emot ----------
 

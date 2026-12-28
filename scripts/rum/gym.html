@@ -1,0 +1,143 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/typsnitt.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<body style="margin:0;background:#111"><script>window.GYM_BAKAR = true;</script><script type="module">
+// Bilden av gymmet AK Tretton (public/rum/gym-dator.webp, gym-tel.webp och deras -ljus), räknad i förväg med
+// node scripts/rum/gym.mjs. Samma rum många gånger om, och medelvärdet av alla: varje gång sitter ljuset på ett nytt
+// ställe i lysrören (så att skuggorna blir mjuka), och några strålar följs till första och andra stället de träffar,
+// som får lysa i sin egen färg (så att ljuset studsar mellan väggarna och golvet). Kanterna blir släta på samma sätt.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { stomme, bakKamera, VY, RAND } from '/rum-gym-lokal.js';
+import { MATTEN } from '/rum-gym.js';
+import { GLSL, NR } from '/skiss/rum/gym-ytor.js';
+import { saker, YTOR } from '/skiss/rum/gym-saker.js';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin'].map((f) => document.fonts.load(f)));
+const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = true;
+document.body.append(r.domElement);
+// ljuset från en studs sprids i en halv sfär och får inte spika nära sin källa
+THREE.ShaderChunk.lights_pars_begin = THREE.ShaderChunk.lights_pars_begin.replace('float distanceFalloff = 1.0 / max( pow( lightDistance, decayExponent ), 0.01 );', 'float distanceFalloff = 1.0 / max( lightDistance * lightDistance, cutoffDistance > 0.0 ? 9000.0 : 900.0 );').replace('if ( cutoffDistance > 0.0 ) {', 'if ( false ) {');
+if (!THREE.ShaderChunk.lights_pars_begin.includes('9000.0')) throw new Error('hittar inte avståndet i three');
+
+// vy: 'dator' eller 'tel'; o: { n: varv, k: skala } → { hel, ljus } som png
+window.baka = async (vy, o = {}) => {
+  const N = o.n || 320; const TEL = vy === 'tel'; const MATT = MATTEN[vy]; const v = VY[vy];
+  const W = Math.round(v.W * (o.k || 1)); const H = Math.round((W * v.th) / v.tw);
+  const scen = new THREE.Scene(); scen.background = new THREE.Color('#000');
+  let fro = 4711; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
+
+  // ---------- ytorna ----------
+
+  const gemensamt = { uTAK: { value: MATT.TAK }, uHink: { value: new THREE.Vector2(MATT.hink.x, MATT.hink.z) }, uPlatt: { value: MATT.platt ? new THREE.Vector2(MATT.platt.x, MATT.platt.z) : new THREE.Vector2(-9999, 0) }, uBank: { value: new THREE.Vector2(MATT.bank.x, MATT.bank.z) }, uText: { value: new THREE.Vector4() }, uTextT: { value: null } };
+  const duk = (w, h, rita) => { const c = document.createElement('canvas'); c.width = w; c.height = h; rita(c.getContext('2d'), w, h); return c; };
+  if (MATT.namn) { const n = MATT.namn; const s = 4; const w = 700; const h = 110; const t = new THREE.CanvasTexture(duk(w * s, h * s, (g, WW, HH) => { g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `${n.fs * s}px "Alfa Slab One"`; g.letterSpacing = `${6 * s}px`; g.fillText('AK TRETTON', WW / 2, HH * 0.75); g.fillStyle = '#000'; for (const x of [0.115, 0.36, 0.52, 0.73, 0.9]) g.fillRect(WW * x, 0, 7, HH); })); t.anisotropy = 8; gemensamt.uTextT.value = t; gemensamt.uText.value.set(n.x, n.y + h * 0.25, w, h); } else gemensamt.uTextT.value = new THREE.Texture();
+  const patch = (m, nr, u = {}) => {
+    m.defines = { ...(m.defines || {}), YTA: nr, RANDY: RAND.toFixed(1) }; m.customProgramCacheKey = () => `y${nr}`;
+    m.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, gemensamt, { uR: { value: u.r ?? 0.7 }, uM: { value: u.m ?? 0 }, uSkav: { value: u.skav ?? 0 } });
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPw; varying vec3 vNw;').replace('#include <project_vertex>', '#include <project_vertex>\nvPw = (modelMatrix * vec4(transformed, 1.0)).xyz; vNw = normalize(mat3(modelMatrix) * objectNormal);');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vPw; varying vec3 vNw; uniform float uR; uniform float uM; uniform float uSkav;\n${GLSL}`)
+        .replace('#include <map_fragment>', `#include <map_fragment>
+          Yta yy = ytan(vPw, normalize(vNw), diffuseColor.rgb);
+          ${nr ? '' : 'yy.f = diffuseColor.rgb; yy.r = uR; yy.m = uM; yy.h = 0.0;'}
+          { float dm = smoothstep(.55, .95, normalize(vNw).y) * (.25 + .75 * fb(vPw * .06 + 3.)); ${[2, 4].includes(nr) ? 'dm = 0.;' : ''} yy.f = mix(yy.f, vec3(.33, .31, .26), dm * .42); yy.r = mix(yy.r, .95, dm * .6); }
+          diffuseColor.rgb = yy.f;`)
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = clamp(yy.r, .03, 1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = yy.m;')
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+          { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); vec3 r1 = cross(sy, normal), r2 = cross(normal, sx); float de = dot(sx, r1) * faceDirection; vec3 gr = sign(de) * (dFdx(yy.h) * r1 + dFdy(yy.h) * r2); normal = normalize(abs(de) * normal - gr * 1.6); }`);
+    };
+    return m;
+  };
+  const material = new Map();
+  const mat = (namn) => {
+    if (!material.has(namn)) { const y = YTOR[namn]; if (!y) throw new Error(`ytan ${namn} finns inte`); const m = patch(new THREE.MeshStandardMaterial({ color: y.farg || '#888', envMapIntensity: y.env ?? 1, side: y.dubbel ? THREE.DoubleSide : THREE.FrontSide }), NR[y.yta], y); m.userData.snitt = new THREE.Color(y.farg || { vagg: '#8f8d6c', golv: '#77746a', tak: '#8f8a74', plattform: '#8a6a44', matta: '#3a4250' }[namn] || '#888'); material.set(namn, m); }
+    return material.get(namn);
+  };
+  const karta = (c, q = {}) => {
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
+    if (q.lyser) return new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(q.lyser, q.lyser, q.lyser) });
+    const m = patch(new THREE.MeshStandardMaterial({ map: t, side: q.dubbel ? THREE.DoubleSide : THREE.FrontSide, transparent: Boolean(q.klar), polygonOffset: Boolean(q.klar), polygonOffsetFactor: -2 }), 0, q); m.userData.snitt = new THREE.Color('#888'); return m;
+  };
+  const lys = (c, s) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(s) });
+  const kit = stomme({ THREE, RoundedBoxGeometry }, { TEL, MATT }, mat);
+  const { ror } = saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT });
+
+  // slå ihop per yta, så att varje varv går fort
+  kit.grupp.updateMatrixWorld(true);
+  const grupper = new Map(); kit.grupp.traverse((x) => { if (!x.isMesh) return; const k = `${x.material.uuid}|${x.castShadow}`; if (!grupper.has(k)) grupper.set(k, []); grupper.get(k).push(x); });
+  const delar = [];
+  for (const l of grupper.values()) { const g = mergeGeometries(l.map((x) => { const q = (x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone()).applyMatrix4(x.matrixWorld); for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k)) q.deleteAttribute(k); return q; }), false); const m = new THREE.Mesh(g, l[0].material); m.castShadow = l[0].castShadow; m.receiveShadow = true; m.frustumCulled = false; scen.add(m); delar.push(m); }
+  const grova = kit.grupp.children.flatMap((x) => (x.isMesh ? [x] : [])).filter((x) => ['vagg', 'golv', 'tak', 'plattform', 'matta', 'emalj'].includes(x.userData.yta));
+
+  // ---------- ljuset ----------
+
+  const LJ = 215000 * (o.ljus || 1) * (TEL ? 1.9 : 1); const KAST = 2; const STUDS = 2;
+  const P = Array.from({ length: 2 }, () => { const l = new THREE.PointLight('#fff', 1, 0, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0015; l.shadow.normalBias = 1.2; l.shadow.camera.near = 4; l.shadow.camera.far = 2200; l.shadow.radius = 1.5; scen.add(l); return l; });
+  const S = Array.from({ length: KAST * STUDS }, () => { const l = new THREE.SpotLight('#fff', 1, 1, 84 * Math.PI / 180, 1, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.003; l.shadow.normalBias = 2.5; l.shadow.camera.near = 6; l.shadow.camera.far = 2200; scen.add(l, l.target); return l; });
+  // gatlyktan genom fönstret: en varm fläck med gallrets skugga på golvet
+  const fo = MATT.fonster; const F = new THREE.SpotLight('#ffb765', 0, 0, 0.5, 0.4, 0); { F.castShadow = true; F.shadow.mapSize.set(2048, 2048); F.shadow.bias = -0.001; F.shadow.camera.near = 40; F.shadow.camera.far = 1600; scen.add(F, F.target); }
+  // klockans röda sken på väggen
+  const kl = new THREE.PointLight('#ff3018', 2600, 0, 2); kl.position.set(MATT.klocka.x, MATT.klocka.y, MATT.BAK + 46); scen.add(kl);
+
+  const strale = new THREE.Raycaster(); strale.far = 4000;
+  const rikt = () => { const z = R() * 2 - 1; const a = R() * 6.2832; const q = Math.sqrt(1 - z * z); return V(q * Math.cos(a), z, q * Math.sin(a)); };
+  const omkring = (n) => { const d = rikt().add(n); return d.lengthSq() < 1e-4 ? n.clone() : d.normalize(); };
+  const nm = new THREE.Matrix3();
+  function traff(p, d) { strale.set(p, d); const t = strale.intersectObjects(grova, false)[0]; if (!t) return null; const n = t.face.normal.clone().applyMatrix3(nm.getNormalMatrix(t.object.matrixWorld)).normalize(); if (n.dot(d) > 0) n.negate(); let f = t.object.material.userData.snitt; if (t.object.userData.yta === 'vagg') f = new THREE.Color(t.point.y > RAND ? '#ab9f78' : '#4b6552'); return { p: t.point, n, f }; }
+  function satt(i, j) {
+    P.forEach((l, k) => { const q = ror.length > 2 ? (k === 0 ? ror[i % 2] : ror[2 + (i % 2)]) : ror[(i + k) % 2]; l.position.set(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); l.color.setRGB(...q.f); l.intensity = LJ * q.s * (ror.length > 2 ? 1 : 0.5); });
+    for (let k = 0; k < KAST; k++) {
+      const q = ror[Math.floor(R() * ror.length)]; let p = V(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); let d = rikt(); if (d.y > 0.25) d.y *= -1; const f = new THREE.Color(...q.f).multiplyScalar((LJ * q.s * 4 * 2 * 0.62) / KAST);
+      for (let m = 0; m < STUDS; m++) { const l = S[k * STUDS + m]; const t = traff(p, d); if (!t) { for (let w = m; w < STUDS; w++) S[k * STUDS + w].intensity = 0; break; } f.multiply(t.f); p = t.p.clone().addScaledVector(t.n, 2.5); l.position.copy(p); l.target.position.copy(p).add(t.n); const s = Math.max(f.r, f.g, f.b, 1e-6); l.color.copy(f).multiplyScalar(1 / s); l.intensity = s * 1.25; d = omkring(t.n); }
+    }
+    F.position.set(fo.x + 150 + (R() - 0.5) * 16, fo.y + 190 + (R() - 0.5) * 16, MATT.BAK - 250); F.target.position.set(fo.x - 90, 0, 120); F.intensity = 0.55;
+  }
+  // gatljuset kommer bara in genom rutan (väggen är en yta utan hål)
+  { const c = duk(512, 512, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512); }); const t = new THREE.CanvasTexture(c); F.position.set(fo.x + 150, fo.y + 190, MATT.BAK - 250); F.target.position.set(fo.x - 90, 0, 120); scen.updateMatrixWorld(true); const k = new THREE.PerspectiveCamera((2 * F.angle * 180) / Math.PI, 1, 40, 1600); k.position.copy(F.position); k.lookAt(F.target.position); k.updateMatrixWorld(); const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => V(fo.x + (x * 95) * fo.s, fo.y + y * 37 * fo.s, MATT.BAK).project(k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.filter = 'blur(2px)'; g.beginPath(); q.forEach((p, i) => g[i ? 'lineTo' : 'moveTo']((p.x + 1) * 256, (1 - p.y) * 256)); g.fill(); F.map = t; }
+
+  // ---------- varven ----------
+
+  const kam = bakKamera(THREE, MATT, v);
+  const RT = (typ, mip = false) => new THREE.WebGLRenderTarget(W, H, { type: typ, minFilter: mip ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter, magFilter: mip ? THREE.LinearFilter : THREE.NearestFilter, generateMipmaps: mip, colorSpace: THREE.LinearSRGBColorSpace });
+  const en = RT(THREE.HalfFloatType); let A = RT(THREE.FloatType); let B = RT(THREE.FloatType); let Da = RT(THREE.FloatType); let Db = RT(THREE.FloatType);
+  const skarm = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); skarm.frustumCulled = false; const S2 = new THREE.Scene(); S2.add(skarm); const K2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const VS = 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+  const plus = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'uniform sampler2D a, b; varying vec2 u; void main() { gl_FragColor = texture2D(a, u) + min(texture2D(b, u), vec4(40.)); }', uniforms: { a: { value: null }, b: { value: null } }, depthTest: false, toneMapped: false });
+  const lagg = (till, a, b) => { plus.uniforms.a.value = a.texture; plus.uniforms.b.value = b.texture; skarm.material = plus; r.setRenderTarget(till); r.render(S2, K2); };
+  for (const t of [A, B, Da, Db]) { r.setRenderTarget(t); r.setClearColor(0, 0); r.clear(); }
+  r.setSize(16, 16, false); r.setClearColor(0, 1);
+  // det blanka speglar rummet självt: en bild åt varje håll, från mitten
+  satt(0); const kub = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true }); const kk = new THREE.CubeCamera(8, 3000, kub); kk.position.set(0, 190, 60); kk.update(r, scen); const pm = new THREE.PMREMGenerator(r); scen.environment = pm.fromCubemap(kub.texture).texture;
+  for (const m of [...material.values()]) if (m.envMapIntensity) { m.envMapIntensity *= m.metalness || 1; }
+  let nd = 0; const t0 = performance.now();
+  for (let i = 0; i < N; i++) {
+    satt(i); const jx = ((i * 0.7548777) % 1) - 0.5; const jy = ((i * 0.5698403) % 1) - 0.5;
+    kam.setViewOffset(W, H, jx, jy, W, H); kam.updateProjectionMatrix();
+    r.setRenderTarget(en); r.render(scen, kam); lagg(B, A, en); [A, B] = [B, A];
+    if (i % 3 === 0) { const sp = S.map((l) => l.intensity); const e = scen.environmentIntensity; for (const l of S) l.intensity = 0; F.intensity = kl.intensity = 0; const env = scen.environment; scen.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.visible = false; if (x.isMesh && x.material.envMapIntensity !== undefined) { x.userData.e = x.material.envMapIntensity; } }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) { m.userData.e = m.envMapIntensity; m.envMapIntensity = 0; }
+      r.shadowMap.autoUpdate = false; r.setRenderTarget(en); r.render(scen, kam); r.shadowMap.autoUpdate = true; lagg(Db, Da, en); [Da, Db] = [Db, Da]; nd++;
+      S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
+    if (i % 16 === 15) { r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().FLOAT, new Float32Array(4)); await new Promise((k) => setTimeout(k)); }
+  }
+  // ---------- framkallningen: glöden kring lysrören, samma toner som gänget ritas med, och sRGB ----------
+
+  const mjuk = RT(THREE.HalfFloatType, true); plus.fragmentShader = `uniform sampler2D a; uniform float d; varying vec2 u; void main() { gl_FragColor = vec4(texture2D(a, u).rgb / d, 1.); }`; plus.uniforms.d = { value: N }; plus.needsUpdate = true; plus.uniforms.a.value = A.texture; skarm.material = plus; r.setRenderTarget(mjuk); r.render(S2, K2);
+  const dir = RT(THREE.HalfFloatType, true); plus.uniforms.a.value = Da.texture; plus.uniforms.d.value = nd; r.setRenderTarget(dir); r.render(S2, K2);
+  r.setRenderTarget(null); r.setSize(W, H, false);
+  const ut = new THREE.ShaderMaterial({ depthTest: false, toneMapped: false, vertexShader: VS, uniforms: { a: { value: mjuk.texture }, d: { value: dir.texture }, l: { value: 0 }, toneMappingExposure: { value: o.exp || 1.02 }, px: { value: new THREE.Vector2(1 / W, 1 / H) } }, fragmentShader: `#include <common>
+    ${THREE.ShaderChunk.tonemapping_pars_fragment.replace('uniform float toneMappingExposure;', 'uniform float toneMappingExposure;')}
+    uniform sampler2D a, d; uniform float l; uniform vec2 px; varying vec2 u;
+    vec3 glod(float n, float rad) { vec3 s = vec3(0.); for (int i = 0; i < 48; i++) { float f = float(i) + .5; float w = f * 2.39996; s += max(textureLod(a, u + vec2(cos(w), sin(w)) * sqrt(f / 48.) * rad * px, n).rgb - vec3(.9), 0.); } return s / 48.; }
+    void main() { vec3 c = texture2D(a, u).rgb; float k = 1. / (px.x * 2720.);
+      if (l > .5) { vec3 e = texture2D(d, u).rgb; const vec3 w = vec3(.2126, .7152, .0722); gl_FragColor = vec4(vec3(clamp(dot(e, w) / max(dot(c, w), 1e-4), 0., 1.)), 1.); return; }
+      c += glod(3., 26. * k) * .05 + glod(5., 90. * k) * .035 + glod(6., 260. * k) * .03;
+      c = ACESFilmicToneMapping(c); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(max(c, vec3(0.)), vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.); }` });
+  const bild = async (l) => { ut.uniforms.l.value = l; skarm.material = ut; r.setRenderTarget(null); r.render(S2, K2); const b = await new Promise((k) => r.domElement.toBlob(k, 'image/png')); return new Promise((k) => { const f = new FileReader(); f.onload = () => k(f.result); f.readAsDataURL(b); }); };
+  const svar = { hel: await bild(0), ljus: await bild(1), ms: Math.round(performance.now() - t0), W, H, fel: r.info.programs.filter((p) => p.diagnostics && !p.diagnostics.runnable).map((p) => JSON.stringify(p.diagnostics).slice(0, 1500)) };
+  for (const t of [en, A, B, Da, Db, mjuk, dir]) t.dispose();
+  return svar;
+};
+window.klar = true;
+</script>
