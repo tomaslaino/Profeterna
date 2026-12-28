@@ -2657,7 +2657,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   ska rycka där, och aldrig närmare varandra än 117 cm. Inte provat i en riktig telefon.
 - **Finare och snabbare gym (2026-12-28, användarens önskemål):** "Förbättra grafiken och gör den snabbare." Rummet är
   ljussatt i förväg och ligger som en bild, se *Rummet är en bild* och *Farten* under [Gymmet](#gymmet). Mätt i headless
-  Chrome på MacBook Air, före och efter om vartannat: @@MATT@@ Inte provat i en riktig telefon.
+  Chrome på MacBook Air, före och efter om vartannat: i telefonstorlek med fyra gånger
+  långsammare processor från 20 till 60 bilder i sekunden, med 780 bildpunkter på bredden i stället för 468, och i
+  datorstorlek från 30 till 60. Varje bild tar en tredjedel kortare tid (2,8 till 1,9 ms i datorstorlek), ritanropen är 236 i
+  stället för 492 och trianglarna 320 000 i stället för 686 000. Från klicket på porten till att ljuset är tänt tar det
+  0,45 sekunder i stället för 0,62, och det mesta är själva gången dit. In och ut tre gånger lämnar inget kvar i grafikminnet. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
