@@ -8881,6 +8881,17 @@ tredjedelar (1 X 2) eller halvor (hemma och borta).
 Efter matchen finns samma blad med andra sidor, från raderna i protokollet (se *Matchbladet efter matchen* under
 [Sammanställningen efter omgången](#sammanställningen-efter-omgången)).
 
+*Tippa under alla flikar* (2026-12-28, A av tre skisser: Rutorna under flikarna, Talongen längst ner, Lagen är
+rutorna; grenen `skiss/matchblad-tippa`). Under flikarna står på alla sidor oddsen i rutorna 1, X och 2, som går att
+kryssa i, och under dem *Favoritskap* och *Svenska folket* som två staplar ("precis som på Svenska Spel"). Kryssen är
+kupongens egna (`bladTips` i rum.js): på kupongen i handen kryssas rutan i matchens rad, så tidningen, datorn, foten och
+gänget följer med, och från tv:n och hos Hasse är det kupongen på pulten – din egen tills du har lämnat in, gängets
+under uppgörelsen. Går raden inte att fylla i visar rutorna bara vad som står där. På gängets kupong klubbas inget och
+ingen ny match tas fram av sig själv medan bladet ligger ovanpå. Siffrorna är Svenska Spels, samma som på gängets kupong
+(`Folket` i folket.js); saknas de är oddsen och favoritskapet spelbolagens. Rutorna har tagit platsen från
+spelbolagens del på *Lagen*, som bara står kvar för matcher utanför omgången. På raderna på din egen kupong står Svenska
+folket fortfarande inte.
+
 En sida som inte ryms flyttas med hjulet eller fingret inom bladet och tonar bort mot papperet nederst.
 Bladen ligger under varandra i kupongens ordning (2026-12-28, användarens önskemål: "Jag vill att man ska kunna
 swipea ner till nästa match"; 2026-11-08 var det tvärtom, "Man gör inte det"): ett svep uppåt med fingret, eller neråt

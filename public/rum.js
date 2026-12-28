@@ -6533,9 +6533,69 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const k = R.kup;
     if (!k || k.closing || !window.RumMatchblad) return;
     if (k.lapp) return;
-    k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm,
+    k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm, tips: bladTips(k),
       // (din egen kupong: tidningen och datorn slår upp matchen man har svept till)
       bytt: (ny) => { if (R.kup === k && !k.closing && k.tippa && duNu()) sidVald(k, ny); } });
+  }
+  // Tecknen i matchbladet (tips i RumMatchblad.oppna): rutorna 1, X och 2 under flikarna är kupongens egna.
+  // k: kupongen i handen, och då läses och kryssas rutorna i matchens rad, så att allt som följer med ett kryss
+  // där (pennan, foten, tidningen och datorn, gänget) gör det också här. Det går att kryssa när raden går att
+  // fylla i, annars visar rutorna bara vad som står på den. Utan k (från tv:n och hos Hasse Backe) är det
+  // kupongen på pulten: din egen tills du har lämnat in, och gängets under uppgörelsen.
+  function bladTips(k = null) {
+    const p0 = pult();
+    let andrad = false;
+    const slag = (p) => (p.fyll ? 'fyll' : p.gang ? 'gang' : 'inne');
+    const rad = (id) => k.el.querySelector(`.row[data-id="${CSS.escape(String(id))}"]`);
+    const las = (id) => {
+      if (k) {
+        const r = rad(id);
+        const rutor = r ? [...r.querySelectorAll('.box')] : [];
+        return rutor.length ? { tecken: SIGNS.filter((s, j) => rutor[j] && rutor[j].classList.contains('x')).join(''),
+          kan: Boolean(r.querySelector('button.box:not([disabled])')), klar: k.slag === 'gang' && r.classList.contains('klubbad') } : null;
+      }
+      const p = pult();
+      const m = p && p.s.matcher.some((x) => String(x.id) === String(id)) && state.all ? state.all.matches.find((x) => String(x.id) === String(id)) : null;
+      if (!m) return null;
+      if (slag(p) === 'gang') {
+        const g = Samtal.pult.gang();
+        return { tecken: ((g.spelas && g.sparad) || g.val)[id] || '', kan: !g.spelas && fillable(m, Date.now()), klar: g.klar.includes(String(id)) };
+      }
+      return { tecken: p.tecken[id] || '', kan: p.fyll && Date.parse(m.kickoff) > Date.now() && Boolean(duNu() || Samtal.pult.minns()), klar: false };
+    };
+    const tippa = (id, s) => {
+      if (k) {
+        if (R.kup !== k || k.closing) return false;
+        if (!duNu()) {
+          lagenUt();
+          vemForst(k);
+          return false;
+        }
+        const b = rad(id) && rad(id).querySelector(`button.box[data-s="${s}"]:not([disabled])`);
+        if (!b) return false;
+        if (k.slag === 'gang') tickGang(b);
+        else tick(b);
+        return true;
+      }
+      // (är ingen vald är du den enheten minns, som när kupongen tas i handen; ett kryss som redan stod där är kvar)
+      const ny = !duNu() && window.RumFolk && RumFolk.minns && RumFolk.minns();
+      const nu = las(id);
+      const p = pult();
+      if (!nu || !nu.kan) return Boolean(nu);
+      const satt = SIGNS.filter((x) => (x === s ? ny || !nu.tecken.includes(x) : nu.tecken.includes(x))).join('');
+      if (slag(p) === 'gang') {
+        Samtal.pult.besluta(String(id), satt);
+        gangPult();
+      } else {
+        hasseSkrev(p.s.id, `${id}${s}`, false);
+        Samtal.pult.tippa(String(id), satt);
+        andrad = true;
+      }
+      return true;
+    };
+    return { spel: (p0 && p0.s.spel && p0.s.spel.nr && p0.s.spel) || null, las, tippa, kryss: (id, s, klar) => crossSvg(`${id}${s}`, klar),
+      // (kupongen på pulten ritas om när bladet är borta)
+      klar: () => { if (andrad) setTimeout(() => { if (R.on) fill(); }, calm() ? 0 : 260); } };
   }
   function lagenUt(now = false) {
     const k = R.kup;
@@ -6848,8 +6908,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     markera(k);
     // en omtvistad match är klubbad när gängets tecken ändras – den som nu
     // blir utan förklarar – och sedan går det vidare till nästa (vidare). På bladet
-    // klubbar guldordet (klubbaBlad), och ingenting byts av sig självt.
-    const strid = !k.en && row.classList.contains('strid');
+    // klubbar guldordet (klubbaBlad), och ingenting byts av sig självt, och inte heller medan man läser i
+    // matchbladet ovanpå (k.lapp).
+    const strid = !k.en && !k.lapp && row.classList.contains('strid');
     if (strid) {
       const g = Samtal.pult.gang();
       const sk = row.querySelector('.skal');
@@ -8886,7 +8947,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       matcher = m ? [m] : [];
     }
     if (!matcher.length) return;
-    R.blad = RumMatchblad.fram({ inom: R.el, matcher, id: String(id), kupong: c ? c.kupong : 'Kupong', tillbaka, smal: () => Boolean(R.smal), calm,
+    R.blad = RumMatchblad.fram({ inom: R.el, matcher, id: String(id), kupong: c ? c.kupong : 'Kupong', tillbaka, smal: () => Boolean(R.smal), calm, tips: bladTips(),
       nar: () => { R.blad = null; } });
   }
 
@@ -8902,7 +8963,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // summa: sammanställningen så länge protokollet ligger på pulten (Hasses domar i rum-hasse.js), annars null
   // (lopsedel: veckans löpsedel, färdigritad, som hänger hos Hasse Backe, rum-hasse.js; null innan sakerna är ritade)
-  return { fits, show, hide, kupong, bladet, summa: () => R.summa || null, lopsedel: () => (R.saker && R.saker.sedel ? R.saker.sedel() : null),
+  // (bladTips: tecknen i matchbladet hos Hasse Backe)
+  return { fits, show, hide, kupong, bladet, bladTips: () => bladTips(), summa: () => R.summa || null, lopsedel: () => (R.saker && R.saker.sedel ? R.saker.sedel() : null),
     // Helgarderats senaste nummer, samma som på pulten (Hasse Backe läser det ibland, rum-hasse.js). → Promise: upplagan eller null
     numret: hamtaTidning, smal: () => Boolean(R.smal),
     // fram till tv:n var man än är (den lilla tv:n som följer med, rum-bild.js; → var fronten hamnar,

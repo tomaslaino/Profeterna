@@ -1899,6 +1899,7 @@ window.RumHasse = (() => {
     }
     if (!matcher.length) return;
     H.blad = RumMatchblad.fram({ inom: H.vy, matcher, id, kupong: c ? c.kupong : 'Kupong', tillbaka: 'Hasse', smal: () => Boolean(window.Rum && Rum.smal && Rum.smal()), calm,
+      tips: window.Rum && Rum.bladTips ? Rum.bladTips() : null,
       nar: (mid) => {
         H.blad = null;
         const a = H.vy.querySelector(`.rh-samtal a.rh-vag[href="#match/${mid}"]`);
