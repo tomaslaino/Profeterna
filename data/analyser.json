@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:20:45.972Z",
+ "uppdaterad": "2026-12-28T16:22:16.498Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -3221,6 +3221,101 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-28T16:19:33.181Z",
     "attempts": 3
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879189",
+   "match": "Ipswich Town – Chelsea",
+   "avspark": "2026-12-30T20:15Z",
+   "writtenAt": "2026-12-28T16:21:41.190Z",
+   "text": "Aluko fick jobbet utan att ha sökt det\n\nIpswich har ingen ordinarie tränare, och i båset står en 37-åring som slutade spela för två och ett halvt år sedan. Sone Aluko fick ett oavgjort resultat mot Brentford i sin första match. Nu kommer Chelsea till Portman Road, och han vet inte om han får leda dem.\n\nSone Aluko tog över efter att Gary O'Neil fått sparken. Enligt Goal [1] är han den förste nigerian och den förste afrikan som lett ett lag i en Premier League-match. Han lade av som spelare i Ipswich i maj 2024 och gick in i Kieran McKennas ledarstab. ”Det här fanns inte alls med i min femårsplan”, säger han, och telefonen var full av ”ungefär 100 +234-meddelanden”, alltså samtal från Nigeria [1]. Inför Chelsea svarar han lika rakt: ”Ingen aning, men jag planerar för det ändå tills någon säger något annat” [1]. Klubben försökte värva Englands assisterande förbundskapten Anthony Barry, men enligt Goal blev det inget av det [1].\n\nDet första Aluko gjorde var att ställa defensiven till rätta. Han petade Julio Enciso, som kostade 30 miljoner euro, och lät Azor Matusiwa, Sasa Lukic och Florentino Luis bära mittfältet [1]. Före Brentford hade Ipswich släppt in 35 mål på 16 ligamatcher, enligt EADT [2], och nollan mot Brentford var den första på ungefär 35 ligamatcher. ”De första 20 minuterna var så nära perfekt man kunde hoppas på, utan att vi gjorde mål”, säger Aluko [1]. Han börjar med hur man står, och det har jag full respekt för. Det tar vi på torsdagsträningen, sa vi alltid i Tjäderfors, och sedan stod vi rätt till lördagen. Chelsea får klara sig utan Reece James och Emmanuel Emegha, och João Pedro är osäker med knät [3].\n\nTipset: 2 (Chelsea bör hålla)\n\nPrognosen ger Chelsea ungefär sex chanser på tio, och det håller jag med om. Det som talar tydligast emot Chelsea är att de har gjort betydligt fler mål än chanserna var värda, och sådant brukar jämna ut sig. Ipswich har dessutom fått en ny tränare som börjat med att ordna försvaret, och mot Brentford höll de nollan [1]. Men Ipswich har bara gjort tre mål på de sex senaste ligamatcherna och släpper till mycket på inlägg och nickar, och just där är Chelsea starka med Pedro Neto. När Chelsea har fått kort vila den här säsongen har de inte förlorat en enda gång. Jag ringar in en tvåa.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Aluko fick jobbet utan att ha sökt det",
+   "lead": "Ipswich har ingen ordinarie tränare, och i båset står en 37-åring som slutade spela för två och ett halvt år sedan. Sone Aluko fick ett oavgjort resultat mot Brentford i sin första match. Nu kommer Chelsea till Portman Road, och han vet inte om han får leda dem.",
+   "paragraphs": [
+    "Sone Aluko tog över efter att Gary O'Neil fått sparken. Enligt Goal [1] är han den förste nigerian och den förste afrikan som lett ett lag i en Premier League-match. Han lade av som spelare i Ipswich i maj 2024 och gick in i Kieran McKennas ledarstab. ”Det här fanns inte alls med i min femårsplan”, säger han, och telefonen var full av ”ungefär 100 +234-meddelanden”, alltså samtal från Nigeria [1]. Inför Chelsea svarar han lika rakt: ”Ingen aning, men jag planerar för det ändå tills någon säger något annat” [1]. Klubben försökte värva Englands assisterande förbundskapten Anthony Barry, men enligt Goal blev det inget av det [1].",
+    "Det första Aluko gjorde var att ställa defensiven till rätta. Han petade Julio Enciso, som kostade 30 miljoner euro, och lät Azor Matusiwa, Sasa Lukic och Florentino Luis bära mittfältet [1]. Före Brentford hade Ipswich släppt in 35 mål på 16 ligamatcher, enligt EADT [2], och nollan mot Brentford var den första på ungefär 35 ligamatcher. ”De första 20 minuterna var så nära perfekt man kunde hoppas på, utan att vi gjorde mål”, säger Aluko [1]. Han börjar med hur man står, och det har jag full respekt för. Det tar vi på torsdagsträningen, sa vi alltid i Tjäderfors, och sedan stod vi rätt till lördagen. Chelsea får klara sig utan Reece James och Emmanuel Emegha, och João Pedro är osäker med knät [3]."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Goal",
+     "title": "History made! First Nigerian and African manager in Premier League gets '100 +234 messages' after Ipswich Town draw before Chelsea",
+     "url": "https://www.goal.com/en/news/sone-aluko-first-nigerian-african-manager-premier-league-ipswich/blt2b228c985929c687",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "East Anglian Daily Times",
+     "title": "Ipswich Town - Five key tasks for Anthony Barry if appointed manager",
+     "url": "https://www.eadt.co.uk/sport/26839491.ipswich-town---five-tasks-next-blues-manager-gary-oneil/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Sports Mole",
+     "title": "Preview: Ipswich Town vs. Chelsea - prediction, team news, lineups",
+     "url": "https://www.sportsmole.co.uk/football/ipswich-town/relegation-battle/preview/ipswich-vs-chelsea-prediction-team-news-lineups_611973.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Chelsea ungefär sex chanser på tio, och det håller jag med om. Det som talar tydligast emot Chelsea är att de har gjort betydligt fler mål än chanserna var värda, och sådant brukar jämna ut sig. Ipswich har dessutom fått en ny tränare som börjat med att ordna försvaret, och mot Brentford höll de nollan [1]. Men Ipswich har bara gjort tre mål på de sex senaste ligamatcherna och släpper till mycket på inlägg och nickar, och just där är Chelsea starka med Pedro Neto. När Chelsea har fått kort vila den här säsongen har de inte förlorat en enda gång. Jag ringar in en tvåa.",
+    "signs": [
+     2
+    ],
+    "note": "Chelsea bör hålla",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Goal",
+      "title": "History made! First Nigerian and African manager in Premier League gets '100 +234 messages' after Ipswich Town draw before Chelsea",
+      "url": "https://www.goal.com/en/news/sone-aluko-first-nigerian-african-manager-premier-league-ipswich/blt2b228c985929c687",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:21:41.190Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Ipswich har en tillfällig tränare som började i rätt ände. Han satte tre arbetare på mittfältet, petade den dyre offensive spelaren och höll nollan mot Brentford. Det var första nollan på ungefär 35 ligamatcher, så något har hänt med hur de står.",
+     "Men att stå rätt räcker inte när man inte gör mål. Ipswich har gjort tre mål på sex ligamatcher, och de släpper till på inlägg och nickar. Där är Chelsea starka med Pedro Neto. Chelsea saknar Reece James, och jag tror inte att de får in bollen lika lätt som de har gjort hittills i säsongen. Ett eller två mål räcker ändå när motståndaren inte hotar.",
+     "Solklart Chelsea. Jag ringar in en tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–2",
+    "tips": "2026-12-28T16:21:41.190Z",
+    "uppdrag": {
+     "fraser": [
+      "Solklart",
+      "Här höjer jag ett varningens finger"
+     ],
+     "krydda": "Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:22:06.924Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
