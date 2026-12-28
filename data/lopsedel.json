@@ -15,29 +15,33 @@
   "401879670",
   "401879669"
  ],
- "skriven": "2026-12-28T16:44:03.615Z",
+ "skriven": "2026-12-28T19:45:36.312Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-28T16:37:36.312Z",
+ "underlag": "2026-12-28T19:34:41.255Z",
  "rubrik": {
-  "id": "401879191",
-  "kick": "FULHAM",
+  "id": "401879192",
+  "kick": "EVERTON",
   "rad": [
    [
-    "FULHAMFANS",
+    "HEMMAFANSEN",
     0
    ],
    [
-    "SPANAR PÅ",
-    0
-   ],
-   [
-    "ÄGARENS PLAN",
+    "SJÖNG MED",
     1
+   ],
+   [
+    "BORTAKLACKEN",
+    0
+   ],
+   [
+    "OM MOYES",
+    0
    ]
   ],
-  "under": "Khans Bombardier 7500 syns på flygradarn, och fansen hoppas att Arbeloa får gå",
-  "plus": "EVERTONFANS SJÖNG MOT MOYES",
-  "plusId": "401879192"
+  "under": "Publiken stämde in i Sunderlands sparkramsa. The Blue Room: ”Det finns inget hopp.”",
+  "plus": "FANS SPÅRAR KHANS PRIVATPLAN",
+  "plusId": "401879191"
  }
 }
