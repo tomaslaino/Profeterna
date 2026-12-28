@@ -2765,22 +2765,133 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         : `<span class="rad bara"><span>${word(x.name)}</span></span>`)).join('');
   }
 
-  function corkHtml(list) {
+  // Kupongerna hänger i buntar på fyra nålar: de fyra senaste överst, och bakom var och en den som är fyra omgångar
+  // äldre, och så vidare (högst två syns, som kanter). sida: hur många gånger man har bläddrat bakåt (korkVand).
+  // [vänster %, topp %, lutningen]: två och två, utan att en kupong skymmer en annans namn eller rätt
+  const KORK = { pos: [[3, 4, -3], [51, 5.5, 2.5], [4, 50, 2], [51, 51.5, -2.5]], nal: ['#d42a1e', '#3d7bd9', '#e6c43a', '#3db37c'], ms: 480, steg: 55 };
+  // hur kupongen på nål i lutar d led in i bunten
+  const korkLut = (i, d) => KORK.pos[i][2] + (d ? (d % 2 ? 5 : -4) * (i % 2 ? -1 : 1) : 0);
+  function corkHtml(list, sida = 0) {
     const pin = (c) => `<i class="nal" style="background:${c}"></i>`;
     if (!list.length) {
       return `<span class="rest" style="left:22%; top:18%">${pin('#d42a1e')}</span><span class="rest r2" style="left:58%; top:52%">${pin('#e6c43a')}</span>` +
         `<span class="lapp" style="left:12%; top:46%; transform: rotate(-4deg)">${pin('#3d7bd9')}<span class="kv">Dartkväll<br>tor 19.00</span></span>`;
     }
-    return list.slice(0, 4).map((x, i) => {
-      // två och två, utan att en kupong skymmer en annans namn eller rätt
-      const pos = [[3, 4, -3], [51, 7, 2.5], [4, 51, 2], [51, 53, -2.5]][i];
-      const { namn, rader, ratt } = korkFacit(x);
+    const kup = (n, i, d) => {
+      const [x, y] = KORK.pos[i];
+      const { namn, rader, ratt } = korkFacit(list[n]);
       const ticks = rader.slice(0, 13).map((hit) => `<i class="${hit ? 'ok' : 'no'}"></i>`).join('');
       // (en kupong vars omgång finns tar fram omgångens protokoll i närbilden: korkProtokoll)
-      const omg = x.r ? ` data-omg="${esc(x.r.id)}"` : '';
-      return `<span class="kup${i === 1 ? ' kaffe' : ''}"${omg} style="left:${pos[0]}%; top:${pos[1]}%; --rot:${pos[2]}deg">${pin(['#d42a1e', '#3d7bd9', '#e6c43a', '#3db37c'][i])}` +
+      const omg = d ? ' aria-hidden="true"' : list[n].r ? ` data-omg="${esc(list[n].r.id)}"` : '';
+      // (kaffet sitter på kupongen, vilken nål den än hänger på: räknat från säsongens första)
+      const kaffe = (list.length - 1 - n) % 5 === 3;
+      return `<span class="kup${d ? ` und u${d}` : ''}${kaffe ? ' kaffe' : ''}" data-nal="${i}"${omg} style="left:${x}%; top:${y}%; --rot:${korkLut(i, d)}deg">` +
         `<span class="kt">${esc(namn)}</span><span class="tk">${ticks}</span><span class="rr">${esc(ratt)}</span></span>`;
+    };
+    // nålen sitter i tavlan, inte i kupongen: den är kvar när kupongen tas ner, och en utan kupong är bakom de andras
+    const nal = (i) => `<i class="nal${sida * 4 + i < list.length ? ' fast' : ''}" style="left:${KORK.pos[i][0] + 23}%; top:calc(${KORK.pos[i][1]}% - 1px); background:${KORK.nal[i]}"></i>`;
+    return KORK.pos.map((p, i) => nal(i)).join('') + KORK.pos.map((p, i) => {
+      let ut = '';
+      for (let d = 2, n = sida * 4 + i; d >= 0; d -= 1) if (n + d * 4 < list.length) ut += kup(n + d * 4, i, d);
+      return ut;
     }).join('');
+  }
+  // Tavlan som den hänger nu, om det har ändrats (fill, korkVand). → kupongerna på den
+  function korkRita() {
+    const e = document.getElementById('rum-kork');
+    const lista = korkTavla();
+    R.korkSida = Math.max(0, Math.min(R.korkSida || 0, Math.ceil(lista.length / 4) - 1));
+    const html = corkHtml(lista, R.korkSida);
+    if (e && e.skrivet !== html) {
+      e.skrivet = html;
+      e.innerHTML = html;
+    }
+    korkFot(lista);
+    return lista;
+  }
+  // Pilarna under tavlan nära, som under protokollet: bara åt det håll där det hänger fler.
+  function korkFot(lista) {
+    const [bak, fram] = R.sak === 'kork' ? document.querySelectorAll('#rum-sakfot [data-kork]') : [];
+    if (!fram) return;
+    bak.disabled = (R.korkSida + 1) * 4 >= lista.length;
+    fram.disabled = !R.korkSida;
+  }
+  // Bläddrar i buntarna: steg −1 är de fyra omgångarna före, 1 de fyra efter (till: en viss sida). Bakåt svänger de
+  // översta undan kring nålen och faller, och de bakom rätar upp sig; framåt kommer de nyare upp samma väg. Ett
+  // tryck till medan de rör sig går vidare direkt.
+  function korkVand(steg, till = null, nu = false) {
+    const e = document.getElementById('rum-kork');
+    if (!e) return;
+    if (R.korkSlut) R.korkSlut();
+    const fran = R.korkSida || 0;
+    const TOPP = '.kup:not(.und, .far)';
+    const forr = [...e.querySelectorAll(TOPP)];
+    const nalar = [...e.querySelectorAll('.nal.fast')];
+    R.korkSida = till == null ? fran - steg : till;
+    korkRita();
+    const bak = R.korkSida > fran;
+    if (R.korkSida === fran || nu || calm()) return;
+    // de som faller eller kommer upp hänger så länge i ett eget lager längst fram (ramen i 3D ligger över tavlan),
+    // med sina nålar
+    const a = e.parentElement;
+    const lager = document.createElement('div');
+    lager.className = 'rum-hv kork-fram';
+    lager.setAttribute('aria-hidden', 'true');
+    lager.innerHTML = '<span class="rum-kork"><span class="rum-kork-in"></span></span>';
+    lager.firstChild.style.cssText = a.style.cssText;
+    const fram = lager.firstChild.firstChild;
+    const kopia = (k) => {
+      const c = k.cloneNode(true);
+      c.classList.remove('nere');
+      delete c.dataset.omg;
+      return c;
+    };
+    const over = bak ? forr : [...e.querySelectorAll(TOPP)];
+    const i = (k) => Number(k.dataset.nal);
+    const falla = over.map(kopia);
+    fram.append(...falla, ...(bak ? nalar : [...e.querySelectorAll('.nal.fast')]).map((n) => n.cloneNode()));
+    a.closest('.rum-pl').append(lager);
+    const rot = (r, x = 0, y = 0) => `translate(${x}%, ${y}%) rotate(${r1(r)}deg)`;
+    // framåt: de som hängde överst ligger kvar under de nyare tills de hänger där, och lutar sig bakom dem
+    const under = bak ? [] : forr.map(kopia);
+    for (const c of under) {
+      c.classList.add('far');
+      e.insertBefore(c, e.querySelector(`${TOPP}[data-nal="${i(c)}"]`));
+    }
+    if (!bak) for (const k of over) k.style.visibility = 'hidden';
+    R.korkSlut = () => {
+      R.korkSlut = null;
+      lager.remove();
+      for (const c of under) c.remove();
+      for (const k of over) k.style.visibility = '';
+    };
+    const slut = R.korkSlut;
+    const gar = falla.map((k) => {
+      const ut = i(k) % 2 ? -1 : 1;
+      const r = korkLut(i(k), 0);
+      const tid = { duration: KORK.ms, delay: (bak ? i(k) : 3 - i(k)) * KORK.steg, fill: 'both', direction: bak ? 'normal' : 'reverse' };
+      // (under sin nål tills den har lossnat, sedan framför nålarna den faller förbi; för sig, så att rörelsen går på
+      // grafikkortet)
+      k.animate([{ zIndex: 2 }, { offset: 0.4, zIndex: 2 }, { offset: 0.4, zIndex: 4 }, { zIndex: 4 }], tid);
+      return k.animate([
+        { offset: 0, opacity: 1, transform: rot(r), easing: 'cubic-bezier(0.4, 0, 0.7, 0.6)' },
+        { offset: 0.4, opacity: 1, transform: rot(r + ut * 15, 0, 3), easing: 'cubic-bezier(0.4, 0.2, 0.9, 0.8)' },
+        { offset: 0.75, opacity: 1, transform: rot(r + ut * 24, ut * -5, 46), easing: 'linear' },
+        { offset: 1, opacity: 0, transform: rot(r + ut * 30, ut * -8, 95) },
+      ], tid);
+    });
+    for (const c of under) {
+      gar.push(c.animate([{ transform: rot(korkLut(i(c), 0)) }, { transform: rot(korkLut(i(c), 1)) }],
+        { duration: 320, delay: 160 + (3 - i(c)) * KORK.steg, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'both' }));
+    }
+    // bakåt: de som hängde bakom rätar upp sig, ett led fram
+    if (bak) {
+      for (const k of e.querySelectorAll('.kup')) {
+        const d = k.matches('.u2') ? 2 : k.matches('.u1') ? 1 : 0;
+        if (d < 2) k.animate([{ transform: rot(korkLut(i(k), d + 1)) }, { transform: rot(korkLut(i(k), d)) }], { duration: 320, delay: 120 + i(k) * KORK.steg, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'backwards' });
+      }
+    }
+    Promise.all(gar.map((x) => x.finished)).then(() => { if (R.korkSlut === slut) slut(); }, () => {});
   }
   // Det som hänger på korktavlan: säsongens färdigspelade omgångar (korkLista), också de som gänget inte sparade
   // någon gemensam kupong för, och kupongerna utan omgång, den senaste först. → [{ r: omgången eller null, c: kupongen eller null }]
@@ -2934,7 +3045,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const seen = ((TP.season && TP.season.rounds) || []).filter((r) => typeof tpRoundHidden !== 'function' || !tpRoundHidden(r));
     // dagen efter: hur det gick i den senaste kupongen (rum-folk.js)
     if (window.RumFolk) RumFolk.fyll(R.old, seen);
-    set('rum-kork', corkHtml(korkTavla()));
+    korkRita();
     const vinnare = seen.slice().sort((a, b) => String(a.from).localeCompare(String(b.from)))
       .flatMap((r) => (r.people || []).filter((p) => p.award === 'best').map((p) => p.id));
     const cups = vinnare.map((id) => GANG[id] || '#d8b06a');
@@ -4794,6 +4905,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const byt = () => {
       bytBlad(p, sum, p.bak);
       if (p.lapp) p.lapp.classList.remove('nere');
+      // (tavlan bakom bläddrar med, så att Häng tillbaka sätter kupongen på sin nål)
+      const plats = korkTavla().findIndex((y) => y.r && y.r.id === x.r.id);
+      if (plats >= 0) korkVand(0, Math.floor(plats / 4), true);
       p.lapp = korkLapp(x);
       if (p.lapp) p.lapp.classList.add('nere');
       korkPilar(p);
@@ -5575,7 +5689,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     skar: { el: '.rum-skar', h: 0.58, duk: 'hogra' },
     ram: { el: '.rum-ram', h: 0.94, duk: 'ram' },
     pokal: { el: '.rum-pokal', h: 0.72, duk: 'hogra', fot: () => pokalFot(), tv: true },
-    kork: { el: '.rum-kork', h: 0.86, duk: 'hogra' },
+    // (pilarna ryms under tavlan utan att den blir mindre: inget fot, sak)
+    kork: { el: '.rum-kork', h: 0.86, duk: 'hogra', pilar: () => korkTavla().length > 4 },
     vm94: { el: '#rum-vm94', h: 0.94, duk: 'skiva' },
     // (kortet fyller inte hela höjden: det är litet, och uret och ramen kommer med i kanten)
     kort: { el: '#rum-kort', mal: '#rum-kort .vk', h: 0.72, duk: 'ram' },
@@ -5678,6 +5793,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const fot = sakFot();
     fot.classList.remove('on');
     clearTimeout(R.skarp);
+    // (hemma hänger de fyra senaste: från en äldre sida kommer de upp igen på vägen dit)
+    if (was === 'kork' && namn !== 'kork' && R.korkSida) korkVand(0, 0, !cls);
     // den förra saken ritas som vanligt igen, när kameran har gått därifrån (oskarp)
     const duk = was && SAKER[was] && SAKER[was].duk;
     if (duk && was !== namn) oskarp(duk, cls);
@@ -5744,14 +5861,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }
     tvBort(Boolean(S.tv), cls);
     // så stor som ryms mellan namnet och foten, med det som står under
-    const html = S.fot ? S.fot(a) : '';
+    const pilar = Boolean(S.pilar && S.pilar());
+    const html = S.fot ? S.fot(a) : pilar
+      ? '<span class="rp-blad"><button type="button" class="rt-pil" data-kork="-1" aria-label="Äldre kuponger">←</button><button type="button" class="rt-pil" data-kork="1" aria-label="Nyare kuponger">→</button></span>' : '';
     const top = 64;
-    const h = innerHeight - top - (html ? 112 : 64);
+    const h = innerHeight - top - (html && !pilar ? 112 : 64);
     const ram = (S.ram && S.ram(r, top, h, m)) || { zoom: Math.min((innerWidth * 0.9) / r.width, (h * S.h) / r.height), x: innerWidth / 2, y: top + h / 2 };
     const { zoom } = ram;
     fot.innerHTML = html;
     fot.style.top = `${r1(ram.y + r.height * zoom * (0.5 + (S.under || 0)) + 14)}px`;
     if (html) fot.classList.add('on');
+    if (pilar) korkRita();
     aim(p, zoom, [(ram.x - R.ox) / R.k, (ram.y - R.oy) / R.k], cls);
     // duken i 3D ritas skarpare när kameran är framme
     if (S.duk) efterGlid('skarp', () => { if (R.sak === namn && R.inr) R.inr.skarp(S.duk, zoom * R.k * 1.035 * (devicePixelRatio || 1)); }, cls);
@@ -8220,7 +8340,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (nara()) {
         if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
         const k = dx < 0 ? 'ArrowRight' : 'ArrowLeft';
-        if (R.zoom && R.tv) R.tv.key(k);
+        if (R.sak === 'kork') korkVand(dx < 0 ? 1 : -1);
+        else if (R.zoom && R.tv) R.tv.key(k);
         else if (R.vnara && R.video) R.video.key(k);
         else if (R.reg && R.reg.on() && el.querySelector('.rum-regn.lyft')) R.reg.key(k);
         return;
@@ -8250,6 +8371,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       P.raf = requestAnimationFrame(step);
     });
     el.addEventListener('pointercancel', (e) => { if (e.pointerId === P.id) P.id = null; });
+    // nära korktavlan bläddrar hjulet: nedåt till de äldre, en sida per tag
+    const hjul = { t: 0, sum: 0, klar: false };
+    el.addEventListener('wheel', (e) => {
+      if (R.sak !== 'kork' || R.protokoll || e.ctrlKey) return;
+      if (e.timeStamp - hjul.t > 160) Object.assign(hjul, { sum: 0, klar: false });
+      hjul.t = e.timeStamp;
+      hjul.sum += e.deltaY;
+      if (hjul.klar || Math.abs(hjul.sum) < 30) return;
+      hjul.klar = true;
+      korkVand(hjul.sum > 0 ? -1 : 1);
+    }, { passive: true });
     el.addEventListener('click', (e) => {
       if (!P.tyst || e.timeStamp - P.tyst > 600) return;
       P.tyst = 0;
@@ -8383,6 +8515,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (R.sak) {
         if (e.target.closest('.rum-hdr, .rum-ft, [data-radio]')) return;
         e.preventDefault();
+        // (pilarna under korktavlan bläddrar i buntarna, och ett klick på en kant som sticker fram går bakåt)
+        const pil = R.sak === 'kork' && e.target.closest('[data-kork], .rum-kork .und');
+        if (pil) {
+          korkVand(Number(pil.dataset.kork) || -1);
+          return;
+        }
         const lapp = R.sak === 'kork' && e.target.closest('.rum-kork .kup[data-omg]');
         if (!(lapp && korkProtokoll(lapp))) sak(null);
         return;
@@ -8460,6 +8598,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (R.sak && !R.kup) {
         if (k === 'escape') {
           sak(null);
+          return;
+        }
+        if (R.sak === 'kork' && (k === 'arrowleft' || k === 'arrowright')) {
+          e.preventDefault();
+          korkVand(k === 'arrowleft' ? -1 : 1);
           return;
         }
         if (/^[ktarvhn]$/.test(k)) sak(null, null);

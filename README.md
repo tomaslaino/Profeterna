@@ -11983,6 +11983,16 @@ omgångar (`korkTavla` i rum.js, ur `data/tippare.json`). Förut visade den bara
 gemensam kupong, och hoppade därför från den 26 december till den 14 november. I den röda ringen står gängets rätt
 (*9 rätt*), och i en omgång utan gemensam kupong den som vann omgången (*Dogge 11*, `korkFacit`), med hens bockar.
 
+*Bunten* (2026-12-28, A av tre skisser: Bunten, Rullen, Klämman). De äldre hänger bakom de fyra senaste på samma nålar,
+och kanterna av de två närmaste sticker fram, så att det syns att det finns fler (`corkHtml`). Nära tavlan bläddrar man
+fyra omgångar i taget med pilarna under den, ←/→, ett svep i sidled (fingret åt höger: äldre), hjulet (nedåt: äldre)
+eller ett klick på en kant: de översta svänger undan kring nålen och faller, och de bakom rätar upp sig; framåt kommer de
+nyare upp samma väg (`korkVand`). De som rör sig hänger så länge i ett eget lager längst fram (`.kork-fram`), eftersom
+ramen i 3D ligger över tavlan; `overflow: hidden` på tavlan gör dem suddiga i Chrome (en egen yta i skala 1). Nålarna
+sitter i tavlan och är kvar. När kameran går tillbaka kommer de fyra senaste upp igen, så hemma hänger alltid de.
+Bläddrar man i protokollen följer tavlan bakom med, så att *Häng tillbaka* sätter kupongen på sin nål. Kaffet sitter på
+kupongen och inte på nålen.
+
 **Protokollen på korktavlan** (2026-11-09, användarens önskemål). De färdigspelade kupongerna på korktavlan har var
 sitt protokoll: nära tavlan lyfter en kupong när man pekar på den (och lägger sig överst om den ligger under en annan),
 och ett klick tar den från nålen – nålen sitter kvar – och lägger fram omgångens protokoll som bladet från pulten.
@@ -11991,8 +12001,7 @@ och ett klick tar den från nålen – nålen sitter kvar – och lägger fram o
 omgången efter) bläddrar man mellan säsongens alla protokoll (`korkLista` och `bladdra`): bladet glider ut åt sidan och
 nästa in från andra hållet, och en pil syns bara åt det håll där det finns en omgång. Listan är omgångarna i
 `data/tippare.json`, så också de äldre än de fyra som hänger på tavlan, och en omgång utan gängets kupong (spalten
-Kupong är då tom). Den kupong på tavlan som hör till bladet som är framme är borta från nålen; en omgång som inte hänger
-där tonar bara bort när man sätter tillbaka den. Är det omgången vars protokoll ligger på pulten är det samma blad; annars räknas det ur den
+Kupong är då tom). Den kupong på tavlan som hör till bladet som är framme är borta från nålen. Är det omgången vars protokoll ligger på pulten är det samma blad; annars räknas det ur den
 frysta omgången i `data/tippare.json` (`RumBlock.fryst`): resultatet efter 90 minuter, modellens chans före avspark och
 allas tecken står där, så att bladet går att räkna också när matcherna inte längre finns i spelprogrammet, och poängen
 blir desamma som i Olympen. Omgången är den med flest av kupongens matcher, minst hälften (som `roundOf` i
