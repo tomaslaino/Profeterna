@@ -11631,18 +11631,29 @@ skrällchans är en match där spelbolagen ger laget en rimlig chans som Svenska
 högst sex kandidater ur siffrorna: laget har minst 20 procents chans enligt oddsen (utan marginal), högst 25 procent av
 raderna, favoriten har minst 45 procent av dem, och chansen är minst tre procentenheter större än folkets andel. Störst
 skillnad står först. Utan Svenska folket (en egen omgång, eller när tjänsten inte svarar) gäller en chans på 20–30
-procent. Sedan läser Claude med Hasses persona kandidaternas analyser och väljer de tre som analyserna ger bäst skäl för,
-den bästa först, och säger varför på högst 50 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han
-färre. Kontrollerna är som för hans andra texter (`granskaSkrallar`).
+procent. Sedan läser Claude med Hasses persona kandidaternas analyser och det som de som följer lagen säger (matchbladen,
+`data/poddsidor.json`), väljer de tre som underlaget ger bäst skäl för, den bästa först, och säger varför i två stycken på
+75–90 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han färre. Kontrollerna är som för hans
+andra texter (`granskaSkrallar`).
 
-*Så låter han* (användarens önskan 2026-12-27: språket ska vara "lika bra som hans tal i hans övriga dialoger"). De första
-skälen var referat av analysen ("Stoke har gjort fler mål och släppt in färre än chanserna talar för"). Nu säger uppdraget att
-han pratar som om en match: ett skäl i taget som han pratar klart om, en torr kommentar och vad han själv tror ("Tur är skönt
-att ha, men det går inte att träna på den."). Sedan läser en redaktör utan personan de tre bredvid varandra (`granskning` i
-[config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, luckor i resonemanget, referat och vändningar som
-återkommer, och då skriver han om. En första version slutade varje text med en levnadsregel ("Ett lag som …"), så det är nu
-uttryckligen fel. Provat på sju omgångar i fem varv. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
+*Så låter han* (användarens önskan 2026-12-28: "just nu är de ganska platta", "på bättre svenska", "lite vassare" och
+"mer hasse-backe-aktig"). De första skälen var högst 50 ord ur bara den torra analysen, och han fick inte använda sina egna
+uttryck. Nu letar han efter det udda och det mänskliga (Swanseas publik som buar fast laget leder, Forest som motståndarnas
+tränare kan beskriva i förväg) och berättar på ett sätt i varje text: *Så går matchen* (i presens, som om han redan har sett
+den), *Den udda detaljen* och *Medge och vända* (det sämsta om det egna laget först). Han får tre lottade uttryck, en färdig
+rad och Bielsa-ord till de matcher där ett lag pressar (`uttrycken`, ur frasbanken i [config/hasse.js](config/hasse.js));
+Bielsa-orden kommer i högst en av texterna. Sedan läser en redaktör utan personan de tre bredvid varandra tillsammans med
+underlaget (`granskning` i [config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, oklar syftning, luckor,
+referat och påståenden som underlaget inte stöder ("Queens Park Rangers kontrar", fast de har slutat med det). `rosten`
+kollar att han säger jag i varje text och har med något av sina egna uttryck i minst två. Då skriver han om, men varken
+redaktören eller `rosten` fäller en text. Exemplen i uppdraget är veckans texter från 2026-12-29, godkända av användaren;
+mer än fem ord i följd ur dem räknas som avskrivet. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
 (`samma` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
+
+*Matchbladen kommer efter valet.* Han väljer när kandidaternas analyser är skrivna, men poddjobbet blir klart några timmar
+senare. Då skriver han om de tre texterna en gång, med samma lag (`nyttStoff`, `skrallarnasTexter` i
+[scripts/analyser/skriv.mjs](scripts/analyser/skriv.mjs)), och hans texter till de matcherna följer med. `blad` i filen säger
+vilka matchblad texterna bygger på. `last: true` låser texter som är godkända för hand: då väljs inget om och inget skrivs om.
 
 *Så träffsäkert är det.* På de sju kuponger som har sparade analyser (4978–4985 utom 4983) pekade han ut 21
 skrällar: 7 satt och 4 blev oavgjorda. Enligt oddsen var 5,6 väntat och enligt Svenska folket 4,1. Siffrorna
@@ -11664,7 +11675,8 @@ som saknar folk bakåt eller tror att matchen redan är vunnen.
 skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
 utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
 från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
-plats i sidan, så knapparna står stilla fast skälen är olika långa. Är de färre än tre säger raden över laget hur många de är.
+plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir texten lite mindre så att den får
+plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`). Är de färre än tre säger raden över laget hur många de är.
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
 [public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
 det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
@@ -11683,6 +11695,7 @@ som bygget kopierar till sajten:
 
 ```json
 { "omgang": "2026-12-26-st4985", "version": "…", "tid": 1798210800000, "tips": { "401880073": "…" },
+  "blad": { "401880073": "…" },
   "skrallar": [ { "id": "401880073", "tecken": 0, "favorit": 2, "lag": "Charlton Athletic", "mot": "Southampton",
                   "odds": 4.1, "favoritOdds": 1.87, "chans": 0.236, "folket": 0.2, "varde": 0.036, "skal": "…" } ],
   "model": "…", "skriven": "…" }

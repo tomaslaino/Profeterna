@@ -961,7 +961,7 @@ window.RumHasse = (() => {
       }
     }
     samtalet(v);
-    if (H.vy.classList.contains('kragen')) tillKragen();
+    if (H.vy.classList.contains('kragen') || $('.rh-skal')) tillKragen();
     if (H.kupong) H.kupong.passa();
     pultPapper();
     lopsedel();
@@ -1037,7 +1037,20 @@ window.RumHasse = (() => {
     H.krage = 0;
     if (tx) tx.classList.remove('kragen');
     samtalet();
-    if (!(H.hog || lagt()) || !tx || tx.scrollHeight <= tx.clientHeight + 4) return;
+    const skal = Boolean(tx && tx.classList.contains('rh-skal'));
+    if (skal) {
+      // (datorn, i ett lågt fönster: skrällens text blir lite mindre i stället för att gömma de sista raderna)
+      tx.style.fontSize = '';
+      if (!(H.hog || lagt())) for (let k = 1.09; k >= 0.94 && tx.scrollHeight > tx.clientHeight + 1; k -= 0.03) tx.style.fontSize = `${k.toFixed(2)}em`;
+    }
+    if (!tx || tx.scrollHeight <= tx.clientHeight + (skal && !H.hog ? 1 : 4)) {
+      if (tx) tx.classList.remove('mer');
+      return;
+    }
+    if (!(H.hog || lagt())) {
+      if (skal) tonaKanten(tx);
+      return;
+    }
     tx.classList.add('kragen');
     H.vy.classList.add('kragen');
     // (skrällarna bläddrar man mellan: där står knapparna kvar och bara texten rullar)
@@ -1051,7 +1064,10 @@ window.RumHasse = (() => {
       if (H.krage) samtalet();
     }
     tx.scrollTop = s.scrollTop = 0;
-    // (står det mer under kanten tonas den sista raden ut i stället för att skäras av mitt i)
+    tonaKanten(rull);
+  }
+  // Står det mer under kanten tonas den sista raden ut i stället för att skäras av mitt i.
+  function tonaKanten(rull) {
     const mer = () => rull.classList.toggle('mer', rull.scrollTop + rull.clientHeight < rull.scrollHeight - 4);
     if (!rull.dataset.mer) {
       rull.dataset.mer = '1';
@@ -3688,7 +3704,7 @@ window.RumHasse = (() => {
     const bunt = (del) => sk.map((x, i) => `<div${facit[i] && facit[i].slut && !facit[i].sitter ? ' class="fel"' : ''}>${del(x, i, facit[i])}</div>`).join('');
     s.innerHTML = `<div class="rh-match rh-bunt">${bunt((x, i, f) => esc(vilken(x, i, f)))}</div>` +
       `<div class="rh-dom rh-bunt vantar">${bunt((x) => esc(lagKort(x.lag)))}</div>` +
-      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p>${f ? `<p>${esc(lott(REP().skrallar[f.ord]))}</p>` : ''}<p>${esc(x.skal)}</p>`)}</div>` +
+      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p>${f ? `<p>${esc(lott(REP().skrallar[f.ord]))}</p>` : ''}${String(x.skal).split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join('')}`)}</div>` +
       `<div class="rh-slut">${n > 1 ? '<button type="button" class="rh-knapp huvud rh-nasta"></button>' : ''}<button type="button" class="rh-knapp${n > 1 ? '' : ' huvud'} rh-alla">Alla matcher</button></div>`;
     const dom = s.querySelector('.rh-dom');
     // (ett långt lagnamn krymper, som i listan)
