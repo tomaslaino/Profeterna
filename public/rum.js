@@ -49,6 +49,7 @@
 // ?rum-sak=ur|skar|ram|kort|pokal|kork|vm94|ifk|nacional|chelsea|kupong|radio en närbild,
 // ?rum-fasad affären utifrån (rum-fasad.js; också ?rum-sak=dorr; ?rum-fasad=sedel löpsedelsstället nära;
 // ?rum-fasad-vem=inlines vilka som går förbi),
+// ?rum-gym gymmet bakom porten på fasaden (rum-gym.js; med ?rum-t=40 en fast bild fyrtio sekunder in),
 // ?rum-radio-lage=fm:104.3 hur kassettradion står inställd (utan ljud).
 //
 // Läses efter kupong.js, samtal.js, tippare.js och kronan.js och använder
@@ -4932,6 +4933,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       e.stopPropagation();
       if (vidSedeln(f)) fasadSedel(false);
       else if (f.nara && e.target instanceof Element && e.target.closest('.rf-stall-knapp')) fasadSedel(true);
+      else if (e.target instanceof Element && e.target.closest('.rf-port-knapp')) gymmet(true);
       else fasad(false);
     });
     // (framme: inget eget lager för toningen längre)
@@ -4954,6 +4956,103 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     };
     if (glid) R.fasadT = setTimeout(tackt, 420);
     else tackt();
+    return true;
+  }
+  // Gymmet AK Tretton (rum-gym.js), bakom porten till vänster om affären: ett klick på porten på fasaden och man går in
+  // medan det mörknar; Tillbaka, Esc och bakåt går ut på gatan igen. Gymmet ritas i gängets duk, som så länge flyttas
+  // dit (verkstad i rum-3d.js), och fasaden släpper sina dukar (vila), så att telefonen aldrig har båda i minnet.
+  function gymmet(pa = true, glid = !calm()) {
+    if (!pa) {
+      const G = R.gym;
+      if (!G) return false;
+      R.gym = null;
+      lagerUt('gymmet');
+      const hem = () => {
+        if (G.g) {
+          G.g.ut();
+          G.g.kasta();
+        }
+        if (G.hem) {
+          const { c, foralder, fore, stil } = G.hem;
+          c.style.cssText = stil;
+          foralder.insertBefore(c, fore && fore.parentNode === foralder ? fore : null);
+          R.fig.verkstad().lana(false);
+        }
+        const f = R.fasad;
+        if (f) {
+          f.vila(false);
+          f.el.classList.remove('till-porten');
+          glas(f, true);
+        }
+        G.morker.classList.remove('pa');
+        G.el.style.background = 'none';
+        if (glid) setTimeout(() => G.el.remove(), 420);
+        else G.el.remove();
+      };
+      if (!glid) hem();
+      else {
+        G.morker.classList.add('pa');
+        setTimeout(hem, 390);
+      }
+      return false;
+    }
+    const f = R.fasad;
+    if (R.gym || !f || !f.vila || !R.fig || !R.fig.verkstad) return Boolean(R.gym);
+    const el = document.createElement('div');
+    el.className = 'rum-gym';
+    el.style.background = 'none';
+    el.innerHTML = '<div class="gym-morker"></div>';
+    for (const n of ['pointerdown', 'pointerup', 'pointermove', 'mouseover', 'wheel', 'touchstart', 'touchmove', 'click']) el.addEventListener(n, (e) => e.stopPropagation());
+    R.el.append(el);
+    const G = R.gym = { el, morker: el.firstChild };
+    lager('gymmet', (nu) => gymmet(false, !nu));
+    const p = f.port();
+    f.el.style.setProperty('--port-x', `${Math.round(p.x)}px`);
+    f.el.style.setProperty('--port-y', `${Math.round(p.y)}px`);
+    // (modulerna hämtas medan man går mot porten)
+    const mod = import('./rum-gym.js');
+    mod.catch(() => {});
+    const inne = async () => {
+      if (R.gym !== G) return;
+      glas(f, false);
+      f.vila(true);
+      el.style.background = '';
+      const c = document.getElementById('rum-3d');
+      G.hem = { c, foralder: c.parentNode, fore: c.nextSibling, stil: c.style.cssText };
+      c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;transform:none;filter:none;opacity:1;visibility:visible;z-index:0';
+      el.prepend(c);
+      const v = R.fig.verkstad();
+      v.lana(true);
+      const m = await mod;
+      if (R.gym !== G) return;
+      const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
+      const g = await m.gym({ v, el, duk: c, calm: calm(), frys: still() ? R.frozen : null, takt: () => (KVAL[R.kval] || KVAL[0]).takt,
+        ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
+        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+      if (R.gym !== G) {
+        // (man hann gå ut medan det byggdes)
+        g.ut();
+        g.kasta();
+        return;
+      }
+      G.g = g;
+      g.start();
+      G.morker.classList.remove('pa');
+      if (still()) document.body.dataset.gymKlar = '1';
+    };
+    const prova = () => inne().catch((err) => {
+      console.warn('Gymmet: kunde inte ritas', err);
+      if (R.gym === G) gymmet(false);
+    });
+    if (!glid) {
+      G.morker.classList.add('pa');
+      prova();
+    } else {
+      f.el.classList.add('till-porten');
+      void G.morker.offsetWidth;
+      G.morker.classList.add('pa');
+      setTimeout(prova, 430);
+    }
     return true;
   }
   // Löpsedelsstället på trottoaren: kameran går fram till det (nara i rum-fasad.js), som till affischerna inne, och
@@ -8411,6 +8510,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const fore = R.sak;
       // ute på trottoaren (fasad): Esc går in igen (eller från löpsedelsstället tillbaka ut), och inget annat i
       // rummet går att nå därifrån
+      if (R.gym) {
+        if (k === 'escape') gymmet(false);
+        return;
+      }
       if (R.fasad) {
         if (k === 'escape') {
           if (vidSedeln(R.fasad)) fasadSedel(false);
@@ -8654,6 +8757,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         if (q.has('rum-sak')) sak(q.get('rum-sak'), null);
         if (q.has('rum-fasad') || q.get('rum-sak') === 'dorr') fasad(true, false);
         if (q.get('rum-fasad') === 'sedel') fasadSedel(true, false);
+        if (q.has('rum-gym') && fasad(true, false)) gymmet(true, false);
         if (q.has('rum-register') && R.reg) {
           R.reg.wait().then(() => {
             register(true);
@@ -8668,6 +8772,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // (inte then(frame): frame tar emot dt, och kameran blev NaN så att gänget inte syntes)
       ready.then(() => frame());
     } else loop();
+    if (!still() && q.has('rum-gym')) ready.then(() => { if (R.on && fasad(true, false)) gymmet(true, false); });
     if (!still() && (q.has('rum-fasad') || q.get('rum-sak') === 'dorr')) ready.then(() => { if (R.on && fasad(true, false) && q.get('rum-fasad') === 'sedel') setTimeout(() => fasadSedel(true), 1200); });
     clearInterval(R.poll);
     // omgången och liveställningen kan ändras medan rummet står öppet
@@ -8684,6 +8789,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (R.video) R.video.stop();
     zoomVideo(false);
     sak(null, null);
+    gymmet(false, false);
     fasad(false, false);
     if (window.RumBak) RumBak.rensa();
     R.on = false;

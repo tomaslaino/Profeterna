@@ -73,3 +73,12 @@
 .rum-fasad.nara .rf-fram { opacity: 0; }
 .rum-fasad.nara .rf-stall { transition: none; }
 .rum-fasad.nara .rf-stall-ljus { opacity: 0.35; }
+
+/* Porten till gymmet AK Tretton till vänster om affären (portHtml i rum-fasad.js): skylten lyser upp när man pekar
+   på den. Medan man är i gymmet syns inte fasaden, och ritas inte. */
+.rf-port-knapp { position: absolute; pointer-events: auto; cursor: pointer; outline: none; }
+.rf-port-knapp::before { content: ""; position: absolute; left: -35%; right: -35%; top: -14%; height: 44%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 240, 184, 0.5), rgba(255, 240, 184, 0)); opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.rf-port-knapp:focus-visible::before { opacity: 1; }
+@media (hover: hover) { .rum-fasad:not(.nara) .rf-port-knapp:hover::before { opacity: 1; } }
+.rum-fasad.nara .rf-port-knapp { pointer-events: none; }
+.rum-fasad.rf-vilar { visibility: hidden; }

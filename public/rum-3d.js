@@ -10329,5 +10329,38 @@ export async function figurer(canvas, opt = {}) {
   // syns de som de är ritade och glider sedan över
   await Promise.race([kanKlar(opt.nu ? opt.nu() : 0), new Promise((ok) => setTimeout(ok, 2500))]).catch(() => {});
   ANS.ute = true;
-  return { draw, utifran, lana, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
+  // Samma duk och samma byggare i ett annat rum (gymmet, rum-gym.js): i stället för en WebGL till, som telefonen
+  // inte har minne för, ritar gymmet i gängets duk medan rummet inte syns, med figurer ur samma byggare.
+  //   lana(true)   duken är gymmets: storleken, ljusheten och skuggorna är dess så länge
+  //   lana(false)  tillbaka som det var; storleken kommer med nästa bild (inneStorlek eller utifran)
+  function verkstad() {
+    return {
+      THREE, RoundedBoxGeometry, mergeGeometries, r, canvas, LATT, PR, FIGS, PLATSER, CHARS, OVERALLER, tex, knit, denim,
+      mat, rod, place, hand, ik, canvasTex, sitt, klar,
+      miljo: () => scene.environment,
+      enkel: () => Q.enkel,
+      takt: () => prNu / PR,
+      bygg(F, D) {
+        const o = build(F, D);
+        root.remove(o.fig);
+        return o;
+      },
+      // (bilderna som gänget också använder: de ska inte kastas när gymmet stänger)
+      delade() {
+        const ut = new Set(Object.values(tex));
+        scene.traverse((x) => { for (const m of [x.material].flat()) if (m) for (const v of Object.values(m)) if (v && v.isTexture) ut.add(v); });
+        return ut;
+      },
+      lana(pa) {
+        UTE.lanad = Boolean(pa);
+        if (pa) return;
+        UTE.krympt = true;
+        r.toneMappingExposure = 1.05;
+        r.setRenderTarget(null);
+        r.shadowMap.autoUpdate = Q.skugga <= 1;
+        r.shadowMap.needsUpdate = true;
+      },
+    };
+  }
+  return { draw, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
 }
