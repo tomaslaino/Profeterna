@@ -3800,8 +3800,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // (3: 2026-11-15 gjorde gatans oskärpa bildrutan så dyr i datorn att rummet kunde gå ner ett steg i onödan,
   // och steget sparades i tre dagar; med en ny nyckel börjar alla om. 4: likadant 2026-11-18–19 med dem som går och
-  // kör förbi framför affären, som ritades om från grunden i varje bildruta, ritaFramMjuk i rum-ute.js)
-  const KVAL_NYCKEL = 'rum-kval4';
+  // kör förbi framför affären, som ritades om från grunden i varje bildruta, ritaFramMjuk i rum-ute.js. 5: hacket
+  // medan delarna startade räknades med till 2026-12-28, R.framme)
+  const KVAL_NYCKEL = 'rum-kval5';
   // Där rummet börjar, efter vad enheten säger om sig själv: kommer rummet upp på
   // ett för högt steg byggs gänget om för varje steg ner, och det är det som hackar
   // mest. (Safari säger ingenting, där får kanna känna efter.)
@@ -3817,10 +3818,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     else if (/Mali-G[67]\d|Adreno \(TM\) 6[3-9]\d|Intel.*UHD/i.test(namn)) k = Math.max(k, 1);
     return k;
   }
-  // grafikkortets namn (tomt om det inte går att få veta)
+  // Grafikkortets namn (tomt om det inte går att få veta). Att fråga kräver ett eget grafikfönster, och
+  // sidan står stilla tills det har öppnats, innan något av rummet finns. Därför sparas namnet till nästa
+  // besök, per version av webbläsaren, och gänget säger efteråt om det fortfarande stämmer (gpuKoll).
+  const GPU_NYCKEL = 'rum-gpu';
   function gpuNamn() {
     if (R.gpuNamn != null) return R.gpuNamn;
     R.gpuNamn = '';
+    try {
+      const s = JSON.parse(localStorage.getItem(GPU_NYCKEL) || 'null');
+      if (s && s.ua === navigator.userAgent && s.namn) return (R.gpuNamn = String(s.namn));
+    } catch (err) { /* då frågas det */ }
     try {
       const g = document.createElement('canvas').getContext('webgl');
       const d = g && g.getExtension('WEBGL_debug_renderer_info');
@@ -3828,7 +3836,19 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const av = g && g.getExtension('WEBGL_lose_context');
       if (av) av.loseContext();
     } catch (err) { /* utan WebGL gör det inget */ }
+    gpuSpara(R.gpuNamn);
     return R.gpuNamn;
+  }
+  function gpuSpara(namn) {
+    try { if (namn) localStorage.setItem(GPU_NYCKEL, JSON.stringify({ ua: navigator.userAgent, namn })); } catch (err) { /* då frågas det nästa gång också */ }
+  }
+  // Namnet gänget ritas med. Är det ett annat än det sparade (en annan skärm, eller mjukvarugrafik när
+  // grafikkortet har kraschat) sparas det nya, och rummet går ner till det stegets nivå om det behövs.
+  function gpuKoll(namn) {
+    if (!namn || namn === R.gpuNamn) return;
+    R.gpuNamn = namn;
+    gpuSpara(namn);
+    if (!R.kvalLas) R.kval = Math.max(R.kval, startSteg());
   }
   // Kantutjämning i gänget och sakerna. Den kan inte stängas av sedan, och den kostar efter dukens yta,
   // så förut var den bara på på steg 0 (och steg 1 i telefonen). Men det är på de lägre stegen den
@@ -3925,7 +3945,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function kanna(ms, dt) {
     if (R.kvalLas || R.kval >= KVAL.length - 1) return;
     const K = R.kanna || (R.kanna = { fran: ms + 5000, n: 0, sum: 0, hack: 0, daliga: 0 });
-    if (document.hidden || dt > 2000 || nara() || !R.fig || (LATT && (R.turGar || TUR.length))) {
+    if (document.hidden || dt > 2000 || nara() || !R.fig || !R.framme || (LATT && (R.turGar || TUR.length))) {
       K.fran = Math.max(K.fran, ms + 1500);
       K.n = K.sum = K.hack = 0;
       return;
@@ -4136,7 +4156,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     R.loading = true;
     // askkoppen, snusdosan, fläkten och löpsedlarna (rum-saker.js, rum-affischer.js)
     const andra = [];
-    andra.push(tur(() => import('./rum-saker.js').then((m) => m.saker(R.el, { calm: calm(), short, namn: tavelnamn, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel) })).then((x) => { R.saker = x; if (x.numret) x.numret(hgNumret); R.sakDuk = R.el.querySelector('canvas.rum-saker'); sikt(R.sakDuk); kval(R.kval); frame(); }), 2)
+    andra.push(tur(() => import('./rum-saker.js').then((m) => m.saker(R.el, { calm: calm(), short, namn: tavelnamn, kant: kantutjamning(), pr: KVAL[R.kval].pr, enkel: Boolean(KVAL[R.kval].enkel) })).then((x) => { R.saker = x; if (x.numret) x.numret(hgNumret); R.sakDuk = R.el.querySelector('canvas.rum-saker'); sikt(R.sakDuk); kval(R.kval); frame(); }), 2)
       .catch((err) => console.warn('Rummet: sakerna kunde inte ritas', err)));
     // lysröret, neonen, skyltarna, skivan, uret, ramarna och paketen (rum-inredning.js)
     andra.push(tur(() => import('./rum-inredning.js').then((m) => m.inredning(R.el, { calm: calm(), still, vagg: VAGG, ljus: () => ljusKlockan() })).then((x) => { R.inr = x; ljusKlockan(); tangenter(); x.namn(R.ramNamn); x.stopp(R.stopp); if (window.RumFolk && RumFolk.nattGrad) x.natt(RumFolk.nattGrad()); if (R.sak) sak(R.sak, null); frame(); }), 1)
@@ -4146,10 +4166,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         const mod = await import('./rum-3d.js');
         // (ansiktena efter hur det går och gick för kupongen redan från början: spel, senast)
         const vader = R.vader;
-        R.fig = await mod.figurer(document.getElementById('rum-3d'), { calm: calm(), vader, detalj: KVAL[R.kval].detalj, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel), spel: R.spel, senast: window.RumFolk ? RumFolk.senast() : null, rita: () => frame(), nu: now });
+        R.fig = await mod.figurer(document.getElementById('rum-3d'), { calm: calm(), vader, detalj: KVAL[R.kval].detalj, pr: KVAL[R.kval].pr, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel), spel: R.spel, senast: window.RumFolk ? RumFolk.senast() : null, rita: () => frame(), nu: now });
         // (kom det nya vädret medan gänget byggdes: paintUte såg inget gäng att klä om)
         if (R.vader !== vader && R.fig.ute) R.fig.ute(R.vader);
         lappa();
+        gpuKoll(R.fig.gpu());
         kval(R.kval);
         if (R.vem) R.fig.inne(R.vem, now());
         if (R.lage) R.fig.lage(gangLage(), now());
@@ -8955,6 +8976,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const vantaVader = still() ? 9000 : window.Vader && Vader.alder && Vader.alder() < 3 * 36e5 ? 250 : 1500;
     const ready = Promise.all([data, Promise.race([ute(), new Promise((r) => setTimeout(r, vantaVader))]).then(three), R.bakat]);
     tand(ready);
+    // Farten bedöms (kanna) först när också datorn på disken har startat, eller efter tjugo sekunder. I datorn
+    // räknades förut hacket medan delarna startade, och en dator som hade mycket annat att göra gick ner till
+    // det enklaste i onödan, för tre dagar.
+    Promise.race([ready.catch(() => {}).then(turTom), new Promise((r) => setTimeout(r, 20000))]).then(() => { R.framme = true; });
     if (still()) {
       // en fast bild: allt på samma tid, och klar när datan och gänget är
       // ritade (och i telefonen resten av 3D-delarna, tur)

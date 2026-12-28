@@ -112,10 +112,11 @@ export async function inredning(el, opt = {}) {
   const LATT = matchMedia('(max-width: 700px), (max-height: 500px)').matches;
   const SKUGGA = LATT ? 1024 : 2048;
   const DPR = LATT ? 1.5 : Math.min(2.5, Math.max(2, (window.devicePixelRatio || 1) * 1.25));
-  const gl = new THREE.WebGLRenderer({ alpha: true, antialias: !LATT, preserveDrawingBuffer: true });
-  gl.setPixelRatio(DPR);
-  gl.toneMapping = THREE.ACESFilmicToneMapping;
   const gpu = await import('./rum-gpu.js');
+  // (ritytan har från början innertakets storlek: det ritas först, SAKER)
+  const gl = new THREE.WebGLRenderer({ canvas: gpu.matt(document.createElement('canvas'), BITAR.innertak.box.w, BITAR.innertak.box.h, DPR), alpha: true, antialias: !LATT, preserveDrawingBuffer: true });
+  gl.setDrawingBufferSize(BITAR.innertak.box.w, BITAR.innertak.box.h, DPR);
+  gl.toneMapping = THREE.ACESFilmicToneMapping;
   gpu.felkoll(gl);
   gl.shadowMap.enabled = !gpu.utanSkuggor(gl);
   gl.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -164,6 +165,9 @@ export async function inredning(el, opt = {}) {
     g.drawImage(sist, 0, 0);
   }
 
+  // Medan rummet startar ritas det som ryms i ritytan i dess nedre vänstra hörn, utan att ritytan byter
+  // storlek: varje byte väntar in grafikprocessen (rum-gpu.js), och det var två för varje sak.
+  let delad = true;
   // En sak: en scen med kamera och ljus, och duken den kopieras till.
   function bit(namn, cam, parent) {
     const def = BITAR[namn] || PYNT_BITAR[namn];
@@ -192,15 +196,18 @@ export async function inredning(el, opt = {}) {
       scene, cam, mesh, occ, canvas,
       paint() {
         // samma storlek som förra gången: duken behöver inte göras om
-        if (gl.getPixelRatio() !== pr) gl.setPixelRatio(pr);
-        const gw = Math.round(box.w * pr);
-        const gh = Math.round(box.h * pr);
-        if (gl.domElement.width !== gw || gl.domElement.height !== gh) gl.setSize(box.w, box.h, false);
+        const yta = gl.domElement;
+        const gw = Math.floor(box.w * pr);
+        const gh = Math.floor(box.h * pr);
+        const horn = delad && !M && gl.getPixelRatio() === pr && gw <= yta.width && gh <= yta.height;
+        if (horn) gl.setViewport(0, 0, box.w, box.h);
+        else if (gl.getPixelRatio() !== pr || yta.width !== gw || yta.height !== gh) gl.setDrawingBufferSize(box.w, box.h, pr);
+        else gl.setViewport(0, 0, box.w, box.h);
         gl.render(scene, cam);
         const g = canvas.getContext('2d');
         g.clearRect(0, 0, canvas.width, canvas.height);
         if (M) medSken(g, gl.domElement, M * pr, pr);
-        else g.drawImage(gl.domElement, 0, 0, canvas.width, canvas.height);
+        else g.drawImage(yta, 0, yta.height - gh, gw, gh, 0, 0, canvas.width, canvas.height);
         // i telefonen behövs skuggkartan bara medan saken ritas – den ritas
         // sällan om, utom uret varje sekund – och three gör en ny nästa gång
         if (LATT && namn !== 'ur') {
@@ -1984,18 +1991,28 @@ export async function inredning(el, opt = {}) {
   }
   // En sak i taget, med grafikprogrammen byggda i bakgrunden och en paus emellan:
   // allt på en gång höll huvudtråden medan grafikkortet arbetade, och rummet svarade
-  // inte på fingret så länge.
+  // inte på fingret så länge. Alla sakers program beställs först, så att grafikkortet
+  // bygger dem samtidigt medan sakerna ritas: förut beställdes en saks program först
+  // när den förra var ritad, och lysröret (tand i rum.js) väntade på tio byggen i rad.
   const paus = () => new Promise((r) => setTimeout(r));
-  for (const k of ['ram', 'ur', 'tak', 'flakt', 'innertak', 'neon', 'hogra', 'skiva', 'disk', 'radiolapp']) {
-    if (!B[k]) continue;
-    try {
-      await gl.compileAsync(B[k].scene, B[k].cam);
-    } catch (err) { /* då byggs de när saken ritas */ }
+  // (de som inte ryms i de andras rityta först, sedan disken, som resten ryms i: delad)
+  const SAKER = ['innertak', 'hogra', 'neon', 'disk', 'tak', 'flakt', 'skiva', 'ram', 'ur', 'radiolapp'].filter((k) => B[k]);
+  const program = {};
+  for (const k of SAKER) {
+    // (går det inte byggs de när saken ritas)
+    try { program[k] = gl.compileAsync(B[k].scene, B[k].cam).catch(() => {}); } catch (err) { program[k] = null; }
+    await paus();
+  }
+  for (const k of SAKER) {
+    await program[k];
+    gpu.fraga(gl);
     if (k === 'ram') setNamn('');
     else if (k === 'ur') tick();
     else B[k].paint();
     await paus();
   }
+  // (pyntet, namnet på ramen och natten ritas strax efter; sedan har varje sak sin egen storlek igen)
+  setTimeout(() => { delad = false; }, 1500);
   // skivans material, för natten: gatan lyser in bakom den, och framsidan ligger i skugga
   const skivMat = new Set();
   B.skiva.scene.traverse((x) => {
