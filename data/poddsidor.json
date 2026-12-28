@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T18:09:05.715Z",
+ "uppdaterad": "2026-12-28T18:28:30.971Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2133,10 +2133,10 @@
     "Nottingham Forest"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-28T16:10:38.409Z",
-   "rubrik": "Forest fruktar Dan Burn vid hörnorna",
+   "skriven": "2026-12-28T18:28:30.971Z",
+   "rubrik": "Pochettino visste hur Forest skulle spela. Det vet fler",
    "ingress": null,
-   "summering": "Newcastle släpper fram motståndarna och trivs sämre hemma än borta. Forest väntar sig samma oförändrade upplägg från Glasner och fruktar varje hörna.",
+   "summering": "Newcastle brottas med hemmaspelet och ett lagförsvar som backar undan. Forest släpper in på fasta situationer och spelar så förutsägbart att motståndarna kan beskriva dem i förväg.",
    "delar": [
     {
      "lag": "Newcastle United",
@@ -2269,25 +2269,32 @@
       }
      ],
      "text": [
-      "På Vital Talk of the Tyne begriper man inte varför ingen går i närkamp. Försvararna backar hem och släpper fram motståndarna ända till straffområdet, och mot City kom första målet rakt genom mitten utan en försvarare i närheten.",
-      "NUFC The Mag pekar på det andra som måste lösas: laget har varit klart bättre borta än hemma, och onsdagens match spelas på St James' Park.",
-      "På NOT606 har till och med Jaissles hårdaste kritiker börjat se en skillnad, och där vill man helst se samma elva igen."
+      "Hemma är Newcastle ett sämre lag än borta, och på NUFC The Mag ser man hemmaformen som det som måste lösas.",
+      "På Vital Talk of the Tyne stör man sig på lagförsvaret. Försvararna backar hem i stället för att gå i närkamp, och mot City kom första målet rakt genom mitten utan en försvarare i närheten.",
+      "På NOT606 tror man att Lewis Hall redan har bestämt sig för att lämna. Klubben låtsas vilja behålla honom, menar man, men säljer för en bra summa."
      ],
      "citat": {
-      "sagt": "Vi kunde lika gärna ha fått stryk med 3 eller 4–1, så dåligt försvarar vi som lag.",
-      "vem": "Rza",
-      "podd": "Vital Talk of the Tyne",
+      "sagt": "Jag hatade Jaissles insatser de första månaderna, men nu ser jag en skillnad, trots de tveksamma värvningarna.",
+      "vem": "Charlie Dogscock",
+      "podd": "NOT606",
       "typ": "forum",
       "datum": "2026-12-26"
      },
      "namn": [
-      "Jaissle"
+      "Lewis Hall"
      ],
-     "paSpel": "Chansen att äntligen få ordning på den svaga hemmaformen."
+     "paSpel": "Ett kvitto på hemmaformen, och på om elvan från City håller."
     },
     {
      "lag": "Nottingham Forest",
      "kallor": [
+      {
+       "podd": "Forest Focus",
+       "avsnitt": "What is this Forest team? | Newcastle preview | Seys and Davis links",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/forest-focus/id1718916536?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Forest Forum",
        "avsnitt": "Official Premier League Matchday Thread #17 - Manchester United vs Nottingham Forest, 27/12/26, KO 16:30 GMT · January Transfer Window 2027 · Douglas Alan „Dougie“ Freedman",
@@ -2308,6 +2315,28 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Forest har inte vunnit någon av fem matcher mot lagen i botten. Mark Southerns förklaring är att laget är förutsägbart: Pochettino beskrev före matchen exakt hur Forest skulle spela och ställde upp sitt lag mot det.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Forest har släppt in åtta mål på fasta situationer och inte gjort något. Mark Southerns är arg för att Pochettino på fyra veckor fick fram hörnvarianter som gav två mål, medan Forest inte har några egna varianter efter en hel säsong med Glasner.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "När laget låg under med 2–0 och Cunha gick skadad fick Glasner ett läge att gå över till fyrbackslinje och sätta in en offensiv spelare. I stället bytte han in Milenkovic och behöll systemet, vilket supportrarna ser som ett typiskt mönster.",
          "s": "o",
          "podd": [
@@ -2319,26 +2348,26 @@
          "typ": "forum"
         },
         {
-         "t": "Glasners system i Palace fungerade tack vare att Wharton bröt spelet och fördelade ut till kanterna. I Forest ska Sangaré ha den rollen, men han anses för långsam för den. När han väl har en bra dag ser hela laget mycket bättre ut.",
+         "t": "Supportrarna lägger inte skulden för målen på Matz Sels. Men de tror att laget packar åtta, nio spelare djupt i straffområdet för att Sels inte kommer ut på inlägg, och att han på så vis ändå blir en svag punkt vid fasta situationer.",
          "s": "o",
          "podd": [
-          "Vital Forest"
+          "Forest Focus"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Att laget är förutsägbart är inget olycksfall utan en följd av Glasners filosofi. En skicklig tränarstab med rätt spelare kan ofta lätt hitta ett sätt att slå honom, och därför kommer det riktigt dåliga matcher då och då.",
+         "t": "Hela Forests kreativitet går genom Morgan Gibbs-White, och motståndarna vet det. Enligt värdarna behövs en andra tia som motståndarna måste ta hänsyn till, och tränarstaben gör för lite under matcherna för att få fram bollen till honom.",
          "s": "o",
          "podd": [
-          "Vital Forest"
+          "Forest Focus"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2346,37 +2375,26 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "De stora svängningarna i form förklaras med mentaliteten. Efter en bra match och beröm tror spelarna att de har knäckt koden och slår av på takten, och det beskrivs som ett gammalt problem i Forest.",
+         "t": "Fothers, som kallas Gibbs-Whites största fan, tror att det kan vara dags för honom att lämna klubben eftersom han är bättre än spelarna omkring honom. Samtidigt vill delar av chatten bänka honom.",
          "s": "o",
          "podd": [
-          "Vital Forest"
+          "Forest Focus"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En röst går emot dem som talar om lathet och splittring i omklädningsrummet. Spelarna anses vara bra karaktärer och svarade väl när Glasner kritiserade dem före City-matchen. Förlusten på Old Trafford ses som ett fel i upplägget, inte i insatsen.",
+         "t": "Supportrarna är splittrade om Glasner. Fothers vill ha tålamod och skulle gärna ta en femtondeplats, eftersom förra säsongens fyra tränarbyten tog glädjen ur till och med Europaspelet.",
          "s": "o",
          "podd": [
-          "Vital Forest"
+          "Forest Focus"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Segrarna har ofta kommit mot lag som varit i botten vid rätt tidpunkt, som Everton förra veckan. Laget anses inte ha spelarna för att mäta sig med motståndare som har en bra dag.",
-         "s": "o",
-         "podd": [
-          "Vital Forest"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2393,43 +2411,30 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Glasner sa att han tar \"fullt ansvar\" för förlusten, men supportrarna räknar ändå med att han ställer upp laget på samma sätt borta mot Newcastle bara några dagar senare.",
-         "s": "o",
-         "podd": [
-          "Forest Forum"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På Forest Forum fruktar man en repris: båda Uniteds mål kom på hörnor efter samma upplägg, och nu kan Ndoye få ta Dan Burn. Få tror att Glasner ändrar något, trots att han sa att han tar ”fullt ansvar”.",
-      "På Vital Forest ser man ett mönster. När laget låg under och Cunha gick skadad bytte Glasner position mot position, satte in Milenkovic och behöll systemet.",
-      "Där menar man att förutsägbarheten är inbyggd i hans filosofi, och att Sangaré är för trög för den roll som Wharton hade i Palace."
+      "Pochettino beskrev före matchen på Old Trafford exakt hur Forest skulle spela, och i podden Forest Focus ser Mark Southerns det som kärnan i problemet: laget är förutsägbart.",
+      "Ilskan riktas mot de fasta situationerna, där laget har släppt in åtta mål utan att göra något. Båda Uniteds mål kom på hörnor efter samma upplägg.",
+      "På Forest Forum fruktar man att Ndoye nu får markera Dan Burn. Man slår också vad om att Glasner ställer upp laget exakt likadant igen."
      ],
      "citat": {
-      "sagt": "När Glasner skyllde på sig själv i går handlade det inte om att han tog ansvar. Det var riktat mot spelarna.",
-      "vem": "finbar70",
-      "podd": "Vital Forest",
+      "sagt": "Tiden då våra supportrar stöttade laget villkorslöst är sedan länge förbi.",
+      "vem": "redodare",
+      "podd": "Forest Forum",
       "typ": "forum",
       "datum": "2026-12-28"
      },
      "namn": [
+      "Pochettino",
+      "Mark Southerns",
       "Ndoye",
       "Dan Burn",
-      "Glasner",
-      "Cunha",
-      "Milenkovic",
-      "Sangaré",
-      "Wharton"
+      "Glasner"
      ],
-     "paSpel": "Mest ett prov på om Glasner över huvud taget kan tänka om."
+     "paSpel": "Glasners kredit hos supportrar som redan lämnar bortasektionen i förtid."
     }
    ]
   },
