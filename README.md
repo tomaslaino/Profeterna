@@ -11964,6 +11964,11 @@ byter inte vem man är. Läget gäller på enheten för den omgången. Den som s
 upp den igen när hen är tillbaka. Modellens siffra står på
 videons blå ruta på håll.
 
+**De fyra senaste på korktavlan** (2026-12-28, användarens önskemål). Tavlan visar säsongens fyra senaste färdigspelade
+omgångar (`korkTavla` i rum.js, ur `data/tippare.json`). Förut visade den bara omgångar där gänget hade sparat en
+gemensam kupong, och hoppade därför från den 26 december till den 14 november. I den röda ringen står gängets rätt
+(*9 rätt*), och i en omgång utan gemensam kupong den som vann omgången (*Dogge 11*, `korkFacit`), med hens bockar.
+
 **Protokollen på korktavlan** (2026-11-09, användarens önskemål). De färdigspelade kupongerna på korktavlan har var
 sitt protokoll: nära tavlan lyfter en kupong när man pekar på den (och lägger sig överst om den ligger under en annan),
 och ett klick tar den från nålen – nålen sitter kvar – och lägger fram omgångens protokoll som bladet från pulten.

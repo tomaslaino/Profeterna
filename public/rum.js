@@ -2771,15 +2771,35 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       return `<span class="rest" style="left:22%; top:18%">${pin('#d42a1e')}</span><span class="rest r2" style="left:58%; top:52%">${pin('#e6c43a')}</span>` +
         `<span class="lapp" style="left:12%; top:46%; transform: rotate(-4deg)">${pin('#3d7bd9')}<span class="kv">Dartkväll<br>tor 19.00</span></span>`;
     }
-    return list.slice(0, 4).map((c, i) => {
+    return list.slice(0, 4).map((x, i) => {
       // två och två, utan att en kupong skymmer en annans namn eller rätt
       const pos = [[3, 4, -3], [51, 7, 2.5], [4, 51, 2], [51, 53, -2.5]][i];
-      const ticks = (c.rows || []).slice(0, 13).map((r) => `<i class="${r.hit ? 'ok' : 'no'}"></i>`).join('');
+      const { namn, rader, ratt } = korkFacit(x);
+      const ticks = rader.slice(0, 13).map((hit) => `<i class="${hit ? 'ok' : 'no'}"></i>`).join('');
       // (en kupong vars omgång finns tar fram omgångens protokoll i närbilden: korkProtokoll)
-      const kup = korkOmgang(c) ? ` data-kup="${esc(c.id)}"` : '';
-      return `<span class="kup${i === 1 ? ' kaffe' : ''}"${kup} style="left:${pos[0]}%; top:${pos[1]}%; --rot:${pos[2]}deg">${pin(['#d42a1e', '#3d7bd9', '#e6c43a', '#3db37c'][i])}` +
-        `<span class="kt">${esc(c.name || 'Kupong')}</span><span class="tk">${ticks}</span><span class="rr">${c.ok} rätt</span></span>`;
+      const omg = x.r ? ` data-omg="${esc(x.r.id)}"` : '';
+      return `<span class="kup${i === 1 ? ' kaffe' : ''}"${omg} style="left:${pos[0]}%; top:${pos[1]}%; --rot:${pos[2]}deg">${pin(['#d42a1e', '#3d7bd9', '#e6c43a', '#3db37c'][i])}` +
+        `<span class="kt">${esc(namn)}</span><span class="tk">${ticks}</span><span class="rr">${esc(ratt)}</span></span>`;
     }).join('');
+  }
+  // Det som hänger på korktavlan: säsongens färdigspelade omgångar (korkLista), också de som gänget inte sparade
+  // någon gemensam kupong för, och kupongerna utan omgång, den senaste först. → [{ r: omgången eller null, c: kupongen eller null }]
+  function korkTavla() {
+    const lista = korkLista();
+    const med = new Set(lista.map((x) => x.c));
+    for (const c of R.old || []) if (c.n && !med.has(c) && !(window.Historik && Historik.hidden(c))) lista.push({ r: null, c });
+    const dag = ({ r, c }) => String((r && r.from) || c.date || '');
+    return lista.sort((a, b) => dag(b).localeCompare(dag(a)));
+  }
+  // Rättningen på kupongen: gängets gemensamma, och i en omgång utan en sådan den som vann omgången, med namnet
+  // före siffran. → { namn, rader: [satt den?], ratt: '9 rätt' eller 'Dogge 11' }
+  function korkFacit({ r, c }) {
+    const namn = (c && c.name) || (r && r.name) || 'Kupong';
+    if (c) return { namn, rader: (c.rows || []).map((x) => Boolean(x.hit)), ratt: `${c.ok} rätt` };
+    const med = (r.people || []).filter((p) => !p.none);
+    const b = med.find((p) => p.award === 'best') || med[0];
+    if (!b) return { namn, rader: [], ratt: '' };
+    return { namn, rader: r.matches.map((m) => Boolean(m.res && !m.off && String((m.tips && m.tips[b.id]) || '').includes(m.res))), ratt: `${tavelnamn(b)} ${b.ok}` };
   }
   // Omgången som en kupong på korktavlan gjordes ur (data/tippare.json): den med flest av kupongens matcher,
   // minst hälften av dem (som roundOf i src/history.js). Dolda resultat ger ingen. → omgången, eller null.
@@ -2798,7 +2818,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     return typeof tpRoundHidden === 'function' && tpRoundHidden(bast) ? null : bast;
   }
   // Protokollen som går att bläddra mellan från korktavlan: säsongens omgångar (data/tippare.json), den senaste
-  // först, var och en med gängets kupong om den finns – också de äldre som inte längre ryms på tavlan. Dolda
+  // först, var och en med gängets kupong om den finns – också de äldre än de fyra på tavlan. Dolda
   // resultat ger ingen. → [{ r: omgången, c: kupongen eller null }]
   function korkLista() {
     const par = new Map();
@@ -2811,27 +2831,24 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       .map((r) => ({ r, c: par.get(r) || null }));
   }
   // Protokollet för en omgång i listan: samma som på pulten om det är den omgången, annars räknat ur den frysta
-  // omgången (RumBlock.fryst). → sammanställningen, eller null.
+  // omgången (RumBlock.fryst). Numret räknar gängets kuponger, så en omgång utan har inget. → sammanställningen, eller null.
   function korkSumma({ r, c }) {
     if (R.summa && R.summa.id === r.id) return R.summa;
     const ids = (c ? (c.rows || []).map((x) => x.id) : r.matches.map((m) => m.id)).filter(Boolean);
     return RumBlock.fryst({
-      round: r, kupong: c, namn: (c && c.name) || r.name, nr: typeof couponNumber === 'function' ? couponNumber(ids) : null,
+      round: r, kupong: c, namn: (c && c.name) || r.name, nr: c && typeof couponNumber === 'function' ? couponNumber(ids) : null,
       info: (KP.data && KP.data.samtal && KP.data.samtal.gang) || [], kort: short,
       analyser: analyserData ? analyserData.per : null,
     });
   }
   // Kupongen som hänger på korktavlan för en omgång i listan, eller null.
-  const korkLapp = (x) => (x && x.c ? R.el.querySelector(`.rum-hv > .rum-kork .kup[data-kup="${CSS.escape(x.c.id)}"]`) : null);
+  const korkLapp = (x) => (x && x.r ? R.el.querySelector(`.rum-hv > .rum-kork .kup[data-omg="${CSS.escape(x.r.id)}"]`) : null);
   // Protokollet för kupongen på korktavlan, och ←/→ till omgången före och efter (bladdra). Hasses spalt
   // kommer ur analyserna, som hämtas först. → om det togs fram.
   function korkProtokoll(lapp) {
-    const c = (R.old || []).find((x) => x.id === lapp.dataset.kup);
-    const r = c && window.RumBlock && RumBlock.fryst ? korkOmgang(c) : null;
-    const lista = r ? korkLista() : [];
-    const i = lista.findIndex((x) => x.r === r);
+    const lista = window.RumBlock && RumBlock.fryst ? korkLista() : [];
+    const i = lista.findIndex((x) => x.r.id === lapp.dataset.omg);
     if (i < 0) return false;
-    lista[i] = { r, c };
     const fram = () => {
       if (R.sak !== 'kork' || R.protokoll || !lapp.isConnected) return;
       const sum = korkSumma(lista[i]);
@@ -2917,7 +2934,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const seen = ((TP.season && TP.season.rounds) || []).filter((r) => typeof tpRoundHidden !== 'function' || !tpRoundHidden(r));
     // dagen efter: hur det gick i den senaste kupongen (rum-folk.js)
     if (window.RumFolk) RumFolk.fyll(R.old, seen);
-    set('rum-kork', corkHtml((R.old || []).filter((c) => c.n && !(window.Historik && Historik.hidden(c)))));
+    set('rum-kork', corkHtml(korkTavla()));
     const vinnare = seen.slice().sort((a, b) => String(a.from).localeCompare(String(b.from)))
       .flatMap((r) => (r.people || []).filter((p) => p.award === 'best').map((p) => p.id));
     const cups = vinnare.map((id) => GANG[id] || '#d8b06a');
@@ -8364,7 +8381,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (R.sak) {
         if (e.target.closest('.rum-hdr, .rum-ft, [data-radio]')) return;
         e.preventDefault();
-        const lapp = R.sak === 'kork' && e.target.closest('.rum-kork .kup[data-kup]');
+        const lapp = R.sak === 'kork' && e.target.closest('.rum-kork .kup[data-omg]');
         if (!(lapp && korkProtokoll(lapp))) sak(null);
         return;
       }

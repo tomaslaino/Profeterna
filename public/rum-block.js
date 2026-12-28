@@ -472,8 +472,9 @@
     // ligger på pulten (där nederkanten kan vara utanför bilden). Kupongen är allas, och dess rätt är omgångens
     // betyg: störst, med Hasses röda rättningspenna och inringat, som kupongens betyg på papperet (papper.js).
     // Var och ens rätt står mindre på skrivmaskin, så att betyget är det enda handskrivna och rödringade på raden.
+    // (utan gemensam kupong ett streck, som för den som inte tippade)
     const betyg = `<span class="rb-betyg">${sum.kupong.ok}<small>/${sum.kupong.n || sum.n}</small>${betygRing(`${nyckel}betyg`)}</span>`;
-    const ratt = rad('tot', `Rätt av ${sum.n}`, kol.map((s) => (s.id === 'K' ? betyg : s.id === 'B' ? (sum.backe.n ? sum.backe.ok : '') : P(s.id).none ? '–' : P(s.id).ok)));
+    const ratt = rad('tot', `Rätt av ${sum.n}`, kol.map((s) => (s.id === 'K' ? (sum.kupong.n ? betyg : '–') : s.id === 'B' ? (sum.backe.n ? sum.backe.ok : '') : P(s.id).none ? '–' : P(s.id).ok)));
     const pts = rad('po', 'Poäng', kol.map((s) => {
       if (s.id === 'K') return '';
       if (s.id === 'B') return sum.backe.n ? poang(sum.backe.pts) : '';
@@ -482,7 +483,7 @@
       return p.award === 'best' ? `<span class="rb-vann">${poang(p.pts)}${RING(70, 30)}</span>` : poang(p.pts);
     }));
     const bakom = kol.filter((s) => s.id !== 'K' && !(P(s.id) && P(s.id).none)).map((s) => `${s.namn} ${s.id === 'B' ? sum.backe.ok : P(s.id).ok}`).join(', ');
-    const label = `Hasse Backes protokoll: kupongen ${sum.kupong.ok} rätt, ${bakom}`;
+    const label = `Hasse Backes protokoll: ${sum.kupong.n ? `kupongen ${sum.kupong.ok} rätt, ` : ''}${bakom}`;
     // bandet som på kupongen, och omgångens namn för hand på den tryckta raden under
     const band = `<span class="rb-band"><small>Matchfixarna${sum.nr ? ` · Kupong ${esc(sum.nr)}` : ''}</small><b>Protokoll</b></span>`;
     const omg = `<span class="rb-omg"><span>Omgång</span><b>${sum.namn ? esc(sum.namn) : ''}</b></span>`;
