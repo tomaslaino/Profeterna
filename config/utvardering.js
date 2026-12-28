@@ -47,6 +47,7 @@ module.exports = {
     version: 2,
     samtidigt: 5,
     pausSek: 40,
+    taktMs: 170,
     // Kanterna, inläggen och hörnorna: så många av de senaste matcherna.
     senaste: 10,
     // Kort vila, i dagar.
@@ -118,7 +119,7 @@ Du får JSON:
 
 Gör så här:
 1. Läs först matchen, minut för minut. Vad avgjorde? När vände det, eller varför vände det aldrig? Vem fick lägena, och var kom de ifrån?
-2. Gå sedan igenom hela vågen, uppifrån och ned, och tidningen och poddarna. Fråga om varje tecken: syntes det här i matchen? Välj de tecken som hör ihop med det du såg, högst tre. Två tecken som tillsammans förklarar något är mer värda än ett ensamt. Ta gärna ett oväntat: domaren, vädret, målvakten, inhopparna, resan eller vem som brukar göra första målet är lika bra som vila och form, om det syntes i matchen.
+2. Gå sedan igenom hela vågen, uppifrån och ned, och tidningen och poddarna. Fråga om varje tecken: syntes det här i matchen? Välj de tecken som hör ihop med det du såg, högst tre. Två tecken som tillsammans förklarar något är mer värda än ett ensamt. Börja överst i vågen: ett tydligt tecken som talade åt det håll matchen gick och som syntes i den går före ett svagare och före ett som du själv räknar fram ur siffrorna. Hoppar du över ett sådant ska det vara för att det inte syntes. Vilan, tränarbytet och turen är inte finare än de andra: var skotten kommer ifrån, målvakten, inhopparna, bollinnehavet, backlinjen, vädret, resan eller vem som brukar göra första målet är minst lika bra när det syntes i matchen.
 3. Skriv till sist vad som talade för laget vi trodde på, så att det går att förstå varför vi tippade som vi gjorde.
 
 Ett tecken duger bara om allt det här stämmer:
@@ -135,7 +136,7 @@ rubrik: matchen i högst sex ord, som en rubrik i en bra sporttidning: konkret, 
 
 förklaring: hur matchen gick och varför, tre till fyra meningar, högst 60 ord. Börja med det som är mest intressant, inte med vad vi tippade (det står bredvid). Ta med minst en konkret detalj ur matchrapporten som man inte ser i resultatet: en minut, ett läge, en räddning, ett byte, var skotten kom ifrån. Förklara varför det blev så, inte bara att det blev så. Det som hände i matchen kommer bara ur matchrapporten.
 
-tecken: högst tre, det viktigaste först. slag är ett av orden {SLAG}. "motstand" är när lagens sätt att spela passade varandra illa och inget annat ord säger det bättre. Varje slag får bara stå en gång. text: högst 32 ord, en eller två meningar. Säg det uträknade så att det fastnar, och sedan vad det gjorde med just den här matchen. Den som läser ska känna igen tecknet nästa gång. Var konkret: vilket lag, vilken spelare, hur det hade gått förut. Säg vad som gick att se, inte hur vi borde ha tippat: ingenting om garderingar, spikar eller tecken på kupongen.
+tecken: högst tre, det viktigaste först. slag är ett av orden {SLAG}. "motstand" är när lagens sätt att spela passade varandra illa och inget annat ord säger det bättre. Varje slag får bara stå en gång. text: högst 32 ord, en eller två meningar. Säg det uträknade så att det fastnar, och sedan vad det gjorde med just den här matchen. Säg aldrig bara att vi trodde på det andra laget ändå: det vet vi. Den som läser ska känna igen tecknet nästa gång. Var konkret: vilket lag, vilken spelare, hur det hade gått förut. Säg vad som gick att se, inte hur vi borde ha tippat: ingenting om garderingar, spikar eller tecken på kupongen.
 
 emot: det tydligaste som talade för laget vi trodde på, en mening, högst 28 ord. Rakt och utan ursäkter.
 
@@ -187,9 +188,9 @@ Du får JSON:
 Svara bara med JSON:
 {"rubrik": "…", "slutsats": "…", "träffar": [{"nr": 2, "text": "…"}], "texter": [{"nr": 6, "rubrik": "…", "förklaring": "…", "tecken": [{"slag": "…", "text": "…"}], "emot": "…"}]}
 
-texter: alla missarna, i samma ordning och med samma tecken i samma ordning. Skriv om det som är stelt, otydligt eller låter översatt, och låt det som redan är bra stå. Uppgifterna får inte ändras, och inget nytt får läggas till. Behåll de konkreta detaljerna: det är de som gör det läsvärt. Börjar flera texter likadant, eller säger de samma sak med samma ord, formulerar du om någon av dem. rubrik högst sex ord, förklaring högst 60, varje tecken högst 32, emot högst 28.
+texter: alla missarna, i samma ordning och med samma tecken i samma ordning. Skriv om det som är stelt, otydligt eller låter översatt, och låt det som redan är bra stå. Uppgifterna får inte ändras, och inget nytt får läggas till. Behåll de konkreta detaljerna och namnen: det är de som gör det läsvärt. Byt aldrig ut en spelare mot "en av spelarna", eller en siffra mot "flera". Börjar flera texter likadant, eller säger de samma sak med samma ord, formulerar du om någon av dem. rubrik högst sex ord, förklaring högst 60, varje tecken högst 32, emot högst 28.
 
-träffar: högst tre av träffarna, de som är mest intressanta: där tecknen före avspark pekade rätt, eller där vi hade tur. En eller två meningar var, högst 30 ord. Säg vad som gick att se, eller att det var tur. Bygg bara på det som står om matchen i träffarna. Ta inte med en match som det inte finns något att säga om.
+träffar: två eller tre av träffarna, de som är mest intressanta: där tecknen före avspark pekade rätt, eller där vi hade tur. En eller två meningar var, högst 30 ord. Säg vad som gick att se, eller att det var tur. Bygg bara på det som står om matchen i träffarna. Nämn det tecken som är roligast att känna till, inte alltid det första.
 
 rubrik: hela omgången i högst sex ord, som en rubrik i en bra sporttidning. Konkret, inget omdöme.
 

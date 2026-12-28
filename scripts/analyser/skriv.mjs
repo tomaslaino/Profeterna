@@ -51,6 +51,7 @@
 //   node scripts/analyser/skriv.mjs --lopsedel           bara veckans löpsedel, oavsett tid
 //   node scripts/analyser/skriv.mjs --familjesidan       bara Helgarderats familjesida, oavsett tid
 //   node scripts/analyser/skriv.mjs --utvardering <id>   bara utvärderingen av den omgången, oavsett tid
+//                    … --utan-lardomar                    och låter lärdomarna stå som de är
 
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -99,6 +100,7 @@ const BARA_SISTA = flagga('--sista-sidan');
 const BARA_LOPSEDEL = flagga('--lopsedel');
 const BARA_FAMILJ = flagga('--familjesidan');
 const UTVARDERA = varde('--utvardering');
+const UTAN_LARDOMAR = process.argv.includes('--utan-lardomar');
 const UT = varde('--ut');
 
 const HEM = os.homedir();
@@ -680,7 +682,7 @@ async function utvarderingen() {
     const a = lasJson(iRepot('analyser.json'), null);
     const r = await utvardera(o, {
       historik, kuponger: (k && k.kuponger) || [], analyser: (a && a.analyser) || [], arkiv: lasArkivet(), fil: nu, site, delar,
-      sparaDelar: () => skrivJson(UTV_DELAR, { omgang: o.id, delar }), minne: MATCHMINNE, lasFore: vidTiden, logg,
+      sparaDelar: () => skrivJson(UTV_DELAR, { omgang: o.id, delar }), minne: MATCHMINNE, lasFore: vidTiden, logg, medLardomar: !UTAN_LARDOMAR,
     });
     vantande.utvardering = { fil: r.fil, arkiv: r.arkiv };
     lyckat(nyckel);

@@ -27,8 +27,15 @@ const antal = (n, en, flera) => `${n} ${n === 1 ? en : flera}`;
 
 // (ESPN svarar 403 en stund när frågorna kommer för tätt, och då väntar alla)
 let paus = null;
+let nasta = 0;
 async function hamta(url, fetchImpl, forsok = 1) {
   if (paus) await paus;
+  // (och frågorna till ESPN går i en jämn takt)
+  if (url.startsWith(ESPN) && fetchImpl === globalThis.fetch) {
+    const nar = Math.max(Date.now(), nasta);
+    nasta = nar + C.taktMs;
+    await new Promise((ok) => { setTimeout(ok, nar - Date.now()); });
+  }
   const res = await fetchImpl(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json' } });
   if (res.status === 404) return null;
   if ((res.status === 403 || res.status === 429) && forsok < 4) {

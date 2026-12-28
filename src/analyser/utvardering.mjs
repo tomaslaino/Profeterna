@@ -552,8 +552,9 @@ export function hjalperDet(omgangar) {
 // arkiv: raderna i data/analys-arkiv.jsonl, fil: data/utvardering.json (eller null). delar: missarna som redan är
 // skrivna sedan en avbruten körning (ändras på plats), sparaDelar(): sparar dem. minne: mappen för lagens matcher (tecken.mjs).
 // lasFore(fil, tid): en fil i data/ som den stod i repot vid tiden, eller null.
+// medLardomar: false skriver bara om texterna och låter lärdomarna stå.
 // → { fil, arkiv, meta, rader } med det nya inlagt. Fel från Claude Code kastas.
-export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, fil, site, delar = {}, sparaDelar = () => {}, minne = null, lasFore = () => null, claude = claudeSvar, fetchImpl = globalThis.fetch, logg = () => {}, now = () => new Date() }) {
+export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, fil, site, delar = {}, sparaDelar = () => {}, minne = null, lasFore = () => null, claude = claudeSvar, fetchImpl = globalThis.fetch, logg = () => {}, now = () => new Date(), medLardomar = true }) {
   // Läget före avspark och matchrapporten, match för match.
   const fore = new Map();
   const rapporter = new Map();
@@ -628,9 +629,9 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
   const iOmgangen = allt.filter((a) => a.omgang === omgang.id);
   // Skrivs omgången om får den nya lärdomar, om de den gav förut inte har hunnit prövas på någon senare omgång.
   const gamlaLardomar = (fil && fil.lardomar) || [];
-  const omprovas = (l) => l.fodd.omgang === omgang.id && !l.sedd.some((x) => x > omgang.id);
+  const omprovas = (l) => medLardomar && l.fodd.omgang === omgang.id && !l.sedd.some((x) => x > omgang.id);
   let lardomar = gamlaLardomar.filter((l) => !omprovas(l));
-  const aktiva = lardomar.filter((l) => galler(l) && !l.sedd.includes(omgang.id));
+  const aktiva = lardomar.filter((l) => medLardomar && galler(l) && !l.sedd.includes(omgang.id));
   if (aktiva.length && iOmgangen.length) {
     const p = await prova(aktiva, iOmgangen, facit, { claude });
     if (!p) logg('utvärdering: svaret om lärdomarna gick inte att läsa, de prövas inte på omgången');
@@ -639,7 +640,7 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
       lardomar = lardomar.map((l) => (p.perId[l.id] ? avgor(medProv(l, p.perId[l.id], [omgang.id]), omgang.id) : l));
     }
   }
-  const plats = Math.min(uc.lardomar.nyaPerOmgang, uc.lardomar.hogst - lardomar.filter(galler).length);
+  const plats = !medLardomar ? 0 : Math.min(uc.lardomar.nyaPerOmgang, uc.lardomar.hogst - lardomar.filter(galler).length);
   if (plats > 0 && iOmgangen.length) {
     const lagen = [...new Set(omgang.matcher.flatMap((m) => String(m.match).split(' – ')).flatMap((x) => [x, ...x.split(' ').filter((o) => o.length > 5 && !/^(United|County|Athletic|Wanderers|Rangers|Rovers|Albion|Hotspur|Orient|Argyle|Forest|Palace|Villa)$/.test(o))]))];
     const f = await foreslaNya(rader.filter((r) => r.utfall != null && r.arkiv).map((r) => ({
