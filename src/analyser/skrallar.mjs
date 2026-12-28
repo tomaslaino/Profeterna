@@ -187,6 +187,8 @@ export function granskaSkrallar(svar, kand, analyser, { sagt = {}, u = { fraser:
 // Låter det som han? Det får bara Claude att skriva om, som redaktörens rader, och fäller aldrig en text.
 export function rosten(skrallar, u) {
   const fel = skrallar.filter((s) => !/\bjag\b/i.test(s.skal)).map((s) => `${s.lag}: säg vad du själv tycker, med ordet jag`);
+  // (skämtet i exemplet kom tillbaka i nya varianter i varje prov)
+  for (const s of skrallar) if (/\bjag skulle (inte|aldrig)\b/i.test(s.skal)) fel.push(`${s.lag}: vändningen "Jag skulle inte …" är förbrukad, hitta på något annat`);
   const egna = [...hc.fraser, u.krydda, hc.bielsaTillbaka].filter(Boolean);
   const med = skrallar.filter((s) => egna.some((o) => har(s.skal, o))).length;
   const minst = Math.min(2, skrallar.length);
