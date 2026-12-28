@@ -1,0 +1,52 @@
+/* gemensamt: tre rutor med tecknet till vänster och en spalt med orden framför */
+.mt { --ord: 96px; flex: none; display: grid; grid-template-columns: var(--ord) repeat(3, minmax(0, 1fr)); column-gap: 10px; align-items: center; }
+.mt .o { font-family: var(--tryck); font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0.06em; color: var(--pp-print); white-space: nowrap; }
+.mt .t { font: 400 13px/15px var(--display); color: var(--pp-ink); text-align: center; font-variant-numeric: tabular-nums; }
+.mt button { position: relative; min-width: 0; margin: 0; padding: 0; border: 1.5px solid var(--pp-print); border-radius: 3px; background: var(--pp-box); color: var(--pp-ink); cursor: pointer; display: flex; align-items: center; }
+.mt button i { position: relative; flex: none; display: grid; place-items: center; width: 40px; align-self: stretch; font: 700 13px/1 var(--tryck); color: var(--pp-print); }
+.mt button.pa { box-shadow: 0 0 0 1px var(--pp-ink); border-color: var(--pp-ink); }
+.mt svg.k { position: absolute; left: 2px; top: 1px; width: calc(100% - 4px); height: calc(100% - 2px); overflow: visible; }
+.mt svg.k path { fill: none; stroke: #2f2b27; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.9; }
+.skala2 .mt svg.k path { stroke-width: 3; }
+
+/* A: rutorna under flikarna */
+.mt.a { padding: 9px 0 7px; border-bottom: 1px solid var(--pp-line); row-gap: 4px; }
+.mt.a button { height: 28px; }
+.mt.a button i { border-right: 1px solid var(--pp-print-line); }
+.mt.a button b { flex: 1; text-align: center; font: 400 20px/1 var(--display); font-variant-numeric: tabular-nums; }
+.mt.a .st { grid-column: 2 / -1; display: flex; gap: 2px; height: 14px; }
+.mt.a .st span { font: 600 9.5px/14px var(--sans); color: #fff; text-align: center; background: var(--o-home); border-radius: 1px; }
+.mt.a .st span:nth-child(2) { background: var(--o-draw); } .mt.a .st span:nth-child(3) { background: var(--o-away); }
+
+/* B: talongen längst ner */
+.mt.b { margin: 0 -22px -12px -46px; padding: 9px 22px 10px 46px; row-gap: 0; border-top: 2px dashed #2b2722; background: rgba(255, 250, 236, 0.5); z-index: 2; }
+.mt.b button { height: 36px; margin-bottom: 4px; }
+.mt.b button i { position: absolute; left: 0; top: 0; width: 22px; height: 18px; font-size: 13px; align-self: auto; }
+.mt.b .rubr { align-self: center; padding-bottom: 4px; font: 400 13px/15px var(--skriv); color: var(--pp-ink); }
+
+/* C: lagen är rutorna */
+.mt.c { padding: 9px 0 5px; row-gap: 0; }
+.mt.c button { height: 36px; margin-bottom: 4px; justify-content: center; gap: 7px; padding: 0 7px 0 0; }
+.mt.c button i { width: 30px; border-right: 1px solid var(--pp-print-line); }
+.mt.c button b { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; font: 400 14.5px/1.05 var(--display); white-space: nowrap; letter-spacing: -0.03em; }
+.mt.c .skold { width: 21px; height: 21px; flex: none; }
+.mt.c .nar { padding-bottom: 4px; font: 400 12px/15px var(--display); color: var(--pp-ink-soft); }
+.rum-blad.vc .rl-topp { display: none; }
+.rum-blad.va .rb-sida, .rum-blad.vc .rb-sida { padding-top: 8px; }
+.rum-blad.utanodds .rb-sida > .rl-del:first-child { display: none; }
+.rum-blad.utanodds .rb-sida > .rl-del:nth-child(2) { margin-top: 0; padding-top: 0; border-top: 0; }
+.rum-blad.vb::after { bottom: 97px; }
+
+/* telefonen på höjden */
+.rum.smal .mt { --ord: 74px; column-gap: 7px; }
+.rum.smal .mt .o { font-size: 9.6px; letter-spacing: 0; line-height: 18px; }
+.rum.smal .mt .t { font-size: 14px; line-height: 18px; }
+.rum.smal .mt button { height: 40px; }
+.rum.smal .mt.a button i { width: 30px; } .rum.smal .mt.a button b { font-size: 17px; letter-spacing: -0.04em; }
+.rum.smal .mt.a .st, .rum.smal .mt.a .st span { height: 17px; line-height: 17px; font-size: 10.5px; }
+.rum.smal .mt.b { margin: 0 -16px -12px -36px; padding: 9px 16px 12px 36px; } .rum.smal .mt.b button { height: 44px; } .rum.smal .rum-blad.vb::after { bottom: 118px; }
+.rum.smal .mt.c button { height: 58px; flex-direction: column; gap: 2px; padding: 0; } .rum.smal .mt.c button b { flex: none; flex-direction: column; font-size: 12.5px; gap: 1px; }
+.rum.smal .mt.c button i { width: 100%; height: 26px; flex: none; align-self: auto; border-right: 0; border-bottom: 1px solid var(--pp-print-line); }
+.rum.smal .mt.c .skold { display: none; } .rum.smal .mt.c button b { height: 28px; justify-content: center; }
+.mt .t { position: relative; top: 2px; }
+.rum.smal .mt .t { top: 1px; }
