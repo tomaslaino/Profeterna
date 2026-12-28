@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T17:50:03.913Z",
+ "uppdaterad": "2026-12-28T18:09:05.715Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1792,14 +1792,21 @@
     "Chelsea"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-28T16:10:12.576Z",
-   "rubrik": "Aluko leder Ipswich tills någon säger något annat",
+   "skriven": "2026-12-28T18:09:05.715Z",
+   "rubrik": "I Ipswich hann läktaren före planen",
    "ingress": null,
-   "summering": "Ipswich har en tillfällig tränare utan besked och supportrar som saknar McKenna. Hos Chelsea buas Fofana ut, fysiken ifrågasätts och João Pedros knä oroar.",
+   "summering": "Ipswich har fått tillbaka glädjen och ett stadigare mittfält under Aluko, men målen uteblir. Chelsea grälar om Fofana och lutar sig mot ett osäkert knä hos João Pedro.",
    "delar": [
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Blue Monday: An Ipswich Town Podcast",
+       "avsnitt": "🚩 IPSWICH TOWN 0-0 BRENTFORD MATCH REACTION | PREMIER LEAGUE | Flagship Show",
+       "datum": "2026-12-27",
+       "adress": "https://shows.acast.com/bluemondaypodcast/episodes/ipswich-town-0-0-brentford-match-reaction-premier-league-fl",
+       "typ": "podd"
+      },
       {
        "podd": "TWTD",
        "avsnitt": "Manager appt. aside, who realistically thinks we’ll stay up? · I still don't understand who we were supposed to hire. · Who next to manage Ipswich Town?",
@@ -1831,40 +1838,45 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Inför Chelsea vill Rich se Julio Enciso som falsk nia centralt och i övrigt behålla laget från Brentfordmatchen. Om Emersonn är frisk bör han ändå få starta före Akpom.",
+         "s": "o",
+         "podd": [
+          "Blue Monday: An Ipswich Town Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Supportrarna varnar för att allt fokus på försvaret ska göra målskyttet ännu sämre. Laget har inte gjort mål på tre matcher, och de vill se samspelet mellan Enciso och Emersonn från säsongsstarten tillbaka.",
-         "s": "o",
+         "t": "Mittfältstrion med Lukic, Matusiwa och Florentino gjorde laget betydligt svårare att slå. Lukic sjönk från första minuten ner mellan mittbackarna så att laget försvarade med en fembackslinje, och han gjorde sin bästa match sedan säsongsstarten.",
+         "s": "h",
          "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "När Dara O'Shea fick spela högerback redan på försäsongen såg supportrarna det som ett tecken på att klubben saknade mittbackar av Premier League-klass. Det har sedan visat sig stämma.",
+         "t": "Målen har torkat ut. Dave tror inte att Zian Flemming är lösningen: Walton slår fortfarande långt och Flemming förlorar luftduellerna mot stora mittbackar. Den mer atletiske Emersonn hade passat bättre.",
          "s": "o",
          "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna tycker att Exequiel Palacios slukades upp på mitten före skadan. Laget behöver fysiska mittfältare, och det saknas tekniska spelare som kan spela med honom.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -1883,81 +1895,86 @@
          "typ": "media"
         },
         {
-         "t": "Supportrarna menar att klubben bara tagit sig till Premier League tack vare Kieran McKenna. Utan honom saknas struktur och rekrytering för att höra hemma i ligan.",
-         "s": "o",
+         "t": "Enligt Rich vände stämningen mot Gary O'Neill på läktaren långt innan det syntes på planen. När tränarfrågan försvann kom glädjen tillbaka, Alukos namn sjöngs och spelarna fick energi i pressen.",
+         "s": "h",
          "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna anser att truppen bara klarar enkel fotboll och att den förre tränaren gick bort sig när han försökte spela mer avancerat. De ser Hull som förebilden för en nykomling.",
+         "t": "Rich menar att laget hade slagit Coventry om det hade spelat som mot Brentford. Han är frustrerad över att klubbledningen lät situationen kring O'Neill pågå en vecka för länge.",
          "s": "o",
          "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna kallar Corberán en lat och fantasilös anställning av ordföranden Ashton. Defensiv och tråkig fotboll som ändå slutar med förluster hjälper varken spelarna eller fansen.",
+         "t": "Rich vill att Shola Aluko ska ses som ett verkligt alternativ till tränarjobbet på sikt. Han förstår kopplingarna till Carlos Corberán och Vítor Pereira men känner ingen entusiasm för någon av dem.",
          "s": "o",
          "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+         "typ": "podd"
+        },
         {
-         "t": "Supportrarna tycker att insatsen mot Brentford var klart bättre. De hoppas på samma vilja mot ett Chelsea som de ser som ojämnt.",
+         "t": "Supportrarna varnar för att dra för stora slutsatser av poängen. Brentford höll bara sju eller åtta av tio mot vad de har visat tidigare under säsongen.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Sone Aluko förbereder laget inför Chelsea tills någon säger något annat, medan klubbledningen letar efter en ny tränare. På NOT606 får han ändå beröm för att ha fått laget att stå stadigt fast han kastades in i uppdraget.",
-      "På TWTD är tonen mörkare: utan Kieran McKenna är klubben ”Bristol med en budget”. Corberán avfärdas där som en lat och fantasilös anställning av ordföranden.",
-      "Man oroar sig också för att allt fokus på försvaret ska göra målen ännu mer sällsynta, och man längtar efter samspelet mellan Enciso och Emersonn från säsongsstarten."
+      "Sone Aluko förbereder laget inför Chelsea tills någon säger något annat, och på läktaren sjungs redan hans namn. I Blue Monday-podden menar man att stämningen vände mot Gary O'Neill på läktaren långt innan det syntes på planen, och att pressen fick ny energi när tränarfrågan var ur världen.",
+      "Mot Brentford sjönk Lukic ner mellan mittbackarna från första minuten, och med Matusiwa och Florentino bredvid sig blev laget betydligt svårare att slå.",
+      "Målen har däremot torkat ut. På forumet TWTD saknar man samspelet mellan Enciso och Emersonn från säsongsstarten, och i podden tvivlar man på att Zian Flemming vinner luftduellerna mot stora mittbackar."
      ],
      "citat": {
-      "sagt": "Men att spela seg fotboll och ändå förlora de flesta veckor gör ingen nytta för vare sig spelarna eller fansen.",
-      "vem": "Gary_Knows",
-      "podd": "TWTD",
-      "typ": "forum",
-      "datum": "2026-12-28"
+      "sagt": "Det frustrerande är att vi lät det hålla på en vecka till.",
+      "vem": "Rich",
+      "podd": "Blue Monday: An Ipswich Town Podcast",
+      "typ": "podd",
+      "datum": "2026-12-27"
      },
      "namn": [
       "Sone Aluko",
-      "Kieran McKenna",
-      "Corberán",
+      "Gary O'Neill",
+      "Lukic",
+      "Matusiwa",
+      "Florentino",
       "Enciso",
-      "Emersonn"
+      "Emersonn",
+      "Zian Flemming"
      ],
-     "paSpel": "En stulen poäng här skulle bädda för den viktiga matchen mot Coventry."
+     "paSpel": "Kanske Alukos sista match, och en chans att ladda inför Coventrymatchen."
     },
     {
      "lag": "Chelsea",
      "kallor": [
+      {
+       "podd": "London Is Blue - Chelsea FC Podcast",
+       "avsnitt": "#1691 | Chelsea 3 - Coventry 1 LIBP Reaction! Thrice as Nice! #CFC",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/london-is-blue-chelsea-fc-podcast/id914691565?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Shed End",
        "avsnitt": "Xabi Alonso - New Chelsea Manager · BlueCo buy Chelsea FC · Morgan Rogers",
@@ -2005,39 +2022,23 @@
           "2026-12-27"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Emmanuel Emegha är skadad och enligt Xabi Alonso borta i ytterligare några veckor. Missar även João Pedro matchen står Chelsea utan båda sina ordinarie anfallare.",
-         "s": "b",
-         "podd": [
-          "Chelsea News"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Supportrarna ifrågasätter att Gusto och Fofana fortsätter att spela. En del tror att uttagningarna styrs ovanför tränaren.",
-         "s": "o",
-         "podd": [
-          "The Shed End"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Cole Palmer och Morgan Rogers är i en svacka, menar den ena värden: på kontringarna hittar de inte varandra och slarvar bort passningar. Den andra invänder att båda ändå bidrar, med varsin assist till João Pedro.",
+         "s": "o",
+         "podd": [
+          "London Is Blue - Chelsea FC Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "En supporter menar att laget saknar fysik. Spelarna sprintar inte och orkar inte med motståndarnas tempo, och efter en fräsch säsongsinledning börjar de gå sönder. Han ger sportvetenskapsavdelningen skulden.",
          "s": "o",
@@ -2050,15 +2051,37 @@
          "typ": "forum"
         },
         {
-         "t": "Lokaltidningen skriver att João Pedro har gjort åtta mål och tre assist på bara 616 minuter i Premier League. Mot Coventry startade han för första gången sedan oktober, efter en lårskada, och gjorde tre mål.",
-         "s": "h",
+         "t": "Fofana byttes in i 75:e minuten och Coventry gjorde mål i 76:e. Värdarna förstår inte varför Alonso fortsätter att välja en spelare som han medvetet hållit utanför laget i en månad.",
+         "s": "o",
          "podd": [
-          "football.london"
+          "London Is Blue - Chelsea FC Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "lokal"
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna tror att en längre period med João Pedro i laget kan få hela anfallet att flyta och lyfta Chelsea över den medelmåttighet laget visat hittills i säsong.",
+         "s": "o",
+         "podd": [
+          "London Is Blue - Chelsea FC Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Alonsos byten kritiseras hårt. João Pedro borde ha tagits av efter andra målet, Jordan Henderson behövde inte spela 90 minuter, och unga spelare som Quenda, Gittens och Watson borde ha fått speltid vid 3–0.",
+         "s": "o",
+         "podd": [
+          "London Is Blue - Chelsea FC Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -2066,34 +2089,22 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "En supporter menar att det säger mer om värvningarna än om tränaren när Alonso tvingas se Wesley Fofana och Malo Gusto som verkliga alternativ.",
+         "t": "Fofana buades ut av Chelseas bortafans. Alonso har sagt att Fofana måste förklara sig och be om ursäkt, men enligt värdarna är det just hans långa förklaringar som gjort att supportrarna vänt honom ryggen.",
          "s": "o",
          "podd": [
-          "The Shed End"
+          "London Is Blue - Chelsea FC Podcast"
          ],
          "datum": [
-          "2026-12-24"
+          "2026-12-28"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Fofana har blivit utbuad av lagets egna fans. En supporter menar att det inte finns någon väg tillbaka för honom hos publiken och att det nästan är grymt av Alonso att ställa in honom.",
-         "s": "o",
-         "podd": [
-          "The Shed End"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Wesley Fofana har blivit utbuad av lagets egna supportrar, och ändå fortsätter både han och Malo Gusto att spela. På The Shed End tror en del att uttagningarna styrs ovanför Xabi Alonso, medan andra skyller på värvningarna.",
-      "Den andra stora klagan gäller fysiken. Spelarna sprintar inte, orkar inte med motståndarnas tempo och har börjat gå sönder efter en fräsch inledning, och skulden läggs på sportvetenskapsavdelningen.",
-      "Ovissheten kring João Pedros knä svider extra, eftersom Alonso själv har pekat ut honom, Cole Palmer och Morgan Rogers som lagets farligaste trio."
+      "Wesley Fofana buades ut av de egna bortasupportrarna. I London Is Blue-podden menar man att det är hans långa bortförklaringar som har vänt läktaren emot honom, och att han ”känns som en legosoldat”. Ändå byttes han in mot Coventry, som gjorde mål minuten efter, och på The Shed End undrar en del om Xabi Alonso tar ut honom på order uppifrån.",
+      "Anfallet hänger på João Pedro, vars knä ska undersökas de närmaste dagarna. I podden ser man Cole Palmer och Morgan Rogers missa varandra på kontringarna, och på forumet heter det att Rogers inte längre vågar skjuta."
      ],
      "citat": {
       "sagt": "Det finns ingen väg tillbaka för honom hos fansen. Det är nästan grymt av Alonso att slänga in honom.",
@@ -2104,14 +2115,12 @@
      },
      "namn": [
       "Wesley Fofana",
-      "Malo Gusto",
       "Xabi Alonso",
       "João Pedro",
-      "Alonso",
       "Cole Palmer",
       "Morgan Rogers"
      ],
-     "paSpel": "Att visa att laget kan sätta ihop fler än två–tre bra matcher i rad."
+     "paSpel": "Bara poängen räknas, till och med för podden som annars bryr sig om spelet."
     }
    ]
   },
