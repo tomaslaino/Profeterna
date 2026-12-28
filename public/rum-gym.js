@@ -210,7 +210,7 @@ export async function gym(o) {
     // (axeln till stången i marklyftet: armarna så raka som benen tillåter, för den med korta ben måste stången ändå upp)
     p.lenM = Math.max(p.len * 0.97, Math.min(lerp(p.len, F.a + F.b + 3 + F.arm * 1.2, 0.6), F.legs * BENEN * 0.985 + 13 + 3 + F.torso - 10 - 70));
     // (byxorna en aning smalare, så att de inte sticker ut genom tröjan när höften sänks på ena sidan)
-    g.torso.children[0].scale.x *= 0.95; g.torso.children[0].scale.z *= 0.95;
+    g.torso.children[0].scale.x *= 0.93; g.torso.children[0].scale.z *= 0.93;
     p.satt = sattet(k, F.legs * BENEN); p.forst = i % 2;
     p.and = i * 0.37; p.sv = [0, 1].map(() => ({ a: 0.05, va: 0, b: 0.2, vb: 0 })); p.svT = -9;
     p.tv = i % 2 ? 0.8 : -0.8; p.tvv = 0; p.tvM = p.tv; p.tvT = 2 + i; p.fs = [[-F.w * 0.42, i % 2 ? 5 : 0, -0.22], [F.w * 0.42, i % 2 ? 0 : 5, 0.24]];
@@ -483,7 +483,7 @@ export async function gym(o) {
     const P = o1.P; const F = o1.F; const g = o1.g;
     TU.brostet(o1);
     g.torso.position.copy(P.h); g.torso.position.y += 3; g.torso.quaternion.copy(P.q);
-    g.torso.children[0].rotation.set(0, P.bx[0], P.bx[1]);
+    g.torso.children[0].rotation.set(0, 0.4 * P.bx[0], 0.55 * P.bx[1]); // (mindre än benen: annars sticker de ut genom tröjan)
     g.hg.quaternion.copy(P.hu).slerp(E(o1.bp + 0.05 * o1.flas, o1.by, 0.07 * Math.sin(o1.by) + o1.luta, 'YXZ'), mjuk(o1.bw)).premultiply(E(o1.trog.x, o1.trog.y, o1.trog.z));
     g.torso.updateMatrix();
     o1.ben.forEach((b, j) => {

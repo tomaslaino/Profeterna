@@ -2646,6 +2646,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   varje, och hen är slut länge efteråt, se *Det ska kännas att förlora* under [Gymmet](#gymmet). Provat i headless Chrome i
   dator- och telefonstorlek: tjugo simulerade minuter var med avbrott och kö utan fel, och ett helt pass i verklig tid i 60
   bilder i sekunden utan en tappad. Inte provat i en riktig telefon.
+- **Naturligare rörelser i gymmet (2026-12-28, användarens önskemål):** "Gör rörelserna betydligt mer naturliga", med en
+  filmremsa där gänget gled fram med stela kroppar. Gången, vändningarna, vilan och övergångarna är omgjorda från grunden,
+  se *Rörelserna* under [Gymmet](#gymmet). Mätt över åtta simulerade minuter i headless Chrome i dator- och
+  telefonstorlek: från 51 tvära ryck (innan armhävningarna blev tunga) till ett tiotal, de på mattan oräknade, eftersom det
+  ska rycka där, och aldrig närmare varandra än 117 cm. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8617,6 +8622,13 @@ går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i li
   gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
   droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
   dropparna ritas bara när någon svettas.
+- **Rörelserna** (räkningen i [public/rum-gym-gang.js](public/rum-gym-gang.js), ställningarna i rum-gym.js): varje steg
+  planeras i förväg, så att foten står still på golvet och rullar från häl till tå, och det sista steget landar där hen ska
+  stå. Höften går i en båge över benet som bär, axlarna vrids emot, och armarna är pendlar som släpar efter (`svang`). Den
+  som står har tyngden på ett ben och byter då och då (`tyngd`). Huvudet är tungt och hinner ikapp kroppen (`folj`), och det
+  vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
+  samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
+  aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
