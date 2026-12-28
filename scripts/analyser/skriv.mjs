@@ -955,8 +955,8 @@ async function main() {
   if (UTVARDERA) {
     const r = await utvarderingen();
     if (lage.stoppad || !r) process.exit(1);
-    console.log(`\n${r.post.slutsats || '(ingen slutsats)'}`);
-    for (const m of r.post.missar) console.log(`\n${m.nr}. ${m.match} ${m.resultat} (${m.gang || '–'}; analysen ${m.analys || '–'}) ${m.slag || m.dom}\n${m.forklaring}\n→ ${m.annorlunda}${m.kallor.map((x) => `\n   [${x.n}] ${x.source}: ${x.url}`).join('')}`);
+    console.log(`\n${r.post.rubrik || ''}\n${r.post.slutsats || '(ingen slutsats)'}${r.post.traffar.map((t) => `\n+ ${t.nr}: ${t.text}`).join('')}`);
+    for (const m of r.post.missar) console.log(`\n${m.nr}. ${m.match} ${m.resultat} (${m.gang || '–'}; analysen ${m.analys || '–'}) ${m.dom}\n${m.rubrik}\n${m.forklaring}\n${m.tecken.map((t) => `→ ${t.slag}: ${t.text}`).join('\n')}\n+ ${m.emot}${m.kallor.map((x) => `\n   [${x.n}] ${x.source}: ${x.url}`).join('')}`);
     for (const l of r.fil.lardomar) console.log(`\n${l.id} (${l.lage}) ${l.mening || ''}\n   ${l.nar} ${l.da}\n   ${l.prov.map((p) => `${p.match} ${p.tecken} ${p.chans} % ${p.ratt ? 'rätt' : 'fel'}`).join('; ')}`);
     return;
   }

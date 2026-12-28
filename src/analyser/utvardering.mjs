@@ -4,8 +4,10 @@
 //
 // data/utvardering.json (till sajten):
 //   { uppdaterad, omgangar: [{ id, namn, datum, skriven, model, version, tecken: { ok, n, vantat },
-//     slutsats: text | null, missar: [{ id, nr, match, gang, tips, analys, utfall, resultat, chans, dom, slag: tecknet eller null,
-//     forklaring, annorlunda, kallor }] }], lardomar: [lärdomarna, se lardomar.mjs],
+//     rubrik, slutsats: text | null, forlopp: { start, steg: [[minut, rätt just nu, matchen som ändrade det, +1 | −1, minuten i matchen]] },
+//     traffar: [{ id, nr, text }], missar: [{ id, nr, match, gang, tips, analys, utfall, resultat, chans, dom, rubrik, forklaring,
+//     tecken: [{ slag, text }], emot, vag: [[tecknet, 'h' | 'b' | 'x' (vem det talar för), hur tydligt]], skott: [[minut, 'h' | 'b', mål 1 | 0, nära 1 | 0]], kallor }] }],
+//     lardomar: [lärdomarna, se lardomar.mjs],
 //     matning: { omgangar: [{ id, n, ok, vantat, var, med }] } }
 // data/analys-arkiv.jsonl (stannar i repot): analysen av varje match som den stod vid avspark, en rad per
 // match, med tecknen på förhand, så att lärdomar kan prövas på äldre omgångar (data/analyser.json har bara två veckor).
@@ -17,7 +19,7 @@ import Tippoang from '../../public/tippoang.js';
 import { citer, see, jsonOf, unknownNumbers } from './kontroller.mjs';
 import { claudeSvar } from './claude.mjs';
 import { squadOf } from './underlag.mjs';
-import { kortTecken, tecknen } from './tecken.mjs';
+import { iKorthet, iOrd, kortTecken, tecknen } from './tecken.mjs';
 import { avgor, foreslaNya, galler, medProv, prova, stallning, undviks } from './lardomar.mjs';
 
 const T = ['1', 'X', '2'];
@@ -198,12 +200,48 @@ export function rapportAv(r, { hemma, borta }) {
   };
 }
 
-// d: matchens fil på sajten.
+// Hela matchrapporten som ESPN har den, eller null. d: matchens fil på sajten.
 export async function matchrapporten(d, { fetchImpl = globalThis.fetch } = {}) {
   const liga = d && d.match && ESPN_LIGA[d.match.comp];
-  if (!liga) return null;
-  const r = await hamta(`${ESPN}/${liga}/summary?event=${d.match.id}`, fetchImpl);
-  return rapportAv(r, { hemma: d.match.home, borta: d.match.away });
+  return liga ? hamta(`${ESPN}/${liga}/summary?event=${d.match.id}`, fetchImpl) : null;
+}
+
+// ---------- kvällen och skotten ----------
+
+// Målen i matchen: [[minut, 'h' | 'b']], i ordning.
+const malenI = (k) => [...k.lag.home.malmin.map((m) => [m, 'h']), ...k.lag.away.malmin.map((m) => [m, 'b'])].sort((a, b) => a[0] - b[0]);
+// Avsluten minut för minut, med målen (straffar och självmål finns bara bland målen).
+export function skotten(k) {
+  const av = (l, s) => l.avslut.map((a) => [Math.min(90, a.m), s, a.mal ? 1 : 0, a.b ? 1 : 0]);
+  const ut = [...av(k.lag.home, 'h'), ...av(k.lag.away, 'b')];
+  if (ut.length < 8) return null;
+  for (const [m, s] of malenI(k)) if (!ut.some((x) => x[2] && x[1] === s && Math.abs(x[0] - m) <= 1)) ut.push([m, s, 1, 1]);
+  return ut.sort((a, b) => a[0] - b[0]);
+}
+// Kupongen minut för minut: hur många rätt det var just då, av matcherna som hade börjat. rader: rakna(), korta: match-id →
+// matchen i korthet (tecken.mjs). Pausen är 15 minuter. → { start, steg } eller null när någon match saknas.
+export function forloppet(rader, korta) {
+  const med = rader.filter((r) => r.kupong && r.utfall != null);
+  if (!med.length || med.some((r) => !korta.has(r.id))) return null;
+  const start = Math.min(...med.map((r) => Date.parse(r.avspark)));
+  const h = med.flatMap((r) => {
+    const t0 = (Date.parse(r.avspark) - start) / 60000;
+    return [{ t: t0, r, m: 0 }, ...malenI(korta.get(r.id)).map(([m, s]) => ({ t: t0 + m + (m > 45 ? 15 : 0), r, m, s }))];
+  }).sort((a, b) => a.t - b.t);
+  const st = new Map();
+  let ratt = 0;
+  const steg = [];
+  for (const x of h) {
+    const f = st.get(x.r.id);
+    const nu = f ? [f[0] + (x.s === 'h'), f[1] + (x.s === 'b')] : [0, 0];
+    const ok = (y) => satt(x.r.kupong, y[0] > y[1] ? 0 : y[0] < y[1] ? 2 : 1);
+    const d = (ok(nu) ? 1 : 0) - (f && ok(f) ? 1 : 0);
+    st.set(x.r.id, nu);
+    ratt += d;
+    if (d || !f) steg.push([Math.round(x.t), ratt, x.r.id, d, x.m]);
+  }
+  // (målen i rapporten ska ge samma facit som resultatet)
+  return ratt === med.filter((r) => !r.gangMiss).length ? { start: new Date(start).toISOString(), steg } : null;
 }
 export const matchfilen = (id, { site, fetchImpl = globalThis.fetch }) => hamta(`${site}/data/match/${id}.json?t=${Date.now()}`, fetchImpl);
 
@@ -248,7 +286,8 @@ export function missUnderlag(r, rapport, { namn, fore = {} }) {
       'chanser i procent': procent(r.chans),
       ...(a ? { analysen: { rubrik: a.rubrik, text: [a.ingress, ...a.stycken].filter(Boolean).join('\n'), tipset: a.tips } } : {}),
       ...(r.motivering ? { 'gängets anteckningar': Object.fromEntries(Object.entries(r.motivering).map(([k, v]) => [namn[k] || k, v])) } : {}),
-      tecken_ur_matcherna: fore.tecken || 'gick inte att räkna fram',
+      vågen: fore.tecken ? iOrd(fore.tecken.vag) : 'gick inte att räkna fram',
+      ...(fore.tecken ? { siffrorna: fore.tecken.lag } : {}),
       ...(fore.skador ? { 'skador och avstängningar': fore.skador } : {}),
       ...(fore.skrivet || {}),
     },
@@ -279,6 +318,33 @@ function textFel(vad, text, max, kant) {
   return why;
 }
 
+// Missens texter ur Claudes svar: { rubrik, forklaring, tecken: [{ slag, text }], emot }, eller null när något saknas.
+function missTexter(j) {
+  const rubrik = j && str(j.rubrik);
+  const forklaring = j && str(j['förklaring']);
+  const emot = j && str(j.emot);
+  if (!rubrik || !forklaring || !emot || !Array.isArray(j.tecken)) return null;
+  const tecken = j.tecken.map((t) => ({ slag: t && str(t.slag), text: t && str(t.text) }));
+  return tecken.every((t) => t.slag && t.text) ? { rubrik: rubrik.replace(/\.$/, ''), forklaring, tecken, emot } : null;
+}
+// Det som är fel i dem. vad: "till match 6" eller tomt.
+function missFel(t, kant, vad = '') {
+  const o = uc.ord;
+  const why = [
+    ...textFel(`rubriken${vad}`, t.rubrik, o.rubrik, kant), ...textFel(`förklaringen${vad}`, t.forklaring, o.forklaring, kant), ...textFel(`emot${vad}`, t.emot, o.emot, kant),
+    ...t.tecken.flatMap((x) => textFel(`tecknet ${x.slag}${vad}`, x.text, o.tecken, kant)),
+  ];
+  if (t.tecken.length > uc.hogstTecken) why.push(`fler än ${uc.hogstTecken} tecken${vad}`);
+  const fel = t.tecken.filter((x) => !Object.hasOwn(uc.slag, x.slag)).map((x) => x.slag);
+  if (fel.length) why.push(`slag är inte ett av orden (${fel.join(', ')})`);
+  if (new Set(t.tecken.map((x) => x.slag)).size < t.tecken.length) why.push(`samma slag står flera gånger${vad}`);
+  return why;
+}
+// Utan hänvisningarna ([1]), som hör till källistan i filen.
+const utanHanvisning = (t) => String(t || '').replace(/\s*\[[\d,;\s]+\]/g, '').trim();
+const rena = (t) => ({ rubrik: utanHanvisning(t.rubrik), forklaring: utanHanvisning(t.forklaring), tecken: t.tecken.map((x) => ({ slag: x.slag, text: utanHanvisning(x.text) })), emot: utanHanvisning(t.emot) });
+const tillClaude = (t) => ({ rubrik: t.rubrik, förklaring: t.forklaring, tecken: t.tecken, emot: t.emot });
+
 export function okandaNamn(text, kant) {
   const hela = ` ${platt(allText(kant))} `;
   const ut = [];
@@ -291,7 +357,7 @@ export function okandaNamn(text, kant) {
   return [...new Set(ut)];
 }
 
-// → { ok: true, miss: { dom, slag, forklaring, annorlunda, kallor }, meta } eller { ok: false, error }.
+// → { ok: true, miss: { dom, rubrik, forklaring, tecken, emot, kallor }, meta } eller { ok: false, error }.
 export async function skrivMiss(r, rapport, { namn = {}, fore = {}, claude = claudeSvar, now = () => new Date() } = {}) {
   const underlag = missUnderlag(r, rapport, { namn, fore });
   const rakneord = avrundat(underlag.före_avspark);
@@ -313,19 +379,11 @@ export async function skrivMiss(r, rapport, { namn = {}, fore = {}, claude = cla
     if (svar.refused) return { ok: false, error: 'Claude avböjde.' };
     let j = null;
     try { j = jsonOf(svar.content); } catch { /* skrivs om */ }
-    const forklaring = j && str(j['förklaring']);
-    const annorlunda = j && str(j.annorlunda);
-    const slag = j && str(j.slag);
-    const why = [];
-    if (!forklaring || !annorlunda) why.push('inte båda delarna i rätt form');
-    else {
-      const kant = [underlag, rakneord, read.join('\n')];
-      why.push(...textFel('förklaringen', forklaring, uc.ord.forklaring, kant), ...textFel('annorlunda', annorlunda, uc.ord.annorlunda, kant));
-      if (slag !== 'inget' && !Object.hasOwn(uc.slag, slag || '')) why.push(`slag är inte ett av orden (${slag})`);
-    }
+    const t = missTexter(j);
+    const why = t ? missFel(t, [underlag, rakneord, read.join('\n')]) : ['inte alla delarna i rätt form'];
     if (!why.length) {
       const { fix, list } = citer(Array.isArray(j['källor']) ? j['källor'].filter((x) => x && typeof x.url === 'string') : [], seen);
-      return { ok: true, meta, miss: { dom: domen(r), slag: slag === 'inget' ? null : slag, forklaring: fix(forklaring), annorlunda: fix(annorlunda), kallor: list }, model: svar.model };
+      return { ok: true, meta, miss: { dom: domen(r), rubrik: fix(t.rubrik), forklaring: fix(t.forklaring), tecken: t.tecken.map((x) => ({ slag: x.slag, text: fix(x.text) })), emot: fix(t.emot), kallor: list }, model: svar.model };
     }
     problem = why.join('; ');
     if (i === uc.attempts) break;
@@ -334,40 +392,53 @@ export async function skrivMiss(r, rapport, { namn = {}, fore = {}, claude = cla
   return { ok: false, error: `${r.match}: ${problem}` };
 }
 
-// ---------- genomläsningen och slutsatsen ----------
+// ---------- genomläsningen, träffarna och slutsatsen ----------
 
-// Hänvisningarna ([1]) hör till källistan i filen, inte till texten.
-const utanHanvisning = (t) => String(t || '').replace(/\s*\[[\d,;\s]+\]/g, '').trim();
+const klockan = (start, min) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' }).format(new Date(Date.parse(start) + min * 60000)).replace(':', '.');
 
-// Det redaktören får: omgången i siffror, träffarna som satt mot chansen och texterna.
+// Det redaktören får: omgången i siffror, hur det svängde, var och en, träffarna med tecknen och missarnas texter.
 // tidigare: [{ datum, rader, tecken: tecknen som gicks förbi, eller null när omgången inte är utvärderad så }].
-export function slutsatsUnderlag(rader, missar, tidigare = []) {
+// fore: match-id → { tecken }, forlopp: forloppet().
+export function slutsatsUnderlag(rader, missar, tidigare = [], { fore = new Map(), forlopp = null, namn = {} } = {}) {
   const siffror = (rr) => {
     const med = rr.filter((r) => r.kupong && r.chans && r.utfall != null);
     return { rätt: med.filter((r) => !r.gangMiss).length, matcher: med.length, väntat: med1(med.reduce((s, r) => s + chansen(r.kupong, r.chans), 0) / 100) };
   };
-  const tur = rader.filter((r) => r.kupong && r.chans && r.utfall != null && !r.gangMiss && chansen(r.kupong, r.chans) < uc.slutsats.turUnder)
-    .sort((a, b) => chansen(a.kupong, a.chans) - chansen(b.kupong, b.chans)).slice(0, uc.slutsats.tur);
+  const per = new Map(rader.map((r) => [r.id, r]));
+  const topp = forlopp && forlopp.steg.reduce((a, b) => (b[1] > a[1] ? b : a));
+  const slutet = forlopp && forlopp.steg.filter((x) => x[4] > 0).slice(-4);
+  const traffar = rader.filter((r) => r.kupong && r.chans && r.utfall != null && !r.gangMiss && chansen(r.kupong, r.chans) < uc.slutsats.traffUnder);
+  const alla = Object.keys(namn).filter((id) => rader.some((r) => r.tips[id]));
   return {
-    omgången: siffror(rader),
-    träffar_med_tur: tur.map((r) => ({ match: r.match, resultat: r.resultat, 'chansen i procent': chansen(r.kupong, r.chans) })),
+    omgången: {
+      ...siffror(rader),
+      ...(topp ? { 'som mest rätt just nu': `${topp[1]}, klockan ${klockan(forlopp.start, topp[0])}` } : {}),
+      ...(slutet ? { 'de sista ändringarna': slutet.map((x) => `klockan ${klockan(forlopp.start, x[0])}: ${x[3] > 0 ? 'rätt' : 'fel'} i ${per.get(x[2]).match} (${x[1]} rätt just då)`) } : {}),
+    },
+    var_och_en: Object.fromEntries(alla.map((id) => [namn[id], {
+      'rätt på sin egen rad': rader.filter((r) => r.utfall != null && satt(r.tips[id], r.utfall)).length,
+      'hade rätt på av missarna': missar.filter(({ r }) => satt(r.tips[id], r.utfall)).map(({ r }) => r.match),
+    }])),
+    träffarna: traffar.map((r) => ({
+      nr: r.nr, match: r.match, resultat: r.resultat, 'vi tippade': r.kupong, 'chansen i procent': chansen(r.kupong, r.chans), 'chanser före avspark': procent(r.chans),
+      ...(fore.get(r.id) && fore.get(r.id).tecken ? { tecknen: iOrd(fore.get(r.id).tecken.vag).filter((x) => x.tydlighet !== 'svagt') } : {}),
+    })),
     tidigare_omgångar: tidigare.map((o) => ({ datum: o.datum, ...siffror(o.rader), ...(o.tecken ? { 'tecknen vi gick förbi': o.tecken } : {}) })),
-    missarna: missar.map(({ r, m }) => ({ nr: r.nr, match: r.match, resultat: r.resultat, slag: rubriken(m), förklaring: utanHanvisning(m.forklaring), annorlunda: utanHanvisning(m.annorlunda) })),
+    missarna: missar.map(({ r, m }) => ({ nr: r.nr, match: r.match, resultat: r.resultat, 'vi tippade': r.kupong, ...(m.tecken.length ? {} : { dom: `${uc.domar[m.dom]}, inget tecken på förhand` }), ...tillClaude(rena(m)) })),
   };
 }
-// Ordet i rödpenna: tecknet, eller domen när inget tecken fanns.
-const rubriken = (m) => (m.slag ? uc.slag[m.slag] : `${uc.domar[m.dom]} (inget tecken på förhand)`);
 
-// Läser igenom texterna tillsammans och skriver slutsatsen. missar: [{ r: raden, m: missen }].
-// → { slutsats, texter: match-id → { forklaring, annorlunda }, meta, fel }. Det som inte går igenom kontrollerna
+// Läser igenom texterna tillsammans, skriver om träffarna och slutsatsen. missar: [{ r: raden, m: missen }].
+// → { rubrik, slutsats, traffar: [{ id, nr, text }], texter: match-id → texterna, meta, fel }. Det som inte går igenom kontrollerna
 // lämnas som det var: en text behåller sin första form, och slutsatsen blir null.
-export async function lasIgenom(rader, missar, { tidigare = [], claude = claudeSvar } = {}) {
-  const data = slutsatsUnderlag(rader, missar, tidigare);
+export async function lasIgenom(rader, missar, { tidigare = [], fore, forlopp, namn, claude = claudeSvar } = {}) {
+  const data = slutsatsUnderlag(rader, missar, tidigare, { fore, forlopp, namn });
   const s = uc.slutsats;
+  const kant = [data, avrundat(data)];
   const opts = { system: s.prompt.replace('{SPRAK}', uc.sprak), tools: [], model: uc.model, effort: s.effort, timeoutMs: uc.timeoutMs };
   const meta = { searches: 0, fetches: 0, seconds: 0, dollars: 0 };
   let prompt = JSON.stringify(data);
-  let ut = { slutsats: null, texter: {}, fel: null };
+  let ut = { rubrik: null, slutsats: null, traffar: [], texter: {}, fel: null };
   for (let i = 1; i <= uc.attempts; i++) {
     const svar = await claude({ ...opts, prompt });
     for (const k of Object.keys(meta)) meta[k] += svar[k] || 0;
@@ -375,29 +446,39 @@ export async function lasIgenom(rader, missar, { tidigare = [], claude = claudeS
     let j = null;
     try { j = jsonOf(svar.content); } catch { /* skrivs om */ }
     const why = [];
-    const slutsats = j && str(j.slutsats);
+    const en = (vad, text, max) => {
+      const t = str(text);
+      if (!t) { why.push(`${vad} saknas`); return null; }
+      const om = textFel(vad, t, max, kant);
+      why.push(...om);
+      return om.length ? null : utanHanvisning(t);
+    };
+    const rubrik = en('rubriken', j && j.rubrik, s.ord.rubrik);
+    const slutsats = en('slutsatsen', j && j.slutsats, s.ord.slutsats);
+    const traffar = [];
+    for (const x of ((j && Array.isArray(j['träffar']) && j['träffar']) || []).slice(0, s.traffar)) {
+      const r = data.träffarna.some((y) => y.nr === Number(x && x.nr)) && rader.find((y) => y.nr === Number(x.nr));
+      const text = r && en(`träffen ${r.nr}`, x.text, s.ord.traff);
+      if (text) traffar.push({ id: r.id, nr: r.nr, text });
+    }
     const texter = {};
-    if (!slutsats) why.push('slutsatsen saknas');
-    const omSlutsats = slutsats ? textFel('slutsatsen', slutsats, s.ord, [data]) : [];
-    why.push(...omSlutsats);
-    for (const { r } of missar) {
-      const x = j && Array.isArray(j.texter) && j.texter.find((t) => t && Number(t.nr) === r.nr);
-      const forklaring = x && str(x['förklaring']);
-      const annorlunda = x && str(x.annorlunda);
-      if (!forklaring || !annorlunda) { why.push(`match ${r.nr} saknas`); continue; }
-      const om = [...textFel(`förklaringen till match ${r.nr}`, forklaring, uc.ord.forklaring, [data]), ...textFel(`annorlunda till match ${r.nr}`, annorlunda, uc.ord.annorlunda, [data])];
-      if (!om.length) texter[r.id] = { forklaring: utanHanvisning(forklaring), annorlunda: utanHanvisning(annorlunda) };
+    for (const { r, m } of missar) {
+      const t = missTexter(j && Array.isArray(j.texter) && j.texter.find((x) => x && Number(x.nr) === r.nr));
+      if (!t) { why.push(`match ${r.nr} saknas eller har inte alla delar`); continue; }
+      const om = missFel(t, kant, ` till match ${r.nr}`);
+      if (t.tecken.map((x) => x.slag).join() !== m.tecken.map((x) => x.slag).join()) om.push(`match ${r.nr} ska ha samma tecken i samma ordning`);
+      if (!om.length) texter[r.id] = rena(t);
       why.push(...om);
     }
     // (det bästa hittills: ett andra försök får inte göra det sämre)
-    ut = { slutsats: slutsats && !omSlutsats.length ? slutsats : ut.slutsats, texter: { ...ut.texter, ...texter }, fel: why.join('; ') || null };
+    ut = { rubrik: rubrik ? rubrik.replace(/\.$/, '') : ut.rubrik, slutsats: slutsats || ut.slutsats, traffar: traffar.length ? traffar : ut.traffar, texter: { ...ut.texter, ...texter }, fel: why.join('; ') || null };
     if (!why.length) break;
     prompt = `${JSON.stringify(data)}\n\nDitt förra svar:\n${svar.content}\n\nDet hade fel: ${ut.fel}. Rätta det och svara med hela samma JSON.`;
   }
   return { ...ut, meta };
 }
 
-// Letar sakfel i de färdiga texterna till en miss och rättar dem. → { text: { forklaring, annorlunda }, fel: [], meta }.
+// Letar sakfel i de färdiga texterna till en miss och rättar dem. → { text: texterna, fel: [], meta }.
 // En rättelse som inte går igenom kontrollerna används inte. (En match som bara gick att läsa om på nätet granskas
 // inte: sidorna finns inte kvar.)
 export async function granska(r, rapport, text, { namn = {}, fore = {}, claude = claudeSvar } = {}) {
@@ -405,7 +486,7 @@ export async function granska(r, rapport, text, { namn = {}, fore = {}, claude =
   const g = uc.granskning;
   const underlag = missUnderlag(r, rapport, { namn, fore });
   const kant = [underlag, avrundat(underlag.före_avspark)];
-  const data = JSON.stringify({ underlag, texterna: { förklaring: text.forklaring, annorlunda: text.annorlunda } });
+  const data = JSON.stringify({ underlag, texterna: tillClaude(text) });
   const meta = { searches: 0, fetches: 0, seconds: 0, dollars: 0 };
   const fel = [];
   let prompt = data;
@@ -414,14 +495,14 @@ export async function granska(r, rapport, text, { namn = {}, fore = {}, claude =
     for (const k of Object.keys(meta)) meta[k] += svar[k] || 0;
     let j = null;
     try { j = jsonOf(svar.content); } catch { /* frågas igen */ }
-    const forklaring = j && str(j['förklaring']);
-    const annorlunda = j && str(j.annorlunda);
+    const t = missTexter(j);
     let why = ['inget svar i rätt form'];
-    if (forklaring && annorlunda && Array.isArray(j.fel)) {
+    if (t && Array.isArray(j.fel)) {
       if (i === 1 || !fel.length) fel.push(...j.fel.map(str).filter(Boolean));
       if (!fel.length) return { text, fel, meta };
-      why = [...textFel('förklaringen', forklaring, uc.ord.forklaring, kant), ...textFel('annorlunda', annorlunda, uc.ord.annorlunda, kant)];
-      if (!why.length) return { text: { forklaring: utanHanvisning(forklaring), annorlunda: utanHanvisning(annorlunda) }, fel, meta };
+      why = missFel(t, kant);
+      if (t.tecken.map((x) => x.slag).join() !== text.tecken.map((x) => x.slag).join()) why.push('tecknen ska vara samma, i samma ordning');
+      if (!why.length) return { text: rena(t), fel, meta };
     }
     if (i === uc.attempts) fel.push(`rättelsen gick inte att använda: ${why.join('; ')}`);
     prompt = `${data}\n\nDitt förra svar:\n${svar.content}\n\nRättelsen gick inte att använda: ${why.join('; ')}. Rätta samma sakfel igen och svara med samma JSON.`;
@@ -476,16 +557,20 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
   // Läget före avspark och matchrapporten, match för match.
   const fore = new Map();
   const rapporter = new Map();
+  const korta = new Map();
   for (const m of omgang.matcher.filter((x) => !x.struken)) {
     const id = String(m.id);
     try {
       const d = await matchfilen(id, { site, fetchImpl });
       if (!d) continue;
-      const rapport = await matchrapporten(d, { fetchImpl });
+      const ra = await matchrapporten(d, { fetchImpl });
+      const rapport = ra && rapportAv(ra, { hemma: d.match.home, borta: d.match.away });
       if (rapport) rapporter.set(id, rapport);
+      const k = ra && iKorthet(ra);
+      if (k) korta.set(id, k);
       const x = { skador: skadorna(d), skrivet: skrivetFore(id, m.avspark, lasFore) };
       fore.set(id, x);
-      x.tecken = await tecknen(d, { fetchImpl, minne, medElvan: true });
+      x.tecken = await tecknen(d, { fetchImpl, minne, medElvan: true, folk: Array.isArray(m.folket) ? m.folket : null });
     } catch (err) { logg(`utvärdering: underlaget till ${m.match}: ${err.message}`); }
   }
   const forhand = new Map([...fore].filter(([, x]) => x.tecken).map(([id, x]) => [id, kortTecken(x.tecken)]));
@@ -508,25 +593,25 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
     if (s.model) model = s.model;
     delar[r.id] = s.miss;
     sparaDelar();
-    logg(`utvärdering: ${r.match}: ${s.miss.slag || s.miss.dom} (${s.meta.seconds} s, ${s.meta.searches} sökningar, ${s.meta.fetches} sidor)`);
+    logg(`utvärdering: ${r.match}: ${s.miss.tecken.map((t) => t.slag).join(', ') || s.miss.dom} (${s.meta.seconds} s, ${s.meta.searches} sökningar, ${s.meta.fetches} sidor)`);
   }
   if (missade.length && !missade.some((r) => delar[r.id])) throw new Error(fel[0] || 'ingen miss gick att skriva');
 
   // Genomläsningen: alla texter tillsammans, och slutsatsen. (Utan gängets kupong finns ingen omgång att döma.)
-  const texter = Object.fromEntries(missade.filter((r) => delar[r.id]).map((r) => [r.id, { ...delar[r.id], forklaring: utanHanvisning(delar[r.id].forklaring), annorlunda: utanHanvisning(delar[r.id].annorlunda) }]));
-  let slutsats = null;
+  const texter = Object.fromEntries(missade.filter((r) => delar[r.id]).map((r) => [r.id, { ...delar[r.id], ...rena(delar[r.id]) }]));
+  const forlopp = forloppet(rader, korta);
+  let runt = { rubrik: null, slutsats: null, traffar: [] };
   if (rader.some((r) => r.kupong)) {
     const tidigare = ((historik && historik.omgangar) || []).filter((o) => o.klar && o.id < omgang.id)
       .map((o) => {
         const u = ((fil && fil.omgangar) || []).find((x) => x.id === o.id);
-        const slag = u && u.missar.every((m) => m.slag !== undefined) ? u.missar.map((m) => (m.slag ? uc.slag[m.slag] : 'inget')) : null;
-        return { datum: o.datum, rader: rakna(o, kuponger, new Map()), tecken: slag };
+        return { datum: o.datum, rader: rakna(o, kuponger, new Map()), tecken: u ? u.missar.flatMap((m) => (m.tecken ? m.tecken.map((t) => t.slag) : [m.slag]).filter(Boolean).map((x) => uc.slag[x])) : null };
       })
       .filter((o) => o.rader.some((r) => r.kupong)).slice(-uc.slutsats.tidigare);
-    const g = await lasIgenom(rader, missade.filter((r) => delar[r.id]).map((r) => ({ r, m: delar[r.id] })), { tidigare, claude });
+    const g = await lasIgenom(rader, missade.filter((r) => delar[r.id]).map((r) => ({ r, m: delar[r.id] })), { tidigare, fore, forlopp, namn, claude });
     plussa(g.meta);
     if (g.fel) logg(`utvärdering: genomläsningen: ${g.fel}`);
-    slutsats = g.slutsats;
+    runt = { rubrik: g.rubrik, slutsats: g.slutsats, traffar: g.traffar };
     for (const [id, t] of Object.entries(g.texter)) Object.assign(texter[id], t);
   }
 
@@ -559,7 +644,7 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
     const lagen = [...new Set(omgang.matcher.flatMap((m) => String(m.match).split(' – ')).flatMap((x) => [x, ...x.split(' ').filter((o) => o.length > 5 && !/^(United|County|Athletic|Wanderers|Rangers|Rovers|Albion|Hotspur|Orient|Argyle|Forest|Palace|Villa)$/.test(o))]))];
     const f = await foreslaNya(rader.filter((r) => r.utfall != null && r.arkiv).map((r) => ({
       nr: r.nr, match: r.match, 'chanser i procent': procent(r.chans), 'analysens tips': r.analys, satt: r.analysMiss ? 'nej' : 'ja', resultat: r.resultat, 'tecknet som kom': T[r.utfall],
-      ...(delar[r.id] ? { 'tecknet vi gick förbi': delar[r.id].slag ? texter[r.id].annorlunda : `inget (${uc.domar[delar[r.id].dom].toLowerCase()})` } : {}),
+      ...(delar[r.id] ? { 'tecknet vi gick förbi': delar[r.id].tecken.length ? texter[r.id].tecken.map((t) => `${uc.slag[t.slag]}: ${t.text}`).join(' ') : `inget (${uc.domar[delar[r.id].dom].toLowerCase()})` } : {}),
       ...(rapporter.has(r.id) && rapporter.get(r.id)['röda kort'] !== 'inga' ? { 'röda kort': rapporter.get(r.id)['röda kort'] } : {}),
       ...(r.arkiv.forhand ? { 'tecknen på förhand': r.arkiv.forhand } : {}),
       'analysen före avspark': [r.arkiv.ingress, ...r.arkiv.stycken, r.arkiv.tips].filter(Boolean).join('\n'),
@@ -590,12 +675,14 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
   const medRad = (r) => ({
     id: r.id, nr: r.nr, match: r.match, gang: r.kupong, tips: r.tips, analys: r.analys,
     utfall: T[r.utfall], resultat: r.resultat, chans: r.kupong ? chansen(r.kupong, r.chans) : null, chansen: r.chans, ...texter[r.id],
+    ...(fore.get(r.id) && fore.get(r.id).tecken ? { vag: fore.get(r.id).tecken.vag.map((x) => [x.id, x.till === 'X' ? 'x' : x.till === 'home' ? 'h' : 'b', x.z]) } : {}),
+    ...(korta.has(r.id) && skotten(korta.get(r.id)) ? { skott: skotten(korta.get(r.id)) } : {}),
   });
   const kup = rader.filter((r) => r.kupong && r.utfall != null);
   const post = {
     id: omgang.id, namn: omgang.namn || null, datum: omgang.datum, skriven: now().toISOString(), model, version: uc.promptVersion,
     tecken: kup.length ? { ok: kup.filter((r) => !r.gangMiss).length, n: kup.length, vantat: Math.round(kup.reduce((s, r) => s + (chansen(r.kupong, r.chans) || 0), 0) / 10) / 10 } : null,
-    slutsats, missar: missade.filter((r) => delar[r.id]).map(medRad),
+    ...runt, ...(forlopp ? { forlopp } : {}), missar: missade.filter((r) => delar[r.id]).map(medRad),
   };
   const gamla = (fil && fil.omgangar) || [];
   const matning = [...((fil && fil.matning && fil.matning.omgangar) || []).filter((o) => o.id !== omgang.id), matningen(omgang, iOmgangen)].sort((a, b) => a.id.localeCompare(b.id));
