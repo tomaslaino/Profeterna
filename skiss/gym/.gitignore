@@ -1,0 +1,8 @@
+cache/
+prof-*/
+port
+srvpid
+sidor/bild/
+*.log
+*.ut
+/*.png
