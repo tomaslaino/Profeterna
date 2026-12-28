@@ -177,29 +177,27 @@
       t: 'Hur svåra lagets tio senaste motståndare är i genomsnitt, enligt modellens styrka just nu. Talet är motståndarens chans mot divisionens mittenlag på neutral plan, där oavgjort räknas som en halv vinst: 50 är lika bra som mittenlaget, och ju högre, desto svårare. Inget lag ligger på 0 eller 100, eftersom ingen match är avgjord på förhand. Ett högt tal betyder att resultaten har kommit mot svårt motstånd.',
       ex: tioMotEx,
     },
-    // KURVAN i xG-fliken (sedan 2026-11-18): början av säsongen mot de
-    // senaste tre matcherna, som exempel
+    // KURVAN i xG-fliken (sedan 2026-11-18): lagets fem senaste matcher mot
+    // ett mittenlag (sedan 2026-12-28 är det den raka mittlinjen), eller i
+    // Nations League, utan mittenlagets värden, de tre första mot de tre senaste
     kurvan: {
       e: 'KURVAN', n: 'xG MATCH FÖR MATCH',
-      // (mot ett mittenlag när lagfilens serie har mittenlagets värden, sedan
-      // 2026-11-19; annars, som i Nations League, lagets och motståndarnas xG)
       t: ({ m }) => (m && ['unl', 'emk', 'vsk'].includes(m.comp)
-        ? 'Lagets chanser i Nations League match för match. Varje punkt är snittet av tre matcher, så att en enstaka match inte drar iväg, och under den står motståndaren i den sista av dem. Den ljusa linjen är lagets egen xG och den gröna motståndarnas. Där den ljusa ligger över den gröna är fältet mellan dem fyllt: där skapade laget mer än det släppte till.'
-        : 'Lagets xG-skillnad i ligan match för match, alltså det laget skapade minus det laget släppte till. Varje punkt är snittet av tre matcher, och under den står motståndaren i den sista av dem. Den prickade linjen är vad ett mittenlag hade fått mot samma motståndare, hemma eller borta, enligt modellen: den ligger högt mot lätta motståndare och lågt mot svåra. Där lagets linje ligger över den prickade var laget bättre än så och fältet är ljust, annars är det svagt.'),
+        ? 'Lagets chanser i Nations League match för match, med den första matchen till vänster och den senaste till höger. Varje punkt är snittet av tre matcher, så att en enstaka match inte drar iväg. Den ljusa linjen är lagets egen xG och den gröna motståndarnas. Där den ljusa ligger över den gröna är fältet mellan dem fyllt: där skapade laget mer än det släppte till.'
+        : 'Hur bra laget spelar i ligan, räknat på chanserna (xG) det skapar och släpper till. Strecket i mitten är vad ett mittenlag hade fått mot samma motståndare: över det spelar laget bättre, under det sämre. Topplag och bottenlag är ungefär den nivå som divisionens tre bästa och tre sämsta lag har hållit under säsongen. Varje punkt är snittet av fem matcher, och den senaste står till höger.'),
       ex: ({ namn, t }) => {
         const l = t && t.fd && t.fd.serie;
         if (!l || l.length < 6) return null;
-        const sist = l.slice(-3);
-        const s3 = (x, f) => x.reduce((a, y) => a + f(y), 0) / x.length;
-        const tal = (v) => `${v > 0 ? '+' : ''}${dec(v, 2)}`;
+        const s = (x, f) => x.reduce((a, y) => a + f(y), 0) / x.length;
+        const sist = l.slice(-5);
         if (sist.every((y) => y.length >= 5)) {
-          const lagt = s3(sist, (y) => y[1] - y[2]);
-          const mitt = s3(sist, (y) => y[3] - y[4]);
-          return `${namn} hade ${tal(lagt)} i xG-skillnad per match i de tre senaste matcherna. Ett mittenlag hade haft ${tal(mitt)} mot samma motståndare, så ${namn} var ${lagt >= mitt ? 'bättre' : 'sämre'} än så.`;
+          const v = Math.round(100 * s(sist, (y) => (y[1] - y[2]) - (y[3] - y[4]))) / 100;
+          return v === 0 ? `${namn} har spelat precis som ett mittenlag i de fem senaste matcherna.`
+            : `${namn} har spelat ${v > 0 ? 'bättre' : 'sämre'} än ett mittenlag i de fem senaste matcherna: ${dec(Math.abs(v), 2)} xG ${v > 0 ? 'över' : 'under'} strecket per match.`;
         }
-        const forst = l.slice(0, 3);
-        const d1 = (x, j) => dec(s3(x, (y) => y[j]));
-        return `${namn} skapade ${d1(forst, 1)} xG per match i de tre första matcherna och ${d1(sist, 1)} i de tre senaste, och släppte till ${d1(forst, 2)} och ${d1(sist, 2)}.`;
+        const d1 = (x, j) => dec(s(x, (y) => y[j]), 1);
+        const [forst, sist3] = [l.slice(0, 3), l.slice(-3)];
+        return `${namn} skapade ${d1(forst, 1)} xG per match i de tre första matcherna och ${d1(sist3, 1)} i de tre senaste, och släppte till ${d1(forst, 2)} och ${d1(sist3, 2)}.`;
       },
     },
     'tio-matcher': {

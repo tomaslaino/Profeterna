@@ -574,14 +574,7 @@ export async function dator(o) {
     g.fillStyle = FARG.bak;
     g.fillRect(0, 0, c.width, c.height);
     if (rader) {
-      let L = lage || RADER;
-      // (raderna som är bredare än skärmen, KURVANS paneler med pilarna: texten
-      // så mycket mindre att de ryms, ungefär som i terminalen)
-      if (!lage) {
-        g.font = `${L.f}px "VT323", monospace`;
-        const langst = Math.max(...rader.filter((r) => !r.kl).map((r) => r.reduce((s, [t]) => s + t.length, 0))) * g.measureText('M').width;
-        if (langst > L.hoger - L.x) L = { ...L, f: (L.f * (L.hoger - L.x)) / langst };
-      }
+      const L = lage || RADER;
       const f = L.f;
       const lh = f * L.rad;
       const k34 = f / RADER.f;
@@ -670,10 +663,6 @@ export async function dator(o) {
             // KURVANS teckenförklaring: lagets linje (ljus) och motståndarnas (grön)
             g.fillStyle = k === 'lks' ? FARG.v : FARG[''];
             g.fillRect(x, y + lh / 2 - 1.5 * k34, w, 3 * k34);
-          } else if (k === 'lkp') {
-            // och mittenlagets prickade linje
-            g.fillStyle = FARG[''];
-            for (let j = 0; j < w; j += cw * 0.55) g.fillRect(x + j, y + lh / 2 - 1.5 * k34, 3 * k34, 3 * k34);
           } else if (k === 'kv' && fig) {
             kurva(g, fig, x, y - 2, w, lh, k34);
           }
@@ -703,21 +692,15 @@ export async function dator(o) {
   // Matchaktens KURVAN (kurvBit i rum-register.js, sedan 2026-11-18) på
   // skärmen: samma figur som i terminalen, från biten (x0, y0, bredd) och ner
   // över fig.k rader – de vågräta strecken, fälten och linjerna med sitt sken
-  // (mot ett mittenlag sedan 2026-11-19: mittenlagets linje prickad, fältet
-  // ljust där laget var bättre och svagt där det var sämre)
-  const KURV_FARG = { kl: 'rgba(65,255,110,.12)', kg: 'rgba(65,255,110,.2)', k0: null, kf: 'rgba(65,255,110,.16)', kfo: 'rgba(201,255,215,.2)', kfs: 'rgba(65,255,110,.07)' };
+  // (mot ett mittenlag: fältet ljust där laget var bättre och svagt där det var sämre)
+  const KURV_FARG = { kg: 'rgba(65,255,110,.2)', k0: null, kf: 'rgba(65,255,110,.16)', kfo: 'rgba(201,255,215,.2)', kfs: 'rgba(65,255,110,.07)' };
   function kurva(g, fig, x0, y0, bredd, lh, k34) {
     const { w, k } = fig;
-    const X = (i) => x0 + ((fig.x0 + i * fig.dx) / w) * bredd;
+    const n = fig.N;
+    const X = (i) => x0 + ((n > 1 ? 0.5 + (i * (w - 1)) / (n - 1) : w / 2) / w) * bredd;
     const Y = (v) => y0 + Math.max(0.05, Math.min(k - 0.05, fig.y0 - v * fig.ry)) * lh;
     g.save();
-    // (matcherna före och efter dem som syns klipps vid panelens kanter)
-    g.beginPath();
-    g.rect(x0, y0 - lh, bredd, (k + 2) * lh);
-    g.clip();
     g.shadowColor = 'transparent';
-    g.fillStyle = KURV_FARG.kl;
-    for (const i of fig.lod) g.fillRect(X(i) - k34 / 2, y0, k34, k * lh);
     for (const [v, kl] of fig.vagar) {
       const h = (kl === 'k0' ? 1.5 : 1) * k34;
       g.fillStyle = KURV_FARG[kl] || FARG.d;
@@ -736,17 +719,13 @@ export async function dator(o) {
     g.shadowBlur = 8 * k34;
     g.lineJoin = 'round';
     for (const [l, kl] of fig.linjer) {
-      const prick = kl === 'kvan';
       g.strokeStyle = kl === 'ks' ? FARG.v : FARG[''];
-      g.lineWidth = (kl === 'ks' || prick ? 2.6 : 2) * k34;
-      g.lineCap = prick ? 'round' : 'butt';
-      g.setLineDash(prick ? [0.1, 6 * k34] : []);
+      g.lineWidth = (kl === 'ks' ? 2.6 : 2) * k34;
       g.beginPath();
       let i0 = true;
       l.forEach((v, i) => { if (v == null) { i0 = true; return; } if (i0) g.moveTo(X(i), Y(v)); else g.lineTo(X(i), Y(v)); i0 = false; });
       g.stroke();
     }
-    g.setLineDash([]);
     g.restore();
   }
 

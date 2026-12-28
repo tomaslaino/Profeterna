@@ -255,11 +255,8 @@ window.RumRegister = (() => {
     : k ? `<span class="${k}">${esc(t)}</span>` : esc(t));
   // KURVAN i matchaktens xG (kurvan nedan): figuren i en bit av mellanslag,
   // lika bred som panelen, som går ner över x.k rader (rum-register.css). x:
-  // { w tecken, k rader, x0 tecknet där plats 0 står, dx tecken per plats
-  // (matcherna; de som hamnar utanför panelen klipps vid kanten, så att
-  // linjen går ut dit det finns fler), y0 raden för värdet 0, ry rader per
-  // 1,0, lod platserna med ett svagt lodrätt streck (från punkten ner till
-  // motståndaren), vagar [värde, klass] (de vågräta strecken), falt [lista av
+  // { w tecken, k rader, N platser (matcherna), y0 raden för värdet 0, ry
+  // rader per 1,0, vagar [värde, klass] (de vågräta strecken), falt [lista av
   // månghörningar av [plats, värde], klass] och linjer [värden, klass] (null
   // där värdet saknas: linjen bryts) }. Linjerna har samma tjocklek hur
   // figuren än dras ut (non-scaling-stroke), och skärmen i rummet ritar
@@ -273,7 +270,7 @@ window.RumRegister = (() => {
     const falt = ([ps, kl]) => (ps.length ? `<path class="${kl}" d="${ps.map((p) => `M${p.map(([i, v]) => `${X(i)},${Y(v)}`).join('L')}Z`).join('')}"/>` : '');
     const vag = ([v, kl]) => `<line class="${kl}" x1="0" x2="${w}" y1="${Y(v)}" y2="${Y(v)}"/>`;
     return `<span class="kv" style="--k:${k}">${esc(t)}<svg viewBox="0 0 ${w} ${k}" preserveAspectRatio="none" aria-hidden="true">` +
-      `${x.lod.map((i) => `<line class="kl" x1="${X(i)}" x2="${X(i)}" y1="0" y2="${k}"/>`).join('')}${x.vagar.map(vag).join('')}${x.falt.map(falt).join('')}${x.linjer.map(linje).join('')}</svg></span>`;
+      `${x.vagar.map(vag).join('')}${x.falt.map(falt).join('')}${x.linjer.map(linje).join('')}</svg></span>`;
   }
   // (en linje med luckor som delar av [plats, värde] utan null)
   function kurvBitar(l) {
@@ -284,7 +281,7 @@ window.RumRegister = (() => {
   }
   // (figurens mått: plats i, också mellan två, i tecken från panelens
   // vänsterkant, och värdet v i rader från figurens överkant)
-  const kurvX = (x, i) => x.x0 + i * x.dx;
+  const kurvX = (x, i) => { const n = x.N || x.f.length; return n > 1 ? 0.5 + (i * (x.w - 1)) / (n - 1) : x.w / 2; };
   const kurvY = (x, v) => Math.max(0.05, Math.min(x.k - 0.05, x.y0 - v * x.ry));
   // Bitar i följd med samma fråga blir en tryckbar bit (mätaren och platsen
   // i korten, som leder till rankningen): ett ställe att trycka på och en
@@ -885,32 +882,24 @@ window.RumRegister = (() => {
     // skisser – Blockkurvan, Oscilloskopet, Matchstaplarna och Pilen vid
     // talet – efter frågan om hur datorn kunde visa vart ett lag är på väg):
     // en sida i matchaktens xG med lagen match för match under säsongen
-    // (fd.serie i lagfilen, ligan; för landslagen Nations League), i snitt
-    // över tre matcher (färre i början). På datorn står lagen sida vid sida
+    // (fd.serie i lagfilen, ligan; för landslagen Nations League). På datorn står lagen sida vid sida
     // under sina namn, med värdena i etiketternas spalt mellan dem; i
     // telefonen under varandra med namnet över och värdena till vänster.
     // Under figuren månaderna. Med dolda resultat ett ?.
     //
-    // Motståndarna (sedan 2026-12-28, användarens önskemål): under varje punkt
-    // står lagets motståndare med tre bokstäver (fd.mot), och eftersom de tar
-    // fyra tecken var ryms bara de senaste matcherna. Pilarna på var sida om
-    // raden (#kurv:-1 och #kurv:1) går bakåt och framåt i säsongen, båda lagen
-    // på en gång, en sida i taget med en match kvar från den förra. A.kurv
-    // minns hur långt bak man är i matchen. På datorn är panelerna så breda
-    // som skärmen räcker till, utåt från etiketternas spalt.
-    //
-    // Mot ett mittenlag (sedan 2026-11-19, användarens val B bland tre skisser
-    // efter frågan hur motståndets svårighet kunde synas i kurvan – samma dag
-    // först som staplar och sedan som tal under kurvan, som hen ville bli av
-    // med): den ljusa linjen är lagets xG-skillnad (skapat minus släppt till)
-    // och den prickade vad ett mittenlag hade fått mot samma motståndare,
-    // hemma eller borta (fd.serie[i][3] och [4], modellens väntade mål). Den
-    // prickade ligger högt mot lätta motståndare och lågt mot svåra, och
-    // fältet mellan linjerna är ljust där laget var bättre än så, svagt där
-    // det var sämre. Har inget av lagen mittenlagets värden (Nations League)
-    // är kurvan som förut: lagets xG ljus, motståndarnas grön, fältet fyllt
-    // där laget skapade mer.
-    const KURVA = { k: 9, ru: 3, ktel: 6, kteln: 5, rutel: 2, snitt: 3, kod: 4, pil: 3 };
+    // Den raka mittlinjen (sedan 2026-12-28, användarens val A bland tre
+    // skisser efter "hur hade du gjort det mer pedagogiskt?"): mittenlaget är
+    // det raka strecket i mitten och lagets enda linje hur mycket bättre eller
+    // sämre det var än så, mot samma motståndare hemma eller borta (skapat
+    // minus släppt till, minus detsamma för mittenlaget, fd.serie[i][3] och
+    // [4]), i snitt över fem matcher. I stället för tal står TOPPLAG,
+    // MITTENLAG och BOTTENLAG (kurvNiva). Från 2026-11-19 rörde sig
+    // mittenlaget också, som en prickad linje, och i några timmar 2026-12-28
+    // stod motståndarna under punkterna med pilar att bläddra med; användaren
+    // ville ha bort dem. Har inget av lagen mittenlagets värden (Nations
+    // League) är kurvan som från början: lagets xG ljus, motståndarnas grön,
+    // fältet fyllt där laget skapade mer, i snitt över tre matcher.
+    const KURVA = { k: 9, ru: 3, ktel: 6, rutel: 2, snitt: 3, kmtel: 7, niva: 2, snittm: 5, ord: ['TOPPLAG', 'MITTENLAG', 'BOTTENLAG'] };
     const MAN3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAJ', 'JUN', 'JUL', 'AUG', 'SEP', 'OKT', 'NOV', 'DEC'];
     // snittet över de senaste n matcherna (färre i början), av de värden som
     // finns; null när inget av dem finns
@@ -936,108 +925,98 @@ window.RumRegister = (() => {
       }
       return ut;
     }
-    // hur många matcher som ryms i en panel w tecken bred
-    const kurvRyms = (w) => Math.floor((w + 1) / KURVA.kod);
-    // matcherna som syns av n, bak matcher från den senaste: den första (fran),
-    // antalet, och tecknet där match i står (x0 + i · dx, mitt i sina tre
-    // bokstäver, som börjar på ett helt tecken)
-    function kurvFonster(n, w, bak) {
-      const antal = Math.min(n, kurvRyms(w));
-      const fran = Math.max(0, n - antal - bak);
-      const dx = antal > 1 ? Math.floor((w - 3) / (antal - 1)) : 0;
-      const forst = Math.floor((w - 3 - dx * (antal - 1)) / 2);
-      return { fran, antal, x0: forst + 1.5 - fran * dx, dx };
-    }
-    // motståndarna under punkterna i en panel w tecken bred
-    function kurvMot(koder, F, w) {
-      const ch = Array(w).fill(' ');
-      for (let i = F.fran; i < F.fran + F.antal; i++) [...String((koder && koder[i]) || '').slice(0, 3)].forEach((t, j) => { ch[Math.round(kurvX(F, i) - 1.5) + j] = t; });
-      return ch.join('');
-    }
     // månaderna under en panel w tecken bred: tre bokstäver mitt under
-    // månadens matcher (av dem som syns, F), när de ryms
-    function kurvMan(datum, F, w) {
+    // månadens matcher, när de ryms
+    function kurvMan(datum, w) {
       const ch = Array(w).fill(' ');
-      const x = F;
+      const x = { w, f: datum };
       const grupper = [];
-      datum.forEach((d, i) => { if (i < F.fran || i >= F.fran + F.antal) return; const mn = Number(String(d).slice(5, 7)); const g = grupper[grupper.length - 1]; if (g && g.mn === mn) g.sist = i; else grupper.push({ mn, forst: i, sist: i }); });
+      datum.forEach((d, i) => { const mn = Number(String(d).slice(5, 7)); const g = grupper[grupper.length - 1]; if (g && g.mn === mn) g.sist = i; else grupper.push({ mn, forst: i, sist: i }); });
       let fri = 0;
       for (const g of grupper) {
-        const c = Math.max(0, Math.min(w - 3, Math.round(kurvX(x, (g.forst + g.sist) / 2) - 1.5)));
-        if (c < fri || !MAN3[g.mn - 1]) continue;
+        // (en månad som krockar med den förra flyttas högst två tecken åt höger)
+        const mitt = Math.max(0, Math.min(w - 3, Math.round(kurvX(x, (g.forst + g.sist) / 2) - 1.5)));
+        const c = fri - mitt <= 2 ? Math.max(mitt, fri) : mitt;
+        if (c < fri || c > w - 3 || !MAN3[g.mn - 1]) continue;
         [...MAN3[g.mn - 1]].forEach((t, j) => { ch[c + j] = t; });
         fri = c + 4;
       }
       return ch.join('');
     }
-    // figurens mått: mot ett mittenlag nollan i mitten och 1,0 per två rader
-    // (en i telefonen), som förut nollan längst ner och ru rader per 1,0
+    // laget mot mittenlaget match för match: [datum, hur mycket bättre (+)
+    // eller sämre (-) skillnaden i xG var än mittenlagets mot samma motståndare]
+    const kurvMot = (t) => (fdOf(t, 'serie') || []).filter((y) => y.length >= 5).map((y) => [y[0], (y[1] - y[2]) - (y[3] - y[4])]);
+    const medel = (l) => l.reduce((a, b) => a + b, 0) / l.length;
+    // hur långt från mittenlaget TOPPLAG och BOTTENLAG står: halva avståndet
+    // mellan divisionens tre bästa och tre sämsta lag i snitt över säsongen
+    function kurvNiva(comp) {
+      const l = lagIDiv(comp).map((t) => kurvMot(t).map((y) => y[1])).filter((x) => x.length).map(medel).sort((a, b) => b - a);
+      return l.length < 6 ? 1 : Math.max(0.2, (medel(l.slice(0, 3)) - medel(l.slice(-3))) / 2);
+    }
+    // figurens mått: mot ett mittenlag strecket i mitten och nivåerna två rader
+    // upp och ner (ry i rader per nivå), annars nollan längst ner och ru rader per 1,0
     const kurvMatt = (tel, mitten) => {
-      const k = tel ? (mitten ? KURVA.kteln : KURVA.ktel) : KURVA.k;
-      return mitten ? { k, y0: tel ? 2.5 : 4.5, ry: tel ? 1 : 2 } : { k, y0: k - 0.5, ry: tel ? KURVA.rutel : KURVA.ru };
+      const k = tel ? (mitten ? KURVA.kmtel : KURVA.ktel) : KURVA.k;
+      return mitten ? { k, y0: k / 2, ry: KURVA.niva } : { k, y0: k - 0.5, ry: tel ? KURVA.rutel : KURVA.ru };
     };
-    // ett lags panel: k rader w tecken breda (figuren i den första), motståndarna och månaderna
-    function kurvPanel(t, w, M, mitten, veil, bak) {
+    // ett lags panel: k rader w tecken breda (figuren i den första) och månaderna
+    function kurvPanel(t, w, M, mitten, veil) {
       const { k } = M;
       const tomt = () => [pad('', w), ''];
       const text = (x, kl) => {
         const r = Array.from({ length: k }, tomt);
         r[Math.floor(k / 2)] = [pad(pad('', Math.max(0, Math.floor((w - x.length) / 2))) + x, w), kl];
-        return { rader: r, mot: pad('', w), man: pad('', w) };
+        return { rader: r, man: pad('', w) };
       };
       if (veil) return text('?', '');
       const sr = fdOf(t, 'serie');
       if (!sr || !sr.length) return text('INGEN xG', 'd');
-      if (sr.length < KURVA.snitt) return text('FÖR FÅ MATCHER', 'd');
-      const F = kurvFonster(sr.length, w, bak);
-      const fig = { w, ...M, x0: F.x0, dx: F.dx, lod: Array.from({ length: F.antal }, (_, i) => F.fran + i) };
+      const klar = (fig, datum) => ({ rader: [[pad('', w), 'kv', null, { w, ...M, N: datum.length, ...fig }], ...Array.from({ length: k - 1 }, tomt)], man: kurvMan(datum, w) });
       if (mitten) {
-        const f = glid(sr.map((y) => y[1] - y[2]));
-        const v = glid(sr.map((y) => (y.length >= 5 ? y[3] - y[4] : null)));
-        const [over, under] = kurvFalt(f, v);
-        Object.assign(fig, { vagar: [[1, 'kg'], [-1, 'kg'], [0, 'k0']], falt: [[over, 'kfo'], [under, 'kfs']], linjer: [[v, 'kvan'], [f, 'ks']] });
-      } else {
-        const f = glid(sr.map((y) => y[1]));
-        const a = glid(sr.map((y) => y[2]));
-        Object.assign(fig, { vagar: [[1, 'kg'], [2, 'kg'], [0, 'k0']], falt: [[kurvFalt(f, a)[0], 'kf']], linjer: [[a, 'ka'], [f, 'ks']] });
+        // (från den femte matchen, så att varje punkt är lika säker, och minst två punkter)
+        const l = kurvMot(t);
+        const bort = KURVA.snittm - 1;
+        if (l.length < bort + 2) return text('FÖR FÅ MATCHER', 'd');
+        const niva = kurvNiva(t.comp);
+        const f = glid(l.map((y) => y[1] / niva), KURVA.snittm).slice(bort);
+        const [over, under] = kurvFalt(f, f.map(() => 0));
+        return klar({ vagar: [[1, 'kg'], [-1, 'kg'], [0, 'k0']], falt: [[over, 'kfo'], [under, 'kfs']], linjer: [[f, 'ks']] }, l.slice(bort).map((y) => y[0]));
       }
-      return { rader: [[pad('', w), 'kv', null, fig], ...Array.from({ length: k - 1 }, tomt)], mot: kurvMot(fdOf(t, 'mot'), F, w), man: kurvMan(sr.map((y) => y[0]), F, w) };
+      if (sr.length < KURVA.snitt) return text('FÖR FÅ MATCHER', 'd');
+      const f = glid(sr.map((y) => y[1]));
+      const a = glid(sr.map((y) => y[2]));
+      return klar({ vagar: [[1, 'kg'], [2, 'kg'], [0, 'k0']], falt: [[kurvFalt(f, a)[0], 'kf']], linjer: [[a, 'ka'], [f, 'ks']] }, sr.map((y) => y[0]));
     }
-    function kurvan(G, T, lag, veil, id) {
+    function kurvan(G, T, lag, veil) {
       if (!veil && !T.some((t) => fdOf(t, 'serie'))) return [];
       const q = ordQ('kurvan');
       // mot ett mittenlag när något av lagen har mittenlagets värden
       const mitten = T.some((t) => (fdOf(t, 'serie') || []).some((y) => y.length >= 5));
-      const r = [spMitt(G, mitten
-        ? [['  ', 'lks', q], [' LAGET   ', 'v', q], ['   ', 'lkp', q], [G.tel ? ' ETT MITTENLAG' : ' ETT MITTENLAG MOT SAMMA LAG', '', q], ...(G.tel ? [] : [['   TRE I SNITT', 'd', q]])]
-        : [['  ', 'lks', q], [' SKAPAR   ', 'v', q], ['  ', 'lkt', q], [' SLÄPPER TILL', '', q], ...(G.tel ? [] : [['   TRE MATCHER I SNITT', 'd', q]])])];
+      // (nivåernas ord säger vad linjen är; bara Nations League behöver en teckenförklaring)
+      const r = mitten ? [] : [spMitt(G, [['  ', 'lks', q], [' SKAPAR   ', 'v', q], ['  ', 'lkt', q], [' SLÄPPER TILL', '', q], ...(G.tel ? [] : [['   TRE MATCHER I SNITT', 'd', q]])])];
       const M = kurvMatt(G.tel, mitten);
-      // raderna där värdena står: +1,0, 0 och -1,0 mot ett mittenlag, annars 0, 1,0 och 2,0
-      const ax = new Map((mitten ? [1, 0, -1] : [0, 1, 2]).map((v) => [Math.round(kurvY(M, v) - 0.5), v === 0 ? '0' : `${mitten && v > 0 ? '+' : v < 0 ? '-' : ''}${G.tel && mitten ? Math.abs(v) : num(v, 1)}`]));
-      // panelens bredd, jämnt med de matcher som ryms: i telefonen mellan
-      // pilarna (med ett tecken luft utanför dem, så att den vänstra ryms
-      // under värdena), på datorn halva skärmen utom etiketternas spalt och en pil
-      const w = KURVA.kod * kurvRyms(G.tel ? G.B - 2 * (KURVA.pil + 1) : Math.floor((A.bred - G.Lc) / 2) - 1 - KURVA.pil) - 1;
-      const n = veil ? 0 : Math.max(...T.map((t) => { const x = fdOf(t, 'serie'); return x && x.length >= KURVA.snitt ? x.length : 0; }));
-      const sist = Math.max(0, n - kurvRyms(w));
-      if (!A.kurv || A.kurv.id !== id) A.kurv = { id, bak: 0 };
-      Object.assign(A.kurv, { sist, steg: Math.max(1, kurvRyms(w) - 1), bak: Math.min(A.kurv.bak, sist) });
-      const { bak } = A.kurv;
-      const pil = (d) => (!sist ? [pad('', KURVA.pil), ''] : [d < 0 ? '◄  ' : '  ►', (d < 0 ? bak < sist : bak > 0) ? 'v' : 'd', `#kurv:${d}`]);
+      // raderna där nivåerna står, eller värdena 0, 1,0 och 2,0
+      const ax = new Map((mitten ? [1, 0, -1] : [0, 1, 2]).map((v) => [Math.round(kurvY(M, v) - 0.5), mitten ? KURVA.ord[1 - v] : v === 0 ? '0' : num(v, 1)]));
       if (!G.tel) {
-        const p = T.map((t) => kurvPanel(t, w, M, mitten, veil, bak));
-        for (let i = 0; i < M.k; i++) r.push(spRad(G, [p[0].rader[i]], ax.get(i) || '', null, [p[1].rader[i]]));
-        r.push(spRad(G, [pil(-1), [p[0].mot, '']], '', null, [[p[1].mot, ''], pil(1)]));
+        const w = G.S - 1;
+        const p = T.map((t) => kurvPanel(t, w, M, mitten, veil));
+        for (let i = 0; i < M.k; i++) r.push(spRad(G, [p[0].rader[i]], ax.get(i) || '', mitten ? q : null, [p[1].rader[i]]));
         r.push(spRad(G, [[p[0].man, 'd']], '', null, [[p[1].man, 'd']]));
         return r;
       }
+      // i telefonen lagen under varandra, med nivåerna till vänster och namnet över figuren
+      const L = mitten ? KURVA.ord[1].length : 3;
+      const w = G.B - L - 1;
       T.forEach((t, j) => {
-        const p = kurvPanel(t, w, M, mitten, veil, bak);
-        if (j) r.push(tom());
-        r.push(rad([pad('', G.M), ''], [kort(lag[j]).slice(0, G.B), 'v', `#lag:${lag[j]}`]));
-        for (let i = 0; i < M.k; i++) r.push(rad([pad('', G.M), ''], [`${padL(ax.get(i) || '', 3)} `, 'd'], p.rader[i]));
-        r.push(rad([pad('', G.M + 1), ''], pil(-1), [p.mot, ''], pil(1)));
-        r.push(rad([pad('', G.M + 4), ''], [p.man, 'd']));
+        const p = kurvPanel(t, w, M, mitten, veil);
+        // (utan tom rad mot ett mittenlag, så att båda lagen ryms utan att rulla)
+        if (j && !mitten) r.push(tom());
+        r.push(rad([pad('', G.M + (mitten ? L + 1 : 0)), ''], [kort(lag[j]).slice(0, w), 'v', `#lag:${lag[j]}`]));
+        for (let i = 0; i < M.k; i++) {
+          const e = ax.get(i) || '';
+          r.push(rad([pad('', G.M + L - e.length), ''], ...(e ? [mitten ? [e, 'd', q] : [e, 'd']] : []), [' ', ''], p.rader[i]));
+        }
+        r.push(rad([pad('', G.M + L + 1), ''], [p.man, 'd']));
       });
       return r;
     }
@@ -1761,7 +1740,7 @@ window.RumRegister = (() => {
       }
 
       // flikarnas sidor (AKTSIDOR): 'oversikt/2' och 'malen/2' är den andra sidan
-      const flikar = { oversikt, 'oversikt/2': tioLista, malen, 'malen/2': malen2, xg, 'xg/2': kurvan(G, T, lag, S.veil, m.id), laget, moten: moten(m) };
+      const flikar = { oversikt, 'oversikt/2': tioLista, malen, 'malen/2': malen2, xg, 'xg/2': kurvan(G, T, lag, S.veil), laget, moten: moten(m) };
       // (raderna och listorna med rader som dragkampens delar ger, i en lista)
       const platta = (l) => l.flatMap((x) => (!x ? [] : x.length && Array.isArray(x[0]) && Array.isArray(x[0][0]) ? x : [x]));
       const rader = (id) => tvatt(platta(flikar[id] || []));
@@ -3361,12 +3340,6 @@ window.RumRegister = (() => {
       if (q === '#bak') { if (iSok) { visa(fore, true); return null; } return tillbaka(); }
       if (q === '#stang') return o.close();
       if (q.startsWith('#sido:')) return sido(Number(q.slice(6)));
-      // KURVANS pilar: en sida bakåt (-1) eller framåt (1) i säsongen, på plats
-      if (q.startsWith('#kurv:')) {
-        const x = A.kurv;
-        if (x) { x.bak = Math.max(0, Math.min(x.sist, x.bak - Number(q.slice(6)) * x.steg)); draw(); }
-        return null;
-      }
       if (q.startsWith('#flik:')) { A.bak = []; visa(vyAv(q), true); return null; }
       // en flik i kortet: byts på plats (Esc går tillbaka dit man kom ifrån)
       if (q.startsWith('#del:')) { if (A.vy.lag || A.vy.spelare || A.vy.mote) visa({ ...A.vy, del: q.slice(5) }, true); return null; }

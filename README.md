@@ -1444,6 +1444,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   bättre och bad sedan om "olika visualiseringsförslag". Av elva skisser i tre grupper (det som skiljer mest,
   riktningen och säkerheten) valde hen *B Oscilloskopet* i gruppen om riktningen: en ny sida KURVAN i matchaktens
   xG med lagens xG match för match under säsongen. Se [Kurvan](#kurvan) under Datorn.
+- **Kurvans raka mittlinje (2026-12-28, användarens val):** mittenlaget är ett rakt streck och laget en enda linje över
+  eller under det, med *TOPPLAG*, *MITTENLAG* och *BOTTENLAG* i stället för tal. Motståndarna under kurvan och pilarna
+  från samma dag är borta. Se [Kurvan](#kurvan).
 - **Kurvan mot ett mittenlag (2026-11-19, användarens val):** talen under kurvan sa hur svåra motståndarna var
   men inte hur bra laget var mot dem, och användaren ville bli av med dem. Efter tre skissomgångar valde hen *B Mot
   ett mittenlag*: lagets xG-skillnad match för match mot en prickad linje för vad ett mittenlag hade fått mot samma
@@ -9799,36 +9802,28 @@ Säsongens snitt visar var ett lag står men inte vart det är på väg: ett lag
 som ett som har varit jämnt hela hösten.
 
 - **Sidan KURVAN** står i matchaktens xG efter *TALEN* och nås med Tab och menyraderna som de andra sidorna. Den visar
-  lagens xG match för match under säsongen som två linjer på ett oscilloskop. Den ljusa linjen är lagets egen xG och
+  lagen match för match under säsongen som linjer på ett oscilloskop. I Nations League är den ljusa linjen lagets egen xG och
   den gröna motståndarnas, och fältet mellan dem är fyllt där laget skapade mer än det släppte till. Varje punkt är
   snittet av tre matcher (de två första av en och två), så att en enstaka match inte drar iväg. Den första matchen
   står till vänster, och under kurvan står månaderna mitt under sina matcher.
-- **Motståndarna och pilarna** (2026-12-28, användarens önskemål): under varje punkt står motståndaren i den matchen
-  med tre bokstäver, med ett svagt lodrätt streck från punkten. Punkten är fortfarande snittet av tre matcher, så
-  motståndaren är den i den sista av dem. Varje match tar fyra tecken, så bara de senaste ryms: sju per lag på datorn,
-  åtta i telefonen och tio till tolv bredvid gängets kupong. Med pilarna ◄ och ► på var sida om raden går man bakåt
-  och framåt i säsongen, båda lagen på en gång och med en match kvar från den förra sidan (`#kurv:-1`, `#kurv:1` och
-  `A.kurv` i [public/rum-register.js](public/rum-register.js)). Linjen går ut till kanten där det finns fler matcher,
-  och pilen är svag när det inte finns fler. En ny match börjar vid den senaste. Ryms alla matcher finns inga pilar.
-  Förkortningarna är ESPN:s, utom de som är svåra att läsa ut ([config/forkortningar.js](config/forkortningar.js)).
-- **Mot ett mittenlag** (2026-11-19, se nedan) i ligorna: den ljusa linjen är lagets xG-skillnad (skapat minus
-  släppt till) och den prickade vad ett mittenlag hade fått mot samma motståndare, hemma eller borta. Den prickade
-  ligger högt mot lätta motståndare och lågt mot svåra, och fältet mellan linjerna är ljust där laget var bättre än
-  så och svagt där det var sämre. Nations League har inga sådana värden och visar lagets och motståndarnas xG som
-  förut.
-- **På datorn** står lagen sida vid sida under sina namn, med värdena i etiketternas spalt mellan dem: nio rader.
-  Mot ett mittenlag står nollan i mitten med *+1,0* och *-1,0* två rader upp och ner (över ±2,2 står linjen i
-  taket eller golvet); i Nations League *0*, *1,0* och *2,0*, tre rader per 1,0 xG. Panelerna går utåt så långt
-  skärmen räcker. Sidan är tretton rader och ryms utan att rulla.
-  **I telefonen** står lagen under varandra med namnet över och värdena till vänster: fem rader, en per 1,0, mot ett
-  mittenlag och sex rader, två per 1,0, i Nations League.
+- **Den raka mittlinjen** (2026-12-28, användarens val) i ligorna: strecket i mitten är ett mittenlag, och lagets enda
+  linje visar hur mycket bättre eller sämre det var, mot samma motståndare hemma eller borta. Fältet är ljust över
+  strecket och svagt under. I stället för tal står *TOPPLAG*, *MITTENLAG* och *BOTTENLAG*: topplaget och bottenlaget
+  står lika långt från strecket, halva avståndet mellan divisionens tre bästa och tre sämsta lag i snitt över
+  säsongen (`kurvNiva`; omkring 0,7 xG per match i Premier League). Varje punkt är snittet av fem matcher och kurvan
+  börjar vid den femte, så att varje punkt är lika säker. Nations League saknar mittenlagets värden och visar lagets
+  och motståndarnas xG som ovan, i snitt över tre matcher.
+- **På datorn** står lagen sida vid sida under sina namn, med nivåerna (i Nations League *0*, *1,0* och *2,0*) i
+  etiketternas spalt mellan dem: nio rader. **I telefonen** står lagen under varandra med namnet över och nivåerna till
+  vänster: sju rader (sex i Nations League). Nivåerna står två rader från mitten; ligger laget längre bort än figuren
+  är hög står linjen i taket eller golvet.
 - **Datan** är `fd.serie` i `data/teams/<division>.json`: `[datum, lagets xG, motståndarens xG, vad ett mittenlag
   brukar skapa, vad det brukar släppa till]` för varje ligamatch med xG, äldst först (`serieAv` i
   [src/teamstats.js](src/teamstats.js)). Mittenlagets värden är modellens väntade mål för ett lag med divisionens
   snittanfall och snittförsvar (geometriska medel av lagens anfall och försvar i modellen) mot samma motståndare,
   med hemmafördelen där matchen spelades; saknas motståndaren i modellen har matchen bara de tre första fälten. Den kommer ur samma rader i
   football-data.co.uk som lagets övriga xG och släpar alltså en omgång som de. För landslagen är det Nations Leagues
-  matcher ur 365Scores (`data/teams/unl.json`). `fd.mot` är motståndarnas förkortningar i samma ordning (`motAv`). Färre än tre matcher ger *FÖR FÅ MATCHER* och ett lag utan xG
+  matcher ur 365Scores (`data/teams/unl.json`). Färre än sex matcher (tre i Nations League) ger *FÖR FÅ MATCHER* och ett lag utan xG
   *INGEN xG*; har inget av lagen xG finns ingen sida. Med dolda resultat står ett ?.
 - **Motståndet** syntes först (2026-11-19) som en stapel per match under kurvan och sedan som motståndarens
   svårighet i tal (0–100, samma skala som *MOTSTÅNDET*) med matchens motståndare sist. Användaren tyckte att det
@@ -9838,10 +9833,15 @@ som ett som har varit jämnt hela hösten.
   sig själv. Det som fungerade var att visa jämförelsen: vad ett mittenlag brukar få mot samma motståndare bredvid
   vad laget fick. Användaren valde *B Mot ett mittenlag* bland *A Ribban* (en pinne per match från mittenlagets
   värde till lagets), *B* och *C Skapat och släppt till* (staplar uppåt och nedåt med mittenlagets streck).
-- **Teckenförklaringen** överst öppnar rutan med förklaringen och ett exempel per lag: de tre senaste matcherna mot
-  vad ett mittenlag hade fått (*Tottenham hade +0,79 i xG-skillnad per match i de tre senaste matcherna. Ett
-  mittenlag hade haft −0,09 mot samma motståndare …*); i Nations League de tre första mot de tre senaste. `kurvan`
-  i [public/rum-register-ord.js](public/rum-register-ord.js).
+- **Från två linjer till en** (2026-12-28): mittenlaget var en prickad linje som också rörde sig, så att man fick
+  räkna ut avståndet själv, och *+1* och *-1* sa inte vad de mätte. På frågan "hur hade du gjort det mer
+  pedagogiskt?" valde användaren *A Rak mittlinje* bland *A*, *B En stapel per match* (motståndaren under) och *C
+  Båda lagen i samma bild*. Samma dag stod motståndarna med tre bokstäver under punkterna i några timmar, med pilar
+  för att bläddra genom säsongen; användaren ville ha bort dem, och hela säsongen ryms igen.
+- **Nivåerna** (i Nations League teckenförklaringen överst) öppnar rutan med förklaringen och ett exempel per lag: de
+  fem senaste matcherna mot ett mittenlag (*Everton har spelat sämre än ett mittenlag i de fem senaste matcherna:
+  0,32 xG under strecket per match.*); i Nations League de tre första mot de tre senaste. `kurvan` i
+  [public/rum-register-ord.js](public/rum-register-ord.js).
 - **Ritningen:** i terminalen är figuren en bit av mellanslag i den första raden, lika bred som panelen, med en SVG
   som går ner över de andra raderna (`kurvBit` i [public/rum-register.js](public/rum-register.js), `.kv` i
   [public/rum-register.css](public/rum-register.css)). Biten bär figuren som vågräta streck, fält och linjer
@@ -9852,6 +9852,10 @@ Provat 2026-11-18 i huvudlös Chromium mot ett bygge utan källor (`--no-fetch`)
 ligamatcher), i 1440 × 900 och 412 × 860: sidan på datorn och i telefonen, förklaringsrutan, skärmen i rummet efter
 Tillbaka, ett lag utan xG, en match där inget av lagen har xG och dolda resultat, utan fel i konsolen. Inte provat mot
 riktig data, eftersom källorna inte gick att nå från maskinen.
+
+Den raka mittlinjen är provad 2026-12-28 i huvudlös Chrome mot sajtens riktiga data, i 1440 × 900 och 412 × 860:
+Everton–Manchester City, förklaringsrutan, ↑/↓, ett lag med fem matcher och Wales–Slovenien i Nations League, utan fel i
+konsolen och utan att sidan behöver rullas i telefonen.
 
 #### Rankningen
 

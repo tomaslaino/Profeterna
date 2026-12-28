@@ -132,29 +132,18 @@
    xG, den gröna motståndarnas, och fältet mellan dem är fyllt där laget
    skapade mer. Teckenförklaringens streck: lks (ljust) och lkt (grönt). */
 .reg-term .kv { position: relative; display: inline-block; vertical-align: top; }
-.reg-term .kv svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--k) * 1.12em); overflow: visible; clip-path: inset(-1em 0); pointer-events: none; filter: drop-shadow(0 0 0.12em rgba(65, 255, 110, 0.55)); }
+.reg-term .kv svg { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--k) * 1.12em); overflow: visible; pointer-events: none; filter: drop-shadow(0 0 0.12em rgba(65, 255, 110, 0.55)); }
 .rum-regn.tel .reg-term .kv svg { height: calc(var(--k) * 1.25em); }
 .reg-term .kv line, .reg-term .kv polyline { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .reg-term .kv .k0 { stroke: var(--svag); stroke-width: 1.5px; }
 .reg-term .kv .kg { stroke: rgba(65, 255, 110, 0.2); stroke-width: 1px; }
-.reg-term .kv .kl { stroke: rgba(65, 255, 110, 0.12); stroke-width: 1px; }
 .reg-term .kv .kf { fill: rgba(65, 255, 110, 0.16); stroke: none; }
 .reg-term .kv .ka { stroke: var(--gron); stroke-width: 2px; }
 .reg-term .kv .ks { stroke: #c9ffd7; stroke-width: 2.6px; }
-/* pilarna vid motståndarna under kurvan: en större yta att trycka på än
-   tecknet, och svag när det inte finns fler matcher åt det hållet. Pilen
-   kommer ur ett reservtypsnitt och är bredare än en ruta, så bredden står fast */
-.reg-term .a[data-q^="#kurv"] { position: relative; display: inline-block; width: 3ch; white-space: pre; vertical-align: top; }
-.reg-term .a[data-q^="#kurv"]::after { content: ''; position: absolute; inset: -0.6em -0.4em; }
-.reg-term .a.d[data-q^="#kurv"] { opacity: 0.4; cursor: default; }
-.reg-term .a.d[data-q^="#kurv"]:not(.sel):hover { background: none; }
-/* mot ett mittenlag (sedan 2026-11-19): mittenlagets linje prickad (kvan),
-   fältet ljust där laget var bättre (kfo) och svagt där det var sämre (kfs),
-   och teckenförklaringens prickade streck (lkp) */
-.reg-term .kv .kvan { stroke: var(--gron); stroke-width: 2.6px; stroke-dasharray: 0.1 6; stroke-linecap: round; }
+/* mot ett mittenlag: fältet mellan linjen och mittenlagets raka streck, ljust
+   där laget var bättre (kfo) och svagt där det var sämre (kfs) */
 .reg-term .kv .kfo { fill: rgba(201, 255, 215, 0.2); stroke: none; }
 .reg-term .kv .kfs { fill: rgba(65, 255, 110, 0.07); stroke: none; }
-.reg-term .lkp { color: var(--gron); background: repeating-linear-gradient(90deg, currentColor 0 0.14em, transparent 0.14em 0.42em) left center / 100% 0.14em no-repeat; }
 .reg-term .lks, .reg-term .lkt { background: linear-gradient(currentColor, currentColor) left center / 100% 0.12em no-repeat; }
 .reg-term .lks { color: #c9ffd7; }
 /* matchaktens V-O-F (spegeln i rum-register.js): en stapel med vinsterna
