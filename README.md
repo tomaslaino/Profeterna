@@ -466,6 +466,10 @@ för att affären använder den. Se *Bara tobaksaffären* under [Beslut](#beslut
   1 X 2 kommer först med analysen. Knappen bredvid går tillbaka till alla matcher och lottas ödmjukt ur `angra`
   (*Jag ångrar mig*, *Tack, inte nu*, *Jag är inte redo*, *Jag vågar inte* …), men aldrig *Tillbaka*, som redan står
   i hörnet och går ut ur samtalet; *Jag har koll* och *Jag vet redan* är borta (se *Samtalet* under [Hasse Backe](#hasse-backe))
+- [x] **Mindre väntan i starten (2026-12-28, användarens felanmälan: "Det har blivit segt när man startar upp sidan
+  nu"):** en dator med mycket annat att göra gick ner till det enklaste kvalitetssteget redan medan rummet startade, frös medan
+  grafiken byttes och mindes steget i tre dagar. Nu bedöms farten först när allt står där, bytet sker utan stopp, alla
+  börjar om i full kvalitet, och ljuset tänds en till två tiondelar tidigare på datorn (se *Mindre väntan på grafikkortet i starten*)
 - [x] **Snabbare och jämnare start i tobaksaffären (2026-11-14, användarens önskemål: "Går det att ordna så att
   animationen på hemsidan startar snabbare/smidigare med mindre hack och buggar?"):** lysröret tänds när gänget,
   inredningen och sakerna står där. Förut tändes det i telefonen innan lysröret självt, skyltarna, neonen och
@@ -7140,6 +7144,32 @@ alltså lite senare än förut, men i ett färdigt rum. Inte mätt i Safari elle
 Provat och inte infört: att låta gänget börja byggas innan väggarna är bakade och datan ifylld gav 0,1 sekunder
 tidigare ljus i telefonen, men väggarna blev klara 0,6 sekunder senare.
 
+### Mindre väntan på grafikkortet i starten (2026-12-28)
+
+Användarens felanmälan: "Det har blivit segt när man startar upp sidan nu." Koden från november och den i december startade
+lika fort på en ledig dator, så ingen enskild ändring hade gjort sidan långsam (julpyntet och luvorna kostar 0,1–0,2 sekunder).
+Men på en MacBook som hade mycket annat att göra (load 20–50) nådde ljuset sitt tak på tre sekunder, och sidan frös i sex: rummet
+hade räknat hacken medan delarna startade, gått ner till det enklaste kvalitetssteget och byggt om alla grafikprogram på en gång.
+Steget sparas i tre dagar, så nästa besök började där.
+
+- **Farten bedöms först när allt står där** (`R.framme`, `kanna` i rum.js): när gänget, inredningen, sakerna och datorn är klara, eller
+  efter tjugo sekunder. Steget sparas under en ny nyckel (`rum-kval5`), så att den som gick ner i onödan börjar om.
+- **Rummet fryser inte när ljuset byts till det enkla** (`BYTER` i rum-3d.js och rum-saker.js): programmen byggs i bakgrunden,
+  och den senaste bilden står kvar tills de är klara (högst tio sekunder).
+- **Alla program beställs först** (rum-inredning.js): lysröret väntade på tio byggen i rad, ett per sak. Nu byggs de samtidigt
+  medan sakerna ritas, och gänget mäts (`kanKlar`) medan dess program byggs.
+- **Färre frågor till grafikkortet:** varje fråga stannar huvudtråden tills grafikprocessen har hunnit ikapp. Duken får sin storlek
+  innan den blir en 3D-duk (`matt` i rum-gpu.js), inredningens saker ritas i samma rityta under starten (`delad`, 1,5 sekunder),
+  programmens uppgifter hämtas i ett svep när de är färdiga (`fraga`), och grafikkortets namn sparas mellan besöken
+  (`rum-gpu` i localStorage). 247–280 väntor blev 172–184.
+- **Hasses hand kommer efter ljuset**, inte mitt i det som ljuset väntar på (rum-hasse.js).
+
+Mätt i headless Chrome på en ledig iMac (M1), gammal och ny kod om vartannat, tills ljuset tänds: återbesök 1,60–1,79 → 1,42–1,60
+sekunder. På MacBooken med andra sessioner igång (load 8–11), åtta varv av varje: mittvärdet 1,93 → 1,66, men samma kod växlar
+mellan 0,9 och 2,4, så belastningen betyder mer än ändringen. Som telefon med processorn fyra gånger långsammare är det ingen
+skillnad (4,5–5,0 sekunder): där är det räknandet som tar
+tid, utspritt på gänget, inredningen och sakerna. Med låst slump är inredningens dukar identiska bildpunkt för bildpunkt.
+
 ### In och ut ur tv:n (2026-11-15)
 
 Användarens önskemål: "Kan du förbättra in- och utzoomningen av TV:n så att det blir bättre, flyter bättre och bli mer
@@ -7350,7 +7380,7 @@ tider var: 47–75 dB, och det som skiljer är kanterna (en figur som ligger öv
 på en bråkdel av en bildpunkt); ingen figur och inget fordon är klippt. I rörelse, där ställningen är upp till två bildrutor
 gammal: 49–68 dB.
 
-**Kvalitetssteget** sparas under en ny nyckel (`rum-kval4` i rum.js), som 2026-11-15: rummet går ner ett steg när bildrutorna blir
+**Kvalitetssteget** sparas under en ny nyckel (`rum-kval4` i rum.js, `rum-kval5` sedan 2026-12-28), som 2026-11-15: rummet går ner ett steg när bildrutorna blir
 för långa, och steget sparas i tre dagar, så den som gick ner för gatans skull 2026-11-18–19 får gänget i full kvalitet igen.
 
 **Mätsättet:** headless Chromium sätter ihop bilden i processorn, och då läses varje 3D-duk tillbaka i varje bildruta
