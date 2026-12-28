@@ -1,80 +1,86 @@
 {
- "omgang": "2026-12-26-st4985",
+ "omgang": "2026-12-29-et2637",
  "matcher": [
-  "401878732",
-  "401878733",
-  "401879197",
-  "401878734",
-  "401878731",
-  "401879196",
-  "401880076",
-  "401880074",
-  "401880073",
-  "401880072",
-  "401879680",
-  "401880070",
-  "401879679"
+  "401879192",
+  "401879186",
+  "401879190",
+  "401879194",
+  "401879191",
+  "401879189",
+  "401879187",
+  "401879188",
+  "401878730",
+  "401879193",
+  "401879674",
+  "401879670",
+  "401879669"
  ],
- "skriven": "2026-12-21T17:40:43.321Z",
+ "skriven": "2026-12-28T16:43:50.221Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "Spara alltid något till andra halvlek",
+  "rubrik": "Mellandagarna avgjordes redan i augusti",
   "stycken": [
-   "Annandagen lämpar sig väl för studier av trötthet. Folk har suttit stilla i två dygn och är ändå slutkörda. Orsaken är dålig disposition, och den syns redan vid förrätten på julafton.",
-   "Själv äter jag julbord i två halvlekar om fyrtiofem minuter, med en kvarts vila på en rak stol. Resten av släkten gick förra året ut i högt tempo. När gröten serverades var vi två kvar vid bordet, och min svåger sov.",
-   "Stoke har samma bekymmer. De är bäst i Championship till halvtid, och sedan tappar de greppet. Robins har pekat på att motståndare har fått längre vila, och det har jag respekt för. Men andra halvlek har legat på samma plats i programmet under hela min tid i fotbollen, så man hinner förbereda sig.",
-   "I Lincoln har Sheehan gett laget bett, men supportrarna bävar för stunden då avbytarna ska in. Då får man portionera ut bettet över hela matchen, ungefär som en skinka som ska räcka till trettondagen.",
-   "På lördag sätter jag mig klockan fyra med en halv smörgås. Den andra halvan ligger i kylskåpet till klockan fem. Min fru undrade i fjol vad jag gör om jag blir hungrig före paus. Det har jag ingen plan för, eftersom det aldrig har inträffat."
+   "Mellandagarna är veckan då folk börjar prata om tur. Det blir tre matcher på kort tid, med förkylda spelare och ben som har slutat lyssna. Jag har aldrig trott på tur i december. Jag tror på det man bestämde i augusti, och det har fungerat för mig i hela mitt yrkesliv utan att jag har behövt ompröva det en enda gång.",
+   "Ta Hull. De tar emot Leeds med en ihopsnickrad trupp, akademispelare på bänken och, enligt vårt matchblad, två målvakter bland avbytarna. Andra ser en kris. Jag ser en klubb som vet att målvakten är det enda man inte kan improvisera fram en tisdagskväll i december, och som har ordnat det därefter.",
+   "Eller Brighton, som troligen vilar Kostoulas inför lördagen. Supportrarna är oense om huruvida Rutter duger. Själv är jag inte oense med någon. Jag vilade folk varje jul, spelarna klagade varje jul och de var friska i mars.",
+   "Min fru säger att jag planerar julen på samma sätt. Det stämmer. Klapparna köps i augusti, och ingen har någonsin fått fel storlek, eftersom jag inte köper kläder.",
+   "Den som tippar den här veckan gör klokt i att läsa truppnoteringarna före tabellen. Där står det mesta av det som avgjordes i somras."
   ]
  },
  "sidan": [
   {
-   "lag": "Ipswich Town",
-   "text": "På annandagen 1963 förlorade Ipswich med 10–1 borta mot Fulham. På läktaren fanns Alan Benedick, som hade fått följa med sin QPR-hållande pappa. Han tyckte synd om Ipswich, blev supporter den dagen och gjorde senare supportertidningen Suffolk Punch.",
+   "lag": "Hull City",
+   "text": "I augusti 2013 ville ägaren Assem Allam döpa om klubben till Hull Tigers, eftersom namnet Hull City enligt honom var ”vanligt”. Supportrarna bildade gruppen City Till We Die, och i april 2014 sa det engelska fotbollsförbundet nej.",
    "kalla": {
-    "source": "East Anglian Daily Times",
-    "title": "21729068.fifty years mad boxing day saw ipswich town concede 10",
-    "url": "https://www.eadt.co.uk/news/21729068.fifty-years-mad-boxing-day-saw-ipswich-town-concede-10/",
+    "source": "Wikipedia",
+    "title": "Assem Allam",
+    "url": "https://en.wikipedia.org/wiki/Assem_Allam",
     "publishedAt": null
    }
   },
   {
-   "lag": "Charlton Athletic",
-   "text": "När kommunen i Greenwich sade nej till att bygga upp The Valley igen ställde Charltons supportrar upp i kommunalvalet 1990 med ett eget parti. En utklädd rödhake värvade röster i Woolwich. Partiet fick inga mandat, men väl en minnesplakett hos klubben.",
+   "lag": "Coventry City",
+   "text": "Coventrys klubbsång går på melodin till Eton Boating Song, roddvisan från internatskolan Eton. Jimmy Hill och styrelseledamoten John Camkin skrev nya ord till den 1962, och läktaren sjunger den fortfarande. På hemmamatcherna har ett storbandsarrangemang länge spelats i högtalarna.",
    "kalla": {
-    "source": "Charlton Athletic Supporters' Trust",
-    "title": "If You Know Your ‘istory: The Valley Party",
-    "url": "https://www.castrust.org/2013/07/if-you-know-your-istory-the-valley-party/",
+    "source": "Wikipedia",
+    "title": "Eton Boating Song",
+    "url": "https://en.wikipedia.org/wiki/Eton_Boating_Song",
     "publishedAt": null
    }
   },
   {
-   "lag": "Lincoln City",
-   "text": "Sommaren 2025 ställdes Lincolns klubbhistoria ut i stadens katedral. Där sitter också förlagan till maskoten Poacher: ett uthugget smådjävulskap som har gett klubben smeknamnet The Imps. Maskoten är manshög och går på hemmamatcherna.",
+   "lag": "Derby County",
+   "text": "Baseball Ground fick sitt namn för att industrimannen Francis Ley tog med sig basebollen hem efter en resa till USA 1889. Sporten slog aldrig igenom i Derby, men 1897 vann Derby County den engelska cupen i baseboll, med Steve Bloomer på andrabasen.",
    "kalla": {
-    "source": "Lincoln City FC",
-    "title": "Cathedral plaque to mark Imp history",
-    "url": "https://www.weareimps.com/news/cathedral-plaque-mark-imp-history",
+    "source": "Derby County (dcfc.co.uk)",
+    "title": "The Baseball Ground, 1895 to 1997",
+    "url": "https://dcfc.co.uk/page/the-baseball-ground",
     "publishedAt": null
    }
   }
  ],
  "kaseri": {
-  "av": "Johanna Rehnberg",
-  "om": "ortopedtekniker, Örnsköldsvik",
-  "rubrik": "Tack för halsduken, Börje",
+  "av": "Siv Hedlund",
+  "om": "mormor och Evertonsupporter, Sandviken",
+  "rubrik": "Ett knä som kommer och går",
   "stycken": [
-   "Börje, innan du hämtar årets julklapp vill jag säga att halsduken har varit varm. Muggen håller tätt, och badlakanet torkar bra trots kanariefågeln.",
-   "Du minns kanske min första jul hos er, för elva år sedan. Du frågade om jag hade något lag i England. Ett i öster, svarade jag, inte så stort. Då ropade du ”Norwich!” och var uppe på vinden innan jag hade svalt sillen. Du hade inte sagt så mycket till mig dittills, så det kändes fel att avbryta.",
-   "Sedan blev det aldrig läge. Ett år var du nyopererad i knät. Ett annat hade du låtit brodera mitt namn på en gulgrön kudde. I tipsgänget får jag alltid sista ordet om Norwich, av hänsyn.",
-   "Men nu har barnen börjat fråga varför mamma går ut med soporna när Norwich gör mål.",
-   "Jag håller på Ipswich, Börje. Det gjorde jag redan då."
+   "Torsdag, 07.15. Julafton. Dukar för elva. Har flyttat tv:n till sovrummet så att den inte står i vägen för granen, säger jag.",
+   "Torsdag, 15.10. Kalle Anka. Barnbarnen undrar varför mormor har en Evertonhalsduk i lådan med juldukarna. Svarar att den är blå.",
+   "Fredag, 10.30. Juldagen. Svärsonen föreslår en lång promenad till sjön i morgon efter lunch. Säger att det låter fint. Nämner i förbigående att knät har börjat kännas.",
+   "Fredag, 21.40. Alla sover. Kontrollerar att fjärrkontrollen har batterier. Det har den. Byter ändå.",
+   "Lördag, 13.20. Knät har blivit sämre. De går utan mig. Sovrumsdörren går att stänga helt, visar det sig.",
+   "Lördag, 22.05. Disken står kvar. Knät är bra igen."
   ],
-  "form": "bekannelse"
+  "form": "dagbok"
  },
  "kasorer": [
+  {
+   "av": "Siv Hedlund",
+   "om": "mormor och Evertonsupporter, Sandviken",
+   "form": "dagbok"
+  },
   {
    "av": "Johanna Rehnberg",
    "om": "ortopedtekniker, Örnsköldsvik",
