@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:07:37.234Z",
+ "uppdaterad": "2026-12-28T16:08:26.212Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2376,6 +2376,65 @@
     "writtenAt": "2026-12-25T16:06:21.009Z",
     "attempts": 1
    },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879674",
+   "match": "Derby County – Sheffield United",
+   "avspark": "2026-12-29T19:45Z",
+   "writtenAt": "2026-12-28T16:08:25.593Z",
+   "text": "Derby har slutat förlora, men målen uteblir fortfarande\n\nDerby County ligger på 21:a plats men har inte förlorat på fem matcher. På tisdagskvällen kommer Sheffield United till Pride Park. Bortalaget har gjort fler mål än chanserna har varit värda, och dess förstemålvakt saknades senast.\n\nDerby har gått obesegrade genom december. Det började med 3–0 mot Bristol City och 1–0 borta mot Blackburn, och sedan har det blivit tre oavgjorda. Senast slutade det 1–1 borta mot Preston, och där gjorde Oscar Fraulo målet enligt On Tour Football [1]. Ändå ligger laget kvar på 21:a plats med 20 poäng på 23 matcher [1]. Siffrorna under ytan är det som oroar mig. Under de senaste tio matcherna har Derby släppt till mer än arton avslut per match, och det är ungefär fem fler än vad som är vanligt i serien. Att det inte har kostat mer är ren tur, för laget har släppt in sex mål färre än chanserna var värda. Det ser du redan på uppvärmningen, när ingen vill stå närmast målvakten.\n\nSheffield United har tagit 35 poäng och vann senast med 1–0 mot Middlesbrough på mål av Ben Brereton [1]. Laget har gjort fyra och ett halvt mål fler än chanserna har varit värda. Michael Cooper har stått i nästan varje match men saknades senast, och utan honom har laget tagit klart färre poäng. Spelet går mest längs vänsterkanten, där Harrison Burrows slår inlägg, och Kalvin Phillips bidrar med sina inlägg från fasta situationer.\n\nDerby har hämtat en del poäng mot lag som spelar med tre mittbackar, men mot fyrbackslinje har det mest blivit förluster. Sheffield United har oftast spelat 4-4-2 men ställde upp med fem i backlinjen mot Middlesbrough. Det där löser man med en hink bollar och en lugn torsdag, men någon torsdag hinns inte med före tisdagens match.\n\nTipset: X2 (oavgjort lurar)\n\nPrognosen gör Sheffield United till favorit, och det är rimligt. Det som talar tydligast emot dem är att deras mål har kommit lättare än chanserna motiverar, och att Cooper saknades senast. Derby har inte förlorat på fem matcher, varav tre slutade oavgjort [1]. Mot fyrbackslinje har Derby däremot nästan alltid förlorat, så om Wilder går tillbaka till 4-4-2 är bortasegern mest sannolik. Jag ringar in bortaseger och oavgjort och låter hemmasegern vara.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Derby har slutat förlora, men målen uteblir fortfarande",
+   "lead": "Derby County ligger på 21:a plats men har inte förlorat på fem matcher. På tisdagskvällen kommer Sheffield United till Pride Park. Bortalaget har gjort fler mål än chanserna har varit värda, och dess förstemålvakt saknades senast.",
+   "paragraphs": [
+    "Derby har gått obesegrade genom december. Det började med 3–0 mot Bristol City och 1–0 borta mot Blackburn, och sedan har det blivit tre oavgjorda. Senast slutade det 1–1 borta mot Preston, och där gjorde Oscar Fraulo målet enligt On Tour Football [1]. Ändå ligger laget kvar på 21:a plats med 20 poäng på 23 matcher [1]. Siffrorna under ytan är det som oroar mig. Under de senaste tio matcherna har Derby släppt till mer än arton avslut per match, och det är ungefär fem fler än vad som är vanligt i serien. Att det inte har kostat mer är ren tur, för laget har släppt in sex mål färre än chanserna var värda. Det ser du redan på uppvärmningen, när ingen vill stå närmast målvakten.",
+    "Sheffield United har tagit 35 poäng och vann senast med 1–0 mot Middlesbrough på mål av Ben Brereton [1]. Laget har gjort fyra och ett halvt mål fler än chanserna har varit värda. Michael Cooper har stått i nästan varje match men saknades senast, och utan honom har laget tagit klart färre poäng. Spelet går mest längs vänsterkanten, där Harrison Burrows slår inlägg, och Kalvin Phillips bidrar med sina inlägg från fasta situationer.",
+    "Derby har hämtat en del poäng mot lag som spelar med tre mittbackar, men mot fyrbackslinje har det mest blivit förluster. Sheffield United har oftast spelat 4-4-2 men ställde upp med fem i backlinjen mot Middlesbrough. Det där löser man med en hink bollar och en lugn torsdag, men någon torsdag hinns inte med före tisdagens match."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "On Tour Football",
+     "title": "Derby County vs Sheffield United (Championship)",
+     "url": "https://ontourfootball.com/fixtures/derby-county-vs-sheffield-united-2026-12-29",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen gör Sheffield United till favorit, och det är rimligt. Det som talar tydligast emot dem är att deras mål har kommit lättare än chanserna motiverar, och att Cooper saknades senast. Derby har inte förlorat på fem matcher, varav tre slutade oavgjort [1]. Mot fyrbackslinje har Derby däremot nästan alltid förlorat, så om Wilder går tillbaka till 4-4-2 är bortasegern mest sannolik. Jag ringar in bortaseger och oavgjort och låter hemmasegern vara.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "oavgjort lurar",
+    "sources": [
+     {
+      "n": 1,
+      "source": "On Tour Football",
+      "title": "Derby County vs Sheffield United (Championship)",
+      "url": "https://ontourfootball.com/fixtures/derby-county-vs-sheffield-united-2026-12-29",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:08:25.593Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": null,
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
