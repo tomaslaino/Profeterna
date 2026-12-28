@@ -4,7 +4,8 @@
 // profeterna-rummet (worker/rummet.mjs) håller bara reda på vem som är med och
 // för vidare det webbläsarna säger till varandra för att hitta fram. Når de
 // inte varandra direkt går bilden den här vägen som små krypterade rutor i sig.res
-// (reservvägen i rum-bild.js), som tjänsten inte kan öppna. Inget sparas: allt finns bara så länge websocketen är öppen.
+// (reservvägen i rum-bild.js), som tjänsten inte kan öppna. Inget sparas: allt
+// finns bara så länge websocketen är öppen.
 //
 //   GET /bild?vem=DT&id=<fönstret>   (Upgrade: websocket; vem och id krävs)
 //   ← {ice: [...]} direkt: adresserna webbläsarna tar sig fram genom (STUN, och

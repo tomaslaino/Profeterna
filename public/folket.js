@@ -15,8 +15,9 @@
 //
 // Samma omgång ger siffrorna på gängets kupong: Svenska folket, oddsen och
 // favoritskapet för varje match (info, hamta), en sort åt gången med flikar
-// (flik, flikar, tal). Bara gängets kupong, i rummet (rum.js) och på papperet
-// (samtal.js) – var och ens egen kupong ska inte styras av vad folket spelar.
+// (flik, flikar, tal), i rummet (rum.js) och på papperet (samtal.js). Var och
+// ens egen kupong har dem inte på raderna. De står i matchbladet, också när man
+// tippar själv (rum-matchblad.js, 2026-12-28).
 
 window.Folket = (() => {
   const endpoint = () => {
@@ -200,5 +201,5 @@ window.Folket = (() => {
   };
   const flikar = (i, f = vald(i)) => finns(i).map((k) => `<button type="button" data-spelflik="${k}" aria-pressed="${k === f}" title="${titlar(i)[k]}">${NAMN[k]}</button>`).join('');
 
-  return { open, info, hamta, vald, valjFlik, tal, flikar, NAMN };
+  return { open, info, hamta, vald, valjFlik, tal, flikar, titlar, NAMN };
 })();

@@ -10,6 +10,7 @@
    - en del börjar med rubriken (.rl-rub) till vänster och det den säger till höger;
    - hemmalaget är blått och står till vänster, bortalaget är terrakotta och står till
      höger, och pricken (.rl-prick) visar vilket som är vilket;
+   - rutorna att tippa i (.rb-tippa) står under flikarna på alla sidor, när matchen är med i omgången;
    - 1 X 2 är kupongens tre rutor (.rb-ruta) med chansen i stapeln under, och en
      ställning står i formens stämplade ruta (.rl-m b, .rb-mote b);
    - sidan delas i tredjedelar (1 X 2) eller halvor (hemma och borta, .rl-halvor). */
@@ -93,6 +94,28 @@
 .rb-flikar button:hover, .rb-flikar button[aria-selected="true"] { color: var(--pp-ink); }
 .rb-flikar button[aria-selected="true"]::after { content: ""; position: absolute; left: 0; right: 0.15em; bottom: -1.5px; height: 3px; background: var(--pp-print); }
 .rb-flikar button:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; }
+
+/* rutorna: tippa under alla flikar. Oddsen i kupongens rutor, med tecknet till vänster där krysset sätts, och under dem
+   Favoritskap och Svenska folket som staplar. En vald ruta har mörk ram, så att den syns också i svartvitt. */
+.rb-tippa { flex: none; display: grid; grid-template-columns: 96px repeat(3, minmax(0, 1fr)); gap: 4px 10px; align-items: center; padding: 9px 0 7px; border-bottom: 1px solid var(--pp-line); }
+.bt-ord { font-family: var(--tryck); font-size: 10px; font-weight: 700; line-height: 14px; letter-spacing: 0.06em; white-space: nowrap; color: var(--pp-print); }
+.bt-ruta { position: relative; display: flex; align-items: center; box-sizing: border-box; min-width: 0; height: 28px; margin: 0; padding: 0; border: 1.5px solid var(--pp-print); border-radius: 3px; background: var(--pp-box); color: var(--pp-ink); }
+.bt-ruta > i { position: relative; flex: none; display: grid; place-items: center; box-sizing: border-box; width: 40px; align-self: stretch; border-right: 1px solid var(--pp-print-line); font: 700 13px/1 var(--tryck); font-style: normal; color: var(--pp-print); }
+.bt-ruta > b { flex: 1; min-width: 0; font: 400 20px/1 var(--display); text-align: center; font-variant-numeric: tabular-nums; }
+.bt-ruta.pa { border-color: var(--pp-ink); box-shadow: 0 0 0 1px var(--pp-ink); }
+button.bt-ruta { cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; transition: background-color 0.12s; }
+/* (sajtens knappar byter annars färg på texten och ramen under pekaren) */
+button.bt-ruta:hover { border-color: var(--pp-print); color: var(--pp-ink); }
+button.bt-ruta.pa:hover { border-color: var(--pp-ink); }
+@media (hover: hover) { button.bt-ruta:hover { background: color-mix(in srgb, var(--pp-print) 12%, var(--pp-box)); } }
+button.bt-ruta:focus-visible { outline: 2px solid #2146a6; outline-offset: 2px; }
+/* (måtten går före kryssen på kupongen, som bladet ligger på: .rum-kup .kryss i rum.css) */
+.rum-blad .rb-tippa .bt-ruta > i .kryss { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rum-blad .rb-tippa .bt-ruta > i .kryss path { fill: none; stroke: #2f2b27; stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 1 2; opacity: 0.9; }
+.rum-blad .rb-tippa .bt-ruta > i .kryss.kula path { stroke: #1b3794; stroke-width: 2.1; opacity: 0.95; }
+.rum-blad .rb-tippa .tug-stack { grid-column: 2 / -1; height: 14px; margin: 0; }
+.rum-blad .rb-tippa .tug-stack span { font-size: 9.5px; line-height: 14px; }
+.rb-tippa u { text-decoration: none; }
 
 /* sidan: det som inte ryms flyttas med hjulet eller fingret, inom bladet */
 .rb-sida { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin: 0 -3px; padding: 9px 3px 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; outline: none; scrollbar-width: thin; scrollbar-color: rgba(169, 69, 43, 0.4) transparent; }
@@ -491,6 +514,14 @@ button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; bor
 .rum.smal .rb-flikar button { font-size: 10.5px; line-height: 32px; letter-spacing: 0.03em; }
 /* (efter matchen är orden längre: Rättningen och Matchen) */
 .rum.smal .rb-flikar.efter button { font-size: 9.2px; letter-spacing: 0; }
+.rum.smal .rb-tippa { grid-template-columns: 74px repeat(3, minmax(0, 1fr)); gap: 5px 7px; }
+.rum.smal .bt-ord { font-size: 9.6px; line-height: 17px; letter-spacing: 0; }
+.rum.smal .bt-ruta { height: 40px; }
+.rum.smal .bt-ruta > i { width: 30px; }
+.rum.smal .bt-ruta > b { font-size: 17px; letter-spacing: -0.04em; }
+.rum.smal .rum-blad .rb-tippa .tug-stack { height: 17px; }
+.rum.smal .rum-blad .rb-tippa .tug-stack span { font-size: 10.5px; line-height: 17px; }
+.rum.smal .rb-tippa .liten u { display: none; }
 .rum.smal .rl-del + .rl-del { margin-top: 10px; padding-top: 9px; }
 .rum.smal .rl-lag + .rl-lag { margin-top: 8px; }
 .rum.smal .rl-namn { font-size: 14px; line-height: 22px; }

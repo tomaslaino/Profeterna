@@ -78,8 +78,9 @@ window.RumFasad = (() => {
   // stupröret (inte bakom röret), högerkanten i linje med skyltens tak, så att den syns hel också i en telefon
   const GATSKYLT = { x: 1012, y: 252, w: 144, h: 30, fs: 17 };
   const RACKE = MARK - 1.1 * M;
-  // det som alltid ska synas, och världens kanter
-  const FOKUS = { x0: 380, x1: 1180, y0: 270, y1: 960 };
+  // Världens kanter, och porten till gymmet AK Tretton (rum-gym.js): det som vyn måste rymma (x0 till x1, med affärens dörr), ljuslådan över
+  // valvet och ytan som tar emot klicket.
+  const PORT = { x0: 34, x1: 1166, skylt: { x: 52, y: 256, w: 226, h: 54 }, knapp: { x: 52, y: 256, w: 226, h: 588 } };
   const VARLD = { x0: -900, x1: 2900, y0: -1100, y1: 1400 };
   // en punkt på marken d meter ut från fasaden: dess höjd i bilden och skalan där
   const markY = (d) => HOR + (MARK - HOR) * AVST / (AVST - d);
@@ -87,7 +88,8 @@ window.RumFasad = (() => {
 
   // Den del av världen som syns i ett fönster med formen a (bredd / höjd).
   function vy(a) {
-    const minW = FOKUS.x1 - FOKUS.x0 + 70;
+    // (porten till gymmet till vänster om affären ska alltid synas, också i telefonen: från PORT.x0 till dörren)
+    const minW = PORT.x1 - PORT.x0;
     let h = Math.max(940, minW / a);
     // (mer höjd: två tredjedelar uppåt, fler våningar, och resten trottoar)
     const extra = h - 940;
@@ -101,7 +103,7 @@ window.RumFasad = (() => {
     }
     const w = h * a;
     let x = 860 - w / 2;
-    x = Math.max(FOKUS.x1 + 35 - w, Math.min(FOKUS.x0 - 35, x));
+    x = Math.max(PORT.x1 - w, Math.min(PORT.x0, x));
     x = Math.max(VARLD.x0, Math.min(VARLD.x1 - w, x));
     return { x: r1(x), y: r1(y), w: r1(w), h: r1(h) };
   }
@@ -763,6 +765,12 @@ window.RumFasad = (() => {
     // (bokstäverna står ut från skylten: en skugga under, av lamporna på kvällen och solen på dagen)
     let s = `<text x="${sk.x + sk.w / 2 + 2}" y="${sk.y + 62}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="46" letter-spacing="13" fill="#000" opacity=".5">MATCHFIXARNA</text>`;
     s += `<text x="${sk.x + sk.w / 2}" y="${sk.y + 57}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="600" font-size="46" letter-spacing="13" fill="${ben}">MATCHFIXARNA</text>`;
+    // ljuslådan över porten: AK TRETTON (tänd när lamporna är tända)
+    const q = PORT.skylt;
+    const px = q.x + q.w / 2;
+    s += `<defs><radialGradient id="rf-gymsken"><stop offset="0" stop-color="#fff0b8" stop-opacity=".5"/><stop offset="1" stop-color="#fff0b8" stop-opacity="0"/></radialGradient></defs>` +
+      `<ellipse cx="${px}" cy="${q.y + 42}" rx="190" ry="120" fill="url(#rf-gymsken)" opacity="${L.lampor ? 1 : 0}"/><rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="4" fill="#1a1a18"/><rect x="${q.x + 6}" y="${q.y + 6}" width="${q.w - 12}" height="${q.h - 12}" rx="2" fill="${L.lampor ? '#fffbe6' : '#d8d2b8'}"/>` +
+      `<text x="${px}" y="${q.y + 40}" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="25" letter-spacing="1" fill="#7a120e">AK TRETTON</text>`;
     // guldet på dörrens glas, rättvänt härifrån
     const d = DORR;
     const cx = d.x + d.w / 2;
@@ -5945,6 +5953,7 @@ window.RumFasad = (() => {
           : svg(V, `${defs}${iFonstret(v, L, o)}${neonSkylt()}${glaset(v, L, o)}${framfor}`, 'rf-fonster')) +
         (barberR ? duk('rf-barber', barberR, px) : '') +
         stallHtml(stallet(v, L, o)) +
+        portHtml() +
         svg(V, kvallsljus(V, v, L, o)) +
         (L.dimma > 0.05 ? `<div class="rf-lager rf-dimma" style="background:${mix('#2a2622', '#aeb3b6', L.dag)}; opacity:${r1(0.32 * L.dimma)}"></div>` : '') +
         duk('rf-fram', V, px);
@@ -5969,6 +5978,12 @@ window.RumFasad = (() => {
       passa();
       gang();
       rorelse(true);
+    }
+    // Porten till gymmet: ytan som tar emot klicket (gymmet i rum.js), med skylten.
+    function portHtml() {
+      const q = PORT.knapp;
+      const k = F.k;
+      return `<i class="rf-port-knapp" role="button" tabindex="0" aria-label="AK Tretton" style="left:${r1((q.x - F.V.x) * k)}px; top:${r1((q.y - F.V.y) * k)}px; width:${r1(q.w * k)}px; height:${r1(q.h * k)}px"></i>`;
     }
     // Löpsedelsstället (stallet): ramen och benen i två SVG i ställets egen ruta, och sedeln emellan, i scenens
     // punkter. Sedeln läggs i av sedeln, när den finns.
@@ -6168,7 +6183,7 @@ window.RumFasad = (() => {
     // molnen ensamma 8 och stången 15; nu: genast (allt har ritats om). En fast bild på o.still.
     function rorelse(nu = false) {
       const R = F.ro;
-      if (!R) return;
+      if (!R || F.vila) return;
       const ms = performance.now();
       const t = o.still != null ? o.still : ms / 1000;
       // (vid löpsedelsstället, nara: inget av det syns)
@@ -6212,7 +6227,7 @@ window.RumFasad = (() => {
     // vädret och ljuset ändras: ritas om när de har ändrats (sig), en gång i minuten
     // (och löpsedeln i stället, om den har ändrats)
     const T = setInterval(() => {
-      if (!el.isConnected) return;
+      if (!el.isConnected || F.vila) return;
       rita();
       sedeln();
     }, 60e3);
@@ -6226,7 +6241,7 @@ window.RumFasad = (() => {
       passa();
       if (F.nara) kamera(false);
       clearTimeout(storlekT);
-      storlekT = setTimeout(() => { if (el.isConnected) rita(); }, 300);
+      storlekT = setTimeout(() => { if (el.isConnected && !F.vila) rita(); }, 300);
     };
     addEventListener('resize', storlek);
     // (ett fel när scenen byggs får inte lämna kvar en fasad som inte går att klicka bort: rum.js sätter
@@ -6242,6 +6257,22 @@ window.RumFasad = (() => {
       ny: () => { F.sig = ''; rita(); },
       glas,
       nara,
+      // (medan man är i gymmet, gymmet i rum.js: fasaden syns inte och ritas inte, och är som den var när man kommer ut)
+      vila(pa) {
+        F.vila = Boolean(pa);
+        el.classList.toggle('rf-vilar', F.vila);
+        // (lagren och dukarna släpps så länge, för telefonens minne, och byggs igen medan det är mörkt)
+        if (F.vila) {
+          for (const c of dukarna(F.ro)) slapp(c);
+          F.ro = null;
+          scen.innerHTML = '';
+        } else {
+          F.sig = '';
+          rita();
+        }
+      },
+      // portens mitt i fönstret, dit man går in
+      port: () => ({ x: (PORT.knapp.x + PORT.knapp.w / 2 - F.V.x) * F.k, y: (PORT.knapp.y + PORT.knapp.h * 0.62 - F.V.y) * F.k }),
       ut() {
         cancelAnimationFrame(F.raf);
         clearInterval(T);

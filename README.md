@@ -2637,6 +2637,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   telefon- och datorstorlek, liggande telefon och utan 3D, och med tre telefoner mot en lokal ersättare för
   realtidstjänsten (samma lägesräkning, `andra` i worker/kupongen.mjs): matchen som en tog fram, kryssen och
   det klubbade stod likadant hos alla, också hos den som kom in sent. Inte provat i ett riktigt samtal.
+- **Gymmet AK Tretton (2026-12-28, användarens önskemål):** "Kan du fixa så att vi tre får en tyngdlyftningslokal och
+  lyfter vikter om man klickar in sig i dörren till vänster om baren. Det ska vara nån unken 90-talskänsla." Tre förslag
+  ritades i den riktiga scenen (A Träningskupongen, B Stången, C Skulden), och användaren valde C, "och vi vill ha en
+  bänkpress också. Gubbarna ska ju självklart flytta lite på sig också. De ska passa åt varandra". Se [Gymmet](#gymmet).
 
 ## Arkitektur
 
@@ -8589,6 +8593,45 @@ ritar i mjukvara (1 550–2 210 → 2 380–2 560 ms/s). Minnet är detsamma. Sn
 lämna rummet medan man står ute ger samma duk i rummet efteråt, och en fast bild (`?rum-t`) har gänget i fönstret. Inte
 provat i en riktig telefon.
 
+### Gymmet
+*AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
+[fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
+går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i linnen, bälte och pannband.
+
+- **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
+  omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
+  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
+  tryck på en rad och den personen går till mattan och gör tio i lugn takt, så att man kan göra dem samtidigt; klockan
+  räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
+  och ett tryck på de strukna strecken tar tillbaka ett. Trycker man på flera rader gör de sina i tur och ordning.
+- **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
+  (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
+- **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
+  stången, hen nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen,
+  eller med hantlar i telefonen. Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
+  som passade lyfter, och den tredje lägger sig på bänken. Går någon till mattan lägger hen tillbaka stången först, och
+  de andra två fortsätter med varandra.
+- **Så rör de sig:** var och en är en generator (`liv`) som ger en ställning per bild i rummets egna axlar (`varld`): höft,
+  bål, huvud, fötter och händer. Benen och armarna räknas ut därifrån, så att två ställningar alltid går att blanda utan
+  hopp (`blanda`), och den fot som bär står still (`ga`). Vägarna mellan redskapen (`MATTEN.vag`) är lagda så att de inte
+  går genom varandra. Armarna är 1,2 gånger längre än i affären, annars når ingen stången över de stora huvudena.
+- **En WebGL, inte två:** gymmet lånar gängets duk och figurbyggare (`verkstad` i rum-3d.js), eftersom telefonen inte klarar
+  två. Fasaden släpper sina dukar så länge (`vila` i rum-fasad.js), och när man går ut kastas allt som bara gymmet använde
+  (`kasta`). Provat fyra gånger in och ut: lika många geometrier varje gång, och texturerna gick från 64 till 71 och
+  stannade där. Koden hämtas först när
+  någon går in.
+- **Tjänsten:** det gjorda sparas i profeterna-rummet, i ett eget Durable Object
+  ([worker/skulden.mjs](worker/skulden.mjs), `GET` och `POST /skuld`): bara antal per person och omgång. Utan nät ligger det
+  kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
+- **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
+  knappt en fjärdedel mindre.
+- **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
+  klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
+- **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
+  `?rum-gym-skuld=<adress>` byter tjänst, och `?rum-gym-prov` lägger allt i `window.__gym` (`spola(s)` går framåt utan att
+  rita). Provat i headless Chrome i dator- och telefonstorlek och med åtta minuters gång där ingen gick in i någon annan.
+  Inte provat i en riktig telefon.
+
 ### Kupongen i handen
 
 Allt man gör med kupongen på papperet under Kupong görs också i rummet, med kupongen i
@@ -8880,6 +8923,17 @@ tredjedelar (1 X 2) eller halvor (hemma och borta).
 
 Efter matchen finns samma blad med andra sidor, från raderna i protokollet (se *Matchbladet efter matchen* under
 [Sammanställningen efter omgången](#sammanställningen-efter-omgången)).
+
+*Tippa under alla flikar* (2026-12-28, A av tre skisser: Rutorna under flikarna, Talongen längst ner, Lagen är
+rutorna; grenen `skiss/matchblad-tippa`). Under flikarna står på alla sidor oddsen i rutorna 1, X och 2, som går att
+kryssa i, och under dem *Favoritskap* och *Svenska folket* som två staplar ("precis som på Svenska Spel"). Kryssen är
+kupongens egna (`bladTips` i rum.js): på kupongen i handen kryssas rutan i matchens rad, så tidningen, datorn, foten och
+gänget följer med, och från tv:n och hos Hasse är det kupongen på pulten – din egen tills du har lämnat in, gängets
+under uppgörelsen. Går raden inte att fylla i visar rutorna bara vad som står där. På gängets kupong klubbas inget och
+ingen ny match tas fram av sig själv medan bladet ligger ovanpå. Siffrorna är Svenska Spels, samma som på gängets kupong
+(`Folket` i folket.js); saknas de är oddsen och favoritskapet spelbolagens. Rutorna har tagit platsen från
+spelbolagens del på *Lagen*, som bara står kvar för matcher utanför omgången. På raderna på din egen kupong står Svenska
+folket fortfarande inte.
 
 En sida som inte ryms flyttas med hjulet eller fingret inom bladet och tonar bort mot papperet nederst.
 Bladen ligger under varandra i kupongens ordning (2026-12-28, användarens önskemål: "Jag vill att man ska kunna
@@ -11638,18 +11692,29 @@ skrällchans är en match där spelbolagen ger laget en rimlig chans som Svenska
 högst sex kandidater ur siffrorna: laget har minst 20 procents chans enligt oddsen (utan marginal), högst 25 procent av
 raderna, favoriten har minst 45 procent av dem, och chansen är minst tre procentenheter större än folkets andel. Störst
 skillnad står först. Utan Svenska folket (en egen omgång, eller när tjänsten inte svarar) gäller en chans på 20–30
-procent. Sedan läser Claude med Hasses persona kandidaternas analyser och väljer de tre som analyserna ger bäst skäl för,
-den bästa först, och säger varför på högst 50 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han
-färre. Kontrollerna är som för hans andra texter (`granskaSkrallar`).
+procent. Sedan läser Claude med Hasses persona kandidaternas analyser och det som de som följer lagen säger (matchbladen,
+`data/poddsidor.json`), väljer de tre som underlaget ger bäst skäl för, den bästa först, och säger varför i två stycken på
+75–90 ord, utan odds, procent och resultat. Ser han skäl för färre än tre säger han färre. Kontrollerna är som för hans
+andra texter (`granskaSkrallar`).
 
-*Så låter han* (användarens önskan 2026-12-27: språket ska vara "lika bra som hans tal i hans övriga dialoger"). De första
-skälen var referat av analysen ("Stoke har gjort fler mål och släppt in färre än chanserna talar för"). Nu säger uppdraget att
-han pratar som om en match: ett skäl i taget som han pratar klart om, en torr kommentar och vad han själv tror ("Tur är skönt
-att ha, men det går inte att träna på den."). Sedan läser en redaktör utan personan de tre bredvid varandra (`granskning` i
-[config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, luckor i resonemanget, referat och vändningar som
-återkommer, och då skriver han om. En första version slutade varje text med en levnadsregel ("Ett lag som …"), så det är nu
-uttryckligen fel. Provat på sju omgångar i fem varv. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
+*Så låter han* (användarens önskan 2026-12-28: "just nu är de ganska platta", "på bättre svenska", "lite vassare" och
+"mer hasse-backe-aktig"). De första skälen var högst 50 ord ur bara den torra analysen, och han fick inte använda sina egna
+uttryck. Nu letar han efter det udda och det mänskliga (Swanseas publik som buar fast laget leder, Forest som motståndarnas
+tränare kan beskriva i förväg) och berättar på ett sätt i varje text: *Så går matchen* (i presens, som om han redan har sett
+den), *Den udda detaljen* och *Medge och vända* (det sämsta om det egna laget först). Han får tre lottade uttryck, en färdig
+rad och Bielsa-ord till de matcher där ett lag pressar (`uttrycken`, ur frasbanken i [config/hasse.js](config/hasse.js));
+Bielsa-orden kommer i högst en av texterna. Sedan läser en redaktör utan personan de tre bredvid varandra tillsammans med
+underlaget (`granskning` i [config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, oklar syftning, luckor,
+referat och påståenden som underlaget inte stöder ("Queens Park Rangers kontrar", fast de har slutat med det). `rosten`
+kollar att han säger jag i varje text och har med något av sina egna uttryck i minst två. Då skriver han om, men varken
+redaktören eller `rosten` fäller en text. Exemplen i uppdraget är veckans texter från 2026-12-29, godkända av användaren;
+mer än fem ord i följd ur dem räknas som avskrivet. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
 (`samma` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
+
+*Matchbladen kommer efter valet.* Han väljer när kandidaternas analyser är skrivna, men poddjobbet blir klart några timmar
+senare. Då skriver han om de tre texterna en gång, med samma lag (`nyttStoff`, `skrallarnasTexter` i
+[scripts/analyser/skriv.mjs](scripts/analyser/skriv.mjs)), och hans texter till de matcherna följer med. `blad` i filen säger
+vilka matchblad texterna bygger på. `last: true` låser texter som är godkända för hand: då väljs inget om och inget skrivs om.
 
 *Så träffsäkert är det.* På de sju kuponger som har sparade analyser (4978–4985 utom 4983) pekade han ut 21
 skrällar: 7 satt och 4 blev oavgjorda. Enligt oddsen var 5,6 väntat och enligt Svenska folket 4,1. Siffrorna
@@ -11671,7 +11736,8 @@ som saknar folk bakåt eller tror att matchen redan är vunnen.
 skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
 utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
 från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
-plats i sidan, så knapparna står stilla fast skälen är olika långa. Är de färre än tre säger raden över laget hur många de är.
+plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir texten lite mindre så att den får
+plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`). Är de färre än tre säger raden över laget hur många de är.
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
 [public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
 det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
@@ -11690,6 +11756,7 @@ som bygget kopierar till sajten:
 
 ```json
 { "omgang": "2026-12-26-st4985", "version": "…", "tid": 1798210800000, "tips": { "401880073": "…" },
+  "blad": { "401880073": "…" },
   "skrallar": [ { "id": "401880073", "tecken": 0, "favorit": 2, "lag": "Charlton Athletic", "mot": "Southampton",
                   "odds": 4.1, "favoritOdds": 1.87, "chans": 0.236, "folket": 0.2, "varde": 0.036, "skal": "…" } ],
   "model": "…", "skriven": "…" }
