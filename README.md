@@ -2651,6 +2651,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   se *Rörelserna* under [Gymmet](#gymmet). Mätt över åtta simulerade minuter i headless Chrome i dator- och
   telefonstorlek: från 51 tvära ryck (innan armhävningarna blev tunga) till ett tiotal, de på mattan oräknade, eftersom det
   ska rycka där, och aldrig närmare varandra än 117 cm. Inte provat i en riktig telefon.
+- **Finare och snabbare gym (2026-12-28, användarens önskemål):** "Förbättra grafiken och gör den snabbare." Rummet är
+  ljussatt i förväg och ligger som en bild, se *Rummet är en bild* och *Farten* under [Gymmet](#gymmet). Mätt i headless
+  Chrome på MacBook Air, före och efter om vartannat: @@MATT@@ Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8606,8 +8609,21 @@ provat i en riktig telefon.
 ### Gymmet
 *AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
 [fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
-går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i linnen, bälte och pannband.
+går ut på gatan igen. Gänget, stängerna och allt som rör sig ritas i three.js, rummet är en bild som är ljussatt i
+förväg, och gänget lyfter i linnen, bälte och pannband.
 
+- **Rummet är en bild** (2026-12-28, [public/rum-gym-lokal.js](public/rum-gym-lokal.js)): kameran och rummet står stilla,
+  så ljuset räknas en gång för alla i datorn: 420 varv där ljuset sitter på nya ställen i lysrören och studsar mellan
+  väggarna och golvet. Resultatet ligger i `public/rum/gym-dator.webp` och `gym-tel.webp`, och `-ljus` säger hur stor del
+  av ljuset som kommer rakt från lysrören. På sajten läggs bilden på de ytor gänget kan stå bakom (`stomme`), i ett enda
+  ritanrop, och gängets skuggor räknas i en liten bild för sig (`SKUGGAN`, fyra tiondelar av skärmens bredd) och läggs
+  ovanpå. I en enhet utan skuggkarta räknas samma skuggor ur klot.
+  **Ändras något som står still** (`stomme`, `MATTEN`, eller sakerna och ytorna i
+  [scripts/rum/gym-saker.js](scripts/rum/gym-saker.js) och [gym-ytor.js](scripts/rum/gym-ytor.js)): kör
+  `node scripts/rum/gym.mjs` (ett par minuter, kräver Chrome och `cwebp`), annars stämmer inte bilden med det som rör sig.
+- **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
+  inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
+  mot porten, så att det är klart när man är framme (`bygg` i rum.js).
 - **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
   omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
   december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett

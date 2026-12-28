@@ -5130,7 +5130,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const m = await import('./rum-gym.js');
       if (R.gym !== G) return null;
       const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
-      return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null, takt: () => (KVAL[R.kval] || KVAL[0]).takt,
+      return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
         radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
     };

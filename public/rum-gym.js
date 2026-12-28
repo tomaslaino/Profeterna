@@ -139,7 +139,7 @@ const KLADER = (OV) => ({
 const ARMAR = 1.2;
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
-// o: { v: verkstaden, el, duk, calm, frys: tid eller null, takt(), data(): Promise<{ rounds, gjort }>, spara(vem, steg),
+// o: { v: verkstaden, el, duk, calm, frys: tid eller null, data(): Promise<{ rounds, gjort }>, spara(vem, steg),
 //      radio: { pa(), tryck() } }
 export async function gym(o) {
   const { v, el, duk } = o;
@@ -963,8 +963,11 @@ export async function gym(o) {
 
   // ---------- kameran och duken ----------
 
-  // Bildpunkterna: så skarpt som enheten orkar, och glesare om bilderna tar för lång tid (kanna)
-  let glesare = 1;
+  // Bilder i sekunden och hur stor del av bildpunkterna (på bredden). Sextio, eftersom rummet bara är en bild
+  // (rum-gym-lokal.js): gymmet är mycket lättare än affären och har sin egen takt. Hinner enheten inte med ritas det
+  // först glesare och sedan färre gånger (kanna).
+  const ORKAR = [[60, 1], [60, 0.78], [30, 1], [30, 0.78], [30, 0.6]];
+  let ork = v.enkel() ? 3 : 0;
   let W = 0; let H = 0;
   function storlek() {
     W = el.clientWidth || innerWidth; H = el.clientHeight || innerHeight;
@@ -973,7 +976,7 @@ export async function gym(o) {
     const K = MATT.kamera; const minst = TEL ? 0.47 : 1.8; const bak = a < minst ? minst / a : 1;
     kam.fov = 2 * Math.atan(Math.tan((K.fov * DEG) / 2) * bak) / DEG; kam.aspect = a; kam.updateProjectionMatrix();
     kam.position.set(...K.p); kam.lookAt(...K.m); kam.updateMatrixWorld();
-    const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt((LATT ? 1.4e6 : 2.9e6) / (W * H))) * v.takt() * glesare;
+    const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt((LATT ? 1.4e6 : 2.9e6) / (W * H))) * ORKAR[ork][1];
     r.setPixelRatio(pr); r.setSize(W, H, false);
     L.storlek(r.domElement.width, r.domElement.height, TEL ? 104 * pr : 0);
     knapparna();
@@ -1084,19 +1087,16 @@ export async function gym(o) {
   let raf = 0; let sist = 0; let pa = false; let vaken = null;
   const tider = [];
   function bild() { klockan(); rita(); }
-  // Sextio bilder i sekunden, eftersom rummet bara är en bild (rum-gym-lokal.js). Hinner enheten inte med (var bild
-  // kommer för sent) blir det först trettio, som i affären, och sedan ritas det glesare, i två steg.
-  let takt = 60;
+  // (kommer varannan bild för sent i tre kvarts sekund går det ett steg ner, ORKAR)
   function kanna(ms, mal) {
     tider.push(ms); if (tider.length < 45) return;
     const m = tider.sort((a, b) => a - b)[22]; tider.length = 0;
-    if (takt > 30) { if (m > mal * 1.45) takt = 30; return; }
-    if (m > mal * 1.45 && glesare > 0.6) { glesare *= 0.8; storlek(); }
+    if (m > mal * 1.45 && ork < ORKAR.length - 1) { ork++; storlek(); }
   }
   function slinga(ms) {
     if (!pa) return;
     raf = requestAnimationFrame(slinga);
-    const mal = 1000 / (o.takt() < 30 ? o.takt() : takt);
+    const mal = 1000 / ORKAR[ork][0];
     if (ms - sist < mal - 4) return;
     const d = Math.min(0.1, (ms - sist) / 1000);
     if (sist && ms - sist < 400) kanna(ms - sist, Math.max(mal, 16.7));

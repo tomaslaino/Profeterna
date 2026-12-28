@@ -27,7 +27,7 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 
 // Hur mycket bilderna visar: halva bredden och halva höjden, som tangens av vinkeln från kamerans mitt. Större än det
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
-export const VY = { dator: { tw: 0.52, th: 0.36, W: 2720 }, tel: { tw: 0.3, th: 0.345, W: 1500 } };
+export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 } };
 export function bakKamera(THREE, MATT, vy) {
   const k = new THREE.PerspectiveCamera((2 * Math.atan(vy.th)) / DEG, vy.tw / vy.th, 10, 6000);
   k.position.set(...MATT.kamera.p); k.lookAt(...MATT.kamera.m); k.updateMatrixWorld();
@@ -243,6 +243,8 @@ varying vec4 vB; varying vec3 vW;
 ${BRUS}
 void main() {
   vec2 u = vB.xy / vB.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y;
+  // (i ett mycket brett fönster räcker bilden inte till: där speglas den, i mörkret)
+  u = 1.0 - abs(1.0 - abs(u));
   vec2 s = gl_FragCoord.xy / uRes;
   vec3 c = texture2D(uHel, u, -0.6).rgb; float del = texture2D(uLjus, u).r;
   vec2 sk = 0.25 * (texture2D(uSkugga, s + uSkP * vec2(0.75, 0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.25, 0.75)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.75, -0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(0.25, -0.75)).rg);
