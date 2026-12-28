@@ -2641,6 +2641,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   lyfter vikter om man klickar in sig i dörren till vänster om baren. Det ska vara nån unken 90-talskänsla." Tre förslag
   ritades i den riktiga scenen (A Träningskupongen, B Stången, C Skulden), och användaren valde C, "och vi vill ha en
   bänkpress också. Gubbarna ska ju självklart flytta lite på sig också. De ska passa åt varandra". Se [Gymmet](#gymmet).
+- **Jobbigt för förlorarna (2026-12-28, användarens önskemål):** "Gör så att det ser jobbigt ut för förlorarna." Den som
+  betalade sin skuld skrattade sig igenom hälften av armhävningarna och reste sig glad och utvilad. Nu blir det tyngre för
+  varje, och hen är slut länge efteråt, se *Det ska kännas att förlora* under [Gymmet](#gymmet). Provat i headless Chrome i
+  dator- och telefonstorlek: tjugo simulerade minuter var med avbrott och kö utan fel, och ett helt pass i verklig tid i 60
+  bilder i sekunden utan en tappad. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8601,9 +8606,17 @@ går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i li
 - **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
   omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
   december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
-  tryck på en rad och den personen går till mattan och gör tio i lugn takt, så att man kan göra dem samtidigt; klockan
-  räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
+  tryck på en rad och den personen går till mattan och gör tio på ungefär 35 sekunder, så att man kan göra dem samtidigt;
+  klockan räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
   och ett tryck på de strukna strecken tar tillbaka ett. Trycker man på flera rader gör de sina i tur och ordning.
+- **Det ska kännas att förlora** ([public/rum-gym-tungt.js](public/rum-gym-tungt.js)): motvilligt fram och en suck, och
+  sedan tyngre för varje armhävning. Höften sjunker, ena armen kommer upp före den andra, det fastnar halvvägs, rumpan åker
+  upp i en paus, och en gång viker sig armarna så att hen ligger på mattan mitt i alltihop. Var och en har sina svårigheter
+  (`MANUS`), i ny ordning varje gång. Efter den tionde: raklång med kinden i mattan, upp på alla fyra, händerna på knäna,
+  och bredvid mattan för att hämta andan (`MATTEN.andan`). Tröttheten (`o1.slut`, 1 → 0 på ett par minuter) följer med i
+  gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
+  droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
+  dropparna ritas bara när någon svettas.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
