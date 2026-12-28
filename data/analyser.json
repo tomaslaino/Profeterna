@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:06:04.686Z",
+ "uppdaterad": "2026-12-28T16:07:37.234Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2379,6 +2379,65 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
+  },
+  {
+   "id": "401878730",
+   "match": "Coventry City – Brentford",
+   "avspark": "2026-12-30T19:30Z",
+   "writtenAt": "2026-12-28T16:07:36.518Z",
+   "text": "Coventry möter ett Brentford som sällan släpper in\n\nTre dagar efter att João Pedro gjort tre mål på dem tar Frank Lampards Coventry emot Brentford. Hemmalaget har släppt in mål i en takt som oroar, och gästerna har ett försvar som har fått mer hjälp än det kanske förtjänat.\n\nI söndags gjorde João Pedro tre mål för Chelsea på Coventry Building Society Arena. Det första kom redan i sjunde minuten, på inlägg från Malo Gusto, enligt Sky Sports [1]. Coventry träffade ribban, och Emi Martínez räddade på mållinjen efter ett inlägg från Gustavo Hamer, innan Ephram Mason-Clark reducerade i 76:e minuten sedan VAR hade ändrat en offsidebedömning [1]. Lampard, som själv har spelat i Chelsea, berömde Pedro för att ha nått \"this level of performance\" [1].\n\nCoventrys bekymmer syns redan på uppvärmningen. De har släppt in 37 mål på 17 ligamatcher och 23 av säsongens insläppta mål har kommit efter paus. Motståndarna skjuter mer än vad som är vanligt i ligan, och det läcker mest längs lagets vänsterkant och på fasta situationer. Jack Rudoni, som slagit flest av lagets inlägg, saknades mot Chelsea, och Yirenkyi är avstängd till den 2 januari.\n\nBrentford har bara släppt in 17 mål, men chanserna mot dem har varit värda ungefär nio mål till. På annandagen blev det 0–0 mot Ipswich utan den ordinarie målvakten Caoimhín Kelleher. Bakåt saknas Hickey, Collins, Schuster och Henry, och Wilson är också skadad. Det är en lång lista backar att vara utan. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nTipset: 12 (Brentfords flyt tryter)\n\nSajten ger Brentford drygt halva chansen, och tabellen säger detsamma. Det som talar tydligast emot dem är Brentfords eget försvar, som har släppt in omkring nio mål färre än chanserna var värda, och sådant brukar jämna ut sig, särskilt med fyra backar skadade. Coventry skapade lägen mot Chelsea, med ribbträff och en räddning på linjen [1], och har vunnit fyra hemmamatcher. Brentford har samtidigt klarat kort vila bra och gör många sena mål. Jag tror mer på att någon vinner än på kryss och ringar in hemmaseger och bortaseger.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Coventry möter ett Brentford som sällan släpper in",
+   "lead": "Tre dagar efter att João Pedro gjort tre mål på dem tar Frank Lampards Coventry emot Brentford. Hemmalaget har släppt in mål i en takt som oroar, och gästerna har ett försvar som har fått mer hjälp än det kanske förtjänat.",
+   "paragraphs": [
+    "I söndags gjorde João Pedro tre mål för Chelsea på Coventry Building Society Arena. Det första kom redan i sjunde minuten, på inlägg från Malo Gusto, enligt Sky Sports [1]. Coventry träffade ribban, och Emi Martínez räddade på mållinjen efter ett inlägg från Gustavo Hamer, innan Ephram Mason-Clark reducerade i 76:e minuten sedan VAR hade ändrat en offsidebedömning [1]. Lampard, som själv har spelat i Chelsea, berömde Pedro för att ha nått \"this level of performance\" [1].",
+    "Coventrys bekymmer syns redan på uppvärmningen. De har släppt in 37 mål på 17 ligamatcher och 23 av säsongens insläppta mål har kommit efter paus. Motståndarna skjuter mer än vad som är vanligt i ligan, och det läcker mest längs lagets vänsterkant och på fasta situationer. Jack Rudoni, som slagit flest av lagets inlägg, saknades mot Chelsea, och Yirenkyi är avstängd till den 2 januari.",
+    "Brentford har bara släppt in 17 mål, men chanserna mot dem har varit värda ungefär nio mål till. På annandagen blev det 0–0 mot Ipswich utan den ordinarie målvakten Caoimhín Kelleher. Bakåt saknas Hickey, Collins, Schuster och Henry, och Wilson är också skadad. Det är en lång lista backar att vara utan. Så gjorde vi i Tjäderfors, och där regnade det in."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sky Sports",
+     "title": "Coventry 1-3 Chelsea: Joao Pedro marked his return with a hat-trick as Cole Palmer also starred for the Blues",
+     "url": "https://www.skysports.com/football/coventry-city-vs-chelsea/7925064469202080232",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Sajten ger Brentford drygt halva chansen, och tabellen säger detsamma. Det som talar tydligast emot dem är Brentfords eget försvar, som har släppt in omkring nio mål färre än chanserna var värda, och sådant brukar jämna ut sig, särskilt med fyra backar skadade. Coventry skapade lägen mot Chelsea, med ribbträff och en räddning på linjen [1], och har vunnit fyra hemmamatcher. Brentford har samtidigt klarat kort vila bra och gör många sena mål. Jag tror mer på att någon vinner än på kryss och ringar in hemmaseger och bortaseger.",
+    "signs": [
+     0,
+     2
+    ],
+    "note": "Brentfords flyt tryter",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sky Sports",
+      "title": "Coventry 1-3 Chelsea: Joao Pedro marked his return with a hat-trick as Cole Palmer also starred for the Blues",
+      "url": "https://www.skysports.com/football/coventry-city-vs-chelsea/7925064469202080232",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:07:36.518Z",
+    "attempts": 2,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": true
+     }
+    ]
+   },
+   "hasse": null,
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 2
   },
   {
    "id": "401879187",
