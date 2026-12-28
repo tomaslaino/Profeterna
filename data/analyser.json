@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:16:01.346Z",
+ "uppdaterad": "2026-12-28T16:17:33.660Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2375,6 +2375,103 @@
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-25T16:06:21.009Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879190",
+   "match": "Hull City – Leeds United",
+   "avspark": "2026-12-29T19:30Z",
+   "writtenAt": "2026-12-28T16:17:02.743Z",
+   "text": "Hull saknar elva man och alla vänsterbackar\n\nHull City har inte förlorat hemma på hela säsongen och tar emot Leeds i ett Yorkshirederby tisdag kväll. Hull kan sakna upp till elva spelare, och de flesta av dem saknas just där Leeds tycker om att anfalla.\n\nJag tittar alltid på vänsterbacken först, och i Hull finns det knappt någon kvar att titta på. Enligt Leeds All Over kan elva spelare saknas, sju av dem skadade. Där finns skyttekungen Oli McBurnie, som inte spelar på tisdag [1]. Brooke Norton-Cuffy och Lucas Gourna-Douath har båda fått fem gula kort och är avstängda till den 2 januari [2]. Elliot Stroud är skadad, Ryan Giles är tveksam med en vadskada och Lewie Coyle har haft hjärnskakning. Om Coyle går källorna isär, för The False 9 räknar med att han spelar [2] medan Leeds All Over har honom bland de skadade [1]. Nobel Mendy är tveksam med problem i baksida lår [1]. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nDet här spelar roll eftersom Hull redan släpper till ovanligt många chanser längs sin egen vänsterkant, och därifrån kommer Leeds med Jayden Bogle och Harry Wilson. Samtidigt har Hull vunnit tre och spelat oavgjort sex gånger på nio hemmamatcher sedan uppflyttningen [2]. The False 9 räknar med att Hull ställer upp 4-3-3 med Ilyas Ansah längst fram [2].\n\nLeeds får tillbaka Ethan Ampadu efter avstängning. I förlusten mot Aston Villa gjorde Ilia Gruev självmål när han ersatte Ampadu, och Daniel Farke var missnöjd med mittfältet: ”I don't like when our two 6s drop too deep, if you bring yourself too close to your own goal” [2]. Anton Stach och Gabriel Gudmundsson avgörs först i sista stund.\n\nTipset: X2 (Leeds, men krysset)\n\nPrognosen ger Leeds ungefär varannan seger, och med Hulls halva backlinje borta [1, 2] förstår jag varför. Hull har dessutom gjort fler mål och släppt in betydligt färre än chanserna varit värda, och sådant brukar jämna ut sig. Det som talar tydligast mot Leeds är att laget tar dåligt med poäng mot lag med fyrbackslinje. Där har Leeds spelat oavgjort eller förlorat oftare än de har vunnit, och Hull väntas ställa upp just med fyra backar [2]. Hull har inte förlorat hemma, och sex av nio hemmamatcher har slutat oavgjort [2]. Jag ringar in Leeds och krysset.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Hull saknar elva man och alla vänsterbackar",
+   "lead": "Hull City har inte förlorat hemma på hela säsongen och tar emot Leeds i ett Yorkshirederby tisdag kväll. Hull kan sakna upp till elva spelare, och de flesta av dem saknas just där Leeds tycker om att anfalla.",
+   "paragraphs": [
+    "Jag tittar alltid på vänsterbacken först, och i Hull finns det knappt någon kvar att titta på. Enligt Leeds All Over kan elva spelare saknas, sju av dem skadade. Där finns skyttekungen Oli McBurnie, som inte spelar på tisdag [1]. Brooke Norton-Cuffy och Lucas Gourna-Douath har båda fått fem gula kort och är avstängda till den 2 januari [2]. Elliot Stroud är skadad, Ryan Giles är tveksam med en vadskada och Lewie Coyle har haft hjärnskakning. Om Coyle går källorna isär, för The False 9 räknar med att han spelar [2] medan Leeds All Over har honom bland de skadade [1]. Nobel Mendy är tveksam med problem i baksida lår [1]. Så gjorde vi i Tjäderfors, och där regnade det in.",
+    "Det här spelar roll eftersom Hull redan släpper till ovanligt många chanser längs sin egen vänsterkant, och därifrån kommer Leeds med Jayden Bogle och Harry Wilson. Samtidigt har Hull vunnit tre och spelat oavgjort sex gånger på nio hemmamatcher sedan uppflyttningen [2]. The False 9 räknar med att Hull ställer upp 4-3-3 med Ilyas Ansah längst fram [2].",
+    "Leeds får tillbaka Ethan Ampadu efter avstängning. I förlusten mot Aston Villa gjorde Ilia Gruev självmål när han ersatte Ampadu, och Daniel Farke var missnöjd med mittfältet: ”I don't like when our two 6s drop too deep, if you bring yourself too close to your own goal” [2]. Anton Stach och Gabriel Gudmundsson avgörs först i sista stund."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Leeds All Over",
+     "title": "11-man Hull City crisis emerges as multiple stars set to miss Leeds United clash",
+     "url": "https://www.leedsallover.com/hull-city-v-leeds-united-tigers-have-11-man-crisis-before-derby/",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The False 9",
+     "title": "Hull City vs Leeds United Lineups and Team News: Ampadu Back, Two Hull Bans",
+     "url": "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Leeds ungefär varannan seger, och med Hulls halva backlinje borta [1, 2] förstår jag varför. Hull har dessutom gjort fler mål och släppt in betydligt färre än chanserna varit värda, och sådant brukar jämna ut sig. Det som talar tydligast mot Leeds är att laget tar dåligt med poäng mot lag med fyrbackslinje. Där har Leeds spelat oavgjort eller förlorat oftare än de har vunnit, och Hull väntas ställa upp just med fyra backar [2]. Hull har inte förlorat hemma, och sex av nio hemmamatcher har slutat oavgjort [2]. Jag ringar in Leeds och krysset.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Leeds, men krysset",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Leeds All Over",
+      "title": "11-man Hull City crisis emerges as multiple stars set to miss Leeds United clash",
+      "url": "https://www.leedsallover.com/hull-city-v-leeds-united-tigers-have-11-man-crisis-before-derby/",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "The False 9",
+      "title": "Hull City vs Leeds United Lineups and Team News: Ampadu Back, Two Hull Bans",
+      "url": "https://thefalse9.com/2026/12/hull-city-vs-leeds-united-lineups-team-news-ampadu-norton-cuffy-29-december.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:17:02.743Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Hull har inte förlorat hemma på hela säsongen, men nu kan elva man saknas. Skyttekungen McBurnie är borta, två är avstängda och vänsterkanten är i stort sett tom. Där släpper Hull redan till ovanligt mycket, och det är precis där Leeds anfaller med Bogle och Wilson. Så är det bara.",
+     "Hull har dessutom gjort fler mål och släppt in färre än chanserna varit värda, och den turen tar slut. Att Leeds tappar poäng mot fyrbackslinjer bryr jag mig inte om när halva fyrbackslinjen sitter på läktaren. Leeds får dessutom tillbaka Ampadu på mittfältet.",
+     "Hull gör nog ett mål hemma, och det er helt i orden, som danskarna säger. Jag ringar in tvåan och bara tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2026-12-28T16:17:02.743Z",
+    "uppdrag": {
+     "fraser": [
+      "Så är det bara",
+      "Glöm det"
+     ],
+     "krydda": "Det er helt i orden, som danskarna säger.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:17:25.923Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
