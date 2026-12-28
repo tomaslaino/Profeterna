@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-28T16:19:33.743Z",
+ "uppdaterad": "2026-12-28T16:20:45.972Z",
  "omgang": {
   "id": "2026-12-29-et2637",
   "matcher": [
@@ -2957,6 +2957,72 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 2
+  },
+  {
+   "id": "401879191",
+   "match": "Fulham – Arsenal",
+   "avspark": "2026-12-30T19:30Z",
+   "writtenAt": "2026-12-28T16:20:14.979Z",
+   "text": "Fulham tar emot serieledaren med tom målbur framåt\n\nFulham har inte gjort mål på tre raka matcher, och nu kommer serieledaren Arsenal till Craven Cottage. Hemmalaget skapar chanser men sätter dem inte, och dessutom saknas flera ordinarie spelare. Arsenal har bara förlorat en gång i ligan på hela hösten.\n\nFulhams december har varit tung att se på. Det blev 0–2 hemma mot Brentford, 0–3 borta mot Leeds och sedan 0–4 hemma mot Brighton på annandagen. Laget ligger artonde med 13 poäng på 17 matcher och har bara vunnit en gång hemma. Siffrorna säger dock att det inte är skapandet som har fallerat. Fulham har gjort ungefär sju mål färre än chanserna var värda, och det är avslutningen som saknas. Det där löser man med en hink bollar och en lång eftermiddag framför mål, men någon sådan eftermiddag får de inte före onsdag.\n\nFrånvaron gör inte saken lättare. Josh King och Oscar Bobb har båda skador som håller dem borta till mitten av januari, och med Bobb i laget har Fulham tagit nästan dubbelt så många poäng per match som utan honom. Sessegnon och reservmålvakten Lecomte är också borta. Antonee Robinson och Shea Charles missade förra matchen. Charles är dessutom en av de få i laget som slår inlägg, och därför väger hans frånvaro tyngre än man kan tro.\n\nArsenal kommer från 1–1 mot Crystal Palace och har bara förlorat en ligamatch. Raya, Gabriel och Rice har spelat nästan varje minut de senaste tre veckorna. Saka väntas tillbaka från sin lårskada lagom till matchdagen, men någon som har legat borta sedan oktober kliver sällan rakt in i en startelva.\n\nTipset: 2 (Arsenal, lugnt)\n\nPrognosen ger Arsenal klart störst chans, och jag ser inget som rubbar den. Det enda som talar emot favoriten är att Fulham har haft otur framför mål hela hösten, och sådant brukar jämna ut sig någon gång. Raya, Gabriel och Rice går dessutom på nästan varje minut. Samtidigt har Arsenal klarat tätt matchande bra, och Fulham saknar Bobb och King. Jag hittade inga färska förhandsuppgifter, så det här vilar på siffrorna. Jag ringar in tvåan.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Fulham tar emot serieledaren med tom målbur framåt",
+   "lead": "Fulham har inte gjort mål på tre raka matcher, och nu kommer serieledaren Arsenal till Craven Cottage. Hemmalaget skapar chanser men sätter dem inte, och dessutom saknas flera ordinarie spelare. Arsenal har bara förlorat en gång i ligan på hela hösten.",
+   "paragraphs": [
+    "Fulhams december har varit tung att se på. Det blev 0–2 hemma mot Brentford, 0–3 borta mot Leeds och sedan 0–4 hemma mot Brighton på annandagen. Laget ligger artonde med 13 poäng på 17 matcher och har bara vunnit en gång hemma. Siffrorna säger dock att det inte är skapandet som har fallerat. Fulham har gjort ungefär sju mål färre än chanserna var värda, och det är avslutningen som saknas. Det där löser man med en hink bollar och en lång eftermiddag framför mål, men någon sådan eftermiddag får de inte före onsdag.",
+    "Frånvaron gör inte saken lättare. Josh King och Oscar Bobb har båda skador som håller dem borta till mitten av januari, och med Bobb i laget har Fulham tagit nästan dubbelt så många poäng per match som utan honom. Sessegnon och reservmålvakten Lecomte är också borta. Antonee Robinson och Shea Charles missade förra matchen. Charles är dessutom en av de få i laget som slår inlägg, och därför väger hans frånvaro tyngre än man kan tro.",
+    "Arsenal kommer från 1–1 mot Crystal Palace och har bara förlorat en ligamatch. Raya, Gabriel och Rice har spelat nästan varje minut de senaste tre veckorna. Saka väntas tillbaka från sin lårskada lagom till matchdagen, men någon som har legat borta sedan oktober kliver sällan rakt in i en startelva."
+   ],
+   "sources": [],
+   "tip": {
+    "text": "Prognosen ger Arsenal klart störst chans, och jag ser inget som rubbar den. Det enda som talar emot favoriten är att Fulham har haft otur framför mål hela hösten, och sådant brukar jämna ut sig någon gång. Raya, Gabriel och Rice går dessutom på nästan varje minut. Samtidigt har Arsenal klarat tätt matchande bra, och Fulham saknar Bobb och King. Jag hittade inga färska förhandsuppgifter, så det här vilar på siffrorna. Jag ringar in tvåan.",
+    "signs": [
+     2
+    ],
+    "note": "Arsenal, lugnt",
+    "sources": [],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2026-12-28T16:20:14.979Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Fulham har inte gjort mål på tre raka matcher. De skapar chanser men sätter dem inte, och nu saknar de dessutom Bobb, som de tar nästan dubbelt så många poäng med. Charles, som är en av de få i laget som slår inlägg, missade förra matchen. Då blir det många fina anfall som inte leder någonstans.",
+     "Arsenal har bara förlorat en ligamatch på hela hösten. Raya, Gabriel och Rice har spelat nästan varje minut, men tröttheten märks inte mot ett lag som inte hittar målet. Arsenal behöver inte ens Saka för att vinna det här. Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "Så är det bara. Jag ringar in tvåan och bara tvåan."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–2",
+    "tips": "2026-12-28T16:20:14.979Z",
+    "uppdrag": {
+     "fraser": [
+      "Så är det bara",
+      "Total kontroll"
+     ],
+     "krydda": "Jag har sett det förr, i Manchester. Det gick bra då också.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2026-12-28T16:20:45.393Z",
+    "attempts": 3
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
   },
   {
    "id": "401879187",
