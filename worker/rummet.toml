@@ -45,5 +45,5 @@ class_name = "Skulden"
 tag = "v4"
 new_sqlite_classes = ["Skulden"]
 
-# Cloudflares TURN, så att bilden kommer fram också på mobilnät (valfritt;
-# utan dem bara STUN): wrangler secret put TURN_ID / TURN_NYCKEL --config worker/rummet.toml
+# Cloudflares TURN, så att bilden blir rörligare på mobilnät (valfritt; utan dem
+# STUN och reservvägen i rum-bild.js): wrangler secret put TURN_ID / TURN_NYCKEL --config worker/rummet.toml

@@ -48,10 +48,13 @@
 // Bilden går direkt mellan webbläsarna (WebRTC, en förbindelse mellan varje par
 // där minst en visar sig och båda har tv:n på AV). Tjänsten profeterna-rummet
 // (worker/bilden.mjs, websocketen /bild bredvid rummets /rum) säger vilka som är
-// med och för vidare erbjudandena och vägarna mellan dem – ingen bild går genom
-// den. Kommer de inte fram till varandra direkt går bilden genom Cloudflares TURN,
-// när tjänsten har en nyckel till det. Erbjudandena görs som i "perfect
-// negotiation": krockar två lämnar den som har det högre fönster-id:t efter.
+// med och för vidare erbjudandena och vägarna mellan dem. Erbjudandena görs som i
+// "perfect negotiation": krockar två lämnar den som har det högre fönster-id:t efter.
+//
+// Reservvägen: når de inte varandra direkt (mobilnät, hårda brandväggar) ber den
+// som tittar efter några sekunder om bilden genom tjänsten i stället. Då skickas
+// den som små stillbilder, tio i sekunden, krypterade så att bara den som bad om
+// dem kan öppna dem. Kommer den direkta bilden igång tar den över igen.
 //
 //   RumBild.mount(el, { tv })   när tv:n är byggd (rum.js); tv = RumTv.mount(…)
 //   RumBild.on(true | false)    rummet visas eller inte
@@ -77,6 +80,16 @@ window.RumBild = (() => {
   const ATER = 10 * 60 * 1000;
   // så länge en förbindelse får leta innan rutan säger att det inte går
   const LETA = 15000;
+  // Reservvägen: så länge utan direkt bild innan den som tittar ber om den (kortare
+  // när den behövdes nyss), hur ofta en ruta skickas, hur många som får vara på väg,
+  // längsta sidan, och det största som ryms i ett meddelande till tjänsten.
+  const RESERV = 4000;
+  const RESERV_IGEN = 1000;
+  const STILLA = 3000;
+  const RUTA_MS = 100;
+  const PA_VAG = 3;
+  const SIDA = 320;
+  const RUTA_MAX = 22500;
   const fonster = () => [...crypto.getRandomValues(new Uint8Array(12))].map((x) => (x % 36).toString(36)).join('');
 
   const B = {
@@ -89,6 +102,8 @@ window.RumBild = (() => {
     id: fonster(), ice: null, alla: [], peers: new Map(),
     stream: null, startar: false, fel: '', valj: null,
     visa: false, sett: new Set(), sander: false, ater: 0, skickat: '',
+    // reservvägen: kollT ser efter om bilderna kommer fram, rutT skickar rutor, trog: den behövdes nyss
+    kollT: 0, kollar: false, rutT: 0, rutar: false, duk: null, kval: 0.6, trog: false, felT: 0,
   };
 
   // ---------- vem du är ----------
@@ -229,7 +244,11 @@ window.RumBild = (() => {
   // har tv:n på AV.
   function peer(p) {
     const pc = new RTCPeerConnection({ iceServers: B.ice || STUN });
-    const x = { id: p.id, vem: p.vem, pc, polite: B.id > p.id, making: false, ignore: false, ko: Promise.resolve(), video: null, ruta: null, bild: false, sedan: Date.now() };
+    const x = { id: p.id, vem: p.vem, pc, polite: B.id > p.id, making: false, ignore: false, ko: Promise.resolve(), video: null, ruta: null, bild: false,
+      // fran: sedan när bilden saknas (0 = visar sig inte), antal: rutor som har kommit direkt, nekad: videon får inte spela
+      fran: 0, antal: 0, nekad: false,
+      // reservvägen: nyckel (den gemensamma), bad: när vi bad om bilden, res: när en ruta kom, nr: den senaste, far: hen får rutor av oss
+      nyckel: null, bad: 0, res: 0, nr: 0, duk: null, far: null };
     // (erbjudandet och svaret görs uttryckligen och krocken backas uttryckligen,
     // så att det fungerar också i äldre Safari)
     pc.onnegotiationneeded = async () => {
@@ -263,11 +282,8 @@ window.RumBild = (() => {
       };
     };
     pc.onconnectionstatechange = () => {
-      const s = pc.connectionState;
-      if (s === 'connected') x.sedan = 0;
-      else if (!x.sedan) x.sedan = Date.now();
       // tappar den kontakten letar den nya vägar
-      if (s === 'failed' && pc.restartIce) pc.restartIce();
+      if (pc.connectionState === 'failed' && pc.restartIce) pc.restartIce();
       rita();
     };
     B.peers.set(p.id, x);
@@ -291,6 +307,7 @@ window.RumBild = (() => {
   }
   // Kameran släckt: sändaren tystnar, och förbindelsen tar bara emot.
   function tyst(x) {
+    x.far = null;
     if (x.pc.signalingState === 'closed') return;
     for (const tr of x.pc.getTransceivers()) {
       if (tr.stopped || !tr.sender.track) continue;
@@ -312,6 +329,10 @@ window.RumBild = (() => {
     if (!x) {
       if (!d.sig.sdp || d.sig.sdp.type !== 'offer' || !iGang(d.vem)) return;
       x = peer({ id: d.fran, vem: d.vem });
+    }
+    if (d.sig.res) {
+      reserv(x, d.sig.res).catch((e) => console.warn('Gänget i bild: reservvägen', e));
+      return;
     }
     x.ko = x.ko.then(async () => {
       const pc = x.pc;
@@ -338,6 +359,186 @@ window.RumBild = (() => {
         console.warn('Gänget i bild:', e);
       }
     });
+  }
+
+  // ---------- reservvägen ----------
+
+  const b64 = (u) => {
+    let t = '';
+    for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192));
+    return btoa(t);
+  };
+  const ub64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  // Fönstrets eget nyckelpar: den öppna halvan skickas, och av den och sin egen
+  // hemliga halva får de två samma nyckel, som tjänsten aldrig ser.
+  let parP = null;
+  function par() {
+    if (!parP) {
+      parP = crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey'])
+        .then(async (k) => ({ hemlig: k.privateKey, oppen: b64(new Uint8Array(await crypto.subtle.exportKey('raw', k.publicKey))) }));
+    }
+    return parP;
+  }
+  function gemensam(x, oppen) {
+    if (!x.nyckel || x.nyckel.oppen !== oppen) {
+      const p = Promise.all([par(), crypto.subtle.importKey('raw', ub64(oppen), { name: 'ECDH', namedCurve: 'P-256' }, false, [])])
+        .then(([k, andra]) => crypto.subtle.deriveKey({ name: 'ECDH', public: andra }, k.hemlig, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']));
+      x.nyckel = { oppen, p };
+    }
+    return x.nyckel.p;
+  }
+  const reservNu = (x) => Boolean(x.res) && Date.now() - x.res < STILLA;
+
+  // Kommer bilderna fram? En gång i sekunden medan någon visar sig: räknar rutorna
+  // som har kommit direkt, och ber om bilden genom tjänsten när de uteblir (också när
+  // telefonen inte låter videon spela, som iPhone i strömsparläge).
+  function kolla() {
+    const ska = B.alla.some((p) => p.kamera && B.peers.has(p.id));
+    if (ska && !B.kollT) B.kollT = setInterval(koll, 1000);
+    else if (!ska && B.kollT) {
+      clearInterval(B.kollT);
+      B.kollT = 0;
+    }
+  }
+  async function koll() {
+    if (B.kollar) return;
+    B.kollar = true;
+    try {
+      for (const x of [...B.peers.values()]) {
+        const p = B.alla.find((a) => a.id === x.id);
+        if (!p || !p.kamera) {
+          x.fran = x.bad = x.res = 0;
+          continue;
+        }
+        if (!x.fran) x.fran = Date.now();
+        let n = 0;
+        try {
+          (await x.pc.getStats()).forEach((r) => {
+            if (r.type === 'inbound-rtp' && (r.kind || r.mediaType) === 'video') n += r.framesDecoded || 0;
+          });
+        } catch { /* stängd */ }
+        if (B.peers.get(x.id) !== x) continue;
+        const v = x.video;
+        // (inte await: utan data svarar play() aldrig)
+        if (v && v.srcObject && v.paused) v.play().then(() => { x.nekad = false; }, (e) => { x.nekad = Boolean(e) && e.name === 'NotAllowedError'; });
+        const kom = n !== x.antal && !x.nekad;
+        x.antal = n;
+        const nu = Date.now();
+        if (kom) {
+          x.fran = nu;
+          if (v && v.videoWidth) x.bild = true;
+          // den direkta bilden är igång: tack, det räcker
+          if (x.bad) {
+            skicka({ till: x.id, sig: { res: { be: false } } });
+            x.bad = x.res = 0;
+          }
+          B.trog = false;
+        } else if (nu - x.fran > (B.trog ? RESERV_IGEN : RESERV)) {
+          if (nu - x.fran > STILLA) x.bild = false;
+          if (!reservNu(x) && nu - x.bad > RESERV) {
+            x.bad = nu;
+            const { oppen } = await par();
+            skicka({ till: x.id, sig: { res: { be: true, nyckel: oppen } } });
+          }
+        }
+      }
+    } finally {
+      B.kollar = false;
+    }
+    rita();
+  }
+
+  // Det andra fönstret ber om bilden, skickar en ruta eller säger att den kom fram.
+  async function reserv(x, r) {
+    if (r.be === true && typeof r.nyckel === 'string') {
+      x.far = { nyckel: await gemensam(x, r.nyckel), ute: 0 };
+      if (B.stream && !B.rutT) B.rutT = setInterval(rutor, RUTA_MS);
+    } else if (r.be === false) {
+      x.far = null;
+    } else if (r.fick) {
+      if (x.far) x.far.ute = Math.max(0, x.far.ute - 1);
+    } else if (typeof r.ruta === 'string' && typeof r.nyckel === 'string') {
+      const u = ub64(r.ruta);
+      const k = await gemensam(x, r.nyckel);
+      const jpg = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12) }, k, u.subarray(12));
+      const b = await createImageBitmap(new Blob([jpg], { type: 'image/jpeg' }));
+      skicka({ till: x.id, sig: { res: { fick: r.nr } } });
+      // (en ruta som blev omkörd, eller den direkta bilden hann före)
+      if (x.bad && r.nr > x.nr && B.peers.get(x.id) === x) {
+        const c = duken(x);
+        if (c.width !== b.width || c.height !== b.height) {
+          c.width = b.width;
+          c.height = b.height;
+        }
+        c.getContext('2d').drawImage(b, 0, 0);
+        const ny = !reservNu(x);
+        x.nr = r.nr;
+        x.res = Date.now();
+        B.trog = true;
+        if (ny) rita();
+      }
+      b.close();
+    }
+  }
+  function duken(x) {
+    if (!x.duk) {
+      x.duk = document.createElement('canvas');
+      x.duk.className = 'av-reserv';
+      x.duk.setAttribute('aria-hidden', 'true');
+    }
+    return x.duk;
+  }
+
+  // En ruta av din kamera till dem som har bett om den. Högst PA_VAG är på väg till
+  // var och en: på ett segt nät blir det färre rutor i stället för en bild som släpar.
+  async function rutor() {
+    if (!B.stream || ![...B.peers.values()].some((x) => x.far)) {
+      clearInterval(B.rutT);
+      B.rutT = 0;
+      return;
+    }
+    const till = [...B.peers.values()].filter((x) => x.far && x.far.ute < PA_VAG);
+    const v = inne().querySelector('.av-jag video');
+    if (B.rutar || !till.length || !v.videoWidth || !B.ws || B.ws.bufferedAmount > 4 * RUTA_MAX) return;
+    B.rutar = true;
+    try {
+      if (!B.duk) B.duk = document.createElement('canvas');
+      const c = B.duk;
+      const k = Math.min(1, SIDA / Math.max(v.videoWidth, v.videoHeight));
+      const w = Math.round(v.videoWidth * k);
+      const h = Math.round(v.videoHeight * k);
+      if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+      }
+      c.getContext('2d').drawImage(v, 0, 0, w, h);
+      const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', B.kval));
+      if (!blob) return;
+      if (blob.size > RUTA_MAX) {
+        B.kval = Math.max(0.2, B.kval * 0.8);
+        return;
+      }
+      if (blob.size < RUTA_MAX * 0.6) B.kval = Math.min(0.6, B.kval * 1.03);
+      const jpg = await blob.arrayBuffer();
+      const { oppen } = await par();
+      const nr_ = Date.now();
+      for (const x of till) {
+        if (!x.far) continue;
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, x.far.nyckel, jpg));
+        // (kameran släcktes, eller den direkta bilden kom igång, medan rutan gjordes)
+        if (!x.far || !B.stream) continue;
+        const u = new Uint8Array(12 + ct.length);
+        u.set(iv);
+        u.set(ct, 12);
+        x.far.ute++;
+        skicka({ till: x.id, sig: { res: { ruta: b64(u), nr: nr_, nyckel: oppen } } });
+      }
+    } catch (e) {
+      console.warn('Gänget i bild: rutan', e);
+    } finally {
+      B.rutar = false;
+    }
   }
 
   // Läget efter en ändring: tv:n byter till AV när någon ny visar sig, och
@@ -369,6 +570,7 @@ window.RumBild = (() => {
       else if (x) x.vem = p.vem;
     }
     for (const id of [...B.peers.keys()]) if (!B.alla.some((p) => p.id === id)) stang(id);
+    kolla();
     skickaLage();
     rita();
     knapp();
@@ -388,6 +590,7 @@ window.RumBild = (() => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       B.fel = 'Webbläsaren kan inte använda kameran här.';
       visa(true);
+      felBort();
       return;
     }
     B.startar = true;
@@ -416,10 +619,20 @@ window.RumBild = (() => {
           : n === 'NotReadableError' ? 'Kameran används av något annat just nu.' : 'Kameran gick inte att starta.';
       B.visa = true;
       if (B.tv) B.tv.av(true);
+      felBort();
     } finally {
       B.startar = false;
       ordna();
     }
+  }
+  // Syns någon annan står felet under bilden en stund, inte på den blå rutan.
+  function felBort() {
+    clearTimeout(B.felT);
+    B.felT = setTimeout(() => {
+      if (!B.alla.some((p) => p.kamera)) return;
+      B.fel = '';
+      rita();
+    }, 12000);
   }
   // ater: släckt för att fliken dolts eller rummet stängts – tänds igen om man
   // kommer tillbaka inom ATER.
@@ -513,12 +726,14 @@ window.RumBild = (() => {
         x.ruta = document.createElement('div');
         x.ruta.className = 'av-ruta';
         x.ruta.innerHTML = '<i class="av-sno"></i><b class="av-namn"></b><b class="av-tappad">Ingen kontakt</b>';
-        x.ruta.prepend(videon(x));
+        x.ruta.prepend(videon(x), duken(x));
         av.querySelector('.av-rutor').append(x.ruta);
         x.video.play().catch(() => {});
       }
       const r = x.ruta;
-      r.className = `av-ruta k${nr(x.vem)}${x.bild ? '' : ' letar'}${x.sedan && Date.now() - x.sedan > LETA && !x.bild ? ' tappad' : ''}`;
+      const res = !x.bild && reservNu(x);
+      const letar = !x.bild && !res;
+      r.className = `av-ruta k${nr(x.vem)}${res ? ' reserv' : ''}${letar ? ' letar' : ''}${letar && x.fran && Date.now() - x.fran > LETA ? ' tappad' : ''}`;
       r.style.cssText = n === 1 ? 'left:0;top:0;width:100%;height:100%' : `left:${(100 / n) * i}%;top:0;width:${100 / n}%;height:100%`;
       const namn = r.querySelector('.av-namn');
       if (namn.textContent !== kallas(x.vem)) namn.textContent = kallas(x.vem);
@@ -545,7 +760,8 @@ window.RumBild = (() => {
     }
     const under = av.querySelector('.av-under');
     const serDig = B.alla.filter((p) => p.med).map((p) => kallas(p.vem));
-    under.textContent = B.stream && !n ? (serDig.length ? `${ord([...new Set(serDig)])} ser dig` : 'Ingen annan har tv:n på') : '';
+    under.textContent = B.stream && !n ? (serDig.length ? `${ord([...new Set(serDig)])} ser dig` : 'Ingen annan har tv:n på') : n ? B.fel : '';
+    under.classList.toggle('fel', Boolean(n && B.fel));
     under.hidden = !under.textContent;
     // de som har tv:n på utan att visa sig
     const serEl = av.querySelector('.av-ser');
@@ -579,9 +795,6 @@ window.RumBild = (() => {
         bla.innerHTML = h;
       }
     }
-    // (letar en förbindelse ritas rutan om när tiden har gått)
-    clearTimeout(B.ritaT);
-    if (sander.some((x) => !x.bild && x.sedan)) B.ritaT = setTimeout(rita, 2000);
   }
 
   // Knappen i foten: Visa dig på tv:n nära tv:n, och Stäng av kameran var man
