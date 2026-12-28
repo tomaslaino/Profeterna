@@ -210,8 +210,8 @@ void main() {
   rakt = synligt();
 #endif
   // (skuggan är svalare än ljuset, som i ett rum med två lysrör)
-  c *= mix(vec3(1.0), vec3(0.3, 0.33, 0.36), (1.0 - rakt) * min(1.0, del * 1.12) * smoothstep(0.0, 0.12, vand));
-  c *= mix(vec3(0.16, 0.15, 0.14), vec3(1.0), nara);
+  c *= mix(vec3(1.0), vec3(0.2, 0.23, 0.26), (1.0 - rakt) * min(0.94, del * 1.7) * smoothstep(0.0, 0.12, vand));
+  c *= mix(vec3(0.1, 0.1, 0.1), vec3(1.0), nara);
   c *= 1.0 - uBlink.w * exp(-distance(vW, uBlink.xyz) / 420.0);
   // mörkare ut mot kanterna, och upptill i telefonen så att namnet går att läsa
   vec2 s = gl_FragCoord.xy / uRes; float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
@@ -307,8 +307,8 @@ export async function lokal(v, { TEL, MATT }) {
   yta.uniforms.uSkK.value.set(L1.shadow.mapSize.x, 60, 1500, Math.tan(LJ.vinkel * DEG));
   scen.add(L1, L1.target);
   const hemi = new THREE.HemisphereLight('#e6e4bd', '#6f6a55', enkel ? 2.2 : 0.35);
-  const framf = new THREE.DirectionalLight('#fff0d2', 0.85); framf.position.set(-260, 300, 900);
-  const kant = new THREE.DirectionalLight('#d3ecff', 1.5); kant.position.set(320, 620, -420);
+  const framf = new THREE.DirectionalLight('#fff0cc', 0.62); framf.position.set(-260, 300, 900);
+  const kant = new THREE.DirectionalLight('#dcf2e4', 1.7); kant.position.set(320, 620, -420);
   scen.add(hemi, framf, kant);
 
   // ---------- fönstret i trottoarens höjd: benen som går förbi ----------

@@ -21,7 +21,7 @@ Yta vagg(vec3 p, vec3 n) {
   bool sida = abs(n.x) > .5; vec2 q = sida ? vec2(p.z + 3000. * sign(p.x), p.y) : vec2(p.x, p.y); vec3 s = vec3(q, 4.); float y = p.y;
   Yta o; o.m = 0.;
   float topp = smoothstep(-.35, .35, y - RANDY + (f3(s * .4) - .5) * 1.1);
-  vec3 gul = mix(lin(196., 182., 132.), lin(172., 156., 106.), fb(s * .012)); vec3 gron = mix(lin(74., 104., 80.), lin(56., 82., 64.), fb(s * .014 + 5.));
+  vec3 gul = mix(lin(204., 192., 150.), lin(182., 168., 126.), fb(s * .012)); vec3 gron = mix(lin(112., 128., 108.), lin(92., 110., 92.), fb(s * .014 + 5.));
   o.f = mix(gron, gul, topp); o.f *= .9 + .2 * fb(s * .05);
   o.r = mix(.34, .5, topp) + .16 * (fb(s * .09) - .5); o.h = .05 * f3(s * vec3(1.5, 1.1, 1.));
   // den svarta randen, dragen för hand
@@ -37,27 +37,27 @@ Yta vagg(vec3 p, vec3 n) {
   float ner = rin * exp(-(uTAK - y) / lan) * (.55 + .45 * ns(vec3(q.x * .7, q.y * .02, 2.)));
   float stor = smoothstep(.5, .72, fb(vec3(q.x * .006, q.y * .008, 90.)) + .22 * smoothstep(uTAK - 210., uTAK, y));
   float vat = clamp(ner * .95 + stor * .5, 0., 1.); float kantv = smoothstep(.1, .3, vat) * smoothstep(.62, .34, vat);
-  o.f = mix(o.f, o.f * vec3(.56, .45, .27), vat * .9); o.f *= mix(vec3(1.), vec3(.86, .74, .5), kantv * .55); o.r -= .14 * vat;
+  o.f = mix(o.f, o.f * vec3(.66, .56, .4), vat * .85); o.f *= mix(vec3(1.), vec3(.86, .74, .5), kantv * .55); o.r -= .14 * vat;
   // mögel uppe vid taket och nere i kröken
   float mog = smoothstep(.55, .72, fb(s * .16 + 60.) * .7 + .3 * ns(s * 1.6)) * (smoothstep(uTAK - 120., uTAK, y) * .8 + ned * .7) * smoothstep(.42, .6, fb(s * .012 + 13.)); o.f = mix(o.f, lin(34., 38., 28.), mog * .75);
   // färgen har släppt i sjok: först ett äldre lager, sedan puts, och längst in tegel
-  float fl = .54 * fb(s * .017 + 7.) + .3 * fb(s * .06 + 3.) + .16 * fb(s * .25); fl += .085 * exp(-y / 60.) + .05 * vat - .03 * topp;
-  if (!sida && uText.z > 0.) { vec2 t = abs((q - uText.xy) / uText.zw); fl -= .09 * smoothstep(.62, .45, max(t.x, t.y)); }
-  float T = .605; float aldre = smoothstep(T - .012, T - .009, fl); float puts = smoothstep(T, T + .003, fl); float kr = smoothstep(T - .035, T - .012, fl) * (1. - aldre); float te = smoothstep(T + .042, T + .05, fl + .02 * (ns(s * .5) - .5));
+  float fl = .74 * fb(s * .0115 + 7.) + .2 * fb(s * .045 + 3.) + .06 * fb(s * .22); fl += .045 * exp(-y / 45.) + .03 * vat - .022 * topp;
+  if (!sida && uText.z > 0.) { vec2 t = abs((q - uText.xy) / uText.zw); fl -= .12 * smoothstep(.62, .45, max(t.x, t.y)); }
+  float T = .628; float aldre = smoothstep(T - .012, T - .009, fl); float puts = smoothstep(T, T + .003, fl); float kr = smoothstep(T - .035, T - .012, fl) * (1. - aldre); float te = smoothstep(T + .05, T + .058, fl + .02 * (ns(s * .5) - .5));
   o.f *= 1. + .35 * kr; o.h += .16 * kr;
   o.f = mix(o.f, mix(lin(150., 160., 158.), lin(176., 168., 140.), topp) * (.8 + .3 * fb(s * .1)), aldre); o.h -= .16 * aldre;
   vec3 pf = mix(lin(158., 150., 134.), lin(128., 120., 106.), fb(s * .09)) * (.8 + .4 * f3(s * .9)); o.f = mix(o.f, pf, puts); o.r = mix(o.r, .95, puts); o.h = mix(o.h, -.32 + .3 * fb(s * .5), puts);
   vec2 tq = vec2(q.x + 13. * mod(floor(q.y / 8.), 2.), q.y); vec2 tc = floor(tq / vec2(26., 8.)); vec2 tf = fract(tq / vec2(26., 8.)); float fog = smoothstep(.0, .035, min(tf.x, 1. - tf.x)) * smoothstep(0., .11, min(tf.y, 1. - tf.y));
-  vec3 tg = mix(lin(128., 62., 42.), lin(94., 46., 34.), h1(vec3(tc, 1.))) * (.7 + .6 * fb(s * .35)); tg = mix(lin(132., 126., 112.), tg, fog); o.f = mix(o.f, tg, te); o.h = mix(o.h, -1. + .55 * fog + .3 * fb(s * .6), te); o.r = mix(o.r, .92, te);
+  vec3 tg = mix(lin(140., 102., 82.), lin(112., 82., 68.), h1(vec3(tc, 1.))) * (.7 + .6 * fb(s * .35)); tg = mix(lin(132., 126., 112.), tg, fog); o.f = mix(o.f, tg, te); o.h = mix(o.h, -1. + .55 * fog + .3 * fb(s * .6), te); o.r = mix(o.r, .92, te);
   return o;
 }
 Yta golv(vec3 p) {
   vec3 s = vec3(p.xz, 1.); Yta o; o.m = 0.; vec2 w = p.xz + 26. * vec2(f3(s * .02), f3(s * .02 + 9.));
   float a = fb(s * .008); float b = fb(s * .045 + 3.); float c = fb(s * .4 + 11.);
-  o.f = mix(lin(112., 110., 98.), lin(140., 134., 118.), a) * (.72 + .36 * b + .2 * c);
+  o.f = mix(lin(134., 131., 118.), lin(160., 154., 138.), a) * (.72 + .36 * b + .2 * c);
   // målad en gång, grå: kvar där ingen går
-  float farg = smoothstep(.5, .56, fb(s * .013 + 21.) * .7 + .3 * fb(s * .11)); o.f = mix(o.f, lin(92., 100., 94.) * (.85 + .3 * b), farg * .75);
-  o.r = mix(.62, .4, farg) + .3 * (c - .5) - .1 * a; o.h = .1 * c - .1 * farg + .05 * f3(s * 1.4);
+  float farg = smoothstep(.5, .56, fb(s * .013 + 21.) * .7 + .3 * fb(s * .11)); o.f = mix(o.f, lin(118., 121., 112.) * (.85 + .3 * b), farg * .28);
+  o.r = mix(.6, .44, farg) + .3 * (c - .5) - .1 * a; o.h = .1 * c - .1 * farg + .05 * f3(s * 1.4);
   float korn = smoothstep(.76, .84, ns(s * .9)); o.f *= 1. - .16 * korn; o.f *= 1. + .12 * smoothstep(.8, .86, ns(s * 1.1 + 40.));
   // sprickorna och fogarna
   float sp = cell(w / 235.) * 235.; float finns = smoothstep(.46, .56, ns(s * .0065 + 4.)); float spr = smoothstep(.75 + .5 * c, .12, sp) * finns; o.f *= 1. - .8 * spr; o.h -= .8 * spr; o.f *= 1. - .16 * smoothstep(7., 0., sp) * finns;
@@ -66,7 +66,7 @@ Yta golv(vec3 p) {
   o.f *= 1. - .35 * smoothstep(70., 0., p.z + 330.) * (.5 + b);
   if (uPlatt.x > -9000.) { float d = length((p.xz - uPlatt - vec2(20., 128.)) * vec2(.55, 1.4)); float kr = exp(-d * d / 5200.) * smoothstep(.36, .7, fb(s * .07 + 31.)); o.f = mix(o.f, lin(214., 210., 198.), kr * .75); o.r = mix(o.r, .95, kr); }
   { float d = length(p.xz - uBank - vec2(-20., 120.)); float kr = exp(-d * d / 5200.) * smoothstep(.45, .75, fb(s * .08 + 51.)); o.f = mix(o.f, lin(210., 206., 194.), kr * .4); }
-  float gm = smoothstep(.71, .76, ns(vec3(w * vec2(.02, .16), 3.))) * smoothstep(.45, .7, ns(s * .05 + 8.)); o.f *= 1. - .35 * gm;
+  { vec2 rk = floor(p.xz / 170.); vec3 rh = h3(vec3(rk, 6.)); float ra = length(p.xz - (rk + rh.xy) * 170. - vec2(0., 120.)) - 120.; float gm = smoothstep(2.2, .6, abs(ra)) * smoothstep(.5, .72, ns(s * .05 + 8.)) * step(.45, rh.z); o.f *= 1. - .3 * gm; }
   // det våta kring hinken
   vec2 v = p.xz - uHink - vec2(8., 26.); float dv = length(v * vec2(.62, 1.15)) + 60. * (fb(s * .025 + 2.) - .5); float fukt = smoothstep(105., 40., dv); float pol = smoothstep(47., 43., dv);
   o.f *= mix(1., .5, fukt); o.r = mix(o.r, .24, fukt * .8); o.r = mix(o.r, .03, pol); o.h = mix(o.h, 0., pol); o.f *= mix(1., .62, pol);

@@ -3100,8 +3100,9 @@ export async function figurer(canvas, opt = {}) {
       }
     }
   }
-  function slaIhop(o) {
-    if ((!LATT && DET >= 1) || /[?&]rum-hel\b/.test(location.search)) return o;
+  // alltid: också i datorn (gymmet, verkstad)
+  function slaIhop(o, alltid = false) {
+    if ((!LATT && DET >= 1 && !alltid) || /[?&]rum-hel\b/.test(location.search)) return o;
     const skydd = new Set();
     const sok = (v, d) => {
       if (!v || typeof v !== 'object' || d > 5) return;
@@ -3146,7 +3147,7 @@ export async function figurer(canvas, opt = {}) {
     hemi.intensity = hemiDag * HEMI_ENKEL;
   }
   if (opt.enkel) for (const l of FYLLER) l.visible = false;
-  const klar = (o) => { slaIhop(utanSmaSkuggor(o)); if (Q.enkel) enkelMaterial(o.fig); return o; };
+  const klar = (o, alltid) => { slaIhop(utanSmaSkuggor(o), alltid); if (Q.enkel) enkelMaterial(o.fig); return o; };
   // En i taget, och i telefonen får det som väntar på huvudtråden gå före mellan dem (ljuset som
   // tänds, ett tryck, en bildruta): alla tre i ett svep var det längsta stoppet medan rummet
   // laddades, en halv sekund i en långsam telefon. (En kanal i stället för en timer: den väntar

@@ -66,10 +66,9 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
       for (const e of [-1, 1]) { const h = pinne(V(x + e * 103, TAK - 63, 40 + z), V(x + e * 108, TAK - 63, 40 + z), 2.9, 'zink', grupp, 20); h.castShadow = false; lada(5, 9, 5, 'emalj', x + e * 110, TAK - 60, 40 + z).castShadow = false; }
     }
     for (const q of [-86, 86]) for (let k = 0; k < 9; k++) { const r = nat(new THREE.TorusGeometry(2.2, 0.55, 6, 14), 'zink'); r.scale.y = 1.5; r.position.set(x + q, y + 9 + k * 5.4, 40); r.rotation.y = k % 2 ? Math.PI / 2 : 0; }
-    pinne(V(x + 60, y + 4, 40), V(x + 74, TAK, 40), 1, 'svart', grupp, 8);
   }
   // eldosan i taket och röret ner till klockan
-  { const K = MATT.klocka; const kx = K.x; const z = BAK + 3; pinne(V(kx, K.y + 30 * K.s, z), V(kx, TAK, z), 1.7, 'rorm', grupp, 12); for (let y = K.y + 60; y < TAK - 50; y += 60) lada(9, 3, 2.6, 'zink', kx, y, z); lada(20, 20, 9, 'bakelit', kx, TAK - 70, BAK + 5, grupp, 2); }
+  if (!TEL) { const K = MATT.klocka; const kx = K.x; const z = BAK + 3; pinne(V(kx, K.y + 30 * K.s, z), V(kx, TAK, z), 1.7, 'rorm', grupp, 12); for (let y = K.y + 60; y < TAK - 50; y += 60) lada(9, 3, 2.6, 'zink', kx, y, z); lada(20, 20, 9, 'bakelit', kx, TAK - 70, BAK + 5, grupp, 2); }
 
   // ---------- fönstret ----------
 
@@ -147,7 +146,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     {
       const m = karta(duk(512, 1536, (g, W, H) => { g.fillStyle = '#cfc6ab'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 4) { g.fillStyle = `rgba(90,76,40,${0.05 + R() * 0.06})`; g.fillRect(0, y, W, 1.6); } for (let x = 0; x < W; x += 5) { g.fillStyle = `rgba(255,250,230,${R() * 0.09})`; g.fillRect(x, 0, 2, H); } for (const yy of [60, 100, H - 130, H - 90]) { g.fillStyle = '#7a2b26'; g.fillRect(0, yy, W, 22); } flackar(g, W, H, 18, (a) => `rgba(110,90,40,${a})`, 0.06, 0.24, 40, 170); }), { r: 1, dubbel: true });
       const y0 = 34 + 9 * 29 + 4.4; const g = new THREE.PlaneGeometry(56, 150, 44, 90); const q = g.attributes.position; const z0 = BAK + 26;
-      for (let i = 0; i < q.count; i++) { const x = q.getX(i); const s = 75 - q.getY(i); const fram = 96; const v = (x * 0.24) + 0.6 * Math.sin(s * 0.03); let y; let z; if (s < fram) { const d = fram - s; y = y0 - d; z = z0 + 5.6 + (2.6 * Math.sin(v * 1.3) + 1.2 * Math.sin(v * 2.7 + 1)) * Math.min(1, d / 40); } else { const d = s - fram; const b = Math.min(1, d / 9); y = y0 + 1.2 * Math.sin(b * Math.PI) - Math.max(0, d - 9); z = z0 + 5.6 - 11 * b; } q.setXYZ(i, rx + 24 + x * (1 - 0.05 * Math.sin(Math.max(0, y0 - y) * 0.03)), y, z); }
+      for (let i = 0; i < q.count; i++) { const x = q.getX(i); const s = 75 - q.getY(i); const fram = 96; const v = (x * 0.24) + 0.6 * Math.sin(s * 0.03); let y; let z; if (s < fram) { const d = fram - s; y = y0 - d; z = z0 + 8.4 + (2.6 * Math.sin(v * 1.3) + 1.2 * Math.sin(v * 2.7 + 1)) * Math.min(1, d / 40); } else { const d = s - fram; const b = Math.min(1, d / 9); y = y0 + 1.2 * Math.sin(b * Math.PI) - Math.max(0, d - 9); z = z0 + 8.4 - 15 * b; } q.setXYZ(i, rx + 24 + x * (1 - 0.05 * Math.sin(Math.max(0, y0 - y) * 0.03)), y, z); }
       g.computeVertexNormals(); nat(g, 'krita').material = m;
     }
     // hantelstället
@@ -199,7 +198,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     s.material = karta(duk(1400, 168, (c, W, H) => { c.fillStyle = '#e2dcc2'; c.fillRect(0, 0, W, H); c.fillStyle = '#2a2822'; c.font = '46px Anton'; c.textAlign = 'center'; c.fillText('FM', 70, 66); c.fillText('AM', 70, 146); for (let i = 0; i < 7; i++) { c.fillText([88, 92, 96, 100, 104, 106, 108][i], 220 + i * 180, 62); c.fillText([53, 60, 70, 90, 110, 140, 160][i], 220 + i * 180, 146); } for (let i = 0; i < 80; i++) c.fillRect(200 + i * 14.4, 74, 3, i % 5 ? 12 : 22); c.fillStyle = '#c22c1c'; c.fillRect(676, 0, 8, H); }), { r: 0.3 });
     for (const x of [38, 52]) { const q = G(x, 64, 18, g); q.rotation.x = Math.PI / 2; nat(svarv(THREE, [[0, 4.4], [4, 4.4], [4.8, 3.6], [5, 0]], 40), 'krom', q); }
     for (let i = 0; i < 3; i++) lada(3, 6, 2, 'krom', -64 + i * 5.4, 64, 18.4, g, 0.5);
-    pinne(V(66, 72, -10), V(112, 158, -16), 0.7, 'krom', g, 10); pinne(V(66, 72, -10), V(88, 113, -13), 1.1, 'krom', g, 10);
+    // (antennen är nedfälld, så att den inte korsar tavlan)
+    pinne(V(70, 76, -12), V(-22, 79, -12), 0.8, 'krom', g, 10); pinne(V(70, 76, -12), V(20, 77.6, -12), 1.2, 'krom', g, 10); pinne(V(70, 72, -12), V(70, 78, -12), 2, 'krom', g, 14);
     if (B.hylla) { lada(172, 4.4, 44, 'plywood', B.x, B.y - 2.5, B.z); for (const q of [-1, 1]) { lada(4, 30, 4, 'stal', B.x + q * 62, B.y - 19, BAK + 3); const a = pinne(V(B.x + q * 62, B.y - 32, BAK + 4), V(B.x + q * 62, B.y - 6, B.z + 12), 1.6, 'stal'); a.castShadow = true; } }
   }
 

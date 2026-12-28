@@ -196,7 +196,7 @@ export async function gym(o) {
       return { A, H, svett: nat(new THREE.CylinderGeometry(F.arm * 1.12, F.arm * 1.12, 11, 20), v.mat(kla.svett, { roughness: 0.95, bumpMap: knit }), g.fig), sak: null };
     });
     g.ben = p.ben; g.armar = p.arm;
-    v.klar(g);
+    v.klar(g, true);
     scen.add(g.fig);
     const sk = tex.dj_skagg;
     p.min = { bas: { bas: tex[k], blund: tex[`${k}_blund`], skagg: sk }, skratt: { bas: tex[`${k}_skratt`] || tex[k], skagg: tex.dj_skagg_skratt || sk } };
@@ -779,15 +779,30 @@ export async function gym(o) {
     const K = MATT.kamera; const minst = TEL ? 0.47 : 1.8; const bak = a < minst ? minst / a : 1;
     kam.fov = 2 * Math.atan(Math.tan((K.fov * DEG) / 2) * bak) / DEG; kam.aspect = a; kam.updateProjectionMatrix();
     kam.position.set(...K.p); kam.lookAt(...K.m); kam.updateMatrixWorld();
-    const pr = Math.min(LATT ? 1.6 : 2, devicePixelRatio || 1, Math.sqrt((LATT ? 0.95e6 : 2.9e6) / (W * H))) * v.takt() * glesare;
+    const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt((LATT ? 1.4e6 : 2.9e6) / (W * H))) * v.takt() * glesare;
     r.setPixelRatio(pr); r.setSize(W, H, false);
+    L.storlek(r.domElement.width, r.domElement.height, TEL ? 104 * pr : 0);
     knapparna();
   }
   function rita() {
     r.toneMappingExposure = 1.02;
     stangarna(); L.tick(t);
     for (const o1 of folk) visa(o1);
+    skugga();
     r.render(scen, kam);
+  }
+  // Det som skymmer ljuset nära en yta (klot i rum-gym-lokal.js): fötterna, bålen, huvudet och händerna, och skivorna.
+  const kl1 = V(0, 0, 0);
+  function skugga() {
+    let n = 0; const satt = (p, rad) => L.klot(n++, p.x, p.y, p.z, rad);
+    for (const o1 of folk) {
+      const { P, F } = o1;
+      for (const f of P.f) satt(kl1.set(0, -2, 5).applyQuaternion(f.q).add(f.p), 13);
+      satt(kl1.copy(P.h), F.w * 0.86); satt(kl1.set(0, F.torso * 0.62, 0).applyQuaternion(P.q).add(P.h), F.w * 0.96);
+      satt(huvudet(o1), F.head.rx * 0.95);
+      for (const a of P.a) satt(a.p, 8);
+    }
+    for (const s of stangT ? [stangB, stangT] : [stangB]) for (const q of [-1, 1]) satt(kl1.set(q * 122, 0, 0).applyQuaternion(s.quaternion).add(s.position), 25);
   }
 
   // ---------- det man trycker på ----------
@@ -875,16 +890,19 @@ export async function gym(o) {
   let raf = 0; let sist = 0; let pa = false; let vaken = null;
   const tider = [];
   function bild() { klockan(); rita(); }
-  // Hinner enheten inte med (var bild kommer för sent) ritas det glesare, i två steg.
+  // Sextio bilder i sekunden, eftersom rummet bara är en bild (rum-gym-lokal.js). Hinner enheten inte med (var bild
+  // kommer för sent) blir det först trettio, som i affären, och sedan ritas det glesare, i två steg.
+  let takt = 60;
   function kanna(ms, mal) {
     tider.push(ms); if (tider.length < 45) return;
     const m = tider.sort((a, b) => a - b)[22]; tider.length = 0;
+    if (takt > 30) { if (m > mal * 1.45) takt = 30; return; }
     if (m > mal * 1.45 && glesare > 0.6) { glesare *= 0.8; storlek(); }
   }
   function slinga(ms) {
     if (!pa) return;
     raf = requestAnimationFrame(slinga);
-    const mal = 1000 / o.takt();
+    const mal = 1000 / (o.takt() < 30 ? o.takt() : takt);
     if (ms - sist < mal - 4) return;
     const d = Math.min(0.1, (ms - sist) / 1000);
     if (sist && ms - sist < 400) kanna(ms - sist, Math.max(mal, 16.7));
