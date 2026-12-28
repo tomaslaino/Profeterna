@@ -98,7 +98,18 @@ function parseEvent(e) {
         shootout: !!d.shootout,
       }))
       : [],
+    ...rodaKort(c, completed),
   };
+}
+
+// Röda kort (också för andra gula) i en spelad match, bara där det finns något: laget, minuten ("40'", "90'+8'") och
+// spelaren. Utan spelare är det en ledare. Rapporten säger inte om spelaren var på planen: src/utvisade.js prövar det.
+function rodaKort(c, completed) {
+  const rott = !completed ? [] : (c.details || []).filter((d) => d.redCard && !d.shootout && d.team).map((d) => {
+    const vem = (d.athletesInvolved || [])[0];
+    return { teamId: String(d.team.id), clock: d.clock ? d.clock.displayValue : null, id: vem ? String(vem.id) : null, name: vem ? vem.displayName || null : null };
+  });
+  return rott.length ? { rott } : {};
 }
 
 function team(t) {

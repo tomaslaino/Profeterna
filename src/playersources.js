@@ -11,7 +11,7 @@
 // bilderna – och dessutom lagens siffror per match från 365Scores (xG, skott,
 // hörnor, frisparkar och kort), som ligorna har ur football-data.co.uk.
 
-const { COMPETITIONS, INTERNATIONAL } = require('../config/competitions');
+const { COMPETITIONS, INTERNATIONAL, EUROPE } = require('../config/competitions');
 const espnPlayers = require('./fetchers/espnplayers');
 const espnMinutes = require('./fetchers/espnminutes');
 const s365Ratings = require('./fetchers/s365ratings');
@@ -111,6 +111,42 @@ for (const c of COMPETITIONS.filter((x) => x.type === 'cup')) {
         detail: `${n} av ${d.played} spelade matcher${d.missing ? `, ${d.missing} hämtas nästa gång` : ''}`,
         latestData: n ? Object.values(d.matches).map((m) => m.k).sort().pop().slice(0, 10) : null,
       };
+    },
+  });
+}
+
+// Matchrapporterna i Europacuperna, bara där ett engelskt lag spelade och någon fick rött kort: var den utvisade på
+// planen (src/utvisade.js, formen i matchbladet)? En handfull rapporter per säsong. Kvalet har en egen tävling hos ESPN,
+// men rapporten hittas på matchens id i alla.
+for (const c of EUROPE) {
+  const id = `espn_elvor_${c.id}`;
+  PLAYER_SOURCES.push({
+    id,
+    provider: 'ESPN',
+    short: 'ESPN',
+    label: `Matchrapporterna där någon blev utvisad – ${c.name}`,
+    comps: ['pl', 'fac', 'lc'],
+    kinds: ['europe'],
+    maxAgeHours: 6,
+    staleAfterHours: 72,
+    verified: '2026-12-28',
+    stage: 2,
+    fetch: () => {
+      const fx = readCache(`espn_europe_${c.id}`);
+      if (!fx || !fx.data) throw new Error('inget spelprogram i cachen än');
+      const engelska = new Set();
+      for (const l of COMPETITIONS.filter((x) => x.type === 'league')) {
+        const lf = readCache(`espn_fixtures_${l.id}`);
+        for (const m of (lf && lf.data && lf.data.matches) || []) { engelska.add(m.home.espnId); engelska.add(m.away.espnId); }
+      }
+      const played = fx.data.matches.filter((m) => m.completed && m.rott && (engelska.has(m.home.espnId) || engelska.has(m.away.espnId)))
+        .map((m) => ({ id: m.id, kickoff: m.kickoff, status: m.status }));
+      const prev = readCache(id);
+      return espnMinutes.fetchMinutes('all', played, prev && prev.data);
+    },
+    summarize: (d) => {
+      const n = Object.keys(d.matches).length;
+      return { n, detail: `${n} av ${d.played} matcher med rött kort` };
     },
   });
 }
@@ -244,7 +280,6 @@ PLAYER_SOURCES.push({
   verified: '2026-11-16',
   stage: 2,
   fetch: () => {
-    const { EUROPE } = require('../config/competitions');
     const INACTIVE = new Set(['STATUS_POSTPONED', 'STATUS_CANCELED', 'STATUS_ABANDONED']);
     const now = Date.now();
     const events = [];

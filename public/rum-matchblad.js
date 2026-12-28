@@ -229,32 +229,63 @@ window.RumMatchblad = (() => {
     return del(rubrad('Ligan hittills', efter) + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad(`<span${title}>xG</span>`, xg)}</div>`);
   }
 
-  // Formen: en kolumn per match, nyast till vänster; hemmamatcherna i övre
-  // raden och bortamatcherna i den undre. En ruta leder till bladet om matchen.
-  function form(name, t, cls) {
+  // Lagnamnen i formen: korta nog för en kolumn. Är namnet ändå för långt skrivs det lite mindre (passa).
+  const FORM_KORT = { 'Nottingham Forest': 'Forest', 'Crystal Palace': 'Palace', 'Bristol Rovers': 'Bristol R', 'Bristol City': 'Bristol C', 'Paris Saint-Germain': 'PSG',
+    'Borussia Dortmund': 'Dortmund', 'Universitatea Craiova': 'Craiova', 'Plymouth Parkway': 'Parkway', 'AFC Rushden & Diamonds': 'Rushden', 'AFC Hornchurch': 'Hornchurch',
+    'TSG Hoffenheim': 'Hoffenheim', 'SK Sturm Graz': 'Sturm Graz', Internazionale: 'Inter', 'Förenade Arabemiraten': 'Emiraten' };
+  const formnamn = (n) => {
+    const k = FORM_KORT[n] || Papper.kort(n);
+    return k.length > 14 ? k.split(' ')[0] : k;
+  };
+  const passa = (txt, max) => `<span${txt.length > max ? ` style="font-size:${(max / txt.length).toFixed(2)}em"` : ''}>${esc(txt)}</span>`;
+
+  // Formen: en kolumn per match, nyast till vänster; hemmamatcherna i övre raden och bortamatcherna i den undre, med
+  // motståndaren ovanför. Blev någon utvisad får matchen en ram, och i den tomma änden sitter ett kort med laget,
+  // spelaren och minuten: fyllt när laget själv blev en man kort, bara ram när motståndaren blev det. I telefonen ryms
+  // bara lagets förkortning och minuten, och spelaren står på en rad under matcherna. En ruta leder till bladet om matchen.
+  function form(name, t, cls, kod) {
     const list = (t && t.senaste) || [];
+    const eget = formnamn(name);
+    const bokst = (n, k) => (k && k.length < 5 ? k : String(n || '').slice(0, 3).toUpperCase());
+    const laget = (r, x) => (r.v ? eget : formnamn(x.opponent));
+    const korten = (x) => {
+      const ett = x.rott.length === 1;
+      return [1, 0].map((v) => {
+        const rs = x.rott.filter((r) => r.v === v);
+        if (!rs.length) return '';
+        const rader = ett ? `<i>${passa(rs[0].n, 11.5)}</i><i>${passa(`utvisad ${rs[0].m}′`, 12)}</i>` : rs.map((r) => `<i>${passa(`${r.n} ${r.m}′`, 11.5)}</i>`).join('');
+        return `<span class="rl-kort ${v ? 'v' : 'h'}"><span class="lang"><b>${passa(laget(rs[0], x), 9.2)}</b>${rader}</span>` +
+          `<span class="kort"><b>${esc(v ? bokst(name, kod) : bokst(x.opponent, x.kod))}</b>${rs.map((r) => `<i>${r.m}′</i>`).join('')}</span></span>`;
+      }).join('');
+    };
     const ruta = (x, i) => {
       const where = `${x.home ? 'hemma' : 'borta'}${x.opponent ? ` mot ${x.opponent}` : ''}`;
       const at = `grid-column:${i + 2};grid-row:${x.home ? 1 : 2}`;
-      if (hides(x.date)) return `<span class="rl-m" style="${at}" title="Dold – du har valt att dölja resultat."><b class="sp">?</b></span>`;
+      const ut = !hides(x.date) && x.rott && x.rott.length ? x.rott : null;
+      const mot = x.opponent ? `<em class="rl-mot"><span class="lang">${passa(formnamn(x.opponent), ut ? 10.8 : 11.5)}</span><span class="kort">${esc(bokst(x.opponent, x.kod))}</span></em>` : '';
+      if (hides(x.date)) return `<span class="rl-m" style="${at}" title="Dold – du har valt att dölja resultat.">${mot}<b class="sp">?</b></span>`;
       const score = x.gf == null ? '' : `${x.gf}–${x.ga}`;
       const tip = `${dag(x.date)} · ${x.comp} · ${where}${score ? ` · ${score}` : ''}` +
         `${x.decided ? `, avgjord ${x.decided === 'straffar' ? 'på straffar' : 'i förlängning'}` : ''}` +
-        `${x.xg ? ` · xG ${dec(x.xg[0])}–${dec(x.xg[1])}` : ''}`;
+        `${x.xg ? ` · xG ${dec(x.xg[0])}–${dec(x.xg[1])}` : ''}${ut ? ut.map((r) => ` · ${r.v ? name : x.opponent}: ${r.n} utvisad ${r.m}′`).join('') : ''}`;
       const [tagg, till] = x.match && score && window.Matchruta && Matchruta.tidigare ? ['button', ` type="button" data-tidigare="${cls}:${i}"`] : ['span', ''];
-      return `<${tagg} class="rl-m"${till} style="${at}" title="${esc(`${RES[x.result] || 'Resultat saknas'}: ${tip}`)}">` +
-        `<b class="${x.result || ''}">${score || '?'}</b>${x.xg ? `<small>${dec(x.xg[0])}–${dec(x.xg[1])}</small>` : ''}</${tagg}>`;
+      return `<${tagg} class="rl-m${ut ? ` utv ${x.home ? 'upp' : 'ner'}` : ''}"${till} style="${at}" title="${esc(`${RES[x.result] || 'Resultat saknas'}: ${tip}`)}">${mot}` +
+        `<b class="${x.result || ''}">${score || '?'}</b>${x.xg ? `<small>${dec(x.xg[0])}–${dec(x.xg[1])}</small>` : ''}` +
+        `${ut ? `<span class="rl-korten">${korten(x)}</span>` : ''}</${tagg}>`;
     };
+    const bada = (home) => list.some((x) => x.home === home && x.rott && !hides(x.date) && new Set(x.rott.map((r) => r.v)).size > 1);
     const banor = list.length
       ? '<span class="rl-bana" style="grid-row:1">Hemma</span><span class="rl-bana" style="grid-row:2">Borta</span>' + list.map(ruta).join('')
       : '<span class="rl-inga">Inga tidigare matcher</span>';
-    return `<div class="rl-lag ${cls}"><span class="rl-namn">${prick(cls)}${esc(name)}</span><div class="rl-banor">${banor}</div></div>`;
+    const rader = list.filter((x) => x.rott && !hides(x.date))
+      .flatMap((x) => x.rott.map((r) => `<p>${esc(laget(r, x))}: ${esc(r.n)} utvisad ${r.m}′${r.v ? ` mot ${esc(formnamn(x.opponent))}` : ''}</p>`)).join('');
+    return `<div class="rl-lag ${cls}"><span class="rl-namn">${prick(cls)}${esc(name)}</span><div class="rl-banor${bada(true) ? ' tva-upp' : ''}${bada(false) ? ' tva-ner' : ''}">${banor}</div>${rader ? `<div class="rl-utv">${rader}</div>` : ''}</div>`;
   }
 
   function lagen(d, m) {
     const T = [d.teams.home, d.teams.away];
     const veil = T.map((t) => (t.senaste || []).some((x) => hides(x.date)));
-    return oddsen(d, m) + ligan(d, veil) + del(rubrad('Form') + form(m.home, T[0], 'h') + form(m.away, T[1], 'a'));
+    return oddsen(d, m) + ligan(d, veil) + del(rubrad('Form') + form(m.home, T[0], 'h', T[0].kod) + form(m.away, T[1], 'a', T[1].kod));
   }
 
   // ---------- Prognos ----------

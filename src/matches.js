@@ -18,6 +18,7 @@ const { svenskt } = require('../config/landslag');
 const { keyOf, espnKey } = require('./teams');
 const { newsSv } = require('./skadetext');
 const { strengthFromOdds, median, difficulty, eloDifficulty } = require('./strength');
+const { utvisade, franLaget } = require('./utvisade');
 
 const FORM_N = 5;
 // Matchbladet i rummet (sidan Lagen i rum-matchblad.js): de tio senaste matcherna.
@@ -612,6 +613,8 @@ function teamProfile(D, k, before, S = null) {
   const league = leagueId ? competition(leagueId) : null;
   const p = { key: k, league: league ? { id: league.id, name: league.name, tier: league.tier } : null };
   if (!league) return p;
+  const eget = D.espnTeams.get(k);
+  if (eget && eget.abbr) p.kod = eget.abbr;
   const beforeDate = before.slice(0, 10);
 
   // Resultat i ligan
@@ -715,20 +718,23 @@ function teamProfile(D, k, before, S = null) {
       comp: competition(x.comp).short,
       home: x.home,
       opponent: x.opponent,
+      kod: x.kod || null,
       gf, ga,
       result: gf == null ? null : gf > ga ? 'V' : gf < ga ? 'F' : 'O',
       decided: x.shootout ? 'straffar' : x.status === 'STATUS_FINAL_AET' ? 'förlängning' : null,
       opp: opponentStrength(D, S, leagueId, k, x),
       xg: x.comp === leagueId && xgSrc ? xgSrc.of(x.home ? k : x.oppKey, x.home ? x.oppKey : k, x.home) : null,
       match: matchRef(x, competition(x.comp)),
+      ...(x.m ? franLaget(utvisade(D, x.m), x.home) : {}),
     };
   });
   p.schedule = schedule(D, cal, before, leagueId);
   // Formen (fem) som förut, utan xG; de tio senaste med lagets och
   // motståndarnas xG i ligamatcherna (null i cuperna) och, sedan 2026-11-16,
   // motståndets styrka (xG-fliken i datorn). Med match (sedan 2026-12-28)
-  // öppnar rutan i formen bladet om hur det gick (rum-matchblad.js).
-  p.form = form.slice(-FORM_N).reverse().map(({ xg, match, ...x }) => x);
+  // öppnar rutan i formen bladet om hur det gick (rum-matchblad.js). Motståndarens
+  // förkortning (kod) och de utvisade (rott, src/utvisade.js) står också i formen.
+  p.form = form.slice(-FORM_N).reverse().map(({ xg, match, rott, kod, ...x }) => x);
   p.senaste = form.slice(-SENASTE_N).reverse();
   // xG i ligan hittills, summerat, ur samma källa som matcherna ovan
   // (lagets och motståndarnas, n = matcher med xG).
@@ -797,9 +803,10 @@ function calendar(D, k) {
     out.push({
       id: m.id, neutral: !!m.neutral,
       kickoff: m.kickoff, comp: m.comp, europe, home,
-      opponent: home ? m.away.name : m.home.name,
+      opponent: home ? m.away.name : m.home.name, kod: (home ? m.away : m.home).abbr || null,
       oppKey: home ? m.ak : m.hk,
       completed: m.completed, status: m.status, score: m.score, score90: m.score90, shootout: m.shootout,
+      ...(m.rott ? { m } : {}),
     });
   };
   for (const m of D.matches) add(m, false);
@@ -1017,6 +1024,7 @@ function landProfile(D, k, before, team) {
     key: k,
     league: { id: 'unl', name: t && t.group.id ? `Nations League, grupp ${t.group.id}` : 'Landslag', tier: null },
     land: { espnId: team.espnId, namn: team.name, en: team.en, kod: team.abbr || null, grupp: t ? t.group.id : null },
+    kod: team.abbr || null,
   };
   const cal = landCalendar(D, k);
   const played = cal.filter((x) => x.completed && x.kickoff < before);
@@ -1051,15 +1059,17 @@ function landProfile(D, k, before, team) {
       comp: x.short,
       home: x.home,
       opponent: x.opponent,
+      kod: x.kod || null,
       gf: r ? r.gf : null,
       ga: r ? r.ga : null,
       result: !r ? null : r.gf > r.ga ? 'V' : r.gf < r.ga ? 'F' : 'O',
       decided: x.shootout ? 'straffar' : x.status === 'STATUS_FINAL_AET' ? 'förlängning' : null,
       opp: landOpponentStrength(D, k, x.oppKey),
       match: matchRef(x, { espn: x.slug, name: x.name }),
+      ...(x.m ? franLaget(utvisade(D, x.m), x.home) : {}),
     };
   });
-  p.form = form.slice(-FORM_N).reverse().map(({ match, ...x }) => x);
+  p.form = form.slice(-FORM_N).reverse().map(({ match, rott, kod, ...x }) => x);
   // (de tio senaste med motståndets styrka, sedan 2026-11-16: xG-fliken i datorn)
   p.senaste = form.slice(-SENASTE_N).reverse().map((x) => ({ ...x, xg: null }));
   const brief = (x, days) => (x ? { date: x.kickoff.slice(0, 10), comp: x.short, compName: x.name, home: x.home, opponent: x.opponent, days, played: x.completed } : null);
@@ -1089,8 +1099,9 @@ function landCalendar(D, k) {
     const home = m.hk === k;
     out.push({
       id: m.id, neutral: !!m.neutral, kickoff: m.kickoff, comp: m.comp, short, name, slug, home,
-      opponent: home ? m.away.name : m.home.name, oppKey: home ? m.ak : m.hk,
+      opponent: home ? m.away.name : m.home.name, kod: (home ? m.away : m.home).abbr || null, oppKey: home ? m.ak : m.hk,
       completed: m.completed, status: m.status, score: m.score, score90: m.score90, shootout: m.shootout,
+      ...(m.rott ? { m } : {}),
     });
   };
   const seen = new Set();

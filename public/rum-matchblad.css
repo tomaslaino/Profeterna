@@ -142,16 +142,16 @@
 
 /* ---------- Lagen ---------- */
 
-/* formen: tio kolumner, nyast till vänster, hemma uppe och borta nere */
-.rl-banor { display: grid; grid-template-columns: 50px repeat(10, minmax(0, 1fr)); grid-template-rows: 33px 33px; column-gap: 5px; align-items: start; }
-.rl-lag + .rl-lag { margin-top: 4px; }
+/* formen: tio kolumner, nyast till vänster, hemma uppe och borta nere, motståndaren ovanför rutan */
+.rl-banor { display: grid; grid-template-columns: 50px repeat(10, minmax(0, 1fr)); grid-template-rows: 31px 31px; column-gap: 5px; align-items: start; padding-top: 8px; }
+.rl-lag + .rl-lag { margin-top: 1px; }
 .rl-bana { grid-column: 1; align-self: start; height: 22px; font-family: var(--tryck); font-size: 9px; line-height: 22px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pp-faint); }
-.rl-m { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+.rl-m { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
 /* en ruta leder till bladet om matchen: den mörknar under pekaren och står still */
-button.rl-m { position: relative; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.rl-m { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button.rl-m::before { content: ""; position: absolute; inset: -3px -2.5px; }
-button.rl-m b { transition: box-shadow 0.12s; }
-button.rl-m:hover b, button.rl-m:active b { box-shadow: inset 0 0 0 1.5px currentColor; }
+button.rl-m > b { transition: box-shadow 0.12s; }
+button.rl-m:hover > b, button.rl-m:active > b { box-shadow: inset 0 0 0 1.5px currentColor; }
 button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; border-radius: 3px; }
 /* formens stämplade rutor (matchblad.css): grön vinst, grå oavgjort, röd förlust */
 .rl-m b, .rb-mote b {
@@ -172,6 +172,23 @@ button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; bor
 .rl-m b.F, .rb-mote b.F { color: var(--pp-no); background: color-mix(in srgb, var(--pp-no) 10%, var(--pp-box)); }
 .rl-m b.sp, .rb-mote b.sp { color: var(--pp-faint); border-style: dashed; background: none; }
 .rl-m small { font-size: 9.5px; line-height: 10px; color: var(--pp-pencil); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rl-mot { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 8.6px; line-height: 10px; letter-spacing: -0.02em; white-space: nowrap; color: var(--pp-ink); }
+/* matchen där någon blev utvisad: en ram runt den, och kortet i den ände där det är tomt */
+.rl-m.utv::before { content: ''; position: absolute; inset: -13px -2.5px -1.5px; border: 1.5px solid var(--rl-rott); border-radius: 4px; }
+.rl-banor { --rl-rott: #c3271d; }
+.rl-korten { position: absolute; left: -2.5px; right: -2.5px; z-index: 1; display: flex; flex-direction: column; }
+.rl-m.ner .rl-korten { bottom: calc(100% + 11.5px); }
+.rl-m.upp .rl-korten { top: 100%; }
+.rl-kort { box-sizing: border-box; padding: 0.5px 0 1px; border: 1.5px solid var(--rl-rott); border-radius: 3px; text-align: center; white-space: nowrap; color: #b3231a; background: var(--pp-box); }
+.rl-kort .lang { display: block; }
+.rl-kort + .rl-kort { margin-top: -1.5px; }
+.rl-kort.v { color: #fff8ec; background: var(--rl-rott); }
+.rum-blad .rl-kort b, .rum-blad .rl-kort i { all: unset; display: block; font: 700 8.3px/9px var(--tryck); letter-spacing: -0.01em; }
+.rum-blad .rl-kort i { font: 400 8.3px/8.5px var(--display); letter-spacing: -0.04em; }
+/* båda lagen fick en man utvisad i samma match: två kort på höjden */
+.rl-banor.tva-ner { padding-top: 19px; }
+.rl-banor.tva-upp { padding-bottom: 13px; }
+.rl-utv { display: none; }
 .rl-inga { grid-column: 1 / -1; grid-row: 1; font-size: 12px; color: var(--pp-faint); }
 
 /* ---------- Prognos ---------- */
@@ -475,12 +492,22 @@ button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; bor
 .rum.smal .rl-halvor, .rum.smal .rum-blad .mr-teams { gap: 0 14px; }
 .rum.smal .rl-spegel { grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); }
 .rum.smal .rl-spegel .h, .rum.smal .rl-spegel .a, .rum.smal .rl-tal { font-size: 15px; }
-.rum.smal .rl-banor { grid-template-columns: 14px repeat(10, minmax(0, 1fr)); grid-template-rows: 48px 48px; column-gap: 3px; }
+.rum.smal .rl-banor { grid-template-columns: 14px repeat(10, minmax(0, 1fr)); grid-template-rows: 36px 44px; column-gap: 3px; padding-top: 10px; }
 .rum.smal .rl-bana { height: 30px; font-size: 0; line-height: 30px; letter-spacing: 0; }
 .rum.smal .rl-bana::first-letter { font-size: 10px; }
 .rum.smal .rl-m { gap: 2px; }
 .rum.smal .rl-m b { height: 30px; font-size: 12.5px; line-height: 27px; border-width: 1.3px; }
 .rum.smal .rl-m small { font-size: 8.5px; letter-spacing: -0.03em; }
+.rum.smal .rl-mot { font-size: 9.5px; letter-spacing: 0; }
+.rum.smal .rl-m.utv::before { inset: -13px -1.5px -1.5px; }
+.rum.smal .rl-korten { left: -1.5px; right: -1.5px; }
+.rum.smal .rum-blad .rl-kort .kort { display: block; }
+.rum.smal .rum-blad .rl-kort b { height: auto; border: 0; font-size: 9px; line-height: 10px; }
+.rum.smal .rum-blad .rl-kort i { font-size: 9px; line-height: 9.5px; }
+.rum.smal .rl-banor.tva-ner { padding-top: 21px; }
+.rum.smal .rl-banor.tva-upp { padding-bottom: 8px; }
+.rum.smal .rl-utv { display: block; margin-top: 2px; }
+.rum.smal .rl-utv p { margin: 0; font-size: 11.5px; line-height: 16px; color: var(--pp-ink); }
 .rum.smal .rb-rutor, .rum.smal .rb-chanser { gap: 7px; }
 .rum.smal .rb-ruta { gap: 6px; }
 .rum.smal .rb-ruta b { font-size: 21px; }
