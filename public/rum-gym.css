@@ -13,4 +13,6 @@
 @media (hover: hover) { .gym-knapp:not(:disabled):hover { background: radial-gradient(closest-side, rgba(255, 250, 225, 0.13), rgba(255, 250, 225, 0)); } }
 /* (in genom porten: fasaden förstoras mot den medan det mörknar) */
 .rum-fasad.till-porten { transform-origin: var(--port-x) var(--port-y); transition: scale 0.42s cubic-bezier(0.5, 0, 0.75, 0.6); scale: 1.35; }
+/* telefonen: mörkare upptill, så att namnet och Tillbaka går att läsa över lysröret */
+@media (orientation: portrait) { .rum-gym::after { background: linear-gradient(rgba(5, 6, 4, 0.86), rgba(5, 6, 4, 0.6) 48px, rgba(5, 6, 4, 0) 96px), radial-gradient(ellipse at 50% 44%, rgba(0, 0, 0, 0) 48%, rgba(4, 6, 3, 0.5) 100%); } }
 @media (prefers-reduced-motion: reduce) { .gym-morker, .rum-fasad.till-porten { transition: none; } }

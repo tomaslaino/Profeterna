@@ -80,7 +80,7 @@ window.RumFasad = (() => {
   const RACKE = MARK - 1.1 * M;
   // Världens kanter, och porten till gymmet AK Tretton (rum-gym.js): det som vyn måste rymma (x0 till x1, med affärens dörr), ljuslådan över
   // valvet och ytan som tar emot klicket.
-  const PORT = { x0: 34, x1: 1138, skylt: { x: 52, y: 256, w: 226, h: 54 }, knapp: { x: 52, y: 256, w: 226, h: 588 } };
+  const PORT = { x0: 34, x1: 1166, skylt: { x: 52, y: 256, w: 226, h: 54 }, knapp: { x: 52, y: 256, w: 226, h: 588 } };
   const VARLD = { x0: -900, x1: 2900, y0: -1100, y1: 1400 };
   // en punkt på marken d meter ut från fasaden: dess höjd i bilden och skalan där
   const markY = (d) => HOR + (MARK - HOR) * AVST / (AVST - d);

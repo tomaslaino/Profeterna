@@ -1,4 +1,4 @@
-// Fotograferar gymmets lokaler i den riktiga sajten: node foto.mjs [lokaler] [dator|tel|bada|bred] [sekund]
+// Fotograferar gymmets lokaler i den riktiga sajten: node foto.mjs [lokaler] [dator|tel|bada|bred] [sekund|liv]
 //   node foto.mjs abcdefghi bada 16   → ut/a-dator.png, ut/a-tel.png …
 // En webbläsare, två flikar i taget. Worktreens public/ som den står, resten hämtas från matchfixarna.se (cache/), och
 // skulden svarar servern här på själv: ingenting sparas hos den riktiga tjänsten.
@@ -47,8 +47,8 @@ async function arbeta() {
     const [l, d] = j; const t0 = Date.now(); F.fel.length = 0;
     const [w, h, dpr] = d === 'dator' ? [1440, 740, 1] : d === 'bred' ? [1500, 722, 1] : [412, 860, 1.5];
     await F.s('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: d === 'tel' });
-    await F.s('Page.navigate', { url: `${bas}?rum-gym&rum-gym-prov&rum-gym-lokal=${l}&rum-t=${sek}&rum-gym-skuld=${encodeURIComponent(`${bas}skuld`)}` });
-    let klar = false; for (let i = 0; i < 80 && !klar && !F.fel.length; i++) { await sov(150); klar = (await F.s('Runtime.evaluate', { expression: 'Boolean(document.body && document.body.dataset.gymKlar)', returnByValue: true })).result?.result?.value; }
+    await F.s('Page.navigate', { url: `${bas}?rum-gym&rum-gym-prov&rum-gym-lokal=${l}${sek === 'liv' ? '' : `&rum-t=${sek}`}&rum-gym-skuld=${encodeURIComponent(`${bas}skuld`)}` });
+    let klar = false; for (let i = 0; i < 80 && !klar && !F.fel.length; i++) { await sov(150); klar = (await F.s('Runtime.evaluate', { expression: sek === 'liv' ? 'Boolean(window.__gym && __gym.t > 13)' : 'Boolean(document.body && document.body.dataset.gymKlar)', returnByValue: true })).result?.result?.value; }
     await sov(600); // (mörkret i porten tonar bort på 0,4 s)
     const i = await F.s('Runtime.evaluate', { expression: 'window.__gym ? JSON.stringify(__gym.r.info.render) : ""', returnByValue: true });
     if (process.env.JS) { const q = await F.s('Runtime.evaluate', { expression: process.env.JS, returnByValue: true, awaitPromise: true }); console.log(l, d, q.result?.result?.value ?? JSON.stringify(q.result?.exceptionDetails?.exception?.description)); }

@@ -568,7 +568,7 @@ export async function utvardera(omgang, { historik, kuponger, analyser, arkiv, f
     if (!f.nya.length) logg(`utvärdering: inga nya lärdomar (${String((f.meta && f.meta.content) || '').replace(/\s+/g, ' ').slice(0, 300)})`);
     let nr = Math.max(0, ...gamlaLardomar.map((l) => Number(String(l.id).slice(1)) || 0));
     let nya = f.nya.map((l) => ({
-      id: `L${nr += 1}`, nar: l.nar, da: l.da, mening: l.mening, lage: 'prövas', prov: [], sedd: [omgang.id],
+      id: `L${nr += 1}`, nar: l.nar, da: l.da, slag: l.slag, mening: l.mening, facit: l.facit, lage: 'prövas', prov: [], sedd: [omgang.id],
       fodd: { omgang: omgang.id, matcher: l.matcher.map((n) => rader.find((r) => r.nr === n)).filter(Boolean).map((r) => r.id) },
     }));
     const omg = [...new Set(allt.map((a) => a.omgang))].filter((x) => x !== omgang.id).sort().slice(-uc.lardomar.bakatOmgangar);

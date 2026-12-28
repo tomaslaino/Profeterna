@@ -82,7 +82,7 @@ export function oddsen(d, article) {
 // ---------- uppdraget: fraserna som lottas ----------
 
 // Samma match och version ger samma lottning.
-function lotter(s) {
+export function lotter(s) {
   let h = 1779033703;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 3432918353);
   return () => {
@@ -91,7 +91,7 @@ function lotter(s) {
     return ((h ^= h >>> 16) >>> 0) / 4294967296;
   };
 }
-function ta(lista, n, sl) {
+export function ta(lista, n, sl) {
   const kvar = [...lista];
   const ut = [];
   while (ut.length < n && kvar.length) ut.push(kvar.splice(Math.floor(sl() * kvar.length), 1)[0]);
@@ -152,7 +152,7 @@ export function namnI(t) {
 }
 
 // Den längsta följden av ord som två texter har gemensam.
-function samma(a, b) {
+export function samma(a, b) {
   const [x, y] = [a, b].map((t) => enkel(t).split(' '));
   let bast = [];
   x.forEach((_, i) => y.forEach((__, j) => {
@@ -171,7 +171,8 @@ export function granska(svar, article, u, odds = []) {
   if (!Array.isArray(stycken) || !stycken.length || stycken.some((s) => typeof s !== 'string' || !s.trim())) return ['svaret saknar stycken'];
   const text = stycken.join('\n');
   const k = kallan(article);
-  const kalla = texten(k);
+  // (skrällens skäl är redan granskat, och där finns namn och uppgifter ur matchbladen)
+  const kalla = [texten(k), u.bubblare && u.bubblare.skal].filter(Boolean).join('\n');
   const ute = talI(text);
   const tillat = talI(`${kalla}\n${odds.join('\n')}`);
   if (har(text, hc.bielsaCitat)) tillat.add('28');
@@ -245,12 +246,13 @@ export async function sprakfel(stycken, { claude = claudeSvar, system = hc.sprak
 
 // Texten för analysen. persona: innehållet i prompts/hasse-backe.md; match: matchens fil
 // på sajten (data/match/<id>.json) för oddsen, eller null; skrall: matchens post i
-// data/skrallar.json, eller null.
+// data/skrallar.json, eller null; sagt: det han säger om sina skrällar, så att den färdiga raden inte kommer två gånger.
 // → {ok: true, hasse, meta} eller {ok: false, error}.
-export async function skrivHasse(id, article, { persona, match = null, skrall = null, now = () => new Date(), claude = claudeSvar }) {
+export async function skrivHasse(id, article, { persona, match = null, skrall = null, sagt = '', now = () => new Date(), claude = claudeSvar }) {
   // (en landskamp: landslagen, inte klubbarna, se config/hasse.js)
   const land = Boolean(match && match.match && match.match.type === 'intl');
   const u = uppdrag(id, article, land, skrall);
+  if (u.krydda && har(sagt, u.krydda)) u.krydda = null;
   const odds = oddsen(match, article);
   const b = u.bubblare;
   const rader = [

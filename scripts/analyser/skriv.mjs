@@ -14,6 +14,7 @@
 //     körning försöker igen med högst perMatch försök per tid.
 //   - Hasses tre skrällar på kupongen i data/skrallar.json: när kandidaternas analyser är skrivna
 //     (de skrivs först), och sedan hans texter till de matcherna (src/analyser/skrallar.mjs).
+//     Kommer matchbladen efter valet skriver han om det han säger om dem, en gång och med samma lag.
 //   - Tidningen inför omgången (Hasse Backe läser den): en notis per match i
 //     data/tidning.json, när omgången kommer och sedan på tiderna i config/tidning.js,
 //     med en bild från veckan per lag (src/analyser/tidning-bilder.mjs, utan Claude).
@@ -65,7 +66,7 @@ import poddCfg from '../../config/poddar.js';
 import { betalvagar, inloggning, Stopp } from '../../src/analyser/claude.mjs';
 import { skrivAnalys } from '../../src/analyser/artikel.mjs';
 import { skrivHasse, hasseKlar } from '../../src/analyser/hasse.mjs';
-import { kandidater, raderna, skrallarKlara, skrallfilen, valjSkrallar } from '../../src/analyser/skrallar.mjs';
+import { kandidater, laktaren, nyttStoff, raderna, skrallarKlara, skrallfilen, valjSkrallar } from '../../src/analyser/skrallar.mjs';
 import { skrivNamn, namnNyckel } from '../../src/analyser/namn.mjs';
 import { skrivKommentar } from '../../src/analyser/kommentar.mjs';
 import { skrivTidning, attSkrivaTidning } from '../../src/analyser/tidning.mjs';
@@ -725,7 +726,7 @@ async function enAnalys(id, namn, gammal, roster, nyckel = `analys:${id}`, { has
 async function hasseText(id, entry, roster, d = null, nyckel = `hasse:${id}`) {
   try {
     const match = d || await fardata(`match/${id}.json`).catch(() => null);
-    const h = await skrivHasse(id, entry, { persona: roster.hasse, match, skrall: skrallen(id) });
+    const h = await skrivHasse(id, entry, { persona: roster.hasse, match, skrall: skrallen(id), sagt: ((skrallfil() || {}).skrallar || []).map((s) => s.skal).join('\n') });
     if (!h.ok) throw new Error(h.error);
     lyckat(nyckel);
     logg(`hasse: ${entry.match} (${h.meta.seconds} s)`);
@@ -755,10 +756,11 @@ async function skrallkandidater(round) {
 async function valjSkrallarna(round, kand, per, tid, roster) {
   const nyckel = `skrallar:${round.id}:${tid}`;
   const med = kand.filter((k) => { const a = per.get(k.id); return a && a.tip && a.version === ac.promptVersion; });
+  const sagt = laktaren(round, vantande.poddsidor || lasJson(FIL.poddsidor, null));
   let val = null;
   if (far(nyckel)) {
     try {
-      const r = await valjSkrallar(med, Object.fromEntries(med.map((k) => [k.id, per.get(k.id)])), { persona: roster.hasse });
+      const r = await valjSkrallar(med, Object.fromEntries(med.map((k) => [k.id, per.get(k.id)])), { persona: roster.hasse, sagt, seed: round.id });
       if (!r.ok) throw new Error(r.error);
       lyckat(nyckel);
       logg(`skrällar: ${round.id}, ${r.skrallar.map((s) => s.lag).join(', ') || 'inga'} (av ${med.length} kandidater, ${r.meta.seconds} s)`);
@@ -768,8 +770,30 @@ async function valjSkrallarna(round, kand, per, tid, roster) {
     }
   }
   if (!val && !uttomt(nyckel)) return false;
-  vantande.skrallar = skrallfilen(round, tid, med, per, val);
+  vantande.skrallar = skrallfilen(round, tid, med, per, val, sagt);
   return true;
+}
+
+// Matchbladen (det som de som följer lagen säger) kommer ofta några timmar efter valet. När poddjobbet är klart skriver
+// han om det han säger om sina skrällar, en gång och med samma lag. → true när texterna är nya
+async function skrallarnasTexter(round, per, tid, roster) {
+  const nu = skrallfil();
+  const sagt = laktaren(round, vantande.poddsidor || lasJson(FIL.poddsidor, null));
+  if (!nyttStoff(nu, round, sagt) || poddjobbetGar()) return false;
+  const nyckel = `skrallord:${round.id}:${tid}`;
+  if (!far(nyckel) || nu.skrallar.some((s) => !(per.get(s.id) && per.get(s.id).tip))) return false;
+  if (TORRT) { logg(`skulle skriva om skrällarna för ${round.id} ur matchbladen`); return false; }
+  try {
+    const r = await valjSkrallar(nu.skrallar, Object.fromEntries(nu.skrallar.map((s) => [s.id, per.get(s.id)])), { persona: roster.hasse, sagt, seed: round.id, fasta: true });
+    if (!r.ok) throw new Error(r.error);
+    lyckat(nyckel);
+    logg(`skrällarnas texter: ${round.id}, ur matchbladen (${r.meta.seconds} s)`);
+    vantande.skrallar = { ...nu, blad: Object.fromEntries(r.skrallar.filter((s) => sagt[s.id]).map((s) => [s.id, sagt[s.id].skriven])), skrallar: r.skrallar, model: r.model, skriven: new Date().toISOString() };
+    return true;
+  } catch (err) {
+    hanteraFel(err, nyckel, `skrällarnas texter för ${round.id}`);
+    return false;
+  }
 }
 
 async function analyserna(round, roster) {
@@ -794,6 +818,24 @@ async function analyserna(round, roster) {
     const a = per.get(id);
     return a && a.version === ac.promptVersion && a.tip && !vantar.has(id) && (BARA_SKRALLAR || !v.att.includes(x) || skrivna.has(id) || uttomt(nyckel(x))) && !(borjad && a.hasse) && !hasseKlar(a.hasse, a, skrallen(id)) && far(hasseNyckel(x));
   });
+  const texterna = async (lista) => {
+    for (const x of lista) {
+      if (lage.stoppad) return;
+      const id = String(x.id);
+      const t = await hasseText(id, per.get(id), roster, null, hasseNyckel(x));
+      if (t) {
+        per.get(id).hasse = t;
+        vantande.hasse[id] = t;
+      }
+    }
+  };
+  // (hans texter till de matcherna följer med, och allt sparas tillsammans)
+  if (valda && !borjad && !BARA_SKRALLAR && await skrallarnasTexter(round, per, v.tid, roster)) {
+    const nya = new Set(vantande.skrallar.skrallar.map((s) => s.id));
+    await texterna(utanHasse().filter((x) => nya.has(String(x.id))));
+    spara(`Hasses skrällar ur matchbladen: ${vantande.skrallar.skrallar.map((s) => s.lag).join(', ')}`);
+    if (lage.stoppad) return;
+  }
   const hasse = valda ? utanHasse() : [];
   const nasta = v.nasta ? new Date(v.nasta).toISOString() : 'okänt';
   if (!att.length && !hasse.length && valda) {
@@ -810,17 +852,6 @@ async function analyserna(round, roster) {
     const a = await enAnalys(id, x.match, per.get(id), roster, nyckel(x), { hasseNyckel: hasseNyckel(x), borjad, vanta });
     provade.add(id);
     if (a) { per.set(id, a); skrivna.add(id); }
-  };
-  const texterna = async (lista) => {
-    for (const x of lista) {
-      if (lage.stoppad) return;
-      const id = String(x.id);
-      const t = await hasseText(id, per.get(id), roster, null, hasseNyckel(x));
-      if (t) {
-        per.get(id).hasse = t;
-        vantande.hasse[id] = t;
-      }
-    }
   };
   // Kandidaterna först. Skrällarna och texterna till dem sparas tillsammans.
   let vantar = new Set();

@@ -364,10 +364,12 @@ export function lokal(v, { TEL, MATT, skal = null }) {
   const darr = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x) - 0.5; };
   // var raderna och strecken står på tavlan (0–1 från vänster och uppifrån), för knapparna i rum-gym.js
   const RAD = { DL: 330, DT: 530, DJ: 730 };
+  // Strecken får plats mellan namnet och siffran: tätare ju fler de är, och är de för många syns bara några av de gjorda.
   function radernas(d) {
-    const n = Math.max(1, d.kvar + d.gjort);
-    const steg = Math.min(74, 590 / n);
-    return { n: Math.min(n, Math.floor(590 / Math.max(28, steg))), steg: Math.max(28, steg) };
+    const rum = 680 - 72 * String(d.kvar * 10).length; const ryms = Math.floor(rum / 26);
+    const gjort = Math.max(Math.min(d.gjort, 4), d.gjort - Math.max(0, d.kvar + d.gjort - ryms));
+    const n = Math.max(1, Math.min(ryms, d.kvar + gjort));
+    return { n: d.kvar + gjort ? n : 0, gjort: Math.min(gjort, n), steg: Math.min(74, rum / n) };
   }
   function rita(data, streck = null) {
     const g = tc.getContext('2d');
@@ -379,17 +381,17 @@ export function lokal(v, { TEL, MATT, skal = null }) {
       const y = RAD[k]; const d = data && data[k];
       g.textAlign = 'left'; g.fillStyle = KR; g.font = '700 130px Caveat'; g.fillText(k, 90, y + 20);
       if (!d) continue;
-      const { n, steg } = radernas(d);
+      const { n, gjort, steg } = radernas(d);
       const dras = streck && streck.vem === k ? streck.p : 0;
       const x0 = 300;
       for (let j = 0; j < n; j++) {
-        const x = x0 + j * steg; const gjord = j < d.gjort;
-        g.globalAlpha = gjord ? 0.32 : j === d.gjort ? 1 - 0.68 * dras : 1;
+        const x = x0 + j * steg; const gjord = j < gjort;
+        g.globalAlpha = gjord ? 0.32 : j === gjort ? 1 - 0.68 * dras : 1;
         g.strokeStyle = KR; g.lineWidth = 8; g.beginPath(); g.moveTo(x + 6 * darr(i * 40 + j), y - 66 + 6 * darr(j + 91)); g.lineTo(x + 9 * darr(i * 17 + j + 5), y + 24 + 6 * darr(j + 33)); g.stroke();
       }
       g.globalAlpha = 1;
       // strecket över de gjorda, som växer medan det dras
-      const l = Math.min(n, d.gjort + dras);
+      const l = Math.min(n, gjort + dras);
       if (l > 0) { const hel = Math.min(n, Math.max(1, Math.ceil(l))); const bx = x0 - 24; const ex = x0 + hel * steg - steg * 0.45; const q = dras && l > 0 ? (l * steg) / (hel * steg) : 1; g.strokeStyle = KR; g.lineWidth = 8; g.beginPath(); g.moveTo(bx, y + 2); g.lineTo(bx + (ex - bx) * q, y + 2 - 46 * q); g.stroke(); }
       g.textAlign = 'right'; g.font = '700 150px Caveat'; g.fillStyle = KR; g.globalAlpha = d.kvar ? 1 : 0.5; g.fillText(String(d.kvar * 10), tw - 84, y + 26); g.globalAlpha = 1;
     }
@@ -409,7 +411,7 @@ export function lokal(v, { TEL, MATT, skal = null }) {
     // de fyra hörnen av en ruta på tavlan, i världen
     ruta: (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => V(T.x + (x / tw - 0.5) * T.w, T.y + (0.5 - y / th) * T.h, BAK + 10)),
     rad: (k) => [60, RAD[k] - 96, tw - 50, RAD[k] + 88],
-    gjorda: (k, d) => { const { steg } = radernas(d); return [270, RAD[k] - 96, 300 + (d.gjort - 0.5) * steg, RAD[k] + 88]; },
+    gjorda: (k, d) => { const { gjort, steg } = radernas(d); return [270, RAD[k] - 96, 300 + (gjort - 0.5) * steg, RAD[k] + 88]; },
   };
 
   // Klockan med röda siffror
