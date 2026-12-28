@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T17:27:48.119Z",
+ "uppdaterad": "2026-12-28T17:50:03.913Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1439,14 +1439,21 @@
     "Arsenal"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-28T16:09:38.403Z",
-   "rubrik": "Fulhamsupportrarna spanar efter ägarens plan på flygradarn",
+   "skriven": "2026-12-28T17:50:03.913Z",
+   "rubrik": "Khans jetplan på radarn – och Arsenal står på tur",
    "ingress": null,
-   "summering": "Fulhams läktare har vänt sig mot Arbeloa och ägaren är i landet. Arsenal håller bollen utan udd och oroar sig för att ge en motståndare i kris en skjuts.",
+   "summering": "Fulham spelar med tränarens jobb på bordet och fruktar Arsenals press mot det långsamma uppspelet. I Arsenal oroar man sig mer för ett bollinnehav som inte biter.",
    "delar": [
     {
      "lag": "Fulham",
      "kallor": [
+      {
+       "podd": "Fulhamish",
+       "avsnitt": "Arbeloa's Festive Sack",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Friends of Fulham",
        "avsnitt": "The Arsenal match · Sky Sports: Alvaro Arbeloa expected to continue as Fulham head coach · Khan in UK",
@@ -1471,18 +1478,18 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
+       "amne": "elva",
        "punkter": [
         {
-         "t": "Antonee Robinson och Shea Charles väntas komma tillbaka in i laget. Skribenten tror ändå inte att det räcker för att lösa problemen i anfallsspelet.",
-         "s": "h",
+         "t": "Mittfältet med Manuel Ángel och Harrison Reed kallas för långsamt och för litet. Värdarna vill hellre se Sander Berge och Hugo Larsson som defensivt par, med Tom Cairney som tia. Cairney gav laget fart när han kom in.",
+         "s": "o",
          "podd": [
-          "Hammy End"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       },
@@ -1501,37 +1508,48 @@
          "typ": "forum"
         },
         {
-         "t": "Anfallet ser väldigt tunt ut, och supportrarna tycker att inte ens Iwobi levererar längre. En annan supporter menar att han inte har gjort något för att förtjäna en startplats.",
-         "s": "o",
+         "t": "Arbeloa lovade i somras ett lag som pressar motståndaren till döds. Enligt supportrarna pressar Fulham minst i ligan och har i stället blivit ett rädd lag som mest försöker undvika misstag.",
+         "s": "h",
          "podd": [
-          "Friends of Fulham"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "En supporter går emot det allmänna gnället efter Brighton och tyckte att laget spelade hyggligt. Problemen var dåliga passningar och brist på mod, så att Rodrigo Muniz fick slita ensam längst fram.",
-         "s": "o",
-         "podd": [
-          "Friends of Fulham"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Fulham har på ett par veckor gått från ett lag som stod stadigt bakåt men missade sina chanser till ett lag som inte skapar något och släpper in mål.",
-         "s": "o",
+         "t": "Arbeloa har själv sagt att laget saknar självförtroende att komma tillbaka om det släpper in ett tidigt mål. Mot Brighton kom det första målet på en långboll efter fem minuter.",
+         "s": "b",
          "podd": [
-          "Hammy End"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Calvin Bassey gör egna rusher framåt nästan varje gång han får bollen. När han tappar den står försvaret utan struktur. Supportrarna undrar varför ingen tränare säger åt honom att hålla igen.",
+         "s": "o",
+         "podd": [
+          "Fulhamish"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Fulham sprang mer än motståndaren i åtta av de första elva matcherna men bara i en av de sex senaste. Matt Littlejohn tror inte att det handlar om vilja. Systemet är så krävande och har så små marginaler att spelarna inte längre vet vad de ska göra.",
+         "s": "o",
+         "podd": [
+          "Fulhamish"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1548,17 +1566,6 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Arbeloa säger efter förlusten att han fortfarande känner ägarnas stöd. Han tror att de förstår vad som måste göras i januarifönstret. Skribenten undrar hur länge det stödet håller.",
-         "s": "b",
-         "podd": [
-          "Fulham Discussed"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -1566,35 +1573,38 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Vissa supportrar ser matchen som ett skadebegränsningsprojekt. Målskillnaden kan avgöra i slutet av säsongen, så det viktiga är att inte släppa in för många mål.",
+         "t": "Fulhams svaga punkt är högt press. Hela spelet bygger på ett långsamt uppspel bakifrån, och Bernd Leno hittar aldrig en snabb utkastning. Brighton utnyttjade det, och Arsenal pressar enligt värdarna ännu bättre.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Fulhamish"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På forumet Friends of Fulham spanar supportrarna efter ägaren Shahid Khans privatplan på flygradarn, och flera hoppas att Englandsbesöket betyder att Arbeloa får gå.",
-      "Efter Brighton buade publiken på Craven Cottage och sjöng ”sparkad i morgon”, och Arbeloa fick be supportrarna om ursäkt. Själv sa han att spelarna inte spelade som han hade sagt åt dem, men att han fortfarande känner ägarnas förtroende.",
-      "Inför Arsenal har en del supportrar redan ställt in sig på skadebegränsning. Målskillnaden kan avgöra i vår, så det viktiga är att inte släppa in för många."
+      "På forumet Friends of Fulham följer supportrarna ägaren Shahid Khans privatplan på flygradarn, och flera hoppas att besöket i England betyder sparken för Arbeloa.",
+      "Efter Brighton ekade ”sacked in the morning” runt Craven Cottage, och Arbeloa fick be supportrarna om ursäkt. I podden Fulhamish läser man Khans stödord i programbladet som en varningsklocka, men man tror att ägarens envishet kan hålla kvar tränaren en match till.",
+      "Inför Arsenal fruktar man mest pressen. Hela spelet bygger på ett långsamt uppspel bakifrån, och Bernd Leno hittar aldrig den snabba utkastningen. Brighton visade hur det går, och Arsenal pressar ännu bättre."
      ],
      "citat": {
-      "sagt": "Han är definitivt i England. Hans Bombardier 7500 syns på flygradarn i brittiskt luftrum ovanför Royston.",
-      "vem": "FFC007",
-      "podd": "Friends of Fulham",
-      "typ": "forum",
+      "sagt": "För mig är det uppenbart att han varken har stödet, omklädningsrummet eller fansen.",
+      "vem": "Cam Ramsey",
+      "podd": "Fulhamish",
+      "typ": "podd",
       "datum": "2026-12-28"
      },
      "namn": [
-      "Arbeloa"
+      "Shahid Khans",
+      "Arbeloa",
+      "Khans",
+      "Bernd Leno"
      ],
-     "paSpel": "Tränarens framtid, med ägaren i landet och läktaren redan vänd."
+     "paSpel": "Tränarens jobb, med ägaren i landet och läktaren redan vänd."
     },
     {
      "lag": "Arsenal",
@@ -1751,9 +1761,9 @@
       }
      ],
      "text": [
-      "På NOT606 kallar supportrarna spelet ”sterilt bollinnehav”: Arsenal trycker ner motståndet men slår inga djupledsbollar och gör inga löpningar som öppnar något. Arseblog pekar på Martin Ødegaard, som hämtar bollen för djupt fast han är den ende som kan låsa upp ett lågt liggande försvar.",
-      "På Online Gooner fruktar man ändå mest att ett svajande Fulham ska få sin skjuts av att möta just Arsenal.",
-      "Där undrar man också varför Myles Lewis-Skelly inte ens får plats i matchtruppen. Många tror att han har blivit osams med Arteta."
+      "På NOT606 kallar man det ”sterilt bollinnehav”: Arsenal trycker ner motståndaren men slår aldrig passningen mellan linjerna.",
+      "Arseblog ser problemet i strukturen. Martin Ødegaard hämtar bollen för djupt, och han är den ende som kan låsa upp ett lågt försvar.",
+      "På Online Gooner tror man att Myles Lewis-Skelly har blivit osams med Mikel Arteta, eftersom han inte ens får plats i matchtruppen. Med Nwaneri utlånad och Dowman på knappa minuter anar man ett mönster. Ett svajande Fulham oroar mer än det lugnar, för Arsenal brukar vara laget som ger sådana motståndare en skjuts."
      ],
      "citat": {
       "sagt": "Vi är ett lag som skapar få chanser, så varje miss svider ännu mer.",
@@ -1765,9 +1775,11 @@
      "namn": [
       "Martin Ødegaard",
       "Myles Lewis-Skelly",
-      "Arteta"
+      "Mikel Arteta",
+      "Nwaneri",
+      "Dowman"
      ],
-     "paSpel": "Att inte bli laget som väcker liv i ett Fulham i kris."
+     "paSpel": "Att inte bli laget som väcker ett svajande Fulham till liv."
     }
    ]
   },
