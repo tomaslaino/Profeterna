@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-28T19:13:49.381Z",
+ "uppdaterad": "2026-12-28T19:34:41.255Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3996,14 +3996,21 @@
     "Queens Park Rangers"
    ],
    "avspark": "2026-12-29T19:45:00.000Z",
-   "skriven": "2026-12-28T16:13:25.107Z",
-   "rubrik": null,
+   "skriven": "2026-12-28T19:34:41.255Z",
+   "rubrik": "I Swansea buar man även när laget leder",
    "ingress": null,
-   "summering": null,
+   "summering": "Ett slitet Swansea står öppet bakåt inför en otålig hemmapublik. Ett ledarlöst QPR verkar mest rädda för sina egna kroppar.",
    "delar": [
     {
      "lag": "Swansea City",
      "kallor": [
+      {
+       "podd": "The JackCast",
+       "avsnitt": "Preston Review and Winter Transfer Window!",
+       "datum": "2026-12-23",
+       "adress": "https://jackcast.podbean.com/e/preston-review-and-winter-transfer-window/",
+       "typ": "podd"
+      },
       {
        "podd": "Swansea Independent",
        "avsnitt": "Swansea City v Queens Park Rangers : Match Thread · Wolverhampton Wanderers v Swansea City : Match Thread · The play off hunt.",
@@ -4021,8 +4028,57 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Värdarna förstår inte varför lånebacken Jenson Seelt inte får mer speltid. Han har sett säker ut när han spelat, medan mittbackparet Cabango och Welsh har gungat på sistone.",
+         "s": "o",
+         "podd": [
+          "The JackCast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Den största oron är hur öppet Swansea står vid omställningar och kontringar. Problemet fanns före tränarbytet, men den nye tränarens spel utan boll har gjort laget mer utsatt, och han har inte rättat till det.",
+         "s": "o",
+         "podd": [
+          "The JackCast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ett nytt mönster i försvaret är att en mittback blir kvar flera meter bakom resten av linjen och häver offsidefällan. Cabango har gjort det två gånger på tre veckor, och mot Preston var det Welsh.",
+         "s": "h",
+         "podd": [
+          "The JackCast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Laget ser trött och tungbent ut och saknar matchskärpa efter en intensiv höst. Värdarna tvivlar på att det täta julschemat passar truppen just nu.",
+         "s": "o",
+         "podd": [
+          "The JackCast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "En supporter menar att företrädaren Matos extrema press bara höll i ungefär tio matcher innan spelarna inte orkade längre. Formdippen förklaras alltså med att spelstilen aldrig var hållbar.",
          "s": "o",
@@ -4031,61 +4087,6 @@
          ],
          "datum": [
           "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Det stora problemet är enligt supportrarna att laget har för många spelare framme när bollen tappas, särskilt på kanterna. Där har motståndarna fått gott om yta.",
-         "s": "o",
-         "podd": [
-          "Swansea Independent"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna misstänker att Alexandersson kör spelarna för hårt på träningarna. Eom och Melker Widell ser enligt dem helt slutkörda ut mitt i julspelet.",
-         "s": "o",
-         "podd": [
-          "Swansea Independent"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Kaptenen Ben Cabango delar supportrarna. Kritikerna anser att han inte längre ska vara mittback i en skör försvarslinje, och inte heller kapten.",
-         "s": "o",
-         "podd": [
-          "Swansea Independent"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna oroar sig för att Alexandersson envist håller fast vid en uppställning som packar mitten, trots att laget har haft det svårt i de två senaste hemmamatcherna. De vill se 4-3-3 och en plan B.",
-         "s": "o",
-         "podd": [
-          "Swansea Independent"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Andra supportrar försvarar Cabango med att han sällan sviker och har visat stor karaktär. Han har spelat runt 300 matcher vid bara 26 års ålder.",
-         "s": "o",
-         "podd": [
-          "Swansea Independent"
-         ],
-         "datum": [
-          "2026-12-28"
          ],
          "typ": "forum"
         }
@@ -4106,27 +4107,65 @@
          "typ": "forum"
         },
         {
-         "t": "Supportrarna tycker att Alexandersson försöker tvinga fram ett passningsspel som han tror passar ”the Swansea Way”, i stället för det spel med mindre bollinnehav som han har haft i sina tidigare klubbar.",
-         "s": "o",
+         "t": "Det buades på Swansea även när laget ledde i halvtid mot Preston, och Elijah Just var kritikernas måltavla från första minuten. Värdarna tycker att missnöjet är oproportionerligt och att det börjar sänka spelarnas självförtroende.",
+         "s": "h",
          "podd": [
-          "Vital Swansea"
+          "The JackCast"
          ],
          "datum": [
           "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Mot QPR finns en gammal räkning från den katastrofala första halvleken i bortamatchen. Värdarna ser hemmamatchen som vinnbar eftersom QPR har haft det tungt på sistone, men de tvekar att säga det efter den senaste svackan.",
+         "s": "o",
+         "podd": [
+          "The JackCast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "En supporter menar att företrädaren Matos extrema press bara höll i ungefär tio matcher innan spelarna inte orkade längre. Formdippen förklaras alltså med att spelstilen aldrig var hållbar. Det stora problemet är enligt supportrarna att laget har för många spelare framme när bollen tappas, särskilt på kanterna. Där har motståndarna fått gott om yta. Supportrarna misstänker att Alexandersson kör spelarna för hårt på träningarna. Eom och Melker Widell ser enligt dem helt slutkörda ut mitt i julspelet. Kaptenen Ben Cabango delar supportrarna. Kritikerna anser att han inte längre ska vara mittback i en skör försvarslinje, och inte heller kapten. Supportrarna oroar sig för att Alexandersson envist håller fast vid en uppställning som packar mitten, trots att laget har haft det svårt i de två senaste hemmamatcherna. De vill se 4-3-3 och en plan B. Andra supportrar försvarar Cabango med att han sällan sviker och har visat stor karaktär. Han har spelat runt 300 matcher vid bara 26 års ålder.",
-      "Enligt supportrarna har Swansea under större delen av säsongen spelat som ett lag i nedflyttningsstriden. Den starka inledningen har dolt det, och många har invaggats i falsk trygghet. Supportrarna tycker att Alexandersson försöker tvinga fram ett passningsspel som han tror passar ”the Swansea Way”, i stället för det spel med mindre bollinnehav som han har haft i sina tidigare klubbar."
-     ]
+      "I The JackCast förstår man inte buropen mot Preston: laget ledde i halvtid, och ändå var Elijah Just kritikernas måltavla från första minuten. Värdarna tycker att missnöjet är oproportionerligt och att det har börjat sänka spelarnas självförtroende.",
+      "Det som oroar mest i spelet är omställningarna. På forumet Swansea Independent konstaterar man att laget har för många spelare framme när bollen tappas, särskilt på kanterna, och att Freyr Alexandersson inte har rättat till det.",
+      "Där misstänker man också att han kör för hårt på träningarna, eftersom Eom och Melker Widell ser ut att gå på ångorna mitt i julspelet."
+     ],
+     "citat": {
+      "sagt": "Vi har faktiskt haft nedflyttningsform under större delen av säsongen, men det har inte märkts på grund av vår start.",
+      "vem": "MumsArmy",
+      "podd": "Swansea Independent",
+      "typ": "forum",
+      "datum": "2026-12-27"
+     },
+     "namn": [
+      "Elijah Just",
+      "Freyr Alexandersson",
+      "Eom",
+      "Melker Widell"
+     ],
+     "paSpel": "Revansch för katastrofen på Loftus Road i oktober, och lite lugn på läktaren."
     },
     {
      "lag": "Queens Park Rangers",
      "kallor": [
+      {
+       "podd": "QPR Podcast",
+       "avsnitt": "Wrex'd | Wrexham 2-1 QPR",
+       "datum": "2026-12-23",
+       "adress": "https://podcasts.apple.com/gb/podcast/qpr-podcast/id968873601?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Loft For Words",
        "avsnitt": "January Transfer Window · If we finish 15th again… · Stop Swanning about and Start Plucking ...match thread",
@@ -4161,6 +4200,28 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Supportrarna ser ett lag som är rädda för att skada sig. Richard Kone verkar övertygad om att han är skadad utan att veta var, och Rumarn Burrell litar ännu inte på sina ben efter skadan.",
+         "s": "h",
+         "podd": [
+          "QPR Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Utan lagkaptenen Jimmy Dunne saknas den rutinerade som får de unga att resa sig efter ett misstag. Sedan han försvann har laget blivit skörare, försiktigare och snabbare att lägga sig ner och vänta på frispark.",
+         "s": "o",
+         "podd": [
+          "QPR Podcast"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Utan Jimmy Dunne blir laget tyst och vilset. Ingen tar befälet, driver på eller rättar till felen när passningsspelet och försvaret blir slarvigt.",
          "s": "o",
          "podd": [
@@ -4183,26 +4244,26 @@
          "typ": "forum"
         },
         {
-         "t": "Laget är mycket sårbart för kontringar, och det har synts i flera matcher. Det är märkligt eftersom QPR inte heller går fram med många spelare.",
+         "t": "Anfallsparet Rumarn Burrell och Richard Kone var starkt förra säsongen, men i år har det inte fungerat en enda gång. Hellre en av dem på topp med tre bakom, tycker en av värdarna.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "QPR Podcast"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Mittfältsparet Glen Kamara och Nicolas Madsen fungerar inte. Kamara pekar mest bakåt utan att själv vara spelbar, och de två tar ut varandra.",
+         "t": "Förra året levde Burrell på att QPR kontrade och han fick använda sin snabbhet. Nu är laget ett possessionlag som ska bryta ner låga försvar, och då passar två toppar inte, särskilt inte utan inlägg från kanten.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "QPR Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -4210,62 +4271,49 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Tron på laget håller på att försvinna. Det syns i att spelarna sällan vinner andrabollarna och inte går in i närkamperna, och spelare som Madsen och Burrell som var lysande förra säsongen ser ut att gå på tomgång.",
+         "t": "Det bästa QPR-laget har inte stått på planen en enda gång i år. Supportrarna misstänker att klubben är för försiktig med spelarna och ändå inte lyckas förebygga eller rehabilitera skadorna.",
          "s": "o",
          "podd": [
-          "Loft For Words"
+          "QPR Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-23"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En del supportrar fruktar en tredje raka säsong på 15:e plats, vilket skulle göra Nourry-eran till ett stampande på stället, och att tränaren JS lämnar klubben.",
+         "t": "Klubben säger nästan ingenting om skadorna. Jimmy Dunnes ”smäll” blev till slut en operation. Värdarna tror att tystnaden skapar osäkerhet hos spelarna själva och att tränaren gång på gång hängs ut.",
          "s": "o",
          "podd": [
-          "Loft For Words"
+          "QPR Podcast"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-23"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Andra påminner om att QPR låg 18:a vid halvtid säsongen 2020/21 och ändå slutade nia. De menar att laget med blotta ögat är bättre än förra säsongen.",
-         "s": "o",
-         "podd": [
-          "Loft For Words"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Inför bortamatchen i Swansea, med storm och regn i prognosen, finns en rädsla för att laget faller tillbaka i den gamla mjukheten som brukar leda till långa förlustsviter.",
-         "s": "o",
-         "podd": [
-          "Loft For Words"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Utan Jimmy Dunne blir laget tyst och vilset. Ingen tar befälet, driver på eller rättar till felen när passningsspelet och försvaret blir slarvigt. Supportrarna tror att motståndarna har genomskådat QPR. Den som pressar när laget passar runt bakåt kan vinna bollen och göra mål, och uppspelet är så långsamt att motståndarna hinner organisera sitt försvar. Laget är mycket sårbart för kontringar, och det har synts i flera matcher. Det är märkligt eftersom QPR inte heller går fram med många spelare. Mittfältsparet Glen Kamara och Nicolas Madsen fungerar inte. Kamara pekar mest bakåt utan att själv vara spelbar, och de två tar ut varandra.",
-      "Tron på laget håller på att försvinna. Det syns i att spelarna sällan vinner andrabollarna och inte går in i närkamperna, och spelare som Madsen och Burrell som var lysande förra säsongen ser ut att gå på tomgång. En del supportrar fruktar en tredje raka säsong på 15:e plats, vilket skulle göra Nourry-eran till ett stampande på stället, och att tränaren JS lämnar klubben. Andra påminner om att QPR låg 18:a vid halvtid säsongen 2020/21 och ändå slutade nia. De menar att laget med blotta ögat är bättre än förra säsongen.",
-      "Inför bortamatchen i Swansea, med storm och regn i prognosen, finns en rädsla för att laget faller tillbaka i den gamla mjukheten som brukar leda till långa förlustsviter."
-     ]
+      "I QPR Podcast säger man det rakt ut: laget ser livrädda ut för att skada sig. Richard Kone verkar övertygad om att han är skadad utan att veta var, och Rumarn Burrell litar ännu inte på sina ben.",
+      "Utan lagkaptenen Jimmy Dunne saknas både närvaro i luften och någon som tar befälet efter ett misstag. Julien Stéphan medgav själv efter matchen mot Bristol City att laget spelar med mindre hunger och glöd än tidigare.",
+      "På Loft For Words tröstar man sig med att Swansea är lika ”allergiska mot att nicka bollen”."
+     ],
+     "citat": {
+      "sagt": "Det kan skapa förvirring och osäkerhet hos spelarna själva: om jag går för fullt, är jag färdig då?",
+      "vem": "Jacob Tingle",
+      "podd": "QPR Podcast",
+      "typ": "podd",
+      "datum": "2026-12-23"
+     },
+     "namn": [
+      "Richard Kone",
+      "Rumarn Burrell",
+      "Jimmy Dunne",
+      "Julien Stéphan"
+     ],
+     "paSpel": "Att hejda den mjuka glidningen innan den blir en lång förlustsvit."
     }
    ]
   }
