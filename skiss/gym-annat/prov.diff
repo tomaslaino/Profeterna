@@ -1,0 +1,20 @@
+--- /private/tmp/claude-503/s/573305842584/scratchpad/rum-gym.bas.js	2026-12-28 22:01:36
++++ /private/tmp/claude-503/s/573305842584/scratchpad/pub/rum-gym.js	2026-12-28 21:59:07
+@@ -973,7 +973,7 @@
+   let nyT = 0;
+   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
+ 
+-  const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { visa, tavlan, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila } : null;
++  const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { v, V, E, ur, varld, star, boj, lyftHojd, HANG, HOFT, PEPP, APPLAD, stangB, stangT, sp, blickMot: (o1, x, y, z) => { o1.blick = V(x, y, z); for (let i = 0; i < 60; i++) { dt = 1 / 30; folj(o1); } }, minen: (o1, m) => { o1.minNu = m; o1.ans = { nu: o1.min[m], fran: o1.min[m], f: 1 }; }, visa, tavlan, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila } : null;
+   if (prov) window.__gym = prov;
+ 
+   return {
+--- /private/tmp/claude-503/s/573305842584/scratchpad/rum-gym-lokal.bas.js	2026-12-28 22:01:36
++++ /private/tmp/claude-503/s/573305842584/scratchpad/pub/rum-gym-lokal.js	2026-12-28 21:59:07
+@@ -499,5 +499,5 @@
+     if (bandspelare.spelar) for (const k of konor) k.scale.setScalar(1 + 0.05 * Math.max(0, Math.sin(t * 13.2)));
+   }
+ 
+-  return { scen, ror, stang, hantel, skiva, tavla, klocka, bandspelare, tick, krom, M, knit };
++  return { x: { tc, tT, tw, th, tk, bott, slit, fast, lada, pinne, nat, plan, ring, L1, L2, hemi, framf, kant, canvasTex, BAK, RoundedBoxGeometry }, scen, ror, stang, hantel, skiva, tavla, klocka, bandspelare, tick, krom, M, knit };
+ }
