@@ -2662,6 +2662,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   datorstorlek från 30 till 60. Varje bild tar en tredjedel kortare tid (2,8 till 1,9 ms i datorstorlek), ritanropen är 236 i
   stället för 492 och trianglarna 320 000 i stället för 686 000. Från klicket på porten till att ljuset är tänt tar det
   0,45 sekunder i stället för 0,62, och det mesta är själva gången dit. In och ut tre gånger lämnar inget kvar i grafikminnet. Inte provat i en riktig telefon.
+- **Arnold på väggen (2026-12-29, användarens önskemål):** "Finns det rimliga arnold schwarzenegger-affischer att ha på
+  gymmet? Kom ihåg att det ska passa temat." Av fyra förslag (ett mittuppslag från 1974, stenlyftet i München 1967,
+  *Rovdjuret* och *Terminator 2*) valde användaren stenlyftet, och sedan "Gör den större". Se *Stenlyftet* under
+  [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8678,6 +8682,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   **Ändras något som står still** (`stomme`, `MATTEN`, eller sakerna och ytorna i
   [scripts/rum/gym-saker.js](scripts/rum/gym-saker.js) och [gym-ytor.js](scripts/rum/gym-ytor.js)): kör
   `node scripts/rum/gym.mjs` (ett par minuter, kräver Chrome och `cwebp`), annars stämmer inte bilden med det som rör sig.
+- **Stenlyftet** (2026-12-29, [scripts/rum/gym-stenlyftet.js](scripts/rum/gym-stenlyftet.js), platsen är `sten` i
+  `MATTEN`): en affisch från München 1967, där Arnold Schwarzenegger vann och lyfte en sten på 508 tyska skålpund mellan
+  benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
+  gulnat, vikt och upptejpat. Remsan med segraren är klistrad över efteråt, i två rader så att namnet går att läsa tvärs över
+  rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
+  München det var, så det står inte. I datorn hänger den under *AK TRETTON*, i telefonen under krittavlan: väggen till höger
+  om klockan hamnar utanför skärmen där. Bara affischens yta i bilderna av rummet är omräknad (420 varv, som resten),
+  eftersom en affisch inte ändrar ljuset i övrigt; nästa gång `gym.mjs` körs kommer den med av sig själv.
 - **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
   inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
