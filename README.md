@@ -11846,10 +11846,12 @@ inte känner igen på svenska"). Det kom från tre håll, och vart och ett har s
   i personan följer inte med (`PERSONA_BORT`), de danska raderna lottas inte, och ord på andra språk fäller texten (`frammande`
   i [config/skrallar.js](config/skrallar.js)). I matchernas egna texter finns båda kvar.
 - Underlaget bygger på engelska poddar och tidningar, så han ärvde ord som "tungbent" och "huvudena sjönk". Uppdraget säger åt
-  honom att ta uppgifterna men aldrig orden, med exempel på hur det heter.
+  honom att ta uppgifterna men aldrig orden. Där står bara det som är fel: exempel på hur det ska heta kom tillbaka i text efter
+  text ("börjar hänga med huvudet").
 - Redaktören skulle hitta allt på en gång och släppte igenom det mesta. Nu läser två personer utan personan texterna var för
   sig. Redaktören (`granskning`) har underlaget och pekar ut oklar syftning, luckor, referat och påståenden som underlaget inte
-  stöder ("Queens Park Rangers kontrar", fast de har slutat med det), och då skriver han om. Språkvårdaren (`korrektur`) ser bara
+  stöder ("Queens Park Rangers kontrar", fast de har slutat med det), högst fyra saker i taget så att skämten inte blir
+  förklaringar, och då skriver han om. Språkvårdaren (`korrektur`) ser bara
   texterna och måste svara om varje mening. Det som inte är bra svenska byts mot språkvårdarens förslag, en mening i taget och
   bara om texten sedan klarar kontrollerna (`putsa`), så en enda dålig mening gör inte att hela texten skrivs om. Kända fel
   ligger i `svengelska` med det som en svensk säger i stället: lägg till där när ett nytt dyker upp. Prövad på nio meningar som
