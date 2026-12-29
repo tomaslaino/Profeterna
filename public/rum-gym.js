@@ -9,7 +9,8 @@
 //                på de strukna strecken tar tillbaka ett.
 //   klockan      vilan mellan seten: 1:30 räknas ner efter ett tryck, och piper.
 //   bandspelaren samma radio som i affären (rum-radio.js).
-//   gänget       som vid bordet i affären: ett tecken tillbaka, och du är den du klickade på (rum-gym-klick.js).
+//   gänget       som vid bordet i affären: ett tecken tillbaka, och du är den du klickade på (rum-gym-klick.js). Ett
+//                klick till på dig själv är som ett tryck på din rad.
 //
 // Gänget tränar av sig självt och går mellan redskapen: en ligger i bänkpressen, en står på pallen bakom och passar
 // (tar undan stången medan den andra lägger sig eller sätter sig upp, följer den med händerna och tar i när den sista
@@ -937,7 +938,9 @@ export async function gym(o) {
     pamattan: (o1) => SK.nu === o1 && o1.var === 'matta', slapper: (o1) => Bk.passar === o1 && Bk.redo && Bk.fas === 'pressar',
   });
   function* betala(o1) {
-    o1.blick = null; SK.antal = 0; SK.avbryt = false; o1.motvillig = true;
+    // (ångrat redan innan hen har gått)
+    if (SK.avbryt) { SK.nu = null; SK.antal = 0; return; }
+    o1.blick = null; SK.antal = 0; o1.motvillig = true;
     const [x, z] = lokalt(MA, 0, STAR_Z);
     yield* ga(o1, [...vagen(o1, 'matta'), [x, z]], 0);
     o1.var = 'matta';
@@ -1065,9 +1068,19 @@ export async function gym(o) {
     const b = e.target.closest('.gym-knapp'); const o1 = HEJ.under(...plats1(e), typ === 'mouse' || b ? 0 : 9);
     if (!o1) { if (!b && o.vem && jag()) { o.vem.ingen(); HEJ.spegla(null); tavlan(); if (o.calm) bild(); } return; }
     e.stopPropagation(); e.preventDefault();
+    if (jag() === o1 && sjalv(o1)) return;
     HEJ.klick(o1);
-    if (o.vem && jag() !== o1 && o.vem.valj(o1.vem)) tavlan();
+    if (o.vem && jag() !== o1 && o.vem.valj(o1.vem)) { sjalvT = performance.now(); tavlan(); }
     if (o.calm) stillaTecken(o1);
+  }
+  // Ett klick på dig själv när du redan är vald: till mattan och tio på skulden, som ett tryck på din rad (tryckRad), och
+  // ett till ångrar. Inte det andra klicket i ett dubbelklick. → false: inget kvar att göra (eller precis klar), så det
+  // blir ett tecken som vanligt.
+  let sjalvT = -1e9;
+  function sjalv(o1) {
+    const ms = performance.now(); if (ms - sjalvT < 700) return true;
+    const d = SK.data && SK.data[o1.vem]; if (!d || !d.kvar || (SK.nu === o1 && SK.antal >= 10)) return false;
+    sjalvT = ms; const ja = tryckRad(o1.vem); if (!o.calm) HEJ.svara(o1, ja); return true;
   }
   // (utan rörelse: tecknet som en bild en stund, som i affären)
   function stillaTecken(o1) { const h = o1.klickt; if (!h) return; h.at = t - Math.min(1.1, (h.slut - h.at) / 2); h.slut = t + 9; bild(); clearTimeout(stillT); stillT = setTimeout(() => { for (const x of folk) x.klickt = null; bild(); }, 2300); }
@@ -1109,15 +1122,17 @@ export async function gym(o) {
     } catch { /* utan ljud */ }
   }
 
+  // → om hen går till mattan (annars ångrade man sig)
   function tryckRad(k) {
-    const d = SK.data && SK.data[k]; if (!d || !d.kvar) return;
+    const d = SK.data && SK.data[k]; if (!d || !d.kvar) return false;
     const o1 = folk.find((x) => x.vem === k);
     pip(520, 0.05, 0.05);
-    if (o.calm) { klarade(k); return; }
-    if (SK.nu === o1 && SK.antal < 10) SK.avbryt = true;
-    else if (SK.ko.includes(o1)) SK.ko = SK.ko.filter((x) => x !== o1);
-    else SK.ko.push(o1);
+    if (o.calm) { klarade(k); return true; }
+    const nu1 = SK.nu === o1 && SK.antal < 10; let ja = true;
+    if (nu1 && !SK.avbryt) { SK.avbryt = true; ja = false; } else if (nu1 && o1.var !== 'matta') SK.avbryt = false; // (ändå, innan hen är framme)
+    else if (SK.ko.includes(o1)) { SK.ko = SK.ko.filter((x) => x !== o1); ja = false; } else SK.ko.push(o1);
     vila.slut = 0;
+    return ja;
   }
   function klarade(k) {
     o.spara(k, 1);

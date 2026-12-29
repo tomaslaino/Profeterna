@@ -2677,6 +2677,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
   och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
   rör sig inte ryckigare än förut (som mest 5,7 meter i sekunden, mot 5,1). Inte provat i en riktig telefon.
+  Sedan frågade jag om ett klick till på en själv skulle leda till mattan, som det tar kupongen i handen i affären, och
+  användaren valde det (*A*). Provat på samma sätt, med ja och nej 22 gånger på två minuter var som helst i passet: ingen
+  fastnar, och varken armarna eller huvudet rör sig ryckigare. Ångrar man sig medan stången läggs tillbaka gäller det nu
+  också; förut glömdes det bort när hen började gå, även från tavlan.
 - **Grafikfelen i gymmet (2026-12-29, användarens önskemål):** "Kan du ordna så att grafikbuggarna på gymsidan försvinner".
   Stången gick genom låren i marklyftet (upp till 15 cm, hos alla tre) och genom huvudena i bänkpressen, och passaren hade
   sitt huvud inne i den liggandes. Pannbandet, glasögonen, skägget och shortsen var halva eller lösa när man såg dem från
@@ -8809,7 +8813,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   inget går att klicka gör dig till ingen igen. Ingen släpper stången för att vinka: den som håller i något nickar och ger
   tecknet när händerna är fria (`sen`), den som passar släpper med ena handen så länge stången går lätt, den som ligger på
   mattan skakar på huvudet, och den som är slut ber en vänta. Tecknet ligger ovanpå det hen gör och ändrar aldrig `o1.P`.
-  Ett klick på en figur rör aldrig skulden.
+  **Ett klick till på dig själv** och du går till mattan och gör tio, som ett tryck på din rad på tavlan (`sjalv` i
+  rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
+  hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar ger ett tecken som
+  vanligt. Ett klick på någon annan rör aldrig skulden.
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,

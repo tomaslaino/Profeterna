@@ -4,6 +4,9 @@
 // tittar på markören eller fingret (spegeln). Ett klick där inget går att klicka gör dig till ingen igen. Pekar man på
 // någon tittar hen på en.
 //
+// Ett klick till på dig själv och du går till mattan och gör tio på skulden, som ett tryck på din rad på tavlan (sjalv i
+// rum-gym.js): hen nickar (svara), och skakar på huvudet när du ångrar dig med ett klick till.
+//
 // Här är händerna oftare upptagna än vid bordet, och ingen släpper stången för att vinka:
 //   fria händer       ett tecken, med armen som är närmast en; den som går från en väntar tills hen har vänt sig
 //   håller i något    tittar upp och nickar, och ger tecknet när händerna är fria (sen); den som passar släpper med ena
@@ -14,7 +17,7 @@
 // Tecknet ligger ovanpå det hen gör: hens liv (liv i rum-gym.js) går vidare under det, och o1.P rörs aldrig. Tar hen i
 // något medan tecknet pågår går armen dit.
 //
-//   klicken(G) → { klick(o1), under(nx, ny, mer), peka(o1), spegla(o1, nx, ny), blick(o1), min(o1, namn), armar(o1), huvud(o1) }
+//   klicken(G) → { klick(o1), svara(o1, ja), under(nx, ny, mer), peka(o1), spegla(o1, nx, ny), blick(o1), min(o1, namn), armar(o1), huvud(o1) }
 
 import { TECKEN, LOS, blanda as handen, nasta } from './rum-tecken.js';
 
@@ -81,6 +84,14 @@ export function klicken(G) {
     o1.klickt = { gor, namn, i, fran: t, at: null, slut: t + 4, w0, forra: w0 > 0 ? { namn: nyss.namn, T: t - nyss.at } : null };
     starta(o1);
   }
+  // Ja (nickar) eller nej (skakar på huvudet), utan något tecken: ett som pågår tas ner. Svaren ligger på varandra, så att
+  // huvudet inte hoppar när det kommer ett till.
+  function svara(o1, ja) {
+    const t = nu(); const h = o1.klickt; o1.sen = 0;
+    o1.svar = [...svaren(o1), { gor: ja ? 'nick' : 'nej', at: t }];
+    if (h && h.at == null) o1.klickt = null; else if (h && h.gor === 'tecken') { if (h.grep == null) h.grep = t; h.slut = Math.min(h.slut, t + 0.45); }
+  }
+  const svaren = (o1) => (o1.svar || []).filter((x) => nu() - x.at < 1.5);
   function starta(o1) {
     const h = o1.klickt; if (!h || h.at != null) return;
     if (!h.forra && Math.abs(ifran(o1)) > 1.3 && nu() - h.fran < 3 && !G.calm) return;
@@ -137,7 +148,11 @@ export function klicken(G) {
   }
   // Det huvudet gör till: på sned mot handen, två nickar eller nej.
   function huvud(o1) {
-    const h = pagar(o1); if (!h || h.at == null) return null;
+    const h = pagar(o1); let q = h && h.at != null ? huvudet1(o1, h) : null;
+    if (o1.svar) for (const x of svaren(o1)) { const n = huvudet1(o1, x); q = q ? q.multiply(n) : n; }
+    return q;
+  }
+  function huvudet1(o1, h) {
     const T = nu() - h.at;
     if (h.gor === 'tecken') { const K = ALLA[h.namn].kropp(T); const w = styrka(h, nu()); return E((K.pitch || 0) * w, 0, -sp(h.i) * (K.roll || 0) * w); }
     const k = sm(0.1, 0.3, T) * (1 - sm(1.15, 1.5, T));
@@ -154,7 +169,7 @@ export function klicken(G) {
   // räcker halsen dit? (inte för den som ligger eller har ansiktet i mattan)
   const ser = (o1, p) => { const d = p.clone().sub(huvudet(o1)).normalize().applyQuaternion(qi.copy(o1.P.q).invert()); return d.z > 0.12 && Math.abs(Math.atan2(d.x, d.z)) < 1.35 && !pamattan(o1); };
   function blick(o1) {
-    if ((pagar(o1) || pekad === o1) && ser(o1, MOT_EN)) return MOT_EN;
+    if ((pagar(o1) || pekad === o1 || (o1.svar && svaren(o1).length)) && ser(o1, MOT_EN)) return MOT_EN;
     if (sg.o1 === o1 && nu() - sg.at < KVAR && vilar(o1) && ser(o1, sg.p)) return sg.p;
     return o1.blick;
   }
@@ -187,5 +202,5 @@ export function klicken(G) {
     return (traff || nast || { o1: null }).o1;
   }
 
-  return { klick, under, peka: (o1) => { pekad = o1; }, spegla, blick, min, armar, huvud, pagar };
+  return { klick, svara, under, peka: (o1) => { pekad = o1; }, spegla, blick, min, armar, huvud, pagar };
 }
