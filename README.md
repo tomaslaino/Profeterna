@@ -2694,6 +2694,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   benen 1 525 träffar före och ingen efter, huvud mot huvud 411 före och ingen efter i datorstorlek (i telefonstorlek nuddar de
   varandra med någon centimeter). Ropad till mattan i vart och ett av bänkpressens sju skeden går alla dit, och nästa set
   börjar som vanligt. Tolv procent fler trianglar i telefonstorlek, sju fler ritanrop. Inte provat i en riktig telefon.
+- **Sammetstavlan i stället för pokalhyllan (2026-12-29, användarens önskemål):** hyllan i hörnet höll på att bli full, med tio
+  vinster nu och drygt trettio i maj. Efter sex ark med skisser i rummet (vandringspokal, torn, medaljer, tavlor, skåp, hyllor)
+  valde användaren en låg sammetstavla med hyllan nederst och inget som hänger, och sa sedan "Bygg Q så länge och lägg ut på
+  sidan": namnen förgyllda på hyllans kant. Den är tillfällig medan nästa idé skissas, så allt står i en egen fil. Raden *DJ 6,
+  DT 3, DL 1* under närbilden är borta: det ska inte kännas som en tävling. Se *Pokalhyllan* under
+  [Tobaksaffären](#tobaksaffären).
 
 ## Arkitektur
 
@@ -2782,7 +2788,8 @@ server:
   (ansiktena i `public/rum/`), och matchbladet – på kupongen i handen, hos Hasse Backe och från
   tv:n – i [public/rum-matchblad.js](public/rum-matchblad.js) med
   [public/rum-matchblad.css](public/rum-matchblad.css). Svepens fjäder och styrplattan:
-  [public/rum-svep.js](public/rum-svep.js). Se [Tobaksaffären](#tobaksaffären).
+  [public/rum-svep.js](public/rum-svep.js). Pokalhyllan: [public/rum-pokaler.js](public/rum-pokaler.js).
+  Se [Tobaksaffären](#tobaksaffären).
 - **Frontend:** ren HTML/CSS/JS i `public/`, flikarna Matcher, Kupong och Olympen och
   sidorna Källor och Modell i sidfoten ([public/kallor.js](public/kallor.js),
   [public/modell.js](public/modell.js); `#utvardering` leder till *I skarpt läge* på
@@ -5151,12 +5158,17 @@ Enter och mellanslag klickar på dem. En match på text-tv:n lägger fram matchb
   (440 × 285, ungefär 85 × 55 mm) och förminskas kring stiftet till 44 × 28,5 i scenen, så att
   texten ritas skarpt nära; länken är lite större än kortet, så att det går att träffa med
   fingret.
-- **Pokalhyllan** (i hörnet på högra väggen, mellan tv:n och datorn) → närbild: en liten pokal per
-  vunnen omgång i vinnarens färg (delat = en var), ur `data/tippare.json`. Fyra ryms på hyllan; den femte får
-  en hylla till ovanför, och sedan står de tätare (12), i två led med det bakre på en pall (22) och till sist
-  mindre, så att alla syns (50 ryms; `pokalLage` i rum.js). Nära tonar tv:n, som annars skär in
-  överst i bilden, bort del för del (`tvBort` i rum.js; opacitet på lådan själv skulle platta till den i 3D), och
-  under hyllan står hur många pokaler var och en har, flest först.
+- **Pokalhyllan** (i hörnet på högra väggen, mellan tv:n och datorn) → närbild: en låg sammetstavla i guldram med
+  tavellampa över och en mahognyhylla nederst ([public/rum-pokaler.js](public/rum-pokaler.js), 2026-12-29). En slipad
+  guldstjärna på sammeten för varje vunnen omgång (delat = en var), samlade per person, ur `data/tippare.json`. Fem stjärnor
+  blir en pokal på hyllan. Den växer för var femte vinst till och med 20, siffran är vinsterna den står för, och stjärnorna är
+  resten (0–4). Namnen är förgyllda på hyllans kant, och den som saknar pokal har tomt. Provat med 0, 10, 32 och 51 vinster,
+  och med 24 för var och en av de fyra: inget krockar. Nära tonar tv:n, som annars skär in överst i bilden, bort del för del
+  (`tvBort` i rum.js; opacitet på lådan själv skulle platta till den i 3D).
+  Tavlan är en stilla SVG på väggen, utan filter och utan text: namnen och siffrorna är banor ur Fraunces (700 och 800,
+  opsz 9), eftersom Chrome lägger ut text i SVG på nytt i varje bildruta medan rummet vrids och då ritade om hela tavlan.
+  Lampans ljus är målat i väggens bild och som ett hål i dunklet, som hos de andra tavellamporna (`LJUS` och `HAL`), och på
+  natten är den släckt (`--tand`). Inget i 3D-inredningen är ändrat, så de sparade bilderna av den gäller som förut.
 - **Datorn** (på disken i hörnet under tv:n) → terminalen där man söker spelare, lag och
   möten (se [Datorn](#datorn)).
 - **Skårtavlan** (längst ut på högra väggen, över videon) → närbild: *Tipsligan*, säsongens ställning i gänget
@@ -5236,10 +5248,10 @@ brösthöjd och under den en bröstpanel i samma furu som bakväggen, ritade i v
 spaljén och romberna står tätare in mot hörnet. Samma vägg ritas i taket
 (telefonen) och i videohörnet (`vaggSvg` i rum-video.js får den från rum.js).
 
-Sakerna på högra väggen (`VAGG` och `POKAL` i rum.js; VAGG ger också ramarna i 3D sina mått): i hörnet
+Sakerna på högra väggen (`VAGG` i rum.js, som också ger ramarna i 3D sina mått, och rum-pokaler.js): i hörnet
 pokalhyllan mellan tv:n och datorn på disken (där hängde anslagstavlan till 2026-11-14), i mitten
 korktavlan och längst ut Tipsligan, med videon och lådan med kassetter på disken under. Tavlorna har
-samma mitt på höjden. Pokalerna är runda och ser likadana ut hur snett väggen än syns; en platt tavla
+samma mitt på höjden. Pokalhyllan är ritad direkt i väggens perspektiv, med pokalerna runda; en platt tavla i 3D
 skulle tryckas ihop i hörnet. Tv:ns sladd går i en kort båge till ett uttag strax under väggplattan,
 ovanför Tipsligan.
 
@@ -12915,7 +12927,7 @@ fram igen från där kameran är: förut gled den gamla glidningen vidare medan 
 står kvar när det nya värdet är dess slut), och kameran stannade halvvägs. Namnets rad överst är bara
 så bred som namnet och tar inga klick där namnet är dolt; förut tog den klicken på urets övre halva.
 
-Ingen närbild leder ut ur rummet. Under pokalhyllan står hur många pokaler var och en har.
+Ingen närbild leder ut ur rummet.
 Esc eller ett klick (också på saken) går tillbaka,
 och K, T, A, R och V går direkt till kupongen, tv:n, anslagstavlan, kortregistret och videon
 (K nära kupongen på pulten går tillbaka). Föremålen lyser inte när man

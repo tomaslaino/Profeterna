@@ -485,7 +485,7 @@ canvas.rum-neonhalo { opacity: var(--sken, 0.28); }
 .rum.sak-hem .rum-sak:hover, .rum.sak-hem .rum-sak:focus-visible { filter: none; }
 .rum.sak-nara .rum-sak, .rum.sak-hem .rum-sak { transition: none; }
 .rum.sak-nara .rum-aff.rum-sak { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); }
-/* under saken: pokalerna per person */
+/* under saken: pilarna vid korktavlan */
 .rum-sakfot {
   position: absolute;
   left: 50%;
@@ -498,8 +498,8 @@ canvas.rum-neonhalo { opacity: var(--sken, 0.28); }
   transition: opacity 0.2s;
 }
 .rum-sakfot.on { opacity: 1; pointer-events: auto; transition: opacity 0.4s 0.4s; }
-.rum-sakfot .pokaler { display: inline-flex; gap: 26px; font: 600 21px/1.4 Fraunces, Georgia, serif; color: #e9dfc8; text-shadow: 0 1px 8px #000; }
-.rum-sakfot .pokaler b { font-weight: 700; letter-spacing: 0.04em; }
+/* tavellampan över pokalhyllan (rum-pokaler.js) är släckt på natten, som de andra (ljusKlockan i rum.js) */
+.rum-pk-ljus { opacity: var(--tand, 1); }
 @media (prefers-reduced-motion: reduce) { .rum-vmork, .rum.vid-nara .rum-vmork, .rum-sakfot, .rum-sakfot.on, .rum.sak-nara .rum-world, .rum-pl.forbi, .rum-pl.glid, .rum-pl3d > .rum-inr { transition: none; } }
 
 /* ---------- tv:n: rum-tv.css ---------- */

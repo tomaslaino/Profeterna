@@ -160,13 +160,8 @@ window.Rum = (() => {
     <filter id="rum-grime" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .006" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .52  0 0 0 0 .45  0 0 0 -2 1.1"/></filter>
   </defs>`;
 
-  function shelf(yb, x0, x1) {
-    return `<polygon points="${x0},${r1(at(x0, yb))} ${x1},${r1(at(x1, yb))} ${x1},${r1(at(x1, yb) + 8 * sc(x1))} ${x0},${r1(at(x0, yb) + 8 * sc(x0))}" fill="#241d15"/>` +
-      `<polygon points="${x0},${r1(at(x0, yb))} ${x1},${r1(at(x1, yb))} ${x1},${r1(at(x1, yb) + 1.4 * sc(x1))} ${x0},${r1(at(x0, yb) + 1.4 * sc(x0))}" fill="#c9bfa5" opacity=".18"/>`;
-  }
-
-  // Mjukt ljus på uret, orakelramen och Tipsligan ([cx, cy, rx, ry, styrka] i scenens mått): på uret från en spot
-  // man inte ser, på ramen och Tipsligan från tavellamporna över dem (TAVEL i rum-inredning.js). Ljuset är målat i
+  // Mjukt ljus på uret, orakelramen, Tipsligan och pokalhyllan ([cx, cy, rx, ry, styrka] i scenens mått): på uret från
+  // en spot man inte ser, på de andra från tavellamporna över dem (TAVEL i rum-inredning.js, och rum-pokaler.js). Ljuset är målat i
   // väggens bild, som ritas en gång och följer väggen när kameran rör sig, och ramarna, paketen och disken får
   // samma ljus i 3D (SPOTAR i rum-inredning.js). Färgskiftningen (color-dodge) gör väggen ljusare i sin egen färg,
   // som ljus gör, i stället för att lägga en ljus hinna över den. Under tavellamporna (tavel) är fläcken ljusast
@@ -176,6 +171,7 @@ window.Rum = (() => {
     ur: [1050, 200, 100, 118, 0.7],
     ram: [1050, 410, 150, 128, 1, true],
     liga: [1500, 410, 108, 136, 0.9, true],
+    pokal: RumPokaler.LJUS,
   };
   function spotYta([cx, cy, rx, ry, a, tavel], klipp = '') {
     return `<ellipse ${klipp}cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#rum-${tavel ? 'tavelspot' : 'spot'})" opacity="${a.toFixed(2)}" style="mix-blend-mode:color-dodge"/>`;
@@ -425,6 +421,7 @@ window.Rum = (() => {
   <line x1="1140" y1="90" x2="1140" y2="730" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
   <polygon points="1140,90 1600,0 1600,1000 1140,730" fill="#000" opacity=".2"/>
   ${spotYta(SPOT.liga, 'clip-path="url(#rum-hogerklipp)" ')}
+  ${spotYta(SPOT.pokal, 'clip-path="url(#rum-hogerklipp)" ')}
 
   <rect x="36" y="122" width="200" height="610" fill="#3b3b3d" mask="url(#rum-hal)"/>
   <g clip-path="url(#rum-doorglass)"><rect x="50" y="136" width="172" height="560" filter="url(#rum-grime)" opacity=".5"/></g>
@@ -537,76 +534,11 @@ window.Rum = (() => {
       '</div>';
   }
 
-  // 4. Pokalhyllan: ritas på väggen (shelves()) i hörnet, z 50–215, mitt mellan tv:ns underkant och
-  //    datorn. Pokalerna är runda och ser likadana ut hur snett väggen än syns; en platt tavla
-  //    trycks ihop här. Hyllan rymmer fyra pokaler; den femte får en hylla till ovanför (yb2), och när
-  //    båda är fulla står pokalerna tätare, i två led och till sist mindre (pokalLage), så att hela
-  //    säsongen får plats. bak: hur mycket högre det bakre ledet står, på en pall. Lagret med hyllorna
-  //    (rum-hyllor) är en ruta kring dem.
-  const POKAL = { yb: 395, yb2: 351, x0: 1160, x1: 1244, bak: 8 };
-  // en pokal med foten i x på hyllan yb, k gånger sin vanliga storlek
-  function trophy(x, yb, col, i, k0 = 1) {
-    const k = sc(x) * 0.95 * k0;
-    const y = at(x, yb);
-    const id = `rum-pk${i}`;
-    return `<g transform="translate(${r1(x)} ${r1(y)}) scale(${k.toFixed(3)})">` +
-      `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${col}"/><stop offset=".3" stop-color="#fff" stop-opacity=".9"/>` +
-      `<stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="#111"/></linearGradient></defs>` +
-      '<rect x="-7" y="-7" width="14" height="7" fill="#2a1f16"/><rect x="-4.5" y="-5" width="9" height="2.4" fill="#c9a24c"/>' +
-      `<path d="M-1.6 -7 L1.6 -7 L1 -14 L-1 -14 Z" fill="url(#${id})"/><ellipse cx="0" cy="-14" rx="3.4" ry="1.2" fill="url(#${id})"/>` +
-      `<path d="M-7.5 -30 Q-7 -17 0 -15 Q7 -17 7.5 -30 Z" fill="url(#${id})"/><ellipse cx="0" cy="-30" rx="7.5" ry="1.6" fill="#000" opacity=".35"/>` +
-      `<path d="M-7 -28 q-5 0 -5 5 q0 4 6 5" fill="none" stroke="${col}" stroke-width="1.6"/><path d="M7 -28 q5 0 5 5 q0 4 -6 5" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.6"/>` +
-      '<rect x="-7" y="-31" width="14" height="1" fill="#e8e2d2" opacity=".35"/></g>';
-  }
-  // Platserna längs en hylla när pokalerna står f gånger så tätt som från början (1) → [x, …]
-  function pokalPlatser(f) {
-    const xs = [];
-    for (let x = POKAL.x0 + 10 * f; x <= POKAL.x1 - 8; x += 17 * sc(x) * f) xs.push(x);
-    return xs;
-  }
-  // Var n pokaler står: hyllorna, leden och platserna i den ordning de fylls (nedre hyllans främre led,
-  // den övres, sedan de bakre leden), och hur stora pokalerna är (k). Fyra ryms på den nedre hyllan; med
-  // två hyllor står de tätare (f) ned till 0,7, sedan i två led (det bakre mellan de främre), och först
-  // därefter blir de mindre igen: 4 → 8 → 12 i ett led, 22 i två led, 30 vid f 0,5 och 50 vid 0,3.
-  function pokalLage(n) {
-    const hyllor = n > pokalPlatser(1).length ? [POKAL.yb, POKAL.yb2] : [POKAL.yb];
-    const ryms = (f, led) => hyllor.length * (led === 2 ? 2 * pokalPlatser(f).length - 1 : pokalPlatser(f).length);
-    let f = 1;
-    let led = 1;
-    while (f > 0.7 && ryms(f, 1) < n) f -= 0.02;
-    if (ryms(f, 1) < n) {
-      led = 2;
-      while (f > 0.1 && ryms(f, 2) < n) f -= 0.02;
-    }
-    const xs = pokalPlatser(f);
-    const mitt = xs.slice(1).map((x, i) => (x + xs[i]) / 2);
-    const platser = [];
-    for (const yb of hyllor) for (const x of xs) platser.push({ x, yb });
-    if (led === 2) for (const yb of hyllor) for (const x of mitt) platser.push({ x, yb: yb - POKAL.bak, bak: true });
-    return { hyllor, led, platser, k: Math.min(1, f + 0.15) };
-  }
-  function shelves(trophies) {
-    // en pokal per vunnen omgång, i vinnarens färg, och ett dammfritt märke där nästa ska stå; det
-    // bakre ledet ritas först, så att det främre står framför
-    const n = trophies.length;
-    const { hyllor, led, platser, k } = pokalLage(n);
-    const st = trophies.map((col, i) => (platser[i] ? { ...platser[i], col, i } : null)).filter(Boolean);
-    let cups = st.filter((p) => p.bak).concat(st.filter((p) => !p.bak)).map((p) => trophy(p.x, p.yb, p.col, p.i, k)).join('');
-    const nasta = platser[n];
-    if (nasta) cups += `<ellipse cx="${r1(nasta.x)}" cy="${r1(at(nasta.x, nasta.yb) - 1)}" rx="${r1(6 * sc(nasta.x) * k)}" ry="${r1(1.6 * sc(nasta.x) * k)}" fill="#000" opacity=".25"/>`;
-    // pokalerna ligger i knappen, med ytan man klickar på, så att de lyser
-    // som de andra föremålen när man pekar på dem
-    const hit = (x0, x1, y0, y1, inner) => `<a ${KNAPP} data-nav="olympen" data-sak="pokal" class="rum-sak rum-pokal" aria-label="Pokalhyllan">${inner}` +
-      `<polygon points="${x0},${r1(at(x0, y1))} ${x1},${r1(at(x1, y1))} ${x1},${r1(at(x1, y0))} ${x0},${r1(at(x0, y0))}" fill="#fff" opacity="0"/></a>`;
-    const { x0, x1, bak } = POKAL;
-    const yta = (yb0, yb1) => `${x0},${r1(at(x0, yb0))} ${x1},${r1(at(x1, yb0))} ${x1},${r1(at(x1, yb1))} ${x0},${r1(at(x0, yb1))}`;
-    return hyllor.map((yb) => shelf(yb, x0, x1) +
-      // damm på hyllkanten
-      `<polygon points="${x0},${r1(at(x0, yb) - 0.6)} ${x1},${r1(at(x1, yb) - 0.8)} ${x1},${r1(at(x1, yb) + 0.6)} ${x0},${r1(at(x0, yb) + 0.5)}" fill="#d9d2c0" opacity=".3"/>` +
-      // pallen som det bakre ledet står på, med damm på kanten
-      (led === 2 ? `<polygon points="${yta(yb - bak, yb)}" fill="#2d231a"/><polygon points="${yta(yb - bak, yb - bak + 0.8)}" fill="#d9d2c0" opacity=".22"/>` : '')).join('') +
-      // (ytan går ner över hela hyllkanten, 8 under hyllan i shelf)
-      hit(x0, x1, Math.min(...hyllor) - (led === 2 ? bak : 0) - 36, POKAL.yb + 9, cups);
+  // 4. Pokalhyllan: sammetstavlan i hörnet, z 50–215, mitt mellan tv:ns underkant och datorn (rum-pokaler.js,
+  //    läses före den här). Den ritas på väggen: en platt tavla i 3D trycks ihop där, och pokalerna är runda.
+  //    Allt ligger i knappen, så att det lyser som de andra föremålen när man pekar på det.
+  function pokalHtml(vinnare) {
+    return `<a ${KNAPP} data-nav="olympen" data-sak="pokal" class="rum-sak rum-pokal" aria-label="Pokalhyllan">${RumPokaler.html(vinnare, { at, sc })}</a>`;
   }
 
   // ---------- lagren ----------
@@ -1731,6 +1663,9 @@ window.Rum = (() => {
     R.ljusNyckel = nyckel;
     R.solNu = { s, vpx };
     dagDuk();
+    // (pokalhyllans tavellampa är ritad i väggen, rum-pokaler.js: den slocknar med de andra)
+    const hylla = document.getElementById('rum-hyllor');
+    if (hylla) hylla.style.setProperty('--tand', String(1 - ng));
     // på pulten: i pultens egen bild, så att träet syns i ljuset och inget nytt lager behövs
     const url = s > 0.02 ? solBild(vpx, slut, guld) : '';
     const bild = (href, blend, a) => `<image href="${href}" x="-10" y="650" width="1620" height="688" preserveAspectRatio="none" opacity="${a}" style="mix-blend-mode:${blend}"/>`;
@@ -1765,8 +1700,10 @@ window.Rum = (() => {
       // (taklamporna lyser upp taket och väggen överst, och lampan över pulten lyser: förut låg dunklet
       // också över dem, så att lysröret, som hängde där fläkten hänger, såg grått ut)
       for (const [x, y, , sort] of lampL) if (sort === 'flakt') rad(q, x, y, 330, 145, '0, 0, 0', 0.7);
-      // (löpsedlarna i tavellampans ljus)
+      // (löpsedlarna i tavellampans ljus, och pokalhyllan)
       rad(q, 855, 360, 140, 210, '0, 0, 0', 0.95);
+      const [hx, hy, hrx, hry, ha] = RumPokaler.HAL;
+      rad(q, hx, hy, hrx, hry, '0, 0, 0', ha, true);
       rad(q, LAMPA_I[0], LAMPA_I[1], 170, 125, '0, 0, 0', 0.9);
       rad(q, BORD.x, BORD.kant - 4, 130, 48, '0, 0, 0', 0.85);
       // (tavellampans ljus faller på disken under Tipsligan, med pallarna)
@@ -1913,7 +1850,7 @@ window.Rum = (() => {
     // (zoomVideo) – utan att något i det flyttas i sidan: en spelare som
     // flyttas laddas om.
     el.innerHTML = `<div class="rum-stage" id="rum-stage"><div class="rum-kamera" id="rum-kamera"><div class="rum-world" id="rum-world">
-${plane(-600, `<div class="rum-ute" id="rum-ute"></div>${tak()}${bg()}${vid('vagg')}${rightWall()}${window.RumRegister ? RumRegister.html() : ''}${svg('<g id="rum-hyllor"></g>', '', [1150, 295, 110, 120])}${neon()}${frameHtml()}${kortHtml()}${bank()}`, 1.035)}
+${plane(-600, `<div class="rum-ute" id="rum-ute"></div>${tak()}${bg()}${vid('vagg')}${rightWall()}${window.RumRegister ? RumRegister.html() : ''}${svg('<g id="rum-hyllor"></g>', '', RumPokaler.RUTA)}${neon()}${frameHtml()}${kortHtml()}${bank()}`, 1.035)}
 </div><div class="rum-lyft" id="rum-lyft"><div class="rum-world">
 ${plane(-598, vid('horn'), 1.035, 'rum-pl3d rum-pl-vhs')}
 </div></div><div class="rum-world">
@@ -3049,12 +2986,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     korkRita();
     const vinnare = seen.slice().sort((a, b) => String(a.from).localeCompare(String(b.from)))
       .flatMap((r) => (r.people || []).filter((p) => p.award === 'best').map((p) => p.id));
-    const cups = vinnare.map((id) => GANG[id] || '#d8b06a');
-    // hur många var och en har, under pokalhyllan när kameran är framme
-    R.pokaler = {};
-    for (const id of vinnare) R.pokaler[id] = (R.pokaler[id] || 0) + 1;
     const hy = document.getElementById('rum-hyllor');
-    const hs = shelves(cups);
+    const hs = pokalHtml(vinnare);
     if (hy && R.hy !== hs) { hy.innerHTML = hs; R.hy = hs; }
     // oraklet som regerar, med hela efternamnet på skylten; scenen ritas om
     // bara när oraklet byts, så att strålarna inte börjar om
@@ -5867,11 +5800,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // skivan (IFK 1982, Nacional 1988, VM 94 och Chelsea 1998) och dörren (data-sak) – och kupongen på pulten när den inte går
   // att ta i handen: kameran ställer sig rakt framför och går fram tills
   // saken fyller det mesta av fönstret, och det som är ritat i 3D
-  // (rum-inredning.js) ritas om skarpare. Under pokalhyllan står hur många
-  // pokaler var och en har. Ingen av
+  // (rum-inredning.js) ritas om skarpare. Ingen av
   // dem leder ut ur rummet: Esc eller ett klick går tillbaka.
   //   el saken, mal det kameran siktar på (annars saken), h hur mycket av
-  //   höjden den får, duk duken i 3D (eller flera), fot under den, ram(rutan, topp, höjd, med)
+  //   höjden den får, duk duken i 3D (eller flera), ram(rutan, topp, höjd, med)
   //   zoomen och var sakens mitt står (det som står bredvid den, med: rutan kring det
   //   som ska med i bilden, mätt som saken), pult saken ligger på
   //   pulten (inget tonar bort), tv tv:n står framför den (och tonar bort),
@@ -5882,7 +5814,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // (skårtavlan är låg: lite mer än halva höjden, ungefär lika nära som de andra)
     skar: { el: '.rum-skar', h: 0.58, duk: 'hogra' },
     ram: { el: '.rum-ram', h: 0.94, duk: 'ram' },
-    pokal: { el: '.rum-pokal', h: 0.72, duk: 'hogra', fot: () => pokalFot(), tv: true },
+    pokal: { el: '.rum-pokal', mal: '.rum-pk-yta', h: 0.78, duk: 'hogra', tv: true },
     // (pilarna ryms under tavlan utan att den blir mindre: inget fot, sak)
     kork: { el: '.rum-kork', h: 0.86, duk: 'hogra', pilar: () => korkTavla().length > 4 },
     vm94: { el: '#rum-vm94', h: 0.94, duk: 'skiva' },
@@ -5900,12 +5832,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // bredvid radion (i telefonen), och tillbaka till radion om man kom därifrån
     radiolapp: { el: '#rum-radio', h: 0.98, duk: ['skiva', 'radiolapp'], radio: true, bak: 'radio', med: '.rum-radiolapp', ram: (r, top, h, m) => (window.RumRadio ? RumRadio.ram(r, top, h, m, true) : null) },
   };
-  // Pokalerna per person (fill), flest först, i var och ens färg.
-  function pokalFot() {
-    const n = R.pokaler || {};
-    const vem = Object.keys(GANG).filter((id) => n[id]).sort((x, y) => n[y] - n[x]);
-    return vem.length ? `<span class="pokaler">${vem.map((id) => `<span><b style="color:${GANG[id]}">${id}</b> ${n[id]}</span>`).join('')}</span>` : '';
-  }
   // Tv:n hänger snett ovanför pokalhyllan, och dess underkant skulle skära in
   // överst i närbilden: medan kameran står vid hyllan tonar tv:n bort, del för del – opacitet på lådan själv skulle platta
   // till den i 3D medan den tonar.
@@ -6056,10 +5982,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     tvBort(Boolean(S.tv), cls);
     // så stor som ryms mellan namnet och foten, med det som står under
     const pilar = Boolean(S.pilar && S.pilar());
-    const html = S.fot ? S.fot(a) : pilar
+    const html = pilar
       ? '<span class="rp-blad"><button type="button" class="rt-pil" data-kork="-1" aria-label="Äldre kuponger">←</button><button type="button" class="rt-pil" data-kork="1" aria-label="Nyare kuponger">→</button></span>' : '';
     const top = 64;
-    const h = innerHeight - top - (html && !pilar ? 112 : 64);
+    const h = innerHeight - top - 64;
     const ram = (S.ram && S.ram(r, top, h, m)) || { zoom: Math.min((innerWidth * 0.9) / r.width, (h * S.h) / r.height), x: innerWidth / 2, y: top + h / 2 };
     const { zoom } = ram;
     fot.innerHTML = html;
