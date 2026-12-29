@@ -2680,7 +2680,7 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   sidan. Putsen på väggen hade ljusa taggiga kanter, affischen till höger kapades av röret, droppen från taket var en vit
   prick, svetten på tröjan slutade i en rak kant och svettdropparna var vita piller. Se *Rörelserna* och *Kropparna* under
   [Gymmet](#gymmet). Mätt över tre till sex simulerade minuter i headless Chrome i dator- och telefonstorlek: stången mot
-  benen 1 525 träffar före och ingen efter, huvud mot huvud 411 före och en efter i datorstorlek (i telefonstorlek nuddar de
+  benen 1 525 träffar före och ingen efter, huvud mot huvud 411 före och ingen efter i datorstorlek (i telefonstorlek nuddar de
   varandra med någon centimeter). Ropad till mattan i vart och ett av bänkpressens sju skeden går alla dit, och nästa set
   börjar som vanligt. Tolv procent fler trianglar i telefonstorlek, sju fler ritanrop. Inte provat i en riktig telefon.
 
