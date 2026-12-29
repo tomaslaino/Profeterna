@@ -3800,8 +3800,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // (3: 2026-11-15 gjorde gatans oskärpa bildrutan så dyr i datorn att rummet kunde gå ner ett steg i onödan,
   // och steget sparades i tre dagar; med en ny nyckel börjar alla om. 4: likadant 2026-11-18–19 med dem som går och
-  // kör förbi framför affären, som ritades om från grunden i varje bildruta, ritaFramMjuk i rum-ute.js)
-  const KVAL_NYCKEL = 'rum-kval4';
+  // kör förbi framför affären, som ritades om från grunden i varje bildruta, ritaFramMjuk i rum-ute.js. 5: hacket
+  // medan delarna startade räknades med till 2026-12-28, R.framme)
+  const KVAL_NYCKEL = 'rum-kval5';
   // Där rummet börjar, efter vad enheten säger om sig själv: kommer rummet upp på
   // ett för högt steg byggs gänget om för varje steg ner, och det är det som hackar
   // mest. (Safari säger ingenting, där får kanna känna efter.)
@@ -3817,10 +3818,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     else if (/Mali-G[67]\d|Adreno \(TM\) 6[3-9]\d|Intel.*UHD/i.test(namn)) k = Math.max(k, 1);
     return k;
   }
-  // grafikkortets namn (tomt om det inte går att få veta)
+  // Grafikkortets namn (tomt om det inte går att få veta). Att fråga kräver ett eget grafikfönster, och
+  // sidan står stilla tills det har öppnats, innan något av rummet finns. Därför sparas namnet till nästa
+  // besök, per version av webbläsaren, och gänget säger efteråt om det fortfarande stämmer (gpuKoll).
+  const GPU_NYCKEL = 'rum-gpu';
   function gpuNamn() {
     if (R.gpuNamn != null) return R.gpuNamn;
     R.gpuNamn = '';
+    try {
+      const s = JSON.parse(localStorage.getItem(GPU_NYCKEL) || 'null');
+      if (s && s.ua === navigator.userAgent && s.namn) return (R.gpuNamn = String(s.namn));
+    } catch (err) { /* då frågas det */ }
     try {
       const g = document.createElement('canvas').getContext('webgl');
       const d = g && g.getExtension('WEBGL_debug_renderer_info');
@@ -3828,7 +3836,19 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const av = g && g.getExtension('WEBGL_lose_context');
       if (av) av.loseContext();
     } catch (err) { /* utan WebGL gör det inget */ }
+    gpuSpara(R.gpuNamn);
     return R.gpuNamn;
+  }
+  function gpuSpara(namn) {
+    try { if (namn) localStorage.setItem(GPU_NYCKEL, JSON.stringify({ ua: navigator.userAgent, namn })); } catch (err) { /* då frågas det nästa gång också */ }
+  }
+  // Namnet gänget ritas med. Är det ett annat än det sparade (en annan skärm, eller mjukvarugrafik när
+  // grafikkortet har kraschat) sparas det nya, och rummet går ner till det stegets nivå om det behövs.
+  function gpuKoll(namn) {
+    if (!namn || namn === R.gpuNamn) return;
+    R.gpuNamn = namn;
+    gpuSpara(namn);
+    if (!R.kvalLas) R.kval = Math.max(R.kval, startSteg());
   }
   // Kantutjämning i gänget och sakerna. Den kan inte stängas av sedan, och den kostar efter dukens yta,
   // så förut var den bara på på steg 0 (och steg 1 i telefonen). Men det är på de lägre stegen den
@@ -3925,7 +3945,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function kanna(ms, dt) {
     if (R.kvalLas || R.kval >= KVAL.length - 1) return;
     const K = R.kanna || (R.kanna = { fran: ms + 5000, n: 0, sum: 0, hack: 0, daliga: 0 });
-    if (document.hidden || dt > 2000 || nara() || !R.fig || (LATT && (R.turGar || TUR.length))) {
+    if (document.hidden || dt > 2000 || nara() || !R.fig || !R.framme || (LATT && (R.turGar || TUR.length))) {
       K.fran = Math.max(K.fran, ms + 1500);
       K.n = K.sum = K.hack = 0;
       return;
@@ -4136,7 +4156,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     R.loading = true;
     // askkoppen, snusdosan, fläkten och löpsedlarna (rum-saker.js, rum-affischer.js)
     const andra = [];
-    andra.push(tur(() => import('./rum-saker.js').then((m) => m.saker(R.el, { calm: calm(), short, namn: tavelnamn, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel) })).then((x) => { R.saker = x; if (x.numret) x.numret(hgNumret); R.sakDuk = R.el.querySelector('canvas.rum-saker'); sikt(R.sakDuk); kval(R.kval); frame(); }), 2)
+    andra.push(tur(() => import('./rum-saker.js').then((m) => m.saker(R.el, { calm: calm(), short, namn: tavelnamn, kant: kantutjamning(), pr: KVAL[R.kval].pr, enkel: Boolean(KVAL[R.kval].enkel) })).then((x) => { R.saker = x; if (x.numret) x.numret(hgNumret); R.sakDuk = R.el.querySelector('canvas.rum-saker'); sikt(R.sakDuk); kval(R.kval); frame(); }), 2)
       .catch((err) => console.warn('Rummet: sakerna kunde inte ritas', err)));
     // lysröret, neonen, skyltarna, skivan, uret, ramarna och paketen (rum-inredning.js)
     andra.push(tur(() => import('./rum-inredning.js').then((m) => m.inredning(R.el, { calm: calm(), still, vagg: VAGG, ljus: () => ljusKlockan() })).then((x) => { R.inr = x; ljusKlockan(); tangenter(); x.namn(R.ramNamn); x.stopp(R.stopp); if (window.RumFolk && RumFolk.nattGrad) x.natt(RumFolk.nattGrad()); if (R.sak) sak(R.sak, null); frame(); }), 1)
@@ -4146,10 +4166,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         const mod = await import('./rum-3d.js');
         // (ansiktena efter hur det går och gick för kupongen redan från början: spel, senast)
         const vader = R.vader;
-        R.fig = await mod.figurer(document.getElementById('rum-3d'), { calm: calm(), vader, detalj: KVAL[R.kval].detalj, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel), spel: R.spel, senast: window.RumFolk ? RumFolk.senast() : null, rita: () => frame(), nu: now });
+        R.fig = await mod.figurer(document.getElementById('rum-3d'), { calm: calm(), vader, detalj: KVAL[R.kval].detalj, pr: KVAL[R.kval].pr, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel), spel: R.spel, senast: window.RumFolk ? RumFolk.senast() : null, rita: () => frame(), nu: now });
         // (kom det nya vädret medan gänget byggdes: paintUte såg inget gäng att klä om)
         if (R.vader !== vader && R.fig.ute) R.fig.ute(R.vader);
         lappa();
+        gpuKoll(R.fig.gpu());
         kval(R.kval);
         if (R.vem) R.fig.inne(R.vem, now());
         if (R.lage) R.fig.lage(gangLage(), now());
@@ -5124,11 +5145,27 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const p = f.port();
     f.el.style.setProperty('--port-x', `${Math.round(p.x)}px`);
     f.el.style.setProperty('--port-y', `${Math.round(p.y)}px`);
-    // (modulerna hämtas medan man går mot porten)
-    const mod = import('./rum-gym.js');
-    mod.catch(() => {});
+    // Modulerna hämtas och gymmet byggs medan man går mot porten. Duken visar fasaden så länge: gymmet rör den först när
+    // det startar.
+    const bygg = async () => {
+      const m = await import('./rum-gym.js');
+      if (R.gym !== G) return null;
+      const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
+      return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
+        ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
+        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+    };
+    let bygge = null;
     const inne = async () => {
-      if (R.gym !== G) return;
+      if (R.gym !== G) {
+        // (man hann gå ut medan det byggdes)
+        const g = await bygge.catch(() => null);
+        if (g) {
+          g.ut();
+          g.kasta();
+        }
+        return;
+      }
       glas(f, false);
       f.vila(true);
       el.style.background = '';
@@ -5136,18 +5173,13 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       G.hem = { c, foralder: c.parentNode, fore: c.nextSibling, stil: c.style.cssText };
       c.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;transform:none;filter:none;opacity:1;visibility:visible;z-index:0';
       el.prepend(c);
-      const v = R.fig.verkstad();
-      v.lana(true);
-      const m = await mod;
-      if (R.gym !== G) return;
-      const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
-      const g = await m.gym({ v, el, duk: c, calm: calm(), frys: still() ? R.frozen : null, takt: () => (KVAL[R.kval] || KVAL[0]).takt,
-        ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
-        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+      R.fig.verkstad().lana(true);
+      const g = await bygge;
       if (R.gym !== G) {
-        // (man hann gå ut medan det byggdes)
-        g.ut();
-        g.kasta();
+        if (g) {
+          g.ut();
+          g.kasta();
+        }
         return;
       }
       G.g = g;
@@ -5161,11 +5193,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     });
     if (!glid) {
       G.morker.classList.add('pa');
+      bygge = bygg();
       prova();
     } else {
       f.el.classList.add('till-porten');
       void G.morker.offsetWidth;
       G.morker.classList.add('pa');
+      // (när förstoringen har kommit i gång: den går på grafikkortet och stannar inte av bygget)
+      bygge = new Promise((k) => setTimeout(k, 50)).then(bygg);
+      bygge.catch(() => {});
       setTimeout(prova, 430);
     }
     return true;
@@ -6562,7 +6598,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const b = e.target.closest('button');
       if (!b || b.disabled || k.closing) return;
       // det man gör med kupongen syns på kupongen: matchbladet tas bort först
-      if (b.dataset.tillbaka == null) lagenUt(true);
+      // (utom Nästa medan man läser: då byter bladet match, sidNasta)
+      if (b.dataset.tillbaka == null && b.dataset.nasta == null) lagenUt(true);
       // (medan man läser lägger Lägg tillbaka undan tidningen eller datorn, och nästa gång kupongen)
       if (b.dataset.tillbaka != null) lasa(k, 0) || closeCoupon();
       else if (b.dataset.nasta != null) sidNasta(k);
@@ -6633,8 +6670,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (!k || k.closing || !window.RumMatchblad) return;
     if (k.lapp) return;
     k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm, tips: bladTips(k),
-      // (din egen kupong: tidningen och datorn slår upp matchen man har svept till)
-      bytt: (ny) => { if (R.kup === k && !k.closing && k.tippa && duNu()) sidVald(k, ny); } });
+      // (tidningen och datorn slår upp matchen man har svept till)
+      bytt: (ny) => { if (R.kup === k && !k.closing) sidBlad(k, ny); } });
+    sidBlad(k, id);
+  }
+  // Tidningen och datorn bredvid matchbladet visar bladets match (sidorna, längre ner).
+  function sidBlad(k, id) {
+    if (k.tippa) sidVald(k, id);
+    else if (k.en) sidMatch(k, id);
   }
   // Tecknen i matchbladet (tips i RumMatchblad.oppna): rutorna 1, X och 2 under flikarna är kupongens egna.
   // k: kupongen i handen, och då läses och kryssas rutorna i matchens rad, så att allt som följer med ett kryss
@@ -6705,6 +6748,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     k.lapp = null;
     const id = b.id;
     b.ut(now);
+    // (gängets kupong: tidningen och datorn går tillbaka till matchen ni pratar om)
+    if (k.en && !k.closing) {
+      const g = Samtal.pult.gang();
+      if (g) sidMatch(k, g.vald);
+    }
     const t = k.el.querySelector(`.row[data-id="${CSS.escape(id)}"] button[data-lagen]`);
     if (t && !now) t.focus({ preventScroll: true });
     else if (!now) k.el.focus({ preventScroll: true });
@@ -7421,7 +7469,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }
     s.nr = nr;
     bladLage(k);
-    sidMatch(k, id);
+    // (ligger matchbladet ovanpå är det dess match man läser om)
+    sidMatch(k, k.lapp ? k.lapp.id : id);
   }
 
   // ---------- sidorna: läsa om matchen ni pratar om ----------
@@ -7439,6 +7488,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // dem: på en tipskupong längst ner på tidningens sida och som tre knappar i datorn. Kryssen är kupongens egna (tick),
   // så det spelar ingen roll var man sätter dem. Matchen är den man senast rörde vid på kupongen, och från början den
   // första utan tecken (sidVald); den är överstruken med gult som på gängets kupong. Nästa går till raden under.
+  //
+  // Med matchbladet ovanpå kupongen (k.lapp, 2026-12-29: "går att swipea åt sidorna här också") är det likadant: svepet
+  // i sidled drar fram tidningen och datorn om bladets match, och bladet ligger kvar på kupongen så att man kommer
+  // tillbaka till det. Svepet upp och ner är bladets eget (rum-matchblad.js), och bara ett av dem gäller åt gången (fri).
   //   kant: så mycket som syns av dem längst ut, luft: mellan dem och kupongen, vid: -1 tidningen, 0 kupongen, 1 datorn
   const SIDA = { bred: { kant: 56, luft: 14 }, smal: { kant: 20, luft: 10 }, hel: { kant: 14, luft: 6 } };
   // (alla rader i telefonen: kanterna är smalare, så att kupongen blir så bred som möjligt)
@@ -7499,10 +7552,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // ---- din egen kupong: rutorna i tidningen och i datorn ----
   const sidRad = (k) => k.sidor && k.sidor.id && k.el.querySelector(`.row[data-id="${CSS.escape(k.sidor.id)}"]`);
-  // Matchen tidningen och datorn visar. En match som har startat går inte att tippa och tas inte fram.
+  // Matchen tidningen och datorn visar. En match som har startat går inte att tippa och tas inte fram, utom när
+  // matchbladet visar den: då är rutorna borta.
   function sidVald(k, id) {
     const rad = k.sidor && k.el.querySelector(`.row[data-id="${CSS.escape(String(id))}"]`);
-    if (!rad || !rad.querySelector('button.box')) return;
+    const kan = Boolean(rad && rad.querySelector('button.box'));
+    if (!rad || !(kan || k.lapp)) return;
+    for (const t of k.sidor.tips) t.hidden = !kan;
+    k.sidor.tid.classList.toggle('tippar', kan);
+    k.sidor.dat.querySelector('.rum-regn').classList.toggle('tippar', kan);
     for (const r of k.el.querySelectorAll('.row')) r.classList.toggle('nu', r === rad);
     sidMatch(k, rad.dataset.id);
     const m = k.matcher.find((x) => String(x.id) === rad.dataset.id);
@@ -7518,7 +7576,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // Rutorna visar det som står på kupongen; ny: tecknet som nyss kryssades i, vars streck dras.
   function sidTips(k, ny = null) {
     const rad = sidRad(k);
-    if (!rad) return;
+    if (!rad || !rad.querySelector('button.box')) return;
+    // (matchbladet under det man läser har samma rutor)
+    if (k.lapp && k.sidor.vid) k.lapp.tecken();
     for (const t of k.sidor.tips) {
       for (const b of t.children) {
         const x = b.dataset.tips;
@@ -7536,6 +7596,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   function sidTippa(k, x) {
     if (!duNu()) {
+      lagenUt(true);
       lasa(k, 0);
       vemForst(k);
       return;
@@ -7546,13 +7607,20 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // Raden under som går att tippa; efter den sista är det kupongens tur, där den lämnas in.
   function sidEfter(k) {
-    const rader = [...k.el.querySelectorAll('.row')].filter((r) => r.querySelector('button.box'));
-    return rader[rader.indexOf(sidRad(k)) + 1] || null;
+    const rader = [...k.el.querySelectorAll('.row')];
+    return rader.slice(rader.indexOf(sidRad(k)) + 1).find((r) => r.querySelector('button.box')) || null;
   }
   function sidNasta(k) {
     const r = sidEfter(k);
-    if (r) sidVald(k, r.dataset.id);
-    else lasa(k, 0);
+    if (r) {
+      sidVald(k, r.dataset.id);
+      // (matchbladet följer med, så att man kommer tillbaka till samma match)
+      if (k.lapp) k.lapp.till(r.dataset.id);
+      return;
+    }
+    // (Till kupongen: matchbladet läggs bort)
+    lagenUt(true);
+    lasa(k, 0);
   }
   // Matchen byts: tidningen och datorn slår upp den. Den man läser tonar över.
   function sidMatch(k, id) {
@@ -7655,7 +7723,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const s = k && k.sidor;
     if (!s || !s.inne || k.closing || vid === s.vid || Math.abs(vid) > 1) return false;
     if ((vid && !sidPa(k)) || (vid < 0 && s.tid.hidden) || (vid > 0 && s.dat.hidden)) return false;
-    lagenUt(true);
+    // (matchbladet ovanpå kupongen ligger kvar och följer med åt sidan)
+    if (k.lapp && !k.lapp.fri()) return false;
     s.vid = vid;
     if (vid) lager('sida', () => lasa(k, 0));
     else lagerUt('sida');
@@ -7667,7 +7736,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       placeRow(held());
       if (!calm()) k.rad.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, easing: 'ease-out', fill: 'backwards' });
     }
-    if (!vid) k.el.focus({ preventScroll: true });
+    if (!vid) (k.lapp ? k.lapp.el : k.el).focus({ preventScroll: true });
     return true;
   }
   // Kupongen läggs tillbaka: kanterna glider ut, och datorn får tillbaka sin terminal.
@@ -7694,7 +7763,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   const sidFri = () => {
     const k = R.kup;
-    return k && k.sidor && k.sidor.inne && sidPa(k) && !k.closing && !k.lapp ? k : null;
+    return k && k.sidor && k.sidor.inne && sidPa(k) && !k.closing ? k : null;
   };
   // Två fingrar åt sidan på styrplattan: ett steg per svep.
   function sidHjul() {
@@ -7742,7 +7811,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const dy = e.clientY - D.y;
       if (!D.drar) {
         if (Math.hypot(dx, dy) < 9) return;
-        if (!k || Math.abs(dx) < Math.abs(dy) * 1.2) { D.id = null; return; }
+        // (matchbladet är redan på väg upp eller ner)
+        if (!k || Math.abs(dx) < Math.abs(dy) * 1.2 || (k.lapp && !k.lapp.fri())) { D.id = null; return; }
         D.drar = true;
         R.el.classList.add('sid-drag');
       }
@@ -8647,10 +8717,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         // tog bort (lagenUt, nästa blad) sitter inte längre i kupongen
         if (e.composedPath().some((n) => n instanceof Element && n.matches('#rum-handen, #rum-hand, #rum-skyltar, .rum-sida, .rum-hdr'))) return;
         e.preventDefault();
-        // med matchbladet ovanpå tar klicket bort bladet först
+        // medan man läser går klicket till kupongen först, och med matchbladet ovanpå tar det sedan bort bladet
+        if (lasa(R.kup, 0)) return;
         if (R.kup.lapp) lagenUt();
-        // (medan man läser: till kupongen först)
-        else if (!lasa(R.kup, 0)) closeCoupon();
+        else closeCoupon();
         return;
       }
       // kortregistret sköter sina kort själv (rum-register.js)
@@ -8774,8 +8844,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         }
         if (/^[ktarvhn]$/.test(k)) sak(null, null);
       }
-      if (R.kup && R.kup.lapp) {
-        // matchbladet: Esc tar bort det, och pilarna byter sida
+      if (R.kup && R.kup.lapp && !(R.kup.sidor && R.kup.sidor.vid)) {
+        // matchbladet: Esc tar bort det, och pilarna byter sida (medan man läser bredvid det gäller nästa)
         if (k === 'escape') lagenUt();
         else if (k === 'k') closeCoupon();
         else if (pil) {
@@ -8955,6 +9025,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const vantaVader = still() ? 9000 : window.Vader && Vader.alder && Vader.alder() < 3 * 36e5 ? 250 : 1500;
     const ready = Promise.all([data, Promise.race([ute(), new Promise((r) => setTimeout(r, vantaVader))]).then(three), R.bakat]);
     tand(ready);
+    // Farten bedöms (kanna) först när också datorn på disken har startat, eller efter tjugo sekunder. I datorn
+    // räknades förut hacket medan delarna startade, och en dator som hade mycket annat att göra gick ner till
+    // det enklaste i onödan, för tre dagar.
+    Promise.race([ready.catch(() => {}).then(turTom), new Promise((r) => setTimeout(r, 20000))]).then(() => { R.framme = true; });
     if (still()) {
       // en fast bild: allt på samma tid, och klar när datan och gänget är
       // ritade (och i telefonen resten av 3D-delarna, tur)

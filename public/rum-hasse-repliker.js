@@ -29,6 +29,9 @@
   // och {av} blir ett bara i "rätt av ett". {antal} är från två och uppåt.
   tal: ['noll', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv', 'tretton'],
 
+  // Siffrorna när han räknar ned till skrällarna (skrallar.falsk).
+  siffror: ['nolla', 'etta', 'tvåa', 'trea', 'fyra'],
+
   // När man kommer till honom.
   oppning: [
     'Vilken match ska jag hjälpa dig med?',
@@ -1268,7 +1271,168 @@
   // Raden Hasses skrällar i matchlistan (skrallen i rum-hasse.js). ejKlara och inga: när det inte finns några att
   // visa, för att de inte är valda än eller för att han inte såg någon. Ovanför listan finns plats för två rader,
   // högst 56 tecken. Skälen skrivs för varje omgång (config/skrallar.js).
+  // I mörkret innan siffrorna kommer (högst 64 tecken): forst inför den första, igen när man har bett honom räkna ned
+  // en gång till, infor inför trean (när den är först), tvåan och ettan, enda när det bara finns en skräll. saker: det
+  // han säger medan han gör något inför en av de två sista (klippen i rum-hasse-3d.js: slipsen, snabb är en klunk kaffe,
+  // affaren en blick mot de andra, baren mot den som sitter där), så raden ska passa till både tvåan och ettan. falsk:
+  // ibland börjar han på en siffra för mycket, och då säger han det här när den har ramlat ned ({talet} fyra, {Talet}
+  // Fyra och {forsta} trea). Det roliga är att han aldrig tvivlar.
+  // tavla: över alla skrällarna när han har räknat ned (fore), medan matcherna pågår (pagar) och när alla är spelade
+  // (alla, nagra och inga gick in). De kan vara två eller tre. Högst 56 tecken, två rader.
   skrallar: {
+    forst: [
+      'Jag tar den bästa sist. Då lyssnar folk.',
+      'Folket har sagt sitt. Nu är det min tur.',
+      'Lägg ifrån dig pennan och lyssna.',
+      'Det här säger jag bara en gång.',
+      'Någon får gärna dämpa ljuset. Nu är det allvar.',
+      'Jag har läst på. Det märks strax.',
+      'Den bästa sparar jag till sist. Det kallas planering.',
+      'Sätt dig ordentligt. Folk brukar behöva det.',
+      'Det här är inget för den som gillar favoriter.',
+      'Jag räknar baklänges, så att du hinner med.',
+      'Spelbolagen får gärna lyssna. Det är ändå för sent.',
+      'Säg åt dem i affären att vara tysta en stund.',
+    ],
+    igen: [
+      'En gång till, för dem som satt längst bak.',
+      'Jag upprepar mig gärna när jag har rätt.',
+      'Du ville höra det igen. Det förstår jag.',
+      'Repetition är kunskapens moder. Vi tar det igen.',
+      'Den här gången får du anteckna.',
+      'Jag har inte ändrat mig sedan sist. Det gör jag aldrig.',
+      'De är lika bra andra gången. Håll i dig.',
+    ],
+    infor: {
+      3: [
+        'Vi börjar med trean, så att du hinner vänja dig.',
+        'Trean är den minsta av skrällarna. Den är stor nog.',
+        'Nummer tre hade varit etta en sämre vecka.',
+        'Trean tar jag som uppvärmning.',
+        'Tres, dos, uno … Ursäkta, vi tar det på svenska.',
+        'Brons är också en medalj. Här kommer nummer tre.',
+        'Trean hittade jag redan före frukost.',
+      ],
+      2: [
+        'Nummer två blir värre, i alla fall för favoriten.',
+        'Tvåan höll mig vaken en hel natt.',
+        'Nummer två är det inte många som vågar säga högt.',
+        'Tvåan är så bra att den nästan blev etta.',
+        'En är avklarad. Nu börjar det likna något.',
+        'Det blir nummer to, som man säger i Aalborg.',
+        'Folk skrattade åt tvåan. Jag lät dem hållas.',
+        'Vid nummer två brukar någon resa sig och gå.',
+        'Tvåan är jävligt bra, och jag väljer mina ord.',
+        'Nummer två är ren intensidá … Ursäkta. Back to basis.',
+      ],
+      1: [
+        'Nummer ett har jag inte berättat för någon.',
+        'Nu kommer den bästa. Ställ ifrån dig kaffet.',
+        'Ettan är så säker att den knappt är en skräll.',
+        'Nummer ett stannar mellan oss två.',
+        'Ettan har jag burit på hela veckan.',
+        'Om trettio år säger du att du satt här när jag sa det.',
+        'Nu gäller det. Andas lugnt, för det gör jag.',
+        'Hade jag haft en trumpet hade jag använt den nu.',
+        'Trumvirveln får du tänka dig själv.',
+        'Nu kan du ringa hem och säga att du blir sen.',
+      ],
+    },
+    enda: [
+      'Det blir bara en den här gången, och den räcker.',
+      'Jag har bara en skräll i dag, men den är bra.',
+      'En skräll räcker, om det är rätt skräll.',
+    ],
+    saker: {
+      slipsen: [
+        'Jag ska bara rätta till slipsen. Det här är stort.',
+        'En sådan här nyhet kräver rak slips.',
+        'Inför nästa skräll ska slipsen sitta.',
+      ],
+      snabb: [
+        'Först tar jag en klunk kaffe. Favoriten kan vänta.',
+        'Kaffet kallnar, men det gör inte skrällen.',
+        'Jag tar en klunk först. Så mycket tid har vi.',
+      ],
+      nacken: [
+        'Jag måste mjuka upp nacken inför den här.',
+        'Så här stora skrällar känns i nacken.',
+      ],
+      hakan: [
+        'Jag funderade länge på nästa. Sedan hade jag rätt.',
+        'Ska jag verkligen säga den här högt? Ja, det ska jag.',
+      ],
+      affaren: [
+        'De där borta tror att det är en lätt kupong.',
+        'Säg inget till dem i affären. De har tippat favoriten.',
+      ],
+      baren: [
+        'Han i hörnet har redan hört nästa. Han är fortfarande blek.',
+        'Han i hörnet nickar. Han vet vad som kommer.',
+      ],
+      sopar: [
+        'Jag gör lite plats på disken. Nästa är stor.',
+        'Först städar jag undan. Den här ska ha en ren disk.',
+      ],
+      gaspa: [
+        'Jag satt uppe sent med den här. Det var den värd.',
+      ],
+      notan: [
+        'Går nästa in kan jag betala notan.',
+        'Notan får vänta tills nästa skräll har gått in.',
+      ],
+      skrocka: [
+        'Jag skrattar redan åt nästa. Det gör inte favoriten.',
+        'Den här hade jag roligt åt hela vägen hit.',
+      ],
+      brynet: [
+        'Du tror mig inte än. Det brukar gå över.',
+        'Nu ser du tveksam ut. Vänta en stund till.',
+      ],
+    },
+    falsk: [
+      'Det finns ingen {talet}. Jag ville se om du hängde med.',
+      'Jag hade en {talet} också, men den vågar inte ens jag säga.',
+      'Där räknade jag fel. Det var sista gången.',
+      '{Talet}n gav jag bort till en kompis. Vi börjar med {forsta}n.',
+      'Någon {talet} har jag inte. Det var bara uppvärmning.',
+    ],
+    tavla: {
+      fore: [
+        'Där har du dem. Orsak och verkan.',
+        'Så ser det ut när någon har läst på.',
+        'Nu vet du det. Folket vet det inte än.',
+        'Mer än så behöver ingen veta.',
+        'Oddsen är spelbolagens. Skälen är mina.',
+        'Tippa dem om du vågar. Jag bjuder på det.',
+        'Det var det hela. Nu dricker jag mitt kaffe.',
+        'Fråga mig inte om jag är säker.',
+      ],
+      pagar: [
+        'Vi är inte klara än, och jag är lugn.',
+        'Det är för tidigt att döma någon, också mig.',
+        'Jag dricker kaffe så länge. Det här tar sin tid.',
+        'Det är ingen panik. Allt går att förklara efteråt.',
+      ],
+      alla: [
+        'Allihop gick in. Det kallas organisation.',
+        'Jag hade rätt om allt. Det händer oftare än folk tror.',
+        'Så går det när man läser på.',
+        'Jag är inte förvånad, men jag är nöjd.',
+      ],
+      nagra: [
+        'Alla gick inte in, men jag står för skälen.',
+        'Jag pratar helst om det som gick in.',
+        'Hade alla gått in hade ingen trott mig.',
+        'En skräll räcker för att jag ska ha haft rätt.',
+      ],
+      inga: [
+        'Det här talar vi inte mer om.',
+        'Skälen var bra. Det var matcherna som var dåliga.',
+        'Jag tar gärna en kaffe till i stället.',
+        'Fotbollen var inte mogen för det här.',
+      ],
+    },
     ejKlara: [
       'Jag har inte läst klart än. Fråga mig igen lite senare.',
       'Skrällar tar tid att hitta. Kom tillbaka om en stund.',

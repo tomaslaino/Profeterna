@@ -1482,6 +1482,7 @@ canvas.rum-svag { opacity: 0.05; }
 .rum-hand .las, .rum-hand.laser :is(.hoger:not(.las), .fin) { display: none; }
 .rum-hand.laser .las { display: flex; }
 .rs-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); touch-action: pan-y; }
+.rs-tips[hidden] { display: none; }
 .rs-tips button { min-width: 0; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; -webkit-user-select: none; user-select: none; }
 .rs-tips b { display: block; overflow: hidden; font-weight: inherit; text-overflow: ellipsis; white-space: nowrap; }
 .rs-tips i { font-style: normal; }

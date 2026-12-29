@@ -466,6 +466,10 @@ för att affären använder den. Se *Bara tobaksaffären* under [Beslut](#beslut
   1 X 2 kommer först med analysen. Knappen bredvid går tillbaka till alla matcher och lottas ödmjukt ur `angra`
   (*Jag ångrar mig*, *Tack, inte nu*, *Jag är inte redo*, *Jag vågar inte* …), men aldrig *Tillbaka*, som redan står
   i hörnet och går ut ur samtalet; *Jag har koll* och *Jag vet redan* är borta (se *Samtalet* under [Hasse Backe](#hasse-backe))
+- [x] **Mindre väntan i starten (2026-12-28, användarens felanmälan: "Det har blivit segt när man startar upp sidan
+  nu"):** en dator med mycket annat att göra gick ner till det enklaste kvalitetssteget redan medan rummet startade, frös medan
+  grafiken byttes och mindes steget i tre dagar. Nu bedöms farten först när allt står där, bytet sker utan stopp, alla
+  börjar om i full kvalitet, och ljuset tänds en till två tiondelar tidigare på datorn (se *Mindre väntan på grafikkortet i starten*)
 - [x] **Snabbare och jämnare start i tobaksaffären (2026-11-14, användarens önskemål: "Går det att ordna så att
   animationen på hemsidan startar snabbare/smidigare med mindre hack och buggar?"):** lysröret tänds när gänget,
   inredningen och sakerna står där. Förut tändes det i telefonen innan lysröret självt, skyltarna, neonen och
@@ -2042,8 +2046,8 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   [Omgångens tippare](#omgångens-tippare).
 - **Hasses tre skrällar (2026-12-27, önskemål från gänget):** "Hasse ska identifiera de tre bästa skrällchanserna på
   kupongen, och tydligt motivera varför." Han väljer dem när omgångens matcher är analyserade, i ordning och med ett
-  skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och han tar en skräll i taget
-  (användarens val bland tre bilder). Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
+  skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och sedan 2026-12-29 räknar han ned
+  till den bästa i mörkret, olika varje gång (användarens val bland fyra skisser). Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
 - **Hasse Backe med Tomas röst, och tyst tills man slår på ljudet (2026-11-04, användarens
   beslut):** Hasse Backe talar med Tomas egen röst, klonad med Chatterbox Multilingual på
   iMacen, i stället för Azures Mattias. Ett launchd-jobb läser upp allt han säger, ett
@@ -2646,6 +2650,18 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   varje, och hen är slut länge efteråt, se *Det ska kännas att förlora* under [Gymmet](#gymmet). Provat i headless Chrome i
   dator- och telefonstorlek: tjugo simulerade minuter var med avbrott och kö utan fel, och ett helt pass i verklig tid i 60
   bilder i sekunden utan en tappad. Inte provat i en riktig telefon.
+- **Naturligare rörelser i gymmet (2026-12-28, användarens önskemål):** "Gör rörelserna betydligt mer naturliga", med en
+  filmremsa där gänget gled fram med stela kroppar. Gången, vändningarna, vilan och övergångarna är omgjorda från grunden,
+  se *Rörelserna* under [Gymmet](#gymmet). Mätt över åtta simulerade minuter i headless Chrome i dator- och
+  telefonstorlek: från 51 tvära ryck (innan armhävningarna blev tunga) till ett tiotal, de på mattan oräknade, eftersom det
+  ska rycka där, och aldrig närmare varandra än 117 cm. Inte provat i en riktig telefon.
+- **Finare och snabbare gym (2026-12-28, användarens önskemål):** "Förbättra grafiken och gör den snabbare." Rummet är
+  ljussatt i förväg och ligger som en bild, se *Rummet är en bild* och *Farten* under [Gymmet](#gymmet). Mätt i headless
+  Chrome på MacBook Air, före och efter om vartannat: i telefonstorlek med fyra gånger
+  långsammare processor från 20 till 60 bilder i sekunden, med 780 bildpunkter på bredden i stället för 468, och i
+  datorstorlek från 30 till 60. Varje bild tar en tredjedel kortare tid (2,8 till 1,9 ms i datorstorlek), ritanropen är 236 i
+  stället för 492 och trianglarna 320 000 i stället för 686 000. Från klicket på porten till att ljuset är tänt tar det
+  0,45 sekunder i stället för 0,62, och det mesta är själva gången dit. In och ut tre gånger lämnar inget kvar i grafikminnet. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -3149,7 +3165,7 @@ under [Hasse Backe](#hasse-backe)), och tidningen bakom löpsedeln på sidan *S�
 
 **Helgarderats sista sida** (2026-11-11, användarens önskan: *"någon kort krönika av Hasse Backe och bara allmän
 intressant/alternativ spännande information som du finner inför omgången och som du inte har skrivit om i bladet …
-nåt kort kåseri av någon person"*): Hasse Backes krönika (150–220 ord), *Vid sidan av* (fem korta notiser om det udda
+nåt kort kåseri av någon person"*): Hasse Backes krönika (170–220 ord, se nedan), *Vid sidan av* (tre korta notiser om det udda
 med omgångens lag: historien, arenan, staden, supportrarna, aldrig form, skador eller tränarens ord) och ett kåseri av
 en påhittad person, en ny varje vecka (90–150 ord, användarens val samma kväll; Claude ser de tolv senaste kåsörerna i
 `kasorer` och får inte ta någon av dem). Kåseriet har också en ny form och röst varje vecka (2026-11-16: *"de är lite
@@ -3160,21 +3176,44 @@ omgångens id bland dem som inte har använts de tio senaste veckorna (`kaseriFo
 `kasorer`. En sida som skrevs för hand (`"hand": true`) skrivs inte om för en ny prompt. Ett anrop per omgång, när omgångens matchblad har
 kommit i `data/poddsidor.json`, så att Claude får matchbladens rubriker och sammanfattningar och inte upprepar dem
 ([src/analyser/sista-sidan.mjs](src/analyser/sista-sidan.mjs), prompten och gränserna i
-[config/sista-sidan.js](config/sista-sidan.js)); en ny `promptVersion` skriver om den. Claude får högst 8 sökningar och 4
+[config/sista-sidan.js](config/sista-sidan.js)); en ny `promptVersion` skriver om den, och krönikan har en egen (nedan). Claude får högst 8 sökningar och 4
 sidor. En notis följer bara med om dess källa kom upp i en sökning eller på en läst sida och varje tal i den står där;
-krönikan och kåseriet är fiktion, men årtal och resultat i dem kontrolleras på samma sätt, och ingen del får ha
+kåseriet är fiktion, men årtal och resultat i det kontrolleras på samma sätt, och ingen del får ha
 tipsspråk (spik, odds, favorit). Det som inte går igenom skrivs om en gång utan verktyg; utan krönikan, kåseriet och
-minst tre notiser blir det ingen sida, och tidningen slutar med matchbladen. Provet 2026-11-11 tog 108 sekunder, 6
+minst två notiser blir det ingen sida, och tidningen slutar med matchbladen. Provet 2026-11-11 tog 108 sekunder, 6
 sökningar och 4 sidor. `node scripts/analyser/skriv.mjs --sista-sidan --ut /tmp/prov` skriver den för omgången som
 pågår, oavsett tid. `data/sista-sidan.json`, som bygget kopierar till sajten:
 
 ```json
 { "omgang": "2026-11-14", "matcher": ["401880745"], "skriven": "…", "model": "…", "version": "…",
-  "kronika": { "av": "Hasse Backe", "rubrik": "…", "stycken": ["…"] },
+  "kronika": { "av": "Hasse Backe", "rubrik": "…", "stycken": ["…"], "vinkel": "rafst", "version": "…" },
   "sidan": [ { "lag": "Exeter City", "text": "…", "kalla": { "source": "…", "title": "…", "url": "…", "publishedAt": null } } ],
   "kaseri": { "av": "…", "om": "pensionerad lokförare, Hallsberg", "rubrik": "…", "stycken": ["…"], "form": "dagbok" },
-  "kasorer": [ { "av": "…", "om": "…", "form": "dagbok" } ] }
+  "kasorer": [ { "av": "…", "om": "…", "form": "dagbok" } ],
+  "kronikor": [ { "rubrik": "…", "vinkel": "rafst", "forsta": "…", "sista": "…" } ] }
 ```
+
+**Hasse Backes krönika** (2026-12-29, användarens önskemål: *"bättre, mer intressant och kanske vassare … Just nu är den
+ganska platt och ointressant. Tänk också på att skriva på hassebackemanér och på bra svenska"*). De elva första var samma
+text om och om igen: allt avgörs av planering, två matcher som bevis, en rad om hustrun och ett råd till den som tippar.
+Uppdraget bad om en tanke men inte om en åsikt, och Claude såg bara matchbladens rubriker och sammanfattningar, där det
+udda redan är bortsorterat. Nu har krönikan ett eget anrop ([src/analyser/kronika.mjs](src/analyser/kronika.mjs), uppdraget i
+[config/kronika.js](config/kronika.js)):
+
+- **En åsikt som någon kan bli sur på**, om en enda märklig sak i omgången, driven längre än läsaren väntar sig, med en
+  sista mening att läsa högt. Det som gjorde de gamla platta står uppräknat som förbjudet.
+- **Hela underlaget**: allt som sägs om lagen i matchbladen, citaten och notiserna i `data/tidning.json`.
+- **En ny vinkel varje vecka** (`vinklar`): räfsten, försvarstalet som gör saken värre, det öppna brevet, bruksanvisningen,
+  farsen, det orimliga förslaget, mötet han föreställer sig och prisutdelningen. Den väljs efter omgångens id bland dem som
+  inte har använts på fem veckor. Han får se de åtta senaste krönikorna (`kronikor`) och sina tre skrällar, så att han
+  inte upprepar sig.
+- **Kontrollen i koden**: längden, tipsspråk, och att tal, namn och längre citat står i underlaget. Han nämner aldrig källor,
+  supportrar eller poddare vid namn, och hittar inte på något bestämt ur den riktige Hasse Backes liv.
+- **En redaktör utan personan** läser varje version som klarar kontrollen (`granskning`): svenskan, syftningarna, fakta mot
+  underlaget, platta meningar och slutet. Hasse skriver om högst två gånger, och redaktören fäller aldrig en text.
+
+Krönikan har en egen `promptVersion`: ändras den skrivs bara krönikan om, inte *Vid sidan av* och kåseriet. `node
+scripts/analyser/skriv.mjs --kronika --ut /tmp/prov` skriver en ny till omgången som pågår. Det tar ungefär två minuter.
 
 **Veckans löpsedel** (2026-11-14, användarens önskemål: *"Kan du ha lite mer intressanta tidningsrubriker inför
 omgångarna - den där statistikinformationen nedanför är lite trist. Leta bland all information som inhämtas till
@@ -7135,6 +7174,32 @@ alltså lite senare än förut, men i ett färdigt rum. Inte mätt i Safari elle
 Provat och inte infört: att låta gänget börja byggas innan väggarna är bakade och datan ifylld gav 0,1 sekunder
 tidigare ljus i telefonen, men väggarna blev klara 0,6 sekunder senare.
 
+### Mindre väntan på grafikkortet i starten (2026-12-28)
+
+Användarens felanmälan: "Det har blivit segt när man startar upp sidan nu." Koden från november och den i december startade
+lika fort på en ledig dator, så ingen enskild ändring hade gjort sidan långsam (julpyntet och luvorna kostar 0,1–0,2 sekunder).
+Men på en MacBook som hade mycket annat att göra (load 20–50) nådde ljuset sitt tak på tre sekunder, och sidan frös i sex: rummet
+hade räknat hacken medan delarna startade, gått ner till det enklaste kvalitetssteget och byggt om alla grafikprogram på en gång.
+Steget sparas i tre dagar, så nästa besök började där.
+
+- **Farten bedöms först när allt står där** (`R.framme`, `kanna` i rum.js): när gänget, inredningen, sakerna och datorn är klara, eller
+  efter tjugo sekunder. Steget sparas under en ny nyckel (`rum-kval5`), så att den som gick ner i onödan börjar om.
+- **Rummet fryser inte när ljuset byts till det enkla** (`BYTER` i rum-3d.js och rum-saker.js): programmen byggs i bakgrunden,
+  och den senaste bilden står kvar tills de är klara (högst tio sekunder).
+- **Alla program beställs först** (rum-inredning.js): lysröret väntade på tio byggen i rad, ett per sak. Nu byggs de samtidigt
+  medan sakerna ritas, och gänget mäts (`kanKlar`) medan dess program byggs.
+- **Färre frågor till grafikkortet:** varje fråga stannar huvudtråden tills grafikprocessen har hunnit ikapp. Duken får sin storlek
+  innan den blir en 3D-duk (`matt` i rum-gpu.js), inredningens saker ritas i samma rityta under starten (`delad`, 1,5 sekunder),
+  programmens uppgifter hämtas i ett svep när de är färdiga (`fraga`), och grafikkortets namn sparas mellan besöken
+  (`rum-gpu` i localStorage). 247–280 väntor blev 172–184.
+- **Hasses hand kommer efter ljuset**, inte mitt i det som ljuset väntar på (rum-hasse.js).
+
+Mätt i headless Chrome på en ledig iMac (M1), gammal och ny kod om vartannat, tills ljuset tänds: återbesök 1,60–1,79 → 1,42–1,60
+sekunder. På MacBooken med andra sessioner igång (load 8–11), åtta varv av varje: mittvärdet 1,93 → 1,66, men samma kod växlar
+mellan 0,9 och 2,4, så belastningen betyder mer än ändringen. Som telefon med processorn fyra gånger långsammare är det ingen
+skillnad (4,5–5,0 sekunder): där är det räknandet som tar
+tid, utspritt på gänget, inredningen och sakerna. Med låst slump är inredningens dukar identiska bildpunkt för bildpunkt.
+
 ### In och ut ur tv:n (2026-11-15)
 
 Användarens önskemål: "Kan du förbättra in- och utzoomningen av TV:n så att det blir bättre, flyter bättre och bli mer
@@ -7345,7 +7410,7 @@ tider var: 47–75 dB, och det som skiljer är kanterna (en figur som ligger öv
 på en bråkdel av en bildpunkt); ingen figur och inget fordon är klippt. I rörelse, där ställningen är upp till två bildrutor
 gammal: 49–68 dB.
 
-**Kvalitetssteget** sparas under en ny nyckel (`rum-kval4` i rum.js), som 2026-11-15: rummet går ner ett steg när bildrutorna blir
+**Kvalitetssteget** sparas under en ny nyckel (`rum-kval4` i rum.js, `rum-kval5` sedan 2026-12-28), som 2026-11-15: rummet går ner ett steg när bildrutorna blir
 för långa, och steget sparas i tre dagar, så den som gick ner för gatans skull 2026-11-18–19 får gänget i full kvalitet igen.
 
 **Mätsättet:** headless Chromium sätter ihop bilden i processorn, och då läses varje 3D-duk tillbaka i varje bildruta
@@ -8601,8 +8666,21 @@ provat i en riktig telefon.
 ### Gymmet
 *AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
 [fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
-går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i linnen, bälte och pannband.
+går ut på gatan igen. Gänget, stängerna och allt som rör sig ritas i three.js, rummet är en bild som är ljussatt i
+förväg, och gänget lyfter i linnen, bälte och pannband.
 
+- **Rummet är en bild** (2026-12-28, [public/rum-gym-lokal.js](public/rum-gym-lokal.js)): kameran och rummet står stilla,
+  så ljuset räknas en gång för alla i datorn: 420 varv där ljuset sitter på nya ställen i lysrören och studsar mellan
+  väggarna och golvet. Resultatet ligger i `public/rum/gym-dator.webp` och `gym-tel.webp`, och `-ljus` säger hur stor del
+  av ljuset som kommer rakt från lysrören. På sajten läggs bilden på de ytor gänget kan stå bakom (`stomme`), i ett enda
+  ritanrop, och gängets skuggor räknas i en liten bild för sig (`SKUGGAN`, fyra tiondelar av skärmens bredd) och läggs
+  ovanpå. I en enhet utan skuggkarta räknas samma skuggor ur klot.
+  **Ändras något som står still** (`stomme`, `MATTEN`, eller sakerna och ytorna i
+  [scripts/rum/gym-saker.js](scripts/rum/gym-saker.js) och [gym-ytor.js](scripts/rum/gym-ytor.js)): kör
+  `node scripts/rum/gym.mjs` (ett par minuter, kräver Chrome och `cwebp`), annars stämmer inte bilden med det som rör sig.
+- **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
+  inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
+  mot porten, så att det är klart när man är framme (`bygg` i rum.js).
 - **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
   omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
   december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
@@ -8617,6 +8695,14 @@ går ut på gatan igen. Allt i lokalen ritas i three.js, och gänget lyfter i li
   gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
   droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
   dropparna ritas bara när någon svettas.
+- **Rörelserna** (räkningen i [public/rum-gym-gang.js](public/rum-gym-gang.js), ställningarna i rum-gym.js): varje steg
+  planeras i förväg, så att foten står still på golvet och rullar från häl till tå, och det sista steget landar där hen ska
+  stå. Höften går i en båge över benet som bär, axlarna vrids emot, och armarna är pendlar som släpar efter (`svang`). Den
+  som står har tyngden på ett ben och byter då och då (`tyngd`). Huvudet är tungt och hinner ikapp kroppen (`folj`), och det
+  vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
+  samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
+  aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
+  Den som passar böjer sig så långt som stången kräver, och räcker inte det går hen upp på tå (`passar`): DT är kortast.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
@@ -8955,8 +9041,16 @@ med två fingrar på styrplattan, för fram nästa match nerifrån, och åt andr
 har framme är densamma på nästa blad. Remsan följer fingret, och släpper man för tidigt glider den tillbaka. Går sidan
 att rulla rullar den först, och nästa svep vid kanten byter match; ett svep på bandet eller lagen byter alltid. Före
 den första och efter den sista matchen tar det stopp. Det gäller överallt där bladet finns: på kupongen i handen,
-hos Hasse, från tv:n och från protokollet. På din egen kupong följer tidningen och datorn med till matchen
-(`bytt` i rum.js). Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
+hos Hasse, från tv:n och från protokollet. Tidningen och datorn följer med till matchen
+(`bytt` i rum.js). **Svepet åt sidan** (2026-12-29, användarens önskemål: "att det går att swipea åt sidorna här också -
+som i menyn tidigare") är detsamma på bladet som på kupongen under det: tidningen från vänster och datorn från höger, om
+bladets match, och på datorn ett klick på kanten eller två fingrar på styrplattan (←/→ byter fortfarande sida på bladet).
+Bladet ligger kvar på kupongen, så svepet tillbaka, *Lägg tillbaka*, Esc och bakåt leder till det, med samma sida framme.
+*Nästa* i tidningen eller datorn byter match också på bladet, och *Till kupongen* lägger bort det. På gängets kupong
+visar tidningen och datorn bladets match så länge bladet ligger framme, och sedan matchen ni pratar om igen. Bara ett av
+svepen gäller åt gången (`fri` i rum-matchblad.js). Förut var svepet avstängt på bladet, och ett klick på kanten lade bort
+det. Provat i headless Chrome med fingersvep i telefonens mått (393 × 852) och med mus och tangenter i 1440 × 900, med
+omgångens matcher och påhittade siffror; inte i en riktig telefon. Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
 besöket. Piltangenterna byter sida; det runda krysset i bandet, Esc eller ett klick
 utanför tar bort bladet, och K lägger tillbaka kupongen. Det man
 gör med kupongen under den (*Spara*, *Lämna in* …) tar bort bladet först. Matchens fil hämtas när
@@ -11746,19 +11840,35 @@ tolv färdiga rader om skrällen lottas med i matchens text ("Oddsen har aldrig 
 som saknar folk bakåt eller tror att matchen redan är vunnen.
 
 *Så visas de* (`skrallen` i [public/rum-hasse.js](public/rum-hasse.js)). Den första raden i hans matchlista är *Hasses
-skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
-utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
-från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
-plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir texten lite mindre så att den får
-plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`). Är de färre än tre säger raden över laget hur många de är.
+skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där räknar han ned med den
+bästa sist (användarens val bland fyra skisser 2026-12-29: förut kom bara en match i taget, och inget i bilden eller hans
+rörelser gjorde det speciellt). Det blir mörkt i baren med ljuset på hans ansikte medan han säger något om det som kommer.
+Sedan flyttas ljuset till händerna, siffran tänds i mörkret, och i det sista slaget i disken kommer ljuset och laget i guld,
+med motståndaren, oddset, folkets andel och skälet. *Nummer två* och *Nummer ett* går vidare. Sist står alla på en tavla med
+oddsen och hur många gånger pengarna det blir om alla går in; där läser man om dem en i taget eller låter honom räkna ned igen.
+Ett klick, mellanslag eller Enter i mörkret visar laget direkt, och *Alla matcher* går alltid tillbaka till listan. Han räknar
+ned av sig själv första gången man frågar på ett besök, sedan kommer tavlan direkt.
+
+Ingen nedräkning ska bli den förra lik ("gör nedräkningen bra, hasse-backe-aktig och att den ska vara varierad!",
+2026-12-29). Därför lottas varje gång hur siffrorna ser ut (`RAKNESTIL`: i guld, som en neonskylt eller som en nummerlapp ur
+affärens kö), vad han säger inför var och en (`forst`, `igen`, `infor`), vilket slag han tar (`RAKNESLAG`, tre korta för trean och
+de tyngsta för ettan) och oftast något han gör först inför en av de två sista (`saker`: rättar till slipsen, tar en klunk
+kaffe, tittar mot de andra i affären). Ungefär var femte gång börjar han på en siffra för mycket, som ramlar ned (`falsk`: "Det finns
+ingen fyra. Jag ville se om du hängde med."). Enheten minns det senaste av varje sort (`annat`), så att det blir något annat nästa
+gång. Alla rörelser är sådana han redan hade: det nya ligger i ljuset, siffrorna och det han säger. En ny sak läggs till som en
+rad i `skrallar.saker`, med namnet på ett klipp i gruppen *smatt* eller *kaffe* i [public/rum-hasse-3d.js](public/rum-hasse-3d.js).
+Finns det bara en skräll blir det mörkt och han säger det (`enda`), utan siffra och tavla, och med minskad rörelse kommer lagen
+direkt. Alla skrällarna ligger på samma plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir
+texten lite mindre så att den får plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`).
+
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
-[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
-det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
+[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat kommer tavlan direkt, med
+ställningen eller resultatet i oddsets ställe, och raden över laget säger hur det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
 lag som inte vann är struket. Före skälet säger han då vad han tycker om saken (`leder`, `vantar`, `gickIn`, `kryss` och
 `sprack` i samma block: "Jag hade rätt. Det var matchen som hade fel."). Raden i listan finns då bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
 är spelad visar listan gängets resultat i stället, utan raden. En skräll som inte stämmer med hans tecken i matchen visas inte.
-Provat i rummet på dator (1440 × 900, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande) och med tangentbordet, med en,
-två, tre, inga och ej valda skrällar, före, under och efter matcherna.
+Provat i rummet på dator (1280 × 800, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande), med tangentbordet och med
+minskad rörelse, med en, två och tre skrällar, före, under och efter matcherna.
 
 *När.* Jobbet skriver kandidaternas analyser först, väljer skrällarna och skriver hans texter till de matcherna, och
 sparar alltihop samtidigt; de andra matchernas texter skrivs som förut. De väljs om vid varje tid i `tider` (måndag och

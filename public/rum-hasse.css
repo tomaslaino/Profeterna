@@ -200,6 +200,89 @@
 .rh-domen p:first-child { font-weight: 600; }
 .rh-domen p:not(:first-child):not(:last-child) { padding-left: 0.85em; border-left: 2px solid rgba(255, 216, 107, 0.5); }
 .rh-domen p:last-child:not(:first-child) { font-style: italic; }
+/* Hasses skrällar (skrallen i rum-hasse.js): ljuset i baren är nere så länge man är där (.skrall), och medan han
+   räknar ned (.raknar) är det släckt, utom över ansiktet medan han säger något (.sager, --fy) och över händerna på
+   disken när siffran kommer (--hy). Siffran står i mörkret där samtalet står, på höjden nedanför händerna, och
+   försvinner i samma slag som laget kommer. */
+.rh-slackt { position: absolute; inset: 0; pointer-events: none; }
+.rh-slackt > i { position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease-out; background: radial-gradient(21vw 40vh at var(--hx) var(--fy), rgba(255, 196, 120, 0.05), rgba(6, 3, 1, 0.2) 50%, rgba(6, 3, 1, 0.92)); }
+.rum-hasse-vy.hog .rh-slackt > i { background: radial-gradient(50vw 21vh at var(--hx) var(--fy), rgba(255, 196, 120, 0.05), rgba(6, 3, 1, 0.2) 50%, rgba(6, 3, 1, 0.92)); }
+.rh-slackt::before, .rh-slackt::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease-out; }
+.rh-slackt::before { background: radial-gradient(46vw 78vh at var(--hx) 40%, rgba(8, 4, 2, 0), rgba(8, 4, 2, 0.34) 58%, rgba(8, 4, 2, 0.76)); }
+.rh-slackt::after { background: radial-gradient(27vw 34vh at var(--hx) var(--hy), rgba(255, 184, 92, 0.1), rgba(6, 3, 1, 0.34) 46%, rgba(6, 3, 1, 0.9)); }
+.rum-hasse-vy.hog .rh-slackt::before { background: radial-gradient(80vw 46vh at var(--hx) 26%, rgba(8, 4, 2, 0), rgba(8, 4, 2, 0.34) 58%, rgba(8, 4, 2, 0.76)); }
+.rum-hasse-vy.hog .rh-slackt::after { background: radial-gradient(58vw 18vh at var(--hx) var(--hy), rgba(255, 184, 92, 0.1), rgba(6, 3, 1, 0.34) 46%, rgba(6, 3, 1, 0.9)); }
+.rum-hasse-vy.skrall .rh-slackt::before, .rum-hasse-vy.raknar:not(.sager) .rh-slackt::after, .rum-hasse-vy.raknar.sager .rh-slackt > i { opacity: 1; }
+.rum-hasse-vy.raknar .rh-slackt::after { transition-duration: 0.35s; }
+.rum-hasse-vy.skrall:not(.raknar) .rh-slackt::after, .rum-hasse-vy.skrall:not(.raknar) .rh-slackt > i { transition-duration: 0.09s; }
+.rh-rakna { position: absolute; left: var(--samtal-x, 5%); width: var(--samtal-b, 40%); top: 12%; bottom: 78px; z-index: 2; display: grid; place-items: center; visibility: hidden; pointer-events: none; font-size: clamp(15px, 1.22vw, 18px); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); }
+.rum-hasse-vy.raknar .rh-rakna { visibility: visible; }
+.rh-rakna > * { grid-area: 1 / 1; }
+.rh-inled { align-self: start; justify-self: start; margin: 0; transition: opacity 0.2s; font: 700 1.9em/1.2 Fraunces, Georgia, serif; text-wrap: balance; }
+.rh-inled .rh-o:not(.s) { visibility: hidden; }
+.rum-hasse-vy:not(.sager) .rh-inled { opacity: 0; }
+.rh-siffra { --fs: clamp(200px, 46vh, 420px); font: 800 var(--fs)/0.86 Fraunces, Georgia, serif; font-variant-numeric: lining-nums; color: #ffd86b; text-shadow: 0 0.018em 0 #6b4a10, 0 0.05em 0.14em rgba(0, 0, 0, 0.8); opacity: 0; }
+.rh-siffra.nu { opacity: 1; animation: rh-siffra 0.16s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.rh-siffra.nu.slag { animation: rh-siffra-slag 0.3s cubic-bezier(0.2, 0.7, 0.3, 1); }
+@keyframes rh-siffra { from { scale: 1.5; opacity: 0; } }
+@keyframes rh-siffra-slag { from { scale: 1.12; } }
+/* Siffrorna ser olika ut från gång till gång (RAKNESTIL): i guld som domen, som en neonskylt som tänds och blinkar till
+   i slagen, eller en nummerlapp ur affärens kölappar, som hoppar på disken. */
+.rh-siffra.neon { font: 400 calc(var(--fs) * 1.06)/1 "Mr Dafoe", Caveat, cursive; padding: 0 0.12em; color: #ffe9e2; text-shadow: 0 0 0.02em #ff8a78, 0 0 0.06em #ff4a34, 0 0 0.16em rgba(255, 58, 40, 0.85), 0 0 0.42em rgba(255, 58, 40, 0.6); }
+.rh-siffra.neon.nu { animation: rh-neon 0.55s linear; }
+.rh-siffra.neon.nu.slag { animation: rh-neon-slag 0.3s linear; }
+@keyframes rh-neon { 0%, 18% { opacity: 0; } 20%, 30% { opacity: 0.9; } 32%, 48% { opacity: 0.12; } 50%, 58% { opacity: 1; } 60%, 72% { opacity: 0.35; } 74%, 100% { opacity: 1; } }
+@keyframes rh-neon-slag { 0%, 25% { opacity: 0.2; } 30%, 50% { opacity: 1; } 55%, 70% { opacity: 0.45; } 75%, 100% { opacity: 1; } }
+.rh-siffra.lapp { display: grid; justify-items: center; padding: 0.2em 0.3em 0.14em; border-radius: 0.05em; background: radial-gradient(circle at 50% 0.095em, #120a05 0.042em, transparent 0.046em), var(--korn), linear-gradient(172deg, #fbf6ea, #efe5cf 60%, #dccdaf); box-shadow: 0 0.03em 0.05em rgba(0, 0, 0, 0.6), 0 0.1em 0.24em rgba(0, 0, 0, 0.5); color: #a8361f; text-shadow: none; font: 400 calc(var(--fs) * 0.62)/0.98 "Alfa Slab One", Fraunces, serif; rotate: -4deg; }
+.rh-siffra.lapp::before { content: "Nu betjänas"; margin-bottom: 0.5em; font: 400 0.095em/1 var(--skriv); color: #3a3128; }
+.rh-siffra.lapp.nu { animation: rh-lapp 0.18s cubic-bezier(0.3, 0, 0.7, 1); }
+.rh-siffra.lapp.nu.slag { animation: rh-lapp-slag 0.34s cubic-bezier(0.2, 0.7, 0.3, 1); }
+@keyframes rh-lapp { from { translate: 0 -40%; rotate: 9deg; opacity: 0; } }
+@keyframes rh-lapp-slag { 0% { translate: 0 0; } 30% { translate: 0 -5%; rotate: 1deg; } }
+/* (en siffra för mycket ramlar ned) */
+.rh-siffra.nu.bort { animation: rh-bort 0.6s cubic-bezier(0.5, 0, 0.9, 0.5) both; }
+@keyframes rh-bort { 12% { rotate: -7deg; opacity: 1; } to { translate: 0 90vh; rotate: 32deg; opacity: 1; } }
+.rum-hasse-vy.hog .rh-rakna { left: 5%; right: 5%; width: auto; top: calc(var(--mork, 46%) + 56px); font-size: 15px; }
+.rum-hasse-vy.hog .rh-inled { font-size: 1.62em; }
+.rum-hasse-vy.hog .rh-siffra { --fs: min(34vh, 62vw); }
+.rum-hasse-vy.hog.raknar .rh-mork::before { opacity: 0; }
+/* (knappen till nästa siffra har sin plats kvar, och trycker man på den ändå kommer laget direkt) */
+.rum-hasse-vy.raknar .rh-samtal > .rh-bunt, .rum-hasse-vy.raknar .rh-nasta { opacity: 0; }
+/* laget först, och skälet när man har hunnit läsa det */
+.rh-skal.sen > .nu { animation: rh-sen 0.5s 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes rh-sen { from { opacity: 0; transform: translateY(8px); } }
+/* Tavlan med alla skrällarna, på samma plats: den bästa överst, med oddset (sedan ställningen eller resultatet) till
+   höger. Den som inte gick in är struken, som laget när man läser om det. På höjden står den nedtill, ovanför knapparna. */
+.rh-tavla { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; }
+.rum-hasse-vy.tavla .rh-tavla { visibility: visible; animation: rh-sen 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.rh-tavla h2 { margin: 0 0 0.5em; font: 700 1.62em/1.2 Fraunces, Georgia, serif; text-wrap: balance; }
+.rh-rad { display: flex; align-items: baseline; gap: 0.8em; width: 100%; margin: 0; padding: 0.6em 0; border: 0; border-bottom: 1px solid rgba(244, 236, 216, 0.22); background: none; color: #f6efdc; font: 600 1.12em/1 Fraunces, Georgia, serif; font-variant-numeric: lining-nums; text-align: left; text-shadow: inherit; border-radius: 0; box-shadow: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rh-rad > i { flex: none; width: 0.7em; font-style: normal; opacity: 0.8; }
+.rh-rad > b { flex: 1; min-width: 0; overflow: hidden; padding: 0.04em 0; font-weight: 800; font-size: 2.3em; line-height: 1.08; white-space: nowrap; color: #ffd86b; text-shadow: 0 2px 0 #6b4a10, 0 4px 10px rgba(0, 0, 0, 0.7); }
+.rh-rad > span { flex: none; }
+.rh-rad.star > span { font-style: italic; opacity: 0.8; }
+.rh-rad.fel > b { opacity: 0.6; text-decoration: line-through; text-decoration-thickness: 0.07em; }
+.rh-tavla p { margin: 0.9em 0 0; font: 700 1.3em/1.3 Fraunces, Georgia, serif; font-variant-numeric: lining-nums; }
+.rh-tavla p b { color: #ffd86b; }
+@media (hover: hover) { .rh-rad:hover { color: #f6efdc; border-bottom-color: #ffd86b; } }
+.rh-rad:focus-visible { outline: 2px solid #f0d699; outline-offset: 3px; }
+.rum-hasse-vy.hog .rh-tavla { top: auto; bottom: calc(48px + 1.1em); }
+.rum-hasse-vy.hog .rh-tavla h2 { font-size: 1.4em; }
+.rum-hasse-vy.hog .rh-rad > b { font-size: 1.95em; }
+.rum-hasse-vy.hog .rh-tavla p { font-size: 1.12em; }
+@media (min-height: 760px) { .rum-hasse-vy.hog.tavla .rh-mork::before { opacity: 0; } }
+@media (max-height: 500px) {
+  .rh-siffra { --fs: 58vh; }
+  .rh-inled, .rh-tavla h2 { font-size: 1.25em; }
+  .rh-tavla h2 { margin-bottom: 0.2em; }
+  .rh-rad { padding: 0.35em 0; }
+  .rh-rad > b { font-size: 1.5em; }
+  .rh-tavla p { margin-top: 0.5em; font-size: 1.05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rh-slackt::before, .rh-slackt::after, .rh-slackt > i { transition: none; }
+  .rh-skal.sen > .nu, .rum-hasse-vy.tavla .rh-tavla { animation: none; }
+}
 /* Skrällarna, en i taget (skrallen i rum-hasse.js): alla ligger på samma plats och bara en syns, så att platsen räcker
    till den längsta och knapparna står stilla när man bläddrar. Laget står som domen; satt det inte är det struket,
    som tecknen i listan. */
@@ -214,7 +297,8 @@
 .rum-hasse-vy:not(.hog) .rh-skal { flex: 0 1 auto; }
 .rum-hasse-vy:not(.hog) .rh-skal + .rh-slut { padding-top: 1.3em; }
 .rum-hasse-vy:not(.hog) .rh-skal.mer { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 2.6em), transparent); }
-.rh-nasta { min-width: calc(12ch + 2.6em); }
+.rh-nasta { min-width: calc(14ch + 2.6em); }
+.rh-nasta[hidden] { display: none; }
 .rh-rep { color: rgba(246, 239, 220, 0.66); }
 .rh-rep.nu, .rh-klar .rh-rep { color: #f6efdc; }
 .rh-orsak { opacity: 0.72; }

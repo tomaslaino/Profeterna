@@ -8,19 +8,24 @@
 // inte liknar varandra: kaseriForm väljer en som inte har använts på ett tag.
 //
 // Kontrollerna: en notis i Vid sidan av följer bara med om dess källa kom upp i en sökning eller
-// på en läst sida och varje tal i den står i underlaget eller i det Claude läste; krönikan och
-// kåseriet är fiktion i personernas röst, men årtal och resultat i dem ska också gå att hitta där.
+// på en läst sida och varje tal i den står i underlaget eller i det Claude läste; kåseriet är
+// fiktion i kåsörens röst, men årtal och resultat i det ska också gå att hitta där.
 // Ingenting får innehålla tips. Det som inte klarar sig får Claude skriva om en gång, utan verktyg
 // men med det den läste.
+//
+// Krönikan har ett eget uppdrag, egna kontroller och en egen version (src/analyser/kronika.mjs, config/kronika.js),
+// så att den går att skriva om utan att Vid sidan av och kåseriet ändras (bara: 'kronika').
 
 import sc from '../../config/sista-sidan.js';
 import newsCfg from '../../config/news.js';
 import { citer, see, jsonOf, unknownNumbers } from './kontroller.mjs';
 import { claudeSvar } from './claude.mjs';
+import kc from '../../config/kronika.js';
+import { skrivKronika } from './kronika.mjs';
 
-// Tipsspråk hör inte hemma på sidan (gardera får Hasse säga, men inte om en viss match).
+// Tipsspråk hör inte hemma på sidan.
 const TIPS_RE = /\b(spik\w*|odds\w*|favorit(?:en|er|erna)?|helgardera\w*|halvgardera\w*)\b/i;
-// Årtal och resultat i krönikan och kåseriet: de ska stå i underlaget eller det Claude läste.
+// Årtal och resultat i kåseriet: de ska stå i underlaget eller det Claude läste.
 const STORA_RE = /\b\d{3,}\b|\b\d+\s*[–-]\s*\d+\b/g;
 const MAX_LAST = 60000;
 const nowFmt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -32,7 +37,6 @@ const lagI = (round) => round.matcher.flatMap((x) => String(x.match || '').split
 export const systemPrompt = (form = sc.kaseriFormer[0]) => sc.systemPrompt
   .replace('{kaseriForm}', form.text)
   .replace('{sokningar}', sc.sokningar).replace('{sidor}', sc.sidor).replaceAll('{rubrikOrd}', sc.rubrikOrd)
-  .replace('{kronikaMin}', sc.kronika[0]).replace('{kronikaMax}', sc.kronika[1])
   .replace('{kaseriMin}', sc.kaseri[0]).replace('{kaseriMax}', sc.kaseri[1])
   .replace('{notisMin}', sc.notis[0]).replace('{notisMax}', sc.notis[1]).replace('{notiser}', sc.notiser);
 
@@ -50,15 +54,18 @@ export function kaseriForm(omgang, tidigare = []) {
 
 // Ska sidan skrivas nu? nu: data/sista-sidan.json som den ligger, blad: data/poddsidor.json. En gång
 // per omgång, när omgångens matchblad finns (då vet sidan vad som redan står i tidningen), och igen
-// bara med en ny prompt. När alla matcher har börjat står sidan kvar som den är. → {skriv, varfor}
+// bara med en ny prompt. En ny version av krönikan (config/kronika.js) skriver bara om den. När alla matcher har
+// börjat står sidan kvar som den är. tvinga: true (hela sidan) eller 'kronika'. → {skriv, varfor, bara}
 export function attSkrivaSista(round, nu, blad, { now = Date.now(), tvinga = false } = {}) {
+  const finns = Boolean(nu && nu.omgang === round.id);
   if (!round.matcher.some((x) => Date.parse(x.avspark) > now)) return { skriv: false, varfor: 'alla matcher har börjat' };
   if (!blad || blad.omgang !== round.id || !(blad.sidor || []).length) return { skriv: false, varfor: 'inga matchblad än' };
-  if (tvinga) return { skriv: true, varfor: 'tvingad' };
-  if (!nu || nu.omgang !== round.id) return { skriv: true, varfor: 'ny omgång' };
+  if (tvinga) return { skriv: true, varfor: 'tvingad', ...(tvinga === 'kronika' && finns ? { bara: 'kronika' } : {}) };
+  if (!finns) return { skriv: true, varfor: 'ny omgång' };
   // En sida som skrevs för hand (som Nr 2, Europatipset) skrivs inte om för en ny prompt.
   if (nu.hand) return { skriv: false, varfor: 'skriven för hand' };
   if (nu.version !== sc.promptVersion) return { skriv: true, varfor: 'ny prompt' };
+  if ((nu.kronika || {}).version !== kc.promptVersion) return { skriv: true, varfor: 'ny prompt för krönikan', bara: 'kronika' };
   return { skriv: false, varfor: 'aktuell' };
 }
 
@@ -78,7 +85,7 @@ export function sistaUnderlag(round, blad, tidigare = []) {
   };
 }
 
-// Svaret som JSON → {kronika: {rubrik, stycken}, sidan: [{lag, text, kalla}], kaseri: {rubrik, stycken}} eller null.
+// Svaret som JSON → {sidan: [{lag, text, kalla}], kaseri: {rubrik, stycken}} eller null.
 export function sidanAv(content) {
   try {
     const j = jsonOf(content);
@@ -86,7 +93,6 @@ export function sidanAv(content) {
     const k = j['kåseri'];
     const notiser = Array.isArray(j['vid sidan av']) ? j['vid sidan av'] : [];
     return {
-      kronika: text(j['krönika']),
       sidan: notiser.map((n) => ({ lag: str(n && n.lag), text: str(n && n.text), kalla: n && n['källa'] && typeof n['källa'].url === 'string' ? n['källa'] : null }))
         .filter((n) => n.lag && n.text),
       kaseri: text(k) && { av: str(k.av), om: str(k.om), ...text(k) },
@@ -96,7 +102,7 @@ export function sidanAv(content) {
   }
 }
 
-// Det som är fel i krönikan eller kåseriet. granser: [min, max] ord. known: underlaget och det Claude läste.
+// Det som är fel i kåseriet. granser: [min, max] ord. known: underlaget och det Claude läste.
 export function textFel(t, granser, known) {
   if (!t || !t.stycken.length) return ['saknas'];
   const why = [];
@@ -146,10 +152,27 @@ function byggNotis(n, seen) {
   return { lag: n.lag, text: n.text, kalla: { source: k.source, title: k.title, url: k.url, publishedAt: k.publishedAt } };
 }
 
-// Skriver omgångens sista sida. blad: data/poddsidor.json, forra: data/sista-sidan.json som den
-// ligger (för de senaste kåsörerna). → {ok: true, sida, meta} eller {ok: false, error}. Fel från
-// Claude Code kastas (src/analyser/claude.mjs).
-export async function skrivSista(round, blad, { forra = null, now = () => new Date(), claude = claudeSvar } = {}) {
+// Krönikan till omgången, med det nästa veckas krönika får se (kronikor, den här först). forra: data/sista-sidan.json
+// som den ligger. → {ok: true, kronika, kronikor, meta} eller {ok: false, error, meta}.
+async function kronikan(round, blad, { forra, tidning, redan, claude }) {
+  const alla = (forra && forra.kronikor) || [];
+  // De senaste, utom en tidigare version av den här omgångens (som ligger först).
+  const tidigare = (forra && forra.omgang === round.id ? alla.slice(1) : alla).slice(0, kc.minns);
+  const r = await skrivKronika(round, blad, { tidning, tidigare, redan, claude });
+  return r.ok ? { ok: true, kronika: r.kronika, kronikor: [r.minne, ...tidigare].slice(0, kc.minns), meta: r.meta } : r;
+}
+
+// Skriver omgångens sista sida. blad: data/poddsidor.json, tidning: data/tidning.json och redan: hans
+// skrällar i omgången (till krönikan), forra:
+// data/sista-sidan.json som den ligger (för de senaste kåsörerna och krönikorna), bara: 'kronika' skriver om krönikan
+// och låter resten stå. → {ok: true, sida, meta} eller {ok: false, error}. Fel från Claude Code kastas
+// (src/analyser/claude.mjs).
+export async function skrivSista(round, blad, { forra = null, tidning = null, redan = [], bara = null, now = () => new Date(), claude = claudeSvar } = {}) {
+  if (bara === 'kronika') {
+    const k = await kronikan(round, blad, { forra, tidning, redan, claude });
+    if (!k.ok) return k;
+    return { ok: true, sida: { ...forra, skriven: now().toISOString(), kronika: k.kronika, kronikor: k.kronikor }, meta: { searches: 0, fetches: 0, seconds: k.meta.seconds, dollars: k.meta.dollars } };
+  }
   // De senaste kåsörerna, utom den som skrev en tidigare version av den här omgångens sida.
   const tidigare = ((forra && forra.kasorer) || []).filter((k) => !(forra.omgang === round.id && forra.kaseri && k.av === forra.kaseri.av)).slice(0, sc.kasorer);
   const underlag = sistaUnderlag(round, blad, tidigare);
@@ -161,7 +184,6 @@ export async function skrivSista(round, blad, { forra = null, now = () => new Da
   const opts = { system: systemPrompt(form), model: sc.model, effort: sc.effort, timeoutMs: sc.timeoutMs };
   const fraga = `Nu är det ${nowFmt.format(now())} svensk tid.\n\nOmgångens matcher och matchbladen (JSON):\n${JSON.stringify(underlag)}`;
   let model = sc.model;
-  let kronika = null;
   let kaseri = null;
   const notiser = [];
 
@@ -177,13 +199,8 @@ export async function skrivSista(round, blad, { forra = null, now = () => new Da
     if (r.refused) break;
     model = r.model || model;
     const known = [underlag, read.join('\n')];
-    const svar = sidanAv(r.content) || { kronika: null, sidan: [], kaseri: null };
+    const svar = sidanAv(r.content) || { sidan: [], kaseri: null };
     fel = [];
-    if (!kronika) {
-      const why = textFel(svar.kronika, sc.kronika, known);
-      if (why.length) fel.push(`krönikan: ${why.join(' och ')}`);
-      else kronika = svar.kronika;
-    }
     if (!kaseri) {
       const why = [...textFel(svar.kaseri, sc.kaseri, known), ...kasorFel(svar.kaseri, tidigare)];
       if (why.length) fel.push(`kåseriet: ${why.join(' och ')}`);
@@ -195,14 +212,18 @@ export async function skrivSista(round, blad, { forra = null, now = () => new Da
       if (why.length) fel.push(`notisen om ${n.lag}: ${why.join(' och ')}`);
       else notiser.push(byggNotis(n, seen));
     }
-    const klar = kronika && kaseri && notiser.length >= sc.minstNotiser;
+    const klar = kaseri && notiser.length >= sc.minstNotiser;
     if (klar || attempt === 2) break;
     const sagt = read.join('\n\n').slice(0, MAX_LAST);
     r = await claude({ ...opts, tools: [], prompt: `${fraga}\n\nDu har redan läst på och kan inte söka mer. Det här läste du:\n${sagt}\n\nDitt förra svar:\n${r.content}\n\nDet här gick inte igenom:\n${fel.join('\n')}\n\nSkriv om de delarna – inga tips eller odds, tal bara som de står i underlaget eller på en sida du har läst, och varje notis med en källa du har läst – och svara bara med samma JSON.` });
   }
-  if (!kronika || !kaseri || notiser.length < sc.minstNotiser) {
+  if (!kaseri || notiser.length < sc.minstNotiser) {
     return { ok: false, error: r.refused ? 'Claude avböjde att skriva sista sidan.' : `sista sidan gick inte igenom (${fel.slice(0, 4).join('; ') || 'inget svar'})` };
   }
+  const k = await kronikan(round, blad, { forra, tidning, redan, claude });
+  if (!k.ok) return k;
+  meta.seconds += k.meta.seconds;
+  meta.dollars += k.meta.dollars;
   // Notiserna i kupongens ordning.
   const ordning = (lag) => lagen.indexOf(lag);
   const sida = {
@@ -211,11 +232,13 @@ export async function skrivSista(round, blad, { forra = null, now = () => new Da
     skriven: now().toISOString(),
     model,
     version: sc.promptVersion,
-    kronika: { av: 'Hasse Backe', ...kronika },
+    kronika: k.kronika,
     sidan: notiser.sort((a, b) => ordning(a.lag) - ordning(b.lag)),
     kaseri: { ...kaseri, form: form.id },
     // De senaste veckornas kåsörer, den här först, så att nästa vecka får en ny.
     kasorer: [{ av: kaseri.av, om: kaseri.om, form: form.id }, ...tidigare].slice(0, sc.kasorer),
+    // De senaste krönikornas rubrik, vinkel och första och sista mening, den här först, så att han inte upprepar sig.
+    kronikor: k.kronikor,
   };
   return { ok: true, sida, meta };
 }

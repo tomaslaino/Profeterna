@@ -30,7 +30,7 @@
 // rubrik: rum-affischer.js)
 
 import { dagens, bord } from './rum-fika.js';
-import { utanSkuggor, felkoll } from './rum-gpu.js';
+import { utanSkuggor, felkoll, matt, fraga } from './rum-gpu.js';
 import { affischer } from './rum-affischer.js';
 
 const DEG = Math.PI / 180;
@@ -193,8 +193,6 @@ async function props(pult, opt) {
   const { RoundedBoxGeometry } = await import('three/addons/geometries/RoundedBoxGeometry.js');
   const canvas = document.createElement('canvas');
   canvas.className = 'rum-saker';
-  canvas.width = BOX.w;
-  canvas.height = BOX.h;
   Object.assign(canvas.style, { left: `${BOX.x}px`, top: `${BOX.y}px`, width: `${BOX.w}px`, height: `${BOX.h}px` });
   pult.append(canvas);
 
@@ -202,11 +200,12 @@ async function props(pult, opt) {
   // så att minnet räcker
   const LATT = matchMedia('(max-width: 700px), (max-height: 500px)').matches;
   const SKUGGA = LATT ? 1024 : 2048;
-  const r = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: opt.kant !== false });
-  felkoll(r);
   const PR = LATT ? 1.5 : Math.min((window.devicePixelRatio || 1) * 1.25, 2.5);
-  r.setPixelRatio(PR);
-  r.setSize(BOX.w, BOX.h, false);
+  // (bildpunkterna i steget rummet börjar på, som gänget i rum-3d.js)
+  const prSteg = (pr = 1) => Math.max(0.75, Math.min(PR, PR * pr));
+  const r = new THREE.WebGLRenderer({ canvas: matt(canvas, BOX.w, BOX.h, prSteg(opt.pr)), alpha: true, antialias: opt.kant !== false });
+  felkoll(r);
+  r.setDrawingBufferSize(BOX.w, BOX.h, prSteg(opt.pr));
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
   r.shadowMap.enabled = !utanSkuggor(r) && !opt.enkel;
@@ -959,6 +958,7 @@ async function props(pult, opt) {
     }
     p.needsUpdate = true;
     stripGeo.computeVertexNormals();
+    if (BYTER) return;
     if (Q.skugga > 1) r.shadowMap.needsUpdate = Q.n++ % Q.skugga === 0;
     r.render(scene, cam);
   }
@@ -982,9 +982,26 @@ async function props(pult, opt) {
       m.needsUpdate = true;
     });
   }
-  function kval({ pr = 1, skugga = 1, enkel = false } = {}) {
-    if (enkel && !Q.enkel) enkeltLjus();
-    const p = Math.max(0.75, Math.min(PR, PR * pr));
+  // Grafikprogrammen byggda i bakgrunden, som gänget i rum-3d.js (går det inte byggs de när sakerna ritas).
+  async function program() {
+    try { await r.compileAsync(scene, cam); } catch (err) { /* när sakerna ritas */ }
+    fraga(r);
+  }
+  // (det enkla ljuset kräver nya program: den förra bilden står kvar medan de byggs, som gängets i rum-3d.js)
+  let BYTER = null;
+  function kval(K = {}) {
+    const byt = K.enkel && !Q.enkel;
+    if (byt) enkeltLjus();
+    if (!byt && !BYTER) return kvalDuk(K);
+    const nu = BYTER = {};
+    Promise.race([program(), new Promise((ok) => setTimeout(ok, 10000))]).then(() => {
+      if (BYTER !== nu) return;
+      BYTER = null;
+      kvalDuk(K);
+    });
+  }
+  function kvalDuk({ pr = 1, skugga = 1 } = {}) {
+    const p = prSteg(pr);
     if (p !== r.getPixelRatio()) {
       r.setPixelRatio(p);
       r.setSize(BOX.w, BOX.h, false);
@@ -996,9 +1013,6 @@ async function props(pult, opt) {
     r.shadowMap.needsUpdate = true;
   }
 
-  // (i bakgrunden, som gänget i rum-3d.js)
-  try {
-    await r.compileAsync(scene, cam);
-  } catch (err) { /* då byggs de när sakerna ritas, som förut */ }
+  await program();
   return { wear, power, draw, kval };
 }

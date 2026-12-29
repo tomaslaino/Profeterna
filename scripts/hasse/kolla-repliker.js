@@ -67,7 +67,7 @@ const UNDERKANT = [
 ];
 
 // Korta meningar som Tomas själv har valt eller som har ett verb.
-const KORTA_OK = new Set(['Bra.', 'Läs här.']);
+const KORTA_OK = new Set(['Bra.', 'Läs här.', 'Ursäkta.']);
 
 // Vilka fält som går att fylla var (forstaRad, medDag och omKupongen i rum-hasse.js).
 // Står det inget för hela vägen gäller det som står för första delen.
@@ -75,6 +75,7 @@ const FALT = {
   oppningNamn: ['namn'], tillbakaNamn: ['namn'], nastaNamn: ['namn'],
   ledig: ['dag'],
   resultat: ['res'],
+  'skrallar.falsk': ['talet', 'Talet', 'forsta'],
   'kupong.farre': ['du'], 'kupong.fler': ['du'], 'kupong.skilda': ['du'], 'kupong.korsar': ['du', 'Bada'],
   'efter.ratt': ['ratt', 'av'], 'efter.rattAlla': ['av'], 'efter.rattNoll': ['av'], 'efter.exakt': ['res'],
   // (i det som sticker ut också matchen, tecknen, datorns chans och resultatet: domText i rum-hasse.js)
@@ -94,6 +95,8 @@ const LISTOR = ['oppning', 'oppningNamn', 'tillbaka', 'tillbakaNamn', 'nasta', '
   'fyller.suddar', 'fyller.inne', 'fyller.fel',
   'kupong.samma', 'kupong.farre', 'kupong.fler', 'kupong.korsar', 'kupong.skilda',
   'skrallar.ejKlara', 'skrallar.inga', 'skrallar.leder', 'skrallar.vantar', 'skrallar.gickIn', 'skrallar.kryss', 'skrallar.sprack',
+  'skrallar.forst', 'skrallar.igen', 'skrallar.enda', 'skrallar.falsk', ...[1, 2, 3].map((k) => `skrallar.infor.${k}`), ...Object.keys((repliker.skrallar || {}).saker || {}).map((k) => `skrallar.saker.${k}`),
+  ...['fore', 'pagar', 'alla', 'nagra', 'inga'].map((k) => `skrallar.tavla.${k}`),
   'efter.ratt', 'efter.rattAlla', 'efter.rattNoll', 'efter.alla', 'efter.bra', 'efter.mitten', 'efter.daligt', 'efter.inget', 'efter.forst', 'efter.sist', 'efter.exakt', 'efter.pagar', 'efter.dolt', 'efter.ofragad',
   'domar.fraga', 'domar.igen', 'domar.alla', 'domar.glomt', 'domar.du.forst', 'domar.du.hort', 'domar.du.inte', 'domar.ledig', 'domar.revisorn', 'domar.borta', 'domar.forsakring',
   ...['forst', 'alla', 'mitten', 'sist', 'sistLika', 'inget'].map((k) => `domar.in.${k}`),
@@ -108,7 +111,7 @@ const LISTOR = ['oppning', 'oppningNamn', 'tillbaka', 'tillbakaNamn', 'nasta', '
   ...['bradskar', 'natt', 'morgon', 'kvall'].map((k) => `tid.${k}`), ...NAMNRADER,
   ...['oppning', 'ledig', 'ledigSverige', 'ledigGranne', 'val', 'sverige', 'granne'].map((k) => `land.${k}`)];
 // Knappar och ord, inte meningar.
-const INTE_MENINGAR = ['lar', 'angra', 'tecken', 'tal', 'domord', 'felnamn'];
+const INTE_MENINGAR = ['lar', 'angra', 'tecken', 'tal', 'siffror', 'domord', 'felnamn'];
 
 const fel = [];
 const varde = (vag) => vag.split('.').reduce((o, k) => (o == null ? o : o[k]), repliker);
@@ -192,8 +195,10 @@ for (const vag of ['efter.ratt', 'efter.rattAlla', 'efter.rattNoll']) {
     if (lang.length > 56) fel.push(`${vag}: "${t}" är för lång: högst 56 tecken med de längsta talen (${lang.length}), annars ryms den inte på två rader ovanför listan`);
   }
 }
-// Det han säger när det inte finns några skrällar att visa står också där.
-for (const vag of ['skrallar.ejKlara', 'skrallar.inga']) for (const t of varde(vag) || []) if (t.length > 56) fel.push(`${vag}: "${t}" är för lång: högst 56 tecken (${t.length}), annars ryms den inte på två rader ovanför listan`);
+// Det han säger när det inte finns några skrällar att visa står också där, och det över tavlan har lika mycket plats.
+for (const vag of ['skrallar.ejKlara', 'skrallar.inga', ...['fore', 'pagar', 'alla', 'nagra', 'inga'].map((k) => `skrallar.tavla.${k}`)]) for (const t of varde(vag) || []) if (t.length > 56) fel.push(`${vag}: "${t}" är för lång: högst 56 tecken (${t.length}), annars ryms den inte på två rader ovanför listan`);
+// Det han säger i mörkret medan han räknar ned till skrällarna: kort, så att siffran kommer medan man minns det.
+for (const [vag, t] of alla) if (/^skrallar\.(forst|igen|enda|falsk|infor|saker)\b/.test(vag) && t.length > 64) fel.push(`${vag}: "${t}" är för lång: högst 64 tecken (${t.length}), annars väntar man för länge på siffran`);
 for (const vag of ['skrallar.leder', 'skrallar.vantar', 'skrallar.gickIn', 'skrallar.kryss', 'skrallar.sprack']) for (const t of varde(vag) || []) if (t.length > 62) fel.push(`${vag}: "${t}" är för lång: högst 62 tecken (${t.length}), annars tar den tre rader i telefonen`);
 // Till gruppen säger han ni och er: det är bara ni som använder sidan (Tomas 2026-11-09).
 for (const [vag, t] of alla) if (/\bgäng/i.test(t)) fel.push(`${vag}: "${t}" säger gänget. Skriv ni, er eller allihop.`);

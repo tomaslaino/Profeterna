@@ -21,7 +21,8 @@
 //     Bilderna läggs i grenen tidning-bilder, en enda commit som skrivs över.
 //   - Helgarderats sista sida (Hasse Backes krönika, Vid sidan av och Ombudets
 //     kåseri) i data/sista-sidan.json: en gång per omgång, när matchbladen har kommit
-//     (src/analyser/sista-sidan.mjs).
+//     (src/analyser/sista-sidan.mjs). Krönikan har ett eget uppdrag och en egen version
+//     (src/analyser/kronika.mjs), så att den kan skrivas om utan resten av sidan.
 //   - Veckans löpsedel (det mest uppseendeväckande ur matchbladen och notiserna) i
 //     data/lopsedel.json: när matchbladen har kommit och igen när de har uppdaterats,
 //     fram till första avsparken (src/analyser/lopsedel.mjs).
@@ -49,6 +50,7 @@
 //   node scripts/analyser/skriv.mjs --tidning-bilder     bara veckans bilder till tidningen
 //                                                        som finns, utan Claude
 //   node scripts/analyser/skriv.mjs --sista-sidan        bara Helgarderats sista sida, oavsett tid
+//   node scripts/analyser/skriv.mjs --kronika            bara Hasse Backes krönika på sista sidan, oavsett tid
 //   node scripts/analyser/skriv.mjs --lopsedel           bara veckans löpsedel, oavsett tid
 //   node scripts/analyser/skriv.mjs --familjesidan       bara Helgarderats familjesida, oavsett tid
 //   node scripts/analyser/skriv.mjs --utvardering <id>   bara utvärderingen av den omgången, oavsett tid
@@ -97,7 +99,8 @@ const EN_MATCH = varde('--en-match');
 const BARA_SKRALLAR = flagga('--skrallar');
 const BARA_TIDNING = flagga('--tidning');
 const BARA_BILDER = flagga('--tidning-bilder');
-const BARA_SISTA = flagga('--sista-sidan');
+const BARA_KRONIKA = flagga('--kronika');
+const BARA_SISTA = flagga('--sista-sidan') || BARA_KRONIKA;
 const BARA_LOPSEDEL = flagga('--lopsedel');
 const BARA_FAMILJ = flagga('--familjesidan');
 const UTVARDERA = varde('--utvardering');
@@ -544,17 +547,19 @@ function poddjobbet(round) {
 async function sistaSidan(round) {
   const blad = vantande.poddsidor || lasJson(FIL.poddsidor, null);
   const nu = vantande.sista || lasJson(FIL.sista, null);
-  const v = attSkrivaSista(round, nu, blad, { now: Date.now(), tvinga: BARA_SISTA });
+  const v = attSkrivaSista(round, nu, blad, { now: Date.now(), tvinga: BARA_KRONIKA ? 'kronika' : BARA_SISTA });
   const nyckel = `sista:${round.id}`;
   if (!v.skriv || !far(nyckel)) return;
-  if (TORRT) { logg(`skulle skriva sista sidan för ${round.id} (${v.varfor})`); return; }
+  if (TORRT) { logg(`skulle skriva ${v.bara === 'kronika' ? 'krönikan på ' : ''}sista sidan för ${round.id} (${v.varfor})`); return; }
   try {
-    const r = await skrivSista(round, blad, { forra: nu });
+    const s = skrallfil();
+    const redan = ((s && s.omgang === round.id && s.skrallar) || []).map((x) => x.skal);
+    const r = await skrivSista(round, blad, { forra: nu, tidning: vantande.tidning || lasJson(FIL.tidning, null), redan, bara: v.bara });
     if (!r.ok) throw new Error(r.error);
     vantande.sista = r.sida;
     lyckat(nyckel);
-    logg(`sista sidan: ${round.id}, ${r.sida.sidan.length} notiser (${metaText(r.meta)}; ${v.varfor})`);
-    spara(`Helgarderats sista sida inför omgången ${round.id}`);
+    logg(`sista sidan: ${round.id}, ${v.bara === 'kronika' ? 'bara krönikan' : `${r.sida.sidan.length} notiser`} (${metaText(r.meta)}; ${v.varfor})`);
+    spara(v.bara === 'kronika' ? `Hasse Backes krönika inför omgången ${round.id}` : `Helgarderats sista sida inför omgången ${round.id}`);
   } catch (err) {
     hanteraFel(err, nyckel, `sista sidan för ${round.id}`);
   }
@@ -1010,7 +1015,7 @@ async function main() {
     if (lage.stoppad) process.exit(1);
     const s = vantande.sista || lasJson(FIL.sista, null);
     if (s && s.omgang === round.id) {
-      console.log(`\n${s.kronika.av}: ${s.kronika.rubrik}\n\n${s.kronika.stycken.join('\n\n')}`);
+      console.log(`\n${s.kronika.av}: ${s.kronika.rubrik}${s.kronika.vinkel ? ` (${s.kronika.vinkel})` : ''}\n\n${s.kronika.stycken.join('\n\n')}`);
       for (const n of s.sidan) console.log(`\n${n.lag}: ${n.text}\n   (${n.kalla.source}: ${n.kalla.url})`);
       console.log(`\n${s.kaseri.av}, ${s.kaseri.om} (${s.kaseri.form || 'utan form'}): ${s.kaseri.rubrik}\n\n${s.kaseri.stycken.join('\n\n')}`);
     }
