@@ -136,7 +136,8 @@
 /* framme: lyft från pulten och stort över rummet (protokollet i rum.js) */
 .rum.protokoll-uppe #rum-kupong > .rum-block { visibility: hidden; }
 .rum-protokoll-mork { position: absolute; inset: 0; z-index: 60; background: rgba(9, 6, 3, 0.76); }
-.rum-protokoll { position: absolute; inset: 0; z-index: 61; display: flex; flex-direction: column; align-items: center; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; padding: 12px 12px 4px; box-sizing: border-box; outline: none; }
+.rum-protokoll { position: absolute; inset: 0; z-index: 61; display: flex; flex-direction: column; align-items: center; overflow: hidden auto; scrollbar-width: none; overscroll-behavior: contain; touch-action: pan-y; padding: 12px 12px 4px; box-sizing: border-box; outline: none; }
+.rum-protokoll::-webkit-scrollbar { display: none; }
 /* (isolation: kupongens betyg, som ligger över sina grannar, får inte lägga sig över Hasses pratbubbla) */
 .rum-protokoll > .rum-block { flex: none; position: relative; isolation: isolate; margin-top: auto; cursor: default; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); }
 /* raden under bladet: ropet till Hasse och Lägg tillbaka. När Hasse svarar över bladet står den under
