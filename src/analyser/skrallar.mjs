@@ -17,15 +17,17 @@
 // när han inte ser någon och null när de inte gick att välja. När omgången har börjat ändras filen inte.
 //
 // Kontrollerna (granskaSkrallar): inga tal, citat eller namn utanför underlaget, inga källor, ingen kollega, inget
-// "i morgon", inga procent eller odds, inget resultat, Bielsa-ord i högst en text och bara de lottade, inget ur
-// exemplen i uppdraget, och högst ord[1] ord. Klarar svaret inte det får Claude skriva om det en gång. Sedan läser
-// en redaktör texterna (granskning i config/skrallar.js, sprakfel i hasse.mjs) och pekar ut dålig svenska, luckor,
-// referat och sådant som underlaget inte stöder. Den fäller aldrig en text.
+// "i morgon", inga procent eller odds, inget resultat, inga ord på andra språk (frammande), inget ur exemplen i uppdraget,
+// och högst ord[1] ord. Klarar svaret inte det får Claude skriva om det en gång. Sedan läser två personer utan personan
+// texterna var för sig. Redaktören (granskning i config/skrallar.js, sprakfel i hasse.mjs) har underlaget och pekar ut
+// luckor, referat och sådant som underlaget inte stöder: då skriver han om. Språkvårdaren (korrektur) ser bara texterna och
+// svarar om varje mening, och den svenska som inte håller byts mot hans förslag, en mening i taget (putsa). Ingen av dem
+// fäller en text.
 
 import sc from '../../config/skrallar.js';
 import ac from '../../config/analyser.js';
 import hc from '../../config/hasse.js';
-import { claudeSvar } from './claude.mjs';
+import { claudeSvar, Stopp } from './claude.mjs';
 import { bolagsOdds, har, kallan, lotter, namnI, samma, sprakfel, ta, talI, texten, uppdrag } from './hasse.mjs';
 import { linkDraw } from '../../worker/stryktipset.mjs';
 
@@ -113,18 +115,19 @@ export function raderna(round, omgang, filer) {
   });
 }
 
-// Uttrycken han får ta till, lottade ur frasbanken i config/hasse.js: samma omgång ger samma. Den färdiga raden är
-// en annan än de han har i matchernas egna texter. → {fraser, krydda, bielsa: {kandidatens nummer: [ord]}}
-export function uttrycken(kand, analyser, sagt, seed) {
+// Uttrycken han får ta till, lottade ur frasbanken i config/hasse.js: samma omgång ger samma. De färdiga raderna är
+// svenska och andra än de han har i matchernas egna texter. → {fraser, rader}
+export function uttrycken(kand, analyser, seed) {
   const sl = lotter(`${seed}:${sc.promptVersion}:skrallar`);
-  const upptagna = new Set(kand.map((k) => uppdrag(k.id, analyser[k.id]).krydda));
-  const bielsa = {};
-  kand.forEach((k, i) => { if (new RegExp(hc.bielsaNar, 'i').test(underlaget(k, analyser, sagt))) bielsa[i + 1] = ta(hc.bielsaOrd, sc.bielsaOrd, sl); });
-  return { fraser: ta(hc.fraser, sc.fraser, sl), krydda: ta(hc.kryddor.filter((x) => !upptagna.has(x)), 1, sl)[0] || null, bielsa };
+  const upptagna = new Set([...hc.danska, ...kand.map((k) => uppdrag(k.id, analyser[k.id]).krydda)]);
+  return { fraser: ta(hc.fraser, sc.fraser, sl), rader: ta(hc.kryddor.filter((x) => !upptagna.has(x)), sc.rader, sl) };
 }
 
 // Allt han har läst om matchen, som text.
 const underlaget = (k, analyser, sagt) => [texten(kallan(analyser[k.id])), ...((sagt[k.id] && sagt[k.id].lagen) || []).flatMap((x) => [x.lag, ...x.sagt])].join('\n');
+
+// Styckena i personan om Bielsa-spanskan: den hör till matchernas egna texter.
+const PERSONA_BORT = /Bielsa|Back to basis/i;
 
 // Exemplen i uppdraget, som han inte får skriva av.
 const EXEMPEL = [...sc.uppdrag.matchAll(/^"(.+)"$/gm)].map((m) => m[1]);
@@ -134,12 +137,11 @@ const skalet = (s) => (Array.isArray(s) ? s : [s]).filter((x) => typeof x === 's
 
 // svar: [{nr, skal}], kand: kandidaterna, analyser: {id: analysen}, sagt: laktaren(), u: uttrycken(), fasta: valen är
 // gjorda, så alla ska vara med i ordning. → en lista med det som är fel.
-export function granskaSkrallar(svar, kand, analyser, { sagt = {}, u = { fraser: [], krydda: null, bielsa: {} }, fasta = false } = {}) {
+export function granskaSkrallar(svar, kand, analyser, { sagt = {}, u = { fraser: [], rader: [] }, fasta = false } = {}) {
   if (!Array.isArray(svar)) return ['svaret saknar skrallar'];
   const fel = [];
   if (fasta && (svar.length !== kand.length || svar.some((s, i) => !s || Number(s.nr) !== i + 1))) return [`alla ${kand.length} matcherna ska vara med, i den ordning de står`];
-  if (svar.filter((s) => s && hc.bielsaOrd.some((o) => har(skalet(s.skal), o))).length > 1) fel.push('Bielsa-orden får bara vara med i en av texterna');
-  if (u.krydda && svar.filter((s) => s && har(skalet(s.skal), u.krydda)).length > 1) fel.push('din färdiga rad får bara vara med i en av texterna');
+  for (const rad of u.rader) if (svar.filter((s) => s && har(skalet(s.skal), rad)).length > 1) fel.push(`"${rad}" får bara vara med i en av texterna`);
   if (svar.length > sc.antal) fel.push(`högst ${sc.antal} skrällar`);
   if (new Set(svar.map((s) => s && s.nr)).size !== svar.length) fel.push('samma match två gånger');
   svar.forEach((s, i) => {
@@ -149,7 +151,7 @@ export function granskaSkrallar(svar, kand, analyser, { sagt = {}, u = { fraser:
     const t = skalet(s.skal);
     if (!t) { fel.push(`${vad}: skälet saknas`); return; }
     const kalla = underlaget(k, analyser, sagt);
-    const egna = [...hc.fraser, ...(u.krydda ? [u.krydda] : []), ...(u.bielsa[s.nr] || []), hc.bielsaTillbaka].join(' ');
+    const egna = [...hc.fraser, ...u.rader].join(' ');
     const ord = t.split(/\s+/).length;
     if (ord > sc.ord[1]) fel.push(`${vad}: skälet är ${ord} ord, högst ${sc.ord[0]}`);
     if (t.split('\n\n').length > 2) fel.push(`${vad}: högst två stycken`);
@@ -173,11 +175,9 @@ export function granskaSkrallar(svar, kand, analyser, { sagt = {}, u = { fraser:
     if (okanda.length) fel.push(`${vad}: namnen ${okanda.join(', ')} står inte i underlaget`);
     const poddar = ((sagt[k.id] && sagt[k.id].poddar) || []).filter((o) => o !== k.lag && o !== k.mot && har(t, o));
     if (poddar.length) fel.push(`${vad}: nämn inte ${poddar.join(', ')}`);
-    const bielsa = hc.bielsaOrd.filter((o) => har(t, o));
-    const fel2 = bielsa.filter((o) => !(u.bielsa[s.nr] || []).includes(o));
-    if (fel2.length) fel.push(`${vad}: Bielsa-orden ${fel2.join(', ')} hör inte till den här matchen`);
-    if (bielsa.length && !har(t, 'Back to basis')) fel.push(`${vad}: Bielsa-orden ska följas av "${hc.bielsaTillbaka}"`);
-    const av = EXEMPEL.map((x) => samma(t.replace(/\n+/g, ' '), x.replace(hc.bielsaTillbaka, ''))).sort((a, b) => b.length - a.length)[0] || [];
+    const frammande = t.match(sc.frammande);
+    if (frammande) fel.push(`${vad}: "${frammande[0]}" är inte svenska`);
+    const av = EXEMPEL.map((x) => samma(t.replace(/\n+/g, ' '), x)).sort((a, b) => b.length - a.length)[0] || [];
     if (av.length > sc.exempelOrd) fel.push(`${vad}: "${av.join(' ')}" är avskrivet ur exemplen`);
     for (const m of t.matchAll(/["“”«»]([^"“”«»]{4,})["“”«»]/g)) if (!har(kalla, m[1])) fel.push(`${vad}: citatet "${m[1]}" står inte i underlaget`);
   });
@@ -185,15 +185,60 @@ export function granskaSkrallar(svar, kand, analyser, { sagt = {}, u = { fraser:
 }
 
 // Låter det som han? Det får bara Claude att skriva om, som redaktörens rader, och fäller aldrig en text.
-export function rosten(skrallar, u) {
+export function rosten(skrallar, u, analyser = null, sagt = {}) {
   const fel = skrallar.filter((s) => !/\bjag\b/i.test(s.skal)).map((s) => `${s.lag}: säg vad du själv tycker, med ordet jag`);
   // (skämtet i exemplet kom tillbaka i nya varianter i varje prov)
   for (const s of skrallar) if (/\bjag skulle (inte|aldrig)\b/i.test(s.skal)) fel.push(`${s.lag}: vändningen "Jag skulle inte …" är förbrukad, hitta på något annat`);
-  const egna = [...hc.fraser, u.krydda, hc.bielsaTillbaka].filter(Boolean);
-  const med = skrallar.filter((s) => egna.some((o) => har(s.skal, o))).length;
+  // (underlaget är delvis illa översatt, så orden ska vara hans egna)
+  if (analyser) for (const s of skrallar) {
+    const lanat = samma(s.skal.replace(/\n+/g, ' '), underlaget(s, analyser, sagt).replace(/\n+/g, ' '));
+    if (lanat.length > sc.underlagOrd) fel.push(`${s.lag}: "${lanat.join(' ')}" står ordagrant i underlaget, säg det med egna ord`);
+  }
+  const egna = [...hc.fraser, ...u.rader];
+  const med = skrallar.map((s) => egna.filter((o) => har(s.skal, o)));
   const minst = Math.min(2, skrallar.length);
-  if (med < minst) fel.push(`bara ${med} av texterna har med ett av dina egna uttryck, din färdiga rad eller din Bielsa-spanska: ta med ett i minst ${minst}, där det passar`);
+  const antal = med.filter((x) => x.length).length;
+  if (antal < minst) fel.push(`bara ${antal} av texterna har med ett av dina egna uttryck eller en färdig rad: ta med ett i minst ${minst}, där det passar`);
+  for (const o of egna) if (med.filter((x) => x.includes(o)).length > 1) fel.push(`"${o}" står i flera av texterna: ta med det i en`);
   return fel;
+}
+
+// ---------- svenskan ----------
+
+// Meningarna i en text, i ordning och utan styckena.
+const meningarna = (t) => t.split(/\n+|(?<=[.!?…]["”»]?)\s+(?=[\p{Lu}"“”«])/u).filter(Boolean);
+
+// Språkvårdaren läser texterna mening för mening, utan underlaget. → [{i: textens nummer, mening, varfor, forslag}],
+// det som inte är bra svenska. Går den inte att få är listan tom: språket stoppar aldrig en text.
+export async function korrektur(skrallar, { claude = claudeSvar } = {}) {
+  const rader = skrallar.flatMap((s, i) => meningarna(s.skal).map((mening) => ({ i, mening })));
+  const redan = rader.flatMap(({ mening }, n) => sc.svengelska.filter(([re]) => re.test(mening)).map(([re, hellre]) => `Mening ${n + 1} är underkänd: "${mening.match(re)[0]}" säger man inte, men till exempel "${hellre}".`));
+  let nr = 0;
+  const texter = skrallar.map((s) => `${s.lag} vinner ${s.tecken === 0 ? 'hemma' : 'borta'} mot ${s.mot}:\n${meningarna(s.skal).map((m) => `${++nr}. ${m}`).join('\n')}`);
+  try {
+    const r = await claude({ system: `${sc.korrektur}\n\nHans egna uttryck: ${[...hc.fraser, ...hc.kryddor.filter((x) => !hc.danska.includes(x))].join(' · ')}`, prompt: [...texter, ...(redan.length ? [redan.join('\n')] : [])].join('\n\n'), model: hc.model, effort: hc.sprak.effort, timeoutMs: hc.sprak.timeoutMs, tools: [] });
+    const { meningar } = JSON.parse(r.content.slice(r.content.indexOf('{'), r.content.lastIndexOf('}') + 1));
+    return meningar.filter((x) => x && x.ok === false && rader[x.nr - 1]).map((x) => ({ ...rader[x.nr - 1], varfor: x.varfor || 'så säger man inte', forslag: typeof x.forslag === 'string' ? x.forslag.trim() : '' }));
+  } catch (e) {
+    if (e instanceof Stopp) throw e;
+    return [];
+  }
+}
+
+// Byter de underkända meningarna mot språkvårdarens förslag, en i taget och bara om texten sedan klarar kontrollerna
+// (duger). De nya meningarna läses en gång till. → skrällarna
+async function putsa(skrallar, anm, { duger, claude }) {
+  let ut = skrallar;
+  const byt = (lista) => lista.filter(({ i, mening, forslag }) => {
+    if (!forslag || forslag === mening || !ut[i].skal.includes(mening)) return false;
+    const nya = ut.map((s, j) => (j === i ? { ...s, skal: s.skal.replace(mening, () => forslag) } : s));
+    if (!duger(nya)) return false;
+    ut = nya;
+    return true;
+  });
+  const nya = new Set(byt(anm).flatMap((x) => meningarna(x.forslag)));
+  if (nya.size) byt((await korrektur(ut, { claude })).filter((x) => nya.has(x.mening)));
+  return ut;
 }
 
 const pct = (x) => `${Math.round(x * 100)} procent`;
@@ -205,11 +250,7 @@ export function fragan(kand, analyser, sagt = {}, u = null) {
     const l = sagt[k.id];
     return `${i + 1}. ${k.lag} vinner ${hemma ? 'hemma' : 'borta'} mot ${k.mot}. Spelbolagen ger laget ${pct(k.chans)} chans${k.folket == null ? '' : `, och ${pct(k.folket)} av raderna har med det`}.\nAnalysen: ${JSON.stringify(kallan(analyser[k.id]))}${l ? `\nDe som följer lagen säger: ${JSON.stringify(l.lagen)}` : ''}`;
   });
-  const bielsa = u ? Object.entries(u.bielsa) : [];
-  if (u) {
-    rader.push([`Dina uttryck: ${u.fraser.join(' · ')}.`, u.krydda && `Din färdiga rad, ordagrant och i högst en av texterna: ${u.krydda}`,
-      bielsa.length && `Dina Bielsa-ord, i högst en av texterna och om något som står i underlaget: ${bielsa.map(([nr, o]) => `${o.join(', ')} (match ${nr})`).join('; ')}.`].filter(Boolean).join('\n'));
-  }
+  if (u) rader.push(`Dina uttryck: ${u.fraser.join(' · ')}.\nDina färdiga rader, ordagrant och var och en i högst en av texterna: ${u.rader.join(' · ')}`);
   return `Matcherna:\n\n${rader.join('\n\n')}`;
 }
 
@@ -227,8 +268,11 @@ const lasSvar = (s) => {
 // → {ok: true, skrallar, meta} eller {ok: false, error}. Fel från Claude Code kastas.
 export async function valjSkrallar(kand, analyser, { persona, sagt = {}, seed = '', fasta = false, claude = claudeSvar }) {
   if (!kand.length) return { ok: true, skrallar: [], model: null, meta: { seconds: 0 } };
-  const u = uttrycken(kand, analyser, sagt, seed);
-  const opts = { system: `${persona.trim()}\n\n${fasta ? sc.fasta : sc.val}\n\n${sc.uppdrag}`, model: sc.model, effort: sc.effort, timeoutMs: sc.timeoutMs, tools: [] };
+  const u = uttrycken(kand, analyser, seed);
+  const opts = { system: `${persona.split(/\n\s*\n/).filter((x) => !PERSONA_BORT.test(x)).join('\n\n').trim()}\n\n${fasta ? sc.fasta : sc.val}\n\n${sc.uppdrag}`, model: sc.model, effort: sc.effort, timeoutMs: sc.timeoutMs, tools: [] };
+  // Den senaste texten som har klarat kontrollerna, med språkvårdarens anmärkningar rättade.
+  const duger = (skrallar) => !granskaSkrallar(skrallar.map((s) => ({ nr: kand.findIndex((k) => k.id === s.id) + 1, skal: s.skal.split('\n\n') })), kand, analyser, { sagt, u, fasta }).length;
+  const klar = async ({ anm, ...svar }) => ({ ...svar, skrallar: await putsa(svar.skrallar, anm, { duger, claude }) });
   const fraga = fragan(kand, analyser, sagt, u);
   let meddelande = fraga;
   let reserv = null;
@@ -239,15 +283,22 @@ export async function valjSkrallar(kand, analyser, { persona, sagt = {}, seed = 
     const svar = lasSvar(r.content);
     fel = svar ? granskaSkrallar(svar, kand, analyser, { sagt, u, fasta }) : ['svaret gick inte att läsa som JSON'];
     if (!fel.length) {
-      reserv = { ok: true, model: r.model, meta: r, skrallar: svar.map((s) => ({ ...kand[s.nr - 1], skal: skalet(s.skal) })) };
-      fel = n < 3 && svar.length ? [...rosten(reserv.skrallar, u), ...await sprakfel([
-        ...reserv.skrallar.map((k) => `${k.lag} vinner ${k.tecken === 0 ? 'hemma' : 'borta'} mot ${k.mot}:\n${k.skal}`),
-        `Underlaget:\n${reserv.skrallar.map((k) => underlaget(k, analyser, sagt)).join('\n\n')}`,
-      ], { claude, system: sc.granskning })] : [];
-      if (!fel.length) return reserv;
+      const skrallar = svar.map((s) => ({ ...kand[s.nr - 1], skal: skalet(s.skal) }));
+      const [anm, red] = await Promise.all([
+        skrallar.length ? korrektur(skrallar, { claude }) : [],
+        n < 3 && skrallar.length ? sprakfel([
+          ...skrallar.map((k) => `${k.lag} vinner ${k.tecken === 0 ? 'hemma' : 'borta'} mot ${k.mot}:\n${k.skal}`),
+          `Underlaget:\n${skrallar.map((k) => underlaget(k, analyser, sagt)).join('\n\n')}`,
+        ], { claude, system: sc.granskning }) : [],
+      ]);
+      reserv = { ok: true, model: r.model, meta: r, skrallar, anm };
+      // (svenskan rättas mening för mening i putsa, så bara den är inget skäl att skriva om allt)
+      fel = n < 3 && skrallar.length ? [...rosten(skrallar, u, analyser, sagt), ...red] : [];
+      if (!fel.length) return klar(reserv);
+      fel.push(...anm.map((x) => `"${x.mening}" är inte bra svenska: ${x.varfor}${x.forslag ? ` (till exempel "${x.forslag}")` : ''}`));
     }
     if (n === 2 && !reserv) break;
     meddelande = `${fraga}\n\nDitt förra svar:\n${r.content}\n\nDet här stämmer inte:\n- ${fel.join('\n- ')}\n\nSkriv om hela svaret som JSON.`;
   }
-  return reserv || { ok: false, error: `Skrällarna klarade inte kontrollen: ${fel.join('; ')}.` };
+  return reserv ? klar(reserv) : { ok: false, error: `Skrällarna klarade inte kontrollen: ${fel.join('; ')}.` };
 }
