@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T04:55:56.799Z",
+ "uppdaterad": "2026-12-29T05:14:26.564Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1235,10 +1235,10 @@
     "Liverpool"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-29T04:18:30.182Z",
+   "skriven": "2026-12-29T05:03:00.336Z",
    "rubrik": "Liverpool måste vinna varje match två gånger",
    "ingress": null,
-   "summering": "Villa vinner på halvfart och fruktar mest sina egna förväntningar. Liverpool tar ledningen men tappar greppet, och supportrarna vet inte riktigt vad laget är.",
+   "summering": "Villa har fått en bredd som supportrarna litar på, men fruktar ett långsamt mittfält och sina egna förväntningar. Liverpool kan inte hålla en ledning och vet inte om laget ska satsa eller vila.",
    "delar": [
     {
      "lag": "Aston Villa",
@@ -1248,6 +1248,13 @@
        "avsnitt": "13 GAMES UNBEATEN! Aston Villa 2-0 Leeds REACTION - The Villa Filler Podcast",
        "datum": "2026-12-27",
        "adress": "https://podcasters.spotify.com/pod/show/thevillafiller/episodes/13-GAMES-UNBEATEN--Aston-Villa-2-0-Leeds-REACTION---The-Villa-Filler-Podcast-e3v5vt4",
+       "typ": "podd"
+      },
+      {
+       "podd": "My Old Man Said — An Aston Villa Podcast",
+       "avsnitt": "How Villa Survived a Mad Night to Beat and Leapfrog Chelsea",
+       "datum": "2026-12-24",
+       "adress": "https://shows.acast.com/myoldmansaid/episodes/how-villa-survived-a-mad-night-to-beat-and-leapfrog-chelsea",
        "typ": "podd"
       },
       {
@@ -1387,13 +1394,13 @@
       }
      ],
      "text": [
-      "I podden The Villa Filler är rotationen, som för några månader sedan var en del av problemet, nu en av lagets största styrkor. Leeds slogs utan att gasen någonsin trycktes i botten, och värdarna anade att Liverpool fanns i bakhuvudet.",
-      "På forumet Vital Villa oroar man sig för att Boubacar Kamara och Ross Barkley inte klarar tempot, sedan en inhoppare från Leeds sprang rakt igenom laget två gånger.",
-      "Störst är ändå rädslan för förväntningarna: just när Villa borde vinna brukar laget göra en dålig match."
+      "Rotationen, som för några månader sedan kändes som en del av problemet, ser man i podden The Villa Filler nu som en av lagets största styrkor. Mot Leeds anade värdarna till och med att laget sparade på krafterna med Liverpool i bakhuvudet.",
+      "På forumet Vital Villa är oron en annan: Boubacar Kamara och Ross Barkley styrde mittfältet, men när en snabb inhoppare kom in sprang han två gånger rakt igenom laget.",
+      "Allra mest fruktar supportrarna förväntningarna, för det är precis när Villa ska vinna som laget brukar göra en dålig match. Och guldtron hänger på att hemmasegrarna börjar komma."
      ],
      "citat": {
-      "sagt": "Ett riktigt bra lackmustest på var det här Villa står just nu. Jag ser särskilt fram emot Liverpoolmatchen.",
-      "vem": null,
+      "sagt": "Att vinna den här utan att någonsin behöva trampa gasen i botten och spela för fullt tycker jag är väldigt lovande.",
+      "vem": "Dan Wiseman",
       "podd": "The Villa Filler Podcast",
       "typ": "podd",
       "datum": "2026-12-27"
@@ -1402,7 +1409,7 @@
       "Boubacar Kamara",
       "Ross Barkley"
      ],
-     "paSpel": "Lackmustestet, och hemmasegern som saknas för att guldtron ska hålla."
+     "paSpel": "Supportrarnas lackmustest, och chansen att äntligen vinna hemma medan guldtron lever."
     },
     {
      "lag": "Liverpool",
@@ -1411,6 +1418,13 @@
        "podd": "The Anfield Wrap",
        "avsnitt": "Misfiring Liverpool Drop More Points | The Anfield Wrap",
        "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "Positives, Negatives & Liverpool's Momentum | The Overview",
+       "datum": "2026-12-23",
        "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
        "typ": "podd"
       },
@@ -1496,39 +1510,6 @@
           "2026-12-28"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Lokaltidningen skriver att vänsterbacken Milos Kerkez är avstängd mot Aston Villa efter sitt femte gula kort för säsongen. Tränaren Iraola sa redan efter Hull-matchen att han räknade med att förlora Kerkez.",
-         "s": "b",
-         "podd": [
-          "Liverpool.com"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Lokaltidningen skriver att lagkaptenen Virgil van Dijk har missat de senaste fem matcherna med en knäskada. Han har varit borta betydligt längre än man först trodde, och det börjar väcka oro.",
-         "s": "h",
-         "podd": [
-          "Liverpool.com"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Lagkaptenen Virgil van Dijk har missat fem raka matcher med en knäskada. Tränaren Andoni Iraola sa till Sky Sports att klubben ger knät mer tid och att han inte är redo just nu.",
-         "s": "b",
-         "podd": [
-          "Liverpool.com"
-         ],
-         "datum": [
-          "2026-12-26"
-         ],
-         "typ": "lokal"
         }
        ]
       },
@@ -1567,29 +1548,70 @@
           "2026-12-28"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Lagets stora problem är enligt värdarna att anfallarna inte orkar prestera match efter match. Isak ser ena gången ut som världsklass och nästa gång som ett spöke, och Barcola tappar i matcherna han startar. Wirtz är undantaget med sin motor.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "En värd som går mer på Anfield frågar sig om supportrarna ens tycker om laget. Barcola får mycket skit från läktaren, Szoboszlai har gått från irriterande till hatad och Kerkez har hela publiken emot sig.",
+         "s": "h",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "En av värdarna vill att tränaren roterar mot Villa på bortaplan, som mot Bournemouth i ligacupen, och sparar de färskaste spelarna till Coventry och Sunderland. Där bör sex poäng vara lättare att ta.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-23"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "I The Anfield Wrap har man räknat: ledning i sex av de senaste åtta matcherna, men nästan aldrig ett andra mål, så laget måste vinna varje match två gånger. Ledningsmålen kommer dessutom sent i första halvlek, och efter paus går luften ur.",
-      "Värdarna är oense om Alexander Isak, som en av dem kallar i grunden opålitlig medan en annan tyckte att han var farlig hela första halvlek mot Hull. Ljuspunkten är högerkanten, där Rio Ngumoha och Jeremie Frimpong härjade fritt mot Hull.",
-      "På forumet NOT606 förstår man inte varför Ngumoha byttes ut."
+      "I The Anfield Wrap har man hittat säsongens formel: Liverpool tar ledningen och får sedan ”vinna en match två gånger”. Ledningsmålen kommer sent i första halvlek, alla andas ut och efter paus är trycket borta.",
+      "Om Villa Park är värdarna oense. En vill rotera och spara de piggaste till Coventry och Sunderland, en annan tror att Iraola, som inget fruktar mer än att bli överkörd som mot Chelsea, ställer upp sitt starkaste lag.",
+      "Alexander Isak delar också podden: den ene kallar honom en opålitlig målskytt som laget ändå hänger på, den andre tyckte inte att han gjorde en dålig match mot Hull."
      ],
      "citat": {
-      "sagt": "När jag tittar på Liverpool ser jag bara ett lag som ännu inte riktigt vet vad det är.",
+      "sagt": "Gillar vi supportrar ens det här laget? Jag kunde inte tro hur mycket skit Bradley Barcola fick på arenan.",
       "vem": null,
       "podd": "The Anfield Wrap",
       "typ": "podd",
-      "datum": "2026-12-28"
+      "datum": "2026-12-23"
      },
      "namn": [
-      "Alexander Isak",
-      "Rio Ngumoha",
-      "Jeremie Frimpong",
-      "Ngumoha"
+      "Iraola",
+      "Alexander Isak"
      ],
-     "paSpel": "Inte allt: podden nöjer sig gärna med oavgjort före Coventry och Sunderland."
+     "paSpel": "Oavgjort duger gott, frågan är bara om krafterna sparas till Coventry och Sunderland."
     }
    ]
   },
