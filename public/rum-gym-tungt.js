@@ -152,7 +152,7 @@ export function tungt(G) {
 
   // Dropparna faller från pannan, näsan och hakan, och blir blöta fläckar där de landar. Fläckarna torkar.
   const N = 40; const FL = 46;
-  const dropp = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: '#e4f3fc', roughness: 0.08, emissive: '#5d7482', emissiveIntensity: 0.55 }), N);
+  const dropp = new THREE.InstancedMesh(new THREE.LatheGeometry([[0, -1], [0.5, -0.87], [0.86, -0.5], [1, 0], [0.88, 0.45], [0.6, 0.95], [0.28, 1.6], [0, 2.3]].map(([x, y]) => new THREE.Vector2(x, y)), 12), new THREE.MeshStandardMaterial({ color: '#c3d6e0', roughness: 0.08, emissive: '#3f5462', emissiveIntensity: 0.5, transparent: true, opacity: 0.78 }), N);
   const flack = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 18).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#0b0d0e', roughness: 0.12, transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), FL);
   for (const m of [dropp, flack]) { m.frustumCulled = false; m.visible = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scen.add(m); }
   flack.receiveShadow = true; kast.push(dropp, flack);
@@ -164,7 +164,7 @@ export function tungt(G) {
     // (en punkt på huvudet: pannan, tinningen eller hakan, strax utanför huden)
     pp.set(Math.sin(a * 1.1) * P.rx * 1.02 * Math.sqrt(1 - hog * hog * 0.8), hog * P.ry, Math.cos(a * 1.1) * P.rz * 1.06 * Math.sqrt(1 - hog * hog * 0.8));
     o1.g.hc.updateWorldMatrix(true, false); d.p.copy(pp).applyMatrix4(o1.g.hc.matrixWorld);
-    d.f.set(slump(-1, 1) * (14 + 150 * kraft) + a * 60 * kraft, slump(0, 1) * 130 * kraft, 10 + 60 * kraft * slump(0, 1)); d.r = slump(1.8, 3.1); d.pa = true;
+    d.f.set(slump(-1, 1) * (14 + 150 * kraft) + a * 60 * kraft, slump(0, 1) * 130 * kraft, 10 + 60 * kraft * slump(0, 1)); d.r = slump(1.1, 1.9); d.pa = true;
   }
   // En bild fram. (Bara när någon är svettig: annars är det ingenting som ritas.)
   let levde = false;
@@ -179,7 +179,7 @@ export function tungt(G) {
     D.forEach((d, i) => {
       if (d.pa) {
         lever = true; d.f.y -= 620 * dt; d.p.addScaledVector(d.f, dt); const y = golv(d.p.x, d.p.z);
-        if (d.p.y < y + 1) { d.pa = false; const f = F1[nf = (nf + 1) % FL]; f.p.set(d.p.x, y + 0.35 + (nf % 9) * 0.02, d.p.z); f.s = 1; f.r = d.r * slump(1.5, 2.7); }
+        if (d.p.y < y + 1) { d.pa = false; const f = F1[nf = (nf + 1) % FL]; f.p.set(d.p.x, y + 0.35 + (nf % 9) * 0.02, d.p.z); f.s = 1; f.r = d.r * slump(2.4, 4.4); }
       }
       const l = d.pa ? 1 + Math.min(1.1, Math.abs(d.f.y) / 420) : 0; M4.compose(d.p, Q0, S3.set(d.r * (l ? 1 : 0), d.r * l, d.r * (l ? 1 : 0))); dropp.setMatrixAt(i, M4);
     });
@@ -192,10 +192,14 @@ export function tungt(G) {
   function flackar(o1) {
     const F = o1.F; const T = F.torso;
     const rita = (g, W, H) => {
-      const vat = (f) => { for (const [b, a] of [[16, 0.16], [8, 0.2], [0, 0.3]]) { g.save(); g.filter = 'none'; g.lineWidth = b * 2; g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = `rgba(12,10,16,${a})`; f(); g.fill(); if (b) g.stroke(); g.restore(); } };
+      // (mjuk kant: många tunna lager)
+      const vat = (f) => { g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = 'rgba(12,10,16,.052)'; for (let i = 13; i >= 0; i--) { f(); g.lineWidth = i * 3.4; g.fill(); if (i) g.stroke(); } };
       const spets = (x, b, h) => { g.beginPath(); g.moveTo(x - b, -30); g.bezierCurveTo(x - b * 0.9, h * 0.35, x - b * 0.42, h * 0.5, x - b * 0.12, h * 0.9); g.quadraticCurveTo(x, h * 1.02, x + b * 0.16, h * 0.86); g.bezierCurveTo(x + b * 0.5, h * 0.52, x + b * 0.86, h * 0.4, x + b, -30); g.closePath(); };
       vat(() => spets(W * 0.5, W * 0.13, H * 0.74)); vat(() => spets(W, W * 0.15, H * 0.8)); vat(() => spets(0, W * 0.15, H * 0.8));
       for (const x of [0.25, 0.75]) vat(() => { g.beginPath(); g.ellipse(W * x, H * 0.12, W * 0.075, H * 0.34, 0, 0, 7); });
+      // (tonas ut uppåt: duken slutar en bit under kragen)
+      const ton = g.createLinearGradient(0, 0, 0, H * 0.34); ton.addColorStop(0, '#000'); ton.addColorStop(0.35, 'rgba(0,0,0,.62)'); ton.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = ton; g.fillRect(0, 0, W, H * 0.34); g.globalCompositeOperation = 'source-over';
     };
     const map = v.canvasTex(512, 256, rita); kast.push(map);
     const m = new THREE.Mesh(new THREE.CylinderGeometry(F.w * 1.004, F.w * 0.958, T * 0.7, 44, 1, true, -Math.PI, Math.PI * 2), new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.55, depthWrite: false, opacity: 0 }));

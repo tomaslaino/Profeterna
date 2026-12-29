@@ -4159,7 +4159,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     andra.push(tur(() => import('./rum-saker.js').then((m) => m.saker(R.el, { calm: calm(), short, namn: tavelnamn, kant: kantutjamning(), pr: KVAL[R.kval].pr, enkel: Boolean(KVAL[R.kval].enkel) })).then((x) => { R.saker = x; if (x.numret) x.numret(hgNumret); R.sakDuk = R.el.querySelector('canvas.rum-saker'); sikt(R.sakDuk); kval(R.kval); frame(); }), 2)
       .catch((err) => console.warn('Rummet: sakerna kunde inte ritas', err)));
     // lysröret, neonen, skyltarna, skivan, uret, ramarna och paketen (rum-inredning.js)
-    andra.push(tur(() => import('./rum-inredning.js').then((m) => m.inredning(R.el, { calm: calm(), still, vagg: VAGG, ljus: () => ljusKlockan() })).then((x) => { R.inr = x; ljusKlockan(); tangenter(); x.namn(R.ramNamn); x.stopp(R.stopp); if (window.RumFolk && RumFolk.nattGrad) x.natt(RumFolk.nattGrad()); if (R.sak) sak(R.sak, null); frame(); }), 1)
+    andra.push(tur(() => import('./rum-inredning.js').then((m) => m.inredning(R.el, { calm: calm(), still, vagg: VAGG, ljus: () => ljusKlockan(), natt: window.RumFolk && RumFolk.nattGrad ? RumFolk.nattGrad() : 0 })).then((x) => { R.inr = x; ljusKlockan(); tangenter(); if (R.ramNamn != null) x.namn(R.ramNamn); x.stopp(R.stopp); if (window.RumFolk && RumFolk.nattGrad) x.natt(RumFolk.nattGrad()); if (R.sak) sak(R.sak, null); frame(); }), 1)
       .catch((err) => console.warn('Rummet: inredningen kunde inte ritas', err)));
     try {
       await tur(async () => {
@@ -4494,7 +4494,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // ←/→, pilarna bredvid Häng tillbaka eller ett svep i sidled bläddrar till omgången före och efter (bladdra), och
   // Häng tillbaka sätter tillbaka den. Under bladet kan man ropa till Hasse om poängen (protHasse), och ett klick
   // på en rad lägger fram matchbladet efter matchen (protMatch). Vänd bladet visar baksidan, utvärderingen
-  // (vandBladet), och bladet läggs alltid tillbaka med protokollet uppåt.
+  // (vandBladet), där ett klick på en miss lägger fram matchens eget blad (visaMiss), och bladet läggs alltid tillbaka med
+  // protokollet uppåt.
   function protokollet(pa = true, nu = false, fran = null) {
     const p = R.protokoll;
     if (!pa) {
@@ -4504,6 +4505,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       p.ut = true;
       urFokus(false, nu);
       if (p.blad) p.blad.ut(true);
+      lagerUt('protokollet-miss');
       lagerUt('protokollet');
       if (p.vand) p.vand.cancel();
       p.vand = null;
@@ -4548,37 +4550,44 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'Protokoll');
-    // från korktavlan står Häng tillbaka mellan pilarna till omgången före och efter (bladdra)
+    // från korktavlan står Häng tillbaka mellan pilarna till omgången före och efter (bladdra), och med en miss framme
+    // är pilarna till missen före och efter (visaMiss)
     const kork = fran && fran.kork ? fran.kork : null;
     const tillbaka = `<button type="button" class="rt-tillbaka">${fran ? 'Häng tillbaka' : 'Lägg tillbaka'}</button>`;
     el.innerHTML = RumBlock.html(sum, { tat: innerWidth < 555, matcher: true }) +
       `<div class="rp-rad"><button type="button" class="hs-ropa" data-rp="hasse" aria-expanded="false">${PROT_ROP}</button>` +
-      (kork ? `<span class="rp-blad"><button type="button" class="rt-pil" data-pil="-1" aria-label="Omgången före">←</button>${tillbaka}` +
-        '<button type="button" class="rt-pil" data-pil="1" aria-label="Omgången efter">→</button></span>' : tillbaka) +
+      (kork || bak ? `<span class="rp-blad${kork ? '' : ' pult'}"><button type="button" class="rt-pil" data-pil="-1">←</button>${tillbaka}` +
+        '<button type="button" class="rt-pil" data-pil="1">→</button></span>' : tillbaka) +
       (bak ? '<button type="button" class="hs-ropa rp-vand">Vänd bladet</button>' : '') + '</div>';
     for (const n of ['pointerdown', 'pointerup', 'pointermove', 'mouseover', 'wheel', 'touchstart', 'touchmove']) el.addEventListener(n, (e) => e.stopPropagation());
     R.el.append(mork, el);
     const rad = el.querySelector('.rp-rad');
     // Hasse, pratbubblan och spetsen: över bladet och under raden (rum-hasse-svar.js)
-    const q = R.protokoll = { el, mork, b: el.querySelector('.rum-block'), lapp: fran ? fran.lapp : null, sum, rad, hs: RumHasseSvar.mount(el, { fore: rad, calm }), hk: false, dx: 0, kork, bak: false, hojd: 0 };
+    const q = R.protokoll = { el, mork, b: el.querySelector('.rum-block'), lapp: fran ? fran.lapp : null, sum, rad, hs: RumHasseSvar.mount(el, { fore: rad, calm }), hk: false, dx: 0, kork, bak: false, miss: null, hojd: 0 };
     vandKnapp(q);
+    protPilar(q);
     el.addEventListener('click', (e) => {
       e.stopPropagation();
       // (ett svep med musen slutar med ett klick, som inte ska lägga tillbaka bladet)
       if (q.svept && e.timeStamp - q.svept < 500) return;
       const pil = e.target.closest('.rt-pil');
       if (pil) {
-        if (!pil.disabled) bladdra(Number(pil.dataset.pil));
+        if (!pil.disabled) stega(Number(pil.dataset.pil));
       } else if (e.target.closest('[data-rp="hasse"]')) protHasse(!q.hk);
       else if (e.target.closest('.rp-vand')) vandBladet();
       // ett klick på svaret: resten direkt
       else if (q.hs.i(e)) q.hs.hoppa();
-      else if (e.target.closest('.rt-tillbaka')) protokollet(false);
+      else if (e.target.closest('.rt-tillbaka')) {
+        if (q.miss == null) protokollet(false);
+        else visaMiss(null);
+      // en miss på baksidan: matchens eget blad
+      } else if (e.target.closest('.rum-block [data-miss]')) visaMiss(Number(e.target.closest('[data-miss]').dataset.miss));
       // en rad: matchbladet efter matchen
       else if (e.target.closest('.rum-block [data-rad]')) protMatch(Number(e.target.closest('[data-rad]').dataset.rad));
       else if (e.target.closest('.rum-block, .rp-rad')) return;
-      // utanför: först tystnar Hasse, sedan läggs bladet tillbaka
+      // utanför: först tystnar Hasse, sedan går en miss tillbaka till översikten, och sist läggs bladet tillbaka
       else if (q.hk) protHasse(false);
+      else if (q.miss != null) visaMiss(null);
       else protokollet(false);
     });
     // med musen: raden man pekar på tonas hela vägen över, så att det syns att den går att ta fram
@@ -4594,8 +4603,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     });
     el.addEventListener('pointerleave', () => pek(null));
     q.pekUt = () => pek(null);
-    if (kork) {
-      // ett svep i sidled över bladet bläddrar, som pilarna (fingret åt vänster: omgången efter)
+    if (kork || bak) {
+      // ett svep i sidled över bladet bläddrar, som pilarna (fingret åt vänster: omgången eller missen efter)
       let ned = null;
       el.addEventListener('pointerdown', (e) => { ned = e.isPrimary && !e.target.closest('.rp-rad') && !q.hs.i(e) ? [e.pointerId, e.clientX, e.clientY] : null; });
       el.addEventListener('pointercancel', () => { ned = null; });
@@ -4605,9 +4614,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         ned = null;
         if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
         q.svept = e.timeStamp;
-        bladdra(dx < 0 ? 1 : -1);
+        stega(dx < 0 ? 1 : -1);
       });
-      korkPilar(q);
     }
     passaProtokoll();
     R.vilar = true;
@@ -4683,9 +4691,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
 
   // ---------- bladet byts ----------
   //
-  // Ett annat blad i samma ställe: omgången (bladdra) eller sidan. bak: baksidan, om omgången har en
-  // (rum-utvardering.js). Framsidan läggs alltid dit först, eftersom baksidan får dess höjd.
-  function bytBlad(p, sum, bak) {
+  // Ett annat blad i samma ställe: omgången (bladdra), sidan eller missen (visaMiss). bak: baksidan, om omgången har en
+  // (rum-utvardering.js). miss: platsen bland missarna, eller null för översikten. Framsidan läggs alltid dit först,
+  // eftersom baksidan får dess höjd.
+  function bytBlad(p, sum, bak, miss = null) {
     if (p.pekUt) p.pekUt();
     const tat = innerWidth < 555;
     const lagg = (html) => {
@@ -4700,9 +4709,13 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     p.bak = Boolean(bak && RumUtvardering.av(sum.id));
     if (p.bak) {
       p.hojd = p.b.offsetHeight;
-      lagg(RumUtvardering.html(sum, { tat }));
+      lagg(miss == null ? RumUtvardering.html(sum, { tat }) : RumUtvardering.match(sum, miss, { tat }));
     }
+    p.miss = p.bak ? miss : null;
+    if (p.miss == null) lagerUt('protokollet-miss');
+    else lager('protokollet-miss', () => visaMiss(null));
     vandKnapp(p);
+    protPilar(p);
     passaProtokoll();
     p.el.scrollTop = 0;
   }
@@ -4754,7 +4767,52 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   function nastaBlad(p) {
     const n = p.nasta;
     p.nasta = 0;
-    if (n) bladdra(n);
+    if (n) stega(n);
+  }
+  // Ett steg åt sidan: missen före eller efter när en miss ligger framme, annars omgången (från korktavlan).
+  function stega(steg) {
+    const p = R.protokoll;
+    if (!p || p.ut) return;
+    if (p.miss == null) bladdra(steg);
+    else if (p.vand) p.nasta = steg;
+    else visaMiss(p.miss + steg);
+  }
+  // En miss på baksidan: matchens eget blad (RumUtvardering.match) glider in där översikten låg, och pilarna, ←/→ eller
+  // ett svep går till missen före och efter. i: platsen bland missarna, eller null tillbaka till översikten, som ligger där
+  // den låg.
+  function visaMiss(i) {
+    const p = R.protokoll;
+    if (!p || p.ut || p.lyft || !p.bak || i === p.miss) return;
+    // (på väg till en miss till: tillbaka går alltid)
+    if (p.vand) {
+      if (i != null) return;
+      p.vand.cancel();
+      p.vand = null;
+    }
+    if (i != null && (i < 0 || i >= RumUtvardering.antal(p.sum.id))) return;
+    if (p.hk) protHasse(false);
+    const fran = p.miss;
+    if (fran == null) p.rullad = p.el.scrollTop;
+    const byt = () => {
+      bytBlad(p, p.sum, true, i);
+      if (i == null) p.el.scrollTop = p.rullad || 0;
+      const k = i == null ? p.b.querySelector(`[data-miss="${fran}"]`) : null;
+      (k || p.el).focus({ preventScroll: true });
+    };
+    glid(p, i == null || (fran != null && i < fran) ? -1 : 1, byt);
+  }
+  // Bladet glider ut åt sidan och nästa in från andra hållet (steg 1: från höger).
+  function glid(p, steg, byt) {
+    if (calm()) {
+      byt();
+      return;
+    }
+    const sida = (s) => `translateX(${r1((s * 70) / (Number(p.b.style.zoom) || 1))}px) rotate(${s * 1.5}deg)`;
+    bytMed(p,
+      [[{ transform: 'none', opacity: 1 }, { transform: sida(-steg), opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }],
+      byt,
+      [[{ transform: sida(steg), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 210, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)' }],
+      () => nastaBlad(p));
   }
 
   // ---------- Hasse om poängen ----------
@@ -4903,9 +4961,16 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       { offset: 1, opacity: 1, transform: t(0, 0, 0, 1) },
     ];
   }
-  // Pilarna under protokollet från korktavlan: bara åt det håll där det finns en omgång.
-  function korkPilar(p) {
-    for (const b of p.el.querySelectorAll('.rt-pil')) b.disabled = !p.kork.lista[p.kork.i - Number(b.dataset.pil)];
+  // Pilarna under protokollet: bara åt det håll där det finns en omgång (från korktavlan) eller en miss, och ordet mellan
+  // dem är vägen tillbaka.
+  function protPilar(p) {
+    const miss = p.miss != null;
+    for (const b of p.rad.querySelectorAll('.rt-pil')) {
+      const steg = Number(b.dataset.pil);
+      b.disabled = miss ? p.miss + steg < 0 || p.miss + steg >= RumUtvardering.antal(p.sum.id) : !p.kork || !p.kork.lista[p.kork.i - steg];
+      b.setAttribute('aria-label', `${miss ? 'Missen' : 'Omgången'} ${steg < 0 ? 'före' : 'efter'}`);
+    }
+    p.rad.querySelector('.rt-tillbaka').textContent = miss ? 'Till översikten' : p.lapp || p.kork ? 'Häng tillbaka' : 'Lägg tillbaka';
   }
   // Bläddrar i protokollen från korktavlan: steg −1 är omgången före, 1 omgången efter. Bladet glider ut åt sidan
   // och nästa in från andra hållet, och den kupong som hänger på tavlan för omgången är borta från nålen i stället.
@@ -4933,20 +4998,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (plats >= 0) korkVand(0, Math.floor(plats / 4), true);
       p.lapp = korkLapp(x);
       if (p.lapp) p.lapp.classList.add('nere');
-      korkPilar(p);
+      protPilar(p);
       // (en pil som inte går längre tappar fokus: tangenterna ska ändå gälla bladet)
       if (!p.el.contains(document.activeElement)) p.el.focus({ preventScroll: true });
     };
-    if (calm()) {
-      byt();
-      return;
-    }
-    const sida = (s) => `translateX(${r1((s * 70) / (Number(p.b.style.zoom) || 1))}px) rotate(${s * 1.5}deg)`;
-    bytMed(p,
-      [[{ transform: 'none', opacity: 1 }, { transform: sida(-steg), opacity: 0 }], { duration: 150, easing: 'ease-in', fill: 'forwards' }],
-      byt,
-      [[{ transform: sida(steg), opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 210, easing: 'cubic-bezier(0.2, 0.6, 0.3, 1)' }],
-      () => nastaBlad(p));
+    glid(p, steg, byt);
   }
 
   // ---------- tidningen ----------
@@ -5153,7 +5209,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
       return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
-        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
+        // (den du är: samma val som i affären, och det följer med mellan rummen)
+        vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu } });
     };
     let bygge = null;
     const inne = async () => {
@@ -8964,15 +9022,16 @@ ${window.RumRegister ? RumRegister.nara() : ''}
           }
           return;
         }
-        // Esc tystar Hasse och lägger sedan tillbaka bladet, H ropar till honom, och från korktavlan
-        // bläddrar ←/→ till omgången före och efter
+        // Esc tystar Hasse, går från en miss till översikten och lägger sedan tillbaka bladet, H ropar till honom, och
+        // ←/→ bläddrar till missen eller, från korktavlan, omgången före och efter
         if (k === 'escape') {
           if (R.protokoll.hk) protHasse(false);
+          else if (R.protokoll.miss != null) visaMiss(null);
           else protokollet(false);
         } else if (k === 'h' && !e.repeat) protHasse(!R.protokoll.hk);
-        else if ((k === 'arrowleft' || k === 'arrowright') && R.protokoll.kork) {
+        else if ((k === 'arrowleft' || k === 'arrowright') && (R.protokoll.kork || R.protokoll.miss != null)) {
           e.preventDefault();
-          bladdra(k === 'arrowleft' ? -1 : 1);
+          stega(k === 'arrowleft' ? -1 : 1);
         }
         return;
       }

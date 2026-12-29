@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import uc from '../../config/utvardering.js';
 import comp from '../../config/competitions.js';
+import { tabellen, vagen } from './parametrar.mjs';
 
 const C = uc.tecken;
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
@@ -24,9 +25,23 @@ const lista = (l) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} 
 const summa = (l, f) => l.reduce((s, x) => s + (f(x) || 0), 0);
 const antal = (n, en, flera) => `${n} ${n === 1 ? en : flera}`;
 
-async function hamta(url, fetchImpl) {
+// (ESPN svarar 403 en stund när frågorna kommer för tätt, och då väntar alla)
+let paus = null;
+let nasta = 0;
+async function hamta(url, fetchImpl, forsok = 1) {
+  if (paus) await paus;
+  // (och frågorna till ESPN går i en jämn takt)
+  if (url.startsWith(ESPN) && fetchImpl === globalThis.fetch) {
+    const nar = Math.max(Date.now(), nasta);
+    nasta = nar + C.taktMs;
+    await new Promise((ok) => { setTimeout(ok, nar - Date.now()); });
+  }
   const res = await fetchImpl(url, { signal: AbortSignal.timeout(30000), headers: { accept: 'application/json' } });
   if (res.status === 404) return null;
+  if ((res.status === 403 || res.status === 429) && forsok < 4) {
+    paus = paus || new Promise((ok) => { setTimeout(ok, C.pausSek * 1000); }).then(() => { paus = null; });
+    return hamta(url, fetchImpl, forsok + 1);
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status} (${url.replace(/\?.*$/, '')})`);
   return res.json();
 }
@@ -65,7 +80,7 @@ export function iKorthet(r) {
   const c = r && r.header && r.header.competitions && r.header.competitions[0];
   if (!c || !(c.status && c.status.type && c.status.type.completed)) return null;
   const lag = {};
-  for (const x of c.competitors || []) lag[x.homeAway] = { id: String(x.team.id), namn: x.team.displayName, mal: Number(x.score) || 0, upp: null, elva: [], bank: [], min: {}, avslut: [], malmin: [], rott: [], gula: [] };
+  for (const x of c.competitors || []) lag[x.homeAway] = { id: String(x.team.id), namn: x.team.displayName, mal: Number(x.score) || 0, upp: null, elva: [], bank: [], min: {}, avslut: [], malmin: [], skyttar: [], passare: [], straff: 0, rott: [], gula: [], st: null };
   if (!lag.home || !lag.away) return null;
   const av = (id) => (lag.home.id === String(id) ? lag.home : lag.away.id === String(id) ? lag.away : null);
   const plats = new Map();
@@ -87,7 +102,19 @@ export function iKorthet(r) {
     if (/substitution/i.test(typ) && vem[0] && vem[1]) { l.min[vem[0]] = 90 - minut(e); l.min[vem[1]] = minut(e) - (90 - (l.min[vem[1]] ?? 90)); }
     else if (/red card/i.test(typ) && vem[0]) { l.rott.push({ id: vem[0], m: minut(e) }); l.min[vem[0]] = Math.min(l.min[vem[0]] ?? 0, minut(e)); }
     else if (/yellow card/i.test(typ) && vem[0]) l.gula.push(vem[0]);
-    else if (/goal|penalty - scored/i.test(typ) && !/disallowed|no goal/i.test(typ)) l.malmin.push(minut(e));
+    else if (/goal|penalty - scored/i.test(typ) && !/disallowed|no goal/i.test(typ)) {
+      l.malmin.push(minut(e));
+      // (självmål har motståndarens spelare som skytt)
+      if (vem[0] && !/own goal/i.test(typ)) { l.skyttar.push(vem[0]); if (vem[1]) l.passare.push(vem[1]); }
+    }
+    if (/^penalty - /i.test(typ)) l.straff += 1;
+  }
+  // Lagets siffror i matchen: bollinnehavet, passningarna, hörnorna, räddningarna …
+  for (const t of (r.boxscore && r.boxscore.teams) || []) {
+    const l = lag[t.homeAway];
+    if (!l) continue;
+    const st = Object.fromEntries((t.statistics || []).map((x) => [x.name, Number(x.displayValue)]));
+    if (st.possessionPct > 0) l.st = { boll: st.possessionPct, pass: st.totalPasses || null, skott: st.totalShots || 0, malskott: st.shotsOnTarget || 0, horn: st.wonCorners || 0, radd: st.saves || 0, foul: st.foulsCommitted || 0, inl: st.totalCrosses || null, lang: st.totalLongBalls || null };
   }
   for (const x of r.commentary || []) {
     const text = String(x.text || '');
@@ -96,7 +123,41 @@ export function iKorthet(r) {
     const l = [lag.home, lag.away].find((y) => platt(y.namn) === platt(vem));
     if (l && !/converts the penalty|penalty/i.test(text)) l.avslut.push(avslut(text, Math.round((x.time && x.time.value) / 60) || 0, plats));
   }
-  return { id: String(r.header.id || c.id), d: c.date, liga: (r.header.league && r.header.league.slug) || null, lag };
+  const v = r.gameInfo && r.gameInfo.venue;
+  return { id: String(r.header.id || c.id), d: c.date, liga: (r.header.league && r.header.league.slug) || null, ort: (v && v.address && v.address.city) || null, neutral: Boolean(c.neutralSite), lag };
+}
+
+// ---------- platsen och vädret ----------
+//
+// Open-Meteo, utan nyckel: orten slås upp en gång (orter.json i minnet) och vädret hämtas för de två timmarna från avspark.
+// Går det inte att hämta blir det null, och då räknas varken resan eller vädret.
+
+const orter = new Map();
+async function platsen(ort, { fetchImpl, minne }) {
+  if (!ort) return null;
+  ort = ort.split(',')[0].trim();
+  const fil = minne && path.join(minne, 'orter.json');
+  if (!orter.size && fil && fs.existsSync(fil)) { try { for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync(fil, 'utf8')))) orter.set(k, v); } catch { /* slås upp igen */ } }
+  if (orter.has(ort)) return orter.get(ort);
+  try {
+    const j = await hamta(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ort)}&count=5&countryCode=GB`, fetchImpl);
+    // (den största orten med namnet)
+    const t = ((j && j.results) || []).sort((a, b) => (b.population || 0) - (a.population || 0))[0];
+    orter.set(ort, t ? [Math.round(t.latitude * 1000) / 1000, Math.round(t.longitude * 1000) / 1000] : null);
+    if (fil) { fs.mkdirSync(minne, { recursive: true }); fs.writeFileSync(fil, JSON.stringify(Object.fromEntries(orter))); }
+  } catch { return null; }
+  return orter.get(ort);
+}
+async function vadret(plats, d, fetchImpl) {
+  if (!plats) return null;
+  try {
+    const dag = d.slice(0, 10);
+    const j = await hamta(`https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=${plats[0]}&longitude=${plats[1]}&start_date=${dag}&end_date=${dag}&hourly=temperature_2m,precipitation,wind_gusts_10m`, fetchImpl);
+    const h = Number(d.slice(11, 13));
+    const tim = (k) => j.hourly[k].slice(h, h + 2).filter((x) => x != null);
+    if (!tim('wind_gusts_10m').length) return null;
+    return { by: Math.round(Math.max(...tim('wind_gusts_10m'))), regn: Math.round(tim('precipitation').reduce((a, b) => a + b, 0) * 10) / 10, temp: Math.round(tim('temperature_2m')[0]) };
+  } catch { return null; }
 }
 
 // ---------- lagens matcher ----------
@@ -120,8 +181,28 @@ async function matchen(m, { fetchImpl, minne }) {
   const k = iKorthet(await hamta(`${ESPN}/${m.liga || 'all'}/summary?event=${m.id}`, fetchImpl));
   if (!k) return null;
   k.v = C.version;
+  k.plats = await platsen(k.ort, { fetchImpl, minne });
+  k.vader = await vadret(k.plats, k.d, fetchImpl);
   if (fil) { fs.mkdirSync(minne, { recursive: true }); fs.writeFileSync(fil, JSON.stringify(k)); }
   return k;
+}
+
+// Ligans tabell som den stod före avspark, ur ESPN:s resultat månad för månad. → tabellen (parametrar.mjs), eller null.
+const manader = new Map();
+async function ligan(liga, avspark, fetchImpl) {
+  const ut = [];
+  const slut = avspark.slice(0, 7).replace('-', '');
+  for (let ar = sasongen(avspark), man = 8, m = `${ar}08`; m <= slut; man += 1, ar += man > 12 ? 1 : 0, man = man > 12 ? 1 : man, m = `${ar}${String(man).padStart(2, '0')}`) {
+    const k = `${liga}:${m}`;
+    if (!manader.has(k)) manader.set(k, hamta(`${ESPN}/${liga}/scoreboard?dates=${m}&limit=1000`, fetchImpl));
+    try { ut.push(...(((await manader.get(k)) || {}).events || [])); } catch { manader.delete(k); return null; }
+  }
+  return tabellen(ut.flatMap((e) => {
+    const c = e.competitions && e.competitions[0];
+    if (!c || !(c.status && c.status.type && c.status.type.completed) || Date.parse(e.date) >= Date.parse(avspark) - 3 * 3600000) return [];
+    const x = (s) => c.competitors.find((y) => y.homeAway === s);
+    return [{ h: String(x('home').team.id), b: String(x('away').team.id), hm: Number(x('home').score), bm: Number(x('away').score) }];
+  }));
 }
 
 // ---------- tränarna ----------
@@ -319,8 +400,9 @@ function forLaget(ms, { avspark, senaste, stats, spelare, tranare, nu }) {
 }
 
 // Tecknen för matchen, eller null när lagens matcher inte går att läsa. d: matchens fil på sajten. medElvan: ta med
-// startelvan i matchen själv (utvärderingen). minne: mappen där spelade matcher sparas.
-export async function tecknen(d, { fetchImpl = globalThis.fetch, minne = null, medElvan = false } = {}) {
+// startelvan i matchen själv (utvärderingen). minne: mappen där spelade matcher sparas. folk: svenska folkets andelar i procent.
+// → { lag: { lagets namn: siffrorna }, vag: vågen (parametrar.mjs), vagFore: vågen utan startelvan, så som den såg ut dagen före }.
+export async function tecknen(d, { fetchImpl = globalThis.fetch, minne = null, medElvan = false, folk = null } = {}) {
   const m = d.match;
   const liga = LIGA[m.comp];
   if (!liga || m.type === 'intl') return null;
@@ -331,7 +413,11 @@ export async function tecknen(d, { fetchImpl = globalThis.fetch, minne = null, m
   const avspark = m.kickoff;
   const nu = medElvan ? iKorthet(s) : null;
   const wiki = await tranarna(avspark, fetchImpl);
+  const tabell = await ligan(liga, avspark, fetchImpl).catch(() => null);
+  const v = s.gameInfo && s.gameInfo.venue;
+  const plats = await platsen((v && v.address && v.address.city) || null, { fetchImpl, minne });
   const ut = {};
+  const lag = {};
   for (const sida of ['home', 'away']) {
     const l = await schemat(id[sida], avspark, fetchImpl);
     const ms = (await alla(l, (x) => matchen(x, { fetchImpl, minne }))).filter(Boolean).map((k) => {
@@ -339,22 +425,35 @@ export async function tecknen(d, { fetchImpl = globalThis.fetch, minne = null, m
       return { ...k, hemma, vi: hemma ? k.lag.home : k.lag.away, de: hemma ? k.lag.away : k.lag.home };
     });
     const t = (d.teams && d.teams[sida]) || {};
-    ut[m[sida]] = forLaget(ms, {
-      avspark, senaste: t.senaste, stats: t.stats, spelare: d.squads && d.squads[sida] && d.squads[sida].players, tranare: tranaren(wiki, m[sida]),
-      nu: nu && { vi: nu.lag[sida] },
-    });
+    const spelare = d.squads && d.squads[sida] && d.squads[sida].players;
+    const tranare = tranaren(wiki, m[sida]);
+    ut[m[sida]] = forLaget(ms, { avspark, senaste: t.senaste, stats: t.stats, spelare, tranare, nu: nu && { vi: nu.lag[sida] } });
+    lag[sida] = { namn: m[sida], id: id[sida], ms, stats: t.stats, xg: t.senaste, spelare, tranare, upp: nu && nu.lag[sida].upp, elva: nu && nu.lag[sida].elva };
   }
-  return ut[m.home] && ut[m.away] ? ut : null;
+  if (!ut[m.home] || !ut[m.away]) return null;
+  const nasta = Object.fromEntries(['home', 'away'].map((x) => [x, d.teams && d.teams[x] && d.teams[x].schedule && d.teams[x].schedule.next]));
+  const mk = d.prediction && d.prediction.baselines && d.prediction.baselines.market;
+  const ctx = {
+    avspark, liga, tabell, streck: C.streck[m.comp] || null, plats, vader: await vadret(plats, avspark, fetchImpl), domare: d.referee, nasta,
+    moten: ((d.pastMeetings && d.pastMeetings.list) || []).filter((x) => x.date < avspark.slice(0, 10)).map((x) => (x.home === m.home ? { vi: x.score.home, de: x.score.away } : { vi: x.score.away, de: x.score.home })),
+    p: (d.prediction && d.prediction.p) || null, marknad: (mk && mk.p) || null, folk,
+  };
+  const utan = { home: { ...lag.home, elva: null, upp: null }, away: { ...lag.away, elva: null, upp: null } };
+  return { lag: ut, vag: vagen(lag, ctx), vagFore: medElvan ? vagen(utan, ctx) : null };
 }
+
+// Vågen i ord, för Claude: det tydligaste först.
+export const iOrd = (vag) => (vag || []).map((x) => ({ tecken: uc.slag[x.id] || x.id, 'talar för': x.till === 'X' ? 'oavgjort' : x.till === 'home' ? 'hemmalaget' : 'bortalaget', tydlighet: x.z >= 2.2 ? 'mycket tydligt' : x.z >= C.tydligt ? 'tydligt' : 'svagt', underlag: x.text }));
 
 // Tecknen så som analysen, arkivet och lärdomarna får dem: utan matcherna var för sig och utan startelvan, som inte är
 // känd när analysen skrivs.
 export function kortTecken(t) {
   if (!t) return null;
-  return Object.fromEntries(Object.entries(t).map(([lag, x]) => {
+  const lag = Object.fromEntries(Object.entries(t.lag).map(([namn, x]) => {
     const { formen, spelarna, ...resten } = x;
     const { 'senaste fem': _fem, ...form } = formen || {};
     const { 'startelvan i matchen, känd en timme före avspark': _elvan, ...sp } = spelarna || {};
-    return [lag, { ...resten, formen: form, ...(Object.keys(sp).length ? { spelarna: sp } : {}) }];
+    return [namn, { ...resten, formen: form, ...(Object.keys(sp).length ? { spelarna: sp } : {}) }];
   }));
+  return { ...lag, 'alla tecken, det tydligaste först': iOrd(t.vagFore || t.vag) };
 }
