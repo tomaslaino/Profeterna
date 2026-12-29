@@ -9,6 +9,7 @@
 //                på de strukna strecken tar tillbaka ett.
 //   klockan      vilan mellan seten: 1:30 räknas ner efter ett tryck, och piper.
 //   bandspelaren samma radio som i affären (rum-radio.js).
+//   gänget       som vid bordet i affären: ett tecken tillbaka, och du är den du klickade på (rum-gym-klick.js).
 //
 // Gänget tränar av sig självt och går mellan redskapen: en ligger i bänkpressen, en står på pallen bakom och passar
 // (händerna följer stången, och tar i när den sista fastnar), den tredje lyfter för sig själv. Efter varje set byter de:
@@ -28,6 +29,7 @@
 
 import { lokal } from './rum-gym-lokal.js';
 import { tungt } from './rum-gym-tungt.js';
+import { klicken } from './rum-gym-klick.js';
 import { andetag, avtryckVid, darr, fotLutar, gung, iLuften, mj, rull, sattet, stegplan, svingen, vinkel } from './rum-gym-gang.js';
 
 const DEG = Math.PI / 180;
@@ -140,7 +142,7 @@ const ARMAR = 1.2;
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
 // o: { v: verkstaden, el, duk, calm, frys: tid eller null, data(): Promise<{ rounds, gjort }>, spara(vem, steg),
-//      radio: { pa(), tryck() } }
+//      radio: { pa(), tryck() }, vem: { jag(), valj(vem), ingen() } }
 export async function gym(o) {
   const { v, el, duk } = o;
   const { THREE, r, LATT, tex, knit, denim } = v;
@@ -493,7 +495,8 @@ export async function gym(o) {
     g.torso.position.copy(P.h); g.torso.position.y += 3; g.torso.quaternion.copy(P.q);
     g.torso.children[0].rotation.set(0, 0.4 * P.bx[0], 0.55 * P.bx[1]); // (mindre än benen: annars sticker de ut genom tröjan)
     g.hg.quaternion.copy(P.hu).slerp(E(o1.bp + 0.05 * o1.flas, o1.by, 0.07 * Math.sin(o1.by) + o1.luta, 'YXZ'), mjuk(o1.bw)).premultiply(E(o1.trog.x, o1.trog.y, o1.trog.z));
-    g.torso.updateMatrix();
+    const nick = HEJ.huvud(o1); if (nick) g.hg.quaternion.multiply(nick);
+    g.torso.updateMatrix(); const armarnas = o1.Pa = HEJ.armar(o1, g.torso.matrix);
     o1.ben.forEach((b, j) => {
       const H = V(b.s * F.w * 0.4, -4, 0).applyQuaternion(P.qb).add(P.h); H.y += 4;
       const A = P.f[j].p.clone();
@@ -508,8 +511,8 @@ export async function gym(o) {
       b.fot.position.set(0, -5.5, 2).applyQuaternion(P.f[j].q).add(A); b.fot.quaternion.copy(P.f[j].q);
     });
     o1.arm.forEach((x, i) => {
-      const a = P.a[i]; const A = x.A; const H = x.H[a.t];
-      x.H.grepp.visible = a.t === 'grepp'; x.H.vila.visible = a.t === 'vila';
+      const a = armarnas[i]; const A = x.A; const H = x.H[a.t];
+      for (const [namn, h] of Object.entries(x.H)) h.visible = namn === a.t;
       const S = A.S.clone(); S.y += P.bx[2]; S.applyMatrix4(g.torso.matrix);
       H.position.copy(a.p); H.quaternion.copy(a.q);
       const W = H.userData.wrist.clone().applyQuaternion(a.q).add(a.p);
@@ -532,8 +535,9 @@ export async function gym(o) {
     if (o1.qF) { const d = q1.copy(o1.qF).invert().multiply(P.q); const s = d.w < 0 ? -1.1 : 1.1; o1.trog.x -= d.x * s; o1.trog.y -= d.y * s; o1.trog.z -= d.z * s; } else o1.qF = Qn();
     o1.qF.copy(P.q); o1.trog.multiplyScalar(Math.exp(-dt * 6.5)).clampLength(0, 0.32);
     o1.luta += (o1.lutaM - o1.luta) * (1 - Math.exp(-dt * 3));
-    if (o1.blick) {
-      const d = o1.blick.clone().sub(huvudet(o1)).applyQuaternion(q1.copy(P.q).invert());
+    const blick = HEJ.blick(o1);
+    if (blick) {
+      const d = blick.clone().sub(huvudet(o1)).applyQuaternion(q1.copy(P.q).invert());
       const h = Math.min(dt, 0.05);
       // (målet glider också, så att huvudet kommer i gång mjukt och inte med ett ryck)
       const g = 1 - Math.exp(-h * 9); if (o1.bw < 0.02) { o1.gy = o1.by; o1.gp = o1.bp; }
@@ -545,7 +549,7 @@ export async function gym(o) {
     if (t - o1.blinkT > 0.13 && o1.blinkN == null) o1.blinkN = t + slump(1.4, 5.6);
     if (o1.blinkN != null && t > o1.blinkN) { o1.blinkT = t; o1.blinkN = null; }
     o1.bw += (bw - o1.bw) * (1 - Math.exp(-dt * 5));
-    const a = o1.ans; const mal = o1.min[TU.minen(o1)];
+    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))];
     if (mal !== a.nu) { a.fran = a.f > 0.5 ? a.nu : a.fran; a.nu = mal; a.f = 0; }
     a.f = Math.min(1, a.f + dt / 0.2);
   }
@@ -897,6 +901,11 @@ export async function gym(o) {
     antal: (i) => { SK.antal = i; handelse('tio', i); }, klar: (o1) => handelse('klar', o1.vem), avbryt: () => SK.avbryt,
   });
   for (const o1 of folk) TU.ny(o1);
+  // Klicken på gänget (rum-gym-klick.js)
+  const HEJ = klicken({
+    THREE, V, E, v, kam, MOT_EN, handQ, huvudet, folk, sp, calm: o.calm, nu: () => t,
+    pamattan: (o1) => SK.nu === o1 && o1.var === 'matta', slapper: (o1) => Bk.passar === o1 && Bk.redo && Bk.fas === 'pressar',
+  });
   function* betala(o1) {
     o1.blick = null; SK.antal = 0; SK.avbryt = false; o1.motvillig = true;
     const [x, z] = lokalt(MA, 0, STAR_Z);
@@ -1001,7 +1010,7 @@ export async function gym(o) {
       for (const f of P.f) satt(kl1.set(0, -3, 8).applyQuaternion(f.q).add(f.p), 17);
       satt(kl1.copy(P.h), F.w * 0.86); satt(kl1.set(0, F.torso * 0.62, 0).applyQuaternion(P.q).add(P.h), F.w * 0.96);
       satt(huvudet(o1), F.head.rx * 0.95);
-      for (const a of P.a) satt(a.p, 8);
+      for (const a of o1.Pa || P.a) satt(a.p, 8);
     }
     for (const s of stangT ? [stangB, stangT] : [stangB]) for (const q of [-1, 1]) satt(kl1.set(q * 122, 0, 0).applyQuaternion(s.quaternion).add(s.position), 25);
   }
@@ -1015,6 +1024,31 @@ export async function gym(o) {
   for (const k of KEYS) { knapp(`rad-${k}`, () => tryckRad(k)); knapp(`gjort-${k}`, () => angra(k)); }
   knapp('klocka', () => tryckKlocka()).setAttribute('aria-label', 'Vilan mellan seten');
   knapp('band', () => tryckBand()).setAttribute('aria-label', 'Bandspelaren');
+  // Gänget: klicket går till den som syns där, också framför tavlan (en capture-lyssnare, före knapparna). Med fingret
+  // räknas en bit runt om också, men då inte på en knapp.
+  const jag = () => { const k = o.vem && o.vem.jag(); return (k && folk.find((x) => x.vem === k)) || null; };
+  const plats1 = (e) => { const b = el.getBoundingClientRect(); return [((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2]; };
+  const mork = (e) => e.target.closest('.gym-morker');
+  let typ = 'mouse'; let rorT = 0; let stillT = 0;
+  function paFolk(e) {
+    if (mork(e) || !e.detail) return;
+    const b = e.target.closest('.gym-knapp'); const o1 = HEJ.under(...plats1(e), typ === 'mouse' || b ? 0 : 9);
+    if (!o1) { if (!b && o.vem && jag()) { o.vem.ingen(); HEJ.spegla(null); tavlan(); if (o.calm) bild(); } return; }
+    e.stopPropagation(); e.preventDefault();
+    HEJ.klick(o1);
+    if (o.vem && jag() !== o1 && o.vem.valj(o1.vem)) tavlan();
+    if (o.calm) stillaTecken(o1);
+  }
+  // (utan rörelse: tecknet som en bild en stund, som i affären)
+  function stillaTecken(o1) { const h = o1.klickt; if (!h) return; h.at = t - Math.min(1.1, (h.slut - h.at) / 2); h.slut = t + 9; bild(); clearTimeout(stillT); stillT = setTimeout(() => { for (const x of folk) x.klickt = null; bild(); }, 2300); }
+  function markor(e) {
+    typ = e.pointerType; if (o.calm || mork(e)) return;
+    const ms = performance.now(); if (e.type === 'pointermove' && ms - rorT < 60) return; rorT = ms;
+    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') HEJ.peka(HEJ.under(...p));
+  }
+  const borta = () => HEJ.peka(null);
+  const LYSSNA = [['click', paFolk], ['pointerdown', markor], ['pointermove', markor], ['pointerleave', borta]];
+  for (const [n, f] of LYSSNA) el.addEventListener(n, f, true);
   // knapparna ligger över det de hör till i bilden
   function lagg(b, horn) {
     const q = horn.map((p) => p.clone().project(kam)); const x = q.map((p) => (p.x + 1) / 2 * W); const y = q.map((p) => (1 - p.y) / 2 * H);
@@ -1032,7 +1066,7 @@ export async function gym(o) {
       kn[`rad-${k}`].disabled = !d || !d.kvar;
     }
   }
-  function tavlan() { L.tavla.rita(SK.data, SK.streck); knapparna(); }
+  function tavlan() { L.tavla.rita(SK.data, SK.streck, (jag() || {}).vem); knapparna(); }
 
   let ljud = null;
   function pip(hz = 880, tid = 0.09, styrka = 0.12, om = 0) {
@@ -1106,7 +1140,7 @@ export async function gym(o) {
     if (sist && ms - sist < 400) kanna(ms - sist, Math.max(mal, 16.7));
     sist = ms;
     steg(d);
-    if (SK.streck) { SK.streck.p = kl((t - SK.streck.fran) / 0.55); if (SK.streck.p >= 1) SK.streck.klart(); else L.tavla.rita(SK.data, SK.streck); }
+    if (SK.streck) { SK.streck.p = kl((t - SK.streck.fran) / 0.55); if (SK.streck.p >= 1) SK.streck.klart(); else L.tavla.rita(SK.data, SK.streck, (jag() || {}).vem); }
     if (o.radio.pa() !== L.bandspelare.spelar) L.bandspelare.pa(o.radio.pa());
     bild();
   }
@@ -1128,7 +1162,7 @@ export async function gym(o) {
   let nyT = 0;
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
 
-  const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { visa, tavlan, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
+  const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { visa, tavlan, HEJ, jag, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
   if (prov) window.__gym = prov;
 
   const har = {
@@ -1138,6 +1172,7 @@ export async function gym(o) {
       removeEventListener('resize', nyStorlek); document.removeEventListener('visibilitychange', synlig);
       if (vaken) vaken.release().catch(() => {});
       if (ljud) ljud.close().catch(() => {});
+      clearTimeout(stillT); for (const [n, f] of LYSSNA) el.removeEventListener(n, f, true);
       for (const b of Object.values(kn)) b.remove();
     },
     // (när den svarta skärmen täcker: allt som bara gymmet använde lämnar grafikminnet)

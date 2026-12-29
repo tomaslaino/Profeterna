@@ -2666,6 +2666,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   gymmet? Kom ihåg att det ska passa temat." Av fyra förslag (ett mittuppslag från 1974, stenlyftet i München 1967,
   *Rovdjuret* och *Terminator 2*) valde användaren stenlyftet, och sedan "Gör den större". Se *Stenlyftet* under
   [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+- **Klicka på gänget i gymmet (2026-12-29, användarens önskemål):** "Kan du fixa så att man kan klicka på var och en av oss
+  även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
+  och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
+  rör sig inte ryckigare än förut (som mest 5,7 meter i sekunden, mot 5,1). Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8736,6 +8740,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
 - **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
   knappt en fjärdedel mindre.
+- **Klicka på gänget** ([public/rum-gym-klick.js](public/rum-gym-klick.js)): som vid bordet i affären. Hen ger ett tecken
+  (samma som där, och biceps), och du blir den du klickade på om hen inte har lämnat in (`RumFolk.valj`): valet är detsamma
+  i båda rummen. Då dras ett kritstreck under namnet på tavlan, och figuren tittar på markören eller fingret. Ett klick där
+  inget går att klicka gör dig till ingen igen. Ingen släpper stången för att vinka: den som håller i något nickar och ger
+  tecknet när händerna är fria (`sen`), den som passar släpper med ena handen så länge stången går lätt, den som ligger på
+  mattan skakar på huvudet, och den som är slut ber en vänta. Tecknet ligger ovanpå det hen gör och ändrar aldrig `o1.P`.
+  Ett klick på en figur rör aldrig skulden.
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,

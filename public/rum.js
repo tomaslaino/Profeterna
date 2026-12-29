@@ -5153,7 +5153,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
       return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
-        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() } });
+        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
+        // (den du är: samma val som i affären, och det följer med mellan rummen)
+        vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu } });
     };
     let bygge = null;
     const inne = async () => {

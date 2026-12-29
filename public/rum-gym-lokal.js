@@ -16,7 +16,8 @@
 //     v: verkstaden i rum-3d.js (gängets duk och byggare)
 //     TEL: telefonen på höjden (smalare och högre rum, hantlar i stället för plattformen)
 //     MATT: var allt står (MATTEN i rum-gym.js)
-//     tavla.rita(data, streck)   krittavlan: { DL: { kvar, gjort } … }; streck { vem, p }: strecket som dras just nu
+//     tavla.rita(data, streck, jag)   krittavlan: { DL: { kvar, gjort } … }; streck { vem, p }: strecket som dras just nu;
+//                                jag: den du är
 //     klocka.satt(text, svag)    siffrorna
 //     bandspelare.pa(true)       lampan
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
@@ -472,7 +473,7 @@ export function lokal(v, { TEL, MATT }) {
     const n = Math.max(1, Math.min(ryms, d.kvar + gjort));
     return { n: d.kvar + gjort ? n : 0, gjort: Math.min(gjort, n), steg: Math.min(74, rum / n) };
   }
-  function rita(data, streck = null) {
+  function rita(data, streck = null, jag = null) {
     const g = tc.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tc.width, tc.height); g.setTransform(tk, 0, 0, tk, 0, 0);
     const KR = '#eef0e6';
@@ -481,6 +482,8 @@ export function lokal(v, { TEL, MATT }) {
     for (const [i, k] of ['DL', 'DT', 'DJ'].entries()) {
       const y = RAD[k]; const d = data && data[k];
       g.textAlign = 'left'; g.fillStyle = KR; g.font = '700 130px Caveat'; g.fillText(k, 90, y + 20);
+      // (den du är: ett streck under namnet)
+      if (k === jag) { g.globalAlpha = 1; g.strokeStyle = KR; g.lineWidth = 7; g.beginPath(); g.moveTo(88, y + 47); g.quadraticCurveTo(140, y + 41, 214, y + 44); g.stroke(); }
       if (!d) continue;
       const { n, gjort, steg } = radernas(d);
       const dras = streck && streck.vem === k ? streck.p : 0;
