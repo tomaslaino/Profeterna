@@ -466,6 +466,9 @@ för att affären använder den. Se *Bara tobaksaffären* under [Beslut](#beslut
   1 X 2 kommer först med analysen. Knappen bredvid går tillbaka till alla matcher och lottas ödmjukt ur `angra`
   (*Jag ångrar mig*, *Tack, inte nu*, *Jag är inte redo*, *Jag vågar inte* …), men aldrig *Tillbaka*, som redan står
   i hörnet och går ut ur samtalet; *Jag har koll* och *Jag vet redan* är borta (se *Samtalet* under [Hasse Backe](#hasse-backe))
+- [x] **Den färdigmålade inredningen sparas mellan besöken (2026-12-29, användarens ja till förslaget):** väggarnas
+  saker, bardisken, neonen och pyntet läggs dit som färdiga bilder vid nästa besök i stället för att målas om, och
+  målas om bara när något har ändrats (se *Den färdigmålade inredningen sparas mellan besöken*)
 - [x] **Mindre väntan i starten (2026-12-28, användarens felanmälan: "Det har blivit segt när man startar upp sidan
   nu"):** en dator med mycket annat att göra gick ner till det enklaste kvalitetssteget redan medan rummet startade, frös medan
   grafiken byttes och mindes steget i tre dagar. Nu bedöms farten först när allt står där, bytet sker utan stopp, alla
@@ -7207,6 +7210,36 @@ sekunder. På MacBooken med andra sessioner igång (load 8–11), åtta varv av 
 mellan 0,9 och 2,4, så belastningen betyder mer än ändringen. Som telefon med processorn fyra gånger långsammare är det ingen
 skillnad (4,5–5,0 sekunder): där är det räknandet som tar
 tid, utspritt på gänget, inredningen och sakerna. Med låst slump är inredningens dukar identiska bildpunkt för bildpunkt.
+
+### Den färdigmålade inredningen sparas mellan besöken (2026-12-29)
+
+Fortsättningen på det förra, efter användarens ja. Inredningen (rum-inredning.js) målas en gång och ser likadan ut vid nästa
+besök. Att bygga modellerna tar bara 20–30 ms, men att förbereda grafikkortet för dem och måla dem tog en femtedel av tiden tills
+lysröret tändes, och på datorn var inredningen det sista ljuset väntade på.
+
+- **De färdiga bilderna ligger i webbläsaren** ([public/rum-spara.js](public/rum-spara.js), Cache Storage `rum-malat-1`): undertaket, bandet,
+  fläkten, neonen, ramen, skivan, högra väggen, bardisken och högtidspyntet. De hämtas medan koden laddas, packas upp vid sidan av
+  huvudtråden och läggs dit som de är (`lagg`). Uret, som går, och bladet vid radion målas som förut. Modellerna byggs fortfarande, så
+  närbilden, natten, pyntet och fasaden målar om som vanligt; deras grafikprogram byggs fem sekunder efter starten, när det är lugnt.
+- **De sparas samtidigt**, fem sekunder efter starten, som PNG i en egen tråd: 11 bilder, 5,3 MB på datorn och 3,0 MB i telefonen. Bara
+  det som har målats under besöket packas, aldrig en tom bild och aldrig medan närbilden är framme.
+- **En bild kan inte bli kvar när något har ändrats.** Adressen följer kontrollsummorna för koden, three.js och typsnitten (rum-filer i
+  index.html), skärpan, måtten, pyntets namn och om taklamporna är tända eller släckta. Ramen är sparad med namnet på skylten och målas
+  om när oraklet byts. De första tio minuterna efter en publicering kan sidan vara ny och koden gammal: då sparas inget (`stammer`).
+  Äldre versioner tas bort, och allt målas om efter två veckor.
+- **Målas alltid som förut:** i Safari (där väntar ljuset inte på inredningen, och minnet är knappt), utan bygge (`npm start`), i en fast bild,
+  medan lamporna dämpas eller tänds (23–24 och 6–7) och med `?rum-baka`, `?rum-skuggor`, `?rum-fel` eller `?rum-t`.
+- **På natten målas inredningen en gång** i starten i stället för två (`natt` i inredningens val, `nattFarg`).
+
+Mätt vid återbesök i headless Chrome på iMacen (M1), gammal och ny kod om vartannat. Som telefon med processorn två gånger långsammare tar
+inredningens del 0,4 sekunder i stället för 0,7 (kvar är uret och bladet, som målas), och ljuset tänds en kvarts sekund tidigare: mittvärdet
+2,80 → 2,56 sekunder. På datorn var inredningen klar en kvarts sekund efter gänget och är nu klar före det, så ljuset väntar bara på
+gänget: 1,67 → 1,55 sekunder. Andra sessioner körde samtidigt, och skillnaden mellan två varv av samma kod är lika stor som vinsten. Första
+besöket, och det första efter att inredningens kod har ändrats, är som förut.
+
+Provat med låst slump, gammal och ny kod: dukarna är identiska bildpunkt för bildpunkt vid första och senare besök, på datorn och som
+telefon, på dagen och natten, i och efter närbilden av ramen och när kvällen och natten kommer medan sidan står öppen. Provat är också
+namnbytet på ramen, en ny version av koden och ny sida med gammal kod.
 
 ### In och ut ur tv:n (2026-11-15)
 
