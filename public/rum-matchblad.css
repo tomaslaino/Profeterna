@@ -528,6 +528,8 @@ button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; bor
 .rum.smal .rl-halvor, .rum.smal .rum-blad .mr-teams { gap: 0 14px; }
 .rum.smal .rl-spegel { grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); }
 .rum.smal .rl-spegel .h, .rum.smal .rl-spegel .a, .rum.smal .rl-tal { font-size: 15px; }
+/* (xG, 25,5–24,5, ryms på en rad med siffrorna lika tätt som oddsen i rutorna) */
+.rum.smal .rl-halvor > .rl-spegel .h, .rum.smal .rl-halvor > .rl-spegel .a { letter-spacing: -0.04em; white-space: nowrap; }
 .rum.smal .rl-banor { grid-template-columns: 14px repeat(10, minmax(0, 1fr)); grid-template-rows: 36px 44px; column-gap: 3px; padding-top: 10px; }
 .rum.smal .rl-bana { height: 30px; font-size: 0; line-height: 30px; letter-spacing: 0; }
 .rum.smal .rl-bana::first-letter { font-size: 10px; }
