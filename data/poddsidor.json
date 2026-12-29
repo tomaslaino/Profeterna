@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T05:39:35.710Z",
+ "uppdaterad": "2026-12-29T06:01:29.955Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2402,14 +2402,21 @@
     "Nottingham Forest"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-29T04:20:26.081Z",
-   "rubrik": "Forest fruktar att lille Ndoye får ta Dan Burn",
+   "skriven": "2026-12-29T05:47:12.209Z",
+   "rubrik": "Forest fruktar att lille Ndoye får markera Dan Burn",
    "ingress": null,
-   "summering": "Newcastle har börjat tro på Jaissle men vet inte hur ett lågt försvar ska brytas på hemmaplan. Forest har en enda kreatör i Gibbs-White och fruktar varje hörna.",
+   "summering": "Newcastle har fått tillbaka tron på Jaissle men fruktar ännu ett lågt försvar på hemmaplan. Forest åker norrut med en hörnmarkering som läcker och ett zonförsvar som delar av truppen inte köper.",
    "delar": [
     {
      "lag": "Newcastle United",
      "kallor": [
+      {
+       "podd": "True Faith NUFC Podcast",
+       "avsnitt": "NUFC podcast: Positives in defeat to Manchester City for Newcastle United",
+       "datum": "2026-12-27",
+       "adress": "https://podcasts.apple.com/gb/podcast/true-faith-nufc-podcast/id922005191?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Talk of the Tyne",
        "avsnitt": "Brentford · Man City",
@@ -2472,26 +2479,26 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Supportrarna vill helst se samma elva mot Forest som mot City. Med den uppställningen har laget vunnit fyra av fem matcher, så de ser ingen anledning att ändra.",
+         "t": "Flera vill se Willock i stället för Joelinton som tia i hemmamatcher som den mot Forest. Joelinton passar borta där han pressar högt, men saknar kvalitet med boll. Andra påpekar att han ger Fernandez-Pardo utrymme och har bidragit till målen.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
           "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna vill se samma startelva mot Forest som mot City. Laget hade vunnit fyra av fem matcher med den, så de tror inte att ändringar gör det bättre.",
+         "t": "Lewis Miley ses som en mittfältare med landslagspotential, men han blir troligen kvar som högerback. Nico González var mycket bra mot sin gamla klubb, Ramsey är given på mittfältet, och Miley är lagets näst bästa högerback.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
           "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2499,43 +2506,43 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Att resten av hemmaschemat ser lättare ut oroar snarare än lugnar. De lag som kommer till St James' Park och lägger sig lågt är just de Newcastle har svårast mot, och tränaren har enligt en av värdarna kört samma upplägg hemma hela hösten.",
+         "s": "o",
+         "podd": [
+          "True Faith NUFC Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Motbilden är att anfallet är svårare att stänga nu än i höstas. Barnes, Fernandez-Pardo och Murphy gör alla mål, så motståndarna kan inte längre bara markera bort en spelare.",
+         "s": "o",
+         "podd": [
+          "True Faith NUFC Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Bänken räcker inte till. City kunde byta in lika bra eller bättre spelare, medan Newcastles byten tog död på spelet. Elanga och Osula gjorde ingenting när laget behövde en extra växel mot ett lågt försvar.",
+         "s": "o",
+         "podd": [
+          "True Faith NUFC Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna tycker att försvaret som enhet är så dåligt att laget lika gärna kunde ha förlorat med två eller tre mål mot City, trots att spelet i övrigt var hyggligt.",
          "s": "o",
          "podd": [
           "Vital Talk of the Tyne"
-         ],
-         "datum": [
-          "2026-12-26"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Fernandez-Pardo skapade lagets enda riktiga chans mot City. Utan den skapade laget ingenting, medan City hade ungefär fyra lägen ensamma med målvakten.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-26"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna lyfter fram Lewis Miley som lagets bäste och Fernandez-Pardo som ett stort plus. Barnes, Joelinton, Hall, Burn och Nico González växte däremot inte i den stora matchen.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-26"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Flera etablerade spelare höll inte måttet i den stora matchen, enligt supportrarna: Barnes, Joelinton, Hall, Burn och Nico González. Fernandez-Pardo och Lewis Miley var de positiva inslagen.",
-         "s": "o",
-         "podd": [
-          "NOT606"
          ],
          "datum": [
           "2026-12-26"
@@ -2548,48 +2555,54 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna har varit kritiska till Jaissle men ser nu en tydlig förbättring trots tveksamma värvningar. Mot City spelade laget mycket bättre än vid hemmaförlusten mot Villa, och City var glada att höra slutsignalen.",
+         "t": "Värdarna är oense om hemmaformen. En menar att laget förtjänat poäng mot Arsenal, United, Sunderland och City och att resultaten kommer, medan en annan inte tror på det eftersom laget knappt skapar några riktiga chanser hemma.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-27"
          ],
-         "typ": "forum"
-        },
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Wissa och Elanga ses som några av klubbens största felköp, sammanlagt runt 120 miljoner pund. Supportrarna vill helst sälja båda i januari och tycker att Touré har sett betydligt bättre ut när han fått spela.",
+         "t": "Forest ses som en måstematch. Förlorar laget hemma mot ett mittenlag är drömmen om Europa slut och laget kan glida nedåt inför tuffa bortamatcher. En seger ger energi och låter laget åka till Chelsea utan rädsla.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "True Faith NUFC Podcast"
          ],
          "datum": [
-          "2026-12-26"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Hemmaplan har blivit problemet. I fanzinet True Faith skriver man att den snabba anfallslinjen neutraliseras alldeles för lätt av ett lågt och välorganiserat försvar, och att bortalagen nu har en mall att följa på St James' Park.",
-      "På NOT606 ser till och med den som avskydde Jaissles lag under de första månaderna en skillnad. Mot City var Lewis Miley bäst, och Fernandez-Pardo var den ende som skapade något.",
-      "Bakåt är tonen mörkare. På Vital Talk of the Tyne begriper man inte varför ingen går i närkamp när motståndarna får gå ända fram till straffområdet."
+      "I True Faith-podden oroar det lättare hemmaschemat mer än det lugnar: lag som lägger sig lågt på St James' Park är just dem Newcastle har svårast mot. Fanzinet True Faith skriver att den snabba anfallslinjen neutraliseras alldeles för lätt.",
+      "Därför vill flera ha Willock som tia hemma. Joelinton ”kör över folk” högt upp borta men saknar kvalitet med boll, även om andra påpekar att han ger Fernandez-Pardo utrymme.",
+      "På NOT606 har stämningen kring Jaissle ändå vänt, även hos dem som var hårdast mot honom de första månaderna."
      ],
      "citat": {
-      "sagt": "Vi kunde lika gärna ha fått stryk med 3–1 eller 4–1, så dåligt försvarar vi som lag.",
-      "vem": "Rza",
-      "podd": "Vital Talk of the Tyne",
+      "sagt": "Jag avskydde Jaissles lag de första månaderna, men nu ser jag en skillnad, trots de tveksamma värvningarna.",
+      "vem": "Charlie Dogscock",
+      "podd": "NOT606",
       "typ": "forum",
       "datum": "2026-12-26"
      },
      "namn": [
-      "Jaissle",
-      "Lewis Miley",
-      "Fernandez-Pardo"
+      "Willock",
+      "Joelinton",
+      "Fernandez-Pardo",
+      "Jaissle"
      ],
-     "paSpel": "Ett prov på om hemmaformen går att laga, helst med samma elva."
+     "paSpel": "Europadrömmen, och chansen att åka till Chelsea utan rädsla."
     },
     {
      "lag": "Nottingham Forest",
@@ -2599,6 +2612,13 @@
        "avsnitt": "What is this Forest team? | Newcastle preview | Seys and Davis links",
        "datum": "2026-12-28",
        "adress": "https://podcasts.apple.com/gb/podcast/forest-focus/id1718916536?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "1865: A View From The Forest 🔴⚪️ #nffc",
+       "avsnitt": "Bleak Midwinter: Manchester United 2-0 Nottingham Forest - The 1865 Match Report",
+       "datum": "2026-12-28",
+       "adress": "https://eighteensixtyfive.football",
        "typ": "podd"
       },
       {
@@ -2657,6 +2677,17 @@
          "typ": "podd"
         },
         {
+         "t": "Båda målen kom på korta hörnor som United hade provat flera gånger i första halvlek. Ingen markerade spelaren vid straffområdeskanten och ingen tog befälet. Supportrarna saknade Milenkovic som den som dirigerar.",
+         "s": "h",
+         "podd": [
+          "1865: A View From The Forest 🔴⚪️ #nffc"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna menar att Forest har gott om folk i straffområdet vid motståndarnas hörnor men ändå inte markerar någon. Båda United-målen kom efter samma hörnvariant, med en omarkerad spelare vid straffområdeslinjen.",
          "s": "o",
          "podd": [
@@ -2666,34 +2697,23 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "När laget låg under med 2–0 och Cunha gick skadad fick Glasner ett läge att gå över till fyrbackslinje och sätta in en offensiv spelare. I stället bytte han in Milenkovic och behöll systemet, vilket supportrarna ser som ett typiskt mönster.",
-         "s": "o",
-         "podd": [
-          "Vital Forest"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna lägger inte skulden för målen på Matz Sels. Men de tror att laget packar åtta, nio spelare djupt i straffområdet för att Sels inte kommer ut på inlägg, och att han på så vis ändå blir en svag punkt vid fasta situationer.",
-         "s": "o",
-         "podd": [
-          "Forest Focus"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Glasner tog på sig skulden för att spelarna inte tar till sig det han ber om. Värdarna tolkar det som att delar av truppen inte gillar den zonmarkering han försöker införa och hellre vill markera man mot man.",
+         "s": "o",
+         "podd": [
+          "1865: A View From The Forest 🔴⚪️ #nffc"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna saknar vinnarskallar och ledare i laget. De unga spelarna växer när det går bra men krymper när det går emot, och därför blir laget så dåligt när det väl är dåligt.",
          "s": "o",
@@ -2736,9 +2756,9 @@
       }
      ],
      "text": [
-      "I podden Forest Focus är Mark Southerns arg på riktigt över att laget har släppt in åtta mål på fasta situationer, och han kallar det ”ren inkompetens någonstans i tränarstaben”.",
-      "På Forest Forum fruktar man att Dan Ndoye, som är liten och fick markera Harry Maguire på Old Trafford, nu får ta Dan Burn.",
-      "Framåt är Forest lika lätta att läsa: all kreativitet går genom Morgan Gibbs-White, och den som stänger honom stänger laget. Glasner tog ”fullt ansvar” efter förlusten, men på forumet slår man vad om att han ställer upp exakt likadant."
+      "På Forest Forum fruktar man att lille Dan Ndoye åter får markera en huvudspelsstark motståndare på fasta situationer: efter Harry Maguire nu Dan Burn. Båda United-målen kom på samma korta hörna, slagen till en omarkerad spelare vid straffområdeskanten.",
+      "I podden 1865 tror man att delar av truppen inte gillar Glasners zonmarkering och hellre vill markera man mot man.",
+      "I Forest Focus är förklaringen enklare: Pochettino beskrev före matchen exakt hur Forest skulle spela. ”Stänger man Gibbs-White, stänger man Forest.”"
      ],
      "citat": {
       "sagt": "Jag ser samma sak hända mot Newcastle på onsdag. Det känns nästan oundvikligt.",
@@ -2748,14 +2768,14 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Mark Southerns",
       "Dan Ndoye",
       "Harry Maguire",
       "Dan Burn",
-      "Morgan Gibbs-White",
-      "Glasner"
+      "Glasner",
+      "Pochettino",
+      "Gibbs-White"
      ],
-     "paSpel": "Att inte bli presenten åt ett lag som brukar tappa poäng hemma."
+     "paSpel": "En reaktion efter Old Trafford, och en poäng vore välkommen."
     }
    ]
   },
