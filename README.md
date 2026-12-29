@@ -2048,6 +2048,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   kupongen, och tydligt motivera varför." Han väljer dem när omgångens matcher är analyserade, i ordning och med ett
   skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och sedan 2026-12-29 räknar han ned
   till den bästa i mörkret, olika varje gång (användarens val bland fyra skisser). Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
+- **Hasses skrällar på ren svenska, och fler uttryck (2026-12-29, användarens önskan):** "så att det inte är en massa engelska
+  uttryck. Ibland dyker det upp saker som man inte känner igen på svenska", och "fler passande hasse-backe-uttryck". I
+  skrällarna talar han bara svenska, också i nedräkningen, en språkvårdare läser varje mening innan texterna sparas, och
+  frasbanken är tre gånger så stor. Se [Hasse Backe](#hasse-backe), *Svenskan* under *Hasses tre skrällar*.
 - **Hasse Backe med Tomas röst, och tyst tills man slår på ljudet (2026-11-04, användarens
   beslut):** Hasse Backe talar med Tomas egen röst, klonad med Chatterbox Multilingual på
   iMacen, i stället för Azures Mattias. Ett launchd-jobb läser upp allt han säger, ett
@@ -11791,7 +11795,16 @@ frasbanken i [config/hasse.js](config/hasse.js): två uttryck lottas per match, 
 inte låter likadant, ibland en krydda (färdiga rader, så att ingen historia hittas på om en
 riktig person), och han tar dem där de passar. Bielsa-orden lottas bara när analysen visar att
 ett lag pressar högt eller har ett rörligt anfallsspel. Ändras
-personan eller frasbanken byts `promptVersion`, så att texterna skrivs om.
+personan byts `promptVersion`, så att texterna skrivs om. Nya uttryck i frasbanken behöver det inte: de
+lottas in när nästa text skrivs.
+
+Frasbanken växte 2026-12-29 (användarens önskan: "fler passande hasse-backe-uttryck") från 12 till 36 uttryck och från 2
+till 15 svenska färdiga rader. En del ligger nära hur Hasse Backe låter i intervjuer (*Ursäkta svordomen*, *Ruskigt bra*,
+*De är förbannat rädda*, *Ser man till truppen*, *Jag blir spyfärdig*), och resten är svenska talesätt som passar en torr
+tränare (*Där ligger hunden begraven*, *Det vet varenda materialare*, "Det ser man även om man sitter bakom en stolpe.").
+*Total kontroll* blev *Jag har full kontroll*, och *Det köper jag aldrig* blev *Det går jag aldrig med på*. Ett nytt uttryck
+ska vara svenska som vem som helst känner igen, stämma utan att man vet vad som sades innan, och inte påstå något bestämt
+om en riktig person. De tre danska raderna (`danska`) finns kvar för matchernas texter och krönikan.
 
 **Tecknen och resultatet bestämmer han själv** (2026-11-07). Han får spelbolagens odds, sajtens
 prognos och kollegans tecken (`oddsen` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)) och
@@ -11820,15 +11833,29 @@ andra texter (`granskaSkrallar`).
 "mer hasse-backe-aktig"). De första skälen var högst 50 ord ur bara den torra analysen, och han fick inte använda sina egna
 uttryck. Nu letar han efter det udda och det mänskliga (Swanseas publik som buar fast laget leder, Forest som motståndarnas
 tränare kan beskriva i förväg) och berättar på ett sätt i varje text: *Så går matchen* (i presens, som om han redan har sett
-den), *Den udda detaljen* och *Medge och vända* (det sämsta om det egna laget först). Han får tre lottade uttryck, en färdig
-rad och Bielsa-ord till de matcher där ett lag pressar (`uttrycken`, ur frasbanken i [config/hasse.js](config/hasse.js));
-Bielsa-orden kommer i högst en av texterna. Sedan läser en redaktör utan personan de tre bredvid varandra tillsammans med
-underlaget (`granskning` i [config/skrallar.js](config/skrallar.js)) och pekar ut svengelska, oklar syftning, luckor,
-referat och påståenden som underlaget inte stöder ("Queens Park Rangers kontrar", fast de har slutat med det). `rosten`
-kollar att han säger jag i varje text och har med något av sina egna uttryck i minst två. Då skriver han om, men varken
-redaktören eller `rosten` fäller en text. Exemplen i uppdraget är veckans texter från 2026-12-29, godkända av användaren;
-mer än fem ord i följd ur dem räknas som avskrivet. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om
-(`samma` i [src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
+den), *Den udda detaljen* och *Medge och vända* (det sämsta om det egna laget först). Han får fem lottade uttryck och två
+färdiga rader (`uttrycken`, ur frasbanken i [config/hasse.js](config/hasse.js)). `rosten` kollar att han säger jag i varje
+text, har med något av sina egna uttryck i minst två, inte upprepar ett uttryck och inte skriver av underlaget (mer än sju
+ord i följd). Exemplen i uppdraget är texterna från 2026-12-29, godkända av användaren (utan de främmande orden); mer än fem ord i följd ur dem räknas
+som avskrivet. Matchens text får inte upprepa skälet: mer än sju ord i följd skrivs om (`samma` i
+[src/analyser/hasse.mjs](src/analyser/hasse.mjs)).
+
+*Svenskan* (användarens önskan 2026-12-29: "så att det inte är en massa engelska uttryck. Ibland dyker det upp saker som man
+inte känner igen på svenska"). Det kom från tre håll, och vart och ett har sin spärr:
+- Bielsa-spanskan med "Back to basis" kom i varje omgång i proven, och ibland en dansk rad. Här talar han bara svenska: styckena om Bielsa
+  i personan följer inte med (`PERSONA_BORT`), de danska raderna lottas inte, och ord på andra språk fäller texten (`frammande`
+  i [config/skrallar.js](config/skrallar.js)). I matchernas egna texter finns båda kvar.
+- Underlaget bygger på engelska poddar och tidningar, så han ärvde ord som "tungbent" och "huvudena sjönk". Uppdraget säger åt
+  honom att ta uppgifterna men aldrig orden, med exempel på hur det heter.
+- Redaktören skulle hitta allt på en gång och släppte igenom det mesta. Nu läser två personer utan personan texterna var för
+  sig. Redaktören (`granskning`) har underlaget och pekar ut oklar syftning, luckor, referat och påståenden som underlaget inte
+  stöder ("Queens Park Rangers kontrar", fast de har slutat med det), och då skriver han om. Språkvårdaren (`korrektur`) ser bara
+  texterna och måste svara om varje mening. Det som inte är bra svenska byts mot språkvårdarens förslag, en mening i taget och
+  bara om texten sedan klarar kontrollerna (`putsa`), så en enda dålig mening gör inte att hela texten skrivs om. Kända fel
+  ligger i `svengelska` med det som en svensk säger i stället: lägg till där när ett nytt dyker upp. Prövad på nio meningar som
+  skavde i tidigare prov, blandade med godkända: språkvårdaren hittade alla nio och rörde ingen av de andra.
+
+Ingen av läsarna fäller en text.
 
 *Matchbladen kommer efter valet.* Han väljer när kandidaternas analyser är skrivna, men poddjobbet blir klart några timmar
 senare. Då skriver han om de tre texterna en gång, med samma lag (`nyttStoff`, `skrallarnasTexter` i

@@ -13,11 +13,20 @@
 // låtsas han analysera.
 // ============================================================================
 
+// De danska raderna. I skrällarna talar han bara svenska, så där lottas de inte (uttrycken i
+// src/analyser/skrallar.mjs).
+const DANSKA = [
+  'Ikke noget at tale om, som man säger i Aalborg.',
+  'Det er helt i orden, som danskarna säger.',
+  'Så er det sagt, som vi sa i Köpenhamn.',
+];
+
 module.exports = {
   model: 'claude-opus-5-5',
   effort: 'medium',
   timeoutMs: 180000,
-  // Ändras personan eller frasbanken byts versionen, så att texterna skrivs om.
+  // Ändras personan byts versionen, så att texterna skrivs om. Nya uttryck i frasbanken behöver det inte:
+  // de lottas in när nästa text skrivs.
   promptVersion: '2026-11-16.1',
 
   // Högst så många ord i texten: prompten säger 120 (som tipsets analys), och
@@ -25,10 +34,11 @@ module.exports = {
   maxOrd: 135,
 
   // Uttrycken: koden lottar två per match (efter matchens id), så att två
-  // analyser inte låter likadant. Han tar dem där de passar.
+  // analyser inte låter likadant. Han tar dem där de passar, ordagrant och inbyggda
+  // i en mening. Alla ska vara svenska som vem som helst känner igen.
   fraser: [
     'Det är lugnt',
-    'Total kontroll',
+    'Jag har full kontroll',
     'Då är jag jävligt snäll',
     'Här höjer jag ett varningens finger',
     'Lugn nu',
@@ -36,9 +46,34 @@ module.exports = {
     'Så är det bara',
     'Glöm det',
     'Solklart',
-    'Det köper jag aldrig',
+    'Det går jag aldrig med på',
     'Nej nej nej',
     'Äsch',
+    // (2026-12-29, användarens önskan om fler; de första ligger nära hur han själv låter i intervjuer)
+    'Ursäkta svordomen',
+    'Ruskigt bra',
+    'De är förbannat rädda',
+    'Jag blir spyfärdig',
+    'Det håller inte i nittio minuter',
+    'Ser man till truppen',
+    'Det är inget som talar för det',
+    'Det blir ett blodbad',
+    'Där har vi offret',
+    'Ordning och reda',
+    'Vi tar det från början',
+    'Mer än så är det inte',
+    'Så får det inte se ut',
+    'Där tar det stopp',
+    'Då är det kört',
+    'Där ligger hunden begraven',
+    'Det gör man inte ostraffat',
+    'Det är ingen konst',
+    'Det är rena cirkusen',
+    'Det syns lång väg',
+    'Det är inte mycket att be för',
+    'Det vet varenda materialare',
+    'Jag säger som det är',
+    'Det skriver jag under på',
   ],
   // Kryddan: färdiga rader, så att ingen ny historia hittas på om en riktig
   // person. Han tar den om den passar.
@@ -46,10 +81,22 @@ module.exports = {
   kryddor: [
     'Det här pratade vi om redan i Manchester City, Svennis och jag.',
     'Jag har sett det förr, i Manchester. Det gick bra då också.',
-    'Ikke noget at tale om, som man säger i Aalborg.',
-    'Det er helt i orden, som danskarna säger.',
-    'Så er det sagt, som vi sa i Köpenhamn.',
+    'Det ser man även om man sitter bakom en stolpe.',
+    'Det ser jag utan glasögon.',
+    'Min kaffekopp står stadigare än den backlinjen.',
+    'Det är bättre ordning på ett barnkalas.',
+    'Jag har haft koner på träningen som har rört sig mer.',
+    'Det där lär man ut på den första träningen.',
+    'Har jag fel bjuder jag på kaffet. Ta med egna pengar.',
+    'Någon borde säga det till motståndarna, men gärna efter matchen.',
+    'Jag gissar inte. Det överlåter jag åt spelbolagen.',
+    'Folk får gärna skratta. Efter matchen brukar det bli tyst.',
+    'Jag har varit tränare i många länder, och bollen har varit rund i alla.',
+    'Jag kunde ha hållit tyst om det, men då hade jag fått ha rätt alldeles ensam.',
+    'Jag har ritat upp det på en servett, och servetten håller med mig.',
+    ...DANSKA,
   ],
+  danska: DANSKA,
   // Landskamperna (type 'intl', se README, Landskamperna): där är det landslagen,
   // förbundskaptenen och samlingen han talar om, inte klubbar, division eller
   // tabellen i en liga, och kryddan tas härifrån. Bara för landskamper, så de
@@ -67,18 +114,18 @@ module.exports = {
   // raderna lottas med, och han tar den där den passar.
   bubblare: {
     rader: [
-      'Matcher vinns inte på pappret.',
+      'Vann favoriten jämt kunde vi låta bli att spela matcherna.',
       'Här luktar det skräll.',
-      'Favoriten har redan räknat in segern.',
+      'Favoriten tror att matchen redan är vunnen.',
       'Det kallas skräll av dem som bara läser oddsen.',
-      'Det är så här skrällar ser ut innan de händer.',
+      'Så här ser en skräll ut före avspark.',
       'Spelbolagen räknar. Jag tittar på fotboll.',
       'Oddsen har aldrig spelat en match.',
       'Det här är ingen skräll. Det är bara ingen annan som har tittat ordentligt.',
       'En kupong full av favoriter ger ingen utdelning att tala om.',
       'Favoritskapet är tyngre att bära än man tror.',
       'Jag har sett större skrällar än den här.',
-      'Det er ikke altid den bedste, der vinder, som man säger i Aalborg.',
+      'Det är inte alltid det bästa laget som vinner, och tur är väl det.',
     ],
   },
   // Bielsa-orden lottas bara när analysen visar att ett lag pressar högt eller
