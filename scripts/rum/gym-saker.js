@@ -2,6 +2,7 @@
 // låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND } from '/rum-gym-lokal.js';
+import { sm94 } from './gym-sm94.js';
 import { stenlyftet } from './gym-stenlyftet.js';
 
 export const YTOR = {
@@ -110,18 +111,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   }
   { const K = MATT.klocka; const g = G(K.x, K.y, BAK + 12); g.scale.setScalar(K.s); lada(138, 60, 20, 'svart', 0, 0, 0, g, 5); lada(126, 48, 2, 'gummi', 0, 0, 9.6, g, 0.5); for (const s of [-1, 1]) for (const q of [-1, 1]) { const b = pinne(V(s * 63.5, q * 25, 9.8), V(s * 63.5, q * 25, 10.8), 1.5, 'zink', g, 12); b.castShadow = false; } }
   if (!TEL) {
-    lapp(112, 160, MATT.affisch.x, MATT.affisch.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g, W, H) => {
-      g.scale(2, 2); W = 560; H = 800;
-      papper(g, W, H, '#d9c78f'); g.fillStyle = '#97291d'; g.fillRect(0, 0, W, 190); g.fillStyle = '#f0e6c4'; g.textAlign = 'center'; g.font = '118px Anton'; g.fillText('SM 1994', W / 2, 140);
-      g.save(); g.translate(W / 2, 470); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = g.fillStyle = '#1d1a14';
-      const linje = (b, ...p) => { g.lineWidth = b; g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.stroke(); };
-      for (const s of [-1, 1]) { linje(34, [s * 60, 190], [s * 70, 110], [s * 20, 50]); linje(26, [s * 34, -56], [s * 84, -110], [s * 86, -180]); g.fillRect(s * 200 - 14, -262, 28, 152); g.fillRect(s * 236 - 10, -240, 20, 108); }
-      linje(62, [0, 40], [0, -40]); linje(12, [-230, -186], [230, -186]); g.beginPath(); g.arc(0, -108, 32, 0, 7); g.fill(); g.restore();
-      g.fillStyle = '#1d1a14'; g.font = '56px Anton'; g.fillText('TYNGDLYFTNING', W / 2, 728); g.font = '30px Skrivmaskin'; g.fillText('SPORTHALLEN, 12–13 MARS', W / 2, 772);
-      // vikt på mitten och på tvären, och solblekt
-      for (const [x0, y0, x1, y1] of [[0, 400, 560, 402], [281, 0, 280, 800]]) { g.strokeStyle = 'rgba(255,250,225,.4)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(60,40,15,.28)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0 + 2, y0 + 2); g.lineTo(x1 + 2, y1 + 2); g.stroke(); }
-      g.fillStyle = 'rgba(240,226,180,.13)'; g.fillRect(0, 0, W, H);
-    }), { r: 0.75 });
+    { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g, window.SM94 || 'a'); }), { r: 0.6 }); }
     lapp(58, 43, MATT.lapp.x, MATT.lapp.y, 'krita', -0.05, 4).material = karta(duk(640, 480, (g, W, H) => { papper(g, W, H, '#f4efdd'); g.fillStyle = '#23201a'; g.textAlign = 'center'; g.font = '700 116px Caveat'; g.fillText('Torka av', W / 2, 216); g.fillText('bänken!', W / 2, 340); g.fillStyle = 'rgba(214,196,120,.6)'; g.fillRect(W / 2 - 70, 0, 140, 46); }), { r: 0.85 });
   }
 

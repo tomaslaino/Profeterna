@@ -102,7 +102,7 @@ export const MATTEN = {
     platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
     matta: { x: 0, z: 196, w: 170, d: 250 },
     ribbstol: -648, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], sack: { x: 700, z: 40, y0: 120, y1: 330 },
-    hink: { x: 660, z: -240 }, affisch: { x: 662, y: 300 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
+    hink: { x: 660, z: -240 }, affisch: { x: 634, y: 295, w: 130 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 27, p: [0, 270, 1500], m: [0, 232, 0] }, ljus: { p: [40, 900, 380], m: [0, 0, -30], styrka: 4.4, vinkel: 47 },
     // vägarna mellan redskapen (vagen): höger om bänken till pallen, vänster om den därifrån, från pallen till mattan (hit)
