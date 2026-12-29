@@ -1631,7 +1631,7 @@ window.RumHasse = (() => {
   // När man pekar på handen eller kaffet, eller sätter fingret på dem: allt görs klart, så att klicket inte
   // behöver vänta. Blir det inget klick lämnas figuren tillbaka efter en stund (slappSen).
   // musen står still på honom (inom åtta bildpunkter i STANNAR ms): då är det nog han som ska fram
-  const STANNAR = 120;
+  const STANNAR = 150;
   function stannar(e) {
     if (H.stannar && Math.hypot(e.clientX - H.stannarX, e.clientY - H.stannarY) < 8) return;
     avbryt();

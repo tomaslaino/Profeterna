@@ -7291,7 +7291,7 @@ Användarens önskemål: "kan du göra så att den här sidan flyter bättre och
 
 - **Hacket kom när musen for förbi Hasse.** Pekade man på hans händer eller kaffe byggdes hela hans figur, så att den skulle vara
   klar vid ett klick, men det räckte att musen var på väg förbi pultens hörn: sidan stod still 40–100 ms fyra, fem gånger i rad, och
-  igen när figuren hade lämnats tillbaka. Nu byggs den först när musen har stått still på honom i 120 ms (`stannar` i
+  igen när figuren hade lämnats tillbaka. Nu byggs den först när musen har stått still på honom i 150 ms (`stannar` i
   [public/rum-hasse.js](public/rum-hasse.js)). Med musen i rörelse över hela rummet i sex sekunder finns ingen uppgift över 22 ms kvar.
 - **Gatan är en enda duk också på datorns högsta steg** (`SAMLA` i [public/rum-ute.js](public/rum-ute.js)), som i telefonen och på de lägre
   stegen. Bara det som kör fortare än `FART` läggs ut i varje bildruta där, eftersom gänget ändå ritas 30 gånger i sekunden. Regnet, snön
