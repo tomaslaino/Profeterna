@@ -15,35 +15,59 @@
   "401879670",
   "401879669"
  ],
- "skriven": "2026-12-28T19:45:58.478Z",
+ "skriven": "2026-12-29T06:32:31.111Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-28T19:34:41.255Z",
- "rubrik": "En leder tillfälligt, två sitter löst och Derby väntar på besked",
+ "underlag": "2026-12-29T06:26:32.757Z",
+ "rubrik": "En tränare har gått, tre sitter löst och Derby väntar på besked",
  "notiser": [
+  {
+   "slag": "avflyttad",
+   "lag": "Ipswich Town",
+   "namn": "Gary O'Neill",
+   "text": "har lämnat Ipswich Town. Supportrarna beskriver stämningen kring honom som splittrande och mot slutet giftig, och en av dem tycker att klubbledningen lät situationen pågå en vecka för länge."
+  },
   {
    "slag": "tillforordnad",
    "lag": "Ipswich Town",
-   "namn": "Sone Aluko",
-   "text": "leder laget även mot Chelsea om inget annat besked kommer. Han lever från dag till dag medan klubbledningen fortsätter att leta efter en ny tränare."
+   "namn": "Shola Aluko",
+   "text": "leder Ipswich Town tillfälligt och hörde sitt namn sjungas från läktaren. En av värdarna i Blue Monday vill att han ses som ett verkligt alternativ till tränarjobbet på sikt."
+  },
+  {
+   "slag": "aterseende",
+   "lag": "Hull City",
+   "namn": "Joe Gelhardt",
+   "text": "kan få chansen mot sin gamla klubb Leeds United. Med Oli McBurnie borta tycker flera supportrar att han är ett lyft jämfört med Ilyas Ansah."
+  },
+  {
+   "slag": "aterseende",
+   "lag": "Sheffield United",
+   "namn": "Rhian Brewster",
+   "text": "möter sin gamla klubb Derby County på Pride Park, och supportrarna tror att han vill visa den vad han kan."
   },
   {
    "slag": "sitter_lost",
    "lag": "Everton",
-   "namn": "David Moyes",
-   "text": "har uppåt nio av tio supportrar emot sig enligt The Blue Room. De som vill behålla honom gör det mest för att det saknas alternativ och pengar i januari."
+   "namn": "Moyes",
+   "text": "sitter löst enligt värdarna i The Toffee TV Everton Podcast, som ser ett tränarbyte som oundvikligt och bara en fråga om när. De tror inte att han kan förändra sig."
   },
   {
    "slag": "sitter_lost",
    "lag": "Fulham",
    "namn": "Arbeloa",
-   "text": "har tappat supportrarnas förtroende. En av dem skriver att han inte bara har tappat omklädningsrummet utan aldrig har haft det."
+   "text": "har tappat supportrarnas tro, och jobbet hänger enligt podden Cottage Talk på en tråd inför Arsenalmatchen. En av värdarna ville att han skulle sparkas redan i lördags."
+  },
+  {
+   "slag": "sitter_lost",
+   "lag": "West Ham United",
+   "namn": "Scott Parker",
+   "text": "har redan många supportrar emot sig som vill bli av med honom. En av värdarna i The West Ham Way Podcast har mer tålamod men undrar hur länge han klarar sig om laget rasar i tabellen."
   },
   {
    "slag": "besked",
    "lag": "Derby County",
    "namn": "Derby County",
-   "text": "kan få nya ägare. Turki Alalshikh, som drog sig ur i augusti, vill åter köpa klubben och har skrivit att ett stort besked kommer inom två veckor."
+   "text": "väntar på ett ”stort besked” inom två veckor från Turki Alalshikh, som drog sig ur i augusti men nu åter vill köpa klubben. Ägarfrågan kan avgöras kring årsskiftet."
   }
  ]
 }

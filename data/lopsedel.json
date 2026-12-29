@@ -15,33 +15,33 @@
   "401879670",
   "401879669"
  ],
- "skriven": "2026-12-28T19:45:36.312Z",
+ "skriven": "2026-12-29T06:31:57.639Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2026-12-28T19:34:41.255Z",
+ "underlag": "2026-12-29T06:26:32.757Z",
  "rubrik": {
-  "id": "401879192",
-  "kick": "EVERTON",
+  "id": "401879191",
+  "kick": "FULHAM",
   "rad": [
    [
-    "HEMMAFANSEN",
+    "SPÅRAR",
     0
    ],
    [
-    "SJÖNG MED",
+    "ÄGARENS PLAN",
+    0
+   ],
+   [
+    "– HOPPAS PÅ",
+    0
+   ],
+   [
+    "SPARKEN",
     1
-   ],
-   [
-    "BORTAKLACKEN",
-    0
-   ],
-   [
-    "OM MOYES",
-    0
    ]
   ],
-  "under": "Publiken stämde in i Sunderlands sparkramsa. The Blue Room: ”Det finns inget hopp.”",
-  "plus": "FANS SPÅRAR KHANS PRIVATPLAN",
-  "plusId": "401879191"
+  "under": "Fansen följer Shahid Khans privatplan på flygradarn och hoppas att besöket betyder sparken",
+  "plus": "ISAK KALLAS OPÅLITLIG",
+  "plusId": "401879194"
  }
 }
