@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T05:27:04.807Z",
+ "uppdaterad": "2026-12-29T05:39:35.710Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2015,10 +2015,10 @@
     "Chelsea"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-29T04:19:52.099Z",
-   "rubrik": "Chelseas supportrar buar, Alonso byter in Fofana ändå",
+   "skriven": "2026-12-29T05:38:24.280Z",
+   "rubrik": "Alukos namn sjungs medan klubben förhandlar med Corberán",
    "ingress": null,
-   "summering": "Ipswich bärs av en läktare som fått tillbaka glädjen men saknar mål. Chelsea grälar om Fofana och om vem som egentligen tar ut laget, medan alla väntar på besked om João Pedros knä.",
+   "summering": "Ipswich bärs av en läktare som har andats ut och ett tätare mittfält, men Corberán delar supportrarna. Chelsea grubblar över Fofana, Alonsos makt och ett knä som kan lämna anfallet tomt.",
    "delar": [
     {
      "lag": "Ipswich Town",
@@ -2028,6 +2028,13 @@
        "avsnitt": "🚩 IPSWICH TOWN 0-0 BRENTFORD MATCH REACTION | PREMIER LEAGUE | Flagship Show",
        "datum": "2026-12-27",
        "adress": "https://shows.acast.com/bluemondaypodcast/episodes/ipswich-town-0-0-brentford-match-reaction-premier-league-fl",
+       "typ": "podd"
+      },
+      {
+       "podd": "Blue Monday: An Ipswich Town Podcast",
+       "avsnitt": "🔍 IPSWICH TOWN V BRENTFORD MATCH PREVIEW | PREMIER LEAGUE | The Prematch Show",
+       "datum": "2026-12-24",
+       "adress": "https://shows.acast.com/bluemondaypodcast/episodes/ipswich-town-v-brentford-match-preview-premier-league-the-p",
        "typ": "podd"
       },
       {
@@ -2172,23 +2179,23 @@
          "typ": "podd"
         },
         {
-         "t": "Många supportrar tror att Corberan får ordning på försvaret. De tvivlar ändå på att han med sin spelstil och utan erfarenhet av Premier League kan vinna tillräckligt många matcher för att hålla laget kvar.",
+         "t": "Supportrarna beskriver stämningen kring Gary O'Neill som splittrande och till och med giftig mot slutet. Nu när han är borta menar de att läktaren måste ställa sig bakom laget trots osäkerhet, sjukdom och dåligt självförtroende.",
          "s": "o",
          "podd": [
-          "TWTD"
+          "Blue Monday: An Ipswich Town Podcast"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-24"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På läktaren vände det före planen. I podden Blue Monday beskriver man hur glädjen kom tillbaka när tränarfrågan väl var avgjord, hur Sone Alukos namn sjöngs och hur spelarna fick ny energi i pressen.",
-      "Mot Brentford sjönk Sasa Lukic från första minuten ner mellan mittbackarna och gjorde laget svårt att slå. Bredvid honom vann Azor Matusiwa andrabollarna och slarvade nästan aldrig bort bollen.",
-      "Oron gäller målen. På forumet TWTD kallas en ny anfallare i januari den överlägset viktigaste affären, och i podden tvivlar man på att Zian Flemming vinner luftduellerna när Christian Walton slår långt."
+      "I podden Blue Monday säger man att stämningen vände på läktaren innan den vände på planen. När tränarfrågan var ur världen sjöngs Sone Alukos namn, och pressen fick ny energi.",
+      "Sasa Lukic sjönk ner mellan mittbackarna och gjorde backlinjen till en femma, och Azor Matusiwa ”ser helt enkelt rätt ut” efter operationen.",
+      "Klubben förhandlar långt gånget med Carlos Corberán, och på forumet TWTD är man kluven. Många tror att han tätar försvaret men inte vinner tillräckligt många matcher, medan andra ser hans försiktiga fotboll som en nykomlings enda väg."
      ],
      "citat": {
       "sagt": "Det frustrerande är att vi lät det hålla på en vecka till.",
@@ -2201,14 +2208,20 @@
       "Sone Aluko",
       "Sasa Lukic",
       "Azor Matusiwa",
-      "Zian Flemming",
-      "Christian Walton"
+      "Carlos Corberán"
      ],
-     "paSpel": "Alukos andra match som tillförordnad, medan klubben förhandlar med Corberán."
+     "paSpel": "Alukos andra match som tillfällig tränare, och uppladdningen inför den viktiga Coventrymatchen."
     },
     {
      "lag": "Chelsea",
      "kallor": [
+      {
+       "podd": "Chelsea FanCast",
+       "avsnitt": "Chelsea FanCast Preview Show #1457",
+       "datum": "2026-12-28",
+       "adress": "https://shows.acast.com/chelseafancast/episodes/chelsea-fancast-preview-show-1457",
+       "typ": "podd"
+      },
       {
        "podd": "London Is Blue - Chelsea FC Podcast",
        "avsnitt": "#1691 | Chelsea 3 - Coventry 1 LIBP Reaction! Thrice as Nice! #CFC",
@@ -2315,28 +2328,6 @@
           "2026-12-27"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Fofana byttes in i 75:e minuten och Coventry gjorde mål i 76:e. Värdarna förstår inte varför Alonso fortsätter att välja en spelare som han medvetet hållit utanför laget i en månad.",
-         "s": "o",
-         "podd": [
-          "London Is Blue - Chelsea FC Podcast"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Värdarna tror att en längre period med João Pedro i laget kan få hela anfallet att flyta och lyfta Chelsea över den medelmåttighet laget visat hittills i säsong.",
-         "s": "o",
-         "podd": [
-          "London Is Blue - Chelsea FC Podcast"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -2353,31 +2344,52 @@
           "2026-12-28"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "Värdarna räknar med att Apollo-lånet kostar runt 100 miljoner pund i ränta om året för en klubb som går med stora förluster. De fruktar ingen konkurs, men att Chelsea får för lite pengar till laget, som Manchester United under Glazers.",
+         "s": "o",
+         "podd": [
+          "Chelsea FanCast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ekonomin går bara ihop med Champions League, och dit tror värdarna inte att Chelsea når. De är rädda att klubben glider ner och blir medelmåttig.",
+         "s": "o",
+         "podd": [
+          "Chelsea FanCast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Wesley Fofana buas ut av lagets egna supportrar, och ändå byttes han in mot Coventry strax före baklängesmålet. I podden London Is Blue kallas han ”en legosoldat”.",
-      "På forumet The Shed End misstänker många att det är klubbens sportvetenskapsavdelning och inte Xabi Alonso som väljer honom.",
-      "Framåt hänger det mesta på João Pedro, vars knä ska undersökas. Annars ska Cole Palmer och Morgan Rogers bära laget, och poddens ena värd ser dem slarva bort passningarna på kontringarna. Till Danny Welbeck finns inget förtroende alls."
+      "Wesley Fofana buas ut av egen publik, och på The Shed End kallar man det ”nästan grymt” av Xabi Alonso att fortsätta ställa in honom. Många misstänker att uttagningarna styrs av klubbens sportvetenskapsavdelning och inte av honom själv.",
+      "Knät på João Pedro oroar mer än vanligt. Står han över saknas båda de ordinarie anfallarna, och ingen litar på Danny Welbeck.",
+      "I Chelsea FanCast fruktar man lag som ställer tio man bakom bollen och kontrar, och Julio Encisos distansskott. Han har redan gjort mål mot Chelsea två gånger."
      ],
      "citat": {
-      "sagt": "Jag tycker att Pedro och Caicedo är lagets viktigaste spelare. Ta bort dem och det blir ett enormt hål.",
-      "vem": "timetowaste",
+      "sagt": "Vår tredje anfallare borde aldrig ha varit Welbeck. Vårt sätt att värva spelare passar för en ung och explosiv tredje anfallare.",
+      "vem": "19seventyone",
       "podd": "The Shed End",
       "typ": "forum",
-      "datum": "2026-12-28"
+      "datum": "2026-12-27"
      },
      "namn": [
       "Wesley Fofana",
       "Xabi Alonso",
       "João Pedro",
-      "Cole Palmer",
-      "Morgan Rogers",
-      "Danny Welbeck"
+      "Danny Welbeck",
+      "Julio Enciso"
      ],
-     "paSpel": "En måstematch, och vackert spel får vänta: nu räknas bara poängen."
+     "paSpel": "En match där bara resultatet räknas, inte det vackra spelet."
     }
    ]
   },
