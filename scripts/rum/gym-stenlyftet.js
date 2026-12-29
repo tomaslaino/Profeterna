@@ -16,7 +16,7 @@ export function stenlyftet(g, { papper, flackar, R }) {
 
   // ---------- lyftaren, rakt framifrån, med ljuset från vänster ----------
 
-  g.save(); g.translate(MX, 146); g.scale(1.06, 1.06); g.lineJoin = g.lineCap = 'round';
+  g.save(); g.translate(MX, 143); g.scale(0.93, 0.93); g.lineJoin = g.lineCap = 'round';
   // en mjuk bana genom punkterna; s = -1 speglar, dx och dy flyttar
   const bana = (p, s = 1, dx = 0, dy = 0) => {
     const n = p.length; const q = p.map(([x, y]) => [x * s + dx, y + dy]); g.beginPath(); g.moveTo(...q[0]);
@@ -91,7 +91,7 @@ export function stenlyftet(g, { papper, flackar, R }) {
 
   // ---------- texten ----------
 
-  g.textAlign = 'center'; g.fillStyle = LJ; g.font = '92px Anton'; g.letterSpacing = '6px'; g.fillText('STEINHEBEN', MX + 3, 122); g.font = '62px Anton'; g.letterSpacing = '8px'; g.fillText('MÜNCHEN 1967', MX + 4, 766); g.letterSpacing = '0px';
+  g.textAlign = 'center'; g.fillStyle = LJ; g.font = '92px Anton'; g.letterSpacing = '6px'; g.fillText('STEINHEBEN', MX + 3, 122); g.font = '46px Anton'; g.letterSpacing = '17px'; g.fillText('MÜNCHEN 1967', MX + 8, 768); g.letterSpacing = '0px';
 
   // ---------- tiden ----------
 
@@ -100,14 +100,16 @@ export function stenlyftet(g, { papper, flackar, R }) {
   flackar(g, W, H, 10, (a) => `rgba(236,220,170,${a})`, 0.06, 0.2, 60, 230);
   flackar(g, W, H, 6, (a) => `rgba(92,62,22,${a})`, 0.06, 0.2, 40, 170);
 
-  // remsan om segraren, klistrad över efteråt
-  g.save(); g.translate(MX, 659); g.rotate(-0.022);
-  g.fillStyle = 'rgba(20,16,8,.4)'; g.fillRect(-247, -21, 500, 49); g.fillStyle = '#eadfb8'; g.beginPath(); g.moveTo(-250, -24); g.lineTo(249, -25); g.lineTo(251, 24); g.lineTo(-120, 25); g.lineTo(-251, 24); g.fill();
-  for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(120,90,40,${0.05 + R() * 0.08})`; g.fillRect(-240 + R() * 470, -24, 1.5 + R() * 3, 48); }
-  g.fillStyle = RO; g.font = '37px Anton'; g.letterSpacing = '2px'; const t = 'SIEGER: ARNOLD SCHWARZENEGGER'; g.scale(Math.min(1.1, 472 / g.measureText(t).width), 1); g.fillText(t, 0, 14); g.restore();
+  // remsan om segraren, klistrad över efteråt: två rader som fyller bredden, så att namnet syns tvärs över rummet
+  g.save(); g.translate(MX, 642); g.rotate(-0.018);
+  g.fillStyle = 'rgba(20,16,8,.4)'; g.fillRect(-254, -64, 516, 138); g.fillStyle = '#eadfb8'; g.beginPath(); g.moveTo(-258, -69); g.lineTo(257, -70); g.lineTo(259, 68); g.lineTo(-120, 70); g.lineTo(-259, 69); g.fill();
+  for (let i = 0; i < 9; i++) { g.fillStyle = `rgba(120,90,40,${0.05 + R() * 0.08})`; g.fillRect(-248 + R() * 486, -69, 1.5 + R() * 3, 137); }
+  g.fillStyle = RO; g.font = '66px Anton'; g.letterSpacing = '1px';
+  for (const [rad, y] of [['SIEGER: ARNOLD', -5], ['SCHWARZENEGGER', 60]]) { g.save(); g.scale(490 / g.measureText(rad).width, 1); g.fillText(rad, 0.5, y); g.restore(); }
+  g.restore();
 
   // någon i klubben har räknat om det till kilo
-  g.save(); g.translate(478, 508); g.rotate(-0.12); g.fillStyle = '#14130f'; g.textAlign = 'center'; g.font = '700 48px Caveat'; g.fillText('= 254', 0, 0); g.fillText('kilo!', 4, 40); g.restore();
+  g.save(); g.translate(468, 452); g.rotate(-0.12); g.fillStyle = '#14130f'; g.textAlign = 'center'; g.font = '700 60px Caveat'; g.fillText('= 254', 0, 0); g.fillText('kilo!', 4, 50); g.restore();
 
   // vikt i fyra, gulnad i kanterna, ett hörn är avrivet, och tejpen har blivit brun
   for (const [x0, y0, x1, y1] of [[0, 402, W, 399], [279, 0, 281, H]]) { g.strokeStyle = 'rgba(240,226,184,.42)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(50,34,12,.28)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0 + 2, y0 + 2); g.lineTo(x1 + 2, y1 + 2); g.stroke(); }
