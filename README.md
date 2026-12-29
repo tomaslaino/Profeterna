@@ -7235,11 +7235,12 @@ lysröret tändes, och på datorn var inredningen det sista ljuset väntade på.
   medan lamporna dämpas eller tänds (23–24 och 6–7) och med `?rum-baka`, `?rum-skuggor`, `?rum-fel` eller `?rum-t`.
 - **På natten målas inredningen en gång** i starten i stället för två (`natt` i inredningens val, `nattFarg`).
 
-Mätt vid återbesök i headless Chrome på iMacen (M1), gammal och ny kod om vartannat. Som telefon med processorn två gånger långsammare tar
-inredningens del 0,4 sekunder i stället för 0,7 (kvar är uret och bladet, som målas), och ljuset tänds en kvarts sekund tidigare: mittvärdet
-2,80 → 2,56 sekunder. På datorn var inredningen klar en kvarts sekund efter gänget och är nu klar före det, så ljuset väntar bara på
-gänget: 1,67 → 1,55 sekunder. Andra sessioner körde samtidigt, och skillnaden mellan två varv av samma kod är lika stor som vinsten. Första
-besöket, och det första efter att inredningens kod har ändrats, är som förut.
+Mätt vid återbesök i headless Chrome på en lugn iMac (M1, load 6–7), gammal och ny kod om vartannat, åtta varv av varje, tills ljuset
+tänds: mittvärdet 1,64 → 1,40 sekunder, och det långsammaste varvet med den nya koden (1,46) är snabbare än det snabbaste med den gamla
+(1,53). På datorn var inredningen klar en kvarts sekund efter gänget och är nu klar före det, så ljuset väntar bara på gänget. Som telefon
+med processorn två gånger långsammare, fyra varv av varje med andra sessioner igång: 2,80 → 2,56, men varven växlar lika mycket som så.
+Är datorn hårt belastad (load 20–45) syns ingen skillnad. Första besöket, och det första efter att inredningens kod har ändrats, är som
+förut.
 
 Provat med låst slump, gammal och ny kod: dukarna är identiska bildpunkt för bildpunkt vid första och senare besök, på datorn och som
 telefon, på dagen och natten, i och efter närbilden av ramen och när kvällen och natten kommer medan sidan står öppen. Provat är också
