@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T05:14:26.564Z",
+ "uppdaterad": "2026-12-29T05:27:04.807Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1624,14 +1624,21 @@
     "Arsenal"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-29T04:19:10.170Z",
-   "rubrik": "Arbeloa får leda Fulham, för ingen annan finns",
+   "skriven": "2026-12-29T05:26:15.805Z",
+   "rubrik": "Arsenalmatchen blir Fulhamspelarnas omröstning om Arbeloa",
    "ingress": null,
-   "summering": "Fulham har en tränare som sitter kvar i brist på ersättare och ett uppspel som är sårbart för press. Arsenal har ett bollinnehav utan udd och supportrar som undrar vart de unga tog vägen.",
+   "summering": "I Fulham läses varje gest som ett besked om tränaren, ägarens flygplan inräknat. I Arsenal oroar man sig mer för det egna tandlösa bollinnehavet och för att ge en krisande motståndare nytt liv.",
    "delar": [
     {
      "lag": "Fulham",
      "kallor": [
+      {
+       "podd": "Cottage Talk: Fulham Podcast",
+       "avsnitt": "Cottage Talk Post Match Show: Boxing Day Disaster For Fulham Against Brighton & Hove Albion",
+       "datum": "2026-12-28",
+       "adress": "https://shows.acast.com/cottagetalk/episodes/cottage-talk-post-match-show-boxing-day-disaster-for-fulham",
+       "typ": "podd"
+      },
       {
        "podd": "Fulhamish",
        "avsnitt": "Arbeloa's Festive Sack",
@@ -1670,22 +1677,6 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Mittfältet med Manuel Ángel och Harrison Reed kallas för långsamt och för litet. Värdarna vill hellre se Sander Berge och Hugo Larsson som defensivt par, med Tom Cairney som tia. Cairney gav laget fart när han kom in.",
-         "s": "o",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
@@ -1698,56 +1689,23 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Arbeloa lovade i somras ett lag som pressar motståndaren till döds. Enligt supportrarna pressar Fulham minst i ligan och har i stället blivit ett rädd lag som mest försöker undvika misstag.",
-         "s": "h",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Arbeloa har själv sagt att laget saknar självförtroende att komma tillbaka om det släpper in ett tidigt mål. Mot Brighton kom det första målet på en långboll efter fem minuter.",
-         "s": "b",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Calvin Bassey gör egna rusher framåt nästan varje gång han får bollen. När han tappar den står försvaret utan struktur. Supportrarna undrar varför ingen tränare säger åt honom att hålla igen.",
-         "s": "o",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Fulham sprang mer än motståndaren i åtta av de första elva matcherna men bara i en av de sex senaste. Matt Littlejohn tror inte att det handlar om vilja. Systemet är så krävande och har så små marginaler att spelarna inte längre vet vad de ska göra.",
-         "s": "o",
-         "podd": [
-          "Fulhamish"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Emilio Dinella menar att spelarna har gett upp på tränaren sedan säsongsstarten. Från läktaren ser han det vecka efter vecka i kroppsspråket, frustrationen och att ingen gör high five, sådant som inte syns i tv.",
+         "s": "h",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna har tappat tron på tränaren. En av dem skriver att han inte bara har tappat omklädningsrummet, utan aldrig har haft det, och att hans coachning och laguttagningar gör det svårare för laget att vinna.",
          "s": "o",
@@ -1758,12 +1716,45 @@
           "2026-12-28"
          ],
          "typ": "forum"
+        },
+        {
+         "t": "En av värdarna säger sig veta via bekanta att det är mycket oro och bråk både på träningsplanen och i omklädningsrummet.",
+         "s": "h",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Suhail tror att spelarnas största problem med Arbeloa är att han favoriserar de spanska spelarna. Det tydligaste exemplet är värvningen av Gonzalo García för 34 miljoner pund, en anfallare som inte gör mål i Premier League.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Suhail tror inte att spelarna har gett upp på Arbeloa, bara att de är missnöjda. Han menar att Arsenalmatchen avgör saken: lägger de sig är det klart, slåss de för att tränarens jobb hänger på en tråd syns det.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Fulhams svaga punkt är högt press. Hela spelet bygger på ett långsamt uppspel bakifrån, och Bernd Leno hittar aldrig en snabb utkastning. Brighton utnyttjade det, och Arsenal pressar enligt värdarna ännu bättre.",
          "s": "o",
@@ -1774,32 +1765,51 @@
           "2026-12-28"
          ],
          "typ": "podd"
+        },
+        {
+         "t": "En av värdarna ville att Arbeloa skulle sparkas redan på lördagen och att Tom Cairney skulle ta över tillfälligt. Mot Arsenal skulle spelarna kämpa för Cairney, även om det ändå kunde bli förlust.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Friends of Fulham räknar man med att Arbeloa leder laget mot Arsenal av ett enda skäl: ingen kan ta över tillfälligt. Ägaren Shahid Khans stödord i programbladet läses som en varningsklocka, och hans privatplan har spårats på flygradarn över England.",
-      "I podden Fulhamish fruktar man pressen mest. Spelet bygger på ett långsamt uppspel bakifrån, Bernd Leno hittar aldrig en snabb utkastning, och Arsenal pressar ännu bättre än Brighton.",
-      "Arbeloa har själv sagt att laget saknar självförtroende att slå tillbaka efter ett tidigt insläppt mål."
+      "I podden Cottage Talk blir onsdagen domen: lägger sig spelarna har de gett upp på Álvaro Arbeloa, slåss de är det för att ”hans huvud ligger på stupstocken”. Kevin har redan lagt ut något på nätet som supportrarna läser som glädje över att tränaren snart är borta.",
+      "Ändå tror forumet att Arbeloa leder laget, eftersom ingen kan ta över tillfälligt. Under tiden spårar supportrarna ägaren Shahid Khans privatplan på flygradarn över England och hoppas att besöket betyder sparken.",
+      "I Fulhamish fruktar man Arsenals press, eftersom hela spelet bygger på ett långsamt uppspel bakifrån."
      ],
      "citat": {
-      "sagt": "För mig är det uppenbart att han varken har stödet, omklädningsrummet eller fansen.",
-      "vem": "Cam Ramsey",
-      "podd": "Fulhamish",
+      "sagt": "Vi som är på arenan vecka efter vecka ser rörelserna, kroppsspråket, snacket. Inga high fives. Frustration.",
+      "vem": "Emilio Dinella",
+      "podd": "Cottage Talk: Fulham Podcast",
       "typ": "podd",
       "datum": "2026-12-28"
      },
      "namn": [
+      "Álvaro Arbeloa",
+      "Kevin",
       "Arbeloa",
-      "Shahid Khan",
-      "Bernd Leno"
+      "Shahid Khan"
      ],
-     "paSpel": "Kanske Arbeloas sista match. För vissa gäller det bara att hålla nere målskillnaden."
+     "paSpel": "Tränarens jobb, och svaret på om spelarna fortfarande spelar för honom."
     },
     {
      "lag": "Arsenal",
      "kallor": [
+      {
+       "podd": "The ArsenalVision Podcast - Arsenal FC",
+       "avsnitt": "Arsenal Are Top, Is It Time To Panic?",
+       "datum": "2026-12-28",
+       "adress": "https://www.arsenalvisionpodcast.com/episodes/episode-1063",
+       "typ": "podd"
+      },
       {
        "podd": "Arsenal Mania",
        "avsnitt": "Premier League: Fulham vs Arsenal | Wednesday 30th December | KO: 19:30 GMT | Sky Sports · Points difference 26/27 vs 25/26 - Currently: +7 (92pts) · General Hale End Talk",
@@ -1900,48 +1910,32 @@
        ]
       },
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Max Dowman stod för de två bästa ögonblicken i första halvlek mot Palace. Supportrarna fruktar ändå att Madueke tar tillbaka platsen och att Dowman inte spelar alls när Saka är frisk.",
-         "s": "o",
-         "podd": [
-          "Online Gooner"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Supportrarna ser ett bollinnehav utan udd. Arsenal håller bollen och trycker ner motståndaren men slår aldrig de djupledsbollar eller gör de löpningar som skapar något i sista tredjedelen.",
+         "t": "Det mest oroande är inte anfallet, som alla vet är för svagt. Det är att försvaret, som vann ligan förra säsongen, har börjat släppa in det där enda målet som ändrar resultatet.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The ArsenalVision Podcast - Arsenal FC"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En journalist som såg cupmatchen mot Fleetwood berättade att Arteta skrek oavbrutet på Eze efter inhoppet, mer än på någon annan. Supportrarna ser det som förklaringen till att Eze har tappat självförtroendet och används fel som vänsterytter i stället för tia.",
-         "s": "h",
+         "t": "Eftersom anfallet saknar spets måste mittfältet skapa hot. Mot ligans sämsta försvar, med Ødegaard som andra defensiv mittfältare bredvid Rice, gav mittfältets 268 bollkontakter bara fyra beröringar i straffområdet och ett skott.",
+         "s": "o",
          "podd": [
-          "Online Gooner"
+          "The ArsenalVision Podcast - Arsenal FC"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Arsenal äger bollen och trycker ner motståndarna, men i sista tredjedelen kommer inga djupledspassningar eller löpningar mellan linjerna. Supportrarna menar att det beror på tränaren men också på spelare som Tzolis, Havertz, Madueke och Merino.",
+         "t": "Supportrarna ser ett bollinnehav utan udd. Arsenal håller bollen och trycker ner motståndaren men slår aldrig de djupledsbollar eller gör de löpningar som skapar något i sista tredjedelen.",
          "s": "o",
          "podd": [
           "NOT606"
@@ -1957,55 +1951,58 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Trots ligaledningen menar många supportrar att laget går bakåt men att Arteta inte kommer att få gå. Därför vill de att truppen förändras i januari, till exempel med Vinícius Júnior på lån. Andra påminner om att Arteta nyss gav klubben dess första ligatitel på 22 år.",
+         "t": "Värvningarna de två senaste somrarna har enligt värdarna varit huvudlösa. Mittfältet har blivit överfullt med sju A-lagsspelare, medan anfallet, där laget behövde bli bättre, inte har förstärkts.",
          "s": "o",
          "podd": [
-          "Online Gooner"
+          "The ArsenalVision Podcast - Arsenal FC"
          ],
          "datum": [
-          "2026-12-24"
+          "2026-12-28"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+         "typ": "podd"
+        },
         {
-         "t": "Fulham ligger illa till och kördes över av Brighton, men stämningen är att Arsenal är precis det lag som brukar få ett krisande motstånd att se världsklass ut och ge det en nytändning.",
+         "t": "Värdarna tycker att det är dags att kritisera laget medan det fortfarande leder serien. Att hänvisa till tabellen fungerar som försvar bara tills den inte längre gör det.",
          "s": "o",
          "podd": [
-          "Online Gooner"
+          "The ArsenalVision Podcast - Arsenal FC"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Arsenal har enligt värdarna gått från att vara ett storlag till att bara vara ett bra och stabilt lag. Det har räckt eftersom konkurrenterna är svaga, men lagets målskillnad i förväntade mål har sjunkit för varje år.",
+         "s": "o",
+         "podd": [
+          "The ArsenalVision Podcast - Arsenal FC"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På NOT606 kallar supportrarna det ”sterilt bollinnehav”: Arsenal trycker ner motståndaren men slår aldrig djupledspassningarna och gör inte löpningarna mellan linjerna som skadar. Viktor Gyökeres är en klassisk centertank som behöver bollar att springa på, och där ses han som fel man i sidledsspelet.",
-      "På Online Gooner växer misstanken att Mikel Arteta kväver de unga. Myles Lewis-Skelly fick inte ens plats i matchtruppen mot Palace, och man fruktar att 16-årige Max Dowman får vika för Noni Madueke.",
-      "Mot ett Fulham i kris lever också den gamla farhågan att Arsenal får motståndarna att se ut som ett världslag."
+      "På Online Gooner fruktar man att krisande Fulham får nytt liv just mot Arsenal och plötsligt ser ut som ”70-talets Ajax, 80-talets Milan”.",
+      "Bollinnehavet saknar udd, och i podden ArsenalVision konstaterar man att mittfältet knappt hittar in i straffområdet ens mot ligans sämsta försvar. Värst är att försvaret som vann ligan nu börjar släppa in det enda mål som ändrar resultatet.",
+      "Myles Lewis-Skelly, som inte ens fick plats på bänken, har blivit frustrationens symbol. På forumen misstänker man en konflikt med Mikel Arteta och ser ett mönster av unga som inte får förtroende."
      ],
      "citat": {
-      "sagt": "Han sa att från den minut Eze byttes in skrek Arteta oavbrutet på honom, mycket mer än på någon annan spelare.",
-      "vem": "augie",
-      "podd": "Online Gooner",
-      "typ": "forum",
-      "datum": "2026-12-27"
+      "sagt": "Man fortsätter att peka på tabellen som försvar för saker man ser är fel, ända tills tabellen inte längre är något försvar.",
+      "vem": null,
+      "podd": "The ArsenalVision Podcast - Arsenal FC",
+      "typ": "podd",
+      "datum": "2026-12-28"
      },
      "namn": [
-      "Viktor Gyökeres",
-      "Mikel Arteta",
       "Myles Lewis-Skelly",
-      "Max Dowman",
-      "Noni Madueke"
+      "Mikel Arteta"
      ],
-     "paSpel": "En chans att visa att formsvackan sedan landslagsuppehållet är över."
+     "paSpel": "Att inte bli laget som ger en krisklubb nytändning."
     }
    ]
   },
