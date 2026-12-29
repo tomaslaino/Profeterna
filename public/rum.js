@@ -6598,7 +6598,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const b = e.target.closest('button');
       if (!b || b.disabled || k.closing) return;
       // det man gör med kupongen syns på kupongen: matchbladet tas bort först
-      if (b.dataset.tillbaka == null) lagenUt(true);
+      // (utom Nästa medan man läser: då byter bladet match, sidNasta)
+      if (b.dataset.tillbaka == null && b.dataset.nasta == null) lagenUt(true);
       // (medan man läser lägger Lägg tillbaka undan tidningen eller datorn, och nästa gång kupongen)
       if (b.dataset.tillbaka != null) lasa(k, 0) || closeCoupon();
       else if (b.dataset.nasta != null) sidNasta(k);
@@ -6669,8 +6670,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (!k || k.closing || !window.RumMatchblad) return;
     if (k.lapp) return;
     k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm, tips: bladTips(k),
-      // (din egen kupong: tidningen och datorn slår upp matchen man har svept till)
-      bytt: (ny) => { if (R.kup === k && !k.closing && k.tippa && duNu()) sidVald(k, ny); } });
+      // (tidningen och datorn slår upp matchen man har svept till)
+      bytt: (ny) => { if (R.kup === k && !k.closing) sidBlad(k, ny); } });
+    sidBlad(k, id);
+  }
+  // Tidningen och datorn bredvid matchbladet visar bladets match (sidorna, längre ner).
+  function sidBlad(k, id) {
+    if (k.tippa) sidVald(k, id);
+    else if (k.en) sidMatch(k, id);
   }
   // Tecknen i matchbladet (tips i RumMatchblad.oppna): rutorna 1, X och 2 under flikarna är kupongens egna.
   // k: kupongen i handen, och då läses och kryssas rutorna i matchens rad, så att allt som följer med ett kryss
@@ -6741,6 +6748,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     k.lapp = null;
     const id = b.id;
     b.ut(now);
+    // (gängets kupong: tidningen och datorn går tillbaka till matchen ni pratar om)
+    if (k.en && !k.closing) {
+      const g = Samtal.pult.gang();
+      if (g) sidMatch(k, g.vald);
+    }
     const t = k.el.querySelector(`.row[data-id="${CSS.escape(id)}"] button[data-lagen]`);
     if (t && !now) t.focus({ preventScroll: true });
     else if (!now) k.el.focus({ preventScroll: true });
@@ -7457,7 +7469,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     }
     s.nr = nr;
     bladLage(k);
-    sidMatch(k, id);
+    // (ligger matchbladet ovanpå är det dess match man läser om)
+    sidMatch(k, k.lapp ? k.lapp.id : id);
   }
 
   // ---------- sidorna: läsa om matchen ni pratar om ----------
@@ -7475,6 +7488,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // dem: på en tipskupong längst ner på tidningens sida och som tre knappar i datorn. Kryssen är kupongens egna (tick),
   // så det spelar ingen roll var man sätter dem. Matchen är den man senast rörde vid på kupongen, och från början den
   // första utan tecken (sidVald); den är överstruken med gult som på gängets kupong. Nästa går till raden under.
+  //
+  // Med matchbladet ovanpå kupongen (k.lapp, 2026-12-29: "går att swipea åt sidorna här också") är det likadant: svepet
+  // i sidled drar fram tidningen och datorn om bladets match, och bladet ligger kvar på kupongen så att man kommer
+  // tillbaka till det. Svepet upp och ner är bladets eget (rum-matchblad.js), och bara ett av dem gäller åt gången (fri).
   //   kant: så mycket som syns av dem längst ut, luft: mellan dem och kupongen, vid: -1 tidningen, 0 kupongen, 1 datorn
   const SIDA = { bred: { kant: 56, luft: 14 }, smal: { kant: 20, luft: 10 }, hel: { kant: 14, luft: 6 } };
   // (alla rader i telefonen: kanterna är smalare, så att kupongen blir så bred som möjligt)
@@ -7535,10 +7552,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // ---- din egen kupong: rutorna i tidningen och i datorn ----
   const sidRad = (k) => k.sidor && k.sidor.id && k.el.querySelector(`.row[data-id="${CSS.escape(k.sidor.id)}"]`);
-  // Matchen tidningen och datorn visar. En match som har startat går inte att tippa och tas inte fram.
+  // Matchen tidningen och datorn visar. En match som har startat går inte att tippa och tas inte fram, utom när
+  // matchbladet visar den: då är rutorna borta.
   function sidVald(k, id) {
     const rad = k.sidor && k.el.querySelector(`.row[data-id="${CSS.escape(String(id))}"]`);
-    if (!rad || !rad.querySelector('button.box')) return;
+    const kan = Boolean(rad && rad.querySelector('button.box'));
+    if (!rad || !(kan || k.lapp)) return;
+    for (const t of k.sidor.tips) t.hidden = !kan;
+    k.sidor.tid.classList.toggle('tippar', kan);
+    k.sidor.dat.querySelector('.rum-regn').classList.toggle('tippar', kan);
     for (const r of k.el.querySelectorAll('.row')) r.classList.toggle('nu', r === rad);
     sidMatch(k, rad.dataset.id);
     const m = k.matcher.find((x) => String(x.id) === rad.dataset.id);
@@ -7554,7 +7576,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // Rutorna visar det som står på kupongen; ny: tecknet som nyss kryssades i, vars streck dras.
   function sidTips(k, ny = null) {
     const rad = sidRad(k);
-    if (!rad) return;
+    if (!rad || !rad.querySelector('button.box')) return;
+    // (matchbladet under det man läser har samma rutor)
+    if (k.lapp && k.sidor.vid) k.lapp.tecken();
     for (const t of k.sidor.tips) {
       for (const b of t.children) {
         const x = b.dataset.tips;
@@ -7572,6 +7596,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   function sidTippa(k, x) {
     if (!duNu()) {
+      lagenUt(true);
       lasa(k, 0);
       vemForst(k);
       return;
@@ -7582,13 +7607,20 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   // Raden under som går att tippa; efter den sista är det kupongens tur, där den lämnas in.
   function sidEfter(k) {
-    const rader = [...k.el.querySelectorAll('.row')].filter((r) => r.querySelector('button.box'));
-    return rader[rader.indexOf(sidRad(k)) + 1] || null;
+    const rader = [...k.el.querySelectorAll('.row')];
+    return rader.slice(rader.indexOf(sidRad(k)) + 1).find((r) => r.querySelector('button.box')) || null;
   }
   function sidNasta(k) {
     const r = sidEfter(k);
-    if (r) sidVald(k, r.dataset.id);
-    else lasa(k, 0);
+    if (r) {
+      sidVald(k, r.dataset.id);
+      // (matchbladet följer med, så att man kommer tillbaka till samma match)
+      if (k.lapp) k.lapp.till(r.dataset.id);
+      return;
+    }
+    // (Till kupongen: matchbladet läggs bort)
+    lagenUt(true);
+    lasa(k, 0);
   }
   // Matchen byts: tidningen och datorn slår upp den. Den man läser tonar över.
   function sidMatch(k, id) {
@@ -7691,7 +7723,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const s = k && k.sidor;
     if (!s || !s.inne || k.closing || vid === s.vid || Math.abs(vid) > 1) return false;
     if ((vid && !sidPa(k)) || (vid < 0 && s.tid.hidden) || (vid > 0 && s.dat.hidden)) return false;
-    lagenUt(true);
+    // (matchbladet ovanpå kupongen ligger kvar och följer med åt sidan)
+    if (k.lapp && !k.lapp.fri()) return false;
     s.vid = vid;
     if (vid) lager('sida', () => lasa(k, 0));
     else lagerUt('sida');
@@ -7703,7 +7736,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       placeRow(held());
       if (!calm()) k.rad.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, easing: 'ease-out', fill: 'backwards' });
     }
-    if (!vid) k.el.focus({ preventScroll: true });
+    if (!vid) (k.lapp ? k.lapp.el : k.el).focus({ preventScroll: true });
     return true;
   }
   // Kupongen läggs tillbaka: kanterna glider ut, och datorn får tillbaka sin terminal.
@@ -7730,7 +7763,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   }
   const sidFri = () => {
     const k = R.kup;
-    return k && k.sidor && k.sidor.inne && sidPa(k) && !k.closing && !k.lapp ? k : null;
+    return k && k.sidor && k.sidor.inne && sidPa(k) && !k.closing ? k : null;
   };
   // Två fingrar åt sidan på styrplattan: ett steg per svep.
   function sidHjul() {
@@ -7778,7 +7811,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const dy = e.clientY - D.y;
       if (!D.drar) {
         if (Math.hypot(dx, dy) < 9) return;
-        if (!k || Math.abs(dx) < Math.abs(dy) * 1.2) { D.id = null; return; }
+        // (matchbladet är redan på väg upp eller ner)
+        if (!k || Math.abs(dx) < Math.abs(dy) * 1.2 || (k.lapp && !k.lapp.fri())) { D.id = null; return; }
         D.drar = true;
         R.el.classList.add('sid-drag');
       }
@@ -8683,10 +8717,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         // tog bort (lagenUt, nästa blad) sitter inte längre i kupongen
         if (e.composedPath().some((n) => n instanceof Element && n.matches('#rum-handen, #rum-hand, #rum-skyltar, .rum-sida, .rum-hdr'))) return;
         e.preventDefault();
-        // med matchbladet ovanpå tar klicket bort bladet först
+        // medan man läser går klicket till kupongen först, och med matchbladet ovanpå tar det sedan bort bladet
+        if (lasa(R.kup, 0)) return;
         if (R.kup.lapp) lagenUt();
-        // (medan man läser: till kupongen först)
-        else if (!lasa(R.kup, 0)) closeCoupon();
+        else closeCoupon();
         return;
       }
       // kortregistret sköter sina kort själv (rum-register.js)
@@ -8810,8 +8844,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         }
         if (/^[ktarvhn]$/.test(k)) sak(null, null);
       }
-      if (R.kup && R.kup.lapp) {
-        // matchbladet: Esc tar bort det, och pilarna byter sida
+      if (R.kup && R.kup.lapp && !(R.kup.sidor && R.kup.sidor.vid)) {
+        // matchbladet: Esc tar bort det, och pilarna byter sida (medan man läser bredvid det gäller nästa)
         if (k === 'escape') lagenUt();
         else if (k === 'k') closeCoupon();
         else if (pil) {

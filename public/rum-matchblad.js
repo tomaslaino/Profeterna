@@ -78,7 +78,9 @@
 //             null när matchen inte är med, tippa(id, s) → om det gick, kryss(id, s, klar) → krysset, klar() när
 //             bladet är borta
 //   blad.flik(n)  nästa eller förra sida, blad.ut(nu)  tar bort bladet, blad.el  bladet,
-//   blad.id  dess match, blad.bak()  lägger bort en tidigare match som ligger ovanpå (sant om det fanns en)
+//   blad.id  dess match, blad.bak()  lägger bort en tidigare match som ligger ovanpå (sant om det fanns en),
+//   blad.till(id)  byter match på plats, blad.tecken()  visar tecknen som de står på kupongen,
+//   blad.fri()  om ett svep i sidled kan börja (bladet är inte på väg till en annan match)
 
 window.RumMatchblad = (() => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -991,7 +993,8 @@ window.RumMatchblad = (() => {
     // framme, och kupongen under mörknar på vägen så att den inte läses emellan (slöjan). Orden runt
     // kupongen tonas bort så länge (blad-svep), eftersom bladen passerar under dem.
     //   n: 1 nästa match (fingret uppåt), -1 förra, y: remsans väg i bladets mått, z: dess skala i fönstret
-    const S = { granne: null, n: 0, y: 0, z: 1, steg: 0, slojan: null, klar: null };
+    //   pa: remsan är på väg, med fingret eller av sig själv
+    const S = { granne: null, n: 0, y: 0, z: 1, steg: 0, slojan: null, klar: null, pa: false };
     const rum = host.closest('.rum');
     const finns = (n) => Boolean(!tidigare && B.el && !B.over && matcher[B.i + n]);
     const stall = (el, y) => { el.style.translate = y ? `0px ${y.toFixed(1)}px` : ''; };
@@ -1007,6 +1010,7 @@ window.RumMatchblad = (() => {
       if (S.slojan) S.slojan.remove();
       S.slojan = null;
       S.y = 0;
+      S.pa = false;
       if (rum) rum.classList.remove('blad-svep');
       if (!B.el) return;
       stall(B.el, 0);
@@ -1015,6 +1019,7 @@ window.RumMatchblad = (() => {
     }
     function borja() {
       if (S.klar) S.klar();
+      S.pa = true;
       const r = host.getBoundingClientRect();
       S.z = r.height / host.offsetHeight || 1;
       S.steg = Math.max(r.bottom, innerHeight - r.top) / S.z + 24;
@@ -1148,7 +1153,8 @@ window.RumMatchblad = (() => {
     // den igen när den har ebbat ut är det ett nytt svep.
     const H = { t: 0, s: 0, vem: null, tog: 0, topp: 0, min: 0, ebb: false };
     function hjul(e) {
-      if (!B.el || B.over || e.ctrlKey || document.querySelector('dialog[open]')) return;
+      // (bladet ligger åt sidan medan man läser i tidningen eller datorn: där rullar hjulet det man läser)
+      if (!B.el || B.over || e.ctrlKey || host.classList.contains('undan') || document.querySelector('dialog[open]')) return;
       const px = e.deltaMode ? e.deltaY * 16 : e.deltaY;
       const nu = Math.abs(px);
       const ny = () => Object.assign(H, { s: 0, vem: null, tog: 0, topp: 0, ebb: false });
@@ -1202,6 +1208,24 @@ window.RumMatchblad = (() => {
         k.focus({ preventScroll: true });
       }
       return true;
+    };
+    // Svepet i sidled till tidningen och datorn (sidSvep i rum.js): går det att börja? Remsan mellan matcherna
+    // görs klar först om den glider av sig själv, men inte medan fingret drar den.
+    B.fri = () => {
+      if (S.klar) S.klar();
+      return !S.pa;
+    };
+    // Tecknen har ändrats på kupongen (i tidningen eller datorn bredvid).
+    B.tecken = () => { if (B.el) stallTecken(B.el, B.ctx, null, true); };
+    // Bladet byts på plats mot en annan match, med samma sida framme (Nästa i tidningen eller datorn).
+    B.till = (ny) => {
+      B.bak(true);
+      if (S.klar) S.klar();
+      const i = matcher.findIndex((x) => String(x.id) === String(ny));
+      if (!B.el || i < 0 || i === B.i) return;
+      const gammal = B.el;
+      bygg(i);
+      gammal.remove();
     };
     // piltangenterna (rum.js och rum-hasse.js): förra eller nästa sida
     B.flik = (n) => {

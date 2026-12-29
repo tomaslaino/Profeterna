@@ -9041,8 +9041,16 @@ med två fingrar på styrplattan, för fram nästa match nerifrån, och åt andr
 har framme är densamma på nästa blad. Remsan följer fingret, och släpper man för tidigt glider den tillbaka. Går sidan
 att rulla rullar den först, och nästa svep vid kanten byter match; ett svep på bandet eller lagen byter alltid. Före
 den första och efter den sista matchen tar det stopp. Det gäller överallt där bladet finns: på kupongen i handen,
-hos Hasse, från tv:n och från protokollet. På din egen kupong följer tidningen och datorn med till matchen
-(`bytt` i rum.js). Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
+hos Hasse, från tv:n och från protokollet. Tidningen och datorn följer med till matchen
+(`bytt` i rum.js). **Svepet åt sidan** (2026-12-29, användarens önskemål: "att det går att swipea åt sidorna här också -
+som i menyn tidigare") är detsamma på bladet som på kupongen under det: tidningen från vänster och datorn från höger, om
+bladets match, och på datorn ett klick på kanten eller två fingrar på styrplattan (←/→ byter fortfarande sida på bladet).
+Bladet ligger kvar på kupongen, så svepet tillbaka, *Lägg tillbaka*, Esc och bakåt leder till det, med samma sida framme.
+*Nästa* i tidningen eller datorn byter match också på bladet, och *Till kupongen* lägger bort det. På gängets kupong
+visar tidningen och datorn bladets match så länge bladet ligger framme, och sedan matchen ni pratar om igen. Bara ett av
+svepen gäller åt gången (`fri` i rum-matchblad.js). Förut var svepet avstängt på bladet, och ett klick på kanten lade bort
+det. Provat i headless Chrome med fingersvep i telefonens mått (393 × 852) och med mus och tangenter i 1440 × 900, med
+omgångens matcher och påhittade siffror; inte i en riktig telefon. Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
 besöket. Piltangenterna byter sida; det runda krysset i bandet, Esc eller ett klick
 utanför tar bort bladet, och K lägger tillbaka kupongen. Det man
 gör med kupongen under den (*Spara*, *Lämna in* …) tar bort bladet först. Matchens fil hämtas när
