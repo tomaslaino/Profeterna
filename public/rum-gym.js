@@ -102,7 +102,7 @@ export const MATTEN = {
     platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
     matta: { x: 0, z: 196, w: 170, d: 250 },
     ribbstol: -648, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], sack: { x: 700, z: 40, y0: 120, y1: 330 },
-    hink: { x: 660, z: -240 }, affisch: { x: 662, y: 300 }, lapp: { x: 512, y: 226 },
+    hink: { x: 660, z: -240 }, affisch: { x: 662, y: 300 }, sten: { x: -306, y: 300, w: 112, vrid: -0.018 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 27, p: [0, 270, 1500], m: [0, 232, 0] }, ljus: { p: [40, 900, 380], m: [0, 0, -30], styrka: 4.4, vinkel: 47 },
     // vägarna mellan redskapen (vagen): höger om bänken till pallen, vänster om den därifrån, från pallen till mattan (hit)
@@ -119,7 +119,7 @@ export const MATTEN = {
     bank: { x: 72, z: -80, vr: -0.16, y: 44, fram: 62, bak: -58, stolpe: 80, krok: { y: 142, z: -66 }, pall: 16, pass: -190 },
     platt: null, tredje: { x: -146, z: 10, vr: 0.3 },
     matta: { x: 0, z: 268, w: 170, d: 250 },
-    lutade: [[-110, 20]], hink: { x: -236, z: -292 }, sack: null,
+    lutade: [[-110, 20]], hink: { x: -236, z: -292 }, sack: null, sten: { x: -18, y: 332, w: 102, vrid: 0.016 },
     tavla: { x: -84, y: 580, w: 330, h: 270 }, klocka: { x: 172, y: 545, s: 0.96 }, band: { x: 172, y: 372, z: -300, hylla: true },
     kamera: { fov: 34, p: [0, 470, 1540], m: [0, 325, -40] }, ljus: { p: [40, 980, 420], m: [0, 0, -20], styrka: 4.8, vinkel: 32 },
     vag: {
