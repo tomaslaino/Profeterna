@@ -2673,6 +2673,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   gymmet? Kom ihåg att det ska passa temat." Av fyra förslag (ett mittuppslag från 1974, stenlyftet i München 1967,
   *Rovdjuret* och *Terminator 2*) valde användaren stenlyftet, och sedan "Gör den större". Se *Stenlyftet* under
   [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+- **SM-affischen (2026-12-29, användarens önskemål):** "Kan du göra den där postern med 'SM i tyngdlyftning 1994' bättre.
+  Just nu är det bara någon sträckgubbe? Kan du göra den bättre med 90-talsvibes?" Av tre förslag (A *Mönstren*, B *Fotot*,
+  ett grovt raster på orange, och C *Rymden*, krom och laserrutnät) valde användaren Mönstren, det rekommenderade. Affischen
+  blev samtidigt lite större. B och C finns kvar i 7c8f1607 på grenen `gym-affisch`. Se *SM 1994* under [Gymmet](#gymmet).
 - **Klicka på gänget i gymmet (2026-12-29, användarens önskemål):** "Kan du fixa så att man kan klicka på var och en av oss
   även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
   och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
@@ -8754,6 +8758,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
   München det var, så det står inte. I datorn hänger den under *AK TRETTON*, i telefonen under krittavlan: väggen till höger
   om klockan hamnar utanför skärmen där. Den räknas med i bilderna av rummet som allt annat (`gym.mjs`).
+- **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `affisch` i `MATTEN`): affischen
+  under fönstret, med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
+  mustasch och pannband och är ingen särskild person. Han är modellerad i formler
+  ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
+  svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt. Affischen hänger bara i datorn: i telefonen hamnar
+  den delen av väggen utanför skärmen.
 - **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
   inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
