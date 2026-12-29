@@ -1293,6 +1293,9 @@
       'Jag räknar baklänges, så att du hinner med.',
       'Spelbolagen får gärna lyssna. Det är ändå för sent.',
       'Säg åt dem i affären att vara tysta en stund.',
+      'Ordning och reda, pengar på fredag. Nu sätter vi i gång.',
+      'Här höjer jag ett varningens finger för favoriterna.',
+      'Kaffet är varmt och jag är lugn. Då kör vi.',
     ],
     igen: [
       'En gång till, för dem som satt längst bak.',
@@ -1302,6 +1305,7 @@
       'Den här gången får du anteckna.',
       'Jag har inte ändrat mig sedan sist. Det gör jag aldrig.',
       'De är lika bra andra gången. Håll i dig.',
+      'Vi tar det en gång till, lugnt och metodiskt.',
     ],
     infor: {
       3: [
@@ -1309,7 +1313,8 @@
         'Trean är den minsta av skrällarna. Den är stor nog.',
         'Nummer tre hade varit etta en sämre vecka.',
         'Trean tar jag som uppvärmning.',
-        'Tres, dos, uno … Ursäkta, vi tar det på svenska.',
+        'Vi tar trean först. Ordning och reda ska det vara.',
+        'Trean är bara början, och den är inte snäll.',
         'Brons är också en medalj. Här kommer nummer tre.',
         'Trean hittade jag redan före frukost.',
       ],
@@ -1319,11 +1324,13 @@
         'Nummer två är det inte många som vågar säga högt.',
         'Tvåan är så bra att den nästan blev etta.',
         'En är avklarad. Nu börjar det likna något.',
-        'Det blir nummer to, som man säger i Aalborg.',
+        'Nummer två är inget för den som har svaga nerver.',
+        'Vid tvåan får favoriten ont i magen.',
         'Folk skrattade åt tvåan. Jag lät dem hållas.',
         'Vid nummer två brukar någon resa sig och gå.',
         'Tvåan är jävligt bra, och jag väljer mina ord.',
-        'Nummer två är ren intensidá … Ursäkta. Back to basis.',
+        'Nummer två har jag räknat på två gånger, och den håller.',
+        'Tvåan är solklar, men säg det inte för högt.',
       ],
       1: [
         'Nummer ett har jag inte berättat för någon.',
@@ -1336,6 +1343,9 @@
         'Hade jag haft en trumpet hade jag använt den nu.',
         'Trumvirveln får du tänka dig själv.',
         'Nu kan du ringa hem och säga att du blir sen.',
+        'Nej nej nej, du får inte gå nu. Ettan är kvar.',
+        'Ettan skriver jag under på, och då menar jag med bläck.',
+        'Ettan är orsak och verkan från början till slut.',
       ],
     },
     enda: [
@@ -1392,7 +1402,7 @@
     },
     falsk: [
       'Det finns ingen {talet}. Jag ville se om du hängde med.',
-      'Jag hade en {talet} också, men den vågar inte ens jag säga.',
+      'Jag hade en {talet} också, men den vågar inte ens jag nämna.',
       'Där räknade jag fel. Det var sista gången.',
       '{Talet}n gav jag bort till en kompis. Vi börjar med {forsta}n.',
       'Någon {talet} har jag inte. Det var bara uppvärmning.',
@@ -1407,6 +1417,8 @@
         'Tippa dem om du vågar. Jag bjuder på det.',
         'Det var det hela. Nu dricker jag mitt kaffe.',
         'Fråga mig inte om jag är säker.',
+        'Säg inget till favoriterna. De sover så gott.',
+        'Det är ingen konst. Man måste bara kunna fotboll.',
       ],
       pagar: [
         'Vi är inte klara än, och jag är lugn.',
