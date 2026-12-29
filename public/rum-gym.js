@@ -455,6 +455,7 @@ export async function gym(o) {
   const LUTAR = { dl: [0.6, 1], dt: [0.54, 1], dj: [0.84, 0] };
   // där passaren håller stången, intill bröstet, medan den andra lägger sig eller sätter sig upp: huvudet får inte plats under den
   const UNDAN = { y: 175, z: B.pass + 38 };
+  const UNDER = 1.2; // hur långt handen vänds när den håller underifrån (hälften när stången är nere, annars räcker inte armen)
   // (huvudet på bänken, en bit upp: ansiktet ska synas mellan armarna)
   const NICK = 0.46;
   const ligg = (F) => B.y + F.depth * 0.84;
@@ -474,11 +475,34 @@ export async function gym(o) {
   }
   const topp = (o1) => { const F = o1.F; return ligg(F) + Math.sqrt(o1.len ** 2 - (GREPP - F.w * 0.88) ** 2 - 8 ** 2); };
   const botten = (o1) => ligg(o1.F) + o1.F.depth + 5;
+  // Så håller den som passar i stången, ett sätt per set och aldrig samma två gånger i rad. Händerna släpper den aldrig.
+  //   vand: handen över (0) eller under (1) stången, en per hand; om: vänder den ena och sedan den andra mitt i setet
+  //   vana: gungar med, eller tittar bort en stund; hjalp: tar i jämnt, i tre ryck eller med raka armar bakåt
+  const GREPPEN = [{ namn: 'over', vand: [0, 0] }, { namn: 'under', vand: [1, 1] }, { namn: 'blandat', vand: [0, 1] }, { namn: 'om', vand: [0, 0], om: true }];
+  const VANOR = ['', 'gungar', 'tittar']; const HJALPEN = ['jamnt', 'rycker', 'bakat'];
+  const forraH = {}; const annat = (k, xs) => { const v = xs.filter((x) => x !== forraH[k]); return (forraH[k] = v[Math.floor(slump(0, v.length - 0.001))]); };
+  function valjHall() {
+    const g = annat('grepp', GREPPEN); const vand = slump() < 0.5 ? [...g.vand] : [...g.vand].reverse();
+    return { namn: g.namn, vand, r: [...vand], om: g.om ? 2 : 0, forst: slump() < 0.5 ? 0 : 1, vana: annat('vana', VANOR), hjalp: annat('hjalp', HJALPEN), gung: 0, varv: 0, bak: 0, bakR: 0, titt: 0 };
+  }
+  // En bild till: händerna som vänds (omT: när den första började), gungandet och hjälpen
+  function hallVidare(o1) {
+    const H = o1.hall; const lugnt = Bk.fas === 'pressar';
+    if (H.om && lugnt && Bk.rep >= H.om) { H.om = 0; H.omT = t; }
+    if (H.omT != null) { H.vand[H.forst] = 1; if (t - H.omT > 0.75) { H.vand[1 - H.forst] = 1; H.omT = null; } }
+    H.r = H.r.map((x, i) => x + kl(H.vand[i] - x, -dt / 0.6, dt / 0.6));
+    H.gung += ((H.vana === 'gungar' && lugnt ? 1 : 0) - H.gung) * (1 - Math.exp(-dt * 2.5)); H.varv += dt * 3.5;
+    H.bakR += kl((H.hjalp === 'bakat' && Bk.fas === 'fast' && Bk.hjalp > 0.2 ? 1 : 0) - H.bakR, -dt / 1.1, dt / 0.8); H.bak = mjuk(H.bakR);
+    if (H.vana === 'tittar') {
+      if (!H.titt && lugnt && Bk.rep >= 1) { H.titt = t; H.mot = andra(o1).find((x) => x !== Bk.pressar); H.lang = slump(1.5, 2.3); }
+      o1.blick = H.titt && lugnt && t - H.titt < H.lang ? (H.mot && SK.nu !== H.mot ? huvudet(H.mot) : MOT_EN) : null;
+    }
+  }
   // Passar: står på pallen bakom huvudet, böjer sig precis så långt som händerna behöver, och håller i stången hela
   // vägen, ner och upp: lätt när den andra orkar själv, på riktigt när det tar stopp (Bk.hjalp).
   function passar(o1) {
     const F = o1.F; const a = andas(o1); const T = F.torso - 10; const wx = 2.4 * gung(t * 0.67 + o1.fas);
-    const mal = V(0, St.y, St.z);
+    const mal = V(0, St.y, St.z); const H = o1.hall; const djupt = mjuk(kl((B.krok.y - St.y) / 45)); const vand = H.r.map((x) => mjuk(x) * (1 - 0.5 * djupt)); const ryck = Bk.ryck || 0; const gu = H.gung * (1 - 0.6 * djupt) * Math.sin(H.varv);
     // höften när hen lutar sig l framåt: ju längre fram, desto mer på tå (s)
     // (bk: stången är undantagen, och hen lutar sig bakåt så att den som lägger sig eller sätter sig upp får plats)
     const bk = mjuk(kl((St.y - B.krok.y) / (UNDAN.y - B.krok.y))); const [LM, TA] = LUTAR[o1.k];
@@ -486,16 +510,25 @@ export async function gym(o) {
     const hoft = (l) => { const b = mjuk(l); const s = ta(l); return [o1.hoft - 2 - F.legs * 0.13 * b * (1 - s) + 9 * s, B.pass - 6 * b * (1 - s) + 13 * s - 8 * bk]; };
     // Den minsta lutningen som räcker till med armarna en aning sträckta, annars den som kommer närmast: aldrig så långt
     // fram att huvudet går in i ansiktet på den som ligger. Resten får armarna klara (visa).
-    const n = (l) => { const [hy, hz] = hoft(l); return Math.hypot(B.pall + hy + 3 + Math.cos(l) * T - mal.y, hz + Math.sin(l) * T - mal.z, F.w * 0.88 - PGREPP) - (F.a + F.b) * 1.2 - 3 - F.arm * 1.2; };
+    const n = (l) => { const [hy, hz] = hoft(l); return Math.hypot(B.pall + hy + 3 + Math.cos(l) * T - mal.y, hz + Math.sin(l) * T - mal.z, F.w * 0.88 - PGREPP) - (F.a + F.b) * (1.2 + 0.2 * H.bak) - (3 + F.arm * 1.2) * (1 - 0.25 * (vand[0] + vand[1])); };
     const l9 = 0.1 - 0.12 * bk; let l0 = l9; let l1 = l9; let min = n(l9);
     for (let l = l9 + 0.04; min > 0 && l <= LM + 1e-6; l += 0.04) { const d = n(l); if (d <= 0) { l0 = l - 0.04; l1 = l; min = 0; } else if (d < min) { min = d; l1 = l0 = l; } }
     for (let i = 0; i < 9 && l1 > l0; i++) { const m = (l0 + l1) / 2; if (n(m) > 0) l0 = m; else l1 = m; }
     o1.lutP = o1.lutP == null ? l1 : o1.lutP + (l1 - o1.lutP) * (1 - Math.exp(-dt * 11));
     const lut = o1.lutP; const v = 0.62 * ta(lut); const [ff, fu] = rull(v);
     const ned = kl((B.krok.y - St.y) / 60);
-    const p = { hoft: hoft(lut), hx: 0.3 * wx, hl: 0.012 * wx, sida: -0.006 * wx + 0.4 * St.snett, lut, ax: 0.7 * a + 3 * Bk.hjalp, huvud: [kl(0.4 - 1.15 * lut - 0.16 * ta(lut), -0.6, 0.26) + 0.02 * a + 0.12 * ned - 0.22 * bk, 0, 0.012 * wx], fot: [[-F.w * 0.62, B.pass + 2 + ff, -0.3, fu, v], [F.w * 0.62, B.pass + 2 + ff, 0.3, fu, v]] };
+    const byter = Math.sin(Math.PI * H.r[1]) - Math.sin(Math.PI * H.r[0]); const [hy, hz] = hoft(lut);
+    const p = { hoft: [hy + 2.5 * ryck, hz - 5 * H.bak], hx: 0.3 * wx + 7 * gu + 2 * byter, hl: 0.012 * wx + 0.05 * gu, sida: -0.006 * wx + 0.4 * St.snett - 0.045 * gu - 0.03 * byter, lut, ax: 0.7 * a + 3 * Bk.hjalp + 3.5 * ryck, huvud: [kl(0.4 - 1.15 * lut - 0.16 * ta(lut), -0.6, 0.26) + 0.02 * a + 0.12 * ned - 0.22 * bk - 0.24 * H.bak - 0.14 * ryck + 0.1 * Math.abs(byter), 0.22 * byter, 0.012 * wx + 0.06 * gu], fot: [[-F.w * 0.62, B.pass + 2 + ff, -0.3, fu, v], [F.w * 0.62, B.pass + 2 + ff, 0.3, fu, v]] };
     // (B.pall ligger i platsens y, så händerna räknas därifrån)
-    p.armar = [0, 1].map((i) => ({ p: V(sp(i) * PGREPP, mal.y + sp(i) * St.snett * PGREPP - B.pall, mal.z), y: V(1, 0, 0), pole: V(sp(i), -0.35, -0.2) }));
+    // (handen vänds runt stången, bakom den: greppet släpper inte. z: från stången mot handryggen, annars rakt mot axeln)
+    p.armar = [0, 1].map((i) => {
+      const q = V(sp(i) * PGREPP, mal.y + sp(i) * St.snett * PGREPP - B.pall, mal.z);
+      const ax = V(p.hx + sp(i) * F.w * 0.88, p.hoft[0] + 3 + Math.cos(lut) * T, p.hoft[1] + Math.sin(lut) * T).sub(q);
+      // (vänds aldrig längre än att armen räcker till: ju mer underifrån, desto längre bort hamnar handleden)
+      const z = (v) => ax.clone().applyAxisAngle(V(1, 0, 0), -v); const for1 = (v) => { const h = z(v); h.x = 0; return ax.distanceTo(h.setLength(3.2 + F.arm * 1.2)) > (F.a + F.b) * 1.44; };
+      let v = UNDER * vand[i]; if (v && for1(v)) { let v0 = 0; for (let k = 0; k < 9; k++) { const m = (v0 + v) / 2; if (for1(m)) v = m; else v0 = m; } v = v0; }
+      return { p: q, y: V(1, 0, 0), z: z(v), pole: V(sp(i), -0.35 - 0.5 * vand[i], -0.2) };
+    });
     return varld(p, { ...B, y: B.pall }, F);
   }
 
@@ -775,7 +808,9 @@ export async function gym(o) {
           yield* press(M, -41, 1.05, (u) => 1 - (1 - u) ** 2.2, 1);
           for (let s = 0; s < 1.35;) { s += dt; const h = mjuk(s / 0.5); o1.nick = nk + 0.16 * h; o1.bryg += (1 - o1.bryg) * (1 - Math.exp(-dt * 5)); St.y = M + 0.9 * darr(t, fas) * mjuk(s * 2) - 2.5 * mjuk(s / 1.2); St.snett += ((0.026 * gung(t * 3.7 + fas) + 0.006) * h - St.snett) * (1 - Math.exp(-dt * 9)); if (s > 0.55) Bk.hjalp = Math.min(1, Bk.hjalp + dt / 0.35); o1.P = ligger(o1, { stang: true, nick: o1.nick }); yield; }
           const f = { y: St.y, z: St.z }; const s0 = St.snett; const n0 = o1.nick; const d0 = 0.9;
-          for (let u = 0; u < 1;) { u = Math.min(1, u + dt / 1.6); const e = mjuk(u ** 1.15); St.y = lerp(f.y, T, e) + d0 * darr(t, fas) * (1 - u); St.z = lerp(f.z, -38, e); St.snett = s0 * (1 - e) + 0.012 * gung(t * 3.1) * Math.sin(Math.PI * u); o1.bryg = 1 - e; o1.nick = lerp(n0, nk, e); o1.P = ligger(o1, { stang: true, nick: o1.nick }); yield; }
+          // (i tre ryck, med en darrande paus efter vart och ett, eller jämnt hela vägen)
+          const ryck = Boolean(Bk.passar && Bk.passar.hall.hjalp === 'rycker');
+          for (let u = 0; u < 1;) { u = Math.min(1, u + dt / (ryck ? 2.3 : 1.6)); const k = Math.min(2, Math.floor(u * 3)); const w = kl((u * 3 - k) / 0.7); Bk.ryck = ryck ? Math.sin(Math.PI * w) ** 2 : 0; const e = ryck ? (k + mjuk(w)) / 3 : mjuk(u ** 1.15); St.y = lerp(f.y, T, e) + d0 * darr(t, fas) * (1 - u); St.z = lerp(f.z, -38, e); St.snett = s0 * (1 - e) + 0.012 * gung(t * 3.1) * Math.sin(Math.PI * u); o1.bryg = 1 - e; o1.nick = lerp(n0, nk, e); o1.P = ligger(o1, { stang: true, nick: o1.nick }); yield; }
           o1.nick = 0;
         }
         Bk.rep = i;
@@ -792,6 +827,9 @@ export async function gym(o) {
       yield* flytta(UNDAN.y, UNDAN.z, 1.1, () => ligger(o1), (u) => mjuk(u * 2));
       yield* hall(o1, () => ligger(o1), (s) => s > (SK.nu ? 0.1 : 0.7));
       yield* blanda(o1, () => sitter(o1), 1.15, kommerUpp);
+      // (håller passaren underifrån hinner hen med två curls bakom ryggen på den andra)
+      const curla = () => !SK.nu && Bk.passar && Bk.passar.hall.vand.every((x) => x);
+      for (let i = 0; i < 2 && curla(); i++) { yield* flytta(UNDAN.y - 46, UNDAN.z + 6, 0.85, () => sitter(o1)); yield* flytta(UNDAN.y, UNDAN.z, 0.8 + 0.25 * i, () => sitter(o1)); }
       yield* flytta(B.krok.y, B.krok.z, 1, () => sitter(o1), (u) => mjuk((u - 0.6) / 0.4), (u) => mjuk(u / 0.62));
     }
     Bk.fas = 'klar'; o1.senast = t + 10; o1.minNu = 'bas';
@@ -817,19 +855,19 @@ export async function gym(o) {
     yield* ga(o1, o1.direkt ? [[px, pz]] : [...vagen(o1, 'pass'), [px, pz]], B.vr, V(...rumB(0, B.krok.y, B.krok.z)));
     o1.var = 'pass';
     if (Bk.pressar === med) {
-      o1.lutP = null;
+      o1.lutP = null; o1.hall = valjHall(); Bk.ryck = 0;
       yield* blanda(o1, () => passar(o1), 0.95);
       Bk.redo = true;
       let nick = -1;
       while (Bk.pressar === med && ['pa vag', 'ligger', 'av', 'pressar', 'fast', 'hem'].includes(Bk.fas) && !(SK.nu === o1 && Bk.fas === 'pa vag')) {
         o1.minNu = Bk.fas === 'fast' && Bk.hjalp > 0.4 ? 'kamp' : 'bas';
-        o1.P = passar(o1);
+        hallVidare(o1); o1.P = passar(o1);
         // räknar med huvudet: en nick för varje repetition
         if (Bk.rep !== nick) { nick = Bk.rep; o1.nickT = t; }
         const n = t - (o1.nickT || -9); if (n < 0.55) o1.P.hu.multiply(E(0.15 * Math.sin((Math.PI * n) / 0.55) ** 2, 0, 0));
         yield;
       }
-      Bk.redo = false; Bk.hjalp = 0; o1.minNu = 'bas';
+      Bk.redo = false; Bk.hjalp = Bk.ryck = 0; o1.minNu = 'bas'; o1.blick = null;
     }
     plats(o1, { x: px, z: pz, vr: B.vr });
     if (SK.nu !== o1 && Bk.rep > 2) {

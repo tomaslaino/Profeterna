@@ -2701,6 +2701,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   simulerade minuter i headless Chrome i dator- och telefonstorlek, med alla sex par och folk ropade till mattan mitt i:
   händerna är borta från stången i 0 av 17 000 bilder, mot två av tre förut. Två ryck försvann på köpet: huvudet på den som ligger
   hoppade till när hjälpen kom, och DJ:s hela kropp när han passade. Inte provat i en riktig telefon.
+- **Fler sätt att hålla i stången (2026-12-29, användarens önskemål):** "kan du göra lite fler 'hålla-i-stången-rörelser'?"
+  Den som passar väljer nu nytt grepp, ny vana och nytt sätt att hjälpa till i varje set, se *Rörelserna* under
+  [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek, alla 36 kombinationer för alla sex par: händerna är
+  aldrig borta från stången. Inte provat i en riktig telefon.
 - **Sammetstavlan i stället för pokalhyllan (2026-12-29, användarens önskemål):** hyllan i hörnet höll på att bli full, med tio
   vinster nu och drygt trettio i maj. Efter sex ark med skisser i rummet (vandringspokal, torn, medaljer, tavlor, skåp, hyllor)
   valde användaren en låg sammetstavla med hyllan nederst och inget som hänger, och sa sedan "Bygg Q så länge och lägg ut på
@@ -8829,7 +8833,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
   Den som passar håller i stången hela tiden och böjer sig så långt som den kräver, men aldrig så att huvudet går in i den
   som ligger (`LUTAR`); DL och DT går upp på tå samtidigt, och resten får armarna klara (`passar`). Den som passar räknas
-  sist i varje bild (`steg`), annars släpar händerna efter stången. Stången ligger rakt över bänken, och huvudena får inte plats
+  sist i varje bild (`steg`), annars släpar händerna efter stången. Sättet lottas per set, aldrig samma två gånger i rad
+  (`valjHall`): greppet (över, under, ett av varje, eller vänt en hand i taget mitt i setet), vanan (gungar med eller tittar
+  bort en stund) och hjälpen när det tar stopp (jämnt, i tre ryck eller bakåtlutad med raka armar). Håller hen underifrån blir
+  det två curls medan den andra pustar. Händerna vänds runt stången utan att släppa, och aldrig längre än armen räcker. Stången ligger rakt över bänken, och huvudena får inte plats
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
 - **Kropparna** ([public/rum-gym-kropp.js](public/rum-gym-kropp.js)): figurerna i affären är byggda för att ses framifrån
