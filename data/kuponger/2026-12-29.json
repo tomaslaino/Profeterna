@@ -1,0 +1,20 @@
+{
+  "namn": "Pochettino fick drömjobbet till slut",
+  "spel": "Europatipset",
+  "skapad": "2026-12-29T17:53:17.882Z",
+  "matcher": [
+    { "id": "401879192", "match": "Everton – Manchester City", "tecken": "2" },
+    { "id": "401879186", "match": "Tottenham Hotspur – Brighton & Hove Albion", "tecken": "X2" },
+    { "id": "401879190", "match": "Hull City – Leeds United", "tecken": "X2" },
+    { "id": "401879194", "match": "Aston Villa – Liverpool", "tecken": "1X" },
+    { "id": "401879191", "match": "Fulham – Arsenal", "tecken": "X2" },
+    { "id": "401879189", "match": "Ipswich Town – Chelsea", "tecken": "2" },
+    { "id": "401879187", "match": "Newcastle United – Nottingham Forest", "tecken": "12" },
+    { "id": "401879188", "match": "Manchester United – Sunderland", "tecken": "1X" },
+    { "id": "401878730", "match": "Coventry City – Brentford", "tecken": "12" },
+    { "id": "401879193", "match": "Crystal Palace – AFC Bournemouth", "tecken": "12" },
+    { "id": "401879674", "match": "Derby County – Sheffield United", "tecken": "X2" },
+    { "id": "401879670", "match": "Southampton – West Ham United", "tecken": "1X" },
+    { "id": "401879669", "match": "Swansea City – Queens Park Rangers", "tecken": "1X" }
+  ]
+}
