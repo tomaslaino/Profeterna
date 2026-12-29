@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T04:44:19.779Z",
+ "uppdaterad": "2026-12-29T04:55:56.799Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -868,14 +868,21 @@
     "Leeds United"
    ],
    "avspark": "2026-12-29T19:30:00.000Z",
-   "skriven": "2026-12-29T04:17:55.095Z",
-   "rubrik": "Hull saknar ytterbackar, Leeds har en för mycket framåt",
+   "skriven": "2026-12-29T04:55:56.799Z",
+   "rubrik": "Ett Yorkshirederby, mest för Hull",
    "ingress": null,
-   "summering": "Hull ställer upp en hoplappad elva där varje lösning på kanten kostar något någon annanstans. Leeds får tillbaka sin tempoläggare men oroar sig för luckorna bakom James Justin.",
+   "summering": "Hull går in utan ytterbackar men med en derbytörst som Leeds inte delar. Leeds oroar sig mer för James Justins rusningar och för vad en förlust skulle göra med stämningen.",
    "delar": [
     {
      "lag": "Hull City",
      "kallor": [
+      {
+       "podd": "The 1904 Club - a Hull City podcast",
+       "avsnitt": "Liverpool Point, Referee Frustrations & Injury Crisis Ahead of Leeds!",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-1904-club-a-hull-city-podcast/id1310519331?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Hull City v Leeds · Loan Watch 26/27 · January Transfer Window 2027",
@@ -896,32 +903,54 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Utan ytterbackar diskuteras vem som ska spela högerwingback. Att flytta ner Mohamed Belloumi dit ses som att slösa bort lagets kanske bästa offensiva vapen.",
+         "t": "Ilyas Ansah klarar knappast att starta igen så snart efter Liverpool. I stället vill värdarna se Mohamed-Ali Cho på topp, eftersom han har ställt till problem när han har hoppat in, särskilt mot Manchester City.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The 1904 Club - a Hull City podcast"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "En supporter föreslår en nödelva med trebackslinje med Herrington, Ajayi och Egan, Sorba Thomas och Belloumi som wingbackar, Gelhardt som tia och Ansah och Cho på topp. Han tror försiktigt att den kan räcka.",
-         "s": "o",
+         "t": "Mohamed Belloumi brukar själv säga till tränaren när kroppen inte känns rätt, senast med en öm hälsena. Därför avgör han nog själv om han startar. Joe Gelhardt kan få chansen mot sin gamla klubb.",
+         "s": "h",
          "podd": [
-          "NOT606"
+          "The 1904 Club - a Hull City podcast"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Mot Arsenal, Manchester City och Liverpool har Hull sett skrämda ut i början och behövt en hel halvlek för att inse att de kan mäta sig. Mot andra lag har de tvärtom gått på motståndaren med hög press från start.",
+         "s": "h",
+         "podd": [
+          "The 1904 Club - a Hull City podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Säsongens stora irritationsmoment är att Hull tappar bollen direkt när de har vunnit den nära egen straffområde. Då blir motståndaren kvar runt boxen. Utan Oliver McBurnie finns ingen på topp som kan hålla i bollen och pressa.",
+         "s": "h",
+         "podd": [
+          "The 1904 Club - a Hull City podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Med Oli McBurnie borta påminner supportrarna om vad Joe Gelhardt gjorde förra gången han fick leda anfallet. Flera tycker att han är ett lyft jämfört med Ilyas Ansah.",
          "s": "h",
@@ -939,15 +968,15 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Ryktet om att Sergej Jakirović skulle gå till Fulham avfärdas av de flesta. De menar att han tjänar mest på att stanna säsongen ut, även om en del påminner om hur starkt London lockar.",
+         "t": "Hull är 15:e i ligan på antal frisparkar men har flest gula kort. Leeds är 7:e på frisparkar men 16:e på kort. Värdarna menar att ett nykomlingslag döms hårdare för samma förseelser. John Egan är ett kort från avstängning.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The 1904 Club - a Hull City podcast"
          ],
          "datum": [
           "2026-12-28"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -975,36 +1004,14 @@
           "2026-12-28"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Matchen mot Leeds väger tyngre än poängen. En supporter skulle hellre slå Leeds och förlora de två följande matcherna än tvärtom.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna ser Leeds-matchen som säsongens svåraste att känna sig trygg inför. Skälet är inte formen utan att skador och avstängningar har tunnat ut truppen, och Leeds kommer vid sämsta tänkbara tillfälle.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "Hellre slå Leeds och förlora de två följande matcherna än tvärtom, skriver en supporter på forumet, och så mycket väger derbyt i Hull.",
-      "Utan en enda frisk ytterback grälar man om högerkanten. Flyttas Mohamed Belloumi ner till wingback slösar man bort lagets kanske bästa offensiva vapen. Flyttas Regan Slater i stället saknar mittfältet någon som går in i närkamperna: ”en skitsmörgås hur man än vänder på det”.",
-      "Hoppet heter Joe Gelhardt. Senast Oli McBurnie var borta ledde han anfallet och gjorde åtta mål på tio matcher, och flera ser honom som ett lyft jämfört med Ilyas Ansah."
+      "Hellre slå Leeds och sedan förlora de följande matcherna än tvärtom, skriver en Hullsupporter. Hoppet heter Joe Gelhardt, den förre Leedsspelaren som gjorde åtta mål på tio matcher senast han ledde anfallet utan Oliver McBurnie.",
+      "Utan en enda ytterback finns ingen bra lösning. Mohamed Belloumi som vingback vore att slösa bort lagets bästa offensiva vapen, och flyttas Regan Slater dit står mittfältet utan någon som går in i närkamperna: ”en skitsmörgås hur man än vänder på det”.",
+      "I podden The 1904 Club oroar man sig för bollarna som tappas direkt efter bollvinst vid eget straffområde, nu när ingen på topp kan hålla i dem."
      ],
      "citat": {
       "sagt": "Tar vi något i morgon med den hoplappade elva vi ställer upp blir det ett av säsongens bästa resultat.",
@@ -1014,13 +1021,12 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Mohamed Belloumi",
-      "Regan Slater",
       "Joe Gelhardt",
-      "Oli McBurnie",
-      "Ilyas Ansah"
+      "Oliver McBurnie",
+      "Mohamed Belloumi",
+      "Regan Slater"
      ],
-     "paSpel": "Ett derby som supportrarna hellre vinner än de två följande matcherna."
+     "paSpel": "Ett derby som väger tyngre än poängen, med en hoplappad elva."
     },
     {
      "lag": "Leeds United",
@@ -1202,22 +1208,21 @@
       }
      ],
      "text": [
-      "Leedssupportrarnas största oro finns i det egna laget: när James Justin rusar framåt lämnas backlinjen en mot en, och laget är bara ”en diagonalboll från att bli i underläge”. På forumet vill flera därför ha honom på bänken.",
-      "Om Hull är man oense. En del ser ett bottenlag som har haft tur, andra minns hur Leeds brukade köras över på ställen som Millwall när det var de som förväntades vinna.",
-      "Tryggheten heter Ethan Ampadu. Förlusten mot Villa visade att det är han som styr tempot."
+      "På Leedsforumen är man oense om vad Hull egentligen är: ett bottenlag med tur, menar flera, medan andra minns hur Leeds ”alltid blev överkörda” på ställen som Millwall när det var de som förväntades vinna.",
+      "Den konkreta oron heter James Justin, vars rusningar framåt lämnar backlinjen man mot man. Laget beskrivs som en diagonalboll från numerärt underläge.",
+      "Under ytan finns också rädslan för vad en förlust mot ett decimerat Hull skulle göra, eftersom det var ett tag sedan laget spelade riktigt bra. Då, skriver en supporter, väcks paniken."
      ],
      "citat": {
-      "sagt": "Bristen på en hygglig reservanfallare, och det är Nmecha definitivt inte, kan komma att straffa sig.",
-      "vem": "1972Glory",
+      "sagt": "Det är vårt enda Yorkshirederby just nu, men det betyder mer för Hullfansen än för oss.",
+      "vem": "foxy",
       "podd": "Marching On Together",
       "typ": "forum",
-      "datum": "2026-12-28"
+      "datum": "2026-12-27"
      },
      "namn": [
-      "James Justin",
-      "Ethan Ampadu"
+      "James Justin"
      ],
-     "paSpel": "Lugnet: en förlust mot ett decimerat Hull skulle väcka panik."
+     "paSpel": "Mest lugnet på läktaren: en förlust här skulle väcka panik."
     }
    ]
   },
