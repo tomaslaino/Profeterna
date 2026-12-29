@@ -173,7 +173,7 @@
     const [h, b] = [sida('h'), sida('b')];
     const vikt = (lag) => m.vag.reduce((a, v) => a + (v[1] === lag ? v[2] : 0), 0);
     const [vh, vb] = [vikt('h'), vikt('b')];
-    const lut = vh + vb ? Math.max(-2.75, Math.min(2.75, ((vb - vh) / (vb + vh)) * 8.8)) : 0;
+    const lut = vh + vb ? Math.max(-2.4, Math.min(2.4, ((vb - vh) / (vb + vh)) * 7.7)) : 0;
     const ord = (v) => `<i${ring(v) ? ' class="ring"' : ''}>${SLAG[v[0]]}</i>`;
     const cell = (v, lag) => `<span class="${lag}">${v ? `${ord(v)}<b style="width:${r1(Math.min(1, v[2] / FULL) * 100)}%"></b>` : ''}</span>`;
     const kryss = unika('x').filter(ring).map(ord).join('');

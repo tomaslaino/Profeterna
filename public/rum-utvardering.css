@@ -46,12 +46,12 @@
 .ub-v { display: block; margin-top: 12px; }
 .ub-vh { display: flex; justify-content: space-between; font: 400 12px/1 var(--skriv); }
 .ub-vh em { font-style: normal; }
-/* balken på sin spets */
-.ub-vb { display: block; position: relative; height: 32px; margin-bottom: 4px; }
-.ub-vb i { position: absolute; left: 0; right: 0; top: 16px; height: 2px; background: var(--pp-ink); }
+/* balken på sin spets (så långt ned att den går fri från lagnamnen också när den lutar som mest) */
+.ub-vb { display: block; position: relative; height: 36px; margin-bottom: 4px; }
+.ub-vb i { position: absolute; left: 0; right: 0; top: 20px; height: 2px; background: var(--pp-ink); }
 .ub-vb i::before, .ub-vb i::after { content: ""; position: absolute; left: 0; top: -5px; width: 2px; height: 12px; background: var(--pp-ink); }
 .ub-vb i::after { left: auto; right: 0; }
-.ub-vb::after { content: ""; position: absolute; left: 50%; top: 18px; margin-left: -8px; border: solid transparent; border-width: 0 8px 13px; border-bottom-color: var(--pp-ink); }
+.ub-vb::after { content: ""; position: absolute; left: 50%; top: 22px; margin-left: -8px; border: solid transparent; border-width: 0 8px 13px; border-bottom-color: var(--pp-ink); }
 /* tecknen på var sin sida om mitten, med ett streck som är längre ju tydligare de är */
 .ub-vg { display: grid; grid-template-columns: 1fr 1fr; }
 .ub-vg > span { position: relative; height: 26px; }
