@@ -1,0 +1,84 @@
+diff -ru /Users/tomaslaino/Kod/Profeterna/scripts/rum/gym-saker.js /private/tmp/claude-503/s/575803614201/scratchpad/gy/rumskript/gym-saker.js
+--- /Users/tomaslaino/Kod/Profeterna/scripts/rum/gym-saker.js	2026-12-29 19:39:57
++++ /private/tmp/claude-503/s/575803614201/scratchpad/gy/rumskript/gym-saker.js	2026-12-29 21:37:42
+@@ -9,7 +9,7 @@
+   vagg: { yta: 'vagg' }, golv: { yta: 'golv', env: 0.55 }, tak: { yta: 'tak' }, plattform: { yta: 'plattform' }, matta: { yta: 'matta' },
+   jarn: { yta: 'metall', farg: '#2f2f29', r: 0.6, m: 0.3, skav: 0.06 }, stal: { yta: 'metall', farg: '#4a5358', r: 0.4, m: 0.35, skav: 0.05 },
+   krom: { yta: 'metall', farg: '#cfd2d0', r: 0.2, m: 1, skav: -0.1 }, zink: { yta: 'metall', farg: '#9aa1a2', r: 0.42, m: 0.85, skav: 0, dubbel: true },
+-  rorm: { yta: 'metall', farg: '#8f8a74', r: 0.45, m: 0.1, skav: 0.05 }, rost: { yta: 'metall', farg: '#6b4128', r: 0.85, m: 0.1, skav: 0.16 }, emalj: { yta: 'metall', farg: '#d9d6c6', r: 0.35, m: 0, skav: 0.02 },
++  rorm: { yta: 'metall', farg: '#8f8a74', r: 0.45, m: 0.1, skav: 0.05 }, rost: { yta: 'metall', farg: '#6b4128', r: 0.85, m: 0.1, skav: 0.16 }, emaljut: { yta: 'metall', farg: '#26372e', r: 0.3, m: 0, skav: 0.03 }, emaljin: { yta: 'slat', farg: '#e8e2cf', r: 0.4, dubbel: true }, emalj: { yta: 'metall', farg: '#d9d6c6', r: 0.35, m: 0, skav: 0.02 },
+   lind: { yta: 'lind', farg: '#c6bd9f' }, galon: { yta: 'galon', farg: '#7d211d' }, tejp: { yta: 'tejp', farg: '#a4a8aa' },
+   gummi: { yta: 'slat', farg: '#1b1c1e', r: 0.8 }, plast: { yta: 'slat', farg: '#232528', r: 0.38 }, plastljus: { yta: 'slat', farg: '#5d6266', r: 0.35, m: 0.4 }, svart: { yta: 'slat', farg: '#0b0b0c', r: 0.5 },
+   plywood: { yta: 'traliggande', farg: '#a77f49' }, trastaende: { yta: 'trastaende', farg: '#b98a4e' }, traliggande: { yta: 'traliggande', farg: '#c0925a' }, ramv: { yta: 'traliggande', farg: '#7c5630' }, rams: { yta: 'trastaende', farg: '#7c5630' },
+@@ -55,6 +55,18 @@
+   // lysrören: en vit låda med två rör, i kedjor
+   const LX = TEL ? [0] : [-250, 270];
+   const ror = [];
++  if (MATT.lampor) {
++    // SKISS: en emaljskärm över varje plats, i en sladd från taket
++    for (const [i, [x, z]] of MATT.lampor.entries()) {
++      const y = MATT.lampY; const gg = G(x, y, z);
++      sv([[43, -1], [44, 0], [41, 9], [31, 21], [14, 29], [8, 31], [7, 41], [3, 43]].reverse(), 48, 'emaljut', gg, 0, 0, 0);
++      const inne = nat(svarv(THREE, [[42.6, -0.6], [39.6, 8.6], [29.8, 20], [13, 28], [0.1, 28.5]].reverse(), 48), 'emaljin', gg);
++      void inne;
++      pinne(V(0, 42, 0), V(0, TAK - y, 0), 1.1, 'svart', gg, 8);
++      const b = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), lys('#ffe3b4', 9)); b.scale.y = 1.15; b.position.y = 15; b.castShadow = false; gg.add(b);
++      ror.push({ x, y: y + 26, z, l: 10, djup: 10, f: [1, 0.86, 0.62], s: (MATT.lampor.length > 2 ? 1.05 : 1.2) });
++    }
++  } else
+   for (const [i, x] of LX.entries()) {
+     const y = TAK - 54;
+     lada(232, 7, 15, 'emalj', x, y + 2.5, 40, grupp, 1.4);
+@@ -204,7 +216,7 @@
+     nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart');
+   }
+   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
+-  { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
++  if (MATT.sten) { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
+ 
+   return { ror, RAND };
+ }
+diff -ru /Users/tomaslaino/Kod/Profeterna/scripts/rum/gym.html /private/tmp/claude-503/s/575803614201/scratchpad/gy/rumskript/gym.html
+--- /Users/tomaslaino/Kod/Profeterna/scripts/rum/gym.html	2026-12-28 22:43:03
++++ /private/tmp/claude-503/s/575803614201/scratchpad/gy/rumskript/gym.html	2026-12-29 21:37:42
+@@ -23,7 +23,7 @@
+ 
+ // vy: 'dator' eller 'tel'; o: { n: varv, k: skala } → { hel, ljus } som png
+ window.baka = async (vy, o = {}) => {
+-  const N = o.n || 320; const TEL = vy === 'tel'; const MATT = MATTEN[vy]; const v = VY[vy];
++  const N = o.n || 320; const TEL = vy.startsWith('tel'); const MATT = MATTEN[vy]; const v = VY[vy];
+   const W = Math.round(v.W * (o.k || 1)); const H = Math.round((W * v.th) / v.tw);
+   const scen = new THREE.Scene(); scen.background = new THREE.Color('#000');
+   let fro = 4711; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
+@@ -87,10 +87,10 @@
+   const nm = new THREE.Matrix3();
+   function traff(p, d) { strale.set(p, d); const t = strale.intersectObjects(grova, false)[0]; if (!t) return null; const n = t.face.normal.clone().applyMatrix3(nm.getNormalMatrix(t.object.matrixWorld)).normalize(); if (n.dot(d) > 0) n.negate(); let f = t.object.material.userData.snitt; if (t.object.userData.yta === 'vagg') f = new THREE.Color(t.point.y > RAND ? '#ab9f78' : '#4b6552'); return { p: t.point, n, f }; }
+   function satt(i, j) {
+-    P.forEach((l, k) => { const q = ror.length > 2 ? (k === 0 ? ror[i % 2] : ror[2 + (i % 2)]) : ror[(i + k) % 2]; l.position.set(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); l.color.setRGB(...q.f); l.intensity = LJ * q.s * (ror.length > 2 ? 1 : 0.5); });
++    P.forEach((l, k) => { const q = MATT.lampor ? ror[(i * 2 + k) % ror.length] : ror.length > 2 ? (k === 0 ? ror[i % 2] : ror[2 + (i % 2)]) : ror[(i + k) % 2]; l.position.set(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z + (q.djup ? (R() - 0.5) * q.djup : 0)); l.color.setRGB(...q.f); l.intensity = MATT.lampor ? LJ * q.s * ror.length / 2 : LJ * q.s * (ror.length > 2 ? 1 : 0.5); });
+     for (let k = 0; k < KAST; k++) {
+-      const q = ror[Math.floor(R() * ror.length)]; let p = V(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); let d = rikt(); if (d.y > 0.25) d.y *= -1; const f = new THREE.Color(...q.f).multiplyScalar((LJ * q.s * 4 * 2 * 0.62) / KAST);
+-      for (let m = 0; m < STUDS; m++) { const l = S[k * STUDS + m]; const t = traff(p, d); if (!t) { for (let w = m; w < STUDS; w++) S[k * STUDS + w].intensity = 0; break; } f.multiply(t.f); p = t.p.clone().addScaledVector(t.n, 2.5); l.position.copy(p); l.target.position.copy(p).add(t.n); const s = Math.max(f.r, f.g, f.b, 1e-6); l.color.copy(f).multiplyScalar(1 / s); l.intensity = s * 1.25; d = omkring(t.n); }
++      const q = ror[Math.floor(R() * ror.length)]; let p = V(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); let d = rikt(); if (d.y > (MATT.lampor ? -0.25 : 0.25)) { d.y = -Math.abs(d.y); if (MATT.lampor) { d.y -= 0.35; d.normalize(); } } const f = new THREE.Color(...q.f).multiplyScalar((LJ * q.s * 4 * 2 * 0.62) / KAST);
++      for (let m = 0; m < STUDS; m++) { const l = S[k * STUDS + m]; const t = traff(p, d); if (!t) { for (let w = m; w < STUDS; w++) S[k * STUDS + w].intensity = 0; break; } f.multiply(t.f); p = t.p.clone().addScaledVector(t.n, 2.5); l.position.copy(p); l.target.position.copy(p).add(t.n); const s = Math.max(f.r, f.g, f.b, 1e-6); l.color.copy(f).multiplyScalar(1 / s); l.intensity = s * 1.25 * (MATT.lampor ? 0.42 : 1); d = omkring(t.n); }
+     }
+     F.position.set(fo.x + 150 + (R() - 0.5) * 16, fo.y + 190 + (R() - 0.5) * 16, MATT.BAK - 250); F.target.position.set(fo.x - 90, 0, 120); F.intensity = 0.55;
+   }
+diff -ru /Users/tomaslaino/Kod/Profeterna/scripts/rum/gym.mjs /private/tmp/claude-503/s/575803614201/scratchpad/gy/rumskript/gym.mjs
+--- /Users/tomaslaino/Kod/Profeterna/scripts/rum/gym.mjs	2026-12-28 22:43:03
++++ /private/tmp/claude-503/s/575803614201/scratchpad/gy/rumskript/gym.mjs	2026-12-29 21:34:03
+@@ -3,11 +3,11 @@
+ // Ska köras när något som står still i gymmet har ändrats. --prov <mapp>: en snabb grov png i mappen i stället.
+ // Kräver Google Chrome (scripts/hasse/cdp.mjs) och cwebp (brew install webp).
+ import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
+-import { oppna, HERE } from '../hasse/cdp.mjs';
++import { oppna, HERE } from '../cdp.mjs';
+ const RUM = path.dirname(new URL(import.meta.url).pathname);
+-const PUB = path.join(HERE, '../../public');
++const PUB = path.join(HERE, 'pub');
+ const arg = process.argv.slice(2); const pi = arg.indexOf('--prov'); const prov = pi >= 0 ? arg[pi + 1] : null;
+-const vyer = arg.filter((a) => ['dator', 'tel'].includes(a)); const o = prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: 420 };
++const vyer = arg.filter((a) => ['dator', 'tel', 'kvall', 'telkvall', 'golv', 'telgolv'].includes(a)); const o = prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: Number(process.env.N || 60), exp: Number(process.env.EXP || 1.5), ljus: Number(process.env.LJUS || 1), k: Number(process.env.K || 1) };
+ const typ = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2' };
+ const srv = http.createServer((req, res) => {
+   const p = decodeURIComponent(req.url.split('?')[0]);

@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#fff;color:#111;font-family:Georgia,serif}h2{margin:0 0 8px;font-size:30px;font-weight:400;white-space:nowrap}h2 b{font-weight:700;margin-right:12px}.r{display:grid;gap:22px 24px;padding:24px}.r img{display:block;width:100%}.g img{filter:grayscale(1)}</style><div id=r class=r></div>
+<script>const [v,g]=location.hash.slice(1).split('-');const N=[['','Som nu','nu-SKÄRM2'],['A','Kvällspasset','a-SKÄRM'],['B','Nere på mattan','b-SKÄRM'],['C','Er stång','c-SKÄRM']];
+r.style.gridTemplateColumns=v==='dator'?'1fr 1fr':'1fr 1fr 1fr 1fr';if(g)r.classList.add('g');
+Promise.all(N.map(([b,n,f])=>{const d=document.createElement('div');d.innerHTML=`<h2>${b?`<b>${b}</b>`:''}${n}</h2>`;const i=new Image();i.src='/ut/'+f.replace('SKÄRM',v)+'.png';d.append(i);r.append(d);return i.decode()})).then(()=>{window.__klar=1})</script>
