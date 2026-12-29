@@ -2677,6 +2677,15 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
   och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
   rör sig inte ryckigare än förut (som mest 5,7 meter i sekunden, mot 5,1). Inte provat i en riktig telefon.
+- **Grafikfelen i gymmet (2026-12-29, användarens önskemål):** "Kan du ordna så att grafikbuggarna på gymsidan försvinner".
+  Stången gick genom låren i marklyftet (upp till 15 cm, hos alla tre) och genom huvudena i bänkpressen, och passaren hade
+  sitt huvud inne i den liggandes. Pannbandet, glasögonen, skägget och shortsen var halva eller lösa när man såg dem från
+  sidan. Putsen på väggen hade ljusa taggiga kanter, affischen till höger kapades av röret, droppen från taket var en vit
+  prick, svetten på tröjan slutade i en rak kant och svettdropparna var vita piller. Se *Rörelserna* och *Kropparna* under
+  [Gymmet](#gymmet). Mätt över tre till sex simulerade minuter i headless Chrome i dator- och telefonstorlek: stången mot
+  benen 1 525 träffar före och ingen efter, huvud mot huvud 411 före och ingen efter i datorstorlek (i telefonstorlek nuddar de
+  varandra med någon centimeter). Ropad till mattan i vart och ett av bänkpressens sju skeden går alla dit, och nästa set
+  börjar som vanligt. Tolv procent fler trianglar i telefonstorlek, sju fler ritanrop. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -3757,29 +3766,37 @@ omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, 
 ([src/analyser/utvardering.mjs](src/analyser/utvardering.mjs), inställningar och prompter i
 [config/utvardering.js](config/utvardering.js)). Den ligger i `data/utvardering.json` och kopieras till sajten.
 
-1. **Tecknen på förhand** ([src/analyser/tecken.mjs](src/analyser/tecken.mjs)). Den första versionen svarade på *hur hade vi
+1. **Tecknen på förhand** ([src/analyser/tecken.mjs](src/analyser/tecken.mjs) och
+   [src/analyser/parametrar.mjs](src/analyser/parametrar.mjs)). Den första versionen svarade på *hur hade vi
    kunnat göra annorlunda* med hur garderingarna borde ha legat, och det konstaterade bara det uppenbara. Tomas ville ha
    *"tecken som fanns där på förhand, men vi inte tagit hänsyn, tex att ett lag sett tröttkörda ut efter tätt matchande, att en
    avgörande spelare kommit tillbaks, tränarbyte, en förväntad förändring i startelvan, ett motstånd som passar laget bra i
-   form av matchning på en kant, form, 'tur' eller liknande"*. Koden räknar därför fram dem för båda lagen ur alla deras
-   matcher den här säsongen som var slut före avspark: vilan (också hur det brukar gå efter högst fyra dagar), slitna spelare,
-   tränarbyten, mål mot xG, ledningar och sena mål, uppställningen och facit mot lag med tre mittbackar och fyrbackslinje,
-   avsluten som kommer till och släpps till (inlägg, hörnor, nick, kontring, kanterna) mot det vanliga, ordinarie spelare som är
-   borta eller tillbaka, och i utvärderingen startelvan, som är känd en timme före avspark. Källorna är ESPN (schemat och
-   matchrapporterna, sparade i korthet i `matcher/` i jobbets mapp), matchfilen (xG, spelarna) och Wikipedias lista över tränarna i den
-   version som gällde före avspark. League One och League Two har inga avslut hos ESPN, så där saknas kanterna.
+   form av matchning på en kant, form, 'tur' eller liknande"*, och den 28 december *"fler parametrar än de exempel som gavs"*.
+   Koden räknar därför fram **vågen** för varje match, omkring 40 sorters tecken (`slag` i config) ur alla båda lagens matcher den här
+   säsongen som var slut före avspark: vila, speltid, resa, plan, väder och domare; tränare, startelva, backlinje, frånvaro, målskytt,
+   målvakt och inhoppare; form, svit, tur, spelet mot resultaten, hur starkt motstånd laget har haft och går sämre eller bättre mot;
+   uppställning, bollinnehav, varifrån skotten kommer, inlägg, hörnor, nickar, kontringar och kanter; första målet, halvlekarna och
+   slutminuterna; kort och straffar; tabelläget, nästa match och mötena; och hur oddsen har rört sig och vad svenska folket trodde. Vart och ett
+   har hur tydligt det är (`z`, i standardavvikelser från det vanliga, `vanligt` i config), vilket lag det talar för och en mening med
+   siffrorna. Det som är svagare än `syns` kommer inte med. Startelvan räknas i utvärderingen, eftersom den är känd en timme före avspark.
+   Källorna är ESPN (schemat, matchrapporterna och tabellen, sparade i korthet i `matcher/` i jobbets mapp), Open-Meteo (vädret), matchfilen
+   (xG, spelarna, domaren, oddsen) och Wikipedias lista över tränarna i den version som gällde före avspark. League One och League Two har
+   inga avslut hos ESPN, så där saknas skottlägena och kanterna. ESPN spärrar den som frågar för fort: `tecken.mjs` håller jämn takt
+   (`taktMs`) och väntar när det säger ifrån (`pausSek`), så kör aldrig flera sådana jobb samtidigt.
    Till det kommer tidningens notis och poddsidan så som de stod i repot vid avspark (`vidTiden` i skriv.mjs läser dem ur git),
    och skadelistan i Premier League. Inget i underlaget kan alltså vara efterklokt, men valet av tecken är det: med så
    många tecken går det nästan alltid att hitta ett som stämmer. Därför prövas de som lärdomar (nedan).
-2. **Texterna** skrivs i tre steg. Först ett anrop per miss: vad som avgjorde, och vilket tecken gänget gick förbi, med ett
-   av orden i `slag` (*Vilan*, *Tränarbytet*, *Frånvaron*, *Motståndet*, *Turen* …). Tecknet ska vara tydligt, höra ihop med
-   hur matchen avgjordes och säga något som tabellen inte säger. Fanns inget står *domen* där i stället, uträknad ur chanserna:
-   *Otur* (kupongens tecken hade minst 60 procents chans), *Chansning* (lika många andra tecken hade minst 10 procent större
-   chans) eller *Rimligt*. Sedan läser ett anrop igenom alla texterna tillsammans och skriver slutsatsen om omgången
-   (`lasIgenom`): vad tecknen har gemensamt. Sist granskas varje färdig text mot hela underlaget av ett anrop som bara letar
+2. **Texterna** skrivs i tre steg. Först ett anrop per miss: en rubrik, vad som avgjorde, upp till tre tecken som gänget gick förbi (`hogstTecken`),
+   vart och ett med ett av orden i `slag` (*Vilan*, *Tränarbytet*, *Målvakten*, *Skottlägena*, *Turen* …), och det som talade för gängets
+   tips. Ett tecken ska vara tydligt, höra ihop med hur matchen avgjordes och säga något som tabellen inte säger. Fanns inget står *domen*
+   där i stället, uträknad ur chanserna: *Otur* (kupongens tecken hade minst 60 procents chans), *Chansning* (lika många andra tecken hade
+   minst 10 procent större chans) eller *Rimligt*. Sedan läser ett anrop igenom alla texterna tillsammans (`lasIgenom`), och skriver omgångens
+   rubrik, slutsatsen (vad tecknen har gemensamt) och två eller tre av träffarna: de osäkraste, där tecknen pekade rätt eller där det var tur. Det får
+   också se hur antalet rätt ändrades minut för minut (`forloppet`). Sist granskas varje färdig text mot hela underlaget av ett anrop som bara letar
    sakfel (`granska`), och det hittar något i ungefär hälften av texterna. Koden skickar tillbaka tal och namn som inte står i
    underlaget och orden i `undvik`, där garderingar och spikar ingår. Går slutsatsen inte igenom utelämnas den. Claude söker bara på
-   nätet när matchen saknar både avslut och referat.
+   nätet när matchen saknar både avslut och referat. Med texterna sparas `vag` (tecknen, laget de talar för och hur tydliga de är) och `skott`
+   (minut, lag, mål, inifrån straffområdet), som sajten ritar.
 3. **Lärdomarna** ([src/analyser/lardomar.mjs](src/analyser/lardomar.mjs)) är regler för en sorts match: *när* något känt
    före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `när` och `då` är till för datorn. På sajten
    står i stället `slag` (samma rubrikord som i missarna), `mening` (rådet, som man säger det till en kompis, utan siffror och
@@ -3817,6 +3834,7 @@ mot 20 (z −1,0). Vila, otur och uppställning låg inom slumpen. Inget av det 
 
 ```bash
 node scripts/analyser/skriv.mjs --utvardering <omgångens id> --ut /tmp/prov   # prova en omgång utan git
+# --utan-lardomar: bara texterna, och lärdomarna som de är
 ```
 
 **Landskamperna** (2026-11-13, när Stryktipset tog in Nations League; användarens önskemål: "Stryktipset verkar
@@ -8730,8 +8748,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   gulnat, vikt och upptejpat. Remsan med segraren är klistrad över efteråt, i två rader så att namnet går att läsa tvärs över
   rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
   München det var, så det står inte. I datorn hänger den under *AK TRETTON*, i telefonen under krittavlan: väggen till höger
-  om klockan hamnar utanför skärmen där. Bara affischens yta i bilderna av rummet är omräknad (420 varv, som resten),
-  eftersom en affisch inte ändrar ljuset i övrigt; nästa gång `gym.mjs` körs kommer den med av sig själv.
+  om klockan hamnar utanför skärmen där. Den räknas med i bilderna av rummet som allt annat (`gym.mjs`).
 - **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
   inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
@@ -8756,7 +8773,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
   samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
-  Den som passar böjer sig så långt som stången kräver, och räcker inte det går hen upp på tå (`passar`): DT är kortast.
+  Den som passar böjer sig så långt som stången kräver, men aldrig så att huvudet går in i den som ligger (`LUTAR`), och
+  räcker inte det går hen upp på tå (`passar`): DT är kortast. Stången ligger rakt över bänken, och huvudena får inte plats
+  under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
+  går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
+- **Kropparna** ([public/rum-gym-kropp.js](public/rum-gym-kropp.js)): figurerna i affären är byggda för att ses framifrån
+  vid ett bord, och här syns de från alla håll. Pannbandet går runt hela huvudet, glasögonen ligger an med skalmar ner till
+  öronen, skägget slutar i strån längs käken, håret släpper inte igenom huden, lemmarna smalnar av utan kulor i lederna och
+  shortsen har hela ben. Armen får sträckas upp till en tredjedel (`TANJ`) hellre än att handen släpper det den håller i.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
@@ -12208,11 +12232,20 @@ klick utanför lägger tillbaka det (`protokollet` i rum.js).
 **Baksidan: utvärderingen** (2026-12-27, gängets önskemål; användarens val bland tre förslag i den riktiga scenen: A baksidan, B
 en egen bok på pulten, C en flik i datorn). *Vänd bladet* under protokollet vänder på det
 ([public/rum-utvardering.js](public/rum-utvardering.js), [public/rum-utvardering.css](public/rum-utvardering.css), `vandBladet` i
-rum.js), från pulten och från korktavlan, så att utvärderingen går att läsa också efter måndag kl. 16. På baksidan står
-kupongens missar: vad som hände på skrivmaskin, och med röd penna tecknet som gänget gick förbi, i ett ord (*Vilan*, *Tränarbytet*,
-*Turen* …) och vad som gick att se på förhand. Fanns inget tecken står domen där (*Otur*, *Rimligt*, *Chansning*). Överst står rätt mot väntat och slutsatsen om hela omgången med röd penna, och
-nederst lärdomarna som de stod efter den omgången, en mening var, med antal rätt mot väntat. En lärdom som ströks då för att
-den inte höll är överstruken. En som ströks för att den aldrig gällde någon match, eller redan när den föreslogs, visas inte. Texterna kommer ur `data/utvardering.json` (se
+rum.js), från pulten och från korktavlan, så att utvärderingen går att läsa också efter måndag kl. 16.
+
+Baksidan är sedan den 29 december 2026 en **översikt** (*"Just nu faller det lite platt och det blir lite enkelt"*; användarens val bland tre
+förslag: A allt på ett blad, B översikt och en match i taget, C två spalter). Överst står rätt mot väntat, omgångens rubrik och
+slutsatsen med röd penna. Under *Missarna* har varje miss en rad med sin rubrik och tecknen som gänget gick förbi, i ett ord vart (*Vilan*, *Tränarbytet*,
+*Turen* …), under *Det som satt* står två eller tre av träffarna, och nederst lärdomarna som de stod efter den omgången. En lärdom som ströks då för att
+den inte höll är överstruken. En som ströks för att den aldrig gällde någon match, eller redan när den föreslogs, visas inte.
+
+Ett klick på en miss lägger fram **matchens eget blad** i samma ställe (`visaMiss` i rum.js, `match` i rum-utvardering.js): vad som hände på
+skrivmaskin; skotten minut för minut, hemmalaget uppåt och bortalaget nedåt, med långa streck för skott inifrån straffområdet och en prick för mål; vågen, med det som
+talade för lagen före avspark, det tydligaste överst, balken åt det håll där det vägde tyngst och en röd ring kring det som gänget gick förbi; tecknen
+i röd penna; och sist det som talade för gängets tips. Fanns inget tecken står domen där (*Otur*, *Rimligt*, *Chansning*). Pilarna i raden under, ←/→ och ett svep i sidled går till
+missen före och efter, och *Till översikten*, Esc, bakåt eller ett klick utanför går tillbaka till översikten, som ligger där den låg. Skotten och
+vågen saknas när ESPN inte har dem. Texterna kommer ur `data/utvardering.json` (se
 *Utvärderingen efter omgången och lärdomarna* under [Analyserna](#analyserna)), och en omgång utan utvärdering har ingen
 knapp. Den kommer ett par timmar efter sista matchen.
 
@@ -12221,8 +12254,8 @@ knapparna ligger still längst ned i fönstret med *Lägg tillbaka* i mitten. Te
 inte i läsbar storlek, som i telefonen, blir bladet längre och rullar in under knapparna. Bläddrar man på korktavlan med
 baksidan uppe visas nästa omgångs baksida, om den har en. Bladet läggs alltid tillbaka med protokollet uppåt, och ropar man till
 Hasse vänds det först, eftersom poängen står på framsidan. Provat i headless Chrome i 1440 × 900, 1500 × 722, 860 × 390,
-412 × 915 och 360 × 640, med åtta missar, Esc mitt i vändningen och flera snabba klick. Inte provat i Safari eller i en
-riktig telefon.
+412 × 915 och 360 × 640, med åtta missar, Esc mitt i vändningen och flera snabba klick. Översikten och matchernas blad är provade på samma sätt den 29
+december, med klick, svep, bakåt mitt i ett steg och Hasses svar, och ritade i WebKit. Inte provat i en riktig telefon.
 
 **Matchbladet efter matchen** (2026-11-10, användarens önskemål: "klicka på matcherna för att få någon form av redogörelse
 av hur det gick med bettningen och bettingrekommendationen som datorn gav"). När bladet är framme – från pulten eller
