@@ -137,7 +137,8 @@
 .rum.protokoll-uppe #rum-kupong > .rum-block { visibility: hidden; }
 .rum-protokoll-mork { position: absolute; inset: 0; z-index: 60; background: rgba(9, 6, 3, 0.76); }
 .rum-protokoll { position: absolute; inset: 0; z-index: 61; display: flex; flex-direction: column; align-items: center; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; padding: 12px 12px 4px; box-sizing: border-box; outline: none; }
-.rum-protokoll > .rum-block { flex: none; position: relative; margin-top: auto; cursor: default; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); }
+/* (isolation: kupongens betyg, som ligger över sina grannar, får inte lägga sig över Hasses pratbubbla) */
+.rum-protokoll > .rum-block { flex: none; position: relative; isolation: isolate; margin-top: auto; cursor: default; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6); }
 /* raden under bladet: ropet till Hasse och Lägg tillbaka. När Hasse svarar över bladet står den under
    svaret (fast, protHassePlats i rum.js), och Hasse och bubblan står i fönstret också när bladet rullas. */
 .rum-protokoll > .rp-rad { flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 28px; margin: 8px 0 auto; }

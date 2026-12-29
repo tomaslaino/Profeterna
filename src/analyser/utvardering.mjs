@@ -407,7 +407,9 @@ export function slutsatsUnderlag(rader, missar, tidigare = [], { fore = new Map(
   const per = new Map(rader.map((r) => [r.id, r]));
   const topp = forlopp && forlopp.steg.reduce((a, b) => (b[1] > a[1] ? b : a));
   const slutet = forlopp && forlopp.steg.filter((x) => x[4] > 0).slice(-4);
-  const traffar = rader.filter((r) => r.kupong && r.chans && r.utfall != null && !r.gangMiss && chansen(r.kupong, r.chans) < uc.slutsats.traffUnder);
+  // (de osäkraste träffarna, så att det alltid finns några att välja bland)
+  const traffar = rader.filter((r) => r.kupong && r.chans && r.utfall != null && !r.gangMiss).sort((a, b) => chansen(a.kupong, a.chans) - chansen(b.kupong, b.chans))
+    .filter((r, i) => i < uc.slutsats.minstTraffar || chansen(r.kupong, r.chans) < uc.slutsats.traffUnder);
   const alla = Object.keys(namn).filter((id) => rader.some((r) => r.tips[id]));
   return {
     omgången: {

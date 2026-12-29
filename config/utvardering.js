@@ -171,9 +171,11 @@ Så här kan det låta (påhittade matcher):
   slutsats: {
     effort: 'high',
     ord: { rubrik: 6, slutsats: 65, traff: 30 },
-    // Så många träffar berättas det om: de med minst chans, där tecknen pekade rätt eller där vi hade tur.
+    // Så många träffar berättas det om, där tecknen pekade rätt eller där vi hade tur. Claude väljer bland dem som hade
+    // mindre chans än så i procent, och alltid bland minst så många av de osäkraste.
     traffar: 3,
     traffUnder: 70,
+    minstTraffar: 5,
     // Så många av de senaste omgångarna får Claude se.
     tidigare: 4,
     prompt: `Du är redaktör. Matchfixarna, ett gäng svenska kompisar som tippar engelsk fotboll tillsammans, läser det här dagen efter omgången. De såg inte matcherna. Någon har skrivit om varje missad match för sig. Du läser alla texterna i följd, gör språket bättre, skriver om träffarna och drar slutsatsen om hela omgången.
