@@ -366,7 +366,7 @@ export function tungt(G) {
   function* andan(o1, tid, bryt) {
     const { blanda } = G; const fran = G.nu(); const an = () => G.andas(o1);
     yield* blanda(o1, () => knahand(o1, an(), 0.92, o1), 0.9);
-    while (G.nu() - fran < tid && !bryt()) { o1.minNu = 'bas'; o1.P = knahand(o1, an(), 0.92 + 0.05 * Math.sin((G.nu() - fran) * 0.9), o1); yield; }
+    const f1 = G.nu(); while (G.nu() - fran < tid && !bryt()) { o1.minNu = 'bas'; o1.P = knahand(o1, an(), 0.92 + 0.05 * Math.sin((G.nu() - f1) * 0.9), o1); yield; }
     yield* blanda(o1, () => G.star(o1), 1.2);
   }
 

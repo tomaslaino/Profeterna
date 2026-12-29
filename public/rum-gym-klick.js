@@ -109,9 +109,9 @@ export function klicken(G) {
 
   // ---------- armarna, huvudet och minen ----------
 
-  // Armarna att rita: o1.P.a, med tecknet över den ena. M: bålens plats (axlarna).
-  function armar(o1, M) {
-    const a = o1.P.a; const h = pagar(o1);
+  // Armarna att rita: a (o1.P.a med småsakerna, rum-gym-sma.js), med tecknet över den ena. M: bålens plats (axlarna).
+  function armar(o1, M, a = o1.P.a) {
+    const h = pagar(o1);
     if (!h || h.gor !== 'tecken' || h.at == null) return a;
     const t = nu();
     // (tar hen i något går armen dit, på en halv sekund)

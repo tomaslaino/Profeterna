@@ -8885,6 +8885,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   det två curls medan den andra pustar. Händerna vänds runt stången utan att släppa, och aldrig längre än armen räcker. Stången ligger rakt över bänken, och huvudena får inte plats
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
+- **Det man gör utan att tänka på det** ([public/rum-gym-sma.js](public/rum-gym-sma.js)): torkar sig om munnen, kliar sig,
+  drar sig i skägget, rättar till svettbandet, hissar upp byxorna, knådar axeln, sträcker armen, rullar nacken, svingar
+  armarna eller säger något med handen så att den andra nickar. Gesterna läggs ovanpå ställningen i `visa`, aldrig i `o1.P`,
+  och bara när handen är ledig (`o1.lag` och `o1.hander`). Var och en har sina vanor (`VANOR`). Efter ett set sitter hen kvar
+  och pustar (`Bk.vila`), före lyftet laddar hen på sitt sätt (`LADDAR`), och den som tittar åt sidan flyttar fötterna dit
+  (`vandTill`). Den som går vet var de andra är om en stund (`o1.vart`), och en av dem stannar och släpper förbi (`moter`).
 - **Kropparna** ([public/rum-gym-kropp.js](public/rum-gym-kropp.js)): figurerna i affären är byggda för att ses framifrån
   vid ett bord, och här syns de från alla håll. Pannbandet går runt hela huvudet, glasögonen ligger an med skalmar ner till
   öronen, skägget slutar i strån längs käken, håret släpper inte igenom huden, lemmarna smalnar av utan kulor i lederna och
