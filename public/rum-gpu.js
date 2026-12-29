@@ -26,6 +26,9 @@ export function grafikkort(renderare) {
 // felrutan (rum-fel.js) visar den.
 export function felkoll(renderare) {
   renderare.debug.checkShaderErrors = /[?&]rum-fel\b/.test(location.search);
+  // (och hur skarpa texturer kortet klarar: three.js frågar det när den första texturen läggs upp, mitt i kön av
+  // allt annat, och kommer ihåg svaret. Här är kön tom)
+  renderare.capabilities.getMaxAnisotropy();
 }
 
 // Två saker till får huvudtråden att stå och vänta på grafikprocessen under starten, och de väntorna

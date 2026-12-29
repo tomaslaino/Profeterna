@@ -128,9 +128,12 @@ export async function inredning(el, opt = {}) {
   await Promise.all(TYPSNITT.map((f) => document.fonts.load(f).catch(() => null)));
 
   const gpu = await import('./rum-gpu.js');
-  // (ritytan har från början innertakets storlek: det ritas först, SAKER)
-  const gl = new THREE.WebGLRenderer({ canvas: gpu.matt(document.createElement('canvas'), BITAR.innertak.box.w, BITAR.innertak.box.h, DPR), alpha: true, antialias: !LATT, preserveDrawingBuffer: true });
-  gl.setDrawingBufferSize(BITAR.innertak.box.w, BITAR.innertak.box.h, DPR);
+  // Ritytan har från början innertakets storlek, det ritas först (SAKER), men är minst så hög som uret och bladet
+  // vid radion: vid ett återbesök är det bara de två som målas, och uret, som är högre än taket på datorn, bytte då
+  // storlek på ytan mitt i starten. Sidan stod still tills grafikprocessen hade hunnit ifatt, 150 ms.
+  const YTA = [BITAR.innertak.box.w, Math.max(...['innertak', 'ur', 'radiolapp'].map((k) => BITAR[k].box.h)), DPR];
+  const gl = new THREE.WebGLRenderer({ canvas: gpu.matt(document.createElement('canvas'), ...YTA), alpha: true, antialias: !LATT, preserveDrawingBuffer: true });
+  gl.setDrawingBufferSize(...YTA);
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gpu.felkoll(gl);
   gl.shadowMap.enabled = !gpu.utanSkuggor(gl);

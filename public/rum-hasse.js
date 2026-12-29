@@ -212,7 +212,15 @@ window.RumHasse = (() => {
       requestAnimationFrame(() => { if (H.on) pultPapper(); });
     });
     // pekar man på kaffet och notan, eller sätter fingret på dem eller på handen, görs hans bild i ordning (forbered)
-    rum.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && e.target.closest && e.target.closest('#rum-hasse') && ledigt()) forbered(); });
+    // (först när musen har stannat där en stund: bara på väg förbi byggdes hela figuren, och bilden stod stilla en
+    // tiondels sekund flera gånger om varje gång musen for över pultens hörn)
+    const over = (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (e.target.closest && e.target.closest('#rum-hasse, .rum-hasse-knapp')) stannar(e);
+      else avbryt();
+    };
+    rum.addEventListener('pointerover', over);
+    rum.addEventListener('pointermove', (e) => { if (H.stannar) over(e); });
     rum.addEventListener('pointerdown', (e) => { if (e.target.closest && e.target.closest('#rum-hasse, .rum-hasse-knapp') && ledigt()) forbered(); }, true);
     // I telefonen vänder man sig oftast till honom med ett drag åt höger från rummets vänstra kant (swipe i
     // rum.js), utan att ha rört handen: så snart ett sådant drag har börjat görs hans bild i ordning, så att
@@ -269,7 +277,7 @@ window.RumHasse = (() => {
         oppna();
       });
       const kaffe = H.rum.querySelector('#rum-hasse');
-      for (const x of [kaffe, b]) if (x) x.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && ledigt()) { H.pulten.trumma(); forbered(); } });
+      for (const x of [kaffe, b]) if (x) x.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && ledigt()) { H.pulten.trumma(); stannar(e); } });
       if (!calm()) {
         const vantan = () => {
           H.vant = setTimeout(() => {
@@ -1622,6 +1630,22 @@ window.RumHasse = (() => {
   }
   // När man pekar på handen eller kaffet, eller sätter fingret på dem: allt görs klart, så att klicket inte
   // behöver vänta. Blir det inget klick lämnas figuren tillbaka efter en stund (slappSen).
+  // musen står still på honom (inom åtta bildpunkter i STANNAR ms): då är det nog han som ska fram
+  const STANNAR = 120;
+  function stannar(e) {
+    if (H.stannar && Math.hypot(e.clientX - H.stannarX, e.clientY - H.stannarY) < 8) return;
+    avbryt();
+    H.stannarX = e.clientX;
+    H.stannarY = e.clientY;
+    H.stannar = setTimeout(() => {
+      H.stannar = 0;
+      if (ledigt()) forbered();
+    }, STANNAR);
+  }
+  function avbryt() {
+    clearTimeout(H.stannar);
+    H.stannar = 0;
+  }
   function forbered() {
     if (H.on || H.oppnar || H.svanger || H.byggN) return;
     // (redan framme: den får stå kvar en stund till)

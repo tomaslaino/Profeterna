@@ -7285,6 +7285,26 @@ Provat med låst slump, gammal och ny kod: dukarna är identiska bildpunkt för 
 telefon, på dagen och natten, i och efter närbilden av ramen och när kvällen och natten kommer medan sidan står öppen. Provat är också
 namnbytet på ramen, en ny version av koden och ny sida med gammal kod.
 
+### Musen över Hasse, och gatan i en duk också i datorn (2026-12-29)
+
+Användarens önskemål: "kan du göra så att den här sidan flyter bättre och laddas snabbare".
+
+- **Hacket kom när musen for förbi Hasse.** Pekade man på hans händer eller kaffe byggdes hela hans figur, så att den skulle vara
+  klar vid ett klick, men det räckte att musen var på väg förbi pultens hörn: sidan stod still 40–100 ms fyra, fem gånger i rad, och
+  igen när figuren hade lämnats tillbaka. Nu byggs den först när musen har stått still på honom i 120 ms (`stannar` i
+  [public/rum-hasse.js](public/rum-hasse.js)). Med musen i rörelse över hela rummet i sex sekunder finns ingen uppgift över 22 ms kvar.
+- **Gatan är en enda duk också på datorns högsta steg** (`SAMLA` i [public/rum-ute.js](public/rum-ute.js)), som i telefonen och på de lägre
+  stegen. Bara det som kör fortare än `FART` läggs ut i varje bildruta där, eftersom gänget ändå ritas 30 gånger i sekunden. Regnet, snön
+  och det som rinner på rutan är kvar som egna lager i full skärpa (`.grov` är telefonen och de lägre stegen): i duken blev de suddiga.
+  Grafikprocessens arbete blir 11–16 procent mindre på dagen, när det är folk på gatan, och detsamma sent på kvällen.
+- **Två väntor mindre i starten:** ritytan i inredningen är hög nog för uret, som annars bytte storlek på den vid varje återbesök, och
+  bilderna i pultens lack läses inte tillbaka från grafikkortet (30 ms, nu 2). I tiden till ljuset syns det inte: 0,8–1,0 sekunder vid ett
+  återbesök på en ledig dator, före som efter, varav 0,7 är den kortaste tiden i mörkret.
+
+Bilderna är lika (ingen bildpunkt skiljer mer än 12 av 255, utom enstaka snöflingor) i sol, regn, snö och på kvällen, och på steg 1.
+Provat och bortvalt: gatans småbilder ritade av processorn (mer arbete, inte mindre), sakerna glesare i mörkret och pyntet hämtat
+tidigare (ingen skillnad), och CSS-animeringarna pausade (ingen skillnad: gatan gör ändå 60 bilder i sekunden).
+
 ### In och ut ur tv:n (2026-11-15)
 
 Användarens önskemål: "Kan du förbättra in- och utzoomningen av TV:n så att det blir bättre, flyter bättre och bli mer

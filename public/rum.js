@@ -1581,12 +1581,15 @@ window.Rum = (() => {
   // dunklet i mitten, halvvägs ut och i kanterna (täckning)
   const DUNKEL = [0.1, 0.2, 0.42];
 
+  // De två bilderna i lacken blir adresser (toDataURL). Ritade på grafikkortet måste de läsas tillbaka därifrån,
+  // och mitt i starten stod sidan still 30 ms i väntan på det: de ritas av processorn i stället.
+  const LASES = { willReadFrequently: true };
   // Solens fläck på pulten, i en fjärdedels upplösning (kanterna är mjuka): y 650–1338 i scenens mått.
   function solBild(vpx, slut, guld) {
     const c = document.createElement('canvas');
     c.width = 405;
     c.height = 172;
-    const g = c.getContext('2d');
+    const g = c.getContext('2d', LASES);
     g.scale(0.25, 0.25);
     g.translate(10, -650);
     const y0 = 652;
@@ -1618,7 +1621,7 @@ window.Rum = (() => {
     const c = document.createElement('canvas');
     c.width = 405;
     c.height = 172;
-    const g = c.getContext('2d');
+    const g = c.getContext('2d', LASES);
     g.scale(0.25, 0.25);
     g.translate(10, -650);
     // (bara på pulten, som börjar vid bakkanten)
@@ -1671,7 +1674,13 @@ window.Rum = (() => {
     const bild = (href, blend, a) => `<image href="${href}" x="-10" y="650" width="1620" height="688" preserveAspectRatio="none" opacity="${a}" style="mix-blend-mode:${blend}"/>`;
     // (och det som lyser speglas i lacken, spegelBild)
     const spegel = bild(spegelBild(kvall), 'screen', 1);
-    for (const g of R.el.querySelectorAll('.rum-sol')) g.innerHTML = (url ? bild(url, 'overlay', r1(s)) + bild(url, 'soft-light', r1(s)) : '') + spegel;
+    // (samma som sist: pultens bild målas inte om. I starten räknas ljuset om när inredningen och pyntet kommer)
+    const lack = (url ? bild(url, 'overlay', r1(s)) + bild(url, 'soft-light', r1(s)) : '') + spegel;
+    for (const g of R.el.querySelectorAll('.rum-sol')) {
+      if (g._lack === lack) continue;
+      g._lack = lack;
+      g.innerHTML = lack;
+    }
     const [y0v, hv] = R.smal ? [-300, 1800] : [0, H];
     // rummet lite mörkare runt solen, och på kvällen överallt: lamporna syns bättre då
     ljusPa(R.el.querySelector('.rum-vign'), y0v, hv, 0, W, (g) => {

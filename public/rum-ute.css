@@ -3,8 +3,9 @@
    står still med prefers-reduced-motion och ?rum-t (rum.js fryser klockan).
    De som går förbi, löven, fåglarna och flaggan är dukar (.duk) som glider
    här; benen, armarna, hjulen och vingarna ritas i dem (takt i rum-ute.js),
-   och oskärpan också när webbläsaren kan (.bakad). I telefonen och när datorn
-   inte hinner med ritas i stället allt i en enda duk (.samlad, gatduk). */
+   och oskärpan också när webbläsaren kan (.bakad). Kan den det, och alltid i
+   telefonen och när datorn inte hinner med, ritas allt i en enda duk i stället
+   (.samlad, gatduk). */
 
 .rum-ute { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; pointer-events: none; }
 /* Skärpedjupet: gatan ligger trettio meter bort och är ur skärpa, mjukare än
@@ -78,7 +79,7 @@
 .rum-ute.samlad > div.rum-layer:empty { display: none; }
 .rum-ute.samlad > .rum-ute-gata, .rum-ute > .rum-glas { width: 0; height: 0; }
 /* (dropparna på rutan är en bild i duken där, bakaGlas, och de som rinner står still: rännilarna är tomma) */
-.rum-ute.samlad .rum-rinner { display: none; }
+.rum-ute.grov .rum-rinner { display: none; }
 
 /* snön driver i sidled medan den faller */
 .rum-sno-v { position: absolute; left: -60px; top: 0; width: calc(100% + 120px); height: 100%; animation: rum-sway ease-in-out infinite alternate; }

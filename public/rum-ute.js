@@ -1151,7 +1151,7 @@ window.RumUte = (() => {
     return L.fordon.length ? 2 : 1;
   }
 
-  // I datorn, där det som rör sig på gatan är egna dukar: en duk över glasen, mellan dem som går på bron och regnet.
+  // I datorn utan ctx.filter, där det som rör sig på gatan är egna dukar: en duk över glasen, mellan dem som går på bron och regnet.
   // nu: ms (performance.now, eller den fasta tiden i en stillbild). → som ritaFram.
   function framDuk(el, nu) {
     const c = el._framC;
@@ -1593,6 +1593,7 @@ window.RumUte = (() => {
           // det som far förbi fort nog att hacka i gängets takt (molnen driver
           // några px i sekunden, och flaggan står på sin stång)
           fort: f.glid && !svg.classList.contains('rum-moln'),
+          fart: f.dur > 0 ? (Math.abs(f.till - f.fran) / f.dur) * 1000 : 0,
         });
         // (molnen ritas en gång, det andra i gängets takt: stall)
         if (!f.ror) rita(f, 0);
@@ -1777,6 +1778,11 @@ window.RumUte = (() => {
     const p = q - Math.floor(q);
     return [f.x0 + f.fran + (f.till - f.fran) * p, f.lov ? f.y0 + (f.y1 - f.y0) * p : f.y0];
   }
+  // Ritas gänget 30 gånger i sekunden (datorns högsta steg, KVAL i rum.js) räcker den takten för dem som går:
+  // de flyttar sig mindre än en bildpunkt i duken åt gången. Bara det som kör fortare än FART (px/s) läggs ut i
+  // varje bildruta där. Med glesare takt (telefonen och de lägre stegen, _samla) gör allt som rör sig det.
+  const FART = 60;
+  const TAT = (el) => !LATT && !el._samla;
   // syns genom fönstret eller dörren (m px marginal)
   const synsUte = (G, x, f, m = 0) => x + f.w + f.P >= G.b.x - m && x - f.P <= G.b.x + G.b.w + m;
 
@@ -1812,7 +1818,7 @@ window.RumUte = (() => {
         const f = lista[i];
         const [x, y] = plats(f, nu);
         if (!synsUte(G, x, f)) continue;
-        if (f.fort) fort = true;
+        if (f.fort && (f.fart > FART || !TAT(el))) fort = true;
         g.globalAlpha = f.al;
         g.drawImage(f.c, f.ax || 0, f.ay || 0, f.bw, f.bh, (x - b.x - f.P) * GAT_S, (y - b.y - f.P) * GAT_S, (f.w + 2 * f.P) * GAT_S, (f.h + 2 * f.P) * GAT_S);
       }
@@ -1823,7 +1829,8 @@ window.RumUte = (() => {
     figurer(el._dukar.liv || []);
     // det som går och kör förbi framför affären (ritaFram)
     if (el._fram && !RORELSE_AV.matches) {
-      if (ritaFramMjuk(el, g, nu / 1000, b.x, b.y, GAT_S, b)) fort = true;
+      const ut = ritaFramMjuk(el, g, nu / 1000, b.x, b.y, GAT_S, b);
+      if (ut === 2 || (ut && !TAT(el))) fort = true;
     }
     // regnet och snön: banden faller (och snön driver)
     if (G.fall) {
@@ -2051,10 +2058,21 @@ window.RumUte = (() => {
       }
       el._sig = {};
     }
-    const SAMLA = LATT || el._samla;
+    // (hela gatan i en duk, också i datorn: en duk för var och en som gick och körde förbi blev över fyrahundra
+    // omritade småbilder i sekunden, och på dagen, när det är folk på gatan, 11–16 procent mer arbete för
+    // grafikprocessen, mätt 2026-12-29. Sent på kvällen är det ingen skillnad)
+    const SAMLA = LATT || FILTER || el._samla;
     if (SAMLA && !el._gat) {
       gatduk(el, rects);
       el._sig = {};
+    }
+    // På datorns högsta steg är regnet, snön och det som rinner på rutan egna lager i full skärpa: i gatans duk,
+    // med en halv bildpunkt per px, blev de suddiga. I telefonen och på de lägre stegen ligger de i duken.
+    const GROV = LATT || Boolean(el._samla);
+    if (GROV !== Boolean(el._grov)) {
+      el._grov = GROV;
+      el.classList.toggle('grov', GROV);
+      delete el._sig.fall;
     }
     const sig = sigs(v, L);
     sig.blixt = String(v.slag === 'aska');
@@ -2083,13 +2101,13 @@ window.RumUte = (() => {
       const baka = SAMLA || FILTER;
       if (k === 'gata' && baka) bakaGata(x, G && ((d) => { G.gata = d; ritaGatan(el); }));
       if (k === 'himmel' && baka) bakaHimmel(x, G && ((d) => { G.himmel = d; ritaGatan(el); }));
-      if (k === 'fall' && G) bakaFall(x, el);
+      if (k === 'fall' && G && GROV) bakaFall(x, el);
       // (i datorn står de kvar i full skärpa: gatans duk har en halv bildpunkt per px)
       if (k === 'glas' && G && LATT) bakaGlas(x, el);
       changed = true;
     }
     el._duk = [...(el._dukar.liv || []), ...(el._dukar.himliv || [])];
-    // I datorn en egen duk över glasen för det framför affären (framDuk); i gatans duk ritas det där.
+    // Utan gatans duk (SAMLA) en egen duk över glasen för det framför affären (framDuk).
     if (el._gat && el._framC) {
       el._framC.remove();
       el._framC = null;
