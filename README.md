@@ -2694,6 +2694,13 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   benen 1 525 träffar före och ingen efter, huvud mot huvud 411 före och ingen efter i datorstorlek (i telefonstorlek nuddar de
   varandra med någon centimeter). Ropad till mattan i vart och ett av bänkpressens sju skeden går alla dit, och nästa set
   börjar som vanligt. Tolv procent fler trianglar i telefonstorlek, sju fler ritanrop. Inte provat i en riktig telefon.
+- **Den som passar håller i stången (2026-12-29, användarens önskemål):** "Fixa det här så att det blir bra. Han som hjälper
+  lyckas inte alltid hålla i stången", med en bild där händerna hängde ovanför stången. Medan den andra pressade följde
+  händerna bara efter på håll, 23 centimeter bort i snitt. Nu håller den som passar i stången från det att den lyfts av tills
+  den ligger på plats igen, och böjer sig med den i varje repetition. Se *Rörelserna* under [Gymmet](#gymmet). Mätt över åtta
+  simulerade minuter i headless Chrome i dator- och telefonstorlek, med alla sex par och folk ropade till mattan mitt i:
+  händerna är borta från stången i 0 av 17 000 bilder, mot två av tre förut. Två ryck försvann på köpet: huvudet på den som ligger
+  hoppade till när hjälpen kom, och DJ:s hela kropp när han passade. Inte provat i en riktig telefon.
 - **Sammetstavlan i stället för pokalhyllan (2026-12-29, användarens önskemål):** hyllan i hörnet höll på att bli full, med tio
   vinster nu och drygt trettio i maj. Efter sex ark med skisser i rummet (vandringspokal, torn, medaljer, tavlor, skåp, hyllor)
   valde användaren en låg sammetstavla med hyllan nederst och inget som hänger, och sa sedan "Bygg Q så länge och lägg ut på
@@ -8820,8 +8827,9 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
   samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
-  Den som passar böjer sig så långt som stången kräver, men aldrig så att huvudet går in i den som ligger (`LUTAR`), och
-  räcker inte det går hen upp på tå (`passar`): DT är kortast. Stången ligger rakt över bänken, och huvudena får inte plats
+  Den som passar håller i stången hela tiden och böjer sig så långt som den kräver, men aldrig så att huvudet går in i den
+  som ligger (`LUTAR`); DL och DT går upp på tå samtidigt, och resten får armarna klara (`passar`). Den som passar räknas
+  sist i varje bild (`steg`), annars släpar händerna efter stången. Stången ligger rakt över bänken, och huvudena får inte plats
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
 - **Kropparna** ([public/rum-gym-kropp.js](public/rum-gym-kropp.js)): figurerna i affären är byggda för att ses framifrån
@@ -8830,8 +8838,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   shortsen har hela ben. Armen får sträckas upp till en tredjedel (`TANJ`) hellre än att handen släpper det den håller i.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
-- **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
-  stången, hen nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen,
+- **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (håller i
+  stången hela vägen, nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen,
   eller med hantlar i telefonen. Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
   som passade lyfter, och den tredje lägger sig på bänken. Går någon till mattan lägger hen tillbaka stången först, och
   de andra två fortsätter med varandra.
