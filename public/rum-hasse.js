@@ -90,7 +90,8 @@ window.RumHasse = (() => {
     vy.hidden = true;
     vy.setAttribute('aria-label', 'Hasse Backe');
     vy.innerHTML = '<div class="rh-scen"><img class="rh-bak" alt="" draggable="false"><img class="rh-bak rh-lys" alt="" draggable="false"><canvas class="rh-bak rh-vagg"></canvas><div class="rh-bron" aria-hidden="true"><canvas class="rh-trafik"></canvas></div><canvas class="rh-pynt" hidden></canvas><button type="button" class="rh-lop" hidden></button><canvas class="rh-disk"></canvas><div class="rh-pulten" aria-hidden="true"></div><canvas class="rh-nota"></canvas><i class="rh-mork"></i></div>' +
-      '<canvas class="rh-duk"></canvas><i class="rh-ton" aria-hidden="true"></i>' +
+      '<canvas class="rh-duk"></canvas><i class="rh-ton" aria-hidden="true"></i><i class="rh-slackt" aria-hidden="true"><i></i></i>' +
+      '<div class="rh-rakna"><h2 class="rh-inled"></h2><b class="rh-siffra"></b></div>' +
       '<div class="rh-samtal"></div><div class="rh-fot"></div>';
     H.panIn.append(vy);
     H.vy = vy;
@@ -104,7 +105,13 @@ window.RumHasse = (() => {
     // det som händer i samtalet stannar där (knapparna byter ut sig själva)
     vy.querySelector('.rh-samtal').addEventListener('click', (e) => e.stopPropagation());
     // (byts samtalet ut går det ned under honom igen, om inte den nya texten också behöver kragen: tillKragen)
+    // (och ljuset i baren tänds igen när skrällarna lämnas: skrallen)
     new MutationObserver(() => {
+      if (vy.classList.contains('skrall') && !vy.querySelector('.rh-samtal > .rh-skal')) {
+        vy.classList.remove('skrall', 'raknar', 'sager', 'tavla');
+        H.raknar = null;
+        H.slaget = null;
+      }
       if (vy.classList.contains('kragen') && !vy.querySelector('.rh-samtal > .rh-text.kragen')) {
         vy.classList.remove('kragen');
         vy.querySelector('.rh-samtal').scrollTop = 0;
@@ -929,6 +936,9 @@ window.RumHasse = (() => {
     if (H.fig) H.fig.kamera(v);
     const s = H.vy.style;
     s.setProperty('--hx', `${v.cx.toFixed(0)}px`);
+    // (händerna på disken och ansiktet, i ljuset medan han räknar ned: .rh-slackt)
+    s.setProperty('--hy', `${H.m.iBild(v, 0, H.m.BORD.Y, 700)[1].toFixed(0)}px`);
+    s.setProperty('--fy', `${((H.m.iBild(v, ...H.m.MATT.topp)[1] + H.m.iBild(v, ...KRAGE)[1]) / 2).toFixed(0)}px`);
     // väggen: bilden från samma kamera, lagd så att den passar (scripts/hasse/bak.html)
     const b = H.m.BAK[H.hog ? 'hog' : 'bred'];
     const f = v.s / b.S;
@@ -1018,6 +1028,8 @@ window.RumHasse = (() => {
       sa.top = '';
       sa.left = fo.left = `${vanster.toFixed(0)}px`;
       sa.width = fo.width = `${bredd.toFixed(0)}px`;
+      s.setProperty('--samtal-x', `${vanster.toFixed(0)}px`);
+      s.setProperty('--samtal-b', `${bredd.toFixed(0)}px`);
       s.setProperty('--mork', `${(hoger + 70).toFixed(0)}px`);
       // (diskens kant: efter omgången står gänget mitt emellan den och samtalets överkant, .rh-gang i rum-hasse.css)
       s.setProperty('--kant', `${v.kant.toFixed(0)}px`);
@@ -2423,6 +2435,7 @@ window.RumHasse = (() => {
       H.klipp.fart = FART.has(H.klipp.grupp) ? 0.9 + 0.22 * Math.random() : 1;
       H.klipp.styrka = STYRKA.has(H.klipp.grupp) ? 0.85 + 0.27 * Math.random() : 1;
       valjTidning(H.klipp);
+      if (H.klipp.forst) H.klipp.forst();
     }
     const k = H.klipp;
     const T0 = H.T;
@@ -2487,6 +2500,7 @@ window.RumHasse = (() => {
       v.classList.remove('rh-slag');
       void v.offsetWidth;
       v.classList.add('rh-slag');
+      if (H.slaget) H.slaget();
     }
     if (V.av || !V.ctx || V.ctx.state !== 'running') return;
     ljudet().then((m) => { if (m && !V.av && V.ctx) m.spela(V.ctx, e); });
@@ -2583,6 +2597,7 @@ window.RumHasse = (() => {
     nastaReplik(x, ms);
   }
   function framat() {
+    if (H.raknar) { H.raknar(); return; }
     const x = H.sagt;
     if (!x || x.klar) return;
     vakna();
@@ -3615,9 +3630,38 @@ window.RumHasse = (() => {
   // ---------- skrällarna ----------
   //
   // Hans tre bästa skrällchanser på kupongen, utvalda och motiverade i förväg (data/skrallar.json, README, Hasses
-  // tre skrällar). Vägen dit är den första raden i listan, och han tar en i taget: den bästa först, med laget i guld
-  // som domen. Alla tre ligger på samma plats (rh-bunt), så att inget flyttar sig när man bläddrar. När matcherna
-  // har börjat säger raden över laget hur det går; döljer du resultat står det som före avspark.
+  // tre skrällar). Vägen dit är den första raden i listan. Där räknar han ned med den bästa sist (användarens val
+  // 2026-12-29): det blir mörkt i baren med ljuset på honom, han säger något om det som kommer, siffran står i mörkret
+  // medan han slår i disken, och i det sista slaget kommer ljuset och laget i guld som domen. Sist står alla på en
+  // tavla, där man läser om dem igen. Skrällarna ligger på samma plats (rh-bunt), så att inget flyttar sig. När
+  // matcherna har börjat kommer tavlan direkt, med hur det går; döljer du resultat är det som före avspark.
+  //
+  // Ingen nedräkning ska bli den förra lik ("hasse-backe-aktig och … varierad", 2026-12-29). Varje gång lottas hur
+  // siffrorna ser ut (RAKNESTIL), vad han säger inför var och en, vilket slag han tar (RAKNESLAG, slag han redan hade:
+  // tre korta för trean och de tyngsta för ettan), om han gör något först (skrallar.saker: slipsen, kaffet, en blick
+  // mot affären) och ibland om han börjar på en siffra för mycket (skrallar.falsk). Det senaste minns enheten, så att
+  // det blir något annat nästa gång (annat).
+  const RAKNESLAG = { 3: ['treslag', 'knogar', 'pekar'], 2: ['hugg', 'fingret', 'vanster', 'slag'], 1: ['bada', 'naven', 'trycker'] };
+  const RAKNESTIL = ['guld', 'neon', 'lapp'];
+  // (och efter ettan är han nöjd med sig själv, och över tavlan gör han en min som passar)
+  const NOJD = ['gnida', 'nojd', 'tummen', 'oppna'];
+  const TAVELGEST = { fore: ['myser', 'blinka', 'nicka'], pagar: ['smacka', 'hakan'], alla: ['skrocka', 'myser'], nagra: ['brynet', 'nicka'], inga: ['suck', 'notan'] };
+  let sakerna = null;
+  const SAKER = () => (sakerna = sakerna || Object.keys(REP().skrallar.saker).filter((k) => GEST[k]));
+  const stor = (t) => t[0].toUpperCase() + t.slice(1);
+  const RAKNESAK = 0.8;
+  const RAKNEFALSK = 0.2;
+  const RAKNAT = 'profeterna.hasse.raknat';
+  function annat(vad, lista) {
+    if (!H.raknade) {
+      try { H.raknade = JSON.parse(localStorage.getItem(RAKNAT)); } catch (e) { /* bara nu */ }
+      if (!H.raknade || typeof H.raknade !== 'object') H.raknade = {};
+    }
+    const x = lott(lista, (r) => r !== H.raknade[vad]);
+    H.raknade[vad] = x;
+    try { localStorage.setItem(RAKNAT, JSON.stringify(H.raknade)); } catch (e) { /* bara nu */ }
+    return x;
+  }
   const SKRALL_MS = 5 * 60000;
   let skrallAt = 0;
   let skrallReq = null;
@@ -3677,7 +3721,7 @@ window.RumHasse = (() => {
     });
     return b;
   }
-  async function skrallen(lista, klick) {
+  async function skrallen(lista, tryck) {
     const fran = H.fraga;
     vakna();
     const sk = await skrallarna(lista);
@@ -3693,45 +3737,183 @@ window.RumHasse = (() => {
     H.prat = null;
     H.sagt = null;
     H.talMal = 0;
+    const id = H.skrallar.id;
     const n = sk.length;
     const tal = REP().tal;
     const pct = (x) => `${Math.round(x * 100)}\u00a0%`;
-    // (raden över laget: vilken i ordningen, av hur många om de inte är tre, och hur det går)
-    const vilken = (x, i, f) => (n === 1 ? (f ? 'Skrällen' : 'Den enda skrällen') : `Skräll nummer ${tal[i + 1]}${n < 3 && !f ? ` av ${tal[n]}` : ''}`) +
+    const odds = (x) => x.odds.toFixed(2).replace('.', ',');
+    // (raden över laget: vilken i ordningen, och hur det går)
+    const vilken = (x, i, f) => (n === 1 ? (f ? 'Skrällen' : 'Den enda skrällen') : `Skräll nummer ${tal[i + 1]}`) +
       (!f ? '' : f.slut ? (f.sitter ? ' gick in' : ' sprack') : f.sitter ? ' är på väg in' : ' har inte kommit än');
-    const om = (x, f) => [`${x.tecken === 0 ? 'hemma' : 'borta'} mot ${lagKort(x.mot)}`, `odds\u00a0${x.odds.toFixed(2).replace('.', ',')}`,
+    const om = (x, f) => [`${x.tecken === 0 ? 'hemma' : 'borta'} mot ${lagKort(x.mot)}`, `odds\u00a0${odds(x)}`,
       f ? `${f.slut ? 'slutade' : 'står'}\u00a0${f.res}` : x.folket != null ? `folket\u00a0${pct(x.folket)}` : ''].filter(Boolean).join(' · ');
     const facit = sk.map((x) => skrallfacit(x));
-    const bunt = (del) => sk.map((x, i) => `<div${facit[i] && facit[i].slut && !facit[i].sitter ? ' class="fel"' : ''}>${del(x, i, facit[i])}</div>`).join('');
+    const borjat = facit.some(Boolean);
+    const sprucken = (f) => Boolean(f && f.slut && !f.sitter);
+    const bunt = (del) => sk.map((x, i) => `<div${sprucken(facit[i]) ? ' class="fel"' : ''}>${del(x, i, facit[i])}</div>`).join('');
+    // Tavlan med alla på en gång, när han har räknat ned: laget och oddset, och sedan matcherna har börjat ställningen
+    // eller resultatet. Under dem vad det blir om alla går in, så länge det fortfarande kan bli så.
+    const slut = facit.filter((f) => f && f.slut);
+    const inne = slut.filter((f) => f.sitter).length;
+    const lage = !borjat ? 'fore' : slut.length < n ? 'pagar' : inne === n ? 'alla' : inne ? 'nagra' : 'inga';
+    const ganger = `<b>${Math.round(sk.reduce((a, x) => a * x.odds, 1))}\u00a0gånger</b> pengarna`;
+    const trippel = slut.length > inne ? '' : lage === 'alla' ? `${n === 2 ? 'Båda' : 'Alla tre'} gick in: ${ganger}.` : `Går ${n === 2 ? 'båda' : 'alla tre'} in är det ${ganger}.`;
+    const tavlan = n === 1 ? '' : `<div class="rh-tavla"><h2>${esc(lott(REP().skrallar.tavla[lage]))}</h2>${sk.map((x, i) => {
+      const f = facit[i];
+      return `<button type="button" class="rh-rad${sprucken(f) ? ' fel' : f && !f.slut ? ' star' : ''}"><i>${i + 1}</i><b>${esc(lagKort(x.lag))}</b><span><span class="rh-vh">${f ? (f.slut ? 'slutade' : 'står') : 'odds'} </span>${f ? f.res : odds(x)}</span></button>`;
+    }).join('')}${trippel ? `<p>${trippel}</p>` : ''}</div>`;
     s.innerHTML = `<div class="rh-match rh-bunt">${bunt((x, i, f) => esc(vilken(x, i, f)))}</div>` +
       `<div class="rh-dom rh-bunt vantar">${bunt((x) => esc(lagKort(x.lag)))}</div>` +
-      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p>${f ? `<p>${esc(lott(REP().skrallar[f.ord]))}</p>` : ''}${String(x.skal).split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join('')}`)}</div>` +
+      `<div class="rh-text rh-bunt rh-skal">${bunt((x, i, f) => `<p>${esc(om(x, f))}</p>${f ? `<p>${esc(lott(REP().skrallar[f.ord]))}</p>` : ''}${String(x.skal).split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join('')}`)}</div>${tavlan}` +
       `<div class="rh-slut">${n > 1 ? '<button type="button" class="rh-knapp huvud rh-nasta"></button>' : ''}<button type="button" class="rh-knapp${n > 1 ? '' : ' huvud'} rh-alla">Alla matcher</button></div>`;
     const dom = s.querySelector('.rh-dom');
-    // (ett långt lagnamn krymper, som i listan)
-    for (const x of dom.children) if (x.scrollWidth > x.clientWidth) x.style.fontSize = `${(x.clientWidth / x.scrollWidth - 0.01).toFixed(3)}em`;
+    const text = s.querySelector('.rh-text');
     const nasta = s.querySelector('.rh-nasta');
-    let i = 0;
+    const inled = H.vy.querySelector('.rh-inled');
+    const siffra = H.vy.querySelector('.rh-siffra');
+    // (ett långt lagnamn krymper, som i listan)
+    for (const x of [...dom.children, ...s.querySelectorAll('.rh-rad > b')]) if (x.scrollWidth > x.clientWidth) x.style.fontSize = `${(x.clientWidth / x.scrollWidth - 0.01).toFixed(3)}em`;
+    // i: skrällen som visas. tavla: alla på en gång. ned: han räknar ned, och knappen går till nästa siffra.
+    let i = n - 1;
+    let tavla = false;
+    let ned = false;
     const visa = () => {
-      for (const b of s.querySelectorAll('.rh-bunt')) [...b.children].forEach((x, j) => x.classList.toggle('nu', j === i));
-      s.querySelector('.rh-text').scrollTop = 0;
-      if (nasta) nasta.textContent = i < n - 1 ? 'Nästa skräll' : 'Från början';
+      H.vy.classList.toggle('tavla', tavla);
+      for (const b of s.querySelectorAll('.rh-bunt')) [...b.children].forEach((x, j) => x.classList.toggle('nu', j === i && !tavla));
+      text.classList.remove('sen');
+      text.scrollTop = 0;
+      if (!nasta) return;
+      nasta.hidden = tavla && borjat;
+      nasta.textContent = tavla ? 'Räkna ned igen' : ned && i > 0 ? `Nummer ${tal[i]}` : n === 2 ? 'Båda två' : 'Alla tre';
     };
+    // En siffra i nedräkningen: det han säger i mörkret, siffran medan han slår i disken, och laget i det sista
+    // slaget. ny: nedräkningen börjar här ('igen' när man bad om den en gång till). H.raknar visar laget direkt
+    // (framat: ett klick eller mellanslag, eller knappen).
+    const R = REP().skrallar;
+    let stil = '';
+    let sak = -1;
+    const rakna = (j, ny = '') => {
+      i = j;
+      tavla = false;
+      ned = n > 1;
+      if (j === 0) H.raknat = id;
+      dom.classList.add('vantar');
+      visa();
+      const fram = () => {
+        if (H.raknar !== fram) return;
+        H.raknar = null;
+        H.slaget = null;
+        H.sagt = null;
+        H.talMal = 0;
+        H.vy.classList.remove('raknar', 'sager');
+        dom.classList.remove('vantar');
+        text.classList.add('sen');
+      };
+      H.raknar = fram;
+      if (calm()) { fram(); return; }
+      // (det han hade kvar att göra efter förra siffran får vara)
+      H.ko = H.ko.filter((k) => !k.skrall);
+      const sedan = (ms, f) => setTimeout(() => { if (H.raknar === fram) f(); }, ms);
+      const staende = () => { const k = H.ko[H.ko.length - 1] || H.klipp; return k ? k.vila : H.T; };
+      const visaSiffran = (t) => {
+        siffra.textContent = t;
+        siffra.className = `rh-siffra ${stil}`;
+        H.vy.classList.remove('sager');
+        const tand = () => siffra.classList.add('nu');
+        H.slaget = () => {
+          tand();
+          siffra.classList.remove('slag');
+          void siffra.offsetWidth;
+          siffra.classList.add('slag');
+        };
+        // (har han något annat i händerna kommer siffran ändå efter en stund)
+        sedan(900, tand);
+        return () => { if (H.raknar === fram) tand(); };
+      };
+      // Han säger något, med ljuset på ansiktet, och gör det som hör till; sedan en paus, olika lång.
+      const saga = (t, gor, f) => {
+        siffra.className = 'rh-siffra';
+        H.vy.classList.add('sager');
+        let kvar = gor ? 2 : 1;
+        const klar = () => { if (--kvar === 0) sedan(350 + Math.random() * 650, f); };
+        if (gor) {
+          if (GEST.hem && Math.abs(staende() - GEST.hem.vila) > 0.01) spela('hem', { skrall: true });
+          spela(gor, { skynda: false, brad: true, skrall: true, sen: klar });
+        } else if (H.klipp || H.ko.length) {
+          // (det han har i händerna lägger han ifrån sig medan han pratar)
+          const v = staende();
+          kvar++;
+          H.ko.push({ fran: v, till: v, vila: v, brad: true, skrall: true, sen: klar });
+        }
+        repliker([{ text: t }], { i: inled, rad: true, sen: klar });
+      };
+      const slaget = () => {
+        const tand = visaSiffran(n > 1 ? j + 1 : '');
+        const namn = annat(`slag${j + 1}`, RAKNESLAG[n > 1 ? j + 1 : 1]);
+        const slag = GEST[namn] ? namn : ettAv('dom', 'slag');
+        spela(slag, { vid: [(GEST[slag] ? GEST[slag].dom : 5) - 0.02, fram], forst: tand, brad: true, skrall: true });
+        spela(j ? talGest(sk[j].skal) : annat('nojd', NOJD), { skrall: true });
+        spela('hem', { skrall: true });
+        sedan(4500, fram);
+      };
+      inled.textContent = '';
+      siffra.className = 'rh-siffra';
+      H.vy.classList.add('raknar');
+      if (ny) {
+        stil = n > 1 ? annat('stil', RAKNESTIL) : '';
+        // (inför en av de sista gör han något först, men inte inför den första)
+        sak = Math.random() < RAKNESAK ? Math.floor(Math.random() * (n - 1)) : -1;
+        // (typsnitten till siffrorna hämtas medan han pratar)
+        if (document.fonts && document.fonts.load) for (const f of ['400 99px "Mr Dafoe"', '400 99px "Alfa Slab One"']) document.fonts.load(f, '1234').catch(() => {});
+        if (n > 1 && GEST.fingret && Math.random() < RAKNEFALSK) {
+          // en siffra för mycket: den ramlar ned, och han säger att den inte finns
+          const tand = visaSiffran(n + 1);
+          const bort = () => {
+            sedan(900, () => siffra.classList.add('bort'));
+            sedan(1600, () => saga(fyll(annat('falsk', R.falsk), { talet: REP().siffror[n + 1], Talet: stor(REP().siffror[n + 1]), forsta: REP().siffror[n] }), null, slaget));
+          };
+          spela('fingret', { vid: [GEST.fingret.dom, bort], forst: tand, brad: true, skrall: true });
+          return;
+        }
+        saga(annat('forst', n === 1 ? R.enda : ny === 'igen' ? R.igen : n === 3 && Math.random() < 0.5 ? R.infor[3] : R.forst), null, slaget);
+        return;
+      }
+      if (sak === j) {
+        const gor = annat('sak', SAKER());
+        saga(annat('saken', R.saker[gor]), gor, slaget);
+      } else saga(annat(`infor${j + 1}`, R.infor[j + 1]), null, slaget);
+    };
+    const alla = (gor = true) => {
+      ned = false;
+      tavla = true;
+      dom.classList.remove('vantar');
+      visa();
+      if (gor) gest(lott(TAVELGEST[lage]));
+    };
+    H.vy.classList.add('skrall');
     visa();
     tillKragen();
-    // Den första slår han i disken, som domen. Sedan står laget där direkt, och han pratar med händerna.
-    const fram = () => dom.classList.remove('vantar');
-    const slag = ettAv('dom', 'slag');
-    spela(slag, { vid: [(GEST[slag] ? GEST[slag].dom : 5) - 0.02, fram] });
-    setTimeout(fram, 3000);
-    const sist = H.ko.length ? H.ko[H.ko.length - 1] : H.klipp;
-    if (Math.abs((sist ? sist.vila : H.T) - GEST.hem.vila) > 0.01) spela('hem');
-    if (nasta) nasta.addEventListener('click', () => {
-      i = (i + 1) % n;
-      fram();
-      visa();
-      gest(talGest(sk[i].skal));
+    // Första gången du frågar räknar han ned, sedan och när matcherna har börjat står tavlan där direkt.
+    if (n > 1 && (borjat || H.raknat === id)) alla();
+    else if (borjat || H.raknat === id) dom.classList.remove('vantar');
+    else rakna(n - 1, 'forst');
+    if (nasta) nasta.addEventListener('click', (e) => {
+      if (H.vy.classList.contains('raknar')) { framat(); return; }
+      if (tavla) rakna(n - 1, 'igen');
+      else if (ned && i > 0) rakna(i - 1);
+      else {
+        const fran = ned ? null : s.querySelectorAll('.rh-rad')[i];
+        alla(ned);
+        if (!e.detail && fran) fran.focus({ preventScroll: true });
+      }
     });
+    s.querySelectorAll('.rh-rad').forEach((b, j) => b.addEventListener('click', (e) => {
+      i = j;
+      tavla = false;
+      visa();
+      if (!e.detail) nasta.focus({ preventScroll: true });
+      gest(talGest(sk[i].skal));
+    }));
     s.querySelector('.rh-alla').addEventListener('click', (e) => {
       fraga();
       const l = $('.rh-lista');
@@ -3740,7 +3922,8 @@ window.RumHasse = (() => {
       const b = l.querySelector('.rh-skvag');
       if (b && !e.detail) b.focus({ preventScroll: true });
     });
-    if (!klick.detail) s.querySelector('.huvud').focus({ preventScroll: true });
+    klick();
+    if (!tryck.detail) s.querySelector('.rh-slut > button:not([hidden])').focus({ preventScroll: true });
   }
 
   // Du pekar ut en match och han frågar tillbaka. Först när du ber om det kommer analysen

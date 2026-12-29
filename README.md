@@ -2046,8 +2046,8 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   [Omgångens tippare](#omgångens-tippare).
 - **Hasses tre skrällar (2026-12-27, önskemål från gänget):** "Hasse ska identifiera de tre bästa skrällchanserna på
   kupongen, och tydligt motivera varför." Han väljer dem när omgångens matcher är analyserade, i ordning och med ett
-  skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och han tar en skräll i taget
-  (användarens val bland tre bilder). Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
+  skäl var, och tippar det han pekar ut. Man frågar honom överst i matchlistan, och sedan 2026-12-29 räknar han ned
+  till den bästa i mörkret, olika varje gång (användarens val bland fyra skisser). Se [Hasse Backe](#hasse-backe), *Hasses tre skrällar*.
 - **Hasse Backe med Tomas röst, och tyst tills man slår på ljudet (2026-11-04, användarens
   beslut):** Hasse Backe talar med Tomas egen röst, klonad med Chatterbox Multilingual på
   iMacen, i stället för Azures Mattias. Ett launchd-jobb läser upp allt han säger, ett
@@ -11832,19 +11832,35 @@ tolv färdiga rader om skrällen lottas med i matchens text ("Oddsen har aldrig 
 som saknar folk bakåt eller tror att matchen redan är vunnen.
 
 *Så visas de* (`skrallen` i [public/rum-hasse.js](public/rum-hasse.js)). Den första raden i hans matchlista är *Hasses
-skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där tar han en skräll i taget (användarens val; de andra förslagen var alla tre på en gång och skrällarna
-utmärkta i listan): laget i guld som domen, motståndaren, oddset och folkets andel, och skälet. *Nästa skräll* bläddrar,
-från den sista till den första igen (*Från början*), och *Alla matcher* går tillbaka till listan. Alla tre ligger på samma
-plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir texten lite mindre så att den får
-plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`). Är de färre än tre säger raden över laget hur många de är.
+skrällar* (användarens val; den hette först *Var sitter skrällarna?*, men så säger man inte). Där räknar han ned med den
+bästa sist (användarens val bland fyra skisser 2026-12-29: förut kom bara en match i taget, och inget i bilden eller hans
+rörelser gjorde det speciellt). Det blir mörkt i baren med ljuset på hans ansikte medan han säger något om det som kommer.
+Sedan flyttas ljuset till händerna, siffran tänds i mörkret, och i det sista slaget i disken kommer ljuset och laget i guld,
+med motståndaren, oddset, folkets andel och skälet. *Nummer två* och *Nummer ett* går vidare. Sist står alla på en tavla med
+oddsen och hur många gånger pengarna det blir om alla går in; där läser man om dem en i taget eller låter honom räkna ned igen.
+Ett klick, mellanslag eller Enter i mörkret visar laget direkt, och *Alla matcher* går alltid tillbaka till listan. Han räknar
+ned av sig själv första gången man frågar på ett besök, sedan kommer tavlan direkt.
+
+Ingen nedräkning ska bli den förra lik ("gör nedräkningen bra, hasse-backe-aktig och att den ska vara varierad!",
+2026-12-29). Därför lottas varje gång hur siffrorna ser ut (`RAKNESTIL`: i guld, som en neonskylt eller som en nummerlapp ur
+affärens kö), vad han säger inför var och en (`forst`, `igen`, `infor`), vilket slag han tar (`RAKNESLAG`, tre korta för trean och
+de tyngsta för ettan) och oftast något han gör först inför en av de två sista (`saker`: rättar till slipsen, tar en klunk
+kaffe, tittar mot de andra i affären). Ungefär var femte gång börjar han på en siffra för mycket, som ramlar ned (`falsk`: "Det finns
+ingen fyra. Jag ville se om du hängde med."). Enheten minns det senaste av varje sort (`annat`), så att det blir något annat nästa
+gång. Alla rörelser är sådana han redan hade: det nya ligger i ljuset, siffrorna och det han säger. En ny sak läggs till som en
+rad i `skrallar.saker`, med namnet på ett klipp i gruppen *smatt* eller *kaffe* i [public/rum-hasse-3d.js](public/rum-hasse-3d.js).
+Finns det bara en skräll blir det mörkt och han säger det (`enda`), utan siffra och tavla, och med minskad rörelse kommer lagen
+direkt. Alla skrällarna ligger på samma plats i sidan, så knapparna står stilla fast skälen är olika långa. I ett lågt fönster blir
+texten lite mindre så att den får plats, och räcker det inte tonas kanten ut och texten rullar (`tillKragen`).
+
 Är de inte valda än, eller ser han ingen, säger han det över listan (`skrallar` i
-[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat säger raden över laget hur
-det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
+[public/rum-hasse-repliker.js](public/rum-hasse-repliker.js)). När en match har börjat kommer tavlan direkt, med
+ställningen eller resultatet i oddsets ställe, och raden över laget säger hur det går (*är på väg in* eller *har inte kommit än*, sedan *gick in* eller *sprack*), med ställningen i folkets ställe, och ett
 lag som inte vann är struket. Före skälet säger han då vad han tycker om saken (`leder`, `vantar`, `gickIn`, `kryss` och
 `sprack` i samma block: "Jag hade rätt. Det var matchen som hade fel."). Raden i listan finns då bara om han har pekat ut några. *Dölj resultat* gäller här också. När hela omgången
 är spelad visar listan gängets resultat i stället, utan raden. En skräll som inte stämmer med hans tecken i matchen visas inte.
-Provat i rummet på dator (1440 × 900, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande) och med tangentbordet, med en,
-två, tre, inga och ej valda skrällar, före, under och efter matcherna.
+Provat i rummet på dator (1280 × 800, 1500 × 722), telefon (412 × 830, 360 × 640 och liggande), med tangentbordet och med
+minskad rörelse, med en, två och tre skrällar, före, under och efter matcherna.
 
 *När.* Jobbet skriver kandidaternas analyser först, väljer skrällarna och skriver hans texter till de matcherna, och
 sparar alltihop samtidigt; de andra matchernas texter skrivs som förut. De väljs om vid varje tid i `tider` (måndag och
