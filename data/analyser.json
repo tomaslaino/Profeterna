@@ -2750,7 +2750,7 @@
       "mot": "Swansea City",
       "odds": 3.1,
       "favoritOdds": 2.33,
-      "skal": "Queens Park Rangers är jävligt dåliga på bortaplan. De har vunnit en match av nio, och utan lagkaptenen Jimmy Dunne är det ingen som öppnar munnen på planen. Jag skulle inte låna ut cykeln till det laget.\n\nMen i början av säsongen pressade Swansea överallt, och då var det intensidá, presjón alta, det är … Ursäkta. Back to basis. Nu orkar de inte springa längre, publiken buar när de leder, och mittbackarna glömmer att följa med upp. Ett mål räcker, och det klarar till och med Queens Park Rangers.",
+      "skal": "Queens Park Rangers är jävligt dåliga på bortaplan. De har vunnit en match av nio, och utan lagkaptenen Jimmy Dunne är det ingen som öppnar munnen på planen. Jag skulle inte låna ut cykeln till det laget.\n\nMen Swansea är sig inte likt. I början av säsongen pressade de överallt, och det såg ruskigt bra ut. Nu orkar de inte springa längre, publiken buar när laget leder, och mittbackarna glömmer att följa med upp. Ett mål räcker, och det klarar till och med Queens Park Rangers.",
       "rad": "Favoritskapet är tyngre att bära än man tror."
      }
     },
@@ -3047,7 +3047,7 @@
       "mot": "Brentford",
       "odds": 4.25,
       "favoritOdds": 1.83,
-      "skal": "Brentford har bara förlorat i ligan när någon har blivit utvisad. Med elva man på planen är de obesegrade. Organisationen håller alltså precis så länge alla är med, och nu saknas fyra backar.\n\nSpelarna är dessutom lätta att reta. Coventry läcker som ett såll, det ser jag också, men Frank Lampard behöver bara be sina spelare att vara jävligt otrevliga i en timme. Sedan sitter någon i Brentford i omklädningsrummet och undrar vad som hände. Ikke noget at tale om, som man säger i Aalborg.",
+      "skal": "Brentford har bara förlorat i ligan när någon har blivit utvisad. Med elva man på planen är de obesegrade. Organisationen håller alltså precis så länge alla är med, och nu saknas fyra backar.\n\nSpelarna är dessutom lätta att reta. Coventry läcker som ett såll, det ser jag också, men Frank Lampard behöver bara be sina spelare att vara jävligt otrevliga i en timme. Sedan sitter en av Brentfords spelare i omklädningsrummet och undrar vad som hände.",
       "rad": "Här luktar det skräll."
      }
     },
@@ -3380,7 +3380,7 @@
    "hasse": {
     "stycken": [
      "Newcastle har nio poäng på nio hemmamatcher, och det är ingen slump. Hemma ska de föra spelet, och då står de där med bollen utan någon plan. När de tappar den springer backarna bakåt i stället för att sätta emot, och Gibbs-White får all tid i världen att välja sitt läge.",
-     "Dessutom har Newcastle gjort fler mål och släppt in färre än chanserna har varit värda, och sådant jämnar ut sig förr eller senare. Forest skapar fler chanser än de får utdelning på, och Domínguez är tillbaka efter tio veckors frånvaro. Tre dagars vila och tre spelare med smällar är jobbigt, men ett lag som vet exakt vad det ska göra klarar sig på trötta ben. Det är så här skrällar ser ut innan de händer.",
+     "Dessutom har Newcastle gjort fler mål och släppt in färre än chanserna har varit värda, och sådant jämnar ut sig förr eller senare. Forest skapar fler chanser än de får utdelning på, och Domínguez är tillbaka efter tio veckors frånvaro. Tre dagars vila och tre spelare med smällar är jobbigt, men ett lag som vet exakt vad det ska göra klarar sig på trötta ben. Så här ser en skräll ut före avspark.",
      "Jag ringar in tvåan, och bara tvåan."
     ],
     "tecken": [
@@ -3403,7 +3403,7 @@
       "odds": 3.5,
       "favoritOdds": 2.17,
       "skal": "Det är lugnt, den här matchen har jag redan sett. Newcastle har bollen hemma på St James' Park och vet inte vad de ska göra med den. När de tappar den backar försvararna hem i stället för att gå i närkamp, och Morgan Gibbs-White får promenera fram till straffområdet. Orsak och verkan.\n\nNottingham Forest är inget lag man blir kär i. Före förra matchen kunde Manchester Uniteds tränare berätta exakt hur Forest skulle spela. Folk kallar det förutsägbart, men jag kallar det organisation. Newcastle får gärna veta vad som väntar, för de kan ändå inte göra något åt det.",
-      "rad": "Det är så här skrällar ser ut innan de händer."
+      "rad": "Så här ser en skräll ut före avspark."
      }
     },
     "model": "claude-opus-5-5",

@@ -2,6 +2,7 @@
 // låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND } from '/rum-gym-lokal.js';
+import { stenlyftet } from './gym-stenlyftet.js';
 
 export const YTOR = {
   vagg: { yta: 'vagg' }, golv: { yta: 'golv', env: 0.55 }, tak: { yta: 'tak' }, plattform: { yta: 'plattform' }, matta: { yta: 'matta' },
@@ -212,5 +213,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     const kurva = new THREE.CatmullRomCurve3(TEL ? [V(B.x - 70, B.y + 12, B.z - 14), V(B.x - 84, B.y - 20, BAK + 5), V(B.x - 80, B.y - 90, BAK + 3), V(ux - 4, uy + 10, BAK + 4), V(ux, uy, BAK + 9)] : [V(B.x + 70, B.y + 10, B.z - 14), V(B.x + 92, B.y - 8, BAK + 8), V(B.x + 100, B.y - 80, BAK + 4), V(B.x + 108, 24, BAK + 5), V(ux + 6, 34, BAK + 8), V(ux, uy, BAK + 9)]);
     nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart');
   }
+  // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
+  { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
+
   return { ror, RAND };
 }
