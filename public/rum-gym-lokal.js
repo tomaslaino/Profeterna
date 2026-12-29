@@ -16,7 +16,8 @@
 //     v: verkstaden i rum-3d.js (gängets duk och byggare)
 //     TEL: telefonen på höjden (smalare och högre rum, hantlar i stället för plattformen)
 //     MATT: var allt står (MATTEN i rum-gym.js)
-//     tavla.rita(data, streck)   krittavlan: { DL: { kvar, gjort } … }; streck { vem, p }: strecket som dras just nu
+//     tavla.rita(data, streck, jag)   krittavlan: { DL: { kvar, gjort } … }; streck { vem, p }: strecket som dras just nu;
+//                                jag: den du är
 //     klocka.satt(text, svag)    siffrorna
 //     bandspelare.pa(true)       lampan
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
@@ -448,7 +449,7 @@ export function lokal(v, { TEL, MATT }) {
 
   // droppen under röret, som faller i hinken
   const hi = MATT.hink;
-  const droppe = new THREE.Mesh(new THREE.SphereGeometry(2.6, 10, 8), M('#dfeef2', { roughness: 0.05, envMapIntensity: 1.5 }));
+  const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
   droppe.position.set(hi.x, 100, hi.z); ror.add(droppe);
 
   // ---------- kritan på tavlan ----------
@@ -472,7 +473,7 @@ export function lokal(v, { TEL, MATT }) {
     const n = Math.max(1, Math.min(ryms, d.kvar + gjort));
     return { n: d.kvar + gjort ? n : 0, gjort: Math.min(gjort, n), steg: Math.min(74, rum / n) };
   }
-  function rita(data, streck = null) {
+  function rita(data, streck = null, jag = null) {
     const g = tc.getContext('2d');
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tc.width, tc.height); g.setTransform(tk, 0, 0, tk, 0, 0);
     const KR = '#eef0e6';
@@ -481,6 +482,8 @@ export function lokal(v, { TEL, MATT }) {
     for (const [i, k] of ['DL', 'DT', 'DJ'].entries()) {
       const y = RAD[k]; const d = data && data[k];
       g.textAlign = 'left'; g.fillStyle = KR; g.font = '700 130px Caveat'; g.fillText(k, 90, y + 20);
+      // (den du är: ett streck under namnet)
+      if (k === jag) { g.globalAlpha = 1; g.strokeStyle = KR; g.lineWidth = 7; g.beginPath(); g.moveTo(88, y + 47); g.quadraticCurveTo(140, y + 41, 214, y + 44); g.stroke(); }
       if (!d) continue;
       const { n, gjort, steg } = radernas(d);
       const dras = streck && streck.vem === k ? streck.p : 0;
@@ -561,7 +564,8 @@ export function lokal(v, { TEL, MATT }) {
     const p = (t % 3.9) / 3.9; const topp = TAK - 30;
     const fall = Math.max(0, p - 0.72) / 0.28;
     droppe.position.y = topp + (46 - topp) * Math.min(1, fall * fall * 1.05);
-    droppe.scale.set(1, 1 + 0.9 * Math.min(1, fall * 4), 1).multiplyScalar(fall > 0 ? 1 : 0.3 + 0.9 * p);
+    // (genomskinlig, och utdragen när den faller fort: annars en vit prick mitt på affischen)
+    droppe.scale.set(1, 1 + 1.6 * Math.min(1, fall * 2), 1).multiplyScalar(fall > 0 ? 1 : 0.3 + 0.9 * p); droppe.material.opacity = 0.55 - 0.3 * Math.min(1, fall * 2);
     droppe.visible = droppe.position.y > 48;
     // någon går förbi ute, ungefär var fjortonde sekund, åt vartannat håll
     const n = Math.floor(t / 14); const g = (t % 14) / 3.4; const at = n % 2 ? 1 : -1;

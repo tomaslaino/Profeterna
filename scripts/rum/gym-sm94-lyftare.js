@@ -1,10 +1,10 @@
-// Lyftaren på affischen från SM i tyngdlyftning 1994 (gym-sm94.js): en man modellerad i formler och fotograferad med en
-// kamera underifrån, med hockeyfrilla, mustasch, pannband och stången på raka armar. Räknas i grafikkortet när rummet
-// räknas fram. lyftare({ W, H, kam, mal, f, luta, stil, ljus }) → duk med genomskinlig bakgrund.
-// stil 'foto': färg. stil 'plan': rött = ljuset 0–1, grönt = ytans nummer × 16, blått = avståndet (för tryckta varianter).
+// Lyftaren på affischen från SM i tyngdlyftning 1994 (gym-sm94.js): en man modellerad i formler och sedd av en kamera
+// underifrån, med hockeyfrilla, mustasch, pannband och stången på raka armar. Räknas i grafikkortet när rummet räknas
+// fram. lyftare({ W, H, kam, mal, f, luta, l1, l2 }) → duk med genomskinlig bakgrund, där rött är ljuset 0–1, grönt
+// ytans nummer / 16 (se F i gym-sm94.js) och blått avståndet. kam och mal i meter, l1 och l2 är lampornas riktningar.
 const FS = `#version 300 es
 precision highp float; precision highp int;
-uniform vec2 uR, uO; uniform vec3 uKam, uMal, uL1, uL2, uF1, uF2, uFy; uniform float uF, uLuta; uniform int uStil; out vec4 ut;
+uniform vec2 uR; uniform vec3 uKam, uMal, uL1, uL2; uniform float uF, uLuta; out vec4 ut;
 float el(vec3 p, vec3 c, vec3 r) { p -= c; float a = length(p / r), b = length(p / (r * r)); return a * (a - 1.) / max(b, 1e-5); }
 float rk(vec3 p, vec3 a, vec3 b, float r1, float r2) {
   vec3 ba = b - a; float l2 = dot(ba, ba), rr = r1 - r2, a2 = l2 - rr * rr, il2 = 1. / l2; vec3 pa = p - a; float y = dot(pa, ba), z = y - l2; vec3 q = pa * l2 - ba * y; float x2 = dot(q, q), y2 = y * y * l2, z2 = z * z * l2, k = sign(rr) * rr * rr * x2;
@@ -116,40 +116,21 @@ vec2 karta(vec3 p) {
 vec3 nrm(vec3 p) { vec2 e = vec2(.0007, -.0007); return normalize(e.xyy * karta(p + e.xyy).x + e.yyx * karta(p + e.yyx).x + e.yxy * karta(p + e.yxy).x + e.xxx * karta(p + e.xxx).x); }
 float skugga(vec3 p, vec3 d) { float t = .012, r = 1.; for (int i = 0; i < 48; i++) { float h = karta(p + d * t).x; r = min(r, 14. * h / t); t += clamp(h, .008, .09); if (r < .01 || t > 2.2) break; } return clamp(r, 0., 1.); }
 float ao(vec3 p, vec3 n) { float s = 0., w = 1.; for (int i = 1; i < 6; i++) { float h = .018 * float(i); s += (h - karta(p + n * h).x) * w; w *= .72; } return clamp(1. - 6.5 * s, 0., 1.); }
-vec3 farg(float m, vec3 p) {
-  float x = p.x, y = p.y;
-  if (m < 1.2) return vec3(.66, .36, .23); if (m < 1.8) return vec3(.82, .68, .58);
-  if (m < 2.5) { float d = y + x * .75; vec3 c = vec3(.035, .075, .42); if (d > 1.2) c = vec3(.93, .93, .9); if (d > 1.225) c = vec3(.86, .03, .19); if (d > 1.29) c = vec3(.97, .72, .02); if (d > 1.325) c = vec3(.035, .075, .42); if (y < .69) c = vec3(.97, .72, .02); return c; }
-  if (m < 3.5) return vec3(.23, .11, .05); if (m < 4.5) return vec3(.06, .06, .08); if (m < 5.5) return y < .03 ? vec3(.1) : vec3(.85, .85, .87);
-  if (m < 6.5) return vec3(.16, .085, .035); if (m < 7.5) return vec3(.62, .64, .68); if (m < 8.5) return vec3(.78, .03, .03); if (m < 9.5) return vec3(.78, .03, .03);
-  if (m < 10.5) return abs(fract((y - 1.75) * 30.) - .5) < .2 ? vec3(.86, .03, .12) : vec3(.93); if (m < 11.5) return vec3(.9, .86, .76); if (m < 12.5) return vec3(.05, .015, .015);
-  if (m < 13.2) return vec3(.92); if (m < 13.7) return vec3(.05, .35, .12); return vec3(.95, .68, .03);
-}
 void main() {
-  vec4 S = vec4(0.);
+  ut = vec4(0.);
   vec3 w = normalize(uMal - uKam), u = normalize(cross(w, vec3(sin(uLuta), cos(uLuta), 0.))), v = cross(u, w);
-  int A = uStil == 1 ? 1 : 3;
-  for (int j = 0; j < A; j++) for (int i = 0; i < A; i++) {
-    vec2 f = (gl_FragCoord.xy + uO + (vec2(i, j) + .5) / float(A) - .5) * 2. / uR.y - vec2(uR.x / uR.y, 1.); vec3 d = normalize(f.x * u + f.y * v + uF * w);
-    float t = length(uKam - uMal) - 1.7; t = max(t, .2); float m = -1.; float slut = t + 3.6;
-    for (int k = 0; k < 150; k++) { vec2 h = karta(uKam + d * t); if (h.x < .0006) { m = h.y; break; } t += h.x * .82; if (t > slut) break; }
-    if (m < 0.) continue;
-    vec3 p = uKam + d * t, n = nrm(p); vec3 c = farg(m, p); float o = ao(p, n);
-    float hud = m < 1.8 ? 1. : 0.; float blank = m > 6.8 && m < 7.5 ? 1. : m > 7.9 ? .35 : hud * .4 + (m > 1.9 && m < 2.6 ? .3 : .08);
-    float l1 = dot(n, uL1), l2 = dot(n, uL2); float s1 = skugga(p + n * .002, uL1), s2 = skugga(p + n * .002, uL2);
-    float dif = mix(max(l1, 0.), max(l1 * .85 + .15, 0.), hud) * s1; float d2 = max(l2, 0.) * s2;
-    vec3 h1 = normalize(uL1 - d), h2 = normalize(uL2 - d); float fr = pow(1. - max(dot(n, -d), 0.), 4.);
-    float sp1 = pow(max(dot(n, h1), 0.), mix(22., 90., blank)) * s1, sp2 = pow(max(dot(n, h2), 0.), 26.) * s2;
-    if (uStil == 1) { float lj = clamp((dif * .95 + d2 * .55 + (.5 + .5 * n.y) * .16) * (.45 + .55 * o) + sp1 * blank * .5, 0., 1.); S += vec4(lj, floor(m + .01) / 16., clamp((t - 2.) / 6., 0., 1.), 1.); continue; }
-    vec3 lj = uF1 * dif + uF2 * d2 + uFy * (.55 + .45 * n.y) * o; vec3 k = c * lj; k += hud * c * vec3(.5, .12, .06) * uF1 * max(0., .35 - abs(l1)) * .5 * s1;
-    k += (uF1 * sp1 * .55 + uF2 * sp2 * .8) * blank + uF2 * fr * .55 * blank * (.4 + .6 * o);
-    if (m > 6.8 && m < 7.5) k += vec3(.35) * smoothstep(.2, .9, n.y) + uF2 * .3 * smoothstep(.3, -.6, n.y);
-    k = k * (2.51 * k + .03) / (k * (2.43 * k + .59) + .14); S += vec4(pow(clamp(k, 0., 1.), vec3(1. / 2.2)), 1.);
-  }
-  ut = S / float(A * A);
+  vec2 f = gl_FragCoord.xy * 2. / uR.y - vec2(uR.x / uR.y, 1.); vec3 d = normalize(f.x * u + f.y * v + uF * w);
+  float t = max(length(uKam - uMal) - 1.7, .2), slut = t + 3.6, m = -1.;
+  for (int k = 0; k < 150; k++) { vec2 h = karta(uKam + d * t); if (h.x < .0006) { m = h.y; break; } t += h.x * .82; if (t > slut) break; }
+  if (m < 0.) return;
+  vec3 p = uKam + d * t, n = nrm(p); float blank = m > 6.8 && m < 7.5 ? 1. : m > 7.9 ? .35 : m < 1.8 ? .48 : m > 1.9 && m < 2.6 ? .3 : .08;
+  float s1 = skugga(p + n * .002, uL1), s2 = skugga(p + n * .002, uL2), hud = m < 1.8 ? 1. : 0., l1 = dot(n, uL1);
+  float dif = mix(max(l1, 0.), max(l1 * .85 + .15, 0.), hud) * s1, sp = pow(max(dot(n, normalize(uL1 - d)), 0.), mix(22., 90., blank)) * s1;
+  float lj = clamp((dif * .95 + max(dot(n, uL2), 0.) * s2 * .55 + (.5 + .5 * n.y) * .16) * (.45 + .55 * ao(p, n)) + sp * blank * .5, 0., 1.);
+  ut = vec4(lj, floor(m + .01) / 16., clamp((t - 2.) / 6., 0., 1.), 1.);
 }`;
 let gl = null; let pr = null;
-export function lyftare({ W, H, kam, mal, f, luta = 0, stil = 'foto', l1 = [-0.55, 0.75, 0.6], l2 = [0.8, 0.35, -0.6], f1 = [1.25, 1.15, 1], f2 = [1.1, 1.3, 1.8], fy = [0.13, 0.14, 0.19] }) {
+export function lyftare({ W, H, kam, mal, f, luta, l1, l2 }) {
   if (!gl) {
     const c = document.createElement('canvas'); gl = c.getContext('webgl2', { preserveDrawingBuffer: true, premultipliedAlpha: true, antialias: false }); pr = gl.createProgram();
     for (const [t, s] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.), 0., 1.); }'], [gl.FRAGMENT_SHADER, FS]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(pr, x); }
@@ -157,8 +138,8 @@ export function lyftare({ W, H, kam, mal, f, luta = 0, stil = 'foto', l1 = [-0.5
   }
   gl.canvas.width = W; gl.canvas.height = H; gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
   const U = (n) => gl.getUniformLocation(pr, n); const e = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); };
-  gl.uniform2f(U('uR'), W, H); gl.uniform2f(U('uO'), 0, 0); gl.uniform3f(U('uKam'), ...kam); gl.uniform3f(U('uMal'), ...mal); gl.uniform1f(U('uF'), f); gl.uniform1f(U('uLuta'), luta); gl.uniform1i(U('uStil'), stil === 'plan' ? 1 : 0);
-  gl.uniform3f(U('uL1'), ...e(l1)); gl.uniform3f(U('uL2'), ...e(l2)); gl.uniform3f(U('uF1'), ...f1); gl.uniform3f(U('uF2'), ...f2); gl.uniform3f(U('uFy'), ...fy);
+  gl.uniform2f(U('uR'), W, H); gl.uniform3f(U('uKam'), ...kam); gl.uniform3f(U('uMal'), ...mal); gl.uniform1f(U('uF'), f); gl.uniform1f(U('uLuta'), luta);
+  gl.uniform3f(U('uL1'), ...e(l1)); gl.uniform3f(U('uL2'), ...e(l2));
   // i remsor, så att datorn inte stannar upp
   const px = new Uint8Array(4); for (let y = 0; y < H; y += 64) { gl.scissor(0, y, W, 64); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.readPixels(0, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d', { willReadFrequently: true }).drawImage(gl.canvas, 0, 0); return c;

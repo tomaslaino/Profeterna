@@ -111,7 +111,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   }
   { const K = MATT.klocka; const g = G(K.x, K.y, BAK + 12); g.scale.setScalar(K.s); lada(138, 60, 20, 'svart', 0, 0, 0, g, 5); lada(126, 48, 2, 'gummi', 0, 0, 9.6, g, 0.5); for (const s of [-1, 1]) for (const q of [-1, 1]) { const b = pinne(V(s * 63.5, q * 25, 9.8), V(s * 63.5, q * 25, 10.8), 1.5, 'zink', g, 12); b.castShadow = false; } }
   if (!TEL) {
-    { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g, window.SM94 || 'a'); }), { r: 0.6 }); }
+    { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g); }), { r: 0.6 }); }
     lapp(58, 43, MATT.lapp.x, MATT.lapp.y, 'krita', -0.05, 4).material = karta(duk(640, 480, (g, W, H) => { papper(g, W, H, '#f4efdd'); g.fillStyle = '#23201a'; g.textAlign = 'center'; g.font = '700 116px Caveat'; g.fillText('Torka av', W / 2, 216); g.fillText('bänken!', W / 2, 340); g.fillStyle = 'rgba(214,196,120,.6)'; g.fillRect(W / 2 - 70, 0, 140, 46); }), { r: 0.85 });
   }
 

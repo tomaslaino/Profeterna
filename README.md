@@ -466,6 +466,9 @@ för att affären använder den. Se *Bara tobaksaffären* under [Beslut](#beslut
   1 X 2 kommer först med analysen. Knappen bredvid går tillbaka till alla matcher och lottas ödmjukt ur `angra`
   (*Jag ångrar mig*, *Tack, inte nu*, *Jag är inte redo*, *Jag vågar inte* …), men aldrig *Tillbaka*, som redan står
   i hörnet och går ut ur samtalet; *Jag har koll* och *Jag vet redan* är borta (se *Samtalet* under [Hasse Backe](#hasse-backe))
+- [x] **Den färdigmålade inredningen sparas mellan besöken (2026-12-29, användarens ja till förslaget):** väggarnas
+  saker, bardisken, neonen och pyntet läggs dit som färdiga bilder vid nästa besök i stället för att målas om, och
+  målas om bara när något har ändrats (se *Den färdigmålade inredningen sparas mellan besöken*)
 - [x] **Mindre väntan i starten (2026-12-28, användarens felanmälan: "Det har blivit segt när man startar upp sidan
   nu"):** en dator med mycket annat att göra gick ner till det enklaste kvalitetssteget redan medan rummet startade, frös medan
   grafiken byttes och mindes steget i tre dagar. Nu bedöms farten först när allt står där, bytet sker utan stopp, alla
@@ -2670,6 +2673,23 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   gymmet? Kom ihåg att det ska passa temat." Av fyra förslag (ett mittuppslag från 1974, stenlyftet i München 1967,
   *Rovdjuret* och *Terminator 2*) valde användaren stenlyftet, och sedan "Gör den större". Se *Stenlyftet* under
   [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+- **SM-affischen (2026-12-29, användarens önskemål):** "Kan du göra den där postern med 'SM i tyngdlyftning 1994' bättre.
+  Just nu är det bara någon sträckgubbe? Kan du göra den bättre med 90-talsvibes?" Av tre förslag (A *Mönstren*, B *Fotot*,
+  ett grovt raster på orange, och C *Rymden*, krom och laserrutnät) valde användaren Mönstren, det rekommenderade. Affischen
+  blev samtidigt lite större. B och C finns kvar i 7c8f1607 på grenen `gym-affisch`. Se *SM 1994* under [Gymmet](#gymmet).
+- **Klicka på gänget i gymmet (2026-12-29, användarens önskemål):** "Kan du fixa så att man kan klicka på var och en av oss
+  även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
+  och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
+  rör sig inte ryckigare än förut (som mest 5,7 meter i sekunden, mot 5,1). Inte provat i en riktig telefon.
+- **Grafikfelen i gymmet (2026-12-29, användarens önskemål):** "Kan du ordna så att grafikbuggarna på gymsidan försvinner".
+  Stången gick genom låren i marklyftet (upp till 15 cm, hos alla tre) och genom huvudena i bänkpressen, och passaren hade
+  sitt huvud inne i den liggandes. Pannbandet, glasögonen, skägget och shortsen var halva eller lösa när man såg dem från
+  sidan. Putsen på väggen hade ljusa taggiga kanter, affischen till höger kapades av röret, droppen från taket var en vit
+  prick, svetten på tröjan slutade i en rak kant och svettdropparna var vita piller. Se *Rörelserna* och *Kropparna* under
+  [Gymmet](#gymmet). Mätt över tre till sex simulerade minuter i headless Chrome i dator- och telefonstorlek: stången mot
+  benen 1 525 träffar före och ingen efter, huvud mot huvud 411 före och ingen efter i datorstorlek (i telefonstorlek nuddar de
+  varandra med någon centimeter). Ropad till mattan i vart och ett av bänkpressens sju skeden går alla dit, och nästa set
+  börjar som vanligt. Tolv procent fler trianglar i telefonstorlek, sju fler ritanrop. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -2757,7 +2777,8 @@ server:
   [public/rum.css](public/rum.css) och gänget i three.js i [public/rum-3d.js](public/rum-3d.js)
   (ansiktena i `public/rum/`), och matchbladet – på kupongen i handen, hos Hasse Backe och från
   tv:n – i [public/rum-matchblad.js](public/rum-matchblad.js) med
-  [public/rum-matchblad.css](public/rum-matchblad.css). Se [Tobaksaffären](#tobaksaffären).
+  [public/rum-matchblad.css](public/rum-matchblad.css). Svepens fjäder och styrplattan:
+  [public/rum-svep.js](public/rum-svep.js). Se [Tobaksaffären](#tobaksaffären).
 - **Frontend:** ren HTML/CSS/JS i `public/`, flikarna Matcher, Kupong och Olympen och
   sidorna Källor och Modell i sidfoten ([public/kallor.js](public/kallor.js),
   [public/modell.js](public/modell.js); `#utvardering` leder till *I skarpt läge* på
@@ -3750,29 +3771,37 @@ omgången är klar i `data/tippar-historik.json` skriver jobbet utvärderingen, 
 ([src/analyser/utvardering.mjs](src/analyser/utvardering.mjs), inställningar och prompter i
 [config/utvardering.js](config/utvardering.js)). Den ligger i `data/utvardering.json` och kopieras till sajten.
 
-1. **Tecknen på förhand** ([src/analyser/tecken.mjs](src/analyser/tecken.mjs)). Den första versionen svarade på *hur hade vi
+1. **Tecknen på förhand** ([src/analyser/tecken.mjs](src/analyser/tecken.mjs) och
+   [src/analyser/parametrar.mjs](src/analyser/parametrar.mjs)). Den första versionen svarade på *hur hade vi
    kunnat göra annorlunda* med hur garderingarna borde ha legat, och det konstaterade bara det uppenbara. Tomas ville ha
    *"tecken som fanns där på förhand, men vi inte tagit hänsyn, tex att ett lag sett tröttkörda ut efter tätt matchande, att en
    avgörande spelare kommit tillbaks, tränarbyte, en förväntad förändring i startelvan, ett motstånd som passar laget bra i
-   form av matchning på en kant, form, 'tur' eller liknande"*. Koden räknar därför fram dem för båda lagen ur alla deras
-   matcher den här säsongen som var slut före avspark: vilan (också hur det brukar gå efter högst fyra dagar), slitna spelare,
-   tränarbyten, mål mot xG, ledningar och sena mål, uppställningen och facit mot lag med tre mittbackar och fyrbackslinje,
-   avsluten som kommer till och släpps till (inlägg, hörnor, nick, kontring, kanterna) mot det vanliga, ordinarie spelare som är
-   borta eller tillbaka, och i utvärderingen startelvan, som är känd en timme före avspark. Källorna är ESPN (schemat och
-   matchrapporterna, sparade i korthet i `matcher/` i jobbets mapp), matchfilen (xG, spelarna) och Wikipedias lista över tränarna i den
-   version som gällde före avspark. League One och League Two har inga avslut hos ESPN, så där saknas kanterna.
+   form av matchning på en kant, form, 'tur' eller liknande"*, och den 28 december *"fler parametrar än de exempel som gavs"*.
+   Koden räknar därför fram **vågen** för varje match, omkring 40 sorters tecken (`slag` i config) ur alla båda lagens matcher den här
+   säsongen som var slut före avspark: vila, speltid, resa, plan, väder och domare; tränare, startelva, backlinje, frånvaro, målskytt,
+   målvakt och inhoppare; form, svit, tur, spelet mot resultaten, hur starkt motstånd laget har haft och går sämre eller bättre mot;
+   uppställning, bollinnehav, varifrån skotten kommer, inlägg, hörnor, nickar, kontringar och kanter; första målet, halvlekarna och
+   slutminuterna; kort och straffar; tabelläget, nästa match och mötena; och hur oddsen har rört sig och vad svenska folket trodde. Vart och ett
+   har hur tydligt det är (`z`, i standardavvikelser från det vanliga, `vanligt` i config), vilket lag det talar för och en mening med
+   siffrorna. Det som är svagare än `syns` kommer inte med. Startelvan räknas i utvärderingen, eftersom den är känd en timme före avspark.
+   Källorna är ESPN (schemat, matchrapporterna och tabellen, sparade i korthet i `matcher/` i jobbets mapp), Open-Meteo (vädret), matchfilen
+   (xG, spelarna, domaren, oddsen) och Wikipedias lista över tränarna i den version som gällde före avspark. League One och League Two har
+   inga avslut hos ESPN, så där saknas skottlägena och kanterna. ESPN spärrar den som frågar för fort: `tecken.mjs` håller jämn takt
+   (`taktMs`) och väntar när det säger ifrån (`pausSek`), så kör aldrig flera sådana jobb samtidigt.
    Till det kommer tidningens notis och poddsidan så som de stod i repot vid avspark (`vidTiden` i skriv.mjs läser dem ur git),
    och skadelistan i Premier League. Inget i underlaget kan alltså vara efterklokt, men valet av tecken är det: med så
    många tecken går det nästan alltid att hitta ett som stämmer. Därför prövas de som lärdomar (nedan).
-2. **Texterna** skrivs i tre steg. Först ett anrop per miss: vad som avgjorde, och vilket tecken gänget gick förbi, med ett
-   av orden i `slag` (*Vilan*, *Tränarbytet*, *Frånvaron*, *Motståndet*, *Turen* …). Tecknet ska vara tydligt, höra ihop med
-   hur matchen avgjordes och säga något som tabellen inte säger. Fanns inget står *domen* där i stället, uträknad ur chanserna:
-   *Otur* (kupongens tecken hade minst 60 procents chans), *Chansning* (lika många andra tecken hade minst 10 procent större
-   chans) eller *Rimligt*. Sedan läser ett anrop igenom alla texterna tillsammans och skriver slutsatsen om omgången
-   (`lasIgenom`): vad tecknen har gemensamt. Sist granskas varje färdig text mot hela underlaget av ett anrop som bara letar
+2. **Texterna** skrivs i tre steg. Först ett anrop per miss: en rubrik, vad som avgjorde, upp till tre tecken som gänget gick förbi (`hogstTecken`),
+   vart och ett med ett av orden i `slag` (*Vilan*, *Tränarbytet*, *Målvakten*, *Skottlägena*, *Turen* …), och det som talade för gängets
+   tips. Ett tecken ska vara tydligt, höra ihop med hur matchen avgjordes och säga något som tabellen inte säger. Fanns inget står *domen*
+   där i stället, uträknad ur chanserna: *Otur* (kupongens tecken hade minst 60 procents chans), *Chansning* (lika många andra tecken hade
+   minst 10 procent större chans) eller *Rimligt*. Sedan läser ett anrop igenom alla texterna tillsammans (`lasIgenom`), och skriver omgångens
+   rubrik, slutsatsen (vad tecknen har gemensamt) och två eller tre av träffarna: de osäkraste, där tecknen pekade rätt eller där det var tur. Det får
+   också se hur antalet rätt ändrades minut för minut (`forloppet`). Sist granskas varje färdig text mot hela underlaget av ett anrop som bara letar
    sakfel (`granska`), och det hittar något i ungefär hälften av texterna. Koden skickar tillbaka tal och namn som inte står i
    underlaget och orden i `undvik`, där garderingar och spikar ingår. Går slutsatsen inte igenom utelämnas den. Claude söker bara på
-   nätet när matchen saknar både avslut och referat.
+   nätet när matchen saknar både avslut och referat. Med texterna sparas `vag` (tecknen, laget de talar för och hur tydliga de är) och `skott`
+   (minut, lag, mål, inifrån straffområdet), som sajten ritar.
 3. **Lärdomarna** ([src/analyser/lardomar.mjs](src/analyser/lardomar.mjs)) är regler för en sorts match: *när* något känt
    före avspark ser ut så, kommer *då* ett visst tecken oftare än chanserna säger. `när` och `då` är till för datorn. På sajten
    står i stället `slag` (samma rubrikord som i missarna), `mening` (rådet, som man säger det till en kompis, utan siffror och
@@ -3810,6 +3839,7 @@ mot 20 (z −1,0). Vila, otur och uppställning låg inom slumpen. Inget av det 
 
 ```bash
 node scripts/analyser/skriv.mjs --utvardering <omgångens id> --ut /tmp/prov   # prova en omgång utan git
+# --utan-lardomar: bara texterna, och lärdomarna som de är
 ```
 
 **Landskamperna** (2026-11-13, när Stryktipset tog in Nations League; användarens önskemål: "Stryktipset verkar
@@ -7208,6 +7238,37 @@ mellan 0,9 och 2,4, så belastningen betyder mer än ändringen. Som telefon med
 skillnad (4,5–5,0 sekunder): där är det räknandet som tar
 tid, utspritt på gänget, inredningen och sakerna. Med låst slump är inredningens dukar identiska bildpunkt för bildpunkt.
 
+### Den färdigmålade inredningen sparas mellan besöken (2026-12-29)
+
+Fortsättningen på det förra, efter användarens ja. Inredningen (rum-inredning.js) målas en gång och ser likadan ut vid nästa
+besök. Att bygga modellerna tar bara 20–30 ms, men att förbereda grafikkortet för dem och måla dem tog en femtedel av tiden tills
+lysröret tändes, och på datorn var inredningen det sista ljuset väntade på.
+
+- **De färdiga bilderna ligger i webbläsaren** ([public/rum-spara.js](public/rum-spara.js), Cache Storage `rum-malat-1`): undertaket, bandet,
+  fläkten, neonen, ramen, skivan, högra väggen, bardisken och högtidspyntet. De hämtas medan koden laddas, packas upp vid sidan av
+  huvudtråden och läggs dit som de är (`lagg`). Uret, som går, och bladet vid radion målas som förut. Modellerna byggs fortfarande, så
+  närbilden, natten, pyntet och fasaden målar om som vanligt; deras grafikprogram byggs fem sekunder efter starten, när det är lugnt.
+- **De sparas samtidigt**, fem sekunder efter starten, som PNG i en egen tråd: 11 bilder, 5,3 MB på datorn och 3,0 MB i telefonen. Bara
+  det som har målats under besöket packas, aldrig en tom bild och aldrig medan närbilden är framme.
+- **En bild kan inte bli kvar när något har ändrats.** Adressen följer kontrollsummorna för koden, three.js och typsnitten (rum-filer i
+  index.html), skärpan, måtten, pyntets namn och om taklamporna är tända eller släckta. Ramen är sparad med namnet på skylten och målas
+  om när oraklet byts. De första tio minuterna efter en publicering kan sidan vara ny och koden gammal: då sparas inget (`stammer`).
+  Äldre versioner tas bort, och allt målas om efter två veckor.
+- **Målas alltid som förut:** i Safari (där väntar ljuset inte på inredningen, och minnet är knappt), utan bygge (`npm start`), i en fast bild,
+  medan lamporna dämpas eller tänds (23–24 och 6–7) och med `?rum-baka`, `?rum-skuggor`, `?rum-fel` eller `?rum-t`.
+- **På natten målas inredningen en gång** i starten i stället för två (`natt` i inredningens val, `nattFarg`).
+
+Mätt vid återbesök i headless Chrome på en lugn iMac (M1, load 6–7), gammal och ny kod om vartannat, åtta varv av varje, tills ljuset
+tänds: mittvärdet 1,64 → 1,40 sekunder, och det långsammaste varvet med den nya koden (1,46) är snabbare än det snabbaste med den gamla
+(1,53). På datorn var inredningen klar en kvarts sekund efter gänget och är nu klar före det, så ljuset väntar bara på gänget. Som telefon
+med processorn två gånger långsammare, fyra varv av varje med andra sessioner igång: 2,80 → 2,56, men varven växlar lika mycket som så.
+Är datorn hårt belastad (load 20–45) syns ingen skillnad. Första besöket, och det första efter att inredningens kod har ändrats, är som
+förut.
+
+Provat med låst slump, gammal och ny kod: dukarna är identiska bildpunkt för bildpunkt vid första och senare besök, på datorn och som
+telefon, på dagen och natten, i och efter närbilden av ramen och när kvällen och natten kommer medan sidan står öppen. Provat är också
+namnbytet på ramen, en ny version av koden och ny sida med gammal kod.
+
 ### In och ut ur tv:n (2026-11-15)
 
 Användarens önskemål: "Kan du förbättra in- och utzoomningen av TV:n så att det blir bättre, flyter bättre och bli mer
@@ -8692,8 +8753,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   gulnat, vikt och upptejpat. Remsan med segraren är klistrad över efteråt, i två rader så att namnet går att läsa tvärs över
   rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
   München det var, så det står inte. I datorn hänger den under *AK TRETTON*, i telefonen under krittavlan: väggen till höger
-  om klockan hamnar utanför skärmen där. Bara affischens yta i bilderna av rummet är omräknad (420 varv, som resten),
-  eftersom en affisch inte ändrar ljuset i övrigt; nästa gång `gym.mjs` körs kommer den med av sig själv.
+  om klockan hamnar utanför skärmen där. Den räknas med i bilderna av rummet som allt annat (`gym.mjs`).
+- **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `affisch` i `MATTEN`): affischen
+  under fönstret, med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
+  mustasch och pannband och är ingen särskild person. Han är modellerad i formler
+  ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
+  svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt. Affischen hänger bara i datorn: i telefonen hamnar
+  den delen av väggen utanför skärmen.
 - **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
   inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
@@ -8718,7 +8784,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
   samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
-  Den som passar böjer sig så långt som stången kräver, och räcker inte det går hen upp på tå (`passar`): DT är kortast.
+  Den som passar böjer sig så långt som stången kräver, men aldrig så att huvudet går in i den som ligger (`LUTAR`), och
+  räcker inte det går hen upp på tå (`passar`): DT är kortast. Stången ligger rakt över bänken, och huvudena får inte plats
+  under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
+  går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
+- **Kropparna** ([public/rum-gym-kropp.js](public/rum-gym-kropp.js)): figurerna i affären är byggda för att ses framifrån
+  vid ett bord, och här syns de från alla håll. Pannbandet går runt hela huvudet, glasögonen ligger an med skalmar ner till
+  öronen, skägget slutar i strån längs käken, håret släpper inte igenom huden, lemmarna smalnar av utan kulor i lederna och
+  shortsen har hela ben. Armen får sträckas upp till en tredjedel (`TANJ`) hellre än att handen släpper det den håller i.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (händerna följer
@@ -8740,6 +8813,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
 - **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
   knappt en fjärdedel mindre.
+- **Klicka på gänget** ([public/rum-gym-klick.js](public/rum-gym-klick.js)): som vid bordet i affären. Hen ger ett tecken
+  (samma som där, och biceps), och du blir den du klickade på om hen inte har lämnat in (`RumFolk.valj`): valet är detsamma
+  i båda rummen. Då dras ett kritstreck under namnet på tavlan, och figuren tittar på markören eller fingret. Ett klick där
+  inget går att klicka gör dig till ingen igen. Ingen släpper stången för att vinka: den som håller i något nickar och ger
+  tecknet när händerna är fria (`sen`), den som passar släpper med ena handen så länge stången går lätt, den som ligger på
+  mattan skakar på huvudet, och den som är slut ber en vänta. Tecknet ligger ovanpå det hen gör och ändrar aldrig `o1.P`.
+  Ett klick på en figur rör aldrig skulden.
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
@@ -9064,9 +9144,32 @@ bladets match, och på datorn ett klick på kanten eller två fingrar på styrpl
 Bladet ligger kvar på kupongen, så svepet tillbaka, *Lägg tillbaka*, Esc och bakåt leder till det, med samma sida framme.
 *Nästa* i tidningen eller datorn byter match också på bladet, och *Till kupongen* lägger bort det. På gängets kupong
 visar tidningen och datorn bladets match så länge bladet ligger framme, och sedan matchen ni pratar om igen. Bara ett av
-svepen gäller åt gången (`fri` i rum-matchblad.js). Förut var svepet avstängt på bladet, och ett klick på kanten lade bort
+svepen gäller åt gången (`fri` i rum-matchblad.js, `agare` i rum-svep.js). Förut var svepet avstängt på bladet, och ett klick på kanten lade bort
 det. Provat i headless Chrome med fingersvep i telefonens mått (393 × 852) och med mus och tangenter i 1440 × 900, med
-omgångens matcher och påhittade siffror; inte i en riktig telefon. Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
+omgångens matcher och påhittade siffror; inte i en riktig telefon.
+
+**Svepen utan väntan** (2026-12-29, användarens önskemål: "att swipeandet upp ner och åt sidorna här går
+smidigare/snabbare och är grafiskt snyggt"). Allt följer fingret eller fingrarna på styrplattan från första rörelsen, och
+rörelsen fortsätter med den fart man släppte i (`fjader` i rum-svep.js: en fjäder utan studs som räknas ut i förväg och
+spelas av grafikkortet). En glidning går att ta tag i, vända eller svepa vidare mitt i. Det som gjorde svepen tröga:
+
+- Grannbladen byggdes i första rörelsen. Nu ligger förra och nästa match färdiga strax utanför, byggda i lediga stunder
+  (`granne`), var och en i ett eget lager (`.rb-plats`). Väntande blad är `inert` och hämtar inget på nytt
+  (`Matchruta.forbered`).
+- En klass på `.rum` räknade om stilen för hela rummet när svepet började och slutade. Nu sitter den bara på orden runt
+  kupongen (`.svep`). Sätt aldrig en klass på `.rum` i en rörelse.
+- Styrplattan väntade in 40–50 bildpunkter innan något hände, och 140 ms tystnad före nästa svep. Nu känns ett nytt svep
+  igen på att farten ökar igen eller vänder (`hjul`), så att utrullningen från det förra inte byter match en gång till.
+- Tidningen och datorn byggdes om i samma stund som bladet landade. Nu görs det i tre delar när ingen rör vid något
+  (`sidSnart`), eller genast om man drar fram dem dessförinnan (`sidNu`).
+
+Från första rörelsen till att något rör sig på skärmen, före → efter: styrplattan upp och ner 290–1 100 → 11–20 ms, åt
+sidan 106–175 → 11–20 ms; telefon med fyra gånger långsammare processor upp och ner 170–290 → 40–110 ms; Safaris motor
+åt sidan 139–189 → 3–13 ms. Längsta stoppet i datorn 153 → 20 ms, i telefonen 244 → 63–101 ms. Skärpan i vila är
+densamma. Provat i headless Chrome (412 × 780 med finger, 1470 × 830 med styrplatta) och i WKWebView på datorn (bara
+styrplattans händelser), inte i en riktig telefon.
+
+Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
 besöket. Piltangenterna byter sida; det runda krysset i bandet, Esc eller ett klick
 utanför tar bort bladet, och K lägger tillbaka kupongen. Det man
 gör med kupongen under den (*Spara*, *Lämna in* …) tar bort bladet först. Matchens fil hämtas när
@@ -12163,11 +12266,20 @@ klick utanför lägger tillbaka det (`protokollet` i rum.js).
 **Baksidan: utvärderingen** (2026-12-27, gängets önskemål; användarens val bland tre förslag i den riktiga scenen: A baksidan, B
 en egen bok på pulten, C en flik i datorn). *Vänd bladet* under protokollet vänder på det
 ([public/rum-utvardering.js](public/rum-utvardering.js), [public/rum-utvardering.css](public/rum-utvardering.css), `vandBladet` i
-rum.js), från pulten och från korktavlan, så att utvärderingen går att läsa också efter måndag kl. 16. På baksidan står
-kupongens missar: vad som hände på skrivmaskin, och med röd penna tecknet som gänget gick förbi, i ett ord (*Vilan*, *Tränarbytet*,
-*Turen* …) och vad som gick att se på förhand. Fanns inget tecken står domen där (*Otur*, *Rimligt*, *Chansning*). Överst står rätt mot väntat och slutsatsen om hela omgången med röd penna, och
-nederst lärdomarna som de stod efter den omgången, en mening var, med antal rätt mot väntat. En lärdom som ströks då för att
-den inte höll är överstruken. En som ströks för att den aldrig gällde någon match, eller redan när den föreslogs, visas inte. Texterna kommer ur `data/utvardering.json` (se
+rum.js), från pulten och från korktavlan, så att utvärderingen går att läsa också efter måndag kl. 16.
+
+Baksidan är sedan den 29 december 2026 en **översikt** (*"Just nu faller det lite platt och det blir lite enkelt"*; användarens val bland tre
+förslag: A allt på ett blad, B översikt och en match i taget, C två spalter). Överst står rätt mot väntat, omgångens rubrik och
+slutsatsen med röd penna. Under *Missarna* har varje miss en rad med sin rubrik och tecknen som gänget gick förbi, i ett ord vart (*Vilan*, *Tränarbytet*,
+*Turen* …), under *Det som satt* står två eller tre av träffarna, och nederst lärdomarna som de stod efter den omgången. En lärdom som ströks då för att
+den inte höll är överstruken. En som ströks för att den aldrig gällde någon match, eller redan när den föreslogs, visas inte.
+
+Ett klick på en miss lägger fram **matchens eget blad** i samma ställe (`visaMiss` i rum.js, `match` i rum-utvardering.js): vad som hände på
+skrivmaskin; skotten minut för minut, hemmalaget uppåt och bortalaget nedåt, med långa streck för skott inifrån straffområdet och en prick för mål; vågen, med det som
+talade för lagen före avspark, det tydligaste överst, balken åt det håll där det vägde tyngst och en röd ring kring det som gänget gick förbi; tecknen
+i röd penna; och sist det som talade för gängets tips. Fanns inget tecken står domen där (*Otur*, *Rimligt*, *Chansning*). Pilarna i raden under, ←/→ och ett svep i sidled går till
+missen före och efter, och *Till översikten*, Esc, bakåt eller ett klick utanför går tillbaka till översikten, som ligger där den låg. Skotten och
+vågen saknas när ESPN inte har dem. Texterna kommer ur `data/utvardering.json` (se
 *Utvärderingen efter omgången och lärdomarna* under [Analyserna](#analyserna)), och en omgång utan utvärdering har ingen
 knapp. Den kommer ett par timmar efter sista matchen.
 
@@ -12176,8 +12288,8 @@ knapparna ligger still längst ned i fönstret med *Lägg tillbaka* i mitten. Te
 inte i läsbar storlek, som i telefonen, blir bladet längre och rullar in under knapparna. Bläddrar man på korktavlan med
 baksidan uppe visas nästa omgångs baksida, om den har en. Bladet läggs alltid tillbaka med protokollet uppåt, och ropar man till
 Hasse vänds det först, eftersom poängen står på framsidan. Provat i headless Chrome i 1440 × 900, 1500 × 722, 860 × 390,
-412 × 915 och 360 × 640, med åtta missar, Esc mitt i vändningen och flera snabba klick. Inte provat i Safari eller i en
-riktig telefon.
+412 × 915 och 360 × 640, med åtta missar, Esc mitt i vändningen och flera snabba klick. Översikten och matchernas blad är provade på samma sätt den 29
+december, med klick, svep, bakåt mitt i ett steg och Hasses svar, och ritade i WebKit. Inte provat i en riktig telefon.
 
 **Matchbladet efter matchen** (2026-11-10, användarens önskemål: "klicka på matcherna för att få någon form av redogörelse
 av hur det gick med bettningen och bettingrekommendationen som datorn gav"). När bladet är framme – från pulten eller

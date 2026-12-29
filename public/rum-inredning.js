@@ -32,7 +32,10 @@
 // På natten är taklamporna släckta (natt, från rum-folk.js, 0–1 medan de dämpas och tänds; i koden
 // heter det ofta fortfarande lysröret): glaskuporna mörka, och det målade bandet mörknar.
 //
-// inredning(el, { calm, still, vagg, ljus }) → { draw(), namn(html), skarp(namn eller [namn], px), natt(0–1), stopp(ms), lapp, pyntLjus(), lampLjus(), pyntUtifran(namn, o) } (namnet som Kronan.names, ms spelstoppet eller null;
+// Det färdigmålade sparas i webbläsaren (rum-spara.js), så att nästa besök bara lägger dit bilderna: då målas
+// bara uret och bladet vid radion i starten, och grafikprogrammen till resten byggs när det är lugnt.
+//
+// inredning(el, { calm, still, vagg, ljus, natt }) → { draw(), namn(html), skarp(namn eller [namn], px), natt(0–1), stopp(ms), lapp, pyntLjus(), lampLjus(), pyntUtifran(namn, o) } (namnet som Kronan.names, ms spelstoppet eller null;
 // vagg: tavlornas mått på högra väggen, VAGG i rum.js; lapp: bladet vid radion för rum-radio.js, radiolapp; ljus: anropas
 // när högtidspyntet har byggts eller tagits bort, pyntLjus: det som lyser i det, [x, y, rx, ry, färg] i scenens bildpunkter;
 // pyntUtifran('pyntF' | 'pyntP', { w, h, dag }): fönstrets eller dörrens pynt sett utifrån (fasaden), en duk eller null;
@@ -41,6 +44,7 @@
 import { SKIVA, skivPlats } from './rum-affischer.js';
 import { ROR as NEON_ROR } from './rum-neon.js';
 import { gullranka } from './rum-vaxter.js';
+import { bildlager } from './rum-spara.js';
 
 const DEG = Math.PI / 180;
 const WZ = -26;
@@ -101,17 +105,28 @@ const PYNT_BITAR = {
 const SKARP = 2600;
 
 export async function inredning(el, opt = {}) {
-  const THREE = await import('three');
-  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
-  const { RoundedBoxGeometry: RB } = await import('three/addons/geometries/RoundedBoxGeometry.js');
-  await Promise.all(['italic 600 68px Fraunces', '600 40px Fraunces', '700 40px Fraunces', '800 60px Fraunces', '700 40px Caveat', '400 40px "Alfa Slab One"']
-    .map((f) => document.fonts.load(f).catch(() => null)));
-
   // i telefonen färre bildpunkter, ingen kantutjämning och mindre skuggkartor,
   // så att minnet räcker
   const LATT = matchMedia('(max-width: 700px), (max-height: 500px)').matches;
   const SKUGGA = LATT ? 1024 : 2048;
   const DPR = LATT ? 1.5 : Math.min(2.5, Math.max(2, (window.devicePixelRatio || 1) * 1.25));
+  // Bilderna från förra besöket (rum-spara.js) hämtas medan koden och typsnitten laddas. De finns för dagen och
+  // för natten (taklamporna tända eller släckta), men inte för timmen då de dämpas och tänds. Uret går, och
+  // bladet vid radion är målat på ett ögonblick: de sparas inte.
+  const LAGER = opt.still && opt.still() ? null
+    : bildlager(['rum-inredning.js', 'rum-gpu.js', 'rum-pynt.js', /^typsnitt\/(fraunces|caveat|alfa)/], [DPR, LATT, TAK_HOGT, opt.vagg]);
+  const lage = (g) => (g === 0 ? 'dag' : g === 1 ? 'natt' : null);
+  const hamta = (namn, g) => (LAGER && lage(g) ? LAGER.hamta(`${namn}-${lage(g)}`) : null);
+  const SPARAS = ['innertak', 'hogra', 'neon', 'disk', 'tak', 'flakt', 'skiva', 'ram'];
+  const natt0 = opt.natt || 0;
+  const sparat = Object.fromEntries(SPARAS.map((k) => [k, hamta(k, natt0)]));
+
+  const THREE = await import('three');
+  const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
+  const { RoundedBoxGeometry: RB } = await import('three/addons/geometries/RoundedBoxGeometry.js');
+  const TYPSNITT = ['italic 600 68px Fraunces', '600 40px Fraunces', '700 40px Fraunces', '800 60px Fraunces', '700 40px Caveat', '400 40px "Alfa Slab One"'];
+  await Promise.all(TYPSNITT.map((f) => document.fonts.load(f).catch(() => null)));
+
   const gpu = await import('./rum-gpu.js');
   // (ritytan har från början innertakets storlek: det ritas först, SAKER)
   const gl = new THREE.WebGLRenderer({ canvas: gpu.matt(document.createElement('canvas'), BITAR.innertak.box.w, BITAR.innertak.box.h, DPR), alpha: true, antialias: !LATT, preserveDrawingBuffer: true });
@@ -194,7 +209,19 @@ export async function inredning(el, opt = {}) {
     const occ = (g) => { const x = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ colorWrite: false })); x.renderOrder = -1; scene.add(x); return x; };
     return {
       scene, cam, mesh, occ, canvas,
+      // målad under besöket (och inte bara lagd dit från förra, lagg)
+      malad: false,
+      // bilden från förra besöket → gick det
+      lagg(bild) {
+        const gar = bild.width === canvas.width && bild.height === canvas.height;
+        if (gar) canvas.getContext('2d').drawImage(bild, 0, 0);
+        bild.close();
+        return gar;
+      },
+      // duken att spara, eller null om den just nu är skarpare än vanligt (närbilden)
+      hel: () => (pr === DPR ? canvas : null),
       paint() {
+        this.malad = true;
         // samma storlek som förra gången: duken behöver inte göras om
         const yta = gl.domElement;
         const gw = Math.floor(box.w * pr);
@@ -1989,30 +2016,6 @@ export async function inredning(el, opt = {}) {
     skylt(s);
     B.ram.paint();
   }
-  // En sak i taget, med grafikprogrammen byggda i bakgrunden och en paus emellan:
-  // allt på en gång höll huvudtråden medan grafikkortet arbetade, och rummet svarade
-  // inte på fingret så länge. Alla sakers program beställs först, så att grafikkortet
-  // bygger dem samtidigt medan sakerna ritas: förut beställdes en saks program först
-  // när den förra var ritad, och lysröret (tand i rum.js) väntade på tio byggen i rad.
-  const paus = () => new Promise((r) => setTimeout(r));
-  // (de som inte ryms i de andras rityta först, sedan disken, som resten ryms i: delad)
-  const SAKER = ['innertak', 'hogra', 'neon', 'disk', 'tak', 'flakt', 'skiva', 'ram', 'ur', 'radiolapp'].filter((k) => B[k]);
-  const program = {};
-  for (const k of SAKER) {
-    // (går det inte byggs de när saken ritas)
-    try { program[k] = gl.compileAsync(B[k].scene, B[k].cam).catch(() => {}); } catch (err) { program[k] = null; }
-    await paus();
-  }
-  for (const k of SAKER) {
-    await program[k];
-    gpu.fraga(gl);
-    if (k === 'ram') setNamn('');
-    else if (k === 'ur') tick();
-    else B[k].paint();
-    await paus();
-  }
-  // (pyntet, namnet på ramen och natten ritas strax efter; sedan har varje sak sin egen storlek igen)
-  setTimeout(() => { delad = false; }, 1500);
   // skivans material, för natten: gatan lyser in bakom den, och framsidan ligger i skugga
   const skivMat = new Set();
   B.skiva.scene.traverse((x) => {
@@ -2022,12 +2025,20 @@ export async function inredning(el, opt = {}) {
   // (hur släckta taklamporna är, 0–1: glaset grånar och väggen och skivan mörknar i takt; morkt står överst)
   let takSteg = 0;
   let tavelSteg = 0;
-  function natt(g) {
-    g = typeof g === 'number' ? Math.max(0, Math.min(1, g)) : g ? 1 : 0;
-    if (g === morkt) return;
+  // (färgerna och ljusen, utan att något målas)
+  function nattFarg(g) {
     morkt = g;
     for (const m of LAMP.glod) for (const [i, u] of [[0, 'c1'], [1, 'c2']]) m.uniforms[u].value.set(GLAS.pa[i]).lerp(new THREE.Color(GLAS.av[i]), g);
     for (const [l, i] of LAMP.ljus) l.intensity = i * (1 - 0.8 * g);
+    malMat.color.copy(malMat.userData.dag).multiplyScalar(1 - 0.6 * g);
+    for (const m of TAVEL_GLOD) m.emissiveIntensity = m.userData.glod * (1 - g);
+    for (const m of skivMat) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
+    if (LP) for (const m of LP.mats) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
+  }
+  function natt(g) {
+    g = typeof g === 'number' ? Math.max(0, Math.min(1, g)) : g ? 1 : 0;
+    if (g === morkt) return;
+    nattFarg(g);
     B.flakt.paint();
     // (undertaket, med fyra lampors skuggor, i tiondelar: natten kommer en minut i taget, 23–24 och 6–7)
     if (Math.round(g * 10) !== takSteg) {
@@ -2036,26 +2047,83 @@ export async function inredning(el, opt = {}) {
     }
     // (skenet från lamporna i rummets ljuslager, ljusKlockan i rum.js)
     if (opt.ljus) opt.ljus();
-    malMat.color.copy(malMat.userData.dag).multiplyScalar(1 - 0.6 * g);
     B.tak.paint();
     // (tavellamporna släcks med taklamporna; ramen och högra väggen ritas om i tiondelar, som undertaket)
-    for (const m of TAVEL_GLOD) m.emissiveIntensity = m.userData.glod * (1 - g);
     if (Math.round(g * 10) !== tavelSteg) {
       tavelSteg = Math.round(g * 10);
       B.ram.paint();
       B.hogra.paint();
     }
-    for (const m of skivMat) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
     B.skiva.paint();
-    if (LP) {
-      for (const m of LP.mats) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
-      B.radiolapp.paint();
-    }
+    if (LP) B.radiolapp.paint();
     for (const b of Object.values(PY.B)) {
       PY.P.pyntNatt(b.pynt, g);
       b.paint();
     }
   }
+  // En sak i taget, med grafikprogrammen byggda i bakgrunden och en paus emellan:
+  // allt på en gång höll huvudtråden medan grafikkortet arbetade, och rummet svarade
+  // inte på fingret så länge. Alla sakers program beställs först, så att grafikkortet
+  // bygger dem samtidigt medan sakerna ritas: förut beställdes en saks program först
+  // när den förra var ritad, och lysröret (tand i rum.js) väntade på tio byggen i rad.
+  const paus = () => new Promise((r) => setTimeout(r));
+  // (de som inte ryms i de andras rityta först, sedan disken, som resten ryms i: delad)
+  const SAKER = [...SPARAS, 'ur', 'radiolapp'].filter((k) => B[k]);
+  // (är taklamporna släckta redan nu målas allt så från början)
+  if (natt0 > 0) {
+    nattFarg(natt0);
+    takSteg = tavelSteg = Math.round(natt0 * 10);
+  }
+  // Det som låg sparat från förra besöket läggs dit som det är. Ramen är sparad med namnet på mässingsskylten:
+  // har oraklet bytts sedan dess ritas den om när datan har kommit (setNamn).
+  for (const k of SPARAS) {
+    const s = await sparat[k];
+    if (!s || !B[k].lagg(s.bild)) continue;
+    B[k].lagd = true;
+    if (k === 'ram') {
+      namn = s.text;
+      skylt(namn);
+    }
+  }
+  const program = {};
+  // (går det inte byggs de när saken ritas)
+  const bygg = (b) => { try { return gl.compileAsync(b.scene, b.cam).catch(() => {}); } catch (err) { return null; } };
+  for (const k of SAKER) {
+    if (B[k].lagd) continue;
+    program[k] = bygg(B[k]);
+    await paus();
+  }
+  for (const k of SAKER) {
+    if (B[k].lagd) continue;
+    await program[k];
+    gpu.fraga(gl);
+    if (k === 'ram') setNamn('');
+    else if (k === 'ur') tick();
+    else B[k].paint();
+    await paus();
+  }
+  // (pyntet, namnet på ramen och natten ritas strax efter; sedan har varje sak sin egen storlek igen)
+  setTimeout(() => { delad = false; }, 1500);
+  // När det är lugnt: grafikprogrammen till det som bara lades dit, så att en närbild eller natten inte får
+  // vänta på dem, och sedan sparas det som målades under starten till nästa besök.
+  const lugnt = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(r, { timeout: 2000 }) : setTimeout(r, 200)));
+  setTimeout(async () => {
+    for (const b of [...Object.values(B), ...Object.values(PY.B)]) {
+      if (b.malad) continue;
+      await lugnt();
+      // (har grafikkortet hängt sig blir programmen aldrig klara)
+      if (gl.getContext().isContextLost()) return;
+      await bygg(b);
+      gpu.fraga(gl);
+    }
+    if (!LAGER || !TYPSNITT.every((f) => document.fonts.check(f))) return;
+    // (det som har ändrats eller tagits bort när det blir dess tur hoppas över: då stämmer inte namnet)
+    const post = (k, b, text) => {
+      const g = morkt;
+      return b && b.malad && lage(g) ? [`${k}-${lage(g)}`, () => (morkt === g && b.canvas.isConnected && (k !== 'ram' || namn === text) && !gl.getContext().isContextLost() ? b.hel() : null), text] : null;
+    };
+    LAGER.spara([...SPARAS.map((k) => post(k, B[k], k === 'ram' ? namn : '')), ...Object.entries(PY.B).map(([k, b]) => post(`${k}-${PY.namn}`, b, ''))].filter(Boolean));
+  }, 5000);
   // ---------- högtidspyntet (rum-pynt.js) ----------
 
   // Runt högtiderna (pyntet i rum-pynt.js) hänger något i fönstret och står något på bardisken, byggt i
@@ -2220,9 +2288,12 @@ export async function inredning(el, opt = {}) {
       b.pynt = g;
       PY.P.pyntNatt(g, morkt);
       PY.B[k] = b;
-      try {
-        await gl.compileAsync(b.scene, b.cam);
-      } catch (err) { /* då byggs de när saken ritas */ }
+      // (från förra besöket, eller målat nu)
+      const g0 = morkt;
+      const s = await hamta(`${k}-${namn}`, g0);
+      if (n !== PY.n) return;
+      if (s && morkt === g0 && b.lagg(s.bild)) continue;
+      await bygg(b);
       if (n !== PY.n) return;
       b.paint();
       await paus();

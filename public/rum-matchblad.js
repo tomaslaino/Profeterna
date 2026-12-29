@@ -80,7 +80,7 @@
 //   blad.flik(n)  nästa eller förra sida, blad.ut(nu)  tar bort bladet, blad.el  bladet,
 //   blad.id  dess match, blad.bak()  lägger bort en tidigare match som ligger ovanpå (sant om det fanns en),
 //   blad.till(id)  byter match på plats, blad.tecken()  visar tecknen som de står på kupongen,
-//   blad.fri()  om ett svep i sidled kan börja (bladet är inte på väg till en annan match)
+//   blad.fri()  om ett svep i sidled kan börja (fingret håller inte i bladet)
 
 window.RumMatchblad = (() => {
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -129,6 +129,7 @@ window.RumMatchblad = (() => {
   };
 
   const cache = new Map();
+  const hamtad = new Map(); // (filerna som har kommit: ett blad som görs i ordning i förväg ritas då på en gång)
   function load(id) {
     if (!cache.has(id)) {
       const p = fetch(`data/match/${encodeURIComponent(id)}.json`, { cache: 'no-cache' })
@@ -136,6 +137,7 @@ window.RumMatchblad = (() => {
         .catch(() => null)
         .then((d) => {
           if (!d) cache.delete(id);
+          else hamtad.set(id, d);
           return d;
         });
       cache.set(id, p);
@@ -632,7 +634,8 @@ window.RumMatchblad = (() => {
     }
     sida.innerHTML = Matchruta.eventsPane(d && d.match ? d.match : m);
     ctx.lever = () => Matchruta.hydrate(sida, d && d.match ? d : { match: m, squads: {} }, c.espn);
-    ctx.lever();
+    if (!ctx.vantar) ctx.lever();
+    else Matchruta.forbered(sida, d && d.match ? d : { match: m, squads: {} }, c.espn);
   }
 
   // ---------- en tidigare match, från Form ----------
@@ -836,7 +839,8 @@ window.RumMatchblad = (() => {
     const sida = el.querySelector('.rb-sida');
     const nu = vald(ctx);
     const m = ctx.m;
-    // (det som uppdaterar elvorna och händelserna, om sidan har dem: svepet i oppna)
+    // (det som uppdaterar elvorna och händelserna, om sidan har dem. Matchruta har en åt gången, och det är bladet
+    // som är framme: ett blad i väntan får sina när det kommer fram, svepet i oppna)
     ctx.lever = null;
     sida.dataset.sida = nu;
     sida.scrollTop = 0;
@@ -880,7 +884,8 @@ window.RumMatchblad = (() => {
       sida.innerHTML = elvor(d, m);
       const c = g('compOf') ? compOf(m.comp) : {};
       ctx.lever = () => { if (window.Matchruta) Matchruta.hydrate(sida, d, m.espn || c.espn); };
-      ctx.lever();
+      if (!ctx.vantar) ctx.lever();
+      else if (window.Matchruta) Matchruta.forbered(sida, d, m.espn || c.espn);
     } else if (nu === 'analys') {
       sida.innerHTML = analys(d, m, undefined, ctx);
       const a = await analysen(m.id);
@@ -901,42 +906,52 @@ window.RumMatchblad = (() => {
   function oppna({ host, matcher, id, kupong, tillbaka, ut, calm = () => false, efter = null, tidigare = false, bytt = null, tips = null }) {
     const B = { el: null, id: null, ctx: null, i: -1, over: null };
     const lager = tidigare ? 'tidigare' : 'blad';
-    // Matchens blad, lagt i host. granne: bladet som ett svep är på väg att föra fram (svepet nedan).
-    function bygg(i, granne = false) {
+    const av = new AbortController(); // lyssnarna på host, som är kvar när bladet är borta
+    // (ligger bladet på en kupong mörknar den medan man sveper, slöjan)
+    const papper = host.children.length > 0;
+    // Matchens blad, lagt i host. vantar: bladet ovanför eller under, som görs i ordning innan man sveper dit.
+    // Bladet ligger snett i sin plats (.rb-plats), och det är platsen som flyttas: då är texten lika skarp som förut,
+    // och rörelsen sköts av grafikkortet utan att något ritas om.
+    function bygg(i, vantar = false) {
       const m = matcher[i];
-      const ctx = { m, nr: i + 1, kupong, tillbaka, d: undefined, efter: efter ? { sum: efter, i } : null, a: undefined, tidigare, flik: 'matchen', r: undefined, tips: efter || tidigare ? null : tips };
+      const id = String(m.id);
+      const ctx = { m, nr: i + 1, kupong, tillbaka, vantar, d: undefined, efter: efter ? { sum: efter, i } : null, a: undefined, tidigare, flik: 'matchen', r: undefined, tips: efter || tidigare ? null : tips };
+      if (!tidigare && hamtad.has(id)) ctx.d = hamtad.get(id);
       const el = document.createElement('div');
       el.className = `rum-blad${tidigare ? ' tidigare' : ''}`;
       el.tabIndex = -1;
       el.setAttribute('role', 'dialog');
       el.setAttribute('aria-label', `${tidigare ? 'Tidigare match' : efter ? 'Efter matchen' : 'Matchbladet'}: ${m.home} – ${m.away}`);
-      el.dataset.id = String(m.id);
+      el.dataset.id = id;
       el.innerHTML = topp(ctx);
-      host.appendChild(el);
+      el.inert = vantar;
+      const plats = document.createElement('div');
+      plats.className = 'rb-plats';
+      plats.append(el);
+      const b = { el, plats, id, ctx, i, kan: kanTippa(ctx) };
+      S.blad.set(i, b);
+      if (vantar) stallBlad(b, S.y);
+      host.appendChild(plats);
       stallSiffror(el, ctx);
       stallTecken(el, ctx);
       if (ctx.tips && ctx.tips.spel && window.Folket) Folket.hamta(ctx.tips.spel).then(() => { if (el.isConnected) stallSiffror(el, ctx); });
       trangt(el);
-      if (document.fonts) document.fonts.ready.then(() => { if (B.el === el) trangt(el); });
-      const b = { el, id: String(m.id), ctx, i };
-      if (granne) {
-        S.granne = b;
-        el.inert = true;
-      } else Object.assign(B, b);
+      if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (el.isConnected) trangt(el); });
+      if (!vantar) Object.assign(B, { el, id, ctx, i });
       koppla(el, ctx);
-      svepbar(el);
+      const klar = ctx.d !== undefined;
       rita(el, ctx);
+      if (klar) return b;
       // (en tidigare match: rapporten och matchens fil, som har oddsen vid avspark, på en gång,
       // så att sidan inte hoppar; Europacuperna och de äldre landskamperna har ingen fil)
       const rapport = tidigare ? Matchruta.tidigare(m).catch((err) => ({ error: String(err) })) : null;
-      Promise.all([load(String(m.id)), rapport]).then(([d, r]) => {
-        if (B.el !== el && !(S.granne && S.granne.el === el)) return;
+      Promise.all([load(id), rapport]).then(([d, r]) => {
+        if (!el.isConnected) return;
         ctx.d = tidigare ? { ...(d || { squads: {} }), match: m, tidigare: true } : d;
         ctx.r = r;
         rita(el, ctx);
         stallSiffror(el, ctx);
-        // (matcherna ovanför och under, så att de står färdiga när man sveper dit)
-        for (const n of [1, -1]) if (matcher[i + n]) load(String(matcher[i + n].id));
+        if (B.el === el) vila();
       });
       return b;
     }
@@ -944,12 +959,14 @@ window.RumMatchblad = (() => {
       const i = matcher.findIndex((x) => String(x.id) === String(id));
       if (i < 0) return;
       const { el } = bygg(i);
+      S.anmald = B.id;
       el.focus({ preventScroll: true });
       if (!calm()) {
-        const vila = getComputedStyle(el).transform;
-        el.animate([{ opacity: 0, transform: 'translate(0, 64px) rotate(2.4deg)' }, { opacity: 1, offset: 0.45 }, { opacity: 1, transform: vila }],
+        const snett = getComputedStyle(el).transform;
+        el.animate([{ opacity: 0, transform: 'translate(0, 64px) rotate(2.4deg)' }, { opacity: 1, offset: 0.45 }, { opacity: 1, transform: snett }],
           { duration: 440, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
       }
+      setTimeout(vila, 500);
     }
     function koppla(el, ctx) {
       el.addEventListener('click', (e) => {
@@ -959,6 +976,7 @@ window.RumMatchblad = (() => {
           if (f.dataset.flik !== vald(ctx)) {
             valj(ctx, f.dataset.flik);
             rita(el, ctx);
+            vila();
           }
           return;
         }
@@ -988,130 +1006,199 @@ window.RumMatchblad = (() => {
 
     // ---------- svepet mellan matcherna ----------
     //
-    // Bladen ligger som i en remsa, nästa match under och förra ovanför, och remsan följer fingret. Bara
-    // grannen man drar mot byggs. Stegen är så långa att det ena bladet är ute ur fönstret när det andra är
-    // framme, och kupongen under mörknar på vägen så att den inte läses emellan (slöjan). Orden runt
-    // kupongen tonas bort så länge (blad-svep), eftersom bladen passerar under dem.
-    //   n: 1 nästa match (fingret uppåt), -1 förra, y: remsans väg i bladets mått, z: dess skala i fönstret
-    //   pa: remsan är på väg, med fingret eller av sig själv
-    const S = { granne: null, n: 0, y: 0, z: 1, steg: 0, slojan: null, klar: null, pa: false };
+    // Bladen ligger som i en remsa, nästa match under och förra ovanför, och remsan följer fingret eller två fingrar
+    // på styrplattan från den första rörelsen. Släpper man glider den fram med den fart den hade (fjader i
+    // rum-svep.js). De två grannarna görs i ordning när inget händer (vila), så att de redan är ritade när man sveper,
+    // och ett nytt svep tar vid mitt i det förra. I kanterna av fönstret tonar bladen, så att bara det som är
+    // framme syns när remsan står still. Kupongen under är mörk på vägen (slöjan), och orden runt den är borta,
+    // eftersom bladen passerar under dem.
+    //   blad: bladen i ordning, matchens nummer → { el, plats, id, ctx, i }, y: remsans väg i bladets mått från att B
+    //   är framme, z: dess skala i fönstret, steg: mellan bladen, ror: glidningen, drar: fingret håller i remsan,
+    //   pa: remsan är på väg, anmald: matchen som resten av rummet vet om
+    const S = { blad: new Map(), y: 0, z: 1, steg: 1, ror: null, drar: false, pa: false, slojan: null, anmald: null, hall: 1, ledig: null, fokus: false };
+    const LUFT = 26; // mellan bladen, i fönstrets bildpunkter
+    const TONAR = 0.14; // så stor del av steget tonar ett blad i kanten
     const rum = host.closest('.rum');
     const finns = (n) => Boolean(!tidigare && B.el && !B.over && matcher[B.i + n]);
-    const stall = (el, y) => { el.style.translate = y ? `0px ${y.toFixed(1)}px` : ''; };
-    function utanGranne() {
-      if (S.granne) S.granne.el.remove();
-      S.granne = null;
-      S.n = 0;
+    const kanTippa = (ctx) => { const t = ctx.tips && ctx.tips.las(String(ctx.m.id)); return Boolean(t && t.kan); };
+    const synligt = (v) => Math.max(0, Math.min(1, (1 - Math.abs(v) / S.steg) / TONAR));
+    const mork = (y) => Math.min(1, Math.min(Math.abs(y), Math.abs(S.steg - Math.abs(y))) / 50);
+    function matta() {
+      const h = host.offsetHeight;
+      S.z = host.getBoundingClientRect().height / h || 1;
+      S.steg = h + LUFT / S.z;
     }
-    // Remsan står still igen: grannen, om den inte blev framme, och slöjan tas bort.
-    function stilla() {
-      const tog = S.granne;
-      utanGranne();
-      if (S.slojan) S.slojan.remove();
-      S.slojan = null;
-      S.y = 0;
-      S.pa = false;
-      if (rum) rum.classList.remove('blad-svep');
-      if (!B.el) return;
-      stall(B.el, 0);
-      // (grannens elvor tog över uppdateringen: Matchruta har en åt gången)
-      if (tog && B.ctx.lever) B.ctx.lever();
+    const laget = (b, y) => y + (b.i - B.i) * S.steg;
+    function stallBlad(b, y) {
+      const v = laget(b, y);
+      b.plats.style.translate = `0px ${v.toFixed(1)}px`;
+      b.plats.style.opacity = synligt(v).toFixed(3);
+    }
+    function stall(y) {
+      S.y = y;
+      for (const b of S.blad.values()) stallBlad(b, y);
+      if (S.slojan) S.slojan.style.opacity = mork(y).toFixed(3);
+    }
+    // Orden under kupongen och namnet överst: klassen på dem själva, annars räknas hela rummets stil om.
+    const ord = rum ? ['rum-hand', 'rum-hdr'].map((c) => rum.getElementsByClassName(c)) : [];
+    function orden(bort) {
+      for (const o of ord) if (o[0]) o[0].classList.toggle('svep', bort);
+    }
+    // Bladet n steg bort, i ordning: byggt, med samma sida framme och rätt rutor.
+    const iOrdning = (b) => Boolean(b && b.el.querySelector('.rb-sida').dataset.sida === vald(b.ctx) && b.kan === kanTippa(b.ctx));
+    function granne(n) {
+      const i = B.i + n;
+      const b = S.blad.get(i);
+      if (iOrdning(b)) return b;
+      if (b && b.kan === kanTippa(b.ctx)) {
+        rita(b.el, b.ctx);
+        return b;
+      }
+      if (b) b.plats.remove();
+      return bygg(i, true);
+    }
+    function sloja() {
+      if (!papper || S.slojan) return;
+      S.slojan = document.createElement('i');
+      S.slojan.className = 'rb-sloja';
+      host.insertBefore(S.slojan, S.blad.get(B.i).plats);
+    }
+    // Ett blad åt gången när inget annat händer, åt hållet man är på väg först.
+    function vila() {
+      if (S.ledig) S.ledig();
+      S.ledig = tidigare || matcher.length < 2 ? null : RumSvep.ledig(() => {
+        S.ledig = null;
+        if (!B.el || S.pa || B.over) return;
+        matta();
+        sloja();
+        if (S.fokus && !B.el.contains(document.activeElement)) B.el.focus({ preventScroll: true });
+        S.fokus = false;
+        for (const n of [S.hall, -S.hall]) {
+          if (!finns(n) || iOrdning(S.blad.get(B.i + n))) continue;
+          granne(n);
+          vila();
+          return;
+        }
+        // (filerna för matcherna därefter)
+        for (const n of [2, -2]) if (matcher[B.i + n]) load(String(matcher[B.i + n].id));
+      });
     }
     function borja() {
-      if (S.klar) S.klar();
+      if (S.ledig) S.ledig();
+      S.ledig = null;
+      if (S.ror) fanga();
+      else matta();
+      sloja();
+      orden(true);
       S.pa = true;
-      const r = host.getBoundingClientRect();
-      S.z = r.height / host.offsetHeight || 1;
-      S.steg = Math.max(r.bottom, innerHeight - r.top) / S.z + 24;
-      if (rum) rum.classList.add('blad-svep');
-      if (host.children.length > 1) {
-        S.slojan = document.createElement('i');
-        S.slojan.className = 'rb-sloja';
-        host.append(S.slojan);
-      }
     }
     // Remsan flyttas till y. Finns ingen match åt det hållet följer bladet bara med lite.
     function dra(y) {
       const n = y < 0 ? 1 : -1;
-      if (S.n && S.n !== n) utanGranne();
-      if (!S.granne && finns(n)) {
-        bygg(B.i + n, true);
-        S.n = n;
-      }
-      S.y = S.granne ? y : y * 0.2;
-      stall(B.el, S.y);
-      if (S.granne) stall(S.granne.el, S.y + n * S.steg);
-      if (S.slojan) S.slojan.style.opacity = S.granne ? Math.min(1, Math.abs(y) / 60).toFixed(2) : 0;
+      if (finns(n)) {
+        granne(n);
+        stall(Math.max(-S.steg, Math.min(S.steg, y)));
+      } else stall(y * 0.2);
     }
-    // Remsan glider färdigt: till grannen (byt) eller tillbaka. fart i fönstrets bildpunkter per millisekund.
-    function slapp(byt, fart = 0) {
-      const { n, y } = S;
-      const g = byt ? S.granne : null;
-      const gammal = B.el;
-      const till = g ? -n * S.steg : 0;
-      const par = [[gammal, y, till]];
-      if (S.granne) par.push([S.granne.el, y + n * S.steg, till + n * S.steg]);
+    // Glidningen stannar där den är, och remsan ligger kvar i handen.
+    function fanga() {
+      const r = S.ror;
+      if (!r) return;
+      S.ror = null;
+      const y = r.f.at(Number(r.ror[0].currentTime) || 0);
+      clearTimeout(r.t);
+      stall(y);
+      for (const a of r.ror) a.cancel();
+    }
+    // Remsan släpps: n steg vidare (1 nästa match, -1 förra) eller tillbaka (0). fart i fönstrets bildpunkter per
+    // millisekund. Bladet det bär till är det som gäller på en gång, resten görs när rörelsen har kommit i gång (landa).
+    function slapp(n, fart = 0) {
+      S.drar = false;
+      const g = n && finns(n) ? granne(n) : null;
       if (g) {
-        S.granne = null;
-        gammal.inert = true;
+        S.y += n * S.steg;
+        S.hall = n;
+        B.ctx.vantar = true;
+        g.ctx.vantar = false;
         g.el.inert = false;
-        Object.assign(B, g);
-        g.el.focus({ preventScroll: true });
+        Object.assign(B, { el: g.el, id: g.id, ctx: g.ctx, i: g.i });
       }
-      const slut = () => {
-        if (S.klar !== slut) return;
-        S.klar = null;
-        for (const a of rorelser) a.cancel();
-        if (g) gammal.remove();
-        stilla();
-        if (g && bytt) bytt(B.id);
-      };
-      S.klar = slut;
-      const rorelser = [];
-      if (calm() || (!g && Math.abs(y) < 1)) {
-        slut();
+      const fran = S.y;
+      if (calm() || Math.abs(fran) < 0.5) {
+        stall(0);
+        landa();
         return;
       }
-      const ms = g ? Math.max(200, Math.min(380, (Math.abs(till - y) * S.z) / Math.max(Math.abs(fart), 1.6))) : 220;
-      const o = { duration: ms, easing: 'cubic-bezier(0.22, 0.75, 0.25, 1)', fill: 'both' };
-      for (const [el, a, b] of par) rorelser.push(el.animate([{ translate: `0px ${a.toFixed(1)}px` }, { translate: `0px ${b.toFixed(1)}px` }], o));
-      const mork = (S.slojan && S.slojan.style.opacity) || 0;
-      if (S.slojan) rorelser.push(S.slojan.animate(g ? [{ opacity: mork }, { opacity: 1, offset: 0.2 }, { opacity: 1, offset: 0.6 }, { opacity: 0 }] : [{ opacity: mork }, { opacity: 0 }], { ...o, easing: 'linear' }));
-      rorelser[0].finished.then(slut, () => {});
+      const f = RumSvep.fjader(fran, fart / S.z);
+      const o = { duration: f.ms, easing: 'linear', fill: 'both' };
+      const r = { f, ror: [], t: 0 };
+      for (const b of S.blad.values()) {
+        const vag = f.prov.map((y) => laget(b, y));
+        if (vag.every((v) => !synligt(v))) continue;
+        r.ror.push(b.plats.animate(vag.map((v) => ({ translate: `0px ${v.toFixed(1)}px`, opacity: synligt(v).toFixed(3) })), o));
+      }
+      if (S.slojan) r.ror.push(S.slojan.animate(f.prov.map((y) => ({ opacity: mork(y).toFixed(3) })), o));
+      // (det animeringarna slutar i står under dem, så att inget händer när de tas bort)
+      stall(0);
+      S.ror = r;
+      r.t = setTimeout(() => orden(false), f.nara);
+      // (bladet därefter byggs medan det här glider, så att det finns när man sveper igen direkt)
+      if (g) RumSvep.efter(() => { if (S.ror === r && finns(n)) granne(n); });
+      r.ror[0].finished.then(() => {
+        if (S.ror !== r) return;
+        S.ror = null;
+        landa();
+        for (const a of r.ror) a.cancel();
+      }, () => {});
     }
-    // Ett steg på en gång (styrplattan och hjulet).
-    function stega(n) {
-      if (S.klar) S.klar();
-      if (!finns(n)) return;
-      borja();
-      dra(-n * 0.01);
-      slapp(true);
+    // Remsan står still: bladen som är för långt bort tas undan, och rummet får veta vilken match det är.
+    function landa(fokus = true) {
+      S.pa = false;
+      orden(false);
+      if (!B.el) return;
+      for (const [i, b] of S.blad) {
+        if (Math.abs(i - B.i) > 1) {
+          b.plats.remove();
+          S.blad.delete(i);
+        } else if (b.el !== B.el) b.el.inert = true;
+      }
+      S.fokus = fokus;
+      anmal();
+      vila();
+    }
+    function anmal() {
+      if (S.anmald === B.id) return;
+      S.anmald = B.id;
+      if (B.ctx.lever) B.ctx.lever();
+      if (bytt) bytt(B.id);
     }
     // Går sidan att rulla åt det hållet, där fingret eller pekaren är?
     function rullar(mal, n) {
       const sida = B.el.querySelector('.rb-sida');
+      if (!sida.contains(mal)) return false;
       const rest = sida.scrollHeight - sida.clientHeight;
-      if (!sida.contains(mal) || rest <= 6) return false;
+      if (rest <= 6) return false;
       return (n > 0 ? rest - sida.scrollTop : sida.scrollTop) > 2;
     }
     // Fingret. Den första rörelsen avgör om det är sidan eller remsan som följer med: har webbläsaren börjat
-    // rulla går det inte att ta över, och därför touchmove och inte pekarens händelser.
-    function svepbar(el) {
-      if (tidigare || matcher.length < 2) return;
+    // rulla går det inte att ta över, och därför touchmove och inte pekarens händelser. Lyssnarna sitter på host, så
+    // att det går att ta tag i remsan medan den glider, vilket blad fingret än hamnar på.
+    if (!tidigare && matcher.length > 1) {
       let F = null;
-      el.addEventListener('touchstart', (e) => {
+      const pa = (e) => e.target.closest && e.target.closest('.rb-plats');
+      host.addEventListener('touchstart', (e) => {
         if (e.touches.length > 1) {
-          if (F && F.drar) slapp(false);
+          if (F && F.drar) slapp(0);
           F = null;
           return;
         }
         const t = e.touches[0];
-        F = B.el === el && !B.over ? { x: t.clientX, y: t.clientY, mal: e.target, drar: false, spar: [[e.timeStamp, t.clientY]] } : null;
-      }, { passive: true });
-      el.addEventListener('touchmove', (e) => {
+        F = B.el && !B.over && pa(e) ? { x: t.clientX, y: t.clientY, mal: e.target, drar: false, spar: [[e.timeStamp, t.clientY]] } : null;
+      }, { passive: true, signal: av.signal });
+      host.addEventListener('touchmove', (e) => {
         if (!F) return;
         // (bladet lades bort under fingret)
-        if (B.el !== el) {
+        if (!B.el || B.over) {
           F = null;
           return;
         }
@@ -1120,69 +1207,76 @@ window.RumMatchblad = (() => {
         const dy = t.clientY - F.y;
         if (!F.drar) {
           if (Math.hypot(dx, dy) < 5) return;
-          if (!e.cancelable || Math.abs(dy) < Math.abs(dx) * 1.2 || rullar(F.mal, dy < 0 ? 1 : -1)) {
+          if (!e.cancelable || Math.abs(dy) < Math.abs(dx) || (!S.ror && rullar(F.mal, dy < 0 ? 1 : -1))) {
             F = null;
             return;
           }
-          F.drar = true;
-          // (vägen innan det var ett drag räknas inte, så att bladet inte hoppar till)
-          F.fran = F.y + Math.sign(dy) * Math.min(12, Math.abs(dy));
           borja();
+          S.drar = true;
+          F.drar = true;
+          F.y0 = S.y;
+          // (vägen innan det var ett drag räknas inte, så att bladet inte hoppar till)
+          F.fran = F.y + Math.sign(dy) * Math.min(12, Math.abs(dy) - 1);
         }
         e.preventDefault();
         F.spar.push([e.timeStamp, t.clientY]);
-        while (F.spar.length > 2 && e.timeStamp - F.spar[0][0] > 90) F.spar.shift();
-        dra((t.clientY - F.fran) / S.z || Math.sign(dy) * 0.01);
-      }, { passive: false });
+        while (F.spar.length > 2 && e.timeStamp - F.spar[0][0] > 70) F.spar.shift();
+        dra(F.y0 + (t.clientY - F.fran) / S.z);
+      }, { passive: false, signal: av.signal });
       const slut = (e) => {
         const f = F;
         F = null;
-        if (!f || !f.drar || B.el !== el) return;
+        if (!f || !f.drar || !B.el) return;
         if (e.cancelable) e.preventDefault();
         const [t0, y0] = f.spar[0];
         const [, y1] = f.spar[f.spar.length - 1];
         const fart = (y1 - y0) / Math.max(16, e.timeStamp - t0);
-        const at = -S.n * fart;
-        const vag = -S.n * (y1 - f.y);
-        slapp(e.type === 'touchend' && at > -0.2 && (vag > Math.min(130, innerHeight * 0.17) || (vag > 20 && at > 0.35)), fart);
+        const vag = y1 - f.y;
+        // ett kast räcker långt; släpper man lugnt avgör det hur långt remsan har kommit
+        let n = 0;
+        if (e.type === 'touchend') {
+          if (Math.abs(fart) > 0.3) n = Math.abs(vag) > 18 && Math.sign(fart) === Math.sign(vag) ? -Math.sign(fart) : 0;
+          else if (Math.abs(S.y * S.z) > Math.min(110, innerHeight * 0.15)) n = -Math.sign(S.y);
+        }
+        slapp(n, fart);
       };
-      el.addEventListener('touchend', slut, { passive: false });
-      el.addEventListener('touchcancel', slut);
+      host.addEventListener('touchend', slut, { passive: false, signal: av.signal });
+      host.addEventListener('touchcancel', slut, { signal: av.signal });
+      // Två fingrar på styrplattan, eller hjulet: en match per svep.
+      let y0 = 0;
+      document.addEventListener('wheel', RumSvep.hjul({
+        matt: (e) => {
+          // (bladet ligger åt sidan medan man läser i tidningen eller datorn: där rullar hjulet det man läser)
+          if (!B.el || B.over || S.drar || e.ctrlKey || host.classList.contains('undan') || document.querySelector('dialog[open]')) return null;
+          const k = e.deltaMode ? 16 : 1;
+          return { l: e.deltaY * k, t: e.deltaX * k };
+        },
+        borja: (e, n) => {
+          if (!S.ror && rullar(e.target, n)) return false;
+          borja();
+          y0 = S.y;
+          return true;
+        },
+        finns,
+        dra: (s) => dra(y0 - s / S.z),
+        slapp: (n, fart) => { if (B.el) slapp(n, -fart); },
+      }), { passive: false, capture: true, signal: av.signal });
+      // (ett annat fönster: lagren ritas skarpa i den nya storleken)
+      let vid = 0;
+      addEventListener('resize', () => {
+        clearTimeout(vid);
+        host.classList.add('rb-ny');
+        vid = setTimeout(() => {
+          host.classList.remove('rb-ny');
+          if (!B.el || S.pa) return;
+          matta();
+          stall(0);
+        }, 250);
+      }, { signal: av.signal });
     }
-    // Två fingrar på styrplattan, eller hjulet: en match per svep. Rullen efter svepet räknas inte, men ökar
-    // den igen när den har ebbat ut är det ett nytt svep.
-    const H = { t: 0, s: 0, vem: null, tog: 0, topp: 0, min: 0, ebb: false };
-    function hjul(e) {
-      // (bladet ligger åt sidan medan man läser i tidningen eller datorn: där rullar hjulet det man läser)
-      if (!B.el || B.over || e.ctrlKey || host.classList.contains('undan') || document.querySelector('dialog[open]')) return;
-      const px = e.deltaMode ? e.deltaY * 16 : e.deltaY;
-      const nu = Math.abs(px);
-      const ny = () => Object.assign(H, { s: 0, vem: null, tog: 0, topp: 0, ebb: false });
-      if (e.timeStamp - H.t > 140) ny();
-      H.t = e.timeStamp;
-      if (H.tog) {
-        H.topp = Math.max(H.topp, nu);
-        if (!H.ebb && nu < H.topp * 0.4) Object.assign(H, { ebb: true, min: nu });
-        H.min = Math.min(H.min, nu);
-        if (H.ebb && e.timeStamp - H.tog > 300 && nu > H.min * 2.2 + 10) ny();
-      }
-      if (!H.vem) {
-        if (nu <= Math.abs(e.deltaX)) return;
-        H.vem = rullar(e.target, Math.sign(px)) ? 'sidan' : 'matchen';
-      }
-      if (H.vem === 'sidan') return;
-      e.preventDefault();
-      if (H.tog) return;
-      H.s += px;
-      if (Math.abs(H.s) < 40) return;
-      H.tog = e.timeStamp;
-      H.topp = nu;
-      stega(Math.sign(H.s));
-    }
-    if (!tidigare && matcher.length > 1) document.addEventListener('wheel', hjul, { passive: false, capture: true });
     // gängets kupong: någon annan kryssade eller klubbade (rum.js har redan fört in det på kupongen)
-    const andras = () => { if (B.el) stallTecken(B.el, B.ctx, null, calm()); };
-    if (tips && !efter && !tidigare) addEventListener('gangets-kupong', andras);
+    const andras = () => { for (const b of S.blad.values()) stallTecken(b.el, b.ctx, null, b.el !== B.el || calm()); };
+    if (tips && !efter && !tidigare) addEventListener('gangets-kupong', andras, { signal: av.signal });
 
     // En tidigare match ovanpå bladet, som ligger kvar under och inte går att klicka på så länge
     // (ett klick på det som sticker fram räknas som utanför).
@@ -1209,23 +1303,31 @@ window.RumMatchblad = (() => {
       }
       return true;
     };
-    // Svepet i sidled till tidningen och datorn (sidSvep i rum.js): går det att börja? Remsan mellan matcherna
-    // görs klar först om den glider av sig själv, men inte medan fingret drar den.
+    // Svepet i sidled till tidningen och datorn (sidSvep i rum.js): går det att börja? Inte medan fingret drar remsan,
+    // men gärna medan den glider färdigt av sig själv.
     B.fri = () => {
-      if (S.klar) S.klar();
-      return !S.pa;
+      if (S.drar) return false;
+      if (B.el) anmal();
+      return true;
     };
     // Tecknen har ändrats på kupongen (i tidningen eller datorn bredvid).
-    B.tecken = () => { if (B.el) stallTecken(B.el, B.ctx, null, true); };
+    B.tecken = () => { for (const b of S.blad.values()) stallTecken(b.el, b.ctx, null, true); };
     // Bladet byts på plats mot en annan match, med samma sida framme (Nästa i tidningen eller datorn).
     B.till = (ny) => {
       B.bak(true);
-      if (S.klar) S.klar();
+      if (S.ror) fanga();
       const i = matcher.findIndex((x) => String(x.id) === String(ny));
       if (!B.el || i < 0 || i === B.i) return;
-      const gammal = B.el;
-      bygg(i);
-      gammal.remove();
+      const b = iOrdning(S.blad.get(i)) ? S.blad.get(i) : granne(i - B.i);
+      S.hall = i > B.i ? 1 : -1;
+      B.ctx.vantar = true;
+      b.ctx.vantar = false;
+      b.el.inert = false;
+      Object.assign(B, { el: b.el, id: b.id, ctx: b.ctx, i });
+      S.anmald = b.id;
+      if (b.ctx.lever) b.ctx.lever();
+      stall(0);
+      landa(false);
     };
     // piltangenterna (rum.js och rum-hasse.js): förra eller nästa sida
     B.flik = (n) => {
@@ -1239,25 +1341,33 @@ window.RumMatchblad = (() => {
       if (i < 0 || i >= S.length) return;
       valj(B.ctx, S[i][0]);
       rita(B.el, B.ctx);
+      vila();
     };
     B.ut = (nu = false) => {
-      document.removeEventListener('wheel', hjul, true);
-      removeEventListener('gangets-kupong', andras);
+      av.abort();
       if (tips && tips.klar) tips.klar();
       B.bak(true);
-      if (S.klar) S.klar();
-      else stilla();
+      if (S.ledig) S.ledig();
+      S.ledig = null;
+      if (S.ror) fanga();
+      stall(0);
+      orden(false);
+      host.classList.remove('rb-ny');
       if (window.RumBak) RumBak.bort(lager);
       const el = B.el;
+      const plats = el && el.parentNode;
+      for (const b of S.blad.values()) if (b.el !== el) b.plats.remove();
+      if (S.slojan) S.slojan.remove();
+      S.slojan = null;
       B.el = null;
       slappElvor();
       if (!el) return;
       if (nu || calm()) {
-        el.remove();
+        plats.remove();
         return;
       }
       el.animate([{ opacity: 1, transform: getComputedStyle(el).transform }, { opacity: 0, transform: 'translate(0, 48px) rotate(2deg)' }],
-        { duration: 240, easing: 'ease-in', fill: 'forwards' }).finished.then(() => el.remove(), () => el.remove());
+        { duration: 240, easing: 'ease-in', fill: 'forwards' }).finished.then(() => plats.remove(), () => plats.remove());
     };
     lagg();
     // bakåt (rum-bak.js) lägger bort bladet, som krysset

@@ -874,6 +874,24 @@
       fill('events');
       if (!same || !timer) refresh(false);
     },
+    // Samma sak för en ruta som väntar bredvid (nästa match i svepet, rum-matchblad.js): den fylls en gång, och rutan
+    // som är framme behåller uppdateringen.
+    async forbered(root, d, espn) {
+      const m = d.match;
+      const sq = d.squads || {};
+      plans.set(m.id, d.elva || null);
+      const land = (t) => t && t.land && t.land.en;
+      if (land(d.teams && d.teams.home) && land(d.teams.away)) enNames.set(m.id, [land(d.teams.home), land(d.teams.away)]);
+      const elvor = root.querySelector('[data-mr-lineups]');
+      const matchen = root.querySelector('[data-mr-events]');
+      const visa = () => {
+        if (elvor && elvor.isConnected) elvor.innerHTML = renderLineups(m, lineups.get(m.id), absent.get(m.id), cards.get(m.id), plans.get(m.id), Boolean(root.closest('.rum-blad')));
+        if (matchen && matchen.isConnected) matchen.innerHTML = renderEvents(m, summaries.get(m.id));
+      };
+      visa();
+      await Promise.all([elvor && loadLineups(m, false), elvor && !cards.has(m.id) && loadCards(m, { h: sq.home, a: sq.away }), matchen && espn && loadSummary(m, espn, false)]).catch(() => {});
+      if (!current || current.root !== root) visa();
+    },
     stop() {
       clearTimeout(timer);
       timer = null;

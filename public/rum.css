@@ -1448,11 +1448,12 @@ canvas.rum-svag { opacity: 0.05; }
 
 /* En sak i taget är framme. De andra syns som en mörk kant längst ut i fönstret (.rs-fram är mörkret och knappen), och
    de glider åt sidan när man byter. */
-.rum-sida { position: absolute; z-index: 1; box-sizing: border-box; transition: translate 0.34s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s; pointer-events: auto; }
+/* (egna lager på grafikkortet, så att inget ritas om när man sveper: sidStall och sidGlid i rum.js) */
+.rum-sida { position: absolute; z-index: 1; box-sizing: border-box; will-change: translate; transition: translate 0.34s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s; pointer-events: auto; }
 .rum-sida[hidden] { display: none; }
 .rum-sida.utom { visibility: hidden; transition: translate 0.34s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s 0.34s; }
 .rs-in { position: absolute; inset: 0; }
-.rs-fram { position: absolute; inset: 0; z-index: 5; margin: 0; padding: 0; border: 0; border-radius: inherit; background: rgba(9, 6, 3, 0.62); cursor: pointer; transition: opacity 0.34s; }
+.rs-fram { position: absolute; inset: 0; z-index: 5; margin: 0; padding: 0; border: 0; border-radius: inherit; background: rgba(9, 6, 3, 0.62); cursor: pointer; will-change: opacity; transition: opacity 0.34s; }
 .rum-sida.framme .rs-fram { opacity: 0; pointer-events: none; }
 .rs-fram:focus-visible { outline: 2px solid #a9c8fb; outline-offset: 3px; }
 @media (hover: hover) { .rum-sida:not(.framme) .rs-fram:hover { opacity: 0.45; } }

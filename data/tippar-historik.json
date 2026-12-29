@@ -302,6 +302,34 @@
         { "id": "401878733", "match": "Hull City – Liverpool", "avspark": "2026-12-26T17:30:00.000Z", "tips": { "DL": "X", "DT": "12", "DJ": "1X2", "HB": "1X2" }, "resultat": "1–1", "modell": [16, 22, 62], "folket": [12, 19, 69] },
         { "id": "401878732", "match": "Newcastle United – Manchester City", "avspark": "2026-12-26T20:00:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "12", "HB": "2" }, "resultat": "1–2", "modell": [25, 23, 52], "folket": [23, 24, 53] }
       ]
+    },
+    {
+      "id": "2026-12-29-et2637",
+      "namn": "Pochettino fick drömjobbet till slut",
+      "syftar": "Pochettino har varit på tal för United i flera år och fick till slut jobbet i november, när laget ligger sjuttonde, slåss för att hålla sig kvar och fansen protesterar.",
+      "datum": "2026-12-29",
+      "till": "2026-12-30",
+      "gang": [
+        { "id": "DL", "namn": "Daniel Laino" },
+        { "id": "DT", "namn": "Daniel Tejder" },
+        { "id": "DJ", "namn": "Daniel Johansson" },
+        { "id": "HB", "namn": "Hasse Backe" }
+      ],
+      "matcher": [
+        { "id": "401879186", "match": "Tottenham Hotspur – Brighton & Hove Albion", "avspark": "2026-12-29T19:30:00.000Z", "tips": { "DL": "X2", "DT": "1X2", "DJ": "X2", "HB": "12" } },
+        { "id": "401879190", "match": "Hull City – Leeds United", "avspark": "2026-12-29T19:30:00.000Z", "tips": { "DL": "12", "DT": "2", "DJ": "1X2", "HB": "X2" } },
+        { "id": "401879674", "match": "Derby County – Sheffield United", "avspark": "2026-12-29T19:45:00.000Z", "tips": { "DL": "X2", "DT": "X2", "DJ": "X2", "HB": "12" } },
+        { "id": "401879669", "match": "Swansea City – Queens Park Rangers", "avspark": "2026-12-29T19:45:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "X", "HB": "1X2" } },
+        { "id": "401879192", "match": "Everton – Manchester City", "avspark": "2026-12-29T20:15:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "2", "HB": "2" } },
+        { "id": "401879670", "match": "Southampton – West Ham United", "avspark": "2026-12-29T20:15:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "1X", "HB": "12" } },
+        { "id": "401879191", "match": "Fulham – Arsenal", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "X2", "HB": "2" } },
+        { "id": "401879187", "match": "Newcastle United – Nottingham Forest", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "12", "HB": "1X2" } },
+        { "id": "401879188", "match": "Manchester United – Sunderland", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X", "HB": "1" } },
+        { "id": "401878730", "match": "Coventry City – Brentford", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X2", "DT": "12", "DJ": "X2", "HB": "1X2" } },
+        { "id": "401879193", "match": "Crystal Palace – AFC Bournemouth", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "12", "HB": "12" } },
+        { "id": "401879194", "match": "Aston Villa – Liverpool", "avspark": "2026-12-30T20:15:00.000Z", "tips": { "DL": "12", "DT": "1X", "DJ": "1X", "HB": "1X2" } },
+        { "id": "401879189", "match": "Ipswich Town – Chelsea", "avspark": "2026-12-30T20:15:00.000Z", "tips": { "DL": "2", "DT": "X2", "DJ": "2", "HB": "2" } }
+      ]
     }
   ]
 }

@@ -61,6 +61,7 @@
 //   RumFolk.on(true | false)                           rummet visas eller inte
 //   RumFolk.ute(v)                                     klockan (Vader.nu())
 //   RumFolk.fyll(old, seen)                            de färdiga kupongerna och omgångarna
+//   RumFolk.valj(k)                                    du är den (dl, dt, dj) om det går, som av ett klick (gymmet)
 //   RumFolk.natt()                                     är det natt (lysröret mer än halvvägs släckt)?
 //   RumFolk.nattGrad()                                 hur släckt lysröret är (0 tänt – 1 släckt)
 //   RumFolk.somn()                                     sover gänget (22.30–07)?
@@ -621,5 +622,5 @@ window.RumFolk = (() => {
     }, 250);
   }
 
-  return { mount, on, ute, fyll, ingen, minns, natt: () => Boolean(F.natt), nattGrad: () => F.grad || 0, somn: () => Boolean(F.somn), senast: () => (F.senast !== undefined ? F.senast : senastAv(null)), ansikte: ansikteAv };
+  return { mount, on, ute, fyll, valj, ingen, minns, natt: () => Boolean(F.natt), nattGrad: () => F.grad || 0, somn: () => Boolean(F.somn), senast: () => (F.senast !== undefined ? F.senast : senastAv(null)), ansikte: ansikteAv };
 })();

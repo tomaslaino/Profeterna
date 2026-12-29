@@ -30,7 +30,7 @@ Yta vagg(vec3 p, vec3 n) {
   if (!sida && uText.z > 0.) { vec2 t = (q - uText.xy) / uText.zw + .5; if (t.x > 0. && t.x < 1. && t.y > 0. && t.y < 1.) { float a = texture2D(uTextT, t).r; a *= smoothstep(.36, .5, fb(s * .14) + .1) * (.75 + .25 * f3(s * .8)); o.f = mix(o.f, lin(38., 54., 42.), a * .9); o.r = mix(o.r, .7, a); } }
   // smuts: från golvet, i hörnen, och svarta märken efter skivor
   float ned = exp(-y / 34.); o.f *= 1. - .5 * ned * (.5 + fb(s * .06)); o.r += .25 * ned;
-  float marke = smoothstep(.7, .76, ns(vec3(q.x * .045, q.y * .5, 21.))) * smoothstep(95., 20., y) * smoothstep(.4, .7, ns(s * .3)); o.f *= 1. - .55 * marke;
+  float marke = smoothstep(.6, .9, ns(vec3(q.x * .05 + .6 * ns(s * .04), q.y * .16 + q.x * .012, 21.))) * smoothstep(95., 20., y) * fb(s * .5); o.f *= 1. - .3 * marke;
   float gammal = fb(s * .011 + 40.); o.f *= .84 + .3 * gammal;
   // fukten från rören: ränder ner från taket, med en gul kant
   float k = q.x / 13.; float rin = smoothstep(.5, .82, ns(vec3(k, 1., 7.)) * .8 + .2 * ns(vec3(k * 4., 1., 9.))); float lan = 30. + 330. * pow(ns(vec3(k * .7, 5., 3.)), 1.6);
@@ -43,10 +43,12 @@ Yta vagg(vec3 p, vec3 n) {
   // färgen har släppt i sjok: först ett äldre lager, sedan puts, och längst in tegel
   float fl = .74 * fb(s * .0115 + 7.) + .2 * fb(s * .045 + 3.) + .06 * fb(s * .22); fl += .045 * exp(-y / 45.) + .03 * vat - .022 * topp;
   if (!sida && uText.z > 0.) { vec2 t = abs((q - uText.xy) / uText.zw); fl -= .12 * smoothstep(.62, .45, max(t.x, t.y)); }
-  float T = .628; float aldre = smoothstep(T - .012, T - .009, fl); float puts = smoothstep(T, T + .003, fl); float kr = smoothstep(T - .035, T - .012, fl) * (1. - aldre); float te = smoothstep(T + .05, T + .058, fl + .02 * (ns(s * .5) - .5));
-  o.f *= 1. + .35 * kr; o.h += .16 * kr;
-  o.f = mix(o.f, mix(lin(150., 160., 158.), lin(176., 168., 140.), topp) * (.8 + .3 * fb(s * .1)), aldre); o.h -= .16 * aldre;
-  vec3 pf = mix(lin(158., 150., 134.), lin(128., 120., 106.), fb(s * .09)) * (.8 + .4 * f3(s * .9)); o.f = mix(o.f, pf, puts); o.r = mix(o.r, .95, puts); o.h = mix(o.h, -.32 + .3 * fb(s * .5), puts);
+  float T = .628; // (det äldre lagret skymtar bara här och där: en ljus kant runt varje fläck såg ut som ett fel i bilden)
+  float glimt = smoothstep(.5, .68, ns(s * .1 + 31.)); float aldre = smoothstep(T - .011 * glimt - .001, T - .007 * glimt + .003, fl); float puts = smoothstep(T - .001, T + .006, fl); float kr = smoothstep(T - .035, T - .012, fl) * (1. - aldre); float te = smoothstep(T + .05, T + .058, fl + .02 * (ns(s * .5) - .5));
+  o.f *= 1. + .06 * kr; o.h += .06 * kr;
+  o.f = mix(o.f, mix(lin(118., 124., 114.), lin(164., 154., 124.), topp) * (.8 + .3 * fb(s * .1)), aldre); o.h -= .06 * aldre;
+  vec3 pf = mix(lin(158., 150., 134.), lin(128., 120., 106.), fb(s * .09)) * (.8 + .4 * f3(s * .9)); o.f = mix(o.f, pf, puts); o.r = mix(o.r, .95, puts); o.h = mix(o.h, -.2 + .2 * fb(s * .5), puts); // (en smal skugga där färgen sticker ut över putsen)
+  o.f *= 1. - .3 * puts * smoothstep(T + .016, T + .004, fl);
   vec2 tq = vec2(q.x + 13. * mod(floor(q.y / 8.), 2.), q.y); vec2 tc = floor(tq / vec2(26., 8.)); vec2 tf = fract(tq / vec2(26., 8.)); float fog = smoothstep(.0, .035, min(tf.x, 1. - tf.x)) * smoothstep(0., .11, min(tf.y, 1. - tf.y));
   vec3 tg = mix(lin(140., 102., 82.), lin(112., 82., 68.), h1(vec3(tc, 1.))) * (.7 + .6 * fb(s * .35)); tg = mix(lin(132., 126., 112.), tg, fog); o.f = mix(o.f, tg, te); o.h = mix(o.h, -1. + .55 * fog + .3 * fb(s * .6), te); o.r = mix(o.r, .92, te);
   return o;

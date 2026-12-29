@@ -641,9 +641,13 @@
   }
 
   // Matchens uppslag ensamt, bredvid gängets kupong i handen (sidor i rum.js). Tomt när numret inte har matchen.
+  const skrivna = new WeakMap();
   function uppslag(u, id) {
     const s = u && u.sidor.find((x) => String(x.id) === String(id));
-    return s ? matchblad(u, s) : '';
+    if (!s) return '';
+    // (samma uppslag slås upp många gånger när man går igenom kupongen)
+    if (!skrivna.has(s)) skrivna.set(s, matchblad(u, s));
+    return skrivna.get(s);
   }
 
   return { hamta, upplaga, tidning, uppslag, forsta, omslag, passa, nummer, overst, TEXT };
