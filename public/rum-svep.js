@@ -42,8 +42,8 @@ window.RumSvep = (() => {
   const PAUS = 140;
 
   function hjul({ matt, borja, finns, dra, slapp, grans = 44 }) {
-    const H = { t: 0, lage: '', s: 0, tog: 0, hall: 0, topp: 0, min: 0, ebb: false, vila: 0 };
-    const ny = () => Object.assign(H, { lage: '', s: 0, tog: 0, topp: 0, ebb: false });
+    const H = { t: 0, lage: '', s: 0, tog: 0, hall: 0, topp: 0, min: 0, ebb: false, mot: 0, vila: 0 };
+    const ny = () => Object.assign(H, { lage: '', s: 0, tog: 0, topp: 0, ebb: false, mot: 0 });
     return (e) => {
       const m = matt(e);
       if (!m) return;
@@ -66,8 +66,15 @@ window.RumSvep = (() => {
         H.topp = Math.max(H.topp, nu);
         if (!H.ebb && nu < H.topp * 0.45) Object.assign(H, { ebb: true, min: nu });
         H.min = Math.min(H.min, nu);
-        const vande = nu > 5 && Math.sign(m.l) !== H.hall && Math.abs(m.l) > Math.abs(m.t);
-        if (e.timeStamp - H.tog > 130 && (vande || (H.ebb && nu > H.min * 2 + 9))) ny();
+        // Vändningen gäller från första stund, och det av den som redan har kommit räknas med. (Fingrar som lyfts kan
+        // ge någon bildpunkt åt fel håll.)
+        const mot = Math.sign(m.l) !== H.hall && Math.abs(m.l) > Math.abs(m.t);
+        H.mot = mot ? H.mot + m.l : 0;
+        if (Math.abs(H.mot) > 12) {
+          const s = H.mot - m.l;
+          ny();
+          H.s = s;
+        } else if (!mot && e.timeStamp - H.tog > 130 && H.ebb && nu > H.min * 2 + 9) ny();
         else {
           if (e.cancelable) e.preventDefault();
           return;
