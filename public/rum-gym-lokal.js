@@ -448,7 +448,7 @@ export function lokal(v, { TEL, MATT }) {
 
   // droppen under röret, som faller i hinken
   const hi = MATT.hink;
-  const droppe = new THREE.Mesh(new THREE.SphereGeometry(2.6, 10, 8), M('#dfeef2', { roughness: 0.05, envMapIntensity: 1.5 }));
+  const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
   droppe.position.set(hi.x, 100, hi.z); ror.add(droppe);
 
   // ---------- kritan på tavlan ----------
@@ -561,7 +561,8 @@ export function lokal(v, { TEL, MATT }) {
     const p = (t % 3.9) / 3.9; const topp = TAK - 30;
     const fall = Math.max(0, p - 0.72) / 0.28;
     droppe.position.y = topp + (46 - topp) * Math.min(1, fall * fall * 1.05);
-    droppe.scale.set(1, 1 + 0.9 * Math.min(1, fall * 4), 1).multiplyScalar(fall > 0 ? 1 : 0.3 + 0.9 * p);
+    // (genomskinlig, och utdragen när den faller fort: annars en vit prick mitt på affischen)
+    droppe.scale.set(1, 1 + 1.6 * Math.min(1, fall * 2), 1).multiplyScalar(fall > 0 ? 1 : 0.3 + 0.9 * p); droppe.material.opacity = 0.55 - 0.3 * Math.min(1, fall * 2);
     droppe.visible = droppe.position.y > 48;
     // någon går förbi ute, ungefär var fjortonde sekund, åt vartannat håll
     const n = Math.floor(t / 14); const g = (t % 14) / 3.4; const at = n % 2 ? 1 : -1;
