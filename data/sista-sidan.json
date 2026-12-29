@@ -15,19 +15,21 @@
   "401879670",
   "401879669"
  ],
- "skriven": "2026-12-28T16:43:50.221Z",
+ "skriven": "2026-12-29T05:43:11.470Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "Mellandagarna avgjordes redan i augusti",
+  "rubrik": "Donnarumma är den pålitligaste spelaren i Manchester City",
   "stycken": [
-   "Mellandagarna är veckan då folk börjar prata om tur. Det blir tre matcher på kort tid, med förkylda spelare och ben som har slutat lyssna. Jag har aldrig trott på tur i december. Jag tror på det man bestämde i augusti, och det har fungerat för mig i hela mitt yrkesliv utan att jag har behövt ompröva det en enda gång.",
-   "Ta Hull. De tar emot Leeds med en ihopsnickrad trupp, akademispelare på bänken och, enligt vårt matchblad, två målvakter bland avbytarna. Andra ser en kris. Jag ser en klubb som vet att målvakten är det enda man inte kan improvisera fram en tisdagskväll i december, och som har ordnat det därefter.",
-   "Eller Brighton, som troligen vilar Kostoulas inför lördagen. Supportrarna är oense om huruvida Rutter duger. Själv är jag inte oense med någon. Jag vilade folk varje jul, spelarna klagade varje jul och de var friska i mars.",
-   "Min fru säger att jag planerar julen på samma sätt. Det stämmer. Klapparna köps i augusti, och ingen har någonsin fått fel storlek, eftersom jag inte köper kläder.",
-   "Den som tippar den här veckan gör klokt i att läsa truppnoteringarna före tabellen. Där står det mesta av det som avgjordes i somras."
-  ]
+   "Manchester Citys tränare Enzo Maresca funderar på att peta målvakten Gianluigi Donnarumma efter ännu ett misstag mot Newcastle. Hela England skäller på honom. Jag tänker försvara honom, för han är den ende i truppen som aldrig har lurat någon.",
+   "Det sägs att han gör samma misstag i City som han gjorde i Milan. Det är det finaste man kan säga om en anställd. Han har inte bytt stil, inte tappat bort sig och inte kommit med några nyheter. Försvararna vet exakt vilken sorts boll han kommer att missa, och då kan de springa dit i förväg.",
+   "Jag har själv fått sparken av styrelser som sa att de aldrig visste vad de skulle få av mig. Det kan ingen säga om Donnarumma. City vet precis vad de får, och de har fått det varje vecka.",
+   "Det finns dessutom de som är övertygade om att klubben tog honom gratis just för att han inte skulle bråka om speltiden. Sätter Maresca honom på bänken håller Donnarumma alltså fortfarande sin del av avtalet. Det är fan mer än jag kan säga om de flesta spelare jag har haft.",
+   "Att peta en man för ett misstag som han gör varenda gång, det köper jag aldrig. Sätt in reservmålvakten Gerónimo Rulli, så vet ingen någonting längre. På bänken har Donnarumma aldrig släppt in ett mål."
+  ],
+  "vinkel": "forsvarstal",
+  "version": "2026-12-29.1"
  },
  "sidan": [
   {
@@ -122,6 +124,56 @@
   {
    "av": "Inger Backlund",
    "om": "receptionist på tandvårdsklinik, Gävle"
+  }
+ ],
+ "kronikor": [
+  {
+   "rubrik": "Donnarumma är den pålitligaste spelaren i Manchester City",
+   "vinkel": "forsvarstal",
+   "forsta": "Manchester Citys tränare Enzo Maresca funderar på att peta målvakten Gianluigi Donnarumma efter ännu ett misstag mot Newcastle.",
+   "sista": "På bänken har Donnarumma aldrig släppt in ett mål."
+  },
+  {
+   "rubrik": "Spara alltid något till andra halvlek",
+   "vinkel": null,
+   "forsta": "Annandagen lämpar sig väl för studier av trötthet.",
+   "sista": "Det har jag ingen plan för, eftersom det aldrig har inträffat."
+  },
+  {
+   "rubrik": "Första insläppta målet ska man planera för",
+   "vinkel": null,
+   "forsta": "Jag har tränat lag i många år och planerat för det mesta.",
+   "sista": "Min fru kallar det envishet, men hon har aldrig haft något lag."
+  },
+  {
+   "rubrik": "Det som tränas på tisdag syns på lördag",
+   "vinkel": null,
+   "forsta": "Allt som händer en lördag har bestämts tidigare i veckan, på en träningsplan där det bara finns en tränare, tjugo spelare och en materialare som samlar ihop bollarna.",
+   "sista": "Där står det som hände i tisdags, och mer än så behöver ingen veta."
+  },
+  {
+   "rubrik": "Matchen avgörs i omklädningsrummet i paus",
+   "vinkel": null,
+   "forsta": "En fotbollsmatch består av två halvlekar och en paus.",
+   "sista": "Jag har förlorat en hel del matcher, men aldrig en halvtidsgenomgång."
+  },
+  {
+   "rubrik": "När klockan tickar ska tränaren ändra ingenting",
+   "vinkel": null,
+   "forsta": "Den här lördagen står flera tränare med en klocka som tickar.",
+   "sista": "Håll fast vid det på lördag, även om det regnar i Wrexham."
+  },
+  {
+   "rubrik": "Laget spelar alltid förra månadens träningar",
+   "vinkel": null,
+   "forsta": "Det som syns på planen en lördag tränades in flera veckor tidigare.",
+   "sista": "De ljuger mer sällan än tränarna, och det vet jag, för jag har skrivit båda."
+  },
+  {
+   "rubrik": "En final kräver en pokal",
+   "vinkel": null,
+   "forsta": "Den här veckan spelas det finaler överallt.",
+   "sista": "Det är så jag vill ha mina finaler."
   }
  ]
 }

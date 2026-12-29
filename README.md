@@ -3165,7 +3165,7 @@ under [Hasse Backe](#hasse-backe)), och tidningen bakom löpsedeln på sidan *S�
 
 **Helgarderats sista sida** (2026-11-11, användarens önskan: *"någon kort krönika av Hasse Backe och bara allmän
 intressant/alternativ spännande information som du finner inför omgången och som du inte har skrivit om i bladet …
-nåt kort kåseri av någon person"*): Hasse Backes krönika (150–220 ord), *Vid sidan av* (fem korta notiser om det udda
+nåt kort kåseri av någon person"*): Hasse Backes krönika (170–220 ord, se nedan), *Vid sidan av* (tre korta notiser om det udda
 med omgångens lag: historien, arenan, staden, supportrarna, aldrig form, skador eller tränarens ord) och ett kåseri av
 en påhittad person, en ny varje vecka (90–150 ord, användarens val samma kväll; Claude ser de tolv senaste kåsörerna i
 `kasorer` och får inte ta någon av dem). Kåseriet har också en ny form och röst varje vecka (2026-11-16: *"de är lite
@@ -3176,21 +3176,44 @@ omgångens id bland dem som inte har använts de tio senaste veckorna (`kaseriFo
 `kasorer`. En sida som skrevs för hand (`"hand": true`) skrivs inte om för en ny prompt. Ett anrop per omgång, när omgångens matchblad har
 kommit i `data/poddsidor.json`, så att Claude får matchbladens rubriker och sammanfattningar och inte upprepar dem
 ([src/analyser/sista-sidan.mjs](src/analyser/sista-sidan.mjs), prompten och gränserna i
-[config/sista-sidan.js](config/sista-sidan.js)); en ny `promptVersion` skriver om den. Claude får högst 8 sökningar och 4
+[config/sista-sidan.js](config/sista-sidan.js)); en ny `promptVersion` skriver om den, och krönikan har en egen (nedan). Claude får högst 8 sökningar och 4
 sidor. En notis följer bara med om dess källa kom upp i en sökning eller på en läst sida och varje tal i den står där;
-krönikan och kåseriet är fiktion, men årtal och resultat i dem kontrolleras på samma sätt, och ingen del får ha
+kåseriet är fiktion, men årtal och resultat i det kontrolleras på samma sätt, och ingen del får ha
 tipsspråk (spik, odds, favorit). Det som inte går igenom skrivs om en gång utan verktyg; utan krönikan, kåseriet och
-minst tre notiser blir det ingen sida, och tidningen slutar med matchbladen. Provet 2026-11-11 tog 108 sekunder, 6
+minst två notiser blir det ingen sida, och tidningen slutar med matchbladen. Provet 2026-11-11 tog 108 sekunder, 6
 sökningar och 4 sidor. `node scripts/analyser/skriv.mjs --sista-sidan --ut /tmp/prov` skriver den för omgången som
 pågår, oavsett tid. `data/sista-sidan.json`, som bygget kopierar till sajten:
 
 ```json
 { "omgang": "2026-11-14", "matcher": ["401880745"], "skriven": "…", "model": "…", "version": "…",
-  "kronika": { "av": "Hasse Backe", "rubrik": "…", "stycken": ["…"] },
+  "kronika": { "av": "Hasse Backe", "rubrik": "…", "stycken": ["…"], "vinkel": "rafst", "version": "…" },
   "sidan": [ { "lag": "Exeter City", "text": "…", "kalla": { "source": "…", "title": "…", "url": "…", "publishedAt": null } } ],
   "kaseri": { "av": "…", "om": "pensionerad lokförare, Hallsberg", "rubrik": "…", "stycken": ["…"], "form": "dagbok" },
-  "kasorer": [ { "av": "…", "om": "…", "form": "dagbok" } ] }
+  "kasorer": [ { "av": "…", "om": "…", "form": "dagbok" } ],
+  "kronikor": [ { "rubrik": "…", "vinkel": "rafst", "forsta": "…", "sista": "…" } ] }
 ```
+
+**Hasse Backes krönika** (2026-12-29, användarens önskemål: *"bättre, mer intressant och kanske vassare … Just nu är den
+ganska platt och ointressant. Tänk också på att skriva på hassebackemanér och på bra svenska"*). De elva första var samma
+text om och om igen: allt avgörs av planering, två matcher som bevis, en rad om hustrun och ett råd till den som tippar.
+Uppdraget bad om en tanke men inte om en åsikt, och Claude såg bara matchbladens rubriker och sammanfattningar, där det
+udda redan är bortsorterat. Nu har krönikan ett eget anrop ([src/analyser/kronika.mjs](src/analyser/kronika.mjs), uppdraget i
+[config/kronika.js](config/kronika.js)):
+
+- **En åsikt som någon kan bli sur på**, om en enda märklig sak i omgången, driven längre än läsaren väntar sig, med en
+  sista mening att läsa högt. Det som gjorde de gamla platta står uppräknat som förbjudet.
+- **Hela underlaget**: allt som sägs om lagen i matchbladen, citaten och notiserna i `data/tidning.json`.
+- **En ny vinkel varje vecka** (`vinklar`): räfsten, försvarstalet som gör saken värre, det öppna brevet, bruksanvisningen,
+  farsen, det orimliga förslaget, mötet han föreställer sig och prisutdelningen. Den väljs efter omgångens id bland dem som
+  inte har använts på fem veckor. Han får se de åtta senaste krönikorna (`kronikor`) och sina tre skrällar, så att han
+  inte upprepar sig.
+- **Kontrollen i koden**: längden, tipsspråk, och att tal, namn och längre citat står i underlaget. Han nämner aldrig källor,
+  supportrar eller poddare vid namn, och hittar inte på något bestämt ur den riktige Hasse Backes liv.
+- **En redaktör utan personan** läser varje version som klarar kontrollen (`granskning`): svenskan, syftningarna, fakta mot
+  underlaget, platta meningar och slutet. Hasse skriver om högst två gånger, och redaktören fäller aldrig en text.
+
+Krönikan har en egen `promptVersion`: ändras den skrivs bara krönikan om, inte *Vid sidan av* och kåseriet. `node
+scripts/analyser/skriv.mjs --kronika --ut /tmp/prov` skriver en ny till omgången som pågår. Det tar ungefär två minuter.
 
 **Veckans löpsedel** (2026-11-14, användarens önskemål: *"Kan du ha lite mer intressanta tidningsrubriker inför
 omgångarna - den där statistikinformationen nedanför är lite trist. Leta bland all information som inhämtas till
