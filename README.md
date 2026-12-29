@@ -6613,6 +6613,10 @@ tionde bild längre än 50 ms, två perioder i rad tas ett steg ner. I Chrome i 
 gängets bilder (se Väcks bara när det behövs nedan): färre än 80 % av takten, eller mer än
 var tionde bild längre än 50 ms (75 ms på steg 1).
 
+Från steg 1 läser gänget sitt ljus och sina skuggor ur en färdig bild i stället för att räkna om dem
+(`bild` i `KVAL`, se *Gängets ljus ur en färdig bild* nedan): det ser ut som på steg 0 på alla steg. Det som
+står om skuggorna, det enkla ljuset och bildpunkterna här under gäller numera bara sakerna på pulten.
+
 - **Steg 1:** gänget och sakerna på pulten ritas 20 gånger i sekunden i stället för 30, med
   tre fjärdedelar av bildpunkterna på ledden och skuggorna omräknade varannan bild (var tredje i telefonen) (`kval` i
   rum-3d.js och rum-saker.js). Gänget byggs av ungefär 310 000 trianglar i stället för
@@ -7315,6 +7319,48 @@ Användarens önskemål: "kan du göra så att den här sidan flyter bättre och
 Bilderna är lika (ingen bildpunkt skiljer mer än 12 av 255, utom enstaka snöflingor) i sol, regn, snö och på kvällen, och på steg 1.
 Provat och bortvalt: gatans småbilder ritade av processorn (mer arbete, inte mindre), sakerna glesare i mörkret och pyntet hämtat
 tidigare (ingen skillnad), och CSS-animeringarna pausade (ingen skillnad: gatan gör ändå 60 bilder i sekunden).
+
+### Gängets ljus ur en färdig bild (2026-12-29)
+
+Användarens önskemål: "Kan du förbättra grafiken på sidan matchfixarna och samtidigt göra så att det flyter bättre på sämre
+datorer och mobiler".
+
+Sju lampor, speglingarna av rummet, lacken och skuggkartan räknades om för varje bildpunkt i varje bild. Det var det svaga
+grafikkort inte hann med, och därför togs det bort på det lägsta steget: gänget blev mörkbrunt och platt just där. I telefonen
+var det dessutom suddigt, och på PowerVR (Pixel 10) fanns inga skuggor alls.
+
+- **Ljuset räknas ut en gång** ([public/rum-ljusbild.js](public/rum-ljusbild.js)). Lamporna sitter långt bort och kameran står i stort
+  sett stilla, och då beror ljuset på en yta bara på vad den är gjord av och åt vilket håll den lutar. För varje sorts yta (ett
+  sextiotal) ritas två små rutor med three.js egna material och rummets riktiga lampor: det som gångas med färgen, och blänket.
+  Gänget läser av dem med två uppslag per bildpunkt. Bilden ritas om när ljuset ändras (dygnet, neonen, från gatan), annars inte.
+  Tv:ns fladder har en egen bild som bara skruvas upp och ner; utan den ritades allt om i varje bildruta.
+- **Skuggorna räknas ut i stället för att ritas** (`lbSkugga`): huvudena och bålarna är ellipsoider och bordet en skiva, och varje hörn
+  frågar hur mycket av taklampan och av rummets ljus de skymmer. Under det som står på bordet och bänken ligger mjuka fläckar.
+  Ingen skuggkarta behövs, så skuggorna finns också på PowerVR.
+- **Alla delar i ett svep** (`samla`): gänget är ett par hundra delar, och varje del var ett eget ritanrop. Delar utan bild och
+  genomskinlighet ligger i en enda form, och var de står skrivs varje bild i en liten bild (`lbLage`). Delarna är kvar i figurerna, i ett
+  lager kameran inte ser, så rörelserna och klicken fungerar som förut. Byter en del form eller färg ritas den för sig igen.
+- **Skarpare.** En bildpunkt är mycket billigare nu, så i telefonen har gänget dubbelt så många som förut på steg 1 (`PRB` i rum-3d.js),
+  aldrig färre än `minst` i `KVAL`, och kanterna jämnas ut på fler skärmar (`kantutjamning(true)`). Inte på steg 3: där ritar ofta
+  processorn, och med dubbelt så många bildpunkter tog bilden 43 ms i stället för 23.
+- **Håret**, på alla steg: en ljus streckad linje gick från hjässan ner mot örat, där det kortklippta på sidorna slutade tvärt. Nu växer
+  det ut bakåt. Fårornas bild finns också i mindre storlekar, så att blänket inte hoppar mellan stråna när de är små.
+
+Steg 0 ritas som förut (utom håret). Gymmet lånar gängets duk men har eget ljus och berörs inte.
+
+Mätt i hela rummet, gammal och ny kod om vartannat, tiden tills en bild av gänget är klar: i telefonstorlek på Apple M5 7,2 → 4,6 ms på
+steg 1 och 6,2 → 3,4 på steg 2, med dubbelt så många bildpunkter. Koden tar hälften så lång tid (2,0 → 1,1 ms).
+Med mjukvarugrafik, som ett mycket svagt grafikkort, och lika många bildpunkter: 62 → 32 ms på steg 1. På steg 3, som förut varken hade
+speglingar eller skuggor, 18 → 23 ms, fortfarande väl inom takten (67 ms per bild). Ritanropen är 50 i stället för 227. Första besöket tar
+lika lång tid som förut tills ljuset tänds (1,92 mot 1,97 sekunder, som telefon med processorn två gånger långsammare, fem varv av varje). I Safaris motor drar
+grafikprocessen 20 MB mindre; sidans eget minne varierar mer än skillnaden. Inte provat på en riktig telefon.
+
+Jämfört i bild mot steg 0 och den gamla koden: dag, kväll och natt, sommar- och vinterkläder, radion i närbild, från gatan, gymmet,
+när rummet går ner ett steg medan det är igång, och i Safaris motor. Vem man pekar på är detsamma i 1 580 punkter.
+
+Fällor: en platta som ses från sidan (bordet) måste läsa blänket efter sin egen lutning, annars lägger sig neonen röd över den.
+Programmen som ritar ljusbilden måste förberedas med bilden som mål (`program`), annars byggs de en gång till i första bilden (0,7 s).
+Material med `flatShading` har ingen `vNormal` i three.js.
 
 ### In och ut ur tv:n (2026-11-15)
 

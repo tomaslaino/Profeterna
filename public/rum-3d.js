@@ -178,6 +178,7 @@ import { TECKEN, LOS, blanda, nasta as nastaTecken, KORS, KORS_MENY, korsChans, 
 import { uttryck, skaggUttryck, las as lasSvg, skriv as skrivSvg } from './rum-uttryck.js';
 import { DANSER, DANS_SLAG, DANS_IN, formen, dansLage, dansKropp, dansSjung, dansBlund, dansVarv, gung as dansGung, dansStil } from './rum-dans.js';
 import { vaxter } from './rum-vaxter.js';
+import { ljusbild } from './rum-ljusbild.js';
 
 const DEG = Math.PI / 180;
 const D = 1400;
@@ -453,8 +454,14 @@ export async function figurer(canvas, opt = {}) {
   // lika skarpt med färre bildpunkter)
   const PR = LATT ? (innerWidth < 600 && innerHeight > innerWidth ? 1.2 : 1.5) : Math.min(window.devicePixelRatio || 1, 2);
   // (bildpunkterna i steget rummet börjar på, KVAL i rum.js: kval byter dem sedan)
-  const prSteg = (pr = 1) => Math.max(0.75, Math.min(PR, PR * pr));
-  let prNu = prSteg(opt.pr);
+  // (med ljuset ur en färdig bild, bild, kostar en bildpunkt nästan inget: då är gänget skarpare i telefonen,
+  // mest där kanterna inte jämnas ut, och aldrig under minst bildpunkter per punkt. Inte på det lägsta steget,
+  // enkel: där ritar ofta processorn, och för den kostar varje bildpunkt)
+  const PRB = LATT ? (opt.kant === false ? 2 : 1.7) : PR;
+  const prSteg = ({ pr = 1, bild = false, enkel = false, minst = 0.75 }) => Math.max(minst, bild && !enkel ? PRB * pr : Math.min(PR, PR * pr));
+  let prNu = prSteg(opt);
+  // (hur stor del av bildpunkterna steget ger utan ljusbilden: gymmet, takt i verkstad)
+  let prDel = prSteg({ pr: opt.pr }) / PR;
   const r = new THREE.WebGLRenderer({ canvas: matt(canvas, W, H, prNu), alpha: true, antialias: opt.kant !== false });
   felkoll(r);
   r.setDrawingBufferSize(W, H, prNu);
@@ -464,8 +471,8 @@ export async function figurer(canvas, opt = {}) {
   r.shadowMap.enabled = !POWERVR && !opt.enkel;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
-  // (det enkla ljuset, enkeltLjus nedan, klarar sig utan miljön)
-  if (!opt.enkel) {
+  // (det enkla ljuset, enkeltLjus nedan, klarar sig utan miljön; ljusbilden, bildLjus, ritas med den)
+  if (!opt.enkel || opt.bild) {
     const pmrem = new THREE.PMREMGenerator(r);
     if (LATT) pmrem._setSize = (n) => THREE.PMREMGenerator.prototype._setSize.call(pmrem, Math.min(n, 128));
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -504,7 +511,7 @@ export async function figurer(canvas, opt = {}) {
   const KEY = 2.0;
   const key = new THREE.DirectionalLight('#ffdcb0', KEY);
   key.position.set(-150, 850, 420);
-  key.castShadow = true;
+  key.castShadow = !opt.bild;
   key.shadow.mapSize.set(SKUGGA, SKUGGA);
   key.shadow.radius = 6;
   key.shadow.bias = -0.0004;
@@ -543,7 +550,7 @@ export async function figurer(canvas, opt = {}) {
   catcher.rotation.x = -Math.PI / 2;
   catcher.position.set(-170, SILL, -24);
   catcher.receiveShadow = true;
-  catcher.visible = !POWERVR && !opt.enkel;
+  catcher.visible = !POWERVR && !opt.enkel && !opt.bild;
   root.add(catcher);
 
   const mat = (color, o = {}, sort) => {
@@ -981,7 +988,8 @@ export async function figurer(canvas, opt = {}) {
         const smooth = 1 - (h.slat || 0) * wf * S(t, 0.45, 0.95);
         const big = ridge(phase, 0.5); const fine = ridge(phase * (h.fine || 3) + 1.3, 0.9); const fw = h.fineW ?? 0.3;
         const rid = big * (1 - fw) + fine * fw;
-        const side = 1 - (h.sideCut || 0) * ws * (1 - Math.max(0, dy)) * (ca > -0.3);
+        // (det kortklippta på sidorna växer ut bakåt: slutade det tvärt syntes kanten som en ljus linje)
+        const side = 1 - (h.sideCut || 0) * ws * (1 - Math.max(0, dy)) * S(ca, -0.75, -0.05);
         let k = 1.012 + h.vol * fall * side * (0.55 + 0.45 * dy) + h.g * (rid - 0.5) * fall2 * fade * smooth;
         if (Q) { const dd = 1 - (dx * Q.x + dy * Q.y + dz * Q.z); k += h.quiff.h * Math.exp(-dd * dd / (h.quiff.w ** 2)) * fall; }
         const sq = cap ? 0.12 + 0.88 * S(th, (cap.f * wf + cap.s * ws + cap.b * wb) * DEG - 0.06, (cap.f * wf + cap.s * ws + cap.b * wb) * DEG + 0.05) : 1;
@@ -998,6 +1006,15 @@ export async function figurer(canvas, opt = {}) {
     g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     g.setIndex(idx);
     g.computeVertexNormals();
+    // varvet runt huvudet börjar och slutar i samma punkter, men var ände fick sin egen lutning: en fin
+    // skarv genom håret, från hjässan till luggen
+    const nn = g.attributes.normal;
+    for (let j = 0; j <= M; j++) {
+      const b = N * (M + 1) + j;
+      const v = new THREE.Vector3(nn.getX(j) + nn.getX(b), nn.getY(j) + nn.getY(b), nn.getZ(j) + nn.getZ(b)).normalize();
+      nn.setXYZ(j, v.x, v.y, v.z);
+      nn.setXYZ(b, v.x, v.y, v.z);
+    }
     return { g, col };
     };
     // den fina formen som bild: ytans riktning (i hårets egna axlar) i rött,
@@ -1016,7 +1033,11 @@ export async function figurer(canvas, opt = {}) {
     }
     fin.g.dispose();
     const bak = new THREE.DataTexture(data, bw, bh, THREE.RGBAFormat);
-    bak.minFilter = bak.magFilter = THREE.LinearFilter;
+    // (i mindre storlekar också: med få bildpunkter hoppade blänket mellan stråna och glittrade)
+    bak.magFilter = THREE.LinearFilter;
+    bak.minFilter = THREE.LinearMipmapLinearFilter;
+    bak.generateMipmaps = true;
+    bak.anisotropy = 4;
     bak.channel = 1;
     bak.needsUpdate = true;
     // det grova håret, med var varje hörn ligger i den bilden (uv1)
@@ -1996,10 +2017,11 @@ export async function figurer(canvas, opt = {}) {
       g.stroke();
     }
   });
+  const lamMat = mat('#ffffff', { map: lam, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.2 });
   const bord = new THREE.Group();
   bord.position.set(BORD.x, SILL + BORD.y, BORD.z);
   root.add(bord);
-  mesh(new THREE.CylinderGeometry(BORD.r, BORD.r, 3, 96), [krom, mat('#ffffff', { map: lam, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.2 }), krom], bord).position.y = -1.5;
+  mesh(new THREE.CylinderGeometry(BORD.r, BORD.r, 3, 96), [krom, lamMat, krom], bord).position.y = -1.5;
   mesh(new THREE.CylinderGeometry(BORD.r + 0.6, BORD.r + 0.6, 5, 96, 1, true), krom, bord).position.y = -2.2;
   ring([0, 0.1, 0], [0, 1, 0], BORD.r + 0.4, 0.9, krom, bord);
   mesh(new THREE.CylinderGeometry(15, 6, 6, 32), krom, bord).position.y = -8;
@@ -3134,22 +3156,131 @@ export async function figurer(canvas, opt = {}) {
     rot.traverse((x) => {
       const m = x.material;
       if (!m || Array.isArray(m) || !m.isMeshStandardMaterial) return;
+      // (med ljusbilden kostar lacken och sammeten ingenting: de är inritade i den)
+      if (LB || opt.bild) { if (!m.bumpMap) return; } else if (m.isMeshPhysicalMaterial) { m.clearcoat = 0; m.sheen = 0; }
       m.bumpMap = null;
-      if (m.isMeshPhysicalMaterial) { m.clearcoat = 0; m.sheen = 0; }
       m.needsUpdate = true;
     });
   }
   function enkeltLjus() {
     Q.enkel = true;
-    scene.environment = null;
     r.shadowMap.enabled = false;
+    if (LB) return enkelMaterial(scene);
+    scene.environment = null;
     catcher.visible = false;
     for (const l of FYLLER) l.visible = false;
     enkelMaterial(scene);
     hemi.intensity = hemiDag * HEMI_ENKEL;
   }
-  if (opt.enkel) for (const l of FYLLER) l.visible = false;
-  const klar = (o, alltid) => { slaIhop(utanSmaSkuggor(o), alltid); if (Q.enkel) enkelMaterial(o.fig); return o; };
+  if (opt.enkel && !opt.bild) for (const l of FYLLER) l.visible = false;
+  // ---------- ljuset ur en bild (rum-ljusbild.js) ----------
+  let LB = null;
+  let miljoBild = null;
+  let bildNy = false;
+  const BORDSYTA = new Set([lamMat]);
+  // Från steg 1 i KVAL i rum.js, från början eller när rummet går ner dit (kval). Lamporna i scenen är
+  // kvar: det är dem bilden ritas efter, och gänget läser av den. Skuggkartan behövs inte.
+  function bildLjus() {
+    miljoBild = scene.environment;
+    scene.environment = null;
+    key.castShadow = false;
+    catcher.visible = false;
+    LB = ljusbild(r, { lampor: [hemi, key, neon, tvLjus, term, fill, win], sol: key, tv: tvLjus, mitt: new THREE.Vector3(BORD.x, 0, BORD.z), stor: LATT ? 64 : 96 });
+    LB.bord.set(BORD.x, SILL + BORD.y, BORD.z, BORD.r);
+    bildMaterial(scene);
+  }
+  function bildMaterial(rot) {
+    rot.traverse((x) => {
+      if (!x.isMesh || !x.material) return;
+      for (const m of [x.material].flat()) LB.pa(m, BORDSYTA.has(m));
+    });
+    bildNy = !/[?&]rum-hel\b/.test(location.search);
+  }
+  const FV = new THREE.Vector3();
+  const STAR = [];
+  const synlig = (x) => { for (; x; x = x.parent) if (!x.visible) return false; return true; };
+  // Delarna i ett svep, och det som står på bordet och på fönsterbänken (STAR: vad, var dess botten är, hur
+  // brett det är och hur mörkt under). På bänken står allt still, så där är fläckarna en färdig bild.
+  function bildSamla() {
+    bildNy = false;
+    LB.samla(root);
+    STAR.length = 0;
+    const bank = [[LILJA.x, LILJA.z, 24, 0.5]];
+    root.traverse((x) => {
+      if (x.userData.bottom === undefined) return;
+      x.updateWorldMatrix(true, false);
+      FV.set(0, 0, 0).applyMatrix4(x.matrixWorld);
+      if (FV.z < 60) bank.push([FV.x, FV.z, 11, 0.5]); else STAR.push([x, x.userData.bottom, 11, 0.55]);
+    });
+    for (const o of figs) {
+      if (o.aska) STAR.push([o.aska, 0, 19, 0.55]);
+      for (const A of o.arms) for (const H of new Set([A.hand, A.wHand])) if (H) STAR.push([H, -4, 12, 0.35]);
+    }
+    for (const [p, rad] of [[KOPP, 13], [PILEA, 13]]) {
+      const x = new THREE.Object3D();
+      x.position.set(p.x, 0, p.z);
+      bord.add(x);
+      x.updateWorldMatrix(true, false);
+      STAR.push([x, 0, rad, 0.5]);
+    }
+    RADIO.k.updateWorldMatrix(true, false);
+    FV.set(0, 0, 0).applyMatrix4(RADIO.k.matrixWorld);
+    for (const d of [-16, 0, 16]) bank.push([FV.x + d, FV.z, 15, 0.45]);
+    bankFlackar(bank);
+  }
+  let bankM = null;
+  function bankFlackar(L) {
+    if (bankM) { bankM.removeFromParent(); bankM.material.map.dispose(); bankM.material.dispose(); bankM.geometry.dispose(); }
+    const [bw, bh] = [800, 130];
+    const [x0, z0] = [-620, -100];
+    const map = canvasTex(bw / 2, bh / 2, (g, w, h) => {
+      g.scale(w / bw, h / bh);
+      for (const [x, z, rad, hur] of L) {
+        const t = g.createRadialGradient(x - x0, z - z0, 0, x - x0, z - z0, rad * 1.7);
+        for (const u of [0, 0.25, 0.5, 0.75, 1]) t.addColorStop(u, `rgba(0,0,0,${(hur * Math.exp(-((u * 1.9) ** 2)) * (1 - u ** 4)).toFixed(3)})`);
+        g.fillStyle = t;
+        g.fillRect(0, 0, bw, bh);
+      }
+    });
+    bankM = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false }));
+    bankM.rotation.x = -Math.PI / 2;
+    bankM.position.set(x0 + bw / 2, SILL + 0.2, z0 + bh / 2);
+    root.add(bankM);
+  }
+  function rendera(k) {
+    if (!LB) return r.render(scene, k);
+    bildFore(k);
+    scene.matrixWorldAutoUpdate = false;
+    r.render(scene, k);
+    scene.matrixWorldAutoUpdate = true;
+  }
+  function bildFore(k) {
+    scene.updateMatrixWorld();
+    k.updateMatrixWorld();
+    LB.skymmer(figs.flatMap((o) => {
+      const F = o.F;
+      const P = F.head;
+      return [
+        [o.hc.matrixWorld, new THREE.Vector3(0, P.ry * 0.04, -P.rz * 0.06), new THREE.Vector3(P.rx * 1.04, P.ry * 1.05, P.rz * 1.1)],
+        [o.torso.matrixWorld, new THREE.Vector3(0, F.torso * 0.46, 0), new THREE.Vector3(F.w * 1.02, F.torso * 0.6, F.depth * 1.02)],
+      ];
+    }));
+    LB.uppdatera(k, miljoBild);
+    if (bildNy) bildSamla();
+    LB.flytta();
+    // det som står på bordet mörkar under sig, mindre ju högre det lyfts
+    let i = 0;
+    const flack = (m, y, rad, hur) => {
+      if (i >= LB.prickar.length) return;
+      FV.set(0, y, 0).applyMatrix4(m);
+      const w = hur * (1 - sm(0, rad * 1.1, FV.y - SILL - BORD.y));
+      if (w > 0.01) LB.prickar[i++].set(FV.x, FV.z, rad, w);
+    };
+    for (const [x, y, rad, hur] of STAR) if (synlig(x)) flack(x.matrixWorld, y, rad, hur);
+    while (i < LB.prickar.length) LB.prickar[i++].set(1e5, 0, 1, 0);
+  }
+  // (alltid: figurerna i gymmet, som har sitt eget ljus)
+  const klar = (o, alltid) => { slaIhop(utanSmaSkuggor(o), alltid); if (Q.enkel) enkelMaterial(o.fig); if (LB && !alltid) bildMaterial(o.fig); return o; };
   // En i taget, och i telefonen får det som väntar på huvudtråden gå före mellan dem (ljuset som
   // tänds, ett tryck, en bildruta): alla tre i ett svep var det längsta stoppet medan rummet
   // laddades, en halv sekund i en långsam telefon. (En kanal i stället för en timer: den väntar
@@ -9467,18 +9598,18 @@ export async function figurer(canvas, opt = {}) {
     const natt = nattW(t);
     key.intensity = KEY * (1 - 0.86 * natt);
     fill.intensity = FILL * (1 - 0.6 * natt);
-    hemi.intensity = hemiDag * (Q.enkel ? HEMI_ENKEL : 1) * (1 - 0.55 * natt);
+    hemi.intensity = hemiDag * (Q.enkel && !LB ? HEMI_ENKEL : 1) * (1 - 0.55 * natt);
     const tv = S.borta ? 0 : Math.max(tvW(t), 0.55 * natt);
     tvLjus.intensity = tv > 0 ? TVLJUS * tv * (0.86 + 0.08 * Math.sin(t * 2.3) + 0.06 * Math.sin(t * 13.1 + Math.sin(t * 3.7))) : 0;
     // (nya grafikprogram byggs, kval: den förra bilden står kvar)
     if (BYTER) return;
-    if (UTE.kam) r.render(scene, UTE.kam);
+    if (UTE.kam) rendera(UTE.kam);
     else {
       inneStorlek();
       sikta();
-      r.render(scene, cam);
+      rendera(cam);
     }
-    if (!UTE.kam && Q.skugga > 1 && Q.n++ % Q.skugga === 0) skuggaSen();
+    if (!UTE.kam && !LB && Q.skugga > 1 && Q.n++ % Q.skugga === 0) skuggaSen();
     if (ombyggda.length) slappOmbyggda();
   }
 
@@ -9527,6 +9658,7 @@ export async function figurer(canvas, opt = {}) {
     r.setViewport(0, 0, vw, vh);
     const fang = catcher.visible;
     catcher.visible = false;
+    if (bankM) bankM.visible = false;
     UTE.kam = K;
     UTE.neon = 0.3;
     // (skuggorna räknas om var fjärde gång, i samma bild: härifrån syns de knappt, och på steg 0 var
@@ -9540,6 +9672,7 @@ export async function figurer(canvas, opt = {}) {
       UTE.kam = null;
       UTE.neon = 1;
       catcher.visible = fang;
+      if (bankM) bankM.visible = true;
       r.shadowMap.autoUpdate = au;
     }
     return true;
@@ -9614,7 +9747,7 @@ export async function figurer(canvas, opt = {}) {
       r.setSize(W, H, false);
       for (const k of ['left', 'top', 'width', 'height']) canvas.style.removeProperty(k);
     }
-    r.render(scene, cam);
+    rendera(cam);
     if (opt.rita) opt.rita();
   }
   // Radions delar sedda ur kameran (med ögat i vila): radioRuta i dukens punkter (det kameran siktar
@@ -9705,18 +9838,21 @@ export async function figurer(canvas, opt = {}) {
 
   // Grafikprogrammen för scenen som den är nu, byggda i bakgrunden (går det inte byggs de när gänget ritas).
   async function program() {
-    try { await r.compileAsync(scene, cam); } catch (err) { /* när gänget ritas */ }
+    if (LB && bildNy) bildSamla();
+    try { await Promise.all([r.compileAsync(scene, cam), LB && LB.program(miljoBild)]); } catch (err) { /* när gänget ritas */ }
     fraga(r);
   }
-  // Det enkla ljuset kräver nya grafikprogram till alla material. De byggdes när nästa bild ritades, och
+  // Ljusbilden och det enkla ljuset kräver nya grafikprogram till alla material. De byggdes när nästa bild ritades, och
   // sidan stod stilla så länge – fem sekunder på en dator som redan hade för mycket att göra, och det är
   // just då rummet går ner till det enkla ljuset. Nu står den senaste bilden av gänget kvar medan de
   // byggs (BYTER), högst tio sekunder.
   let BYTER = null;
   function kval(K = {}) {
-    const { detalj = 1, enkel = false } = K;
-    const byt = enkel && !Q.enkel;
-    if (byt) enkeltLjus();
+    const { detalj = 1, enkel = false, bild = false } = K;
+    const nyBild = bild && !LB;
+    if (nyBild) bildLjus();
+    const byt = nyBild || (enkel && !Q.enkel);
+    if (enkel && !Q.enkel) enkeltLjus();
     if (detalj !== DET) {
       DET = detalj;
       for (const o of figs) o.key = null;
@@ -9730,8 +9866,10 @@ export async function figurer(canvas, opt = {}) {
       kvalDuk(K);
     });
   }
-  function kvalDuk({ pr = 1, skugga = 1 } = {}) {
-    const p = prSteg(pr);
+  function kvalDuk(K = {}) {
+    const { pr = 1, skugga = 1 } = K;
+    const p = prSteg(K);
+    prDel = prSteg({ pr }) / PR;
     if (p !== prNu) {
       prNu = p;
       // (krympt till glaset eller utlånad, utifran: storleken inne kommer med inneStorlek)
@@ -9739,7 +9877,7 @@ export async function figurer(canvas, opt = {}) {
         r.setPixelRatio(p);
         r.setSize(W, H, false);
         // (en duk som får ny storlek är tom: annars blinkar gänget bort till nästa bild)
-        r.render(scene, cam);
+        rendera(cam);
       }
     }
     Q.skugga = skugga;
@@ -10344,6 +10482,7 @@ export async function figurer(canvas, opt = {}) {
   }
 
   if (opt.enkel) enkelMaterial(scene);
+  if (opt.bild) bildLjus();
   // Grafikprogrammen byggs i bakgrunden innan gänget ritas första gången: annars
   // står huvudtråden still medan grafikdrivern arbetar, och rummet svarar inte på
   // fingret så länge. Under tiden hämtas ansiktena efter känslan när gänget syns första gången
@@ -10362,9 +10501,9 @@ export async function figurer(canvas, opt = {}) {
     return {
       THREE, RoundedBoxGeometry, mergeGeometries, r, canvas, LATT, PR, FIGS, PLATSER, CHARS, OVERALLER, tex, knit, denim,
       mat, rod, place, hand, fingerHand, fingrar, ik, canvasTex, sitt, klar,
-      miljo: () => scene.environment,
+      miljo: () => (Q.enkel ? null : miljoBild || scene.environment),
       enkel: () => Q.enkel,
-      takt: () => prNu / PR,
+      takt: () => prDel,
       // (figurer som syns mindre än vid disken klarar sig med ett grövre nät: x är hur stor del av detaljerna)
       grovt(x, f) { const d = DET; DET = d * x; try { return f(); } finally { DET = d; } },
       bygg(F, D) {

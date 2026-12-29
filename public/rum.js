@@ -3727,12 +3727,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // detalj: gänget byggs av så många trianglar (gånger de vanliga), vrid:
   // kameran vrids efter musen i varje bildruta (annars i takten – Chrome
   // räknar om alla rummets lager varje gång världen vrids), enkel: gänget och
-  // sakerna utan skuggkarta, miljö och de svaga lamporna (enkeltLjus i rum-3d.js)
+  // sakerna utan skuggkarta, miljö och de svaga lamporna (enkeltLjus i rum-3d.js), bild: gängets ljus och
+  // skuggor läses ur en färdig bild i stället för att räknas om (rum-ljusbild.js), och gänget är då aldrig
+  // glesare än minst bildpunkter per punkt
   const KVAL = [
     { takt: 30, pr: 1, skugga: 1, detalj: 1, damm: true, vrid: true },
-    { takt: 20, pr: 0.75, skugga: 2, detalj: 0.6, damm: true, vrid: false },
-    { takt: 15, pr: 0.55, skugga: 4, detalj: 0.45, damm: false, vrid: false },
-    { takt: 15, pr: 0.5, skugga: 0, detalj: 0.35, damm: false, vrid: false, enkel: true },
+    { takt: 20, pr: 0.75, skugga: 2, detalj: 0.6, damm: true, vrid: false, bild: true, minst: 1 },
+    { takt: 15, pr: 0.55, skugga: 4, detalj: 0.45, damm: false, vrid: false, bild: true, minst: 0.9 },
+    { takt: 15, pr: 0.5, skugga: 0, detalj: 0.35, damm: false, vrid: false, enkel: true, bild: true, minst: 0.8 },
   ];
   // (i telefonen räknas skuggorna om var tredje bild, och dammet, en stor duk
   // som ritas om, får vara: det syns knappt så litet)
@@ -3801,12 +3803,16 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // alla steg i telefonen, alla steg på en skärm med täthet 1, och från steg 2 med täthet 2. Inte med
   // mjukvarugrafik, där processorn räknar varje prov, och inte på PowerVR, vars drivrutin redan
   // kraschar av skuggkartan (rum-gpu.js). Mätt: se README, Jämnare kanter och jämnare takt.
-  const kantutjamning = () => {
+  // (gang: gänget. Med ljuset ur en färdig bild räknas var bildpunkt på ett ögonblick, och då får kanterna
+  // plats också på en skärm med täthet 2: högst 1,5 bildpunkter per punkt)
+  const kantutjamning = (gang) => {
     if (R.kval === 0) return true;
     if (/SwiftShader|llvmpipe|softpipe|Software|Basic Render|PowerVR/i.test(gpuNamn())) return false;
     // (dukens täthet som i figurer i rum-3d.js)
-    const tathet = LATT ? 1.5 : Math.min(window.devicePixelRatio || 1, 2);
-    return Math.max(0.75, tathet * KVAL[R.kval].pr) <= 1.15;
+    const K = KVAL[R.kval];
+    const bild = gang && K.bild;
+    const tathet = LATT ? (bild ? 1.7 : 1.5) : Math.min(window.devicePixelRatio || 1, 2);
+    return Math.max(0.75, tathet * K.pr) <= (bild ? 1.5 : 1.15);
   };
   R.kval = 0;
   if (R.q.has('rum-kval')) {
@@ -4108,7 +4114,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         const mod = await import('./rum-3d.js');
         // (ansiktena efter hur det går och gick för kupongen redan från början: spel, senast)
         const vader = R.vader;
-        R.fig = await mod.figurer(document.getElementById('rum-3d'), { calm: calm(), vader, detalj: KVAL[R.kval].detalj, pr: KVAL[R.kval].pr, kant: kantutjamning(), enkel: Boolean(KVAL[R.kval].enkel), spel: R.spel, senast: window.RumFolk ? RumFolk.senast() : null, rita: () => frame(), nu: now });
+        R.fig = await mod.figurer(document.getElementById('rum-3d'), { calm: calm(), vader, detalj: KVAL[R.kval].detalj, pr: KVAL[R.kval].pr, minst: KVAL[R.kval].minst, kant: kantutjamning(true), enkel: Boolean(KVAL[R.kval].enkel), bild: Boolean(KVAL[R.kval].bild), spel: R.spel, senast: window.RumFolk ? RumFolk.senast() : null, rita: () => frame(), nu: now });
         // (kom det nya vädret medan gänget byggdes: paintUte såg inget gäng att klä om)
         if (R.vader !== vader && R.fig.ute) R.fig.ute(R.vader);
         lappa();
