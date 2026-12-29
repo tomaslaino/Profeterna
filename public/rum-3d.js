@@ -10361,7 +10361,7 @@ export async function figurer(canvas, opt = {}) {
   function verkstad() {
     return {
       THREE, RoundedBoxGeometry, mergeGeometries, r, canvas, LATT, PR, FIGS, PLATSER, CHARS, OVERALLER, tex, knit, denim,
-      mat, rod, place, hand, ik, canvasTex, sitt, klar,
+      mat, rod, place, hand, fingerHand, fingrar, ik, canvasTex, sitt, klar,
       miljo: () => scene.environment,
       enkel: () => Q.enkel,
       takt: () => prNu / PR,
