@@ -39,7 +39,6 @@
   --glass: none;
   --eyebrow: var(--pp-print);
   position: absolute;
-  z-index: 4;
   left: 0;
   top: 0;
   width: 100%;
@@ -58,6 +57,12 @@
   text-shadow: none;
   line-height: normal;
 }
+/* Bladets plats i remsan av matcher (svepet i rum-matchblad.js). Platsen är ett eget lager på grafikkortet och flyttas,
+   medan bladet ligger snett och stilla i den: då ritas inget om när man sveper. */
+.rb-plats { position: absolute; z-index: 4; inset: 0; contain: size layout style; will-change: translate, opacity; pointer-events: none; }
+.rb-plats > .rum-blad { pointer-events: auto; }
+.rum-handen.undan .rb-plats > .rum-blad { pointer-events: none; }
+.rb-ny > .rb-plats { will-change: auto; }
 /* bandet som på kupongen (rum.css), också när bladet inte ligger på en kupong */
 .rum-blad .band { flex: none; display: flex; justify-content: space-between; align-items: center; height: 46px; margin: 0 -22px 0 -46px; padding: 0 22px 0 46px; background: var(--pp-grain), #c8643a; color: #f6ecd9; box-shadow: 0 2px 0 #f1e8d5, 0 3.5px 0 #c8643a; }
 .rum-blad .band small { font-family: var(--tryck); font-size: 11px; letter-spacing: 0.3em; font-weight: 700; }
@@ -486,10 +491,10 @@ button.rl-m:focus-visible { outline: 2px solid #2146a6; outline-offset: 1px; bor
 .rum-bladdimma { position: absolute; inset: 0; background: rgba(10, 6, 3, 0.66); }
 .rum-bladhand { position: absolute; left: 50%; top: 50%; }
 /* kupongen under bladen medan man sveper mellan dem: lika mörk som resten av rummet */
-.rb-sloja { position: absolute; z-index: 3; inset: 0; background: rgba(10, 6, 3, 0.8); opacity: 0; pointer-events: none; }
+.rb-sloja { position: absolute; z-index: 3; inset: 0; background: rgba(10, 6, 3, 0.92); opacity: 0; will-change: opacity; pointer-events: none; }
 /* (orden under kupongen har en egen animering på hela raden, och därför tonas delarna) */
 .rum-hand > *, .rum-hdr > * { transition: opacity 0.18s; }
-.rum.blad-svep :is(.rum-hand, .rum-hdr) > * { opacity: 0; transition-duration: 0.09s; }
+:is(.rum-hand, .rum-hdr).svep > * { opacity: 0; transition-duration: 0.09s; }
 /* efter matchen ligger bladet över protokollet (protMatch i rum.js) */
 .rum-protokoll ~ .rum-bladlager { z-index: 62; }
 

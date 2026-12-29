@@ -6671,13 +6671,41 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (k.lapp) return;
     k.lapp = RumMatchblad.oppna({ host: k.el, matcher: k.matcher, id, kupong: k.kupong, tillbaka: 'kupongen', ut: (nu) => lagenUt(nu), calm, tips: bladTips(k),
       // (tidningen och datorn slår upp matchen man har svept till)
-      bytt: (ny) => { if (R.kup === k && !k.closing) sidBlad(k, ny); } });
+      bytt: (ny) => { if (R.kup === k && !k.closing) sidSnart(k, ny); } });
     sidBlad(k, id);
   }
+  // Efter ett svep till en annan match får tidningen och datorn vänta tills inget annat händer, så att nästa svep
+  // inte fastnar i dem. Drar man fram dem dessförinnan slår de upp den på en gång (sidNu).
+  function sidSnart(k, id) {
+    if (k.snart) k.snart.av();
+    const s = k.snart = { id, tid: false, av: () => {} };
+    // (en sak i taget: texten skrivs, tidningen byts och datorn slår upp)
+    const steg = [
+      () => { if (hgNumret && window.RumTidning && RumTidning.uppslag) RumTidning.uppslag(hgNumret, id); },
+      () => { s.tid = true; sidBlad(k, id, true); },
+      () => sidNu(k),
+    ];
+    const nasta = () => {
+      if (k.snart !== s) return;
+      steg.shift()();
+      if (k.snart === s && steg.length) s.av = RumSvep.ledig(nasta);
+    };
+    const t = setTimeout(() => { s.av = RumSvep.ledig(nasta); }, 60);
+    s.av = () => clearTimeout(t);
+  }
+  function sidNu(k) {
+    const s = k && k.snart;
+    if (!s) return;
+    s.av();
+    k.snart = null;
+    if (R.kup !== k || k.closing) return;
+    if (s.tid) sidDator(k, s.id);
+    else sidBlad(k, s.id);
+  }
   // Tidningen och datorn bredvid matchbladet visar bladets match (sidorna, längre ner).
-  function sidBlad(k, id) {
-    if (k.tippa) sidVald(k, id);
-    else if (k.en) sidMatch(k, id);
+  function sidBlad(k, id, delat = false) {
+    if (k.tippa) sidVald(k, id, delat);
+    else if (k.en) sidMatch(k, id, delat);
   }
   // Tecknen i matchbladet (tips i RumMatchblad.oppna): rutorna 1, X och 2 under flikarna är kupongens egna.
   // k: kupongen i handen, och då läses och kryssas rutorna i matchens rad, så att allt som följer med ett kryss
@@ -6745,6 +6773,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (!b) return;
     // en tidigare match ovanpå bladet läggs bort först
     if (!now && b.bak && b.bak()) return;
+    sidNu(k);
     k.lapp = null;
     const id = b.id;
     b.ut(now);
@@ -7491,7 +7520,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   //
   // Med matchbladet ovanpå kupongen (k.lapp, 2026-12-29: "går att swipea åt sidorna här också") är det likadant: svepet
   // i sidled drar fram tidningen och datorn om bladets match, och bladet ligger kvar på kupongen så att man kommer
-  // tillbaka till det. Svepet upp och ner är bladets eget (rum-matchblad.js), och bara ett av dem gäller åt gången (fri).
+  // tillbaka till det. Svepet upp och ner är bladets eget (rum-matchblad.js), och fingret håller bara i ett av dem (fri).
   //   kant: så mycket som syns av dem längst ut, luft: mellan dem och kupongen, vid: -1 tidningen, 0 kupongen, 1 datorn
   const SIDA = { bred: { kant: 56, luft: 14 }, smal: { kant: 20, luft: 10 }, hel: { kant: 14, luft: 6 } };
   // (alla rader i telefonen: kanterna är smalare, så att kupongen blir så bred som möjligt)
@@ -7554,7 +7583,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   const sidRad = (k) => k.sidor && k.sidor.id && k.el.querySelector(`.row[data-id="${CSS.escape(k.sidor.id)}"]`);
   // Matchen tidningen och datorn visar. En match som har startat går inte att tippa och tas inte fram, utom när
   // matchbladet visar den: då är rutorna borta.
-  function sidVald(k, id) {
+  function sidVald(k, id, delat = false) {
     const rad = k.sidor && k.el.querySelector(`.row[data-id="${CSS.escape(String(id))}"]`);
     const kan = Boolean(rad && rad.querySelector('button.box'));
     if (!rad || !(kan || k.lapp)) return;
@@ -7562,7 +7591,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     k.sidor.tid.classList.toggle('tippar', kan);
     k.sidor.dat.querySelector('.rum-regn').classList.toggle('tippar', kan);
     for (const r of k.el.querySelectorAll('.row')) r.classList.toggle('nu', r === rad);
-    sidMatch(k, rad.dataset.id);
+    sidMatch(k, rad.dataset.id, delat);
     const m = k.matcher.find((x) => String(x.id) === rad.dataset.id);
     // (i datorn tavlans korta namn, som i raderna ovanför)
     [short, (n) => BOARD[n] || short(n)].forEach((kort, i) => {
@@ -7622,8 +7651,15 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     lagenUt(true);
     lasa(k, 0);
   }
-  // Matchen byts: tidningen och datorn slår upp den. Den man läser tonar över.
-  function sidMatch(k, id) {
+  // Matchen byts: tidningen och datorn slår upp den. Den man läser tonar över. (delat: datorn slår upp den för sig, sidSnart)
+  function sidDator(k, id) {
+    const s = k.sidor;
+    if (!s || s.dat.hidden || s.id !== id) return;
+    R.reg.lana(s.dat.querySelector('.rum-regn'), id);
+    const term = s.tips && s.dat.querySelector('.reg-term');
+    if (term && !term.contains(s.tips[1])) term.append(s.tips[1]);
+  }
+  function sidMatch(k, id, delat = false) {
     const s = k.sidor;
     if (!s || !id || s.id === id) return;
     s.id = id;
@@ -7633,11 +7669,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     s.tid.hidden = !html;
     s.tid.firstElementChild.scrollTop = 0;
     s.dat.hidden = !(R.reg && R.reg.lana);
-    if (!s.dat.hidden) {
-      R.reg.lana(s.dat.querySelector('.rum-regn'), id);
-      const term = s.tips && s.dat.querySelector('.reg-term');
-      if (term && !term.contains(s.tips[1])) term.append(s.tips[1]);
-    }
+    if (!delat) sidDator(k, id);
     if (s.vid < 0 && !html) lasa(k, 0);
     stallSidor(k);
     const framme = s.vid < 0 ? s.tid : s.vid > 0 ? s.dat : null;
@@ -7686,28 +7718,32 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       R.el.classList.remove('sid-drag');
       s.inne = inne;
     }
-    sidLage(k);
+    // (medan de sveps ställer svepet dem)
+    if (!s.ror && !s.drar) sidLage(k);
   }
-  // Var de tre står: den som är framme (vid) i mitten och grannen i kanten. drag: fingrets väg i ett svep.
-  function sidLage(k, drag = 0) {
+  // Var de tre står: den som är framme (vid) i mitten och grannen i kanten.
+  function sidLage(k) {
     const s = k.sidor;
     if (!s.steg) return;
+    s.u = s.vid;
     const [v, hg] = s.steg;
     const inne = s.inne && sidPa(k) && !k.closing;
     const x = (p) => ({ '-2': -v - hg, '-1': -v, 0: 0, 1: hg, 2: v + hg })[p];
     R.el.classList.toggle('sid-still', calm());
     const ut = sidMatt().kant + 30;
     const satt = (el, p, px) => {
-      el.style.translate = `${r1(px + drag)}px 0px`;
+      el.style.translate = `${r1(px)}px 0px`;
       el.classList.toggle('framme', inne && p === 0);
-      el.classList.toggle('utom', !inne || Math.abs(p) > 1);
+      // (den som är två steg bort ligger färdig utanför fönstret, så att den inte behöver ritas när man sveper tillbaka)
+      el.classList.toggle('utom', !inne);
+      el.lastElementChild.tabIndex = Math.abs(p) > 1 ? -1 : 0;
       el.firstElementChild.inert = !(inne && p === 0);
       if (s.tips && el === s.tid) s.tips[0].inert = el.firstElementChild.inert;
     };
     satt(s.tid, -1 - s.vid, inne ? x(-1 - s.vid) : -v - ut);
     satt(s.dat, 1 - s.vid, inne ? x(1 - s.vid) : hg + ut);
     // (kupongen ligger i scenens mått)
-    const kx = inne ? (s.vid > 0 ? -s.kup[0] : s.vid < 0 ? s.kup[1] : 0) + drag : 0;
+    const kx = inne ? (s.vid > 0 ? -s.kup[0] : s.vid < 0 ? s.kup[1] : 0) : 0;
     k.el.style.translate = kx ? `${r1(kx / (R.k || 1))}px 0px` : '0px 0px';
     k.el.classList.toggle('undan', inne && s.vid !== 0);
   }
@@ -7718,25 +7754,124 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     k.sidor.inne = true;
     sidLage(k);
   }
-  // Tidningen (-1), kupongen (0) eller datorn (1) tas fram. → om något hände.
-  function lasa(k, vid) {
+  // ---- svepet: de tre följer fingret, eller två fingrar på styrplattan, och glider fram med farten det hade ----
+  //
+  // u är var man är: -1 tidningen, 0 kupongen, 1 datorn och däremellan på väg. Allt som syns på vägen följer av u
+  // (sidPlats), så att mörkret över den man är på väg till lättar i takt med svepet. Fingret ställer dem direkt, och
+  // när man släpper glider de med fjädern i rum-svep.js, på grafikkortet. Ett nytt svep tar vid där de är.
+  const sidUndan = () => (R.smal ? 0.68 : 0.42); // (som .rum-handen.undan i rum.css)
+  function sidPlats(k, u) {
+    const s = k.sidor;
+    const [v, hg] = s.steg;
+    const a = Math.min(1, Math.abs(u));
+    const vag = (x0, x1) => x0 + (x1 - x0) * Math.abs(u);
+    return u < 0
+      ? { tid: vag(-v, 0), dat: vag(hg, v + hg), kup: s.kup[1] * -u, tm: 1 - a, dm: 1, ko: 1 - (1 - sidUndan()) * a }
+      : { tid: vag(-v, -v - hg), dat: vag(hg, 0), kup: -s.kup[0] * u, tm: 1, dm: 1 - a, ko: 1 - (1 - sidUndan()) * a };
+  }
+  const sidLangd = (k, u, hall) => k.sidor.steg[u < 0 || (u === 0 && hall < 0) ? 0 : 1];
+  const sidDelar = (k) => [k.sidor.tid, k.sidor.dat, k.el, k.sidor.tid.lastElementChild, k.sidor.dat.lastElementChild];
+  const sidBild = (k, p) => [{ translate: `${r1(p.tid)}px 0px` }, { translate: `${r1(p.dat)}px 0px` }, { translate: `${r1(p.kup / (R.k || 1))}px 0px`, opacity: p.ko.toFixed(3) },
+    { opacity: p.tm.toFixed(3) }, { opacity: p.dm.toFixed(3) }];
+  function sidStall(k, u) {
+    k.sidor.u = u;
+    const bild = sidBild(k, sidPlats(k, u));
+    sidDelar(k).forEach((el, i) => { Object.assign(el.style, bild[i], { transition: 'none' }); });
+  }
+  // Glidningen stannar där den är.
+  function sidFanga(k) {
+    const s = k.sidor;
+    const r = s.ror;
+    if (!r) return;
+    s.ror = null;
+    sidStall(k, r.vid + r.f.at(Number(r.ror[0].currentTime) || 0) / r.l);
+    for (const a of r.ror) a.cancel();
+  }
+  // Svepet är klart: klasserna i rum.css tar över.
+  function sidLugn(k) {
+    const s = k.sidor;
+    if (!s) return;
+    if (s.ror) for (const a of s.ror.ror) a.cancel();
+    s.ror = null;
+    s.drar = false;
+    sidLage(k);
+    const delar = sidDelar(k);
+    for (const el of delar) Object.assign(el.style, { opacity: '', transition: 'none' });
+    requestAnimationFrame(() => { if (!s.ror && !s.drar) for (const el of delar) el.style.transition = ''; });
+  }
+  // De glider till vid. fart: fingrets i sidled, i bildpunkter per millisekund.
+  function sidGlid(k, fart = 0) {
+    const s = k.sidor;
+    const { vid } = s;
+    s.drar = false;
+    if (s.ror) sidFanga(k);
+    const u = s.u;
+    if (calm() || Math.abs(u - vid) < 0.002) {
+      sidLugn(k);
+      return;
+    }
+    const l = sidLangd(k, Math.abs(u) > Math.abs(vid) ? u : vid, 0);
+    const f = RumSvep.fjader((u - vid) * l, -fart);
+    const bilder = f.prov.map((x) => sidBild(k, sidPlats(k, vid + x / l)));
+    const o = { duration: f.ms, easing: 'linear', fill: 'both' };
+    const r = { f, l, vid, ror: sidDelar(k).map((el, i) => el.animate(bilder.map((b) => b[i]), o)) };
+    // (det animeringarna slutar i står under dem)
+    sidStall(k, vid);
+    s.ror = r;
+    r.ror[0].finished.then(() => { if (s.ror === r && k.sidor === s) sidLugn(k); }, () => {});
+    // (det som kommer fram går att röra vid så snart rörelsen är i gång)
+    RumSvep.efter(() => {
+      if (s.ror !== r || k.sidor !== s) return;
+      const framme = vid < 0 ? s.tid : vid > 0 ? s.dat : null;
+      if (!framme) return;
+      framme.classList.add('framme');
+      framme.firstElementChild.inert = false;
+      if (s.tips && framme === s.tid) s.tips[0].inert = false;
+    });
+  }
+  const sidFinns = (k, vid) => Math.abs(vid) <= 1 && !(vid < 0 && k.sidor.tid.hidden) && !(vid > 0 && k.sidor.dat.hidden);
+  // Ett svep börjar, från där de är. → u
+  function sidBorja(k) {
+    sidNu(k);
+    sidFanga(k);
+    k.sidor.drar = true;
+    return k.sidor.u;
+  }
+  // px: fingrets väg i sidled sedan u0. Finns inget mer åt det hållet följer de med bara lite.
+  function sidDra(k, u0, px) {
+    const s = k.sidor;
+    let u = u0 - px / sidLangd(k, u0, -px);
+    const kant = [s.vid - 1, s.vid + 1].map((v) => (sidFinns(k, v) ? v : s.vid));
+    if (u < kant[0]) u = kant[0] - (kant[0] === s.vid ? Math.min(0.12, (kant[0] - u) * 0.2) : 0);
+    else if (u > kant[1]) u = kant[1] + (kant[1] === s.vid ? Math.min(0.12, (u - kant[1]) * 0.2) : 0);
+    sidStall(k, u);
+  }
+  // Tidningen (-1), kupongen (0) eller datorn (1) tas fram. fart: med ett svep, i den farten. → om något hände.
+  function lasa(k, vid, fart = null) {
     const s = k && k.sidor;
     if (!s || !s.inne || k.closing || vid === s.vid || Math.abs(vid) > 1) return false;
-    if ((vid && !sidPa(k)) || (vid < 0 && s.tid.hidden) || (vid > 0 && s.dat.hidden)) return false;
     // (matchbladet ovanpå kupongen ligger kvar och följer med åt sidan)
     if (k.lapp && !k.lapp.fri()) return false;
+    sidNu(k);
+    if ((vid && !sidPa(k)) || !sidFinns(k, vid)) return false;
     s.vid = vid;
     if (vid) lager('sida', () => lasa(k, 0));
     else lagerUt('sida');
-    sidLage(k);
-    // (din egen kupong: orden byts, och ställer sig under det som är framme)
-    if (k.tippa && k.rad.classList.contains('laser') !== Boolean(vid)) {
-      k.rad.classList.toggle('laser', Boolean(vid));
-      k.msg.textContent = '';
-      placeRow(held());
-      if (!calm()) k.rad.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, easing: 'ease-out', fill: 'backwards' });
-    }
-    if (!vid) (k.lapp ? k.lapp.el : k.el).focus({ preventScroll: true });
+    sidGlid(k, fart || 0);
+    const resten = () => {
+      if (R.kup !== k || k.closing || k.sidor !== s || s.vid !== vid) return;
+      // (din egen kupong: orden byts, och ställer sig under det som är framme)
+      if (k.tippa && k.rad.classList.contains('laser') !== Boolean(vid)) {
+        k.rad.classList.toggle('laser', Boolean(vid));
+        k.msg.textContent = '';
+        placeRow(held());
+        if (!calm()) k.rad.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, easing: 'ease-out', fill: 'backwards' });
+      }
+      if (!vid) (k.lapp ? k.lapp.el : k.el).focus({ preventScroll: true });
+    };
+    // (efter ett svep när rörelsen är i gång, så att den inte får vänta)
+    if (fart == null || calm()) resten();
+    else RumSvep.efter(resten);
     return true;
   }
   // Kupongen läggs tillbaka: kanterna glider ut, och datorn får tillbaka sin terminal.
@@ -7745,6 +7880,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (!s) return;
     clearTimeout(s.t);
     if (s.vid) lagerUt('sida');
+    if (k.snart) k.snart.av();
+    k.snart = null;
+    if (s.ror || s.drar) {
+      sidFanga(k);
+      s.drar = false;
+      for (const el of sidDelar(k)) Object.assign(el.style, { opacity: '', transition: '' });
+      void k.el.offsetWidth;
+    }
     s.vid = 0;
     s.inne = false;
     sidLage(k);
@@ -7765,25 +7908,31 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const k = R.kup;
     return k && k.sidor && k.sidor.inne && sidPa(k) && !k.closing ? k : null;
   };
-  // Två fingrar åt sidan på styrplattan: ett steg per svep.
+  // Två fingrar åt sidan på styrplattan: ett steg per svep, och de tre följer med från början (hjul i rum-svep.js).
   function sidHjul() {
-    const V = { t: 0, s: 0, tagen: false };
-    const f = (e) => {
-      const k = sidFri();
-      if (!k || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5) return;
-      e.preventDefault();
-      if (e.timeStamp - V.t > 140) Object.assign(V, { s: 0, tagen: false });
-      V.t = e.timeStamp;
-      if (V.tagen) return;
-      V.s += e.deltaX;
-      if (Math.abs(V.s) < 50) return;
-      V.tagen = true;
-      lasa(k, k.sidor.vid + Math.sign(V.s));
-    };
+    let u0 = 0;
+    const f = RumSvep.hjul({
+      matt: (e) => {
+        const k = sidFri();
+        return k && !(k.sidor.drar && k.sidor.finger) ? { l: e.deltaX * (e.deltaMode ? 16 : 1), t: e.deltaY * (e.deltaMode ? 24 : 1.5) } : null;
+      },
+      borja: () => {
+        const k = sidFri();
+        if (k.lapp && !k.lapp.fri()) return false;
+        u0 = sidBorja(k);
+        return true;
+      },
+      finns: (n) => { const k = sidFri(); return Boolean(k) && sidFinns(k, k.sidor.vid + n); },
+      dra: (s) => { const k = sidFri(); if (k) sidDra(k, u0, -s); },
+      slapp: (n, fart) => {
+        const k = sidFri();
+        if (k && (!n || !lasa(k, k.sidor.vid + n, -fart))) sidGlid(k);
+      },
+    });
     R.el.addEventListener('wheel', f, { passive: false, capture: true });
     return f;
   }
-  // Svepet: de tre följer fingret åt sidan och stannar på den man drog fram. Upp och ner rullar som vanligt.
+  // Fingret: de tre följer det åt sidan och stannar på den man drog fram. Upp och ner rullar som vanligt.
   function sidSvep(el) {
     const D = { id: null, drar: false, tyst: 0 };
     const slut = (e, vidare) => {
@@ -7792,17 +7941,22 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (!D.drar) return;
       D.drar = false;
       D.tyst = e.timeStamp;
-      R.el.classList.remove('sid-drag');
       const k = sidFri();
       if (!k) return;
+      const s = k.sidor;
+      s.finger = false;
       const dx = e.clientX - D.x;
-      const fart = dx / Math.max(16, e.timeStamp - D.t);
-      const at = vidare && (Math.abs(dx) > 70 || (Math.abs(dx) > 24 && Math.abs(fart) > 0.35)) ? -Math.sign(dx) : 0;
-      if (!at || !lasa(k, k.sidor.vid + at)) sidLage(k);
+      const [t0, x0] = D.spar[0];
+      const fart = (e.clientX - x0) / Math.max(16, e.timeStamp - t0);
+      // ett kast räcker långt; släpper man lugnt avgör det hur långt de har kommit
+      let at = 0;
+      if (vidare && Math.abs(fart) > 0.3) at = Math.abs(dx) > 18 && Math.sign(fart) === Math.sign(dx) ? -Math.sign(dx) : 0;
+      else if (vidare && Math.abs(s.u - s.vid) * s.steg[0] > 70) at = Math.sign(s.u - s.vid);
+      if (!at || !lasa(k, s.vid + at, fart)) sidGlid(k, fart);
     };
     el.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' || !e.isPrimary || !sidFri() || e.target.closest('.rum-hdr, #rum-hand, input')) return;
-      Object.assign(D, { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, drar: false });
+      Object.assign(D, { id: e.pointerId, x: e.clientX, y: e.clientY, spar: [[e.timeStamp, e.clientX]], drar: false });
     }, true);
     el.addEventListener('pointermove', (e) => {
       if (e.pointerId !== D.id) return;
@@ -7810,18 +7964,19 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const dx = e.clientX - D.x;
       const dy = e.clientY - D.y;
       if (!D.drar) {
-        if (Math.hypot(dx, dy) < 9) return;
+        if (Math.hypot(dx, dy) < 7) return;
         // (matchbladet är redan på väg upp eller ner)
-        if (!k || Math.abs(dx) < Math.abs(dy) * 1.2 || (k.lapp && !k.lapp.fri())) { D.id = null; return; }
+        if (!k || Math.abs(dx) <= Math.abs(dy) || (k.lapp && !k.lapp.fri())) { D.id = null; return; }
         D.drar = true;
-        R.el.classList.add('sid-drag');
+        D.u0 = sidBorja(k);
+        k.sidor.finger = true;
+        // (vägen innan det var ett drag räknas inte, så att de inte hoppar till)
+        D.fran = D.x + Math.sign(dx) * Math.min(12, Math.abs(dx) - 1);
       }
       if (!k) return;
-      // (finns inget mer åt det hållet följer de med bara lite)
-      const s = k.sidor;
-      const till = s.vid - Math.sign(dx);
-      const finns = Math.abs(till) <= 1 && !(till < 0 && s.tid.hidden) && !(till > 0 && s.dat.hidden);
-      sidLage(k, finns ? dx : dx * 0.2);
+      D.spar.push([e.timeStamp, e.clientX]);
+      while (D.spar.length > 2 && e.timeStamp - D.spar[0][0] > 70) D.spar.shift();
+      sidDra(k, D.u0, e.clientX - D.fran);
     }, true);
     el.addEventListener('pointerup', (e) => slut(e, true), true);
     el.addEventListener('pointercancel', (e) => slut(e, false), true);

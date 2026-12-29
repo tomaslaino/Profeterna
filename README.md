@@ -2753,7 +2753,8 @@ server:
   [public/rum.css](public/rum.css) och gänget i three.js i [public/rum-3d.js](public/rum-3d.js)
   (ansiktena i `public/rum/`), och matchbladet – på kupongen i handen, hos Hasse Backe och från
   tv:n – i [public/rum-matchblad.js](public/rum-matchblad.js) med
-  [public/rum-matchblad.css](public/rum-matchblad.css). Se [Tobaksaffären](#tobaksaffären).
+  [public/rum-matchblad.css](public/rum-matchblad.css). Svepens fjäder och styrplattan:
+  [public/rum-svep.js](public/rum-svep.js). Se [Tobaksaffären](#tobaksaffären).
 - **Frontend:** ren HTML/CSS/JS i `public/`, flikarna Matcher, Kupong och Olympen och
   sidorna Källor och Modell i sidfoten ([public/kallor.js](public/kallor.js),
   [public/modell.js](public/modell.js); `#utvardering` leder till *I skarpt läge* på
@@ -9060,9 +9061,32 @@ bladets match, och på datorn ett klick på kanten eller två fingrar på styrpl
 Bladet ligger kvar på kupongen, så svepet tillbaka, *Lägg tillbaka*, Esc och bakåt leder till det, med samma sida framme.
 *Nästa* i tidningen eller datorn byter match också på bladet, och *Till kupongen* lägger bort det. På gängets kupong
 visar tidningen och datorn bladets match så länge bladet ligger framme, och sedan matchen ni pratar om igen. Bara ett av
-svepen gäller åt gången (`fri` i rum-matchblad.js). Förut var svepet avstängt på bladet, och ett klick på kanten lade bort
+svepen gäller åt gången (`fri` i rum-matchblad.js, `agare` i rum-svep.js). Förut var svepet avstängt på bladet, och ett klick på kanten lade bort
 det. Provat i headless Chrome med fingersvep i telefonens mått (393 × 852) och med mus och tangenter i 1440 × 900, med
-omgångens matcher och påhittade siffror; inte i en riktig telefon. Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
+omgångens matcher och påhittade siffror; inte i en riktig telefon.
+
+**Svepen utan väntan** (2026-12-29, användarens önskemål: "att swipeandet upp ner och åt sidorna här går
+smidigare/snabbare och är grafiskt snyggt"). Allt följer fingret eller fingrarna på styrplattan från första rörelsen, och
+rörelsen fortsätter med den fart man släppte i (`fjader` i rum-svep.js: en fjäder utan studs som räknas ut i förväg och
+spelas av grafikkortet). En glidning går att ta tag i, vända eller svepa vidare mitt i. Det som gjorde svepen tröga:
+
+- Grannbladen byggdes i första rörelsen. Nu ligger förra och nästa match färdiga strax utanför, byggda i lediga stunder
+  (`granne`), var och en i ett eget lager (`.rb-plats`). Väntande blad är `inert` och hämtar inget på nytt
+  (`Matchruta.forbered`).
+- En klass på `.rum` räknade om stilen för hela rummet när svepet började och slutade. Nu sitter den bara på orden runt
+  kupongen (`.svep`). Sätt aldrig en klass på `.rum` i en rörelse.
+- Styrplattan väntade in 40–50 bildpunkter innan något hände, och 140 ms tystnad före nästa svep. Nu känns ett nytt svep
+  igen på att farten ökar igen eller vänder (`hjul`), så att utrullningen från det förra inte byter match en gång till.
+- Tidningen och datorn byggdes om i samma stund som bladet landade. Nu görs det i tre delar när ingen rör vid något
+  (`sidSnart`), eller genast om man drar fram dem dessförinnan (`sidNu`).
+
+Från första rörelsen till att något rör sig på skärmen, före → efter: styrplattan upp och ner 290–1 100 → 11–20 ms, åt
+sidan 106–175 → 11–20 ms; telefon med fyra gånger långsammare processor upp och ner 170–290 → 40–110 ms; Safaris motor
+åt sidan 139–189 → 3–13 ms. Längsta stoppet i datorn 153 → 20 ms, i telefonen 244 → 63–101 ms. Skärpan i vila är
+densamma. Provat i headless Chrome (412 × 780 med finger, 1470 × 830 med styrplatta) och i WKWebView på datorn (bara
+styrplattans händelser), inte i en riktig telefon.
+
+Bladet har ingen fot. Sidan man har framme följer också med nästa gång bladet tas fram under
 besöket. Piltangenterna byter sida; det runda krysset i bandet, Esc eller ett klick
 utanför tar bort bladet, och K lägger tillbaka kupongen. Det man
 gör med kupongen under den (*Spara*, *Lämna in* …) tar bort bladet först. Matchens fil hämtas när
