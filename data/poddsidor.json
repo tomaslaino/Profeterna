@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T04:29:25.305Z",
+ "uppdaterad": "2026-12-29T04:44:19.779Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,14 +103,21 @@
     "Manchester City"
    ],
    "avspark": "2026-12-29T20:15:00.000Z",
-   "skriven": "2026-12-29T04:16:49.686Z",
-   "rubrik": "Ett klassiskt Moyes-test inför en läktare som gett upp",
+   "skriven": "2026-12-29T04:36:43.987Z",
+   "rubrik": "Moshiris förbjudna ord är nu vad alla tänker",
    "ingress": null,
-   "summering": "Evertons supportrar har tappat tron på Moyes och på ett lag som inte vågar något. City går in med målvaktsfrågan obesvarad och med en Foden som blir kvar på bänken.",
+   "summering": "Everton har en publik som slutat hoppas och spelare som inte vågar chansa. City har en målvaktsfråga där varje misstag nu väger tungt, och en Foden som blir sittande.",
    "delar": [
     {
      "lag": "Everton",
      "kallor": [
+      {
+       "podd": "The Toffee TV Everton Podcast",
+       "avsnitt": "Everton V Manchester City | Match Preview",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-toffee-tv-everton-podcast/id1476626321?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "The Blue Room - Everton FC Podcast",
        "avsnitt": "Can Moyes Turn Things Around at Everton? | Blue Monday",
@@ -161,6 +168,17 @@
        "amne": "spel",
        "punkter": [
         {
+         "t": "Everton kommer igång extremt långsamt och lämnar mittfältet vidöppet, trots att Moyes vill spela tätt centralt. Värdarna menar att vem som helst kan gå rakt igenom.",
+         "s": "o",
+         "podd": [
+          "The Toffee TV Everton Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna menar att Moyes försiktighet har smittat av sig. Spelarna vågar inte ta några risker, troligen av rädsla för att bli utpekade offentligt. Den säkra fotbollen gör laget sårbart eftersom det inte har något att svara med.",
          "s": "o",
          "podd": [
@@ -172,10 +190,10 @@
          "typ": "podd"
         },
         {
-         "t": "Jarrad Branthwaite har varit dålig hela säsongen enligt värdarna. När han slog bort en boll som Pickford hade kontroll på och sedan gav sig på fansen såg de en spelare som inte bryr sig. Försvaret, som länge burit laget, håller inte längre.",
-         "s": "h",
+         "t": "I 3–3-matchen mot City i maj körde Everton över dem i andra halvlek. Då fanns Beto och Iliman Ndiaye, som nu spelar för City. Barry är inte samma typ av anfallare, och mittfältet saknar Gueyes och Iroegbunams fysik.",
+         "s": "o",
          "podd": [
-          "The Blue Room - Everton FC Podcast"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
           "2026-12-28"
@@ -183,32 +201,10 @@
          "typ": "podd"
         },
         {
-         "t": "Värdarna anser att de goda resultaten i början av säsongen dolde svaga insatser, precis som de sena segermålen förra säsongen gjorde. Laget har bara varit bra i ett par matcher, mest i cupen mot svagare motstånd.",
+         "t": "Försvaret är mycket sämre än för ett år sedan, trots att det är samma spelare. Värdarna tror att backlinjen har fått något i huvudet. En av dem har dessutom grälat med publiken under en match.",
          "s": "o",
          "podd": [
-          "The Blue Room - Everton FC Podcast"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Moyes kör samma formation med i stort sett samma spelare vecka efter vecka, och inga fungerande partnerskap växer fram. Hayden Hackney började bra men har tappat oroväckande mycket de senaste veckorna.",
-         "s": "o",
-         "podd": [
-          "The Blue Room - Everton FC Podcast"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Supportrarna tror att Moyes inte gillar Charly Alcaraz och aldrig ville värva honom. Därför används han för lite, fast laget bara har honom och Brennan Johnson att ändra med framåt.",
-         "s": "o",
-         "podd": [
-          "The Blue Room - Everton FC Podcast"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
           "2026-12-28"
@@ -221,10 +217,21 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Enligt värdarna vill uppåt nio av tio supportrar att Moyes ska bort. De som vill behålla honom gör det mest för att det inte finns något alternativ och inga pengar till nya spelare i januari.",
-         "s": "h",
+         "t": "Värdarna ser ett tränarbyte som oundvikligt, det är bara en fråga om när. De tror inte att Moyes kan förändra sig: ändrar han något blir det bara till sådant han gjort förut.",
+         "s": "o",
          "podd": [
-          "The Blue Room - Everton FC Podcast"
+          "The Toffee TV Everton Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna väntar sig förlust. Det som Farhad Moshiri en gång fick kritik för att säga, att man räknar med förlust, är enligt värdarna numera vad alla tänker.",
+         "s": "o",
+         "podd": [
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
           "2026-12-28"
@@ -237,10 +244,10 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "En vän till podden tror att City är just den sortens match där Moyes trollar fram en seger, som 2–0 mot City förr. Den ena värden tycker att det är ett klassiskt Moyes-test. Den andra är säker på att det inte händer.",
+         "t": "Moyes sitter enligt värdarna i en fälla: ställer han upp helt defensivt och förlorar ändå, bekräftar han bilden av en tränare utan plan B.",
          "s": "o",
          "podd": [
-          "The Blue Room - Everton FC Podcast"
+          "The Toffee TV Everton Podcast"
          ],
          "datum": [
           "2026-12-28"
@@ -251,9 +258,9 @@
       }
      ],
      "text": [
-      "I The Blue Room tror man att Moyes försiktighet har smittat av sig på spelarna, som ”försöker inte ens något”.",
-      "Värdarna uppskattar att över nio av tio supportrar vill se tränaren försvinna. I deras ögon har Moyes blivit en värre version av den gamle, en som pratar ner allt och ger sig på läktaren för buandet.",
-      "Ändå tror en vän till podden att City är just den sortens match där Moyes brukar få ut något. Den ena värden kallar det ett klassiskt test, den andra är säker på att det inte händer."
+      "”Väntad förlust” fick Farhad Moshiri en gång på nöten för att han sa. I Toffee TV:s podd konstaterar man att det nu är vad alla tänker.",
+      "I The Blue Room menar man att Moyes försiktighet har smittat truppen. Spelarna tar inga risker, troligen av rädsla för att pekas ut offentligt som O'Brien och Barry, och då finns inget att svara med när det går emot.",
+      "Inför City är podden oense om det blir ett klassiskt Moyes-test eller ingenting alls. Parkerar han bussen och förlorar ändå är bilden av en tränare utan plan B bekräftad."
      ],
      "citat": {
       "sagt": "Han har varit klassiske gamle Moyes, fast ännu värre, han pratar verkligen ner allting. Det finns ingen optimism. Det finns inget hopp.",
@@ -263,13 +270,22 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Moyes"
-     ],
-     "paSpel": "Tränarens chans att trolla fram något igen, när nästan ingen längre tror på honom."
+      "Farhad Moshiri",
+      "Moyes",
+      "O'Brien",
+      "Barry"
+     ]
     },
     {
      "lag": "Manchester City",
      "kallor": [
+      {
+       "podd": "The City Ramble",
+       "avsnitt": "Newcastle Review | City hold on for second straight PL win",
+       "datum": "2026-12-28",
+       "adress": "https://shows.acast.com/the-city-report-a-daily-manchester-city-podcast-1/episodes/newcastle-review-city-hold-on-for-second-straight-pl-win",
+       "typ": "podd"
+      },
       {
        "podd": "Blue Moon Podcast - A Manchester City Show",
        "avsnitt": "Jeans are for Cowboys and Mechanics",
@@ -318,6 +334,17 @@
        "amne": "elva",
        "punkter": [
         {
+         "t": "Efter ännu ett avgörande misstag mot Newcastle anser en av värdarna att Donnarumma har tappat allt självförtroende. Att låta honom stå mot Everton vore enligt honom direkt vårdslöst.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Adam Carter tror att Gerónimo Rulli står i mål mot Everton efter Donnarummas senaste misstag. Han tror inte att Maresca har gett upp Donnarumma som förstaval, så frågan är bara hur länge han blir borta.",
          "s": "o",
          "podd": [
@@ -351,13 +378,13 @@
          "typ": "lokal"
         },
         {
-         "t": "Värdarna tycker att Enzo Fernández, som kostade 125 miljoner, åter gick osynlig. En av dem vill ha Anderson, Bouaddi och Fernández på mittfältet borta och Cherki i stället hemma. Mot Everton räknar han med Ndiaye för Semenyo och kanske Cherki för Fernández.",
+         "t": "Joe Olivier försvarade att Donnarumma fick stå mot Newcastle men har nu ändrat sig. Han varnar ändå för att Rulli hamnar under lupp, och att ett misstag av honom skulle göra det till en målvaktskris för hela City.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
          ],
          "typ": "podd"
         }
@@ -376,28 +403,6 @@
           "2026-12-27"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "En av värdarna ser att Donnarumma börjar knäckas mentalt efter misstagen. Vid en hörna mot Newcastle trängdes han först med en motspelare på mållinjen och flyttade sedan helt enkelt undan.",
-         "s": "h",
-         "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Adam Carter gillar när Josko Gvardiol går upp från vänsterbacken som en extra tia, men det lämnar ytor bakom honom. Han vill helst se Gvardiol som mittback och tror att den offensiva rollen är skälet till att Nico O'Reilly hålls utanför.",
-         "s": "o",
-         "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -405,13 +410,24 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Phil Foden kom inte in på Newcastle, och när Fernández byttes ut fick O'Reilly spela tia i stället. Chris Higginbottom ser ett stort frågetecken kring Foden och oroar sig för vad bänken gör med honom mentalt.",
+         "t": "Att Donnarumma får fortsätta trots alla misstag skickar enligt värdarna fel signal till spelarna i periferin. Foden fick inte spela en minut mot Newcastle, och de som sliter på träningen får ingen chans.",
          "s": "o",
          "podd": [
-          "Blue Moon Podcast - A Manchester City Show"
+          "The City Ramble"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna anser att klubben tog en genväg i somras när den släppte James Trafford och skrev kontrakt med en målvakt på fri transfer som inte skulle bråka om speltid. Med Trafford kvar tror de att målvaktsbytet hade kommit för flera veckor sedan.",
+         "s": "o",
+         "podd": [
+          "The City Ramble"
+         ],
+         "datum": [
+          "2026-12-28"
          ],
          "typ": "podd"
         }
@@ -419,23 +435,26 @@
       }
      ],
      "text": [
-      "I Blue Moon Podcast är frågan inte längre om Gianluigi Donnarumma får lämna plats åt Gerónimo Rulli, utan för hur länge. Värdarna ser målvaktens mentalitet krackelera: vid en hörna mot Newcastle trängdes han med en motspelare på mållinjen och flyttade sedan helt enkelt undan. Maresca själv säger att det ”inte är ett misstag, det är fler än så”.",
-      "På forumet tycker man synd om Phil Foden, som inte ens fick några minuter mot Newcastle. Chris Higginbottom oroar sig för vad det gör med honom att se spelare som var under honom gå förbi."
+      "I mål står troligen Gerónimo Rulli, som aldrig har spelat en minut i Premier League. I The City Ramble kallas det ”vårdslöst” att låta Donnarumma stå kvar, och man tror att Maresca visade sina verkliga känslor vid sidlinjen mot Newcastle.",
+      "Samma podd varnar ändå för att Rulli hamnar under lupp, och att ett misstag till gör det till en målvaktskris för hela laget.",
+      "I Blue Moon och på forumet gnager i stället Phil Foden, som inte fick en minut på Newcastle och såg Nico O'Reilly gå in som tia före honom. Man oroar sig för vad bänken gör med honom."
      ],
      "citat": {
-      "sagt": "Vi är fortfarande lite bakfulla efter Pep-fotbollen, när vi var vana att möta bra lag och kväva livet ur matchen.",
-      "vem": null,
+      "sagt": "Den enda fråga jag har nu är om det gäller en match eller en hel serie matcher.",
+      "vem": "Adam Carter",
       "podd": "Blue Moon Podcast - A Manchester City Show",
       "typ": "podd",
       "datum": "2026-12-27"
      },
      "namn": [
-      "Gianluigi Donnarumma",
       "Gerónimo Rulli",
+      "Donnarumma",
       "Maresca",
-      "Phil Foden"
+      "Rulli",
+      "Phil Foden",
+      "Nico O'Reilly"
      ],
-     "paSpel": "Målvaktsfrågan: en match för Rulli, eller början på en hel serie."
+     "paSpel": "Troligen Rullis ligadebut, och svaret på om Donnarumma blir borta länge."
     }
    ]
   },
@@ -448,10 +467,10 @@
     "Brighton & Hove Albion"
    ],
    "avspark": "2026-12-29T19:30:00.000Z",
-   "skriven": "2026-12-29T04:17:25.580Z",
-   "rubrik": "Så desperata att Spurssupportrarna skulle ta Toney",
+   "skriven": "2026-12-29T04:44:19.779Z",
+   "rubrik": "Belåtet Tottenham letar desperat efter en anfallare",
    "ingress": null,
-   "summering": "Tottenham lutar sig mot en Maddison som ska skonas och saknar mål framåt. Brighton grubblar över om Kostoulas ska vila inför United.",
+   "summering": "Tottenham vilar på Maddison och saknar en målskytt, medan Brighton väger Kostoulas krafter mot lördagens match. Spurs hoppas att Vuskovic är den svaga länken, men i Brighton tror man att Spurs ångrar att de släppte honom.",
    "delar": [
     {
      "lag": "Tottenham Hotspur",
@@ -645,25 +664,22 @@
       }
      ],
      "text": [
-      "På forumet Proper Spursy är längtan efter en anfallare så stark att en supporter skriver att han ”skulle ta Toney, så jäkla desperata är vi”.",
-      "Dominic Solanke får respekt för slitet, men i podden The Fighting Cock liknas han vid en mittback som ställts på topp. Omar Marmoush är tillbaka i truppen sedan De Zerbi sagt rakt ut att det han gjort hittills inte räcker.",
-      "Därför hänger mycket på James Maddison, som enligt podden spelar sin karriärs bästa fotboll. Han brukar ändå bytas ut för att skonas, och De Zerbi antyder att han bara spelar en del av matchen även nu."
+      "I podden The Fighting Cock talar man om en ”sjudande belåtenhet” på läktaren, trots att laget ligger mitt i tabellen. Den som får allt att fungera är James Maddison, som faller djupt och hämtar bollen när det kärvar. Därför skaver det att Roberto De Zerbi bara lovar honom en del av matchen.",
+      "Längst fram är längtan efter en ny anfallare i januari närmast desperat. En av poddvärdarna liknar Dominic Solanke vid en mittback i anfallet: han håller bollen och vinner luftdueller men hotar inte målet."
      ],
      "citat": {
-      "sagt": "Han är den som rör om i drinken. Han får laget att fungera, och när vi har det svårt faller han djupt och hämtar bollen.",
-      "vem": null,
-      "podd": "The Fighting Cock (Tottenham Hotspur Podcast)",
-      "typ": "podd",
+      "sagt": "Ärligt talat skulle jag ta Toney, så jäkla desperata är vi.",
+      "vem": "SpursStone",
+      "podd": "Proper Spursy",
+      "typ": "forum",
       "datum": "2026-12-27"
      },
      "namn": [
-      "Toney",
-      "Dominic Solanke",
-      "Omar Marmoush",
-      "De Zerbi",
-      "James Maddison"
+      "James Maddison",
+      "Roberto De Zerbi",
+      "Dominic Solanke"
      ],
-     "paSpel": "Säsongens tuffaste hemmaprov, och många supportrar skulle nöja sig med en poäng."
+     "paSpel": "Säsongens tuffaste hemmaprov, och många supportrar nöjer sig gärna med en poäng."
     },
     {
      "lag": "Brighton & Hove Albion",
@@ -673,6 +689,13 @@
        "avsnitt": "Hinshelwood Bags Boxing Day Brace | Fulham 0-4 Brighton | MATCH REACTION",
        "datum": "2026-12-27",
        "adress": "https://shows.acast.com/seagulls-social/episodes/hinshelwood-bags-boxing-day-brace-fulham-0-4-brighton-match",
+       "typ": "podd"
+      },
+      {
+       "podd": "Seagulls Social",
+       "avsnitt": "Can We Break The Craven Cottage Curse? | Fulham vs Brighton | MATCH PREVIEW",
+       "datum": "2026-12-24",
+       "adress": "https://shows.acast.com/seagulls-social/episodes/can-we-break-the-craven-cottage-curse-fulham-vs-brighton-mat",
        "typ": "podd"
       },
       {
@@ -709,15 +732,15 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Med matcher i dag, på söndag och på tisdag anser en supporter att tränaren måste rotera. Han vill vila Hinshelwood, Kostoulas och De Cuyper och ge Ayari, Rutter och Minteh chansen.",
+         "t": "Yasin Ayari, som inte startade mot Ipswich, väntas komma in i startelvan mot Tottenham. Supportrarna tror att det blir ett byte mot Jack Hinshelwood och tycker att det vore bra.",
          "s": "o",
          "podd": [
-          "North Stand Chat"
+          "Seagulls Social"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-24"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -801,23 +824,22 @@
          "typ": "podd"
         },
         {
-         "t": "En supporter vill inte se matchen offras för den mot United. Han ser Tottenham som den svåraste av de fyra matcherna i följd och vill bara byta in Ayari för Hinshelwood.",
+         "t": "Värdarna ser Tottenham som den svårare av veckans två matcher och väntar sig att tränaren roterar i Fulhammatchen för att ha laget fräscht mot Tottenham.",
          "s": "o",
          "podd": [
-          "North Stand Chat"
+          "Seagulls Social"
          ],
          "datum": [
-          "2026-12-29"
+          "2026-12-24"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På North Stand Chat handlar veckan om Charalambos Kostoulas, för när han var borta senast tog målen slut.",
-      "Många tror att Georginio Rutter startar så att Kostoulas kan sparas till Manchester United. Andra vill inte offra den tuffaste av de fyra matcherna i rad.",
-      "Att Kostoulas bär laget är en vändning: Fabian Hürzeler kritiserade honom offentligt förra säsongen, och i podden Seagulls Social ser satsningen på honom framför Danny Welbeck allt mer ut som rätt beslut. Där oroar man sig också för Mohammed Kudus mot Olivier Boscagli, en mittback som får spela vänsterback."
+      "På forumet North Stand Chat vill flera hellre se Charalambos Kostoulas pigg mot Manchester United på lördag än ”utsliten utan nytta” mot Tottenham. Samtidigt är man rädd att målen tar slut så fort han vilar, och om ersättaren Georginio Rutter är forumet djupt oense.",
+      "I podden Seagulls Social oroar man sig för att Mohammed Kudus ska ställas mot Olivier Boscagli, en mittback som spelar vänsterback. Där hyllas också Luka Vuskovic, som kom från Tottenham i somras, och en Spurs-supporter på väg till senaste matchen ska ha medgett att de borde ha behållit honom."
      ],
      "citat": {
       "sagt": "Jag hoppas att Kudus inte ställs mot Boscagli, för då kommer han att slita honom i stycken.",
@@ -829,12 +851,11 @@
      "namn": [
       "Charalambos Kostoulas",
       "Georginio Rutter",
-      "Fabian Hürzeler",
-      "Danny Welbeck",
       "Mohammed Kudus",
-      "Olivier Boscagli"
+      "Olivier Boscagli",
+      "Luka Vuskovic"
      ],
-     "paSpel": "Hur hårt Kostoulas ska slitas, med Manchester United väntande strax efter."
+     "paSpel": "Hur mycket man vågar satsa när Manchester United väntar på lördag."
     }
    ]
   },
