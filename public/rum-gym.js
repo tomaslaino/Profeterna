@@ -116,7 +116,7 @@ export const MATTEN = {
     bank: { x: 336, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
     platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
     matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-420, 40, 468], [0, 130, 468, 0.45], [336, -20, 468]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 250, 1420], m: [0, 230, 0], minst: 1.8 },
-    ribbstol: -648, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 5, vr: 0, lut: 0 }, burk: [-352, -286], sack: { x: 700, z: 40, y0: 120, y1: 330 },
+    ribbstol: -648, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 8, vr: -2.5, lut: 0 }, burk: [-352, -286], sack: { x: 700, z: 40, y0: 120, y1: 330 },
     hink: { x: 660, z: -240 }, affisch: { x: 634, y: 295, w: 130 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 26, p: [0, 262, 1500], m: [0, 236, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
@@ -975,6 +975,8 @@ export async function gym(o) {
   const hant = MATT.platt ? [] : [L.hantel(ror), L.hantel(ror)];
   function hantelHem(F) { hant.forEach((h, i) => { const [x, z] = lokalt(TR, sp(i) * HX(F), 6); h.position.set(x, 12, z); h.rotation.set(Math.PI / 2, 0, -TR.vr, 'YXZ'); h.quaternion.copy(E(0, TR.vr, 0).multiply(E(Math.PI / 2, 0, 0))); }); }
   const brytTredje = (o1) => SK.nu === o1 || IH.bryt() || (naste() === o1 && ledig()) || (utanPass() && passare() === o1);
+  // (den som står framför spegeln får posera klart: då får bänken vänta en stund)
+  const brytRunda = (o1) => SK.nu === o1 || IH.bryt() || (utanPass() && passare() === o1) || (naste() === o1 && ledig() && t > Bk.vila + 16);
   // Innan det tunga: var och en har sina sätt att ladda, aldrig samma två gånger i rad. sak: det som ska upp.
   const LADDAR = { dl: ['krita', 'andas', 'balte'], dt: ['skakar', 'krita', 'rullar'], dj: ['andas', 'krita', 'rullar'] };
   function* laddar(o1) {
@@ -1048,8 +1050,7 @@ export async function gym(o) {
       yield* blanda(o1, () => star(o1), 1.05);
       if (sen > vek && sen < 0.88 && !brytTredje(o1)) yield* promenad(o1);
     }
-    if (brytTredje(o1)) return;
-    if (PO.lust(o1)) yield* PO.runda(o1, () => brytTredje(o1)); else yield* vilar(o1, slump(8, 15), () => brytTredje(o1));
+    if (PO.lust(o1) && !brytRunda(o1)) yield* PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1)); else if (!brytTredje(o1)) yield* vilar(o1, slump(8, 15), () => brytTredje(o1));
   }
 
   // Vilar mellan seten: armarna i sidan, i kors eller hängande, lite åt gången och aldrig likadant två gånger, tittar på de
@@ -1133,7 +1134,9 @@ export async function gym(o) {
     return T[`${fr}>${till}`] || [];
   }
 
-  const tillTredje = (o1) => IH.fritt(o1, 'tredje') && (!TR.vem || TR.vem === o1) && Bk.pressar && !(utanPass() && passare() === o1) && (naste() !== o1 || tidigt());
+  const tillTredje = (o1) => !PO.upptagen(o1) && IH.fritt(o1, 'tredje') && (!TR.vem || TR.vem === o1) && Bk.pressar && !(utanPass() && passare() === o1) && (naste() !== o1 || tidigt());
+  // (står kvar intill bänken, som efter hejandet, när någon annan är på tur: då flyttar hen på sig)
+  const ivagen = (o1) => { const n = IH.NAT.noder.bank; return ledig() && !IH.bryt() && naste() !== o1 && Math.hypot(o1.x - n[0], o1.z - n[1]) < 104; };
   function* liv(o1) {
     for (;;) {
       if (SK.nu === o1) yield* betala(o1);
@@ -1143,12 +1146,13 @@ export async function gym(o) {
       else if (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) yield* pressa(o1);
       else if (utanPass() && passare() === o1) yield* passa(o1);
       // (den som står på tur väntar vid bänken när setet är nästan slut)
-      else if (tillTredje(o1)) yield* (PO.lust(o1) && slump() < 0.4 ? PO.runda(o1, () => brytTredje(o1)) : tredje(o1));
-      else if (o1.var === 'bank') {
+      else if (tillTredje(o1)) yield* (PO.lust(o1) && slump() < 0.55 ? PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1)) : tredje(o1));
+      else if (o1.var === 'bank' || ivagen(o1)) {
         // (upp från bänken och ur vägen för nästa, till den plats där det är tommast)
-        const tomt = (S) => Math.min(...andra(o1).map((x) => Math.hypot(x.x - S.x, x.z - S.z)));
-        const [A, C] = MATT.vila; const S = tomt(A) > 130 ? A : C; vagen(o1, 'vila'); yield* ga(o1, [[S.x, S.z]], S.vr); o1.var = 'vila';
-      } else yield* vilar(o1, slump(5, 9), () => SK.nu === o1 || IH.bryt() || (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) || (utanPass() && passare() === o1) || tillTredje(o1));
+        // (också där någon är på väg att gå förbi eller ställa sig)
+        const tomt = (S) => Math.min(...andra(o1).flatMap((x) => [[x.x, x.z], ...(x.mal ? [x.mal] : []), ...(x.vart ? [1, 2, 3, 4, 5, 6].map((u) => { const p = x.vart(u); return [p.x, p.z]; }) : [])]).map(([x, z]) => Math.hypot(x - S.x, z - S.z)));
+        const [A, C] = MATT.vila; const S = tomt(A) > 130 || tomt(A) > tomt(C) ? A : C; if (tomt(S) < 100) { yield* vilar(o1, 1.5, () => SK.nu === o1 || IH.bryt()); continue; } vagen(o1, 'vila'); yield* ga(o1, [[S.x, S.z]], S.vr); o1.var = 'vila';
+      } else yield* vilar(o1, slump(5, 9), () => SK.nu === o1 || IH.bryt() || (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) || (utanPass() && passare() === o1) || tillTredje(o1) || ivagen(o1));
       o1.direkt = false;
       yield;
     }
@@ -1214,9 +1218,11 @@ export async function gym(o) {
     stangarna(); L.tick(t);
     for (const o1 of folk) visa(o1);
     skugga();
-    L.mala(kam, ispegeln(), ork > 1);
+    L.mala(kam, ispegeln(), ork > 1 || !vidSpegeln());
   }
   // Det som kan synas i spegeln: vi själva
+  // (varannan bild räcker när ingen står nära den)
+  const vidSpegeln = () => folk.some((o1) => Math.hypot(o1.x - MATT.spegel.x, o1.z - MATT.BAK) < 400);
   const ispegeln = () => folk.map((o1) => { const h = o1.P.h; return [h.x, h.y + 0.35 * o1.F.torso, h.z, 175]; });
   // Det som skymmer ljuset nära en yta (klot i rum-gym-lokal.js): fötterna, bålen, huvudet och händerna, och skivorna.
   const kl1 = V(0, 0, 0);

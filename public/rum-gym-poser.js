@@ -3,7 +3,8 @@
 // affisch eller fönstret, eller en pose mitt på golvet för de andra. Bara en i taget, och den som behövs någon annanstans
 // slutar (bryt).
 //
-//   poser(G) → { lust(o1), runda(o1, bryt), vem(), steg(o1, dt), brostet(o1), muskel(o1, i, S, K, W), ny(o1) }
+//   poser(G) → { lust(o1), runda(o1, bryt, behovs), vem(), steg(o1, dt), brostet(o1), muskel(o1, i, S, K, W), ny(o1) }
+//     upptagen(o1): någon annan står framför spegeln, eller är på väg dit
 //     runda: hela besöket, en generator som allt annat de gör (→ false om det inte finns någonstans att gå)
 //     muskel: överarmen som sväller (S, K, W: axeln, armbågen och handleden, i rummet)
 //
@@ -45,7 +46,7 @@ export function poser(G) {
     return { p: ur(p, c.x, c.y, c.z), y: y.applyQuaternion(Q), z: z.applyQuaternion(Q), pole: pole.applyQuaternion(Q) };
   }
   // armen upp och böjd: ju hårdare, desto högre armbåge och mer böjd arm
-  const upp = (p, F, i, u) => { const s = sp(i); const k = u.k; return arm(p, F, i, V(s, 0.08 + 0.2 * k + 0.012 * u.d, 0.16 - 0.04 * k), V(s * (0.34 - 0.5 * k) + 0.02 * u.d, 1, 0.2 - 0.06 * k), V(0, 0.1, s)); };
+  const upp = (p, F, i, u) => { const s = sp(i); const k = u.k; return arm(p, F, i, V(s, 0.08 + 0.2 * k + 0.012 * u.d, 0.16 - 0.04 * k), V(s * (0.34 - (u.namn === 'en' ? 0.16 : 0.4) * k) + 0.02 * u.d, 1, 0.2 - 0.06 * k), V(0, 0.1, s)); };
   const fot = (p, j, dx, dz) => { p.fot = p.fot.map((f, n) => (n === j ? [f[0] + dx, f[1] + dz, ...f.slice(2)] : f)); };
   const POSE = {
     // båda armarna upp
@@ -53,12 +54,12 @@ export function poser(G) {
     // ena armen upp, den andra i sidan
     en: { tid: 0.6, titt: 'arm', arm(p, F, u) { const s = sp(u.i); p.ax += 1.5 + 2 * u.k; p.lut -= 0.03 * u.k; p.sida -= s * 0.05 * u.k; p.vrid += s * 0.1 * u.k; const a = [0, 1].map((i) => hoften(p, F, i)); a[u.i] = upp(p, F, u.i, u); return a; } },
     // och en puss på den
-    puss: { tid: 0.65, titt: 'puss', arm(p, F, u) { const s = sp(u.i); p.ax += 2; p.sida -= s * 0.04; p.lut += 0.05 * u.k; const a = [0, 1].map((i) => hoften(p, F, i)); a[u.i] = arm(p, F, u.i, V(s * 0.72, 0.3 + 0.12 * u.k, 0.66), V(s * (0.2 - 0.2 * u.k), 1, -0.1), V(-s * 0.7, 0.1, 0.7)); return a; } },
+    puss: { tid: 0.65, titt: 'puss', arm(p, F, u) { const s = sp(u.i); p.ax += 2; p.sida -= s * 0.04; p.lut += 0.05 * u.k; const a = [0, 1].map((i) => hoften(p, F, i)); a[u.i] = arm(p, F, u.i, V(s * 0.8, 0.26 + 0.1 * u.k, 0.52), V(s * (0.5 - 0.08 * u.k), 1, 0.1), V(-s * 0.7, 0.1, 0.7)); return a; } },
     // känner efter med den andra handen
     kanner: {
       tid: 0.85, titt: 'arm', arm(p, F, u) {
         const s = sp(u.i); p.ax += 1.5 * u.k; p.vrid -= s * 0.2; const ud = V(s * 0.6, 0.06 + 0.12 * u.k, 0.78); const a = [];
-        a[u.i] = arm(p, F, u.i, ud, V(s * (0.16 - 0.24 * u.k), 1, 0.02), V(-s * 0.7, 0.1, 0.7));
+        a[u.i] = arm(p, F, u.i, ud, V(s * (0.36 - 0.14 * u.k), 1, 0.12), V(-s * 0.7, 0.1, 0.7));
         const Q = E(p.lut || 0, p.vrid || 0, p.sida || 0); const B = V(s * F.w * 0.88, F.torso - 10 + p.ax, 0).addScaledVector(ud.normalize(), F.a * (F.al || 1) * 0.6); const y = V(s * 0.8, 0.12, 0.42).normalize(); const tryck = 1.6 * Math.max(0, Math.sin(u.s * 6.4)) * u.k;
         B.add(V(0, F.arm * (1.95 + 0.5 * u.k) - tryck, F.arm * 0.4)).addScaledVector(y, -F.arm * 1.7);
         a[1 - u.i] = { hand: 'vila', p: ur(p, B.x, B.y, B.z), y: y.applyQuaternion(Q), z: V(-s * 0.1, 1, -0.05).applyQuaternion(Q), pole: V(-s * 0.7, -1, 0.5) }; return a;
@@ -97,7 +98,7 @@ export function poser(G) {
 
   // ---------- en pose ----------
 
-  let vem = null; let nasta = slump(10, 22);
+  let vem = null; let vidS = false; let nasta = slump(10, 22);
   const jag = (o1) => P0.oga(huvudet(o1)); // (en själv i spegeln)
   const sedd = (o1) => folk.some((x) => x !== o1 && x.valV === o1 && x.blick);
   // mot: det hen har framför sig. → true om hen blev påkommen (DJ)
@@ -105,8 +106,9 @@ export function poser(G) {
     const A = POSE[namn]; const Z = SATT[o1.k]; const u = o1.pos = { namn, i: slump() < 0.5 ? 0 : 1, k: 0.15, d: 0, s: 0 }; if (o1.posI === u.i && slump() < 0.8) u.i = 1 - u.i; o1.posI = u.i;
     // (står still med fötterna)
     const st = () => { o1.tvT = Math.max(o1.tvT, nu() + 1.2); o1.trampT = 0; return star(o1, A.arm, u); };
-    const armen = () => { const a = o1.arm[u.i].kula.position; const h = huvudet(o1); return a.distanceTo(h) < 160 ? a.clone() : mot(); };
-    const blick = (s) => { o1.blick = !A.titt ? mot() : A.titt === 'puss' ? (s > 0.5 && s < 1.25 ? armen().add(V(0, -26, 0)) : mot()) : s > 0.35 && s < 0.35 + 0.55 * tid ? armen() : mot(); };
+    // (mot armen, men bara så långt att kinden inte tar i näven)
+    const armen = (vrid, ner) => V(sp(u.i) * Math.sin(vrid), -ner, Math.cos(vrid)).multiplyScalar(90).applyQuaternion(o1.P.q).add(huvudet(o1));
+    const blick = (s) => { o1.blick = !A.titt ? mot() : A.titt === 'puss' ? (s > 0.5 && s < 1.25 ? armen(0.95, 0.4) : mot()) : s > 0.35 && s < 0.35 + 0.55 * tid ? armen(0.8, 0.2) : mot(); };
     let tid = slump(...Z.tid); if (A.titt) tid += 0.5;
     o1.spantM = 0.4; o1.pumpM = 1; G.andasTill(o1, 0.34); blick(0);
     yield* blanda(o1, st, A.tid * (o1.k === 'dt' ? 0.8 : 1));
@@ -139,7 +141,7 @@ export function poser(G) {
   // Påkommen: armarna ner fort, blicken i taket, och händerna får något annat att göra
   function* pakommen(o1, mot) {
     o1.spantM = 0; o1.pumpM = 0; o1.pos = null; o1.minNu = 'bas'; const h = huvudet(o1); const s = slump() < 0.5 ? -1 : 1; o1.blick = V(h.x + s * 150, h.y + 120, h.z + 160 * Math.cos(o1.vr));
-    yield* blanda(o1, () => star(o1), 0.42); SM.vill(o1, slump() < 0.6 ? 'kind' : 'mun', 0); yield* hall(o1, () => star(o1), (x) => x > 2.6); o1.blick = mot(); yield* hall(o1, () => star(o1), (x) => x > 0.7);
+    yield* blanda(o1, () => star(o1), 0.52); SM.vill(o1, slump() < 0.6 ? 'kind' : 'mun', 0); yield* hall(o1, () => star(o1), (x) => x > 2.6); o1.blick = mot(); yield* hall(o1, () => star(o1), (x) => x > 0.7);
   }
   function* besok(o1, mot, bryt) {
     const Z = SATT[o1.k]; const rader = Z.rader.filter((x) => x !== o1.posF); const rad = o1.posF = rader[Math.floor(slump(0, rader.length - 0.001))];
@@ -161,7 +163,7 @@ export function poser(G) {
   const dit = (o1, nod, vr, mot) => ga(o1, [...IH.vag(o1, nod), nod === 'spegel' ? [N.spegel[0] + slump(-4, 4), N.spegel[1] + slump(-5, 5)] : N[nod]], vr, mot, gang(o1));
   const rikt = (nod, [x, , z]) => Math.atan2(x - N[nod][0], z - N[nod][1]);
   function* spegel(o1, bryt) {
-    yield* dit(o1, 'spegel', Math.atan2(P0.C.x - N.spegel[0], P0.C.z - N.spegel[1]) + slump(-0.05, 0.05), P0.C.clone()); o1.var = 'spegel'; if (bryt()) return;
+    vidS = true; yield* dit(o1, 'spegel', Math.atan2(P0.C.x - N.spegel[0], P0.C.z - N.spegel[1]) + slump(-0.05, 0.05), P0.C.clone()); o1.var = 'spegel'; if (bryt()) return;
     yield* besok(o1, () => jag(o1), bryt);
   }
   // mitt på golvet, vänd mot en
@@ -173,17 +175,22 @@ export function poser(G) {
     if (namn === 'sten' && !bryt()) { const kom = yield* spann(o1, slump() < 0.5 ? 'krabba' : 'en', () => pa, bryt); if (kom) yield* pakommen(o1, () => pa); else { yield* pys(o1, () => pa); if (!bryt()) yield* domen(o1, () => pa, false); } }
   }
   const lust = (o1) => !vem && nu() > nasta && o1.slut < 0.35 && IH.fritt(o1, 'spegel');
-  function* runda(o1, bryt) {
+  // (bryt: måste sluta nu; behovs: någon väntar på hen när det är klart)
+  function* runda(o1, bryt, behovs = bryt) {
     const t0 = slump(); const golv = ['andan', 'vilaF'].filter((n) => IH.fritt(o1, n)); const saker = Object.keys(TI).filter((n) => IH.fritt(o1, TI[n].nod) && n !== o1.tittF);
     vem = o1; G.slapp(o1); o1.blick = null; o1.gest = -1;
     if (t0 < 0.2 && saker.length) { const n = o1.tittF = saker[Math.floor(slump(0, saker.length - 0.001))]; yield* titta(o1, bryt, n); if (!bryt() && slump() < 0.6 && IH.fritt(o1, 'spegel')) yield* spegel(o1, bryt); } else if (t0 < 0.34 && golv.length) yield* golvet(o1, bryt, golv[0]);
     else yield* spegel(o1, bryt);
     o1.blick = null; o1.minNu = 'bas'; o1.spantM = o1.pumpM = 0; o1.pos = null; nasta = nu() + slump(22, 48);
     // och undan, så att spegeln är ledig
-    const hem = o1.var === 'spegel' && ['andan', 'vilaF', 'vilaH'].find((n) => IH.fritt(o1, n)); if (hem && !bryt()) { yield* dit(o1, hem, hem === 'andan' ? 0.4 : -0.3, MOT_EN); o1.var = 'runda'; }
-    vem = null; o1.blick = null; o1.brett = null;
-    if (!bryt()) yield* G.vilar(o1, slump(4, 8), bryt);
+    const hem = o1.var === 'spegel' && ['andan', 'vilaF', 'vilaH'].find((n) => IH.fritt(o1, n)); if (hem && !behovs()) { yield* dit(o1, hem, hem === 'andan' ? 0.4 : -0.3, MOT_EN); o1.var = 'runda'; }
+    vem = null; vidS = false; o1.blick = null; o1.brett = null;
+    if (!behovs()) yield* G.vilar(o1, slump(4, 8), behovs);
   }
 
-  return { lust, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE };
+  return {
+    // (någon posar framför spegeln: då ställer sig ingen annan i vägen)
+    upptagen: (o1) => vidS && vem !== o1,
+    lust, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE,
+  };
 }
