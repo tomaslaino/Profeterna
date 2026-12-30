@@ -18,7 +18,8 @@
 // fastnar), den tredje lyfter för sig själv. Efter varje set byter de:
 // den som pressade går runt och passar nästa, den som passade går och lyfter, och den tredje lägger sig på bänken. Var
 // och en har sitt eget liv (liv, en generator som ger en ställning i taget), så att det går att avbryta: ropas någon
-// till mattan lägger hen först tillbaka stången, och de andra två fortsätter.
+// till mattan lägger hen först tillbaka stången, och de andra två fortsätter. Ibland går den tredje en runda i stället och
+// spänner sig framför spegeln (rum-gym-poser.js och rum-gym-spegel.js).
 //
 // En ställning (varld) är i rummets egna axlar: höften, bålen, huvudet, fötterna, knäna och händerna, och benen och
 // armarna räknas ut därifrån (ik). Då går vilka två ställningar som helst att blanda (blanda), och ingen hoppar när hen
@@ -252,6 +253,7 @@ export async function gym(o) {
   // ---------- ställningarna ----------
 
   let t = 0;
+  let ljud = null; let brus = null; // (här uppe: någon kan slå på säcken redan medan rummet byggs)
   let dt = 0;
   let fro = 7919;
   const slump = (a = 0, b = 1) => { fro = (fro * 16807) % 2147483647; return a + (b - a) * (fro / 2147483647); };
@@ -1370,7 +1372,6 @@ export async function gym(o) {
   }
   function tavlan() { if (IH.skuld()) L.tavla.rita(SK.data, SK.streck, (jag() || {}).vem); knapparna(); }
 
-  let ljud = null;
   function pip(hz = 880, tid = 0.09, styrka = 0.12, om = 0) {
     try {
       ljud = ljud || new (window.AudioContext || window.webkitAudioContext)();
@@ -1389,7 +1390,6 @@ export async function gym(o) {
   }
 
   // handsken mot säcken: dovt, med ett kort läderklatsch (x: hur hårt)
-  let brus = null;
   function smack(x) {
     if (!ljud || ljud.state !== 'running') return;
     if (!brus) { brus = ljud.createBuffer(1, ljud.sampleRate * 0.12, ljud.sampleRate); const d = brus.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; }
