@@ -36,6 +36,7 @@
 //
 // Duken och figurbyggaren är gängets egna (verkstad i rum-3d.js): en WebGL till hade tagit för mycket minne i telefonen.
 
+import { mobla, svept, SVEP } from "./rum-gym-skiss.js";
 import { lokal, trapphuset } from './rum-gym-lokal.js';
 import { tungt } from './rum-gym-tungt.js';
 import { kropp } from './rum-gym-kropp.js';
@@ -172,7 +173,7 @@ const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 export async function gym(o) {
   const { v, el, duk } = o;
   const { THREE, r, LATT, tex, knit, denim } = v;
-  const TEL = innerHeight > innerWidth;
+  const TEL = !SVEP && innerHeight > innerWidth;
   const MATT = TEL ? MATTEN.tel : MATTEN.dator;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const Qn = () => new THREE.Quaternion();
@@ -1271,7 +1272,7 @@ export async function gym(o) {
       const u = na >= 1 ? 1 : (d0 - d0 * (d1 / d0) ** na) / (d0 - d1); tg *= (tn / tg) ** na; p = p.map((x, i) => lerp(x, N.p[i], u)); mot = mot.map((x, i) => lerp(x, N.m[i], u));
     }
     k.fov = (2 * Math.atan(tg)) / DEG; k.aspect = a; k.updateProjectionMatrix();
-    k.position.set(...p); k.lookAt(...mot); k.updateMatrixWorld();
+    svept(k); k.position.set(...p); k.lookAt(...mot); k.updateMatrixWorld();
   }
   function kameran() { vyn(kam, IH.KA.l.x, IH.KA.m.x, L.affischer[NA.id], NA.f.x); MOT_EN.copy(kam.position); L.nere(IH.KA.m.x); }
   function storlek() {
@@ -1279,7 +1280,7 @@ export async function gym(o) {
     kameran();
     const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt((LATT ? 1.4e6 : 2.9e6) / (W * H))) * ORKAR[ork][1];
     r.setPixelRatio(pr); r.setSize(W, H, false);
-    L.storlek(r.domElement.width, r.domElement.height, TEL ? 104 * pr : 0);
+    L.storlek(r.domElement.width, r.domElement.height, TEL || SVEP ? 104 * pr : 0);
     knapparna();
   }
   function rita() {
