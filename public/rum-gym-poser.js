@@ -3,9 +3,9 @@
 // affisch eller fönstret, eller en pose mitt på golvet för de andra. Bara en i taget, och den som behövs någon annanstans
 // slutar (bryt).
 //
-//   poser(G) → { lust(o1), runda(o1, bryt, behovs), vem(), steg(o1, dt), brostet(o1), muskel(o1, i, S, K, W), ny(o1) }
+//   poser(G) → { lust(o1), runda(o1, bryt, behovs, bara), vem(), steg(o1, dt), brostet(o1), muskel(o1, i, S, K, W), ny(o1) }
 //     upptagen(o1): någon annan står framför spegeln, eller är på väg dit
-//     runda: hela besöket, en generator som allt annat de gör (→ false om det inte finns någonstans att gå)
+//     runda: hela besöket, en generator som allt annat de gör (bara: direkt till spegeln)
 //     muskel: överarmen som sväller (S, K, W: axeln, armbågen och handleden, i rummet)
 //
 // En pose är armarna som en funktion (p, F, u), som HANG och HOFT: u = { i: armen som visas upp, k: hur hårt hen tar i,
@@ -20,8 +20,7 @@ const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
 
 // Dit man går för att titta på något: nod i nätet (rum-gym-ihop.js), hur man står, och vad man tittar på.
 const TITTAR = {
-  dator: { sten: { nod: 'sten', pa: [-306, 312, -330] }, gatan: { nod: 'r3', pa: [560, 452, -330] } },
-  tel: { gatan: { nod: 'vilaH', pa: [170, 660, -330] } },
+  sten: { nod: 'sten', pa: [-306, 312, -330] }, gatan: { nod: 'r3', pa: [560, 452, -330] },
 };
 // Var och ens sätt: poserna (en rad är ett besök), hur länge varje pose hålls, hur hårt, och minen.
 // DL gör det grundligt, DT byter hela tiden och är nöjd från början, DJ kollar först att ingen ser.
@@ -32,8 +31,8 @@ const SATT = {
 };
 
 export function poser(G) {
-  const { THREE, V, E, ur, handQ, sp, slump, folk, nu, MATT, TEL, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, MOT_EN } = G; const { HANG, HOFT, KORS } = G.armar;
-  const P0 = spegelPlan(THREE, MATT); const TI = TITTAR[TEL ? 'tel' : 'dator'];
+  const { THREE, V, E, ur, handQ, sp, slump, folk, nu, MATT, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, MOT_EN } = G; const { HANG, HOFT, KORS } = G.armar;
+  const P0 = spegelPlan(THREE, MATT); const TI = TITTAR;
 
   // ---------- armarna ----------
 
@@ -87,9 +86,9 @@ export function poser(G) {
   function steg(o1, d) {
     o1.spant += (o1.spantM - o1.spant) * (1 - Math.exp(-d * (o1.spantM > o1.spant ? 9 : 5))); o1.pump += (o1.pumpM - o1.pump) * (1 - Math.exp(-d * 5));
   }
-  const brostet = (o1) => { const k = o1.pump; if (Math.abs(k) > 0.005) { const s = o1.g.chest.scale; s.x *= 1 + 0.035 * k; s.z *= 1 + 0.13 * k; } };
+  const brostet = (o1) => { const k = o1.pump + (o1.brost ? 0.55 * Math.max(...o1.brost) : 0); if (Math.abs(k) > 0.005) { const s = o1.g.chest.scale; s.x *= 1 + 0.035 * k; s.z *= 1 + 0.13 * k; } };
   function muskel(o1, i, S, K, W) {
-    const x = o1.arm[i]; const k = o1.spant; x.kula.visible = k > 0.02; if (!x.kula.visible) return;
+    const x = o1.arm[i]; const k = Math.max(o1.spant, o1.svall ? o1.svall[i] : 0); x.kula.visible = k > 0.02; if (!x.kula.visible) return;
     const F = o1.F; const r = F.arm; const du = K.clone().sub(S); const a = du.length(); du.divideScalar(a); const fu = W.clone().sub(K).normalize(); const h = k * mjuk((1 - du.dot(fu)) * 0.75);
     fu.addScaledVector(du, -fu.dot(du)).normalize(); const kort = !o1.kla.linne; // (i t-tröja nedanför ärmen)
     x.kula.position.copy(S).addScaledVector(du, a * (kort ? 0.69 : 0.57)).addScaledVector(fu, r * (0.1 + 0.62 * h)); x.kula.quaternion.setFromUnitVectors(UPP, du);
@@ -172,7 +171,8 @@ export function poser(G) {
   const N = IH.NAT.noder;
   // (den som just har posat går brett en stund, och glömmer sedan bort det)
   const gang = (o1) => { if (o1.brett != null && nu() - o1.brett < 3) { const f = o1.brett; return { arm: BRED, u: () => 1 - mjuk((nu() - f - 2.2) / 3) }; } return null; };
-  const dit = (o1, nod, vr, mot) => ga(o1, [...IH.vag(o1, nod), nod === 'spegel' ? [N.spegel[0] + slump(-4, 4), N.spegel[1] + slump(-5, 5)] : N[nod]], vr, mot, gang(o1));
+  // (den som är här redan när man kommer in ställs på plats den första gången, men går sedan härifrån som vanligt)
+  function* dit(o1, nod, vr, mot) { yield* ga(o1, [...IH.vag(o1, nod), nod === 'spegel' ? [N.spegel[0] + slump(-4, 4), N.spegel[1] + slump(-5, 5)] : N[nod]], vr, mot, gang(o1)); o1.direkt = false; }
   const rikt = (nod, [x, , z]) => Math.atan2(x - N[nod][0], z - N[nod][1]);
   function* spegel(o1, bryt) {
     vidS = true; yield* dit(o1, 'spegel', Math.atan2(P0.C.x - N.spegel[0], P0.C.z - N.spegel[1]) + slump(-0.05, 0.05), P0.C.clone()); o1.var = 'spegel'; if (bryt()) return;
@@ -188,10 +188,10 @@ export function poser(G) {
   }
   const lust = (o1) => !vem && !G.pagar() && nu() > nasta && o1.slut < 0.35 && IH.fritt(o1, 'spegel');
   // (bryt: måste sluta nu; behovs: någon väntar på hen när det är klart)
-  function* runda(o1, bryt, behovs = bryt) {
+  function* runda(o1, bryt, behovs = bryt, bara = false) {
     const t0 = lott(); const golv = ['andan', 'vilaF'].filter((n) => IH.fritt(o1, n)); const saker = Object.keys(TI).filter((n) => IH.fritt(o1, TI[n].nod) && n !== o1.tittF);
     vem = o1; G.slapp(o1); o1.blick = null; o1.gest = -1;
-    if (t0 < 0.2 && saker.length) { const n = o1.tittF = saker[Math.floor(slump(0, saker.length - 0.001))]; yield* titta(o1, bryt, n); if (!bryt() && slump() < 0.6 && IH.fritt(o1, 'spegel')) yield* spegel(o1, bryt); } else if (t0 < 0.34 && golv.length) yield* golvet(o1, bryt, golv[0]);
+    if (bara) yield* spegel(o1, bryt); else if (t0 < 0.2 && saker.length) { const n = o1.tittF = saker[Math.floor(slump(0, saker.length - 0.001))]; yield* titta(o1, bryt, n); if (!bryt() && slump() < 0.6 && IH.fritt(o1, 'spegel')) yield* spegel(o1, bryt); } else if (t0 < 0.34 && golv.length) yield* golvet(o1, bryt, golv[0]);
     else yield* spegel(o1, bryt);
     o1.blick = null; o1.minNu = 'bas'; o1.spantM = o1.pumpM = 0; o1.pos = null; nasta = nu() + lott(22, 48);
     // och undan, så att spegeln är ledig
@@ -203,6 +203,6 @@ export function poser(G) {
   return {
     // (någon posar framför spegeln: då ställer sig ingen annan i vägen)
     upptagen: (o1) => vidS && vem !== o1,
-    lust, lott, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE,
+    lust, lott, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE, arm, upp, // (de sista tre: till rum-gym-visar.js)
   };
 }

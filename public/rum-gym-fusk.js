@@ -7,7 +7,6 @@
 //   rodd          reser sig och vilar med stången mot låren
 //   frontböj      nickar med knäna
 //   hopprep       guppar på tå med repet hängande, och snurrar på händerna
-//   curl, sidolyft (telefonen)   små snabba halva
 //   situps        ligger kvar när den som räknar tittar åt ett annat håll, och räknar vidare
 //   medicinboll   rullar den till den andra (rullar i rum-gym-ovningar.js)
 //   säcken        lutar sig mot den och vilar (klinch i rum-gym-sack.js)
@@ -145,8 +144,8 @@ export function fusk(G) {
     X, ser, vittne, titta, bort, huvud, snegla, gor, nar, borjar, slutar, avstar, spanar, vaktar, marks, oskyldig, undan, runda, lott, miner, dra,
     // Marklyftet: skivorna lättar knappt. satt(u): stången och kroppen, som i lyftet
     mark: (o1, satt, st, bryt, duns) => runda(o1, 'mark', st, () => korta(o1, 3 + Math.round(slump(0, 1)), 0.17, 0.42, 0.34, satt, bryt, () => duns(0.2))),
-    // Frontböjen, curlen och sidolyftet: små och snabba
-    halva: (o1, vad, topp, satt, st, bryt) => runda(o1, vad, st, () => korta(o1, vad === 'frivand' ? 3 : 5, topp, vad === 'frivand' ? 0.3 : 0.21, vad === 'frivand' ? 0.28 : 0.21, satt, bryt)),
+    // Frontböjen: en nick med knäna, tre gånger
+    frivand: (o1, satt, st, bryt) => runda(o1, 'frivand', st, () => korta(o1, 3, 0.2, 0.3, 0.28, satt, bryt)),
     // Rodden: upp med ryggen och stången mot låren. nere, uppe: ställningarna, upp(), ner(bråttom): vägen mellan dem
     rodd: (o1, nere, uppe, upp, ner, bryt) => runda(o1, 'rodd', nere, function* () {
       o1.blick = null; yield* upp(); o1.minNu = 'pust'; const lang = slump(3, 4.2); const fr = nu();
