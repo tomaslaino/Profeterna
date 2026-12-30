@@ -148,7 +148,7 @@ export const MATTEN = {
     },
     vila: [{ x: 556, z: 172, vr: -0.75 }, { x: 206, z: 226, vr: 0.3 }], andan: { x: -196, z: 206, vr: 0.4 },
     // rep: där man hoppar hopprep, boll: medicinbollen på golvet (vr: hur man står när man tar upp den), situps: höften och åt vilket håll fötterna är
-    rep: { x: -290, z: 215, vr: 0.16 }, boll: { x: -238, z: 54, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
+    rep: { x: -318, z: 232, vr: 0.3 }, boll: { x: -238, z: 54, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
   },
 };
 
@@ -269,7 +269,7 @@ export async function gym(o) {
     return 0;
   }
   // det man kan snubbla på
-  const LADOR = [(([x, z]) => ({ x, z, vr: B.vr, b: 62, d: 28, h: B.pall }))(lokalt(B, 0, B.pass)), ...(MATT.platt ? [{ x: MATT.platt.x, z: MATT.platt.z, vr: 0, b: MATT.platt.w / 2, d: MATT.platt.d / 2, h: MATT.platt.h }] : [])]; const HOGA = LADOR.filter((x) => x.h > 8);
+  const LADOR = [(([x, z]) => ({ x, z, vr: B.vr, b: 62, d: 28, h: B.pall }))(lokalt(B, 0, B.pass)), ...(MATT.platt ? [{ x: MATT.platt.x, z: MATT.platt.z, vr: 0, b: MATT.platt.w / 2, d: MATT.platt.d / 2, h: MATT.platt.h }] : [])]; const KANTER = LADOR.filter((x) => x.h > 8);
   // en punkt i bänkens axlar → rummets
   const rumB = (x, y, z) => { const [a, b] = lokalt(B, x, z); return [a, y, b]; };
   const E = (x, y, z, ord = 'XYZ') => Qn().setFromEuler(new THREE.Euler(x, y, z, ord));
@@ -723,8 +723,8 @@ export async function gym(o) {
     const fri = vems(M + 1); o1.fs = [0, 1].map((j) => [sp(j) * F.w * 0.42, j === fri ? slump(3, 9) : 0, sp(j) * (j === fri ? slump(0.2, 0.42) : 0.14)]);
     const avtryck = (n) => {
       const j = vems(n);
-      if (n >= M) { const f = o1.fs[j]; const [x, z] = IS.undan(...lokalt(slut, f[0], f[1]), vr + f[2], HOGA); return { p: V(x, 13 + golv(ex, ez), z), vr: vr + f[2] }; }
-      const b = avtryckVid(n); const q = pos(pl.s(b)); const y = pl.vr(b); const [x, z] = IS.undan(...lokalt({ x: q.x, z: q.z, vr: y }, sp(j) * F.w * lerp(0.4, T.bredd, kl(pl.am(n) * 1.3)), 0), y, HOGA);
+      if (n >= M) { const f = o1.fs[j]; const [x, z] = IS.undan(...lokalt(slut, f[0], f[1]), vr + f[2], KANTER); return { p: V(x, 13 + golv(ex, ez), z), vr: vr + f[2] }; }
+      const b = avtryckVid(n); const q = pos(pl.s(b)); const y = pl.vr(b); const [x, z] = IS.undan(...lokalt({ x: q.x, z: q.z, vr: y }, sp(j) * F.w * lerp(0.4, T.bredd, kl(pl.am(n) * 1.3)), 0), y, KANTER);
       return { p: V(x, 13 + golv(x, z), z), vr: y + sp(j) * 0.11 };
     };
     // var fötterna står nu, platt, och det som skiljer

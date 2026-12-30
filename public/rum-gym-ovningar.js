@@ -244,8 +244,8 @@ export function ovningar(G) {
   }
   // (repet slår ut en bit framför och bakom: där går ingen annan)
   const SLAR = [lokalt(RP, 0, 52), lokalt(RP, 0, -40)];
-  function* rep(o1) { o1.upptar = SLAR; try { yield* repet(o1); } finally { o1.upptar = null; } }
-  function* repet(o1) {
+  function* rep(o1) { o1.upptar = SLAR; try { yield* hopprepet(o1); } finally { o1.upptar = null; } }
+  function* hopprepet(o1) {
     const S = HOPP[o1.k];
     yield* ga(o1, o1.direkt || o1.var === 'rep' ? [[RP.x, RP.z]] : [...G.vag(o1, 'rep'), [RP.x, RP.z]], RP.vr); o1.var = 'rep';
     if (o1.direkt) { plats(o1, RP); o1.direkt = false; }
