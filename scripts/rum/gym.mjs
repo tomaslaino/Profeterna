@@ -1,4 +1,4 @@
-// node scripts/rum/gym.mjs [dator|tel|dator-nere|tel-nere]: räknar fram bilderna av gymmet AK Tretton (gym.html, gym-saker.js, gym-ytor.js och
+// node scripts/rum/gym.mjs [dator|tel|dator-nere|tel-nere|dator-sten|dator-affisch|tel-sten]: räknar fram bilderna av gymmet AK Tretton (gym.html, gym-saker.js, gym-ytor.js och
 // stomme i public/rum-gym-lokal.js) till public/rum/gym-<vy>.webp och deras -ljus. Tar ett par minuter.
 // Ska köras när något som står still i gymmet har ändrats. --prov <mapp>: en snabb grov png i mappen i stället.
 // Kräver Google Chrome (scripts/hasse/cdp.mjs) och cwebp (brew install webp).
@@ -6,9 +6,9 @@ import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'
 import { oppna, HERE } from '../hasse/cdp.mjs';
 const RUM = path.dirname(new URL(import.meta.url).pathname);
 const PUB = path.join(HERE, '../../public');
-const VYER = ['dator', 'tel', 'dator-nere', 'tel-nere'];
+const VYER = ['dator', 'tel', 'dator-nere', 'tel-nere', 'dator-sten', 'dator-affisch', 'tel-sten'];
 const arg = process.argv.slice(2); const pi = arg.indexOf('--prov'); const prov = pi >= 0 ? arg[pi + 1] : null;
-const vyer = arg.filter((a) => VYER.includes(a)); const o = { exp: Number(process.env.EXP || 0) || undefined, ...(prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: Number(process.env.N || 420) }) };
+const vyer = arg.filter((a) => VYER.includes(a)); const o = { exp: Number(process.env.EXP || 0) || undefined, gata: Number(process.env.GATA || 0) || undefined, ...(prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: Number(process.env.N || 420) }) };
 const typ = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2' };
 const srv = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
@@ -16,7 +16,7 @@ const srv = http.createServer((req, res) => {
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; } res.writeHead(200, { 'content-type': typ[path.extname(f)] || 'application/octet-stream' }); res.end(b); });
 });
 await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
-const u = await oppna({ W: 800, H: 600, tid: 170000 });
+const u = await oppna({ W: 800, H: 600, tid: 400000 });
 await u.send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/skiss/rum/gym.html` });
 for (let i = 0; i < 200 && !(await u.ev('window.klar === true')); i++) await u.sov(100);
 for (const vy of vyer.length ? vyer : VYER) {

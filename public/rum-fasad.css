@@ -36,7 +36,7 @@
 
 /* det som rör sig ritas i dukar (rum-fasad.js): fram överst, bak bakom huset där himlen syns, och
    barberarens stång på väggen */
-.rf-fram, .rf-bak, .rf-barber { position: absolute; pointer-events: none; }
+.rf-fram, .rf-nara, .rf-bak, .rf-barber { position: absolute; pointer-events: none; }
 
 /* högtidspyntet i skyltfönstret och på dörren, ritat en gång (o.pynt i rum-fasad.js): skarpt, närmast glaset */
 .rf-pynt { position: absolute; pointer-events: none; }
@@ -64,8 +64,9 @@
 .rf-stall-ljus { position: absolute; inset: 0; background: var(--ljus, #fff); mix-blend-mode: multiply; pointer-events: none; transition: opacity 0.6s ease; }
 
 /* Ett klick på stället (ramen och benen, .rf-stall-knapp) och kameran går fram till det (nara i rum-fasad.js). Det
-   lyser när man pekar på det, som sakerna inne (.rum-sak i rum.css). Framme har kameran gått förbi dem som går och kör
-   förbi (det framför tonar bort), och sedeln får mer ljus på kvällen, som affischerna inne (rum-affischer.css). */
+   lyser när man pekar på det, som sakerna inne (.rum-sak i rum.css). Framme har kameran gått förbi bilarna och
+   regnet (det framför tonar bort), de som går förbi går framför sedeln (.rf-nara), och sedeln får mer ljus på
+   kvällen, som affischerna inne (rum-affischer.css). */
 .rf-stall-knapp { position: absolute; pointer-events: auto; cursor: pointer; }
 .rf-stall { transition: filter 0.25s ease; }
 @media (hover: hover) { .rum-fasad:not(.nara) .rf-stall:hover { filter: brightness(1.18) drop-shadow(0 0 10px rgba(240, 214, 153, 0.35)); } }
