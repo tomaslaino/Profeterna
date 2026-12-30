@@ -19,6 +19,8 @@
 //     sp    hur de spretar, + bort från tummen
 //     tu    tummens riktning: utåt från handen, längs fingrarna, mot handryggen
 //     tb    hur mycket tummens yttre led böjs
+//     tp    var tummen sitter (TUMROT om det inte står något): när den grips mot
+//           fingrarna följer tumbasen med in framför handflatan
 //   kropp(T) → { lean, pitch, roll } utöver det vanliga: roll + lutar huvudet
 //     åt handen.
 //   langd: så länge tecknet hålls (sekunder), innan armen går ner.
@@ -125,15 +127,20 @@ export const LOS = { f: [0.28, 0.3, 0.34, 0.38], sp: [0, 0, 0, 0], tu: [0.7, 0.6
 export function blanda(a, b, k) {
   if (k <= 0) return a;
   if (k >= 1) return b;
-  return { f: mix(a.f, b.f, k), sp: mix(a.sp, b.sp, k), tu: mix(a.tu, b.tu, k), tb: a.tb + (b.tb - a.tb) * k };
+  const x = { f: mix(a.f, b.f, k), sp: mix(a.sp, b.sp, k), tu: mix(a.tu, b.tu, k), tb: a.tb + (b.tb - a.tb) * k };
+  if (a.tp || b.tp) x.tp = mix(a.tp || TUMROT, b.tp || TUMROT, k);
+  return x;
 }
+// Var tummen sitter på handen, i armens tjocklekar (åt tummens sida, längs fingrarna, mot handryggen).
+export const TUMROT = [0.94, 0.82, -0.12];
 
 // ---------- lappen ----------
 // När omgången är spelad håller var och en upp en kartongskylt med hur många rätt
 // det blev (lappar och lappNu i rum-3d.js), också det bara siffror här. Allt står i
 // bildens axlar: x utåt från figuren på armens sida, y uppåt, z mot den som tittar.
-// Skylten hålls mellan tummen framför och fingrarna bakom, så att handflatan sticker
-// fram under den. De turas om: en hållning i taget, och ibland något man gör med den.
+// Skylten hålls mellan tummen framför och fingrarna bakom, så att handflatan syns
+// under den (lappGrepp i rum-3d.js: hur långt fingrarna och tummen böjs räknas ut
+// efter kartongen, som är välvd). De turas om: en hållning i taget, och ibland något man gör med den.
 // (Ett klick på figuren lägger ner skylten på bordet eller tar upp den igen, lappKlick i rum.js.)
 //
 //   LAPP_HALL: hur den hålls. lage(t) →
@@ -151,55 +158,58 @@ export function blanda(a, b, k) {
 //   LAPP_MENY: i vilken ordning hållningarna kommer, på varje plats vid bordet: handen ska
 //   inte behöva gå genom huvudet på vägen, och de med båda händerna ligger inte i rad
 const sin = Math.sin;
-// under: hur högt i handen skylten börjar, i armens tjocklekar
-export const LAPP_GREPP = { f: [0.03, 0.03, 0.05, 0.08], sp: [-0.05, -0.02, 0.02, 0.06], tu: [-0.45, 0.6, -0.66], tb: -0.7, under: 0.85 };
+// under: hur högt i handen skylten börjar, i armens tjocklekar: strax ovanför tumgreppet
+// tp: tumbasen, framför handflatan, och in: hur mycket tummen pekar inåt
+export const LAPP_GREPP = { sp: [-0.05, -0.02, 0.02, 0.06], tp: [0.64, 0.74, -0.62], in: -0.24, under: 1.35 };
+// Handen på skylten när den ligger på bordet.
+export const LAPP_PLATT = { f: [0.05, 0.05, 0.06, 0.08], sp: [-0.06, -0.02, 0.03, 0.09], tu: [0.62, 0.76, -0.12], tb: 0.06 };
 const POL = [1, -0.75, -0.3];
 export const LAPP_HALL = {
   // Så högt armen når, med skylten ovanför huvudet: det här ska synas.
   hogt: {
-    lage: (t) => ({ p: [0.46, 0.84 + 0.012 * sin(t * 0.9), 0.14], y: [-0.08, 1, 0.02], z: [0, 0, -1], pole: [1, -0.5, -0.35], rot: 0.07 + 0.025 * sin(t * 0.7), x: 0, tva: 0 }),
+    lage: (t) => ({ p: [0.5, 0.79 + 0.012 * sin(t * 0.9), 0.14], y: [-0.08, 1, 0.02], z: [0, 0, -1], pole: [1, -0.5, -0.35], rot: 0.07 + 0.025 * sin(t * 0.7), x: 0, tva: 0 }),
     kropp: () => ({ pitch: -0.05, lean: -0.015 }),
     gor: ['pump', 'trott', 'vift', 'kolla'],
   },
   // Intill kinden med huvudet på sned, som ett passfoto som ingen bett om.
   kinden: {
-    lage: (t) => ({ p: [0.66, 0.2 + 0.006 * sin(t * 1.1), 0.34], y: [0.02, 1, 0.03], z: [0, 0, -1], pole: POL, rot: 0.02, x: -0.08, tva: 0 }),
+    lage: (t) => ({ p: [0.66, 0.14 + 0.006 * sin(t * 1.1), 0.34], y: [0.02, 1, 0.03], z: [0, 0, -1], pole: POL, rot: 0.02, x: -0.08, tva: 0 }),
     kropp: (t) => ({ roll: 0.13 + 0.012 * sin(t * 0.8), pitch: 0.02 }),
     gor: ['kolla', 'vift', 'vand'],
   },
   // Rakt ut åt sidan, i handens förlängning, som någon som visar upp en rond.
   ut: {
-    lage: (t) => ({ p: [0.86, 0.1 + 0.014 * sin(t * 1.05), 0.26], y: [1, 0.2, 0.02], z: [0, 0, -1], pole: [0.2, -1, -0.3], rot: -1.57 + 0.03 * sin(t * 0.8), sida: 1, x: 0, tva: 0 }),
+    lage: (t) => ({ p: [0.81, 0.09 + 0.014 * sin(t * 1.05), 0.26], y: [1, 0.2, 0.02], z: [0, 0, -1], pole: [0.2, -1, -0.3], rot: -1.57 + 0.03 * sin(t * 0.8), sida: 1, x: 0, tva: 0 }),
     kropp: () => ({ titta: -0.08, roll: -0.04, lean: 0.01 }),
     gor: ['trott', 'pump', 'vand'],
   },
   // Med båda händerna framför bröstet, som på häktet.
   brost: {
-    lage: (t) => ({ p: [0.2, -0.4 + 0.006 * sin(t * 0.9), 0.72], y: [0.03, 1, 0.1], z: [0, 0.1, -1], pole: [1, -1, -0.15], rot: 0, x: 0.3, tva: 1 }),
+    lage: (t) => ({ p: [0.25, -0.45 + 0.006 * sin(t * 0.9), 0.72], y: [-0.3, 1, 0.1], z: [0, 0.1, -1], pole: [1, -1, -0.15], rot: 0.29, x: 0.3, tva: 1 }),
     kropp: () => ({ pitch: 0.05, lean: 0.03 }),
     gor: ['pump', 'skaka'],
   },
   // Slappt, lägre och på sned: resultatet talar för sig självt.
   lat: {
-    lage: (t) => ({ p: [0.74, -0.06 + 0.012 * sin(t * 0.6), 0.34], y: [0.3, 0.95, 0.06], z: [0, 0, -1], pole: [0.75, -1, -0.3], rot: 0.04 + 0.03 * sin(t * 0.5), x: 0, tva: 0 }),
+    lage: (t) => ({ p: [0.72, -0.12 + 0.012 * sin(t * 0.6), 0.34], y: [0.3, 0.95, 0.06], z: [0, 0, -1], pole: [0.75, -1, -0.3], rot: 0.04 + 0.03 * sin(t * 0.5), x: 0, tva: 0 }),
     kropp: () => ({ roll: -0.05, pitch: 0.03, lean: 0.03 }),
     gor: ['vift', 'kolla', 'vand'],
   },
   // Den som sitter i mitten: högt framför tinningen, så att grannens huvud inte skymmer siffran.
   mellan: {
-    lage: (t) => ({ p: [0.3, 0.52 + 0.008 * sin(t * 0.9), 0.6], y: [0.02, 1, 0.06], z: [0, 0, -1], pole: POL, rot: 0.03, x: 0, fram: 1, tva: 0 }),
+    lage: (t) => ({ p: [0.3, 0.46 + 0.008 * sin(t * 0.9), 0.6], y: [0.02, 1, 0.06], z: [0, 0, -1], pole: POL, rot: 0.03, x: 0, fram: 1, tva: 0 }),
     kropp: () => ({ pitch: -0.05, roll: -0.05, lean: -0.05 }),
     gor: ['vift', 'pump', 'kolla'],
   },
   // Och framför axeln, som ett kort man visar i dörren.
   axeln: {
-    lage: (t) => ({ p: [0.3, -0.06 + 0.008 * sin(t * 0.7), 0.7], y: [0.06, 1, 0.05], z: [0, 0, -1], pole: [1, -0.9, -0.2], rot: 0.04 + 0.02 * sin(t * 0.6), x: 0, fram: 1, tva: 0 }),
+    lage: (t) => ({ p: [0.3, -0.12 + 0.008 * sin(t * 0.7), 0.7], y: [0.06, 1, 0.05], z: [0, 0, -1], pole: [1, -0.9, -0.2], rot: 0.04 + 0.02 * sin(t * 0.6), x: 0, fram: 1, tva: 0 }),
     kropp: () => ({ pitch: -0.02, roll: -0.03, lean: -0.03 }),
     gor: ['pump', 'kolla', 'vand'],
   },
   // Framför ansiktet, så att bara ögonen syns över kanten: det är inget man ställer upp på.
   gom: {
-    lage: (t) => ({ p: [0.2, -0.14 + 0.006 * sin(t * 0.7), 0.86], y: [0.02, 1, 0.04], z: [0, 0, -1], pole: [1, -1, -0.1], rot: 0, x: 0.3, tva: 1 }),
+    lage: (t) => ({ p: [0.25, -0.2 + 0.006 * sin(t * 0.7), 0.84], y: [-0.3, 1, 0.04], z: [0, 0, -1], pole: [1, -1, -0.1], rot: 0.29, x: 0.3, tva: 1 }),
     kropp: (t) => ({ pitch: 0.06 + 0.012 * sin(t * 0.5), lean: 0.05 }),
     gor: ['skaka'],
   },
