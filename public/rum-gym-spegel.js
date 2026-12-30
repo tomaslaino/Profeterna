@@ -1,6 +1,6 @@
 // Spegeln i gymmet (rum-gym.js), med en riktig spegelbild.
 //
-// Rummet som syns i den är en bild räknad i förväg, som resten av gymmet (gym-dator-spegel.webp och gym-tel-spegel.webp,
+// Rummet som syns i den är en bild räknad i förväg, som resten av gymmet (gym-dator-spegel.webp,
 // scripts/rum/gym.mjs): sett ur kameran på andra sidan glaset, med den del av rummet som annars är bakom en. Den läggs på
 // rummets ytor, så att den stämmer också när kameran rör sig. Gänget och stängerna ritas en gång till ur samma kamera, i
 // en liten bild (rut), och bara när någon av dem syns i glaset. Den lilla bilden har samma toner som skärmen
@@ -91,8 +91,11 @@ export function spegeln(v, { MATT, scen, rum, bild, bakM, kast, fram, SB }) {
   const fri = (f) => { over.material.uniforms.uTackning.value = f; over.visible = f > 0; };
 
   const fr = new THREE.Frustum(); const m4 = new THREE.Matrix4(); const kula = new THREE.Sphere(); const sist = V(1e9, 0, 0); let folkSist = true; let nr = 0;
+  const glaset = new THREE.Sphere(P.C, Math.hypot(P.w, P.h) / 2);
   // glesa: varannan bild räcker (en svag enhet)
   function mala(kam, klot, dolj, glesa = false) {
+    // (telefonen ser bara en del av rummet i taget)
+    if (!fr.setFromProjectionMatrix(m4.multiplyMatrices(kam.projectionMatrix, kam.matrixWorldInverse)).intersectsSphere(glaset)) { sist.set(1e9, 0, 0); return false; }
     const H = r.domElement.height; glas.uniforms.uRes.value.set(r.domElement.width, H);
     const px = H / (2 * Math.tan((kam.fov * DEG) / 2) * kam.position.distanceTo(P.C)); const w = Math.max(8, Math.min(LATT ? 420 : 760, Math.round(P.w * px))); const h = Math.round((w * P.h) / P.w);
     const ny = rut.width !== w || rut.height !== h; if (ny) rut.setSize(w, h);

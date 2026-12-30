@@ -5198,6 +5198,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
         upp: () => gymmet(false),
         radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
+        somn: () => Boolean(window.RumFolk && RumFolk.somn && RumFolk.somn()),
         // (den du är: samma val som i affären, och det följer med mellan rummen)
         vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu },
         lager: (ut) => (ut ? lager('affischen', ut) : lagerUt('affischen')) });

@@ -20,8 +20,7 @@ const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
 
 // Dit man går för att titta på något: nod i nätet (rum-gym-ihop.js), hur man står, och vad man tittar på.
 const TITTAR = {
-  dator: { sten: { nod: 'sten', pa: [-306, 312, -330] }, gatan: { nod: 'r3', pa: [560, 452, -330] } },
-  tel: { gatan: { nod: 'vilaH', pa: [170, 660, -330] } },
+  sten: { nod: 'sten', pa: [-306, 312, -330] }, gatan: { nod: 'r3', pa: [560, 452, -330] },
 };
 // Var och ens sätt: poserna (en rad är ett besök), hur länge varje pose hålls, hur hårt, och minen.
 // DL gör det grundligt, DT byter hela tiden och är nöjd från början, DJ kollar först att ingen ser.
@@ -32,8 +31,8 @@ const SATT = {
 };
 
 export function poser(G) {
-  const { THREE, V, E, ur, handQ, sp, slump, folk, nu, MATT, TEL, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, MOT_EN } = G; const { HANG, HOFT, KORS } = G.armar;
-  const P0 = spegelPlan(THREE, MATT); const TI = TITTAR[TEL ? 'tel' : 'dator'];
+  const { THREE, V, E, ur, handQ, sp, slump, folk, nu, MATT, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, MOT_EN } = G; const { HANG, HOFT, KORS } = G.armar;
+  const P0 = spegelPlan(THREE, MATT); const TI = TITTAR;
 
   // ---------- armarna ----------
 
