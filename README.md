@@ -9047,7 +9047,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   spänner hen sig mitt på golvet. Sju poser, två eller tre i taget. DL är grundlig, DT byter fort och är nöjd med det mesta,
   och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar och skrattar. Efteråt andas
   hen ut, nickar eller skakar på huvudet åt det hen såg och går därifrån lite bredare än nyss. Bänken får vänta en stund på
-  den som poserar, men inte skulden. Ingen boxas medan någon står vid spegeln, och tvärtom.
+  den som poserar, men inte skulden. Ingen går till spegeln medan någon boxas eller två tränar ihop, och ingen boxas medan
+  någon poserar. Händerna går runt huvudet mellan poserna (`runt`).
   Spegelbilden är på riktigt: gänget ritas en gång till ur en kamera bakom glaset, varannan bild när ingen står nära, och inte
   alls när glaset är tomt. Rummet i spegeln är en bakad bild för sig (`gym-dator-spegel`, `gym-tel-spegel`), med klädskåpen
   och bänken bakom kameran, som annars aldrig syns (`framsidan` i gym-saker.js).
