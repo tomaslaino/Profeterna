@@ -2717,6 +2717,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   folk som kallas till mattan och lyfter, där ingen går rakt igenom någon annan (i telefonstorlek står de tätt vid stången),
   händerna sitter kvar på stängerna, och bilden håller sextio i sekunden. Provat i sex fönsterformat, med den enklaste
   grafiken och i lugnt läge. Inte provat i en riktig telefon.
+- **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
+  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
+  [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8951,6 +8954,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
   och ritas om bara medan någon syns i den, trettio gånger i sekunden.
+- **Trappan** (2026-12-30, `trappa` i `MATTEN`): en öppning längst ut i bakväggen, till vänster i datorn och till höger i
+  telefonen, med en trappa upp mot gatan. Ett klick på den går ut på gatan, som Tillbaka (`upp` till `gymmet` i rum.js).
+  Trappan finns bara i bilden: i bakningen är öppningen ett hål i väggen (`hal` i `stomme`), och gatljuset faller längs
+  stegen och ut på golvet (`gata` i gym-saker.js, `GATLJUS` i gym.html). Ribbstolen står på vänstra sidoväggen.
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
