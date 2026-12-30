@@ -27,7 +27,7 @@ const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
 const PI = Math.PI; const G9 = 981;
 
 export function ovningar(G) {
-  const { THREE, V, E, ur, varld, sp, slump, nu, dt, L, MATT, TR, MA, TH, folk, SK, blanda, hall, ga, star, plats, golv, lokalt, andas, staende, boj, knabak, BAK, marklyft, lyftHojd, GOLV_Y, huvudet, bryt } = G;
+  const { THREE, V, E, ur, varld, sp, slump, nu, dt, L, MATT, TR, MA, TH, folk, SK, blanda, hall, ga, star, plats, golv, under, lokalt, andas, staende, boj, knabak, BAK, marklyft, lyftHojd, GOLV_Y, huvudet, bryt } = G;
   const T0 = (F) => F.torso - 10;
 
   // q till mal på tid sekunder; st(q): ställningen
@@ -314,7 +314,7 @@ export function ovningar(G) {
     const y = [new THREE.SphereGeometry(RB, 48, 24)]; const farg = [];
     { const p = y[0].attributes.position; for (let i = 0; i < p.count; i++) { const v = Math.abs(((Math.atan2(p.getZ(i), p.getX(i)) / (PI / 4) + 16) % 1) - 0.5) * 2; const h = Math.abs(p.getY(i)) / RB; const som = h > 0.9 ? 1 : 1 - 0.55 * mjuk((v - 0.74) / 0.26); p.setXYZ(i, ...[p.getX(i), p.getY(i), p.getZ(i)].map((x) => x * (1 + 0.035 * (som - 1)))); const c = new THREE.Color(h > 0.9 ? '#1d130d' : '#38261b').multiplyScalar(som); farg.push(c.r, c.g, c.b); } y[0].setAttribute('color', new THREE.Float32BufferAttribute(farg, 3)); y[0].computeVertexNormals(); }
     B.m = new THREE.Mesh(y[0], new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, envMapIntensity: 0.7 }));
-    B.m.castShadow = B.m.receiveShadow = true; L.ror.add(B.m); B.p.set(MATT.boll.x, RB, MATT.boll.z); B.m.position.copy(B.p); B.m.rotation.set(0.5, 0.4, 0.3); B.q.copy(B.m.quaternion);
+    B.m.castShadow = B.m.receiveShadow = true; L.ror.add(B.m); B.p.set(MATT.boll.x, golv(MATT.boll.x, MATT.boll.z) + RB, MATT.boll.z); B.m.position.copy(B.p); B.m.rotation.set(0.5, 0.4, 0.3); B.q.copy(B.m.quaternion);
   }
   const VID = (o1) => ({ ...G.HEJA[o1.sidan === 'V' ? 'hejaV' : 'hejaH'], vr: o1.sidan === 'V' ? 1.42 : -1.38 });
   // händerna om bollen, med mitten i c (platsens axlar)
@@ -337,7 +337,9 @@ export function ovningar(G) {
   function bollner(o1) {
     const F = o1.F; const p = boj(o1, RB + 6, 20, 0.04, 20); p.fot = [[-F.w * 0.5, -15, -0.4], [F.w * 0.5, -15, 0.4]];
     p.armar = [0, 1].map((i) => ({ hand: 'vila', l: o1.alM, p: V(sp(i) * (RB + 1.5), RB + 6, 16), y: V(-sp(i) * 0.1, -0.6, 0.75), z: V(sp(i), 0.05 * sp(i), 0), pole: V(sp(i), 0, -0.5) }));
-    return varld(p, { x: o1.x, z: o1.z, vr: o1.vr, y: golv(o1.x, o1.z) }, F);
+    const P = varld(p, { x: o1.x, z: o1.z, vr: o1.vr, y: golv(MATT.boll.x, MATT.boll.z) }, F);
+    // (bollen ligger på plattformens kant: den ena foten står på den och den andra bredvid)
+    P.f.forEach((f, i) => { f.p.y = 13 + under(f.p.x, f.p.z, o1.vr + sp(i) * 0.4); }); return P;
   }
   const handen = V(0, 0, 0);
   // bollens mitt när hen har händerna om den
@@ -411,7 +413,7 @@ export function ovningar(G) {
     o1.fs = [[-o1.F.w * 0.44, 10, -0.12], [o1.F.w * 0.44, -10, 0.4]];
     if (V1 && B.hos === o1) {
       B.klart = true; yield* blanda(o1, () => star(o1, BAR), 0.5); const H = HAM(); yield* ga(o1, [[H.x, H.z]], H.vr, null, { arm: BAR, u: () => 0 });
-      yield* blanda(o1, () => bollner(o1), 1.05); B.hos = null; B.p.y = RB;
+      yield* blanda(o1, () => bollner(o1), 1.05); B.hos = null; B.p.y = golv(B.p.x, B.p.z) + RB;
     }
     B.klart = false; o1.minNu = 'bas'; yield* blanda(o1, () => star(o1), 0.9);
   }
@@ -427,7 +429,7 @@ export function ovningar(G) {
         B.q.premultiply(tq.setFromAxisAngle(B.snurr, Math.hypot(B.p.x - x, B.p.z - z) / RB)); if (l.t >= l.tid) { B.hos = l.till; B.luft = null; } B.m.position.copy(B.p); B.m.quaternion.copy(B.q); return;
       }
       B.p.copy(l.fran).addScaledVector(l.fart, l.t); B.p.y -= 0.5 * G9 * l.t * l.t; B.q.premultiply(tq.setFromAxisAngle(B.snurr, -d * 3.2)); if (l.t >= l.tid) { B.hos = l.till; B.luft = null; }
-    } else if (B.p.y < RB) B.p.y = RB;
+    } else B.p.y = Math.max(B.p.y, golv(B.p.x, B.p.z) + RB);
     B.m.position.copy(B.p); B.m.quaternion.copy(B.q);
   }
   const tq = new THREE.Quaternion();
