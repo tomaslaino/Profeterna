@@ -717,7 +717,7 @@ export async function gym(o) {
   function* ga(o1, vag, ...x) { const egen = !o1.mal; if (egen) o1.mal = vag[vag.length - 1]; o1.forsta = true; if (!o1.direkt) yield* IH.vanta(o1, vag, () => (x[2] ? star(o1, x[2].arm, x[2].u()) : star(o1)), x[2]);
     const r = yield* vandra(o1, vag, ...x);
     // (stod de och väntade på varandra: ett par steg åt sidan, och sedan vidare när den andra har gått förbi)
-    if (r) { o1.klev = true; o1.star = false; if (r.n) yield* vandra(o1, [r.n], Math.atan2(r.x.x - r.n[0], r.x.z - r.n[1]), null, x[2]); o1.forsta = true; yield* IH.vanta(o1, r.kvar, () => (x[2] ? star(o1, x[2].arm, x[2].u()) : star(o1)), x[2]); yield* vandra(o1, r.kvar, ...x); o1.klev = false; }
+    if (r) { o1.klev = true; o1.star = false; if (r.n) yield* vandra(o1, [r.n], Math.atan2(r.x.x - r.n[0], r.x.z - r.n[1]), null, x[2]); else yield* blanda(o1, () => (x[2] ? star(o1, x[2].arm, x[2].u()) : star(o1)), 0.8); o1.forsta = true; yield* IH.vanta(o1, r.kvar, () => (x[2] ? star(o1, x[2].arm, x[2].u()) : star(o1)), x[2]); yield* vandra(o1, r.kvar, ...x); o1.klev = false; }
     o1.forsta = o1.star = false; if (egen) o1.mal = null; }
   function* vandra(o1, vag, vr, mot = null, hall = null) {
     const F = o1.F; const [ex, ez] = vag[vag.length - 1]; const slut = { x: ex, z: ez, vr };
@@ -758,7 +758,7 @@ export async function gym(o) {
       const b1 = b; o1.vart = kort ? null : (u) => pos(pl.s(kl(b1 + u * T.takt * fart1 * (1 - 0.27 * tung), 0, M)));
       if (t > motT) { motT = t + 0.1; mote = vantat < 6 && b < M - 0.6 && !kort ? moter(o1) || imur() : null; o1.star = Boolean(mote); } // (star: släpper förbi just nu)
       o1.kvar = () => { const ut = []; for (let s = pl.s(kl(b1, 0, M)) + 40; s < D - 30; s += 60) { const q = pos(s); ut.push([q.x, q.z]); } ut.push([ex, ez]); return ut; };
-      if (mote && stopp && !o1.klev && !mote.vart && o1.brom < 0.05) { const kvar = o1.kvar(); o1.vart = null; return { kvar }; }
+      if (mote && stopp && !o1.klev && !mote.vart && o1.brom < 0.05) { const kvar = o1.kvar(); o1.vart = null; const c = Math.cos(o1.vr); const s = Math.sin(o1.vr); o1.fs = o1.P.f.map((f, j) => { const x = f.p.x - o1.x; const z = f.p.z - o1.z; return [x * c - z * s, x * s + z * c, sp(j) * 0.14]; }); return { kvar }; } // (fötterna står där de står)
       if (mote && stopp && !o1.klev && vantat > 0.7 && o1.brom < 0.05 && mote.star && mote.brom < 0.05 && mote.kvar && (rang(o1) > rang(mote) || !IH.stegAt(mote, o1))) {
         const s = IH.stegAt(o1, mote); if (s) { const kvar = o1.kvar(); const l = ([x, z]) => Math.hypot(x - s.n[0], z - s.n[1]); let i = 0; kvar.forEach((p, j) => { if (l(p) < l(kvar[i])) i = j; }); o1.vart = null; return { n: s.n, x: mote, kvar: kvar.slice(i) }; }
       }

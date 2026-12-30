@@ -8909,7 +8909,9 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   man trycker på stången. I telefonen ryms inte hela stången i bild. I datorn står DJ aldrig i mitten, för där skymmer han
   tavlan. Trycker man fram en skuld igen under lyftet byts skivorna när stången ligger på golvet.
 - **Vägarna** (`NAT` i rum-gym-ihop.js): den som ska till mattan eller stången går den kortaste vägen i ett nät av punkter,
-  runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`).
+  runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`). Vill två dit den andra står, eller möts
+  de och båda släpper fram, kliver den ena åt sidan tills den andra har gått förbi (`stegAt`), och har någon ställt sig på
+  vägen sedan hen gick stannar hen och tar en annan (`imur`).
 - **Stenlyftet** (2026-12-29, [scripts/rum/gym-stenlyftet.js](scripts/rum/gym-stenlyftet.js), platsen är `sten` i
   `MATTEN`): en affisch från München 1967, där Arnold Schwarzenegger vann och lyfte en sten på 508 tyska skålpund mellan
   benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
