@@ -275,7 +275,7 @@ export async function gym(o) {
     return 0;
   }
   // det man kan snubbla på
-  const LADOR = [(([x, z]) => ({ x, z, vr: B.vr, b: 62, d: 28, h: B.pall }))(lokalt(B, 0, B.pass)), ...(MATT.platt ? [{ x: MATT.platt.x, z: MATT.platt.z, vr: 0, b: MATT.platt.w / 2, d: MATT.platt.d / 2, h: MATT.platt.h }] : [])];
+  const LADOR = [(([x, z]) => ({ x, z, vr: B.vr, b: 62, d: 28, h: B.pall }))(lokalt(B, 0, B.pass)), ...(MATT.platt ? [{ x: MATT.platt.x, z: MATT.platt.z, vr: 0, b: MATT.platt.w / 2, d: MATT.platt.d / 2, h: MATT.platt.h }] : [])]; const HOGA = LADOR.filter((x) => x.h > 8);
   // en punkt i bänkens axlar → rummets
   const rumB = (x, y, z) => { const [a, b] = lokalt(B, x, z); return [a, y, b]; };
   const E = (x, y, z, ord = 'XYZ') => Qn().setFromEuler(new THREE.Euler(x, y, z, ord));
@@ -613,14 +613,14 @@ export async function gym(o) {
     const nick = HEJ.huvud(o1); if (nick) g.hg.quaternion.multiply(nick); const boxn = SA.huvud(o1); if (boxn) g.hg.quaternion.multiply(boxn); if (sma) g.hg.quaternion.multiply(sma.h);
     g.torso.updateMatrix(); const armarnas = o1.Pa = HEJ.armar(o1, g.torso.matrix, SM.armar(o1, P.a));
     // (benen isär, och armarna utanför bålen och huvudet: rum-gym-isar.js)
-    const fotled = P.f.map((f) => f.p.clone()); hogerut.set(1, 0, 0).applyQuaternion(P.qb).setY(0); if (hogerut.lengthSq() > 0.2) IS.fotterna(fotled, hogerut.normalize(), P.f.map((f) => Math.max(0, f.p.y - 13 - golv(f.p.x, f.p.z))));
-    g.hg.updateMatrix(); IS.bal(o1, g.torso.matrix); IS.huvud(o1, m1.multiplyMatrices(g.torso.matrix, g.hg.matrix).multiply(g.hc.matrix));
+    const fotled = P.f.map((f) => f.p.clone()); hogerut.set(1, 0, 0).applyQuaternion(P.qb).setY(0); IS.borja(o1, g.torso.matrix, t); IS.fotterna(fotled, hogerut.lengthSq() > 0.2 ? hogerut.normalize() : null, P.f.map((f) => Math.max(0, f.p.y - 13 - golv(f.p.x, f.p.z))));
+    g.hg.updateMatrix(); IS.huvud(m1.multiplyMatrices(g.torso.matrix, g.hg.matrix).multiply(g.hc.matrix));
     o1.ben.forEach((b, j) => {
       const H = V(b.s * F.w * 0.4, -4, 0).applyQuaternion(P.qb).add(P.h); H.y += 4;
       const A = fotled[j];
       const nog = H.distanceTo(A) - (o1.th + o1.sh);
       if (nog > 0) langst(H, A, o1.th + o1.sh - 0.2);
-      const K = v.ik(H, A, o1.th, o1.sh, P.kn[j]);
+      const lang = IS.rakt(H.distanceTo(A) / (o1.th + o1.sh), 1, 0.02); const K = v.ik(H, A, o1.th * lang, o1.sh * lang, P.kn[j]);
       v.place(b.lar, H, K); v.place(b.vad, K, A);
       if (b.kort) {
         b.kort.position.copy(H); b.kort.quaternion.setFromUnitVectors(UPP, K.clone().sub(H).normalize());
@@ -633,12 +633,12 @@ export async function gym(o) {
       for (const [namn, h] of Object.entries(x.H)) h.visible = namn === hand;
       const S = A.S.clone(); S.y += P.bx[2] + (sma ? sma.ax : 0); S.applyMatrix4(g.torso.matrix);
       H.position.copy(a.p); H.quaternion.copy(a.q);
-      if (hand !== 'grepp') { inuti.copy(HANDM).applyQuaternion(a.q).add(a.p); v1.copy(inuti); IS.handen(inuti, hand === 'handske' ? 8 : 5); H.position.add(inuti.sub(v1)); }
+      if (hand !== 'grepp') { inuti.copy(HANDM).applyQuaternion(a.q).add(a.p); v1.copy(inuti); IS.handen(i, inuti, hand === 'handske' ? 8 : 5); H.position.add(inuti.sub(v1)); } else IS.haller(i);
       const W = H.userData.wrist.clone().applyQuaternion(a.q).add(H.position);
       // (räcker armen inte till sträcks den, upp till en tredjedel: det syns inte, men en hand bredvid stången gör det)
-      const hel = F.a + F.b - 0.4; const d = S.distanceTo(W); const lang = kl(d / hel, a.l || 1, Bk.passar === o1 ? 1.5 : TANJ); const [fa, fb] = [F.a * lang, F.b * lang];
+      const hel = F.a + F.b - 0.4; const d = S.distanceTo(W); const lang = kl(IS.rakt(d / hel, IS.langd(i, a.l || 1), 0.04), 0, Bk.passar === o1 ? 1.5 : TANJ); const [fa, fb] = [F.a * lang, F.b * lang];
       if (d > hel * lang) { const f = W.clone(); langst(S, W, hel * lang); H.position.add(W.clone().sub(f)); o1.kort = Math.max(o1.kort || 0, d - hel * lang); }
-      const K = IS.armbagen(S, W, v.ik(S, W, fa, fb, a.pole), F.arm * 0.55);
+      const K = IS.armbagen(i, S, W, v.ik(S, W, fa, fb, a.pole), F.arm * 0.55);
       v.place(A.up, S, K); v.place(A.lo, K, W); A.up.scale.y = A.lo.scale.y = lang; PO.muskel(o1, i, S, K, W);
       const du = K.clone().sub(S).normalize();
       if (!o1.kla.linne) { const s = S.clone().addScaledVector(du, F.a * 0.48); if (A.sleeveKind === 'kort') { v.place(A.sleeve, S, s); A.cuff.position.copy(s); } else { v.place(A.sleeve, S, K); A.cuff.position.copy(K); } A.cuff.quaternion.setFromUnitVectors(V(0, 0, 1), du); }
@@ -731,7 +731,8 @@ export async function gym(o) {
   function* vandra(o1, vag, vr, mot = null, hall = null) {
     const F = o1.F; const [ex, ez] = vag[vag.length - 1]; const slut = { x: ex, z: ez, vr };
     const stilla = () => (hall ? star(o1, hall.arm, hall.u()) : star(o1));
-    if (o1.direkt) { plats(o1, slut); o1.P = stilla(); return; }
+    // (direkt: är där redan när man kommer in, men bara den första platsen. Sedan går hen)
+    if (o1.direkt && !o1.placerad) { o1.placerad = true; plats(o1, slut); o1.P = stilla(); return; }
     vag = IH.runt(o1, vag);
     const langt = Math.hypot(ex - o1.x, ez - o1.z);
     if (vag.length < 2 && langt < 14 && Math.abs(vinkel(o1.vr, vr)) < 0.5) { plats(o1, slut); yield* blanda(o1, stilla, 0.7); return; }
@@ -749,8 +750,8 @@ export async function gym(o) {
     const fri = vems(M + 1); o1.fs = [0, 1].map((j) => [sp(j) * F.w * 0.42, j === fri ? slump(3, 9) : 0, sp(j) * (j === fri ? slump(0.2, 0.42) : 0.14)]);
     const avtryck = (n) => {
       const j = vems(n);
-      if (n >= M) { const f = o1.fs[j]; const [x, z] = lokalt(slut, f[0], f[1]); return { p: V(x, 13 + golv(ex, ez), z), vr: vr + f[2] }; }
-      const b = avtryckVid(n); const q = pos(pl.s(b)); const y = pl.vr(b); const [x, z] = lokalt({ x: q.x, z: q.z, vr: y }, sp(j) * F.w * lerp(0.4, T.bredd, kl(pl.am(n) * 1.3)), 0);
+      if (n >= M) { const f = o1.fs[j]; const [x, z] = IS.undan(...lokalt(slut, f[0], f[1]), vr + f[2], HOGA); return { p: V(x, 13 + golv(ex, ez), z), vr: vr + f[2] }; }
+      const b = avtryckVid(n); const q = pos(pl.s(b)); const y = pl.vr(b); const [x, z] = IS.undan(...lokalt({ x: q.x, z: q.z, vr: y }, sp(j) * F.w * lerp(0.4, T.bredd, kl(pl.am(n) * 1.3)), 0), y, HOGA);
       return { p: V(x, 13 + golv(x, z), z), vr: y + sp(j) * 0.11 };
     };
     // var fötterna står nu, platt, och det som skiljer
@@ -777,8 +778,8 @@ export async function gym(o) {
       const kn = b < 0 ? 0 : Math.floor(b) + 1;
       if (kn !== k) {
         if (lyft && !lyft.klar) Object.assign(fot[lyft.j], { p: lyft.till.p, vr: lyft.till.vr, n: lyft.n });
-        k = kn; const j = vems(k); const till = avtryck(k); const f = fot[j];
-        lyft = { j, n: k, klar: false, fran: { p: f.p.clone(), vr: f.vr, v: f.v }, till, hinder: 0.55 * Math.abs(till.p.y - f.p.y) };
+        k = kn; const j = vems(k); const till = avtryck(k); const f = fot[j]; if (k < M) IS.bredvid(till, fot[1 - j], sp(j));
+        lyft = { j, n: k, klar: false, fran: { p: f.p.clone(), vr: f.vr, v: f.v }, till, hinder: 0.55 * Math.abs(till.p.y - f.p.y), forbi: 0 }; lyft.forbi = IS.forbi(lyft.fran, till, fot[1 - j], sp(j));
       }
       o1.forsta = b < 1.2; const bk = kl(b, 0, M); const am = pl.am(b); const s = pl.s(bk); const y = pl.vr(bk); const q = pos(s);
       o1.x = q.x; o1.z = q.z; o1.vr = y;
@@ -790,10 +791,10 @@ export async function gym(o) {
           if (w >= 1) { lyft.klar = true; Object.assign(f, { p: lyft.till.p, vr: lyft.till.vr, n: k }); vf = f.vr; } else {
             const v1 = fotLutar(k - 0.2, k, null, pl.am); const [e, vv, h] = svingen(w, lyft.fran.v, v1, kl(pl.am(k - 0.6)), lyft.hinder); v = vv;
             const A = lyft.fran; const C = lyft.till; const [fa] = rull(A.v); const [fc] = rull(v1); const upp = C.p.y > A.p.y ? mjuk(w * 1.7) : mjuk((w - 0.35) / 0.65);
-            vf = A.vr + vinkel(A.vr, C.vr) * mj(w); const ut = sp(j) * 1.8 * Math.sin(Math.PI * w);
+            vf = A.vr + vinkel(A.vr, C.vr) * mj(w); const ut = sp(j) * (1.8 + lyft.forbi) * Math.sin(Math.PI * w);
             p = V(lerp(A.p.x + fa * Math.sin(A.vr), C.p.x + fc * Math.sin(C.vr), e) + ut * Math.cos(y), lerp(A.p.y, C.p.y, upp) + rull(v)[1] + h, lerp(A.p.z + fa * Math.cos(A.vr), C.p.z + fc * Math.cos(C.vr), e) - ut * Math.sin(y));
             // (över kanten på pallen och plattformen, inte genom den)
-            const over = A.p.y === C.p.y ? -9 : 13 + rull(v)[1] * 0.6 + IS.kanten(p.x, p.z, LADOR) - p.y; if (over > -3) p.y += mjuk(Math.min(w, 1 - w) / 0.16) * (over + Math.hypot(over, 2)) / 2;
+            const kant = IS.kanten(p.x, p.z, LADOR); const over = 13 + rull(v)[1] * 0.6 + kant - p.y; if (over > -3) p.y += (A.p.y === C.p.y ? mjuk(kant / 4) : 1) * mjuk(Math.min(w, 1 - w) / 0.16) * (over + Math.hypot(over, 2)) / 2;
           }
         }
         if (!p) {

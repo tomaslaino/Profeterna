@@ -61,7 +61,7 @@ export function ihop(G) {
 
   const granne = {}; for (const k of N.kanter.split(' ')) { const [a, b] = k.split('-'); const l = Math.hypot(N.noder[a][0] - N.noder[b][0], N.noder[a][1] - N.noder[b][1]); (granne[a] = granne[a] || []).push([b, l]); (granne[b] = granne[b] || []).push([a, l]); }
   const bort = ([px, pz], [ax, az], [bx, bz]) => { const x = bx - ax; const z = bz - az; const u = kl(((px - ax) * x + (pz - az) * z) / (x * x + z * z || 1)); return Math.hypot(ax + x * u - px, az + z * u - pz); };
-  const trangt = (h, a, b) => h.reduce((s, p) => s + kl((NARA - bort(p, a, b)) / 40), 0);
+  const trangt = (h, a, b) => h.reduce((s, p) => s + (p[2] ?? 1) * kl((NARA - bort(p, a, b)) / 40), 0);
   // → { p: punkterna på vägen (utan målet), l: hur långt det är }. hinder: där det står någon, och där går man bara om det
   // inte finns någon annan väg. moten: där de andra går. upptagen: någon är på mattan, och då går man inte över den. (Över pallen bakom bänken går bara den som ska passa.)
   function vagen(x, z, till, hinder = [], upptagen = false, moten = []) {
@@ -78,8 +78,9 @@ export function ihop(G) {
     if (d[till] == null) { const v = vagen(x, z, till, hinder, false, moten); return { p: v.p, l: v.l + 5000 }; } // (bara över mattan)
     return { p, l: d[till] };
   }
-  // där de andra står, eller strax ska stå (bokad: dit hen ska, fast hen inte har börjat gå)
-  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : []), ...(x.ligger || [])]); // (ligger: huvudet och bålen på den som ligger på mattan)
+  // där de andra står, eller strax ska stå (bokad: dit hen ska, fast hen inte har börjat gå). Den som väntar på att få gå
+  // har inte ställt sig där än, så den platsen väger lite: annars går man hellre rakt igenom någon som står åt andra hållet.
+  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.vantar ? [...x.mal, 0.3] : x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : []), ...(x.ligger || [])]); // (ligger: huvudet och bålen på den som ligger på mattan)
   const paMattan = () => Boolean(den() || SK.nu);
   // och där de som är på väg kommer att gå den närmaste tiden: hellre en annan väg än att mötas
   const gaende = (o1) => folk.filter((x) => x !== o1 && x.vart).flatMap((x) => [0.6, 1.2, 1.8, 2.4, 3, 3.6].map((u) => { const p = x.vart(u); return [p.x, p.z]; }));
