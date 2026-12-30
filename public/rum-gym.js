@@ -259,7 +259,6 @@ export async function gym(o) {
   // ---------- ställningarna ----------
 
   let t = 0;
-  let ljud = null; let brus = null; // (här uppe: någon kan slå på säcken redan medan rummet byggs)
   let dt = 0;
   let fro = 7919;
   let ljud = null; let brus = null; // (redan här: rummet spolas fram innan det visas, och då kan någon slå på säcken)
@@ -1130,7 +1129,7 @@ export async function gym(o) {
     vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; }, kamera: () => kameran(), tavlan: () => tavlan(), knapparna: () => knapparna(), duns: (x) => duns(x),
   });
   // Rundorna, spegeln och poserna (rum-gym-poser.js)
-  const PO = poser({ THREE, V, E, ur, handQ, sp, slump, folk, nu: () => t, MATT, TEL, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, andasTill, MOT_EN, armar: { HANG, HOFT, KORS }, vilar: (...x) => vilar(...x), pagar: () => OV.pagar(), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; } });
+  const PO = poser({ THREE, V, E, ur, handQ, sp, slump, folk, nu: () => t, MATT, TEL, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, andasTill, MOT_EN, armar: { HANG, HOFT, KORS }, vilar: (...x) => vilar(...x), stilla: o.calm || o.frys != null, pagar: () => OV.pagar(), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; } });
   for (const o1 of folk) PO.ny(o1);
   // Övningarna utöver bänken, marklyftet och hantlarna (rum-gym-ovningar.js)
   const OV = ovningar({
@@ -1197,7 +1196,7 @@ export async function gym(o) {
       else if (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) yield* pressa(o1);
       else if (utanPass() && passare() === o1) yield* passa(o1);
       // (den som står på tur väntar vid bänken när setet är nästan slut)
-      else if (tillTredje(o1)) yield* (!SA.vem && PO.lust(o1) && slump() < 0.55 ? PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1)) : !PO.vem() && !OV.pagar() && SA.lust(o1) ? boxas(o1) : tredje(o1));
+      else if (tillTredje(o1)) yield* (!SA.vem && PO.lust(o1) && PO.lott() < 0.55 ? PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1)) : !PO.vem() && !OV.pagar() && SA.lust(o1) ? boxas(o1) : tredje(o1));
       else if (o1.var === 'bank' || ivagen(o1)) {
         // (upp från bänken och ur vägen för nästa, till den plats där det är tommast)
         // (också där någon är på väg att gå förbi eller ställa sig)

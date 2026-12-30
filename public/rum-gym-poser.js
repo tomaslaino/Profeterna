@@ -98,7 +98,9 @@ export function poser(G) {
 
   // ---------- en pose ----------
 
-  let vem = null; let vidS = false; let nasta = slump(10, 22);
+  let vem = null; let vidS = false;
+  // (gymmet slumpar annars likadant vid varje besök: ibland står någon redan vid spegeln när man kommer in)
+  const lott = (a = 0, b = 1) => (G.stilla ? slump(a, b) : a + (b - a) * Math.random()); let nasta = lott(-10, 26);
   const jag = (o1) => P0.oga(huvudet(o1)); // (en själv i spegeln)
   const sedd = (o1) => folk.some((x) => x !== o1 && x.valV === o1 && x.blick);
   // Händerna går runt huvudet, inte genom det (på väg upp från magen gick en näve igenom hakan)
@@ -187,11 +189,11 @@ export function poser(G) {
   const lust = (o1) => !vem && !G.pagar() && nu() > nasta && o1.slut < 0.35 && IH.fritt(o1, 'spegel');
   // (bryt: måste sluta nu; behovs: någon väntar på hen när det är klart)
   function* runda(o1, bryt, behovs = bryt) {
-    const t0 = slump(); const golv = ['andan', 'vilaF'].filter((n) => IH.fritt(o1, n)); const saker = Object.keys(TI).filter((n) => IH.fritt(o1, TI[n].nod) && n !== o1.tittF);
+    const t0 = lott(); const golv = ['andan', 'vilaF'].filter((n) => IH.fritt(o1, n)); const saker = Object.keys(TI).filter((n) => IH.fritt(o1, TI[n].nod) && n !== o1.tittF);
     vem = o1; G.slapp(o1); o1.blick = null; o1.gest = -1;
     if (t0 < 0.2 && saker.length) { const n = o1.tittF = saker[Math.floor(slump(0, saker.length - 0.001))]; yield* titta(o1, bryt, n); if (!bryt() && slump() < 0.6 && IH.fritt(o1, 'spegel')) yield* spegel(o1, bryt); } else if (t0 < 0.34 && golv.length) yield* golvet(o1, bryt, golv[0]);
     else yield* spegel(o1, bryt);
-    o1.blick = null; o1.minNu = 'bas'; o1.spantM = o1.pumpM = 0; o1.pos = null; nasta = nu() + slump(22, 48);
+    o1.blick = null; o1.minNu = 'bas'; o1.spantM = o1.pumpM = 0; o1.pos = null; nasta = nu() + lott(22, 48);
     // och undan, så att spegeln är ledig
     const hem = o1.var === 'spegel' && ['andan', 'vilaF', 'vilaH'].find((n) => IH.fritt(o1, n)); if (hem && !behovs()) { yield* dit(o1, hem, hem === 'andan' ? 0.4 : -0.3, MOT_EN); o1.var = 'runda'; }
     vem = null; vidS = false; o1.blick = null; o1.brett = null;
@@ -201,6 +203,6 @@ export function poser(G) {
   return {
     // (någon posar framför spegeln: då ställer sig ingen annan i vägen)
     upptagen: (o1) => vidS && vem !== o1,
-    lust, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE,
+    lust, lott, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE,
   };
 }
