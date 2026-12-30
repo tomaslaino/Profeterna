@@ -106,6 +106,8 @@ Yta ytan(vec3 p, vec3 n, vec3 bas) {
   return trad(p, vec3(p.y * .02, p.x * .3, p.z * .3), bas, bas * vec3(.62, .55, .45));
 #elif YTA == 8
   return trad(p, vec3(p.x * .02, p.y * .3, p.z * .3), bas, bas * vec3(.62, .55, .45));
+#elif YTA == 13
+  return trad(p, vec3(p.z * .02, p.x * .3, p.y * .3), bas, bas * vec3(.62, .55, .45));
 #elif YTA == 9
   // galonen: små veck, och nött ljusare där man ligger
   Yta o; o.m = 0.; float ce = cell(p.xz * .55 + p.y * .4); o.f = bas * (.8 + .35 * fb(p * .06)); o.f = mix(o.f, bas * 1.7 + .03, smoothstep(.5, .75, fb(p * .05 + 3.)) * .4); o.r = .36 + .15 * (1. - smoothstep(0., .1, ce)); o.h = .06 * smoothstep(0., .14, ce); return o;
@@ -120,4 +122,4 @@ Yta ytan(vec3 p, vec3 n, vec3 bas) {
 #endif
 }
 `;
-export const NR = { vagg: 1, golv: 2, tak: 3, plattform: 4, matta: 5, metall: 6, trastaende: 7, traliggande: 8, galon: 9, tejp: 10, lind: 11, slat: 12 };
+export const NR = { vagg: 1, golv: 2, tak: 3, plattform: 4, matta: 5, metall: 6, trastaende: 7, traliggande: 8, galon: 9, tejp: 10, lind: 11, slat: 12, tralangs: 13 };

@@ -2717,6 +2717,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   folk som kallas till mattan och lyfter, där ingen går rakt igenom någon annan (i telefonstorlek står de tätt vid stången),
   händerna sitter kvar på stängerna, och bilden håller sextio i sekunden. Provat i sex fönsterformat, med den enklaste
   grafiken och i lugnt läge. Inte provat i en riktig telefon.
+- **Nära affischerna i gymmet (2026-12-30, användarens önskemål):** "Ordna så att man kan zooma in på affischerna". Se *Nära
+  affischerna* under [Gymmet](#gymmet). Provat i headless Chrome som dator, telefon på höjden och på tvären och utan
+  rörelser, med alla fyra vägarna tillbaka. Inte provat i en riktig telefon.
+- **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
+  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
+  [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8281,10 +8287,17 @@ kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två l
   på det, som sakerna inne, och ett klick på ramen eller benen (`.rf-stall-knapp`) och kameran går fram till det
   (`nara` i rum-fasad.js, `fasadSedel` i rum.js), som till affischerna på skivan: samma gata på närmare håll, med
   fönstret och dörren i kanterna, och ramen fyller det mesta av höjden mellan namnet och foten (i en telefon på höjden
-  bredden). Förstoringen ändras lika många procent i varje steg, som vägen till tv:n. De som går och kör förbi framför
+  bredden). Förstoringen ändras lika många procent i varje steg, som vägen till tv:n. Bilarna och regnet
   går kameran förbi (`.rf-fram` tonar bort och ritas inte där, inte heller himlen och stången), och sedeln får mer ljus
   på kvällen, som affischerna inne. Ett klick var som helst, Esc eller Tillbaka går tillbaka till hela fasaden (inte in
   i affären). För bilder: `?rum-fasad=sedel`.
+- **Någon går förbi framför löpsedeln (2026-12-30, användarens önskemål):** "så att de gående ibland hamnar framför
+  affischen här. Alltså så att de syns när de går förbi". I närbilden skymmer de som går närmast väggen sedeln när de
+  passerar: samma människor i samma steg som i hela fasaden, tre eller fyra sällskap i minuten (`nara` i `folket`; alla
+  när det är glest på gatan), och de andra går bakom kameran. De är ur fokus, eftersom ögat är ställt på sedeln
+  (skarpa såg de platta och utklippta ut så nära). De ritas i en egen liten duk (`naraDuk`, `ritaNara`, `.rf-nara`)
+  som bara finns medan man står där, och oskärpan görs i den, utan filter: 0,2–0,8 ms per bild, mindre än hela fasaden.
+  Med prefers-reduced-motion går ingen förbi.
 - **Putsen har levt (2026-11-16):** stora mjuka fläckar i putsen, mörkare och ljusare, rinnmärken under blecken på
   våningarna, under gesimsen och från fönsterbänken ned över bröstningen, fukt nertill på väggen där regnet stänker upp
   (mörkare när stenen är våt) och en glans i sockelns överkant. Stupröret har fästen och en böj nertill; när det regnar
@@ -8874,6 +8887,15 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
   svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt. Affischen hänger bara i datorn: i telefonen hamnar
   den delen av väggen utanför skärmen.
+- **Nära affischerna** (2026-12-30, `NARA` och `naraVy` i [public/rum-gym-lokal.js](public/rum-gym-lokal.js), `NA` i
+  rum-gym.js): ett tryck på en affisch och kameran går fram tills den fyller höjden (i telefonen bredden). Ett tryck var som
+  helst, Tillbaka, Esc eller bakåt går tillbaka in i rummet. Bilden av rummet är för grov för det, så väggen är räknad en
+  gång till från nära håll (`gym-dator-sten`, `gym-dator-affisch`, `gym-tel-sten`), lite ljusare (`exp` i `VY`), som när
+  ögat vänjer sig. De bilderna hämtas först när man pekar eller trycker på affischen, tonas in på vägen och släpps när man
+  har gått tillbaka. Den som står mellan kameran och
+  affischen tonas bort på vägen fram och är tillbaka när man går ut: rummet ritas en gång till ovanpå gänget (`ovanpa`).
+  Annars skymdes affischen en tredjedel av tiden i telefonen, och kameran gick rakt genom huvuden. Flyttas eller ritas en affisch om
+  behöver de räknas om (`gym.mjs`, som allt annat).
 - **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
   inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
@@ -8947,6 +8969,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
   hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar ger ett tecken som
   vanligt. Ett klick på någon annan rör aldrig skulden.
+- **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
+  samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
+  Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
+  och ritas om bara medan någon syns i den, trettio gånger i sekunden.
+- **Trappan** (2026-12-30, `trappa` i `MATTEN`): en öppning längst ut i bakväggen, till vänster i datorn och till höger i
+  telefonen, med en trappa upp mot gatan. Ett klick på den går ut på gatan, som Tillbaka (`upp` till `gymmet` i rum.js).
+  Trappan finns bara i bilden: i bakningen är öppningen ett hål i väggen (`hal` i `stomme`), och gatljuset faller längs
+  stegen och ut på golvet (`gata` i gym-saker.js, `GATLJUS` i gym.html). Ribbstolen står på vänstra sidoväggen.
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
