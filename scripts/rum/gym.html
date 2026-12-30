@@ -11,6 +11,7 @@ import { stomme, bakKamera, VY, RAND } from '/rum-gym-lokal.js';
 import { MATTEN } from '/rum-gym.js';
 import { GLSL, NR } from '/skiss/rum/gym-ytor.js';
 import { saker, YTOR } from '/skiss/rum/gym-saker.js';
+import { halen } from '/skiss/rum/gym-trappor.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin'].map((f) => document.fonts.load(f)));
@@ -23,7 +24,7 @@ if (!THREE.ShaderChunk.lights_pars_begin.includes('9000.0')) throw new Error('hi
 
 // vy: 'dator', 'tel', 'dator-nere' eller 'tel-nere'; o: { n: varv, k: skala } → { hel, ljus } som png
 window.baka = async (vy, o = {}) => {
-  const N = o.n || 320; const TEL = vy.startsWith('tel'); const MATT = MATTEN[TEL ? 'tel' : 'dator']; const v = VY[vy];
+  const N = o.n || 320; const TEL = vy.startsWith('tel'); const MATT = { ...MATTEN[TEL ? 'tel' : 'dator'] }; if (!TEL && o.skiss === 'B') MATT.namn = { ...MATT.namn, x: -408, fs: 51 }; if (!TEL && o.skiss === 'C') MATT.namn = { ...MATT.namn, x: -384, fs: 45 }; const v = VY[vy];
   const W = Math.round(v.W * (o.k || 1)); const H = Math.round((W * v.th) / v.tw);
   const scen = new THREE.Scene(); scen.background = new THREE.Color('#000');
   let fro = 4711; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
@@ -61,8 +62,8 @@ window.baka = async (vy, o = {}) => {
     const m = patch(new THREE.MeshStandardMaterial({ map: t, side: q.dubbel ? THREE.DoubleSide : THREE.FrontSide, transparent: Boolean(q.klar), polygonOffset: Boolean(q.klar), polygonOffsetFactor: -2 }), 0, q); m.userData.snitt = new THREE.Color('#888'); return m;
   };
   const lys = (c, s) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(s) });
-  const kit = stomme({ THREE, RoundedBoxGeometry }, { TEL, MATT, hal: true }, mat);
-  const { ror, gata } = saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT });
+  const kit = stomme({ THREE, RoundedBoxGeometry }, { TEL, MATT, hal: !o.skiss, skissHal: o.skiss ? halen(o.skiss, { TEL, MATT }) : {} }, mat);
+  const { ror, gata, lj } = saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT, skiss: o.skiss });
 
   // slå ihop per yta, så att varje varv går fort
   kit.grupp.updateMatrixWorld(true);
@@ -97,6 +98,7 @@ window.baka = async (vy, o = {}) => {
     }
     F.position.set(fo.x + 150 + (R() - 0.5) * 16, fo.y + 190 + (R() - 0.5) * 16, MATT.BAK - 250); F.target.position.set(fo.x - 90, 0, 120); F.intensity = 0.55;
     TR.position.set(gata.p[0] + (R() - 0.5) * 26, gata.p[1] + (R() - 0.5) * 20, gata.p[2]); TR.target.position.set(...gata.m); TR.intensity = GATLJUS;
+    if (lj) { const q = lj[0]; TR.angle = q.v; TR.position.set(q.p[0] + (R() - 0.5) * 22, q.p[1] + (R() - 0.5) * 22, q.p[2] + (R() - 0.5) * 14); TR.target.position.set(...q.m); TR.intensity = q.s * (o.gata || 1); }
   }
   // gatljuset kommer bara in genom rutan (väggen är en yta utan hål)
   { const c = duk(512, 512, (g) => { g.fillStyle = '#000'; g.fillRect(0, 0, 512, 512); }); const t = new THREE.CanvasTexture(c); F.position.set(fo.x + 150, fo.y + 190, MATT.BAK - 250); F.target.position.set(fo.x - 90, 0, 120); scen.updateMatrixWorld(true); const k = new THREE.PerspectiveCamera((2 * F.angle * 180) / Math.PI, 1, 40, 1600); k.position.copy(F.position); k.lookAt(F.target.position); k.updateMatrixWorld(); const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => V(fo.x + (x * 95) * fo.s, fo.y + y * 37 * fo.s, MATT.BAK).project(k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.filter = 'blur(2px)'; g.beginPath(); q.forEach((p, i) => g[i ? 'lineTo' : 'moveTo']((p.x + 1) * 256, (1 - p.y) * 256)); g.fill(); F.map = t; }

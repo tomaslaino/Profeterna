@@ -8,7 +8,7 @@ const RUM = path.dirname(new URL(import.meta.url).pathname);
 const PUB = path.join(HERE, '../../public');
 const VYER = ['dator', 'tel', 'dator-nere', 'tel-nere', 'dator-sten', 'dator-affisch', 'tel-sten'];
 const arg = process.argv.slice(2); const pi = arg.indexOf('--prov'); const prov = pi >= 0 ? arg[pi + 1] : null;
-const vyer = arg.filter((a) => VYER.includes(a)); const o = { exp: Number(process.env.EXP || 0) || undefined, gata: Number(process.env.GATA || 0) || undefined, ...(prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: Number(process.env.N || 420) }) };
+const vyer = arg.filter((a) => VYER.includes(a)); const o = { exp: Number(process.env.EXP || 0) || undefined, gata: Number(process.env.GATA || 0) || undefined, skiss: process.env.SKISS || undefined, ...(prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: Number(process.env.N || 420) }) };
 const typ = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2' };
 const srv = http.createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);

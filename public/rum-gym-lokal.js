@@ -140,7 +140,7 @@ export function skivBild(g, kg, x0, y0, S) {
 // Det i rummet som gänget kan stå bakom, stå på eller kasta skugga på. mat(namn): ytan (bara i bakningen; här har allt
 // samma yta, bilden). Allt annat i lokalen (rören, ribbstolen, affischen …) finns bara i bilden (gym-saker.js).
 // hal: öppningen till trappan är ett hål i väggen (i bakningen, som har trappan bakom; här är den en del av bilden).
-export function stomme(kit, { TEL, MATT, hal = false }, mat) {
+export function stomme(kit, { TEL, MATT, hal = false, skissHal = {} }, mat) {
   const { THREE, RoundedBoxGeometry } = kit;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const UPP = V(0, 1, 0);
@@ -156,9 +156,12 @@ export function stomme(kit, { TEL, MATT, hal = false }, mat) {
     const T = MATT.trappa; const a = T.x - T.w / 2; const b = T.x + T.w / 2;
     plan(a + SB, TAK, 'vagg', (a - SB) / 2, TAK / 2, BAK); plan(SB - b, TAK, 'vagg', (b + SB) / 2, TAK / 2, BAK); plan(T.w, TAK - T.h, 'vagg', T.x, (TAK + T.h) / 2, BAK);
   } else plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
-  for (const s of [-1, 1]) plan(1500, TAK, 'vagg', s * SB, TAK / 2, BAK + 750).rotation.y = -s * Math.PI / 2;
+  for (const s of [-1, 1]) {
+    const h = skissHal.sida && skissHal.sida.s === s ? skissHal.sida : null; const del = (z0, z1, y0, y1) => { plan(z1 - z0, y1 - y0, 'vagg', s * SB, (y0 + y1) / 2, (z0 + z1) / 2).rotation.y = -s * Math.PI / 2; };
+    if (h) { del(h.z1, BAK + 1500, 0, TAK); del(h.z0, h.z1, h.y1, TAK); } else del(BAK, BAK + 1500, 0, TAK);
+  }
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
-  plan(2 * SB, 1500, 'tak', 0, TAK, BAK + 750).rotation.x = Math.PI / 2;
+  { const h = skissHal.tak; const del = (x0, x1, z0, z1) => { plan(x1 - x0, z1 - z0, 'tak', (x0 + x1) / 2, TAK, (z0 + z1) / 2).rotation.x = Math.PI / 2; }; if (h) { del(h.x1, SB, BAK, BAK + 1500); del(-SB, h.x1, h.z1, BAK + 1500); } else del(-SB, SB, BAK, BAK + 1500); }
 
   // fönstrets galler (de som går förbi utanför är bakom det)
   {

@@ -4,6 +4,7 @@
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND } from '/rum-gym-lokal.js';
 import { sm94 } from './gym-sm94.js';
 import { stenlyftet } from './gym-stenlyftet.js';
+import { trappan } from './gym-trappor.js';
 
 export const YTOR = {
   vagg: { yta: 'vagg' }, golv: { yta: 'golv', env: 0.55 }, tak: { yta: 'tak' }, plattform: { yta: 'plattform' }, matta: { yta: 'matta' },
@@ -14,12 +15,12 @@ export const YTOR = {
   gummi: { yta: 'slat', farg: '#1b1c1e', r: 0.8 }, plast: { yta: 'slat', farg: '#232528', r: 0.38 }, plastljus: { yta: 'slat', farg: '#5d6266', r: 0.35, m: 0.4 }, svart: { yta: 'slat', farg: '#0b0b0c', r: 0.5 },
   plywood: { yta: 'traliggande', farg: '#a77f49' }, trastaende: { yta: 'trastaende', farg: '#b98a4e' }, traliggande: { yta: 'traliggande', farg: '#c0925a' }, tralangs: { yta: 'tralangs', farg: '#c0925a' }, ramv: { yta: 'traliggande', farg: '#7c5630' }, rams: { yta: 'trastaende', farg: '#7c5630' },
   krita: { yta: 'slat', farg: '#f0eee4', r: 0.95 }, svamp: { yta: 'slat', farg: '#4a4038', r: 1 }, bakelit: { yta: 'slat', farg: '#3a332a', r: 0.3 }, vatten: { yta: 'slat', farg: '#1c2626', r: 0.04 },
-  kalk: { yta: 'slat', farg: '#a59c7e', r: 0.95 }, betong: { yta: 'slat', farg: '#8e897a', r: 0.85 },
+  portgron: { yta: 'slat', farg: '#2c4034', r: 0.4 }, kalk: { yta: 'slat', farg: '#a59c7e', r: 0.95 }, betong: { yta: 'slat', farg: '#8e897a', r: 0.85 },
 };
 
 const DAMM = 0.09; // hur mycket ljus som syns i dammet under en lampa
 
-export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT }) {
+export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT, skiss = null }) {
   const { nat, lada, pinne, plan, V, grupp } = kit;
   const { TAK, BAK, SB } = MATT;
   let fro = 11; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
@@ -42,8 +43,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
 
   const muff = (x, y, z, rad, m) => { const q = pinne(V(x - 8, y, z), V(x + 8, y, z), rad, m, grupp, 28); return q; };
   for (const [y, z, rad, m] of [[TAK - 34, BAK + 46, 15, 'lind'], [TAK - 24, BAK + 92, 8, 'rorm'], [TAK - 22, BAK + 116, 6, 'rost']]) {
-    pinne(V(-SB, y, z), V(SB, y, z), rad, m, grupp, 32);
-    for (let x = -SB + 90; x < SB; x += 230) {
+    const vx = !TEL && skiss === 'B' ? -606 : !TEL && skiss === 'C' ? -592 : -SB; pinne(V(vx, y, z), V(SB, y, z), rad, m, grupp, 32); if (vx === -606) { pinne(V(vx, y, z), V(vx, TAK, z), rad, m, grupp, 32); const k = nat(new THREE.SphereGeometry(rad, 24, 16), m); k.position.set(vx, y, z); }
+    for (let x = Math.max(vx + 50, -SB + 90); x < SB; x += 230) {
       if (m === 'lind') { pinne(V(x, y, z), V(x + 5, y, z), rad + 0.7, 'zink', grupp, 32); } else { muff(x, y, z, rad + 2.4, m); for (const s of [-1, 1]) muff(x + s * 8.5, y, z, rad + 1.4, m).scale.set(1, 0.22, 1); }
     }
     for (let x = -SB + 200; x < SB; x += 310) { pinne(V(x, y, z), V(x, TAK, z), 0.9, 'jarn', grupp, 8); pinne(V(x - 1.6, y, z), V(x + 1.6, y, z), rad + 1, 'jarn', grupp, 28); }
@@ -128,7 +129,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   };
   if (!TEL) {
     // ribbstolen från skolans gymnastiksal
-    const rs = G(-SB, 0, MATT.ribbstol); rs.rotation.y = Math.PI / 2;
+    const rs = G(skiss ? SB : -SB, 0, MATT.ribbstol); rs.rotation.y = (skiss ? -1 : 1) * Math.PI / 2;
     for (const q of [-62, 0, 62]) lada(7, 390, 15, 'trastaende', q, 195, 17, rs, 1.6);
     for (let i = 0; i < 13; i++) { const y = 34 + i * 29; const b = pinne(V(-64, y, 26), V(64, y, 26), 3.6, 'tralangs', rs, 20); b.scale.z = 1.35; }
     for (const y of [70, 320]) for (const q of [-62, 62]) lada(11, 4, 12, 'jarn', q, y, 6, rs);
@@ -202,11 +203,12 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     const kurva = new THREE.CatmullRomCurve3(TEL ? [V(B.x - 70, B.y + 12, B.z - 14), V(B.x - 84, B.y - 20, BAK + 5), V(B.x - 80, B.y - 90, BAK + 3), V(ux - 4, uy + 10, BAK + 4), V(ux, uy, BAK + 9)] : [V(B.x + 70, B.y + 10, B.z - 14), V(B.x + 92, B.y - 8, BAK + 8), V(B.x + 100, B.y - 80, BAK + 4), V(B.x + 108, 24, BAK + 5), V(ux + 6, 34, BAK + 8), V(ux, uy, BAK + 9)]);
     nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart');
   }
+  const lj = skiss ? trappan(skiss, kit, { THREE, karta, duk, lys }, { TEL, MATT }) : null;
   // Trappan upp till gatan, bakom öppningen i väggen (hålet är i stomme): kalkade väggar, betongsteg med järn i kanten och
   // en ledstång. Gatljuset kommer uppifrån, längs stegen och ut på golvet (gata; gym.html), så att varje steg har en ljus
   // ovansida och en mörk framsida.
   const T = MATT.trappa; const STEG = 17; const DJUP = 28; const IN = 12; const N = 24; const LUT = STEG / DJUP; const LANG = IN + N * DJUP; const tak = (d) => T.h + d * LUT;
-  {
+  if (!skiss) {
     const x0 = T.x - T.w / 2; const x1 = T.x + T.w / 2;
     // sidorna, taket och väggens tjocklek: slutna, så att inget annat ljus kommer in
     const sida = new THREE.Shape([[0, -20], [LANG, -20], [LANG, tak(LANG) + 12], [0, tak(0) + 12]].map(([a, b]) => new THREE.Vector2(a, b)));
@@ -231,5 +233,5 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
   { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
 
-  return { ror, gata, RAND };
+  return { ror, gata, lj, RAND };
 }
