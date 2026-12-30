@@ -208,7 +208,8 @@ export function somn(G) {
     // Somnade mitt i lyftet, med händerna kvar på stången (hantlarna i telefonen)
     lyftet(o1, q) {
       const a = andas(o1); const s = q.s; const P = plocka && !MATT.platt ? plocka(o1) : marklyft(o1, 0); P.h.y -= 5 - 0.7 * a; P.bx[2] = 1.2 * a; const Y = E(0, TR.vr, 0);
-      P.hu = huvudet(o1, P, V(0.5 * s, 0.42 + 0.02 * a, 0.72).applyQuaternion(Y), V(-0.1 * s, -0.62, 0.8).applyQuaternion(Y), null); return P;
+      const n = TEL ? [0.6, 0.72, 0.42, -0.3] : [0.52, 0.52, 0.62, -0.5]; // (i telefonen ser man det mer uppifrån)
+      P.hu = huvudet(o1, P, V(n[0] * s, n[1] + 0.02 * a, n[2]).applyQuaternion(Y), V(-0.1 * s, n[3], 0.85).applyQuaternion(Y), null); return P;
     },
     // Står och lutar hela sig mot säcken, med kinden mot lädret och armarna hängande
     sacken(o1, q) {
