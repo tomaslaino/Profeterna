@@ -3591,9 +3591,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     else folj(R.tx, R.ty);
   }
 
-  function frame(dt = 1000 / 30) {
-    const t = now();
-    kamera(dt);
+  // ms: bildrutans tid (loop). Gänget ställs efter den och inte efter klockan när det råkar bli dess tur, så att
+  // stegen mellan bilderna är lika långa också när huvudtråden har mycket att göra. bara: bara gänget (ror i KVAL).
+  function frame(dt = 1000 / 30, ms = null, bara = false) {
+    const t = ms === null || still() ? now() : Math.max(R.tGang || 0, (ms - R.t0) / 1000);
+    R.tGang = t;
+    if (!bara) kamera(dt);
     // (nära videon i telefonen syns inget av det här, lattVideo; rummet ur skärpan står still, urFokus;
     // och bakom draperiet när videon är framme, R.vbak i zoomVideo)
     if (R.vlatt || R.stilla || R.vbak === 'still') return;
@@ -3632,7 +3635,10 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // gänget: varje duk som ändras är en bildruta som grafikkortet måste rita hela rummet i, så det som
     // kan komma i samma bildruta gör det. Sakerna rör sig minst och ritas varannan gång. (Var figurerna
     // på gatan är läggs ut i varje bildruta medan något far förbi, gatan i loop.)
-    if ((WEBKIT || LATT) && !calm()) {
+    if (bara) {
+      if (!(WEBKIT || LATT)) gang();
+      else if (R.ko.length < 2) R.ko.push(gang);
+    } else if ((WEBKIT || LATT) && !calm()) {
       while (R.ko.length) R.ko.shift()();
       R.turUte = !R.turUte;
       if (LATT) {
@@ -3653,6 +3659,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   efterBild.port1.onmessage = () => {
     if (R.on && R.ko.length) R.ko.shift()();
   };
+
+  // Rör sig gänget så fort att det syns i steg i den vanliga takten? (ROR: punkter på skärmen per sekund. Inte
+  // medan man är framme vid något, och inte när datorn nyss inte hann med det, kanna.)
+  const ROR = 25;
+  function rorSig(K, ms) {
+    if (!K.ror || calm() || nara() || R.vbak || R.vlatt || R.stilla || ms < (R.rorVila || 0)) return false;
+    return Boolean(R.fig && R.fig.fart && syns(R.gang)) && R.fig.fart() * (R.k || 1) > ROR && (R.rorNyss = true);
+  }
 
   function loop() {
     cancelAnimationFrame(R.raf);
@@ -3678,14 +3692,24 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // rummet efter fingret och när kameran gled på plats efter en närbild)
       // (glesare när videon är på väg hem, R.vbak i zoomVideo)
       const K = R.vbak === 'gles' ? { ...KVAL[R.kval], takt: Math.min(KVAL[R.kval].takt, VBAK_TAKT) } : KVAL[R.kval];
-      const bild = ms - R.last > 1000 / K.takt - 4;
+      // (rör sig gänget ritas det oftare, ror: går takten jämnt upp i den bara gänget, annars allt)
+      const ror = rorSig(K, ms) ? K.ror : 0;
+      const extra = ror % K.takt === 0 ? ror : 0;
+      const takt = extra ? K.takt : ror || K.takt;
+      const bild = ms - R.last > 1000 / takt - 4;
       if (bild) {
-        R.last = ms;
-        frame(Math.min(100, dt));
+        R.last = R.gangSist = ms;
+        frame(Math.min(100, dt), ms);
         dt = 0;
-      } else if (K.vrid || WEBKIT) {
-        kamera(Math.min(100, dt));
-        dt = 0;
+      } else {
+        if (K.vrid || WEBKIT) {
+          kamera(Math.min(100, dt));
+          dt = 0;
+        }
+        if (extra && ms - R.gangSist > 1000 / extra - 4) {
+          R.gangSist = ms;
+          frame(0, ms, true);
+        }
       }
       gatan(ms);
       // (i Chrome räknas gängets bilder: huvudtråden väcks bara till dem, och till
@@ -3694,7 +3718,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       else if (!TOMMA) {
         if (raw) kanna(ms, raw);
       } else if (bild) {
-        if (R.kannaSist) kanna(ms, ms - R.kannaSist);
+        if (R.kannaSist) kanna(ms, ms - R.kannaSist, takt);
         R.kannaSist = ms;
       }
       if (R.ko.length) efterBild.port2.postMessage(0);
@@ -3704,7 +3728,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // väckning kostar ändå en omräkning av stilen för allt som är animerat,
       // så den väcks först bildrutan före nästa bild (8 ms före: rätt ruta
       // i 60 Hz och högst en ruta för mycket i 120 Hz).
-      const kvar = R.last + 1000 / K.takt - 4 - performance.now();
+      const kvar = (extra ? R.gangSist + 1000 / extra : R.last + 1000 / takt) - 4 - performance.now();
       // (det sista i kön ritas direkt efter den här bildrutan, efterBild)
       if (TOMMA && kvar > 12 && R.ko.length <= 1 && !(K.vrid && R.bildVis) && !R.gatGlid) {
         R.vila = setTimeout(() => { R.raf = requestAnimationFrame(tick); }, kvar - 8);
@@ -3724,16 +3748,17 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // väljer steget och låser det; en fast bild (?rum-t) har annars allt.
   // takt: bilder i sekunden för 3D-delarna och ställningarna på gatan, pr: bildpunkterna i
   // 3D (gånger de vanliga), skugga: skuggorna räknas om var så många bilder,
-  // detalj: gänget byggs av så många trianglar (gånger de vanliga), vrid:
+  // ror: gängets takt när någon rör sig så att det syns (rorSig) – 30 bilder i sekunden är två av skärmens bildrutor
+  // per bild, och en arm i fart går då i synliga steg –, detalj: gänget byggs av så många trianglar (gånger de vanliga), vrid:
   // kameran vrids efter musen i varje bildruta (annars i takten – Chrome
   // räknar om alla rummets lager varje gång världen vrids), enkel: gänget och
   // sakerna utan skuggkarta, miljö och de svaga lamporna (enkeltLjus i rum-3d.js), bild: gängets ljus och
   // skuggor läses ur en färdig bild i stället för att räknas om (rum-ljusbild.js), och gänget är då aldrig
   // glesare än minst bildpunkter per punkt
   const KVAL = [
-    { takt: 30, pr: 1, skugga: 1, detalj: 1, damm: true, vrid: true },
-    { takt: 20, pr: 0.75, skugga: 2, detalj: 0.6, damm: true, vrid: false, bild: true, minst: 1 },
-    { takt: 15, pr: 0.55, skugga: 4, detalj: 0.45, damm: false, vrid: false, bild: true, minst: 0.9 },
+    { takt: 30, ror: 60, pr: 1, skugga: 1, detalj: 1, damm: true, vrid: true, bild: true, minst: 1 },
+    { takt: 20, ror: 30, pr: 0.75, skugga: 2, detalj: 0.6, damm: true, vrid: false, bild: true, minst: 1 },
+    { takt: 15, ror: 30, pr: 0.55, skugga: 4, detalj: 0.45, damm: false, vrid: false, bild: true, minst: 0.9 },
     { takt: 15, pr: 0.5, skugga: 0, detalj: 0.35, damm: false, vrid: false, enkel: true, bild: true, minst: 0.8 },
   ];
   // (i telefonen räknas skuggorna om var tredje bild, och dammet, en stor duk
@@ -3745,8 +3770,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // (3: 2026-11-15 gjorde gatans oskärpa bildrutan så dyr i datorn att rummet kunde gå ner ett steg i onödan,
   // och steget sparades i tre dagar; med en ny nyckel börjar alla om. 4: likadant 2026-11-18–19 med dem som går och
   // kör förbi framför affären, som ritades om från grunden i varje bildruta, ritaFramMjuk i rum-ute.js. 5: hacket
-  // medan delarna startade räknades med till 2026-12-28, R.framme)
-  const KVAL_NYCKEL = 'rum-kval5';
+  // medan delarna startade räknades med till 2026-12-28, R.framme. 6: steg 0 blev tre gånger lättare 2026-12-30)
+  const KVAL_NYCKEL = 'rum-kval6';
   // Där rummet börjar, efter vad enheten säger om sig själv: kommer rummet upp på
   // ett för högt steg byggs gänget om för varje steg ner, och det är det som hackar
   // mest. (Safari säger ingenting, där får kanna känna efter.)
@@ -3890,28 +3915,38 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // självt – inte medan kameran är framme vid något eller på väg tillbaka,
   // inte medan 3D-delarna startar och inte när fliken är dold – och två
   // dåliga perioder i rad tar ett steg ner.
-  function kanna(ms, dt) {
+  // (takten är den gänget ritas i just nu, ror. Hinner datorn inte med medan gänget ritas oftare är det den extra
+  // takten som får vila först, en minut och sedan dubbelt så länge var gång, innan något ser sämre ut)
+  function kanna(ms, dt, takt = KVAL[R.kval].takt) {
     if (R.kvalLas || R.kval >= KVAL.length - 1) return;
     const K = R.kanna || (R.kanna = { fran: ms + 5000, n: 0, sum: 0, hack: 0, daliga: 0 });
     if (document.hidden || dt > 2000 || nara() || !R.fig || !R.framme || (LATT && (R.turGar || TUR.length))) {
       K.fran = Math.max(K.fran, ms + 1500);
-      K.n = K.sum = K.hack = 0;
+      K.n = K.sum = K.hack = K.vant = 0;
       return;
     }
     if (ms < K.fran) return;
     K.n++;
     K.sum += dt;
     // (i Chrome är dt tiden mellan gängets bilder, loop)
-    const takt = KVAL[R.kval].takt;
+    K.vant = (K.vant || 0) + (dt * takt) / 1000;
     if (dt > (TOMMA ? Math.max(50, 1500 / KVAL[R.kval].takt) : 50)) K.hack++;
     if (K.sum < 2000) return;
     // (stadiga 30 bilder i sekunden är en telefon i strömsparläge – det blir
     // inte bättre av att gänget ritas glesare)
     const bps = (K.n / K.sum) * 1000;
-    const andel = TOMMA ? bps / takt : bps / 60;
+    const andel = TOMMA ? K.n / K.vant : bps / 60;
     const dalig = (TOMMA ? andel < (LATT ? 0.7 : 0.8) : bps < 45 && Math.abs(bps - 30) > 3) || K.hack > K.n * 0.1;
     K.daliga = dalig ? K.daliga + 1 : 0;
-    K.n = K.sum = K.hack = 0;
+    K.n = K.sum = K.hack = K.vant = 0;
+    const rorde = R.rorNyss;
+    R.rorNyss = false;
+    if (dalig && rorde) {
+      R.rorPaus = Math.min(16 * 6e4, (R.rorPaus || 3e4) * 2);
+      R.rorVila = ms + R.rorPaus;
+      K.daliga = 0;
+      return;
+    }
     if (K.daliga < 2) return;
     // ett steg ner, och en stund innan det räknas igen. Går det långt under
     // halva takten är ett steg i taget bara fler ombyggnader: direkt till botten.
@@ -5099,13 +5134,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     return true;
   }
   // Gymmet AK Tretton (rum-gym.js), bakom porten till vänster om affären: ett klick på porten på fasaden och man går in
-  // medan det mörknar; Tillbaka, Esc och bakåt går ut på gatan igen. Gymmet ritas i gängets duk, som så länge flyttas
+  // medan det mörknar; trappan i gymmet, Tillbaka, Esc och bakåt går ut på gatan igen. Gymmet ritas i gängets duk, som så länge flyttas
   // dit (verkstad i rum-3d.js), och fasaden släpper sina dukar (vila), så att telefonen aldrig har båda i minnet.
   function gymmet(pa = true, glid = !calm()) {
     if (!pa) {
       const G = R.gym;
       if (!G) return false;
       R.gym = null;
+      lagerUt('affischen');
       lagerUt('gymmet');
       const hem = () => {
         if (G.g) {
@@ -5157,9 +5193,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
       return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
+        upp: () => gymmet(false),
         radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
         // (den du är: samma val som i affären, och det följer med mellan rummen)
-        vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu } });
+        vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu },
+        lager: (ut) => (ut ? lager('affischen', ut) : lagerUt('affischen')) });
     };
     let bygge = null;
     const inne = async () => {
@@ -8937,7 +8975,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // ute på trottoaren (fasad): Esc går in igen (eller från löpsedelsstället tillbaka ut), och inget annat i
       // rummet går att nå därifrån
       if (R.gym) {
-        if (k === 'escape') gymmet(false);
+        // (från en affisch: tillbaka in i gymmet)
+        if (k === 'escape' && !(R.gym.g && R.gym.g.bak())) gymmet(false);
         return;
       }
       if (R.fasad) {
