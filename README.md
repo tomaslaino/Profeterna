@@ -2750,6 +2750,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   på gymmet - som om vi vore proffs". Se *Proffsminerna* under [Gymmet](#gymmet). Halvbråken slutar med en nick i stället för
   skratt. Provat i headless Chrome i dator- och telefonstorlek: alla fem halvbråken och sjutton simulerade minuter. Inte provat i
   en riktig telefon.
+- **Helt slut i gymmet (2026-12-30, användarens önskemål):** "Kan du få någon som då och då är helt utmattad på gymmet som
+  bara sitter/ligger ner". Se *Den som är helt slut* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och
+  telefonstorlek, över två timmar simulerad tid: inga ryck, ingen går på den som ligger, inga händer eller huvuden genom
+  golvet, och den som kallas till mattan eller stången är på benen inom några sekunder. Inte provat i en riktig telefon.
 - **Välj station i gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att man klickar på någon i gymmet och
   därefter väljer en station som man ställer sig vid och tränar". Se *Välja station* under [Gymmet](#gymmet). Provat med
   riktiga klick i headless Chrome i dator- och telefonstorlek, på tvären och i lugnt läge, och med slumpade val under två och
@@ -9012,6 +9016,16 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
   direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. Telefonen på höjden har ingen
   säck, för där finns ingen plats. I provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
+- **Den som är helt slut** (2026-12-30, [public/rum-gym-slut.js](public/rum-gym-slut.js)): då och då, efter ett tungt set, går
+  någon till mattan, står med händerna på knäna och sätter sig eller faller ihop. Där blir hen kvar ungefär en minut medan de
+  andra två fortsätter. Fem ställningar (`STALL`): sitter med huvudet hängande, sitter med händerna bakom sig och näsan i
+  vädret, på rygg med armarna utåt, på rygg med händerna på magen, och på mage med kinden i mattan. Var och en har sina sätt
+  (`SATT`), aldrig samma person två gånger i rad (`lust`), och en till tre minuter mellan gångerna. Ibland ligger någon redan
+  där när man kommer in. Hen lyfter huvudet någon gång för att se hur det går för de andra, och ibland kommer hen halvvägs upp
+  och faller tillbaka (`forsok`). Huvudet vilar mot golvet hur stort det än är (`vilar`). De andra går runt den som ligger
+  (`o1.ytor` i `staende`), gör inga situps där och börjar inget halvbråk, men medicinbollen kastar de gärna över hen. Kallas
+  någon till mattan eller stången reser hen sig direkt. Ett klick på den som ligger ger en trött hand i luften (`EGNA.nere` i
+  rum-gym-klick.js). I provläget: `__gym.UT.tvinga(person, ['bakat', 'rygg'])`.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
@@ -9066,10 +9080,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   telefonen är det bänken, hantlarna, spegeln och mattan. Ett tryck på ringen eller redskapet, och hen nickar, lägger ifrån
   sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Ringen
   ligger kvar tills hen är framme. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
-  `ivagen`), och den som skickas till bänken får någon som passar. Skulden och den gemensamma stången går före. Ett klick på
+  `ivagen`), och den som skickas till bänken får någon som passar. Skulden och den gemensamma stången går före, och
+  sedan går hen dit hen var på väg. Ett klick på
   tomt golv släpper valet, och efter femton sekunder försvinner ringarna av sig själva (`KVAR`). `o1.vill` är dit hen är
   skickad men inte har börjat gå, `o1.bad` det hen gör för att någon bad om det. Ett klick till på dig själv räknas som tio
-  på skulden bara när du redan är vald. Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
+  på skulden bara när du redan är vald. Den som är helt slut reser sig när hen skickas någonstans, eller när någon annan
+  ska till mattan. Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
   plats i nästa bild.
 - **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
