@@ -2738,6 +2738,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   för alla paren, och många pass på tolv simulerade minuter med kallelser till mattan mitt i. Inte provat i en riktig
   telefon. Samtidigt rättades ett fel: i telefonen slutade alla träna för gott när någon hade betalat, för den som
   hejade stod i vägen för bänken.
+- **Spegeln i gymmet (2026-12-30, användarens önskemål):** "ordna så att vi går runt ibland och spänner oss ibland på gymmet.
+  Gärna framför en spegel". Se *Spegeln och poserna* under [Gymmet](#gymmet). Mätt över sju till åtta simulerade minuter i
+  headless Chrome i dator- och telefonstorlek: alla tre kommer dit, ungefär en gång i minuten sammanlagt, ingen är närmare
+  någon annan än en meter på vägen, och en pose släpps på två sekunder när någon kallas till mattan. Samtidigt rättades att
+  gymmet inte gick att öppna om någon slog på säcken just när rummet byggdes. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9048,6 +9053,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   telefonen, med en trappa upp mot gatan. Ett klick på den går ut på gatan, som Tillbaka (`upp` till `gymmet` i rum.js).
   Trappan finns bara i bilden: i bakningen är öppningen ett hål i väggen (`hal` i `stomme`), och gatljuset faller längs
   stegen och ut på golvet (`gata` i gym-saker.js, `GATLJUS` i gym.html). Ribbstolen står på vänstra sidoväggen.
+- **Spegeln och poserna** (2026-12-30, [public/rum-gym-spegel.js](public/rum-gym-spegel.js) och
+  [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) mellan trappan och stenlyftet
+  i datorn, under tavlan i telefonen, där den är vriden en aning så att man inte skymmer sin egen spegelbild. Mellan
+  övningarna går den tredje ibland en runda (`runda`): oftast till spegeln, ibland till affischen eller fönstret, och ibland
+  spänner hen sig mitt på golvet. Sju poser, två eller tre i taget. DL är grundlig, DT byter fort och är nöjd med det mesta,
+  och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar och skrattar. Efteråt andas
+  hen ut, nickar eller skakar på huvudet åt det hen såg och går därifrån lite bredare än nyss. Bänken får vänta en stund på
+  den som poserar, men inte skulden. Ingen går till spegeln medan någon boxas eller två tränar ihop, och ingen boxas medan
+  någon poserar. Händerna går runt huvudet mellan poserna (`runt`).
+  Spegelbilden är på riktigt: gänget ritas en gång till ur en kamera bakom glaset, varannan bild när ingen står nära, och inte
+  alls när glaset är tomt. Rummet i spegeln är en bakad bild för sig (`gym-dator-spegel`, `gym-tel-spegel`), med klädskåpen
+  och bänken bakom kameran, som annars aldrig syns (`framsidan` i gym-saker.js).
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,

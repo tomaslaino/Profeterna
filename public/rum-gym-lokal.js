@@ -34,13 +34,15 @@
 
 import { gatan } from './rum-gym-fonster.js';
 
+import { spegelPlan, spegeln } from './rum-gym-spegel.js';
+
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
 
 // Hur mycket bilderna visar: halva bredden och halva höjden, som tangens av vinkeln från kamerans mitt. Större än det
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
-// -nere: vyn vid mattan (nere i MATTEN). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
-export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 }, 'dator-sten': { tw: 0.86, th: 0.42, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.42, W: 2860, exp: 1.85 }, 'tel-sten': { tw: 0.3, th: 0.57, W: 1040 } };
+// -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
+export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 }, 'dator-sten': { tw: 0.86, th: 0.42, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.42, W: 2860, exp: 1.85 }, 'tel-sten': { tw: 0.3, th: 0.57, W: 1040 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 }, 'tel-spegel': { tw: 0.16, th: 0.2, W: 640 } };
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
 export const NARA = ['sten', 'affisch'];
@@ -51,7 +53,9 @@ export function naraVy(MATT, id) {
 export function bakKamera(THREE, MATT, namn) {
   const vy = VY[namn]; const id = NARA.find((x) => namn.endsWith(`-${x}`)); const K = id ? naraVy(MATT, id) : namn.endsWith('-nere') ? MATT.nere : MATT.kamera;
   const k = new THREE.PerspectiveCamera((2 * Math.atan(vy.th)) / DEG, vy.tw / vy.th, 10, 6000);
-  k.position.set(...K.p); k.lookAt(...K.m); k.updateMatrixWorld();
+  k.position.set(...K.p); k.lookAt(...K.m);
+  if (namn.endsWith('-spegel')) { const P = spegelPlan(THREE, MATT); k.position.copy(P.oga(k.position)); k.lookAt(P.C); }
+  k.updateMatrixWorld();
   return k;
 }
 
@@ -76,7 +80,7 @@ function packaUpp(namn, bredd = 0) {
 const vyNamn = (TEL) => (TEL ? 'tel' : 'dator');
 if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) {
   const n = vyNamn(innerHeight > innerWidth);
-  for (const s of ['', '-ljus']) { if (n === 'dator' && Math.min(innerWidth, innerHeight) < 500) hamta(`gym-${n}${s}`).catch(() => {}); else { const l = packaUpp(`gym-${n}${s}`); l.catch(() => uppackade.delete(`gym-${n}${s}|0`)); uppackade.set(`gym-${n}${s}|0`, l); } }
+  for (const s of ['', '-ljus', '-spegel']) { if (n === 'dator' && Math.min(innerWidth, innerHeight) < 500) hamta(`gym-${n}${s}`).catch(() => {}); else { const l = packaUpp(`gym-${n}${s}`); l.catch(() => uppackade.delete(`gym-${n}${s}|0`)); uppackade.set(`gym-${n}${s}|0`, l); } }
 }
 
 // ---------- former ----------
@@ -345,7 +349,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     kast.push(t);
     return t;
   };
-  const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {});
+  const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {}); const ispegeln = bilden(`gym-${namn}-spegel`, { colorSpace: THREE.SRGBColorSpace }, VY[`${namn}-spegel`]);
   const bakM = (n) => { const k = bakKamera(THREE, MATT, n); return new THREE.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); };
   const LJ = MATT.ljus;
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
@@ -363,7 +367,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     defines: { ...(karta ? { KARTA: 1 } : {}), LAMPOR: MATT.lampor.length, LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
     uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uRor: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 24, z)) } },
   });
-  const skuggScen = new THREE.Scene(); kast.push(skuggYta);
+  const skuggScen = new THREE.Scene(); kast.push(skuggYta); let SP = null; let rummet = null;
   let over = null; const ovanpa = [];
   {
     const S = stomme(v, { TEL, MATT }, () => yta).grupp;
@@ -372,7 +376,8 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     const rum = new THREE.Mesh(mergeGeometries(l, false), yta); for (const g of l) g.dispose();
     rum.frustumCulled = false; rum.matrixAutoUpdate = false;
     const sk = new THREE.Mesh(rum.geometry, skuggYta); sk.frustumCulled = false; sk.matrixAutoUpdate = false;
-    scen.add(rum); skuggScen.add(sk);
+    scen.add(rum); skuggScen.add(sk); rummet = rum;
+    SP = spegeln(v, { MATT, scen, rum: rum.geometry, bild: ispegeln, bakM: bakM(`${namn}-spegel`), kast, fram: BAK + 1500, SB: MATT.SB });
     // Rummet en gång till, ovanpå gänget: så tonas de som står mellan kameran och affischen bort (nara). Först rummets
     // eget djup, i ett tomt djup, så att bänken fortfarande är framför golvet (en aning längre bort, annars blir det ränder
     // där de två ritningarna inte räknar lika).
@@ -473,10 +478,11 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     const x = Math.max(0, Math.min(1, (m - 0.1) / 0.6)); yta.uniforms.uMix3.value = nu3 && nu3.klar ? x * x * (3 - 2 * x) * syns : 0; yta.uniforms.uNara.value = m;
     for (const k of [...konor, lampan]) k.visible = m < 0.05;
     // gänget tonas bort innan kameran är framme vid någon av dem
-    const b = Math.max(0, Math.min(1, (m - 0.08) / 0.32)); const f = b * b * (3 - 2 * b); over.uniforms.uTackning.value = yta.uniforms.uFri.value = f; for (const q of ovanpa) q.visible = f > 0;
+    const b = Math.max(0, Math.min(1, (m - 0.08) / 0.32)); const f = b * b * (3 - 2 * b); over.uniforms.uTackning.value = yta.uniforms.uFri.value = f; for (const q of ovanpa) q.visible = f > 0; SP.fri(f);
   }
   const klar0 = new THREE.Color();
-  function mala(kam) {
+  // (ispegel: det som kan synas i spegeln)
+  function mala(kam, ispegel = [], glesa = false) {
     scen.updateMatrixWorld();
     if (karta) {
       scen.traverse((x) => { if (x.isMesh) { if (x.castShadow) x.layers.enable(1); else x.layers.disable(1); } });
@@ -486,6 +492,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
       r.setClearColor(klar0, a);
     }
     r.setRenderTarget(skuggRut); r.render(skuggScen, kam);
+    SP.mala(kam, ispegel, [rummet, ...ovanpa], glesa);
     r.setRenderTarget(null); r.render(scen, kam);
   }
 
@@ -736,5 +743,5 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   };
 
   return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

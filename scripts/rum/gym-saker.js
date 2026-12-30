@@ -2,6 +2,7 @@
 // låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND } from '/rum-gym-lokal.js';
+import { spegelPlan } from '/rum-gym-spegel.js';
 import { sm94 } from './gym-sm94.js';
 import { stenlyftet } from './gym-stenlyftet.js';
 
@@ -158,7 +159,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     }
     lada(170, 3, 42, 'plywood', 0, 116.4, 0, g, 0.6);
     // burken
-    const bu = G(-518, 0, BAK + 60); bu.rotation.y = 0.5;
+    const bu = G(MATT.burk[0], 0, MATT.burk[1]); bu.rotation.y = 0.5;
     nat(new THREE.CylinderGeometry(25, 25, 54, 64, 1, true), 'gummi', bu).material = karta(duk(2048, 512, (c, W, H) => { c.scale(2, 2); W = 1024; H = 256; c.fillStyle = '#d2ab28'; c.fillRect(0, 0, W, H); c.fillStyle = '#15161a'; c.fillRect(0, 0, W, 34); c.fillRect(0, H - 26, W, 26); c.fillStyle = '#9c241c'; c.font = '104px Anton'; c.textAlign = 'center'; for (const q of [256, 768]) c.fillText('GAINER', q, 160); c.font = '30px Skrivmaskin'; c.fillStyle = '#15161a'; for (const q of [256, 768]) c.fillText('5 KG BANAN', q, 206); flackar(c, W, H, 22, (a) => `rgba(60,44,14,${a})`, 0.05, 0.25, 20, 90); }), { r: 0.42 });
     bu.children[0].position.y = 28; sv([[0, 6], [23, 6], [26.4, 4.4], [26.4, -4], [25, -5]], 64, 'plast', bu, 0, 57, 0); sv([[25.4, 2], [25.4, -2], [0, -2]], 64, 'plast', bu, 0, 2, 0);
   }
@@ -241,5 +242,31 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
   { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
 
+  // spegelns ram (glaset med spegelbilden ligger i rum-gym-spegel.js; det mörka här bakom syns bara i skuggorna)
+  {
+    const P = spegelPlan(THREE, MATT); const g = G(P.C.x, P.C.y, P.C.z); g.quaternion.copy(P.q); const B = 8;
+    lada(P.w + 4, P.h + 4, 3, 'svart', 0, 0, -2.2, g, 0.5);
+    for (const s of [-1, 1]) { lada(P.w + 2 * B, B, 7, 'ramv', 0, s * (P.h + B) / 2, 0, g, 1.8); lada(B, P.h, 6.4, 'rams', s * (P.w + B) / 2, 0, 0, g, 1.8); }
+  }
+
   return { ror, gata, RAND };
+}
+
+// Rummets främre del, bakom kameran: den syns bara i spegeln. En vägg till, och klädskåpen med bänken framför (i datorn
+// längs vänstra väggen, i telefonen mitt emot spegeln).
+export function framsidan(kit, { THREE }, { TEL, MATT }) {
+  const { nat, lada, pinne, plan, V, grupp } = kit; const { TAK, BAK, SB } = MATT; const fram = BAK + 1500;
+  plan(2 * SB, TAK, 'vagg', 0, TAK / 2, fram).rotation.y = Math.PI;
+  const g = new THREE.Group(); grupp.add(g); if (TEL) { g.position.set(-470, 0, fram); g.rotation.y = Math.PI; g.scale.x = -1; } else { g.position.set(-SB, 0, 330); g.rotation.y = Math.PI / 2; g.scale.x = -1; }
+  const n = TEL ? 11 : 17; const B = 41; const H = 192; const D = 44;
+  lada(n * B, 12, D - 6, 'svart', (n * B) / 2, 6, D / 2, g);
+  for (let i = 0; i < n; i++) {
+    const x = (i + 0.5) * B; const s = nat(new THREE.BoxGeometry(B, H, D - 3), 'stal', g); s.position.set(x, 12 + H / 2, (D - 3) / 2);
+    // (en dörr står på glänt)
+    const d = new THREE.Group(); d.position.set(x - B / 2 + 1.4, 12 + H / 2, D - 2); g.add(d); if (i === (TEL ? 7 : 4)) d.rotation.y = -0.5;
+    lada(B - 2.8, H - 5, 2.4, i % 5 === 3 ? 'jarn' : 'stal', (B - 2.8) / 2, 0, 0, d, 0.8);
+    for (let j = 0; j < 5; j++) { lada(19, 1.5, 1, 'svart', (B - 2.8) / 2, H / 2 - 16 - j * 4.2, 1.1, d, 0.2); lada(19, 1.5, 1, 'svart', (B - 2.8) / 2, -H / 2 + 16 + j * 4.2, 1.1, d, 0.2); }
+    lada(2.6, 11, 3, 'krom', B - 7.5, 4, 2.2, d, 0.8); lada(9, 5, 0.8, 'emaljin', (B - 2.8) / 2, H / 2 - 44, 1.5, d, 0.3);
+  }
+  lada(n * B - 90, 4, 32, 'traliggande', (n * B) / 2, 45, D + 74, g, 1.4); for (const x of [70, (n * B) / 2, n * B - 70]) for (const q of [-11, 11]) pinne(V(x, 0, D + 74 + q), V(x, 44, D + 74 + q), 2.2, 'jarn', g, 12);
 }
