@@ -172,7 +172,7 @@ export async function gym(o) {
   let forsta = o.data(); forsta.catch(() => {});
   const typsnitt = Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px VT323'].map((f) => document.fonts.load(f).catch(() => {})));
   await typsnitt;
-  const L = lokal(v, { TEL, MATT });
+  const L = lokal(v, { TEL, MATT, frys: o.frys, stilla: o.calm && o.frys == null });
   const { scen, ror, kast } = L;
   const kam = new THREE.PerspectiveCamera(MATT.kamera.fov, 1, 10, 6000);
   const byggs = L.bygg(kam);

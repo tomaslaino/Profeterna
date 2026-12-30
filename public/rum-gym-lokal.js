@@ -18,6 +18,7 @@
 //     v: verkstaden i rum-3d.js (gängets duk och byggare)
 //     TEL: telefonen på höjden (smalare och högre rum, hantlar i stället för plattformen)
 //     MATT: var allt står (MATTEN i rum-gym.js)
+//     frys, stilla: en fast tid i sekunder (?rum-t), och utan rörelser: fönstret (rum-gym-fonster.js)
 //     nere(m)                    hur långt ner mot mattan kameran är (0–1): bilden och ljuset följer med; hamtaNere() före
 //     lagstang                   stången ni lastar tillsammans: visa(kg), glid(x), boj(cm), grupp
 //     tavla.stor(text, forra)    en stor siffra i stället för skulden, med den förra bortsuddad under
@@ -26,7 +27,9 @@
 //     klocka.satt(text, svag)    siffrorna
 //     bandspelare.pa(true)       lampan
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
-//     tick(t)                    droppen, benen i fönstret och den trötta glödlampan
+//     tick(t)                    droppen, de som går förbi fönstret och den trötta glödlampan
+
+import { gatan } from './rum-gym-fonster.js';
 
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
@@ -143,7 +146,7 @@ export function stomme(kit, { TEL, MATT }, mat) {
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
   plan(2 * SB, 1500, 'tak', 0, TAK, BAK + 750).rotation.x = Math.PI / 2;
 
-  // fönstrets galler (benen utanför går förbi bakom det)
+  // fönstrets galler (de som går förbi utanför är bakom det)
   {
     const fo = MATT.fonster; const g = new THREE.Group(); g.position.set(fo.x, fo.y, BAK); g.scale.setScalar(fo.s); grupp.add(g);
     const [FW, FH] = FONSTER;
@@ -288,7 +291,7 @@ void main() {
   gl_FragColor.rgb += (brus(gl_FragCoord.xy + 17.0) - 0.5) / 255.0;
 }`;
 
-export function lokal(v, { TEL, MATT }) {
+export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   const { THREE, r, mergeGeometries, LATT, canvasTex } = v;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const { TAK, BAK } = MATT;
@@ -431,19 +434,16 @@ export function lokal(v, { TEL, MATT }) {
     r.setRenderTarget(null); r.render(scen, kam);
   }
 
-  // ---------- fönstret i trottoarens höjd: benen som går förbi ----------
+  // ---------- fönstret i trottoarens höjd: de som går förbi ----------
 
   const fo = MATT.fonster;
   const [FW, FH] = FONSTER;
-  const bt = canvasTex(380, 148, (c, W, H) => {
-    c.fillStyle = '#07080a';
-    for (const [bx, k] of [[150, 1], [206, -1]]) {
-      c.save(); c.translate(bx, 0); c.transform(1, 0, k * 0.2, 1, 0, 0); c.fillRect(-9, 0, 19, H - 24); c.restore();
-      c.beginPath(); c.ellipse(bx + k * 26 + 7, H - 20, 20, 7, 0, 0, 7); c.fill();
-    }
-  });
-  const benen = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshBasicMaterial({ map: bt, transparent: true, opacity: 0.94 }));
-  benen.position.set(fo.x, fo.y, BAK + 3 * fo.s); benen.scale.setScalar(fo.s); benen.visible = false; ror.add(benen);
+  // (en egen duk framför den bakade rutan, bakom gallret: rum-gym-fonster.js)
+  const gata = gatan({ W: FW, H: FH, px: LATT ? 2 : 3, frys, stilla });
+  const gataT = new THREE.CanvasTexture(gata.duk); Object.assign(gataT, { colorSpace: THREE.SRGBColorSpace, generateMipmaps: false, minFilter: THREE.LinearFilter });
+  // (in under karmen på alla sidor, så att den bakade rutan inte skymtar i kanten)
+  const ruta = new THREE.Mesh(new THREE.PlaneGeometry(FW + 5, FH + 5), new THREE.MeshBasicMaterial({ map: gataT, toneMapped: false }));
+  ruta.position.set(fo.x, fo.y, BAK + 3 * fo.s); ruta.scale.setScalar(fo.s); ruta.visible = false; ror.add(ruta);
 
   // ---------- stängerna och hantlarna ----------
 
@@ -665,10 +665,8 @@ export function lokal(v, { TEL, MATT }) {
     // (genomskinlig, och utdragen när den faller fort: annars en vit prick mitt på affischen)
     droppe.scale.set(1, 1 + 1.6 * Math.min(1, fall * 2), 1).multiplyScalar(fall > 0 ? 1 : 0.3 + 0.9 * p); droppe.material.opacity = 0.55 - 0.3 * Math.min(1, fall * 2);
     droppe.visible = droppe.position.y > 48;
-    // någon går förbi ute, ungefär var fjortonde sekund, åt vartannat håll
-    const n = Math.floor(t / 14); const g = (t % 14) / 3.4; const at = n % 2 ? 1 : -1;
-    benen.visible = g < 1;
-    if (benen.visible) { benen.material.map.offset.x = at * (0.95 - 1.9 * g); benen.position.y = fo.y + 1.2 * Math.abs(Math.sin(g * 11)); }
+    // de som går förbi ute
+    if (gata.rita(performance.now())) { gataT.needsUpdate = true; ruta.visible = true; }
     // den trötta glödlampan över bänken blinkar till då och då
     const b = t % 23; const sl = (b > 11 && b < 11.09) || (b > 11.2 && b < 11.26);
     yta.uniforms.uBlink.value.w = sl ? 0.4 : 0;
