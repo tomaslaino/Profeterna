@@ -14,7 +14,7 @@
 .gym-knapp.bort:focus-visible { outline: none; }
 /* (trappans knapp har trappans form: ringen runt den ritas utan att klippas) */
 .gym-knapp[data-gym=trappa]:focus-visible { clip-path: none !important; outline-offset: -2px; }
-@media (hover: hover) { .gym-knapp:not(:disabled, .bort):hover { background: radial-gradient(closest-side, rgba(255, 250, 225, 0.13), rgba(255, 250, 225, 0)); } }
+@media (hover: hover) { .gym-knapp:not(:disabled, .bort, .station):hover { background: radial-gradient(closest-side, rgba(255, 250, 225, 0.13), rgba(255, 250, 225, 0)); } }
 /* (in genom porten: fasaden förstoras mot den medan det mörknar) */
 .rum-fasad.till-porten { transform-origin: var(--port-x) var(--port-y); transition: scale 0.42s cubic-bezier(0.5, 0, 0.75, 0.6); scale: 1.35; }
 @media (prefers-reduced-motion: reduce) { .gym-morker, .rum-fasad.till-porten { transition: none; } }

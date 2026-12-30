@@ -3,9 +3,9 @@
 // affisch eller fönstret, eller en pose mitt på golvet för de andra. Bara en i taget, och den som behövs någon annanstans
 // slutar (bryt).
 //
-//   poser(G) → { lust(o1), runda(o1, bryt, behovs), vem(), steg(o1, dt), brostet(o1), muskel(o1, i, S, K, W), ny(o1) }
+//   poser(G) → { lust(o1), runda(o1, bryt, behovs, bara), vem(), steg(o1, dt), brostet(o1), muskel(o1, i, S, K, W), ny(o1) }
 //     upptagen(o1): någon annan står framför spegeln, eller är på väg dit
-//     runda: hela besöket, en generator som allt annat de gör (→ false om det inte finns någonstans att gå)
+//     runda: hela besöket, en generator som allt annat de gör (bara: direkt till spegeln)
 //     muskel: överarmen som sväller (S, K, W: axeln, armbågen och handleden, i rummet)
 //
 // En pose är armarna som en funktion (p, F, u), som HANG och HOFT: u = { i: armen som visas upp, k: hur hårt hen tar i,
@@ -187,10 +187,10 @@ export function poser(G) {
   }
   const lust = (o1) => !vem && !G.pagar() && nu() > nasta && o1.slut < 0.35 && IH.fritt(o1, 'spegel');
   // (bryt: måste sluta nu; behovs: någon väntar på hen när det är klart)
-  function* runda(o1, bryt, behovs = bryt) {
+  function* runda(o1, bryt, behovs = bryt, bara = false) {
     const t0 = lott(); const golv = ['andan', 'vilaF'].filter((n) => IH.fritt(o1, n)); const saker = Object.keys(TI).filter((n) => IH.fritt(o1, TI[n].nod) && n !== o1.tittF);
     vem = o1; G.slapp(o1); o1.blick = null; o1.gest = -1;
-    if (t0 < 0.2 && saker.length) { const n = o1.tittF = saker[Math.floor(slump(0, saker.length - 0.001))]; yield* titta(o1, bryt, n); if (!bryt() && slump() < 0.6 && IH.fritt(o1, 'spegel')) yield* spegel(o1, bryt); } else if (t0 < 0.34 && golv.length) yield* golvet(o1, bryt, golv[0]);
+    if (bara) yield* spegel(o1, bryt); else if (t0 < 0.2 && saker.length) { const n = o1.tittF = saker[Math.floor(slump(0, saker.length - 0.001))]; yield* titta(o1, bryt, n); if (!bryt() && slump() < 0.6 && IH.fritt(o1, 'spegel')) yield* spegel(o1, bryt); } else if (t0 < 0.34 && golv.length) yield* golvet(o1, bryt, golv[0]);
     else yield* spegel(o1, bryt);
     o1.blick = null; o1.minNu = 'bas'; o1.spantM = o1.pumpM = 0; o1.pos = null; nasta = nu() + lott(22, 48);
     // och undan, så att spegeln är ledig
