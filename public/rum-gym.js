@@ -811,7 +811,9 @@ export async function gym(o) {
   // bänken är ledig, och alla har fått hämta andan efter förra setet
   const ledig = () => !Bk.pressar && t > Bk.vila;
   // näst på tur: den som pressade för längst sedan
-  const naste = () => folk.filter((x) => x !== SK.nu).sort((a, b) => a.senast - b.senast)[0];
+  // (den som har hejat och står kvar intill bänken tar nästa set: där är det annars inte plats för någon annan att gå förbi)
+  const intill = () => folk.find((x) => x !== SK.nu && !x.vart && /^heja/.test(x.var) && Math.hypot(x.x - IH.NAT.noder.bank[0], x.z - IH.NAT.noder.bank[1]) < 100);
+  const naste = () => intill() || folk.filter((x) => x !== SK.nu).sort((a, b) => a.senast - b.senast)[0];
   // den som ska passa: den av de andra som pressade senast (då är den tredje utvilad och näst på tur)
   const passare = () => Bk.pressar && folk.filter((x) => x !== SK.nu && x !== Bk.pressar && x.slut < 0.45).sort((a, b) => b.senast - a.senast)[0];
   const huvudet = (o1) => V(0, o1.F.torso + o1.F.neck + 50, 0).applyQuaternion(o1.P.q).add(o1.P.h);

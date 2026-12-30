@@ -41,7 +41,7 @@ const NAT = {
       n1: [-180, -220], n2: [-226, -90], tredje: [-146, -5], hejaV: [-130, 70], hejaH: [116, 40],
       vilaH: [214, 96], vilaF: [-196, 150], andan: [-138, 182], brakV: [-72, 214], brakH: [72, 214], matta: [0, 216], mb: [-76, 236], k: [132, 250], lyft0: [-194, 356], lyft1: [-76, 356], lyft2: [42, 356],
     },
-    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-f f-bank f-hejaH f-hejaV hejaV-tredje v1-n1 n1-n2 n2-tredje hejaV-vilaF hejaV-andan vilaF-andan vilaF-lyft0 andan-lyft0 bank-hejaH f-matta f-mb matta-mb mb-lyft1 matta-lyft2 matta-k hejaH-r1 hejaH-k r1-vilaH vilaH-k vilaH-hejaH k-lyft2 lyft0-lyft1 lyft1-lyft2 hejaV-matta hejaH-matta andan-matta brakV-hejaV brakV-andan brakV-mb brakH-hejaH brakH-bank brakH-k',
+    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-f f-bank f-hejaH f-hejaV hejaV-tredje v1-n1 n1-n2 n2-tredje hejaV-vilaF hejaV-andan vilaF-andan vilaF-lyft0 andan-lyft0 bank-hejaH f-matta f-mb matta-mb mb-lyft1 matta-lyft2 matta-k hejaH-r1 hejaH-k r1-vilaH vilaH-k vilaH-hejaH k-lyft2 lyft0-lyft1 lyft1-lyft2 hejaV-matta hejaH-matta andan-matta brakV-hejaV brakV-andan brakV-mb brakV-f brakH-hejaH brakH-bank brakH-k',
   },
 };
 
@@ -76,16 +76,20 @@ export function ihop(G) {
     if (d[till] == null) { const v = vagen(x, z, till, hinder, false, moten); return { p: v.p, l: v.l + 5000 }; } // (bara över mattan)
     return { p, l: d[till] };
   }
-  // där de andra står, eller strax ska stå
-  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.mal] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])]);
+  // där de andra står, eller strax ska stå (bokad: dit hen ska, fast hen inte har börjat gå)
+  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])]);
   const paMattan = () => Boolean(den() || SK.nu);
   // och där de som är på väg kommer att gå den närmaste tiden: hellre en annan väg än att mötas
   const gaende = (o1) => folk.filter((x) => x !== o1 && x.vart).flatMap((x) => [0.6, 1.2, 1.8, 2.4, 3, 3.6].map((u) => { const p = x.vart(u); return [p.x, p.z]; }));
   const vagTill = (o1, till) => vagen(o1.x, o1.z, till, staende(o1), paMattan(), gaende(o1)).p;
+  const langt = (o1, till, hinder = []) => vagen(o1.x, o1.z, till, hinder).l;
   const fritt = (o1, namn) => staende(o1).every(([x, z]) => Math.hypot(x - N.noder[namn][0], z - N.noder[namn][1]) > NARA - 4) && !folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - N.noder[namn][0], x.z - N.noder[namn][1]) < NARA - 4);
+  // Går någon förbi där den närmaste tiden? Då ställer man sig inte där än.
+  const passeras = (o1, namn) => folk.some((x) => x !== o1 && x.vart && [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8].some((u) => { const p = x.vart(u); return Math.hypot(p.x - N.noder[namn][0], p.z - N.noder[namn][1]) < NARA - 14; }));
   // De vanliga vägarna (vag i MATTEN) räknar inte med någon som hejar eller står vid stången: då får hen gå runt.
   const ivagen = (o1) => staende(o1).filter((p) => Math.hypot(p[0] - o1.x, p[1] - o1.z) > 60);
-  const krock = (o1, h, v) => { let a = [o1.x, o1.z]; let s = 0; for (const b of v) { s += trangt(h, a, b); a = b; } return s; };
+  // (den man redan står intill räknas bara om vägen går ännu närmare: annars väntar de på varandra)
+  const krock = (o1, h, v) => { const o = [o1.x, o1.z]; let s = 0; for (const p of h) { const har = trangt([p], o, o); let a = o; for (const b of v) { s += Math.max(0, trangt([p], a, b) - har); a = b; } } return s; };
   function runt(o1, vag) {
     const h = ivagen(o1); const l = (v) => { let a = [o1.x, o1.z]; let s = 600 * krock(o1, h, v); for (const b of v) { s += Math.hypot(b[0] - a[0], b[1] - a[1]); a = b; } return s; };
     if (krock(o1, h, vag) < 0.12) return vag;
@@ -96,9 +100,10 @@ export function ihop(G) {
 
   // Innan hen går: står någon i vägen, eller är någon annan på väg från stången, väntar hen en stund.
   function* vanta(o1, vag, st) {
-    const matta = N.noder.matta; const max = SK.nu !== o1 || folk.some((x) => x !== o1 && Math.hypot(x.x - matta[0], x.z - matta[1]) < 70) ? 8 : 3; const fran = nu(); let sist = -9;
+    const matta = N.noder.matta; if (SK.nu && SK.nu !== o1 && Math.hypot(o1.x - matta[0], o1.z - matta[1]) < 100) return; // (ur vägen direkt för den som ska till mattan)
+    const trangsel = () => SK.nu === o1 && folk.some((x) => x !== o1 && [[x.x, x.z], ...(x.mal ? [x.mal] : [])].some(([a, b]) => Math.hypot(a - matta[0], b - matta[1]) < 100)); const max = SK.nu !== o1 || trangsel() ? 8 : 3; const fran = nu(); let sist = -9;
     while (nu() - fran < max) {
-      if (nu() - sist > 0.3) { sist = nu(); const v = runt(o1, vag); const andra = /^lyft/.test(o1.var) && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < (TEL ? 300 : 460)); if (!andra && krock(o1, ivagen(o1), v) < 0.75) return; }
+      if (nu() - sist > 0.3) { sist = nu(); const v = runt(o1, vag); const andra = /^lyft/.test(o1.var) && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < (TEL ? 300 : 460)); if (!andra && !trangsel() && krock(o1, ivagen(o1), v) < 0.75) return; }
       o1.P = st(); yield;
     }
   }
@@ -158,7 +163,8 @@ export function ihop(G) {
     plan = null; const namn = platsen(o1); if (!namn) return; // (räknas om när någon ger sig av: är det trångt byter de sida)
     const S = N.heja[namn]; const m = den(); G.slapp(o1); o1.blick = null; o1.heja = null;
     o1.mal = [S.x, S.z];
-    if (!o1.direkt && !fritt(o1, namn)) { yield* hall(o1, () => { o1.blick = huvudet(m); return star(o1); }, (s) => fritt(o1, namn) || !hejas(o1) || s > 8); if (!hejas(o1) || platsen(o1) !== namn) { o1.mal = null; return; } }
+    const ledig = () => fritt(o1, namn) && !passeras(o1, namn);
+    if (!o1.direkt && !ledig()) { yield* hall(o1, () => { o1.blick = huvudet(m); return star(o1); }, (s) => ledig() || !hejas(o1) || s > 8); if (!hejas(o1) || platsen(o1) !== namn) { o1.mal = null; return; } }
     o1.blick = null;
     yield* ga(o1, o1.direkt ? [[S.x, S.z]] : [...vagTill(o1, namn), [S.x, S.z]], S.vr, V(MATT.matta.x, 70, MATT.matta.z));
     o1.var = namn; o1.direkt = false;
@@ -317,7 +323,7 @@ export function ihop(G) {
 
   return {
     LY, KA, TV, GL, NAT: N, steg, vidare, nyData, tionde, hejas, hejar, lyfts, lyfter, vantar, allaKlara,
-    vag: vagTill, runt, fritt, vanta,
+    vag: vagTill, langt, runt, fritt, vanta,
     // något de ska göra ihop pågår: alla lägger undan det de har
     bryt: () => Boolean(den() || samling()), samling, lyfter1: () => Boolean(LY.fas),
     skuld: () => TV.lage === 'skuld', nere: () => KA.mal === 1, sedd: (o1) => KA.vem === o1,
