@@ -536,9 +536,11 @@ export function sacken(G) {
     const X = o1.bx; const FU = G.fusk(); if (!FU.borjar(o1, 'sack')) return; lugn(o1); o1.minNu = 'smyg'; let sag = null; const l = folk.filter((x) => x !== o1);
     for (const x of l) { let sedd = 0; yield* under(o1, slump(0.55, 0.8), () => { X.blick = FU.snegla(o1)(x); if (FU.ser(x, o1)) sedd += dt(); }); if (sedd > 0.3) sag = x; }
     X.blick = null; if (X.traff || (sag && FU.X.tvinga !== 'sack')) { FU.avstar(o1); o1.minNu = 'allvar'; return; }
+    // (på den sidan om säcken där ansiktet syns)
+    const s = Math.cos(X.S.vr) * (MOT_EN.x - X.S.x) - Math.sin(X.S.vr) * (MOT_EN.z - X.S.z) > 0 ? 1 : -1; const ut = (v) => { const h = huvudet(o1); const w = X.S.vr + s * v; return V(h.x + 200 * Math.sin(w), h.y - 6, h.z + 200 * Math.cos(w)); };
     X.studsM = 0; X.med = false; X.Dn = 104; yield* under(o1, 0.3); byt(o1, null, 'haller', 0.4); yield* under(o1, 0.45, (u) => { X.haller = mjuk(u * 1.4 - 0.4); }); X.haller = 1;
-    X.w = 4.5; X.Dn = 92; const s = slump() < 0.5 ? -1 : 1; X.add = { lut: 0.2, nick: 0.16, sned: 0.3 * s, ner: 5 }; o1.minNu = 'pust'; const fr = nu(); const lang = slump(3, 4.2);
-    while (nu() - fr < lang && !FU.marks(o1)) { if (nu() - fr > 1.5) { o1.minNu = 'smyg'; FU.vaktar(o1); X.blick = o1.blick; } bild(o1); o1.flas *= Math.exp(-dt() * 0.12); yield; }
+    X.w = 4.5; X.Dn = 96; X.add = { lut: 0.1, sida: -0.1 * s, hx: 20 * s, sned: 0.26 * s, ner: 5 }; o1.minNu = 'pust'; const fr = nu(); const lang = slump(3, 4.2); let vt = 0; let v = 0.5; X.blick = ut(v);
+    while (nu() - fr < lang && !FU.marks(o1)) { if (nu() - fr > 1.5) o1.minNu = 'smyg'; if (nu() > vt) { vt = nu() + slump(0.6, 1.1); v = v > 0.7 ? slump(0.35, 0.6) : slump(0.95, 1.25); } X.blick = ut(v); bild(o1); o1.flas *= Math.exp(-dt() * 0.12); yield; }
     const kom = FU.X.kom; X.w = kom ? 13 : 8; X.add = {}; X.haller = 0; byt(o1, null, 'gard', kom ? 0.2 : 0.4); X.Dn = null; X.blick = kom ? huvudet(kom) : null; if (kom) FU.gor(kom, 'nej', 0.4); yield* under(o1, kom ? 0.45 : 0.35);
     X.blick = null; X.studsM = 1; X.med = true; lugn(o1); if (kom) { for (let i = 0; i < 2 && !X.traff; i++) yield* sla(o1, 1, 'jab', { fort: 0.92 }); } FU.slutar(o1);
   }

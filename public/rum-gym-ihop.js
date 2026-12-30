@@ -276,8 +276,8 @@ export function ihop(G) {
   }
   // Den som inte tar i: tittar på de andra och upp i taket medan de sliter, och tar i allt vad hen kan när någon tittar dit.
   function latsas(o1, vid, i) {
-    if (LY.fas !== 'upp' && LY.fas !== 'haller') { o1.blick = null; return; }
-    const FU = G.fusk(); const l = [0, 1, 2].filter((n) => n !== i).map(vid); const t = LY.fas === 'upp' ? LY.s : 99;
+    const FU = G.fusk(); if (LY.fas !== 'upp' && LY.fas !== 'haller') { o1.blick = null; FU.X.lat = null; return; }
+    FU.X.lat = o1; const l = [0, 1, 2].filter((n) => n !== i).map(vid); const t = LY.fas === 'upp' ? LY.s : 99;
     if (t < 0.35 || FU.vittne(o1)) { o1.minNu = 'kamp'; o1.blick = null; return; }
     if (nu() > LY.titt) { LY.titt = nu() + slump(0.5, 0.95); LY.pa = l[l[0] === LY.pa ? 1 : 0]; }
     o1.minNu = LY.fas === 'haller' ? 'visslar' : 'smyg'; o1.blick = FU.snegla(o1)(LY.pa);

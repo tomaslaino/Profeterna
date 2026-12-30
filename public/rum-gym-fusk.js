@@ -11,7 +11,7 @@
 //   situps        ligger kvar när den som räknar tittar åt ett annat håll, och räknar vidare
 //   medicinboll   rullar den till den andra (rullar i rum-gym-ovningar.js)
 //   säcken        lutar sig mot den och vilar (klinch i rum-gym-sack.js)
-//   armhävningar  knäna i mattan när de som hejar tittar på varandra
+//   armhävningar  knäna i mattan när de som hejar tittar på varandra, och mest huvudet som går upp och ner
 //   er stång      håller i den, men tar inte i (lyfter i rum-gym-ihop.js)
 //
 //   fusk(G) → { nar(o1, vad, antal), [övningen](o1, …), lage(o1, vad), huvud(o1), bort(o1), steg() }
@@ -31,7 +31,7 @@ export function fusk(G) {
   const { THREE, V, E, folk, nu, dt, slump, stilla, huvudet, hall, blanda, TU } = G;
   // (gymmet slumpar annars likadant vid varje besök)
   const lott = (a = 0, b = 1) => (stilla ? slump(a, b) : a + (b - a) * Math.random());
-  const X = { vem: null, vad: null, med: null, nasta: lott(-20, 25), tvinga: null, ses: 0, kom: null, antal: 0, sedda: 0 };
+  const X = { vem: null, vad: null, med: null, lat: null, nasta: lott(-30, 12), tvinga: null, ses: 0, kom: null, antal: 0, sedda: 0 };
   const andra = (o1) => folk.filter((x) => x !== o1);
 
   // ---------- vem ser vad ----------
@@ -55,7 +55,7 @@ export function fusk(G) {
   // Q: huvudet mot bålen. Den som smyger med blicken framåtböjd håller huvudet upprätt, annars syns bara mössan.
   const q2 = new THREE.Quaternion(); const u1 = V(0, 0, 0); const u2 = V(0, 0, 0);
   function ratt(o1, Q) {
-    const w = o1.fuskR = (o1.fuskR || 0) + ((X.vem === o1 ? 1 : 0) - (o1.fuskR || 0)) * (1 - Math.exp(-dt() * 6)); if (w < 0.01) return 0;
+    const w = o1.fuskR = (o1.fuskR || 0) + ((X.vem === o1 || X.lat === o1 ? 1 : 0) - (o1.fuskR || 0)) * (1 - Math.exp(-dt() * 6)); if (w < 0.01) return 0;
     const st = mjuk(u1.set(0, 1, 0).applyQuaternion(o1.P.q).y * 2.2); if (!st) return 0; q2.copy(o1.P.q).multiply(Q); f1.set(0, 0, 1).applyQuaternion(q2); u1.set(0, 1, 0).applyQuaternion(q2); u2.set(0, 1, 0).addScaledVector(f1, -f1.y); const l = u2.length(); if (l < 0.2) return 0;
     const v = Math.atan2(u1.cross(u2).dot(f1), u1.set(0, 1, 0).applyQuaternion(q2).dot(u2)); return kl(v, -1, 1) * w * st * mjuk((l - 0.2) * 3);
   }
@@ -73,12 +73,12 @@ export function fusk(G) {
   function nar(o1, vad, antal, fran = 2, till = antal - 1) {
     // (blev någon avbruten mitt i)
     if (X.vem && nu() - X.start > 60) avstar(X.vem);
-    if (X.tvinga ? X.tvinga !== vad : X.vem || nu() < X.nasta || o1.fuskF === vad || o1.slut > 0.6 || lott() > 0.6) return 0;
+    if (X.tvinga ? X.tvinga !== vad : X.vem || nu() < X.nasta || o1.fuskF === vad || o1.slut > 0.6 || lott() > 0.8) return 0;
     if (till < fran) return 0; miner(o1); return Math.round(lott(fran, till));
   }
   // med: den som är med på det
-  function borjar(o1, vad, med = null) { if (X.vem) return false; Object.assign(X, { vem: o1, vad, med, start: nu(), kom: null, blickT: 0, ses: 0, vaknar: lott() < 0.4 ? nu() + lott(1.8, 3.4) : 0 }); miner(o1); return true; }
-  function slutar(o1) { o1.fuskF = X.vad; X.antal++; Object.assign(X, { vem: null, vad: null, med: null, tvinga: null, nasta: nu() + lott(28, 75) }); o1.blick = null; }
+  function borjar(o1, vad, med = null) { if (X.vem) return false; Object.assign(X, { vem: o1, vad, med, start: nu(), kom: null, blickT: 0, ses: 0, vaknar: lott() < 0.4 ? nu() + lott(1.8, 3.4) : 0 }); miner(o1); if (med) miner(med); return true; }
+  function slutar(o1) { o1.fuskF = X.vad; X.antal++; Object.assign(X, { vem: null, vad: null, med: null, tvinga: null, nasta: nu() + lott(22, 60) }); o1.blick = null; }
   function avstar(o1) { Object.assign(X, { vem: null, vad: null, med: null, nasta: nu() + lott(6, 16) }); o1.blick = null; o1.minNu = 'fokus'; }
 
   // En blick på var och en av de andra (vilka), medan kroppen gör st. pa(x): dit hen tittar. → den som tittar tillbaka, eller null.
@@ -101,24 +101,26 @@ export function fusk(G) {
     const v = vittne(o1); X.ses = v ? X.ses + dt() : 0; if (X.ses > 0.28 && !X.kom) { X.kom = v; X.sedda++; }
     return X.kom;
   }
+  // Huvudet tillbaka dit det hör hemma, mjukt, innan blicken släpps
+  function* hemat(o1, st, tid = 0.34) { yield* hall(o1, () => { const P = st(); o1.blick = V(0, 0, 220).applyQuaternion(q2.copy(P.q).multiply(P.hu)).add(huvudet({ F: o1.F, P })); return P; }, (s) => s > tid); o1.blick = null; }
   // Påkommen: en blick på den som såg det, en i taket, och så som om ingenting hade hänt.
   function* oskyldig(o1, st, pa = snegla(o1)) {
     const x = X.kom; o1.minNu = 'smyg'; gor(x, 'nej', 0.35); if (x.lag) { x.valV = o1; x.valT = nu() + 2.6; }
     yield* hall(o1, () => { o1.blick = pa(x); return st(); }, (s) => s > 0.6);
     const h = huvudet(o1); const s1 = slump() < 0.5 ? -1 : 1; const fr = V(s1 * 90, 0, 150).applyAxisAngle(V(0, 1, 0), o1.vr); const tak = V(h.x + fr.x, h.y + 120, h.z + fr.z); o1.minNu = 'visslar';
-    yield* hall(o1, () => { o1.blick = tak; return st(); }, (s) => s > 1.15); o1.blick = null; o1.minNu = 'fokus';
+    yield* hall(o1, () => { o1.blick = tak; return st(); }, (s) => s > 1.05); yield* hemat(o1, st); o1.minNu = 'fokus';
   }
   // Kom undan med det: en blick till, och en liten nick
   function* undan(o1, st, pa = snegla(o1)) {
     const l = andra(o1).filter((x) => x !== X.med); const x = l[Math.floor(slump(0, l.length - 0.01))]; yield* hall(o1, () => { o1.blick = pa(x); return st(); }, (s) => s > 0.5);
-    o1.blick = null; o1.minNu = 'bas'; gor(o1, 'nick'); yield* hall(o1, st, (s) => s > 0.5); o1.minNu = 'fokus';
+    o1.minNu = 'bas'; yield* hemat(o1, st, 0.3); gor(o1, 'nick'); yield* hall(o1, st, (s) => s > 0.5); o1.minNu = 'fokus';
   }
   // Hela gången: spana, fuska (gor1 slutar när vaktar har sagt ifrån) och låtsas som ingenting. st: ställningen däremellan,
   // hem: tillbaka till den. → true om det blev något av det
   function* runda(o1, vad, st, gor1, { hem = null, vilka = null, pa = snegla(o1), med = null } = {}) {
     if (!borjar(o1, vad, med)) return false;
     // (tittar någon får det vara, den här gången)
-    const sag = yield* spanar(o1, st, { vilka, pa }); if (sag && X.tvinga !== vad) { avstar(o1); return false; }
+    const sag = yield* spanar(o1, st, { vilka, pa }); if (sag && X.tvinga !== vad) { yield* hemat(o1, st); avstar(o1); return false; }
     yield* gor1(); if (hem) yield* hem();
     if (X.kom) yield* oskyldig(o1, st, pa); else yield* undan(o1, st, pa);
     slutar(o1); return true;
@@ -176,7 +178,7 @@ export function fusk(G) {
     * armar(o1, st, knan, raknad, bryt) {
       if (!borjar(o1, 'armar')) return 0; const [a, b] = andra(o1); const lang = lott(4.6, 7); titta(a, () => huvudet(b), lang); titta(b, () => huvudet(a), lang + lott(-0.5, 0.8)); let n = 0;
       yield* spanar(o1, st, { lang: 0.45 }); o1.blick = null; yield* blanda(o1, () => knan(0), 0.55);
-      while (n < 2 && !bryt() && !marks(o1)) { yield* dra(0.8, 0, 0.8, (u) => { marks(o1); o1.P = knan(u); }); yield* dra(0.8, 0.8, 0, (u) => { marks(o1); o1.P = knan(u); }); n++; raknad(n); yield* hall(o1, () => { vaktar(o1); return knan(0); }, (s) => s > 0.4); o1.blick = null; }
+      while (n < 2 && !bryt() && !marks(o1)) { yield* dra(0.8, 0, 1, (u) => { marks(o1); o1.P = knan(u); }); yield* dra(0.8, 1, 0, (u) => { marks(o1); o1.P = knan(u); }); n++; raknad(n); yield* hall(o1, () => { vaktar(o1); return knan(0); }, (s) => s > 0.4); o1.blick = null; }
       o1.blick = null; o1.minNu = 'smyg'; yield* blanda(o1, st, X.kom ? 0.38 : 0.6); if (X.kom) yield* oskyldig(o1, st); bortT.delete(a); bortT.delete(b); slutar(o1); return n;
     },
   };

@@ -252,11 +252,11 @@ export function tungt(G) {
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * (gx + 17 * ut), 6, 13 * ut), y: V(-sp(i) * (0.12 + 0.3 * ut), 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((q.u - 0.8) * 3), -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
-  // Fusket: samma sak med knäna i mattan och fotlederna i vädret. u: 0 uppe, 1 nere
+  // Fusket: knäna i mattan och fötterna i vädret, armarna böjs knappt, och huvudet gör resten. u: 0 uppe, 1 nere
   function knan(o1, u) {
     const F = o1.F; const Tb = F.torso - 10; const gx = F.w * 1.25; const L = o1.th + Tb; const upp = 8 + Math.sqrt(o1.len ** 2 - (gx - F.w * 0.88) ** 2) - 3; const ner = F.depth + 13; const yk = 7;
-    const zk = 3 - Math.sqrt(Math.max(1, L * L - ((upp + ner) / 2 - yk) ** 2)); const y = lerp(upp, ner, u); const z = zk + Math.sqrt(Math.max(1, L * L - (y - yk) ** 2)); const k = o1.th / L; const hy = lerp(yk, y, k); const hz = lerp(zk, z, k); const lut = LUGN - Math.atan2(y - hy, z - hz); const v = 0.9 - 0.12 * u;
-    const p = { hoft: [hy, hz], lut, rygg: 1, huvud: [-lut + 0.12, 0, 0], fot: [-10, 10].map((x) => [x, zk - o1.sh * Math.cos(v), 0, yk + o1.sh * Math.sin(v) - 13, LUGN + v + 0.35]), kna: [V(-0.1, -1, 0.1), V(0.1, -1, 0.1)] };
+    const zk = 3 - Math.sqrt(Math.max(1, L * L - ((upp + ner) / 2 - yk) ** 2)); const y = lerp(upp, ner, 0.3 * u); const z = zk + Math.sqrt(Math.max(1, L * L - (y - yk) ** 2)); const k = o1.th / L; const hy = lerp(yk, y, k); const hz = lerp(zk, z, k); const lut = LUGN - Math.atan2(y - hy, z - hz); const v = 1.3 - 0.14 * u;
+    const p = { hoft: [hy, hz], lut, rygg: 1, huvud: [-lut + 0.06 + 0.5 * u, 0, 0], fot: [-F.w * 0.62, F.w * 0.62].map((x) => [x, zk - o1.sh * Math.cos(v), 0, yk + o1.sh * Math.sin(v) - 13, LUGN + v + 0.2]), kna: [V(-0.1, -1, 0.1), V(0.1, -1, 0.1)] };
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * gx, 6, 0), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((u - 0.8) * 3), -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
