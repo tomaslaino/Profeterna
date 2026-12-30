@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-30T02:18:11.238Z",
+ "uppdaterad": "2026-12-30T02:32:56.834Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2065,14 +2065,21 @@
     "Chelsea"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-30T01:51:37.694Z",
-   "rubrik": "Ipswichs läktare vände före laget",
+   "skriven": "2026-12-30T02:28:28.429Z",
+   "rubrik": "Läktaren sjunger Alukos namn, klubben förhandlar med Corberán",
    "ingress": null,
-   "summering": "Ipswich har fått tillbaka glädjen och ett tätare mittfält under Aluko. Chelsea har en publik som är färdig med Fofana och oroar sig för vad som händer utan João Pedro.",
+   "summering": "Ipswich bärs av en läktare som har fått tillbaka glädjen under en tillfällig tränare. Chelseas publik har vänt sig mot Fofana och hoppas att João Pedros knä håller.",
    "delar": [
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
+       "avsnitt": "680: Kings of Anglia: Is Corberan the man? Plus Aluko’s Town prepare to face Chelsea",
+       "datum": "2026-12-29",
+       "adress": "https://audioboom.com/posts/8999348",
+       "typ": "podd"
+      },
       {
        "podd": "Blue Monday: An Ipswich Town Podcast",
        "avsnitt": "🚩 IPSWICH TOWN 0-0 BRENTFORD MATCH REACTION | PREMIER LEAGUE | Flagship Show",
@@ -2142,13 +2149,13 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Inför Chelsea vill Rich se Julio Enciso som falsk nia centralt och i övrigt behålla laget från Brentfordmatchen. Om Emersonn är frisk bör han ändå få starta före Akpom.",
+         "t": "Värdarna är oense om Enciso. Stuart Watson tror att formationen med tre centrala mittfältare ligger fast och att Enciso blir inhoppare igen. Alex Jones vill ha in honom som tia med Florentino djupare bredvid Matusiwa och Lukic på bänken.",
          "s": "o",
          "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-29"
          ],
          "typ": "podd"
         }
@@ -2158,19 +2165,19 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Mittfältstrion med Lukic, Matusiwa och Florentino gjorde laget betydligt svårare att slå. Lukic sjönk från första minuten ner mellan mittbackarna så att laget försvarade med en fembackslinje, och han gjorde sin bästa match sedan säsongsstarten.",
+         "t": "Julio Enciso har tappat. Han har fler gula kort än mål och assist sedan slutet av oktober och har visat surt kroppsspråk. Att peta honom sågs som ett sätt att ta honom ur skottlinjen.",
          "s": "h",
          "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-27"
+          "2026-12-29"
          ],
          "typ": "podd"
         },
         {
-         "t": "Målen har torkat ut. Dave tror inte att Zian Flemming är lösningen: Walton slår fortfarande långt och Flemming förlorar luftduellerna mot stora mittbackar. Den mer atletiske Emersonn hade passat bättre.",
-         "s": "o",
+         "t": "Mittfältstrion med Lukic, Matusiwa och Florentino gjorde laget betydligt svårare att slå. Lukic sjönk från första minuten ner mellan mittbackarna så att laget försvarade med en fembackslinje, och han gjorde sin bästa match sedan säsongsstarten.",
+         "s": "h",
          "podd": [
           "Blue Monday: An Ipswich Town Podcast"
          ],
@@ -2184,6 +2191,17 @@
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Under Aluko var stämningen på Portman Road en helt annan mot Brentford. Hans namn sjöngs tidigt, spelarna log igen och spänningen kring laget släppte efter veckorna med tränarkaos.",
+         "s": "h",
+         "podd": [
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Enligt Rich vände stämningen mot Gary O'Neill på läktaren långt innan det syntes på planen. När tränarfrågan försvann kom glädjen tillbaka, Alukos namn sjöngs och spelarna fick energi i pressen.",
          "s": "h",
@@ -2216,26 +2234,20 @@
           "2026-12-27"
          ],
          "typ": "podd"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Supportrarna varnar för att dra för stora slutsatser av poängen. Brentford höll bara sju eller åtta av tio mot vad de har visat tidigare under säsongen.",
+         "t": "Chelsea är inte Brentford. De har släppt in 15 mål på bortaplan, och därför tror Alex Jones att Ipswich måste våga gå på dem mer än man gjorde i den kompakta insatsen mot Brentford.",
          "s": "o",
          "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-27"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Supportrarna beskriver stämningen kring Gary O'Neill som splittrande och till och med giftig mot slutet. Nu när han är borta menar de att läktaren måste ställa sig bakom laget trots osäkerhet, sjukdom och dåligt självförtroende.",
-         "s": "o",
-         "podd": [
-          "Blue Monday: An Ipswich Town Podcast"
-         ],
-         "datum": [
-          "2026-12-24"
+          "2026-12-29"
          ],
          "typ": "podd"
         }
@@ -2243,30 +2255,35 @@
       }
      ],
      "text": [
-      "Stämningen kring Ipswich vände på läktaren innan den vände på planen, säger Rich i podden Blue Monday. När tränarfrågan kring Gary O'Neil försvann sjöngs Sone Alukos namn, och spelarna fick ny energi i pressen.",
-      "Mot Brentford sjönk Lukic ner mellan mittbackarna från första minuten, laget försvarade med fem i linje och han gjorde sin bästa match sedan säsongsstarten. Bredvid honom spelade Azor Matusiwa, tillbaka efter sin operation.",
-      "Carlos Corberán, som klubben förhandlar med, väcker ingen entusiasm på forumen, men många menar att en klubb i Ipswichs läge inte har mycket att välja mellan."
+      "Sone Aluko fick sitt namn sjunget tidigt mot Brentford, och läktaren andades ut efter tränarkaoset. I Blue Monday menar man att stämningen mot Gary O'Neil vände på läktaren långt innan den vände på planen.",
+      "Julio Enciso har fler gula kort än mål och assist sedan slutet av oktober, och kroppsspråket är surt. I Kings of Anglia är man oense: Stuart Watson ser honom som inhoppare igen, Alex Jones vill ge honom tiorollen.",
+      "Carlos Corberán, som klubben förhandlar med, väcker ingen glöd på forumen, men många konstaterar att få tränare vill till en så liten klubb."
      ],
      "citat": {
-      "sagt": "Han ser helt enkelt rätt ut, han vinner andrabollarna och slarvar nästan aldrig bort bollen.",
-      "vem": "Dave",
-      "podd": "Blue Monday: An Ipswich Town Podcast",
-      "typ": "podd",
-      "datum": "2026-12-27"
+      "sagt": "En tränare som först och främst ställer upp laget för att inte förlora. Sedan försöker vi sno ett mål och vinna.",
+      "vem": "TripSwitch",
+      "podd": "TWTD",
+      "typ": "forum",
+      "datum": "2026-12-28"
      },
      "namn": [
-      "Rich",
-      "Gary O'Neil",
       "Sone Aluko",
-      "Lukic",
-      "Azor Matusiwa",
+      "Gary O'Neil",
+      "Julio Enciso",
       "Carlos Corberán"
      ],
-     "paSpel": "En bonus: varje poäng ger fart inför bottenmötet med Coventry."
+     "paSpel": "En bonus: en stulen poäng skulle ge fart inför bottenmötet med Coventry."
     },
     {
      "lag": "Chelsea",
      "kallor": [
+      {
+       "podd": "Chelsea FanCast",
+       "avsnitt": "‘The Opposition View’ Chelsea FanCast #1458",
+       "datum": "2026-12-29",
+       "adress": "https://shows.acast.com/chelseafancast/episodes/the-opposition-view-chelsea-fancast-1458",
+       "typ": "podd"
+      },
       {
        "podd": "Chelsea FanCast",
        "avsnitt": "Chelsea FanCast Preview Show #1457",
@@ -2338,45 +2355,23 @@
           "2026-12-29"
          ],
          "typ": "media"
-        },
-        {
-         "t": "João Pedro är tveksam till matchen. Han byttes ut med ett knäproblem mot Coventry, i samma match som han gjorde hattrick i comebacken från en lårskada.",
-         "s": "b",
-         "podd": [
-          "Absolute Chelsea"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "João Pedro kände något i knät mot Coventry och är tveksam till matchen mot Ipswich. Klubben har inte gett något nytt besked, och knät ska undersökas de närmaste dagarna.",
-         "s": "b",
-         "podd": [
-          "Chelsea News"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "João Pedro kände något i knäet mot Coventry och byttes ut mot Danny Welbeck. Tränaren Xabi Alonso sa efter matchen att det är för tidigt att säga något och att man får vänta.",
-         "s": "b",
-         "podd": [
-          "football.london"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "lokal"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Trots 3–1 mot Coventry kallar Chelseasidan laget genomsnittligt. Det vinner på enstaka glansögonblick, som João Pedros tre mot Coventry. Utan dem kan vilket lag som helst ge Chelsea en match.",
+         "s": "o",
+         "podd": [
+          "Chelsea FanCast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Cole Palmer och Morgan Rogers är i en svacka, menar den ena värden: på kontringarna hittar de inte varandra och slarvar bort passningar. Den andra invänder att båda ändå bidrar, med varsin assist till João Pedro.",
          "s": "o",
@@ -2405,6 +2400,17 @@
        "amne": "klubb",
        "punkter": [
         {
+         "t": "Värden menar att Chelseasupportrarna inte har hunnit med i att klubben är en helt annan sedan Clearlake tog över. Förväntningarna är kvar på titelnivå, men strategin är felbyggd och värvningarna dåliga.",
+         "s": "o",
+         "podd": [
+          "Chelsea FanCast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Fofana buades ut av Chelseas bortafans. Alonso har sagt att Fofana måste förklara sig och be om ursäkt, men enligt värdarna är det just hans långa förklaringar som gjort att supportrarna vänt honom ryggen.",
          "s": "o",
          "podd": [
@@ -2427,12 +2433,28 @@
          "typ": "forum"
         }
        ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Chelsea har svårt mot lag som ligger lågt och spelar ändå genom mitten i stället för på kanterna. Värden tror att ett snabbt lag som kontrar direkt kommer att få Chelseas försvar att göra misstag.",
+         "s": "o",
+         "podd": [
+          "Chelsea FanCast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        }
+       ]
       }
      ],
      "text": [
-      "Om Wesley Fofana är Chelseas supportrar ovanligt eniga: de är klara med honom. Han buades ut av den egna bortapubliken, och i podden London Is Blue skyller man på hans långa bortförklaringar.",
-      "På forumet The Shed End ses hans offentliga ursäkt som påtvingad, och man fruktar en giftig stämning om han tvingas på publiken.",
-      "Framåt hänger nästan allt på João Pedro, och i Chelsea FanCast undrar man om laget alls får in bollen om hans knä sviker. Där varnar man också för Ipswichs distansskott, särskilt Julio Encisos, som redan har gjort mål mot Chelsea två gånger."
+      "Wesley Fofana buades ut av den egna bortapubliken, och på forumet The Shed End har supportrarna sällan varit så eniga: tvingas han på dem blir det giftigt. I podden London Is Blue liknar man Xabi Alonsos envishet med att ta på den heta spisplattan igen och igen.",
+      "Allt hänger på João Pedro, som kände något i knät mot Coventry. I Chelsea FanCast säger man att han låser upp Cole Palmer och Morgan Rogers, och att det utan honom blir Danny Welbeck på topp, ”lite som att spela med tio man”.",
+      "Samma podd tror inte ens att laget kan hålla nollan mot Ipswich."
      ],
      "citat": {
       "sagt": "För fansen finns det ingen väg tillbaka för honom. Det är nästan grymt av Alonso att slänga in honom.",
@@ -2443,10 +2465,13 @@
      },
      "namn": [
       "Wesley Fofana",
+      "Xabi Alonso",
       "João Pedro",
-      "Julio Enciso"
+      "Cole Palmer",
+      "Morgan Rogers",
+      "Danny Welbeck"
      ],
-     "paSpel": "Ingen tid för vackert spel: mot jumbon räknas bara resultatet."
+     "paSpel": "Bara resultatet räknas, säger även podden som annars bryr sig mest om spelet."
     }
    ]
   },
@@ -2459,10 +2484,10 @@
     "Nottingham Forest"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-30T01:52:18.824Z",
-   "rubrik": "Hemmalaget som fruktar att bortalaget bara backar hem",
+   "skriven": "2026-12-30T02:32:56.834Z",
+   "rubrik": "Forests hörnförsvar möter Dan Burn i luften",
    "ingress": null,
-   "summering": "Newcastle oroar sig för ett Forest som ställer sig lågt, medan Forests egna supportrar helst slipper se laget backa hem och slå långt mot Delap. Hos gästerna skräms man mest av motståndarnas hörnor.",
+   "summering": "Newcastle fruktar ett lågt försvar på hemmaplan mer än själva motståndaren. Forest åker norrut med ett hörnförsvar som supportrarna har tappat tron på och en splittrad syn på Glasner.",
    "delar": [
     {
      "lag": "Newcastle United",
@@ -2642,28 +2667,37 @@
       }
      ],
      "text": [
-      "I True Faith-podden oroar det lättare hemmaschemat snarare än lugnar: lag som ”lägger sig lågt” på St James' Park är precis det motstånd Newcastle har svårast mot. Fanzinet skriver att farten i anfallslinjen oskadliggörs alldeles för lätt av ett välorganiserat lågt försvar, och väntar sig just det av Forest.",
-      "Därför vill flera se Willock som tia i stället för Joelinton, som kör över folk borta men saknar kvalitet med boll. Andra påpekar att han skapar utrymme åt Fernandez-Pardo.",
-      "På forumen har tonen kring Jaissle samtidigt svängt, och även tidigare kritiker ser nu en tydlig skillnad i spelet."
+      "I True Faiths podd fruktar man inte Forest i sig, utan att Forest kommer hit, lägger sig lågt och försöker ”göra en Sunderland”. Fanzinet skriver att den snabba anfallslinjen neutraliseras för lätt och att bortalagen nu har en mall för St James' Park.",
+      "Trösten är att Barnes inte längre går att markera bort ensam, nu när också Fernandez-Pardo och Murphy gör mål.",
+      "På NOT606 ser de som avskydde Jaissles lag de första månaderna nu en tydlig förbättring. Kring Wissa och Elanga är tonen den motsatta: felköp som gärna får säljas i januari."
      ],
      "citat": {
-      "sagt": "Under Eddie Howe och nu under Jaissle verkar vi inte klara av att bryta ner ett lågt försvar.",
-      "vem": "Stephen Ord",
-      "podd": "True Faith",
-      "typ": "media",
-      "datum": "2026-12-29"
+      "sagt": "Wissa och Elanga är två av de största misstagen klubben har gjort sedan den grundades … sammanlagt runt 120 miljoner pund!",
+      "vem": "Munson.",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-12-26"
      },
      "namn": [
-      "Willock",
-      "Joelinton",
+      "Barnes",
       "Fernandez-Pardo",
-      "Jaissle"
+      "Murphy",
+      "Jaissle",
+      "Wissa",
+      "Elanga"
      ],
-     "paSpel": "Europadrömmen: förlust hemma mot ett mittenlag och sviten tar tvärstopp."
+     "paSpel": "Europadrömmen: utan seger tror podden att sviten tar tvärstopp före Chelsea borta."
     },
     {
      "lag": "Nottingham Forest",
      "kallor": [
+      {
+       "podd": "Forest Focus",
+       "avsnitt": "Newcastle vs Forest opposition verdict | Reds vulnerable after Man Utd loss?",
+       "datum": "2026-12-29",
+       "adress": "https://podcasts.apple.com/gb/podcast/forest-focus/id1718916536?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Forest Focus",
        "avsnitt": "What is this Forest team? | Newcastle preview | Seys and Davis links",
@@ -2788,23 +2822,23 @@
           "2026-12-28"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Supportrarna saknar vinnarskallar och ledare i laget. De unga spelarna växer när det går bra men krymper när det går emot, och därför blir laget så dåligt när det väl är dåligt.",
-         "s": "o",
-         "podd": [
-          "Forest Forum"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
         }
        ]
       },
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Newcastle är ett kontringslag som har svårt att föra spelet på hemmaplan. Hemmafacit har varit uselt men bortafacit starkt, och enligt hemmasupportern kryper nervositeten in på St James' Park.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "En analys i Forest Focus visade att den lille Dan Ndoye fick markera Harry Maguire vid fasta situationer. Supportrarna fruktar att samma sak händer mot Newcastles huvudspelsstarka Dan Burn.",
          "s": "o",
@@ -2820,26 +2854,25 @@
       }
      ],
      "text": [
-      "Hörnorna får Forest-supportrarna att bävna: båda United-målen kom på samma korta variant, med en helt omarkerad spelare vid straffområdeskanten.",
-      "På forumet fruktar man att lille Dan Ndoye, som fick ta Harry Maguire, nu ska markera Dan Burn. I podden Forest Focus kallar Mark Southerns det ”ren inkompetens” att laget saknar egna hörnvarianter efter en hel säsong med Glasner, och i 1865-podden tror man att delar av truppen hellre vill markera man mot man än köpa hans zonmarkering.",
-      "Framåt går allt genom Morgan Gibbs-White, och motståndarna vet om det: ”Stänger man Gibbs-White, stänger man Forest.”"
+      "Forest har släppt in åtta mål på fasta situationer utan att göra ett enda själva. På Forest Forum fruktar man att lille Dan Ndoye, som fick markera Harry Maguire på Old Trafford, nu ställs mot Dan Burn. I Forest Focus kallar Mark Southerns det ”ren inkompetens” i tränarstaben.",
+      "Om Glasner är supportrarna splittrade: kritikerna ser ointresserade insatser, och de som försvarar honom oroar sig för klubbens rykte efter förra säsongens tränarkaos.",
+      "Många har redan räknat bort Tyneside och ser hemmamatcherna mot Fulham och Hull som viktigare."
      ],
      "citat": {
-      "sagt": "Jag ser samma sak hända mot Newcastle på onsdag. Det känns nästan oundvikligt.",
-      "vem": "kevvybaby",
+      "sagt": "Jag skulle också vilja att vi provade en målvakt som kanske kan fånga ett inlägg på en fast situation.",
+      "vem": "Wheats",
       "podd": "Forest Forum",
       "typ": "forum",
-      "datum": "2026-12-28"
+      "datum": "2026-12-29"
      },
      "namn": [
       "Dan Ndoye",
       "Harry Maguire",
       "Dan Burn",
       "Mark Southerns",
-      "Glasner",
-      "Morgan Gibbs-White"
+      "Glasner"
      ],
-     "paSpel": "Inte mycket för många: hemmamatcherna mot Fulham och Hull väger tyngre."
+     "paSpel": "Inte mycket för många: Fulham och Hull hemma anses viktigare."
     }
    ]
   },
