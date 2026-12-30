@@ -41,20 +41,30 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
 
   // ---------- taket ----------
 
-  const muff = (x, y, z, rad, m) => { const q = pinne(V(x - 8, y, z), V(x + 8, y, z), rad, m, grupp, 28); return q; };
-  for (const [y, z, rad, m] of [[TAK - 34, BAK + 46, 15, 'lind'], [TAK - 24, BAK + 92, 8, 'rorm'], [TAK - 22, BAK + 116, 6, 'rost']]) {
-    pinne(V(-SB, y, z), V(SB, y, z), rad, m, grupp, 32);
-    for (let x = -SB + 90; x < SB; x += 230) {
-      if (m === 'lind') { pinne(V(x, y, z), V(x + 5, y, z), rad + 0.7, 'zink', grupp, 32); } else { muff(x, y, z, rad + 2.4, m); for (const s of [-1, 1]) muff(x + s * 8.5, y, z, rad + 1.4, m).scale.set(1, 0.22, 1); }
-    }
-    for (let x = -SB + 200; x < SB; x += 310) { pinne(V(x, y, z), V(x, TAK, z), 0.9, 'jarn', grupp, 8); pinne(V(x - 1.6, y, z), V(x + 1.6, y, z), rad + 1, 'jarn', grupp, 28); }
+  // Rören går längs sidoväggarna, lika på båda sidor, så att lamporna hänger fritt i mitten.
+  // flans: där ett rör går in i en vägg eller i taket (d: åt vilket håll röret kommer ut)
+  const flans = (p, d, rad, m) => { pinne(p, p.clone().addScaledVector(d, 2.4), rad + 5, m, grupp, 36); pinne(p, p.clone().addScaledVector(d, 6), rad + 1.8, m, grupp, 32); };
+  // krok: en böj från a till b, runt hörnet h
+  const krok = (a, h, b, rad, m) => { nat(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, h, b), 20, rad, 32), m); for (const e of [a, b]) pinne(e, e.clone().addScaledVector(e.clone().sub(h).normalize(), 5), rad + 1.6, m, grupp, 32); };
+  const hi = MATT.hink; const hs = Math.sign(hi.x); const KR = 13;
+  for (const q of [-1, 1]) for (const [y, ut, rad, m] of [[TAK - 26, 24, 14, 'lind'], [TAK - 58, 13, 6, 'rost']]) {
+    const x = q * (SB - ut); const lack = m === 'rost' && q === hs; const z0 = lack ? hi.ror + KR : BAK;
+    pinne(V(x, y, z0), V(x, y, BAK + 1490), rad, m, grupp, 32); if (!lack) flans(V(x, y, BAK), V(0, 0, 1), rad, m === 'lind' ? 'zink' : m);
+    for (let z = BAK + 110; z < BAK + 1430; z += 210) if (z > z0 + 12) { pinne(V(x, y, z), V(x, y, z + 4), rad + 1.2, 'jarn', grupp, 30); lada(ut, 3, 4, 'jarn', q * (SB - ut / 2), y, z + 2); }
   }
-  // röret som läcker, med en ventil
-  { const x = MATT.hink.x; muff(x, TAK - 22, BAK + 116, 9.4, 'rost'); const v = G(x + 26, TAK - 22, BAK + 116); pinne(V(0, 0, 0), V(0, -2, 15), 2.4, 'rost', v); const h = nat(new THREE.TorusGeometry(9, 1.5, 10, 30), 'rost', v); h.position.set(0, -2, 16); for (const a of [0, 1, 2]) pinne(V(9 * Math.cos(a * 2.1), -2 + 9 * Math.sin(a * 2.1), 16), V(0, -2, 16), 1.1, 'rost', v, 8); }
-  const stup = TEL ? -SB + 40 : SB - 50;
-  pinne(V(stup, 0, BAK + 30), V(stup, TAK, BAK + 30), 13, 'rorm', grupp, 36);
-  for (const y of [26, 250, TAK - 80]) { pinne(V(stup, y, BAK + 30), V(stup, y + 15, BAK + 30), 16.4, 'rorm', grupp, 36); pinne(V(stup, y + 15, BAK + 30), V(stup, y + 17, BAK + 30), 14.6, 'rorm', grupp, 36); }
-  for (const y of [150, 380]) { lada(34, 4, 3, 'jarn', stup, y, BAK + 14); pinne(V(stup, y - 2, BAK + 30), V(stup, y + 2, BAK + 30), 14, 'jarn', grupp, 36); }
+  // Det rostiga röret på hinkens sida läcker: det svänger ut från väggen, förbi en ventil, och upp i taket ovanför hinken
+  {
+    const y = TAK - 58; const z = hi.ror; const x0 = hs * (SB - 13); const d = 'rost';
+    krok(V(x0, y, z + KR), V(x0, y, z), V(x0 - hs * KR, y, z), 6, d); krok(V(hi.x + hs * KR, y, z), V(hi.x, y, z), V(hi.x, y + KR, z), 6, d);
+    pinne(V(x0 - hs * KR, y, z), V(hi.x + hs * KR, y, z), 6, d, grupp, 32); pinne(V(hi.x, y + KR, z), V(hi.x, TAK, z), 6, d, grupp, 32); flans(V(hi.x, TAK, z), V(0, -1, 0), 6, d);
+    const v = G((hi.x + x0) / 2, y, z); pinne(V(0, 0, 0), V(0, -2, 15), 2.4, d, v); const r = nat(new THREE.TorusGeometry(9, 1.5, 10, 30), d, v); r.position.set(0, -2, 16);
+    for (const a of [0, 1, 2]) pinne(V(9 * Math.cos(a * 2.1), -2 + 9 * Math.sin(a * 2.1), 16), V(0, -2, 16), 1.1, d, v, 8);
+  }
+  // stupröret i hörnet, från golvet upp i taket
+  const stup = TEL ? -SB + 40 : SB - 50; const vz = BAK + 30;
+  pinne(V(stup, 0, vz), V(stup, TAK, vz), 13, 'rorm', grupp, 36); flans(V(stup, TAK, vz), V(0, -1, 0), 13, 'rorm');
+  for (const y of [26, 250]) { pinne(V(stup, y, vz), V(stup, y + 15, vz), 16.4, 'rorm', grupp, 36); pinne(V(stup, y + 15, vz), V(stup, y + 17, vz), 14.6, 'rorm', grupp, 36); }
+  for (const y of [150, 380]) { lada(34, 4, 3, 'jarn', stup, y, BAK + 14); pinne(V(stup, y - 2, vz), V(stup, y + 2, vz), 14, 'jarn', grupp, 36); }
 
   // Glödlamporna (skärmarna är med i stomme), och ljuset som syns i dammet under dem: en strut som tonar ut mot golvet
   const ror = [];
