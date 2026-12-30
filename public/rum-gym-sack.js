@@ -458,9 +458,12 @@ export function sacken(G) {
 
   // Det där satt. Släpper garden, kliver fram och låter det sjunka in, vänd mot publiken. Säcken är på väg tillbaka.
   function* beundrar(o1) {
-    const X = o1.bx; lugn(o1); X.studsM = 0; X.w = 6; X.add = { ner: -3, lut: -0.1, vrid: 0.22 }; X.Dn = X.st.D - 78; byt(o1, null, 'stolt', 0.5); X.blick = MOT_EN; const fr = nu();
+    const X = o1.bx; lugn(o1); X.studsM = 0; X.w = 6; X.add = { ner: -3, lut: -0.05 - X.st.lut, vrid: 0.22 }; X.Dn = R + o1.F.head.rz + 5; const fi = X.fi;
+    // (mitt i vägen för den, så klart)
+    if (Math.hypot(C.x - M.x, C.z - M.z) > 12) X.fi += kl(vinkel(X.fi, Math.atan2(C.x - M.x, C.z - M.z)), -0.55, 0.55);
+    byt(o1, null, 'stolt', 0.5); X.blick = MOT_EN; const fr = nu();
     while (nu() - fr < 2.5 && !X.traff) { const s = nu() - fr; const n = Math.sin(Math.PI * kl((s - 0.75) / 0.5)) + Math.sin(Math.PI * kl((s - 1.3) / 0.45)); X.add.nick = 0.2 * n; bild(o1); yield; }
-    X.blick = null; X.Dn = null; if (!X.traff) { byt(o1, null, 'gard', 0.4); lugn(o1); X.studsM = 1; yield* under(o1, 0.3); }
+    X.fi = fi; X.blick = null; X.Dn = null; if (!X.traff) { byt(o1, null, 'gard', 0.4); lugn(o1); X.studsM = 1; yield* under(o1, 0.3); }
   }
 
   // Säcken kom tillbaka: på hälarna, garden upp för sent, ett par steg bakåt.
