@@ -2776,6 +2776,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   [Gymmet](#gymmet). Vid bordet i affären ger de tecken som förut. Samtidigt rättades att den som stod vid spegeln när man kom
   in kunde flyttas ett steg i ett hopp. Provat i headless Chrome i dator- och telefonstorlek, med riktiga musklick och med
   slumpade klick i fem simulerade minuter. Inte provat i en riktig telefon.
+- **Aldrig samma pass i gymmet (2026-12-30, användarens önskemål):** "Kan du göra alla mer naturliga på gymmet - det ser ut
+  som att vi går exakt samma rundor och tränar på exakt samma sätt hela tiden". Det stämde: slumpen började på samma tal vid
+  varje besök, och turen vid bänken gick runt i samma ordning. Se *Passet* under [Gymmet](#gymmet). Mätt i headless Chrome i
+  dator- och telefonstorlek, besök för besök mot den gamla versionen: ingen går in i någon annan, ingen fastnar, och det rycker
+  inte oftare än förut. Samtidigt rättades att den som hade väntat i sex sekunder kunde gå rakt genom den som stod i vägen.
+  Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9020,6 +9026,19 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   det två curls medan den andra pustar. Händerna vänds runt stången utan att släppa, och aldrig längre än armen räcker. Stången ligger rakt över bänken, och huvudena får inte plats
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
+- **Passet** (2026-12-30, [public/rum-gym-pass.js](public/rum-gym-pass.js)): inget besök, ingen runda och inget set är likt
+  det förra. Slumpen är ny varje gång man kommer in (men densamma i stillbilden och i lugnt läge), och de har hållit på olika
+  länge.
+  - *Turen* (`efter`): efter varje set lottas vem som har bänken härnäst och vem som passar. Samma person kan ta ett set till,
+    de två kan byta, den tredje kan komma in, eller så står bänken tom en stund och alla gör sitt. Den som har väntat länge
+    kommer oftare in.
+  - *Uppläggen* (`UPP`): tungt och få, lätt och många, med vila mot bröstet, långsamt ner, halva på slutet, raka marklyft,
+    axelryck, vridna situps. Var och en har sina favoriter och sin dagsform, och aldrig samma två gånger i rad. Den sista
+    fastnar inte varje gång. Ett nytt sätt är en rad i `UPP`.
+  - *Ärendena* (`AR`): mellan övningarna läser de tavlan, ser på när någon lyfter, pratar bredvid varandra, vankar av och an,
+    tänjer (`TANJ`) eller ställer sig någon annanstans (`viloplats`), aldrig på precis samma fläck.
+  - *Vägarna*: ibland en omväg, och alltid lite vid sidan av där de gick förra gången (`omvag` och `vingla` i
+    rum-gym-ihop.js). Den som de andra väntar på (`brad`) går raka vägen.
 - **Övningarna** (2026-12-30, [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)): den som inte är vid bänken väljer
   mellan marklyft, skivstångsrodd, frivändning med frontböj och hopprep, aldrig samma
   två gånger i rad (`valj`). Frivändningen avslutas med att stången sänks eller släpps, och då studsar den (`TH`). Var och
@@ -9102,9 +9121,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (håller i
-  stången hela vägen, nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen.
-  Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
-  som passade lyfter, och den tredje lägger sig på bänken. Går någon till mattan lägger hen tillbaka stången först, och
+  stången hela vägen, nickar för varje repetition och tar i om den sista fastnar), och den tredje med marklyft på plattformen.
+  Efter setet applåderar passaren, och sedan lottas vem som har bänken härnäst, se *Passet*. Går någon till mattan lägger hen tillbaka stången först, och
   de andra två fortsätter med varandra.
 - **Så rör de sig:** var och en är en generator (`liv`) som ger en ställning per bild i rummets egna axlar (`varld`): höft,
   bål, huvud, fötter och händer. Benen och armarna räknas ut därifrån, så att två ställningar alltid går att blanda utan
