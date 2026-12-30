@@ -143,8 +143,25 @@ export function skivBild(g, kg, x0, y0, S) {
 
 // Det i rummet som gänget kan stå bakom, stå på eller kasta skugga på. mat(namn): ytan (bara i bakningen; här har allt
 // samma yta, bilden). Allt annat i lokalen (rören, ribbstolen, affischen …) finns bara i bilden (gym-saker.js).
-// hal: öppningen till trappan är ett hål i väggen (i bakningen, som har trappan bakom; här är den en del av bilden).
-export function stomme(kit, { TEL, MATT, hal = false }, mat) {
+// Trappan upp till gatan (MATT.trappa). Fönstret visar trottoaren precis utanför bakväggen, så trappan går upp inne i huset:
+// i datorn längs vänstra väggen, genom ett hål i taket, till porten i bakväggen. Den ligger i höjd med trottoaren. Telefonen
+// är för smal för det: där går den längs bakväggen och ut genom sidoväggen.
+//   profil: trappan från sidan, [ut från väggen (telefonen: åt höger), upp]. nos(i): kanten på steg i.
+//   kant: hörnen runt det man trycker på
+export function trapphuset(TEL, MATT) {
+  const T = MATT.trappa; const { BAK, SB } = MATT;
+  if (TEL) {
+    const n = Math.ceil((SB - T.x) / T.djup) + 6; const nos = (i) => [T.x + i * T.djup, (i + 1) * T.steg]; const p = [[T.x, 0]];
+    for (let i = 0; i < n; i++) { const [x, y] = nos(i); p.push([x, y], [x + T.djup, y]); }
+    const slut = T.x + n * T.djup; const z = BAK + T.bred; const m = Math.ceil((SB - T.x) / T.djup) - 1; const [mx, my] = nos(m);
+    return { n, nos, profil: [...p, [slut, 0]], slut, kant: [[T.x, 0, z], [T.x, T.steg + 98, z], [mx, my + 98, z], [mx, 0, z]] };
+  }
+  const h = T.topp / T.antal; const nos = (i) => [T.plan + i * T.djup, T.topp - i * h]; const p = [[0, 0], [0, T.topp], nos(0)];
+  for (let i = 1; i < T.antal; i++) p.push([nos(i - 1)[0], nos(i)[1]], nos(i));
+  const fot = nos(T.antal - 1)[0]; const X = T.x1 + 9; const vid = (d, y) => [X, y, BAK + d];
+  return { n: T.antal, h, nos, profil: [...p, [fot, 0]], X, fot, kant: [[T.x0, T.topp + 190, BAK], [X, T.topp + 190, BAK], vid(T.plan, T.topp + 94), vid(fot, h + 94), vid(fot + 8, 0), [T.x0, 0, BAK + fot + 8]] };
+}
+export function stomme(kit, { TEL, MATT }, mat) {
   const { THREE, RoundedBoxGeometry } = kit;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const UPP = V(0, 1, 0);
@@ -156,13 +173,28 @@ export function stomme(kit, { TEL, MATT, hal = false }, mat) {
   const plan = (w, h, m, x, y, z, p = grupp, kastar = false) => { const q = nat(new THREE.PlaneGeometry(w, h), m, p, kastar); q.position.set(x, y, z); return q; };
 
   // väggarna, golvet och taket
-  if (hal) {
-    const T = MATT.trappa; const a = T.x - T.w / 2; const b = T.x + T.w / 2;
-    plan(a + SB, TAK, 'vagg', (a - SB) / 2, TAK / 2, BAK); plan(SB - b, TAK, 'vagg', (b + SB) / 2, TAK / 2, BAK); plan(T.w, TAK - T.h, 'vagg', T.x, (TAK + T.h) / 2, BAK);
-  } else plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
-  for (const s of [-1, 1]) plan(1500, TAK, 'vagg', s * SB, TAK / 2, BAK + 750).rotation.y = -s * Math.PI / 2;
+  plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
+  const T = MATT.trappa; const H = trapphuset(TEL, MATT); const bort = BAK + 1500;
+  const sida = (s, z0, z1, y0 = 0) => { plan(z1 - z0, TAK - y0, 'vagg', s * SB, (TAK + y0) / 2, (z0 + z1) / 2).rotation.y = -s * Math.PI / 2; };
+  const taket = (x0, x1, z0, z1) => { plan(x1 - x0, z1 - z0, 'tak', (x0 + x1) / 2, TAK, (z0 + z1) / 2).rotation.x = Math.PI / 2; };
+  sida(-1, BAK, bort); if (TEL) { sida(1, BAK + T.bred + 4, bort); sida(1, BAK, BAK + T.bred + 4, T.ut); } else sida(1, BAK, bort);
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
-  plan(2 * SB, 1500, 'tak', 0, TAK, BAK + 750).rotation.x = Math.PI / 2;
+  if (TEL) taket(-SB, SB, BAK, bort); else { taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort); }
+
+  // trappan, i ett stycke, och trapphusets väggar bakom öppningen
+  const skiva = (punkter, tjock, m) => nat(new THREE.ExtrudeGeometry(new THREE.Shape(punkter.map(([a, b]) => new THREE.Vector2(a, b))), { depth: tjock, bevelEnabled: false }), m);
+  const lucka = (x0, x1, y0, y1, z0, z1, m = 'kalk') => { const b = nat(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return b; };
+  if (TEL) {
+    skiva(H.profil, T.bred, 'betong').position.z = BAK;
+    const x1 = H.slut + 60; lucka(SB + 0.3, x1, 0, 720, BAK - 14, BAK - 0.2); lucka(SB + 12, x1, 0, 720, BAK + T.bred + 4, BAK + T.bred + 18); lucka(x1, x1 + 14, 0, 720, BAK - 14, BAK + T.bred + 18); lucka(SB + 0.3, x1, 720, 734, BAK - 14, BAK + T.bred + 18);
+  } else {
+    // (profilen är ritad ut från väggen: vriden så att den går längs z)
+    const vand = (q, x) => { q.rotation.y = -Math.PI / 2; q.position.set(x, 0, BAK); };
+    vand(skiva(H.profil, T.x1 - T.x0, 'betong'), T.x1);
+    // muren under stegen, ut mot rummet, följer kanterna på dem
+    const [fx, fy] = H.nos(T.antal - 1); vand(skiva([[0, 0], [0, T.topp + 2], [T.plan + 2, T.topp + 2], [fx + 2, fy + 2], [fx + 2, 0]], H.X - T.x1, 'mur'), H.X);
+    const y1 = T.tak; const z1 = T.hal; lucka(-SB - 14, H.X + 14, TAK, y1, BAK - 14, BAK); lucka(-SB - 14, -SB, TAK, y1, BAK, z1 + 14); lucka(H.X, H.X + 14, TAK + 0.4, y1, BAK, z1 + 14); lucka(-SB, H.X, TAK + 0.4, y1, z1, z1 + 14); lucka(-SB - 14, H.X + 14, y1, y1 + 14, BAK - 14, z1 + 14);
+  }
 
   // fönstrets galler (de som går förbi utanför är bakom det)
   {
