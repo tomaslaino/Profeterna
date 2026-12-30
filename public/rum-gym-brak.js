@@ -33,8 +33,8 @@ const FJ = {
 
 // G: det ur gymmet som behövs (rum-gym.js: brak({ … })).
 export function brak(G) {
-  const { V, E, THREE, folk, Bk, MATT, TEL, slump, nu, sp, varld, ur, armarna, kopia, hoften, hangande, svang, blanda, hall, star, ga, huvudet, golv, andas, IH, SM, HEJ, TU, OV } = G;
-  const C = { x: MATT.matta.x, z: TEL ? 214 : 150 };
+  const { V, E, THREE, folk, Bk, MATT, slump, nu, sp, varld, ur, armarna, kopia, hoften, hangande, svang, blanda, hall, star, ga, huvudet, golv, andas, IH, SM, HEJ, TU, OV } = G;
+  const C = { x: MATT.matta.x, z: 150 };
   const NAMN = ['brakV', 'brakH'];
 
   // fas: null, 'samlas' (på väg), 'pagar'. par: [den som börjar, den andra]. ax: hur linjen mellan dem är vriden.
@@ -373,15 +373,14 @@ export function brak(G) {
 
   function borja(a, b, sort = null) {
     BR.par = [a, b]; BR.sort = sort || valj(); BR.forra = BR.sort; BR.fas = 'samlas'; BR.framme.clear(); BR.klara.clear(); BR.manus = null; BR.slutar = false; BR.ax = BR.axm = slump(-0.07, 0.07); BR.axv = BR.skjut = 0; RI.clear();
-    // (den som har närmast till höger tar den sidan, så att de inte går om varandra. I telefonen är det trängre: den som passade
-    // går längs väggen till höger, och den som pressade rakt fram från bänken. Den tredje tar bänken efter dem)
-    const l = (o1, i) => IH.langt(o1, NAMN[i], [IH.NAT.noder[NAMN[1 - i]]]); const rak = !TEL && l(a, 0) + l(b, 1) <= l(a, 1) + l(b, 0) ? 1 : -1; BR.s = new Map([[a, -rak], [b, rak]]); a.bokad = rak > 0 ? IH.NAT.noder.brakV : IH.NAT.noder.brakH; b.bokad = rak > 0 ? IH.NAT.noder.brakH : IH.NAT.noder.brakV; tredje().bokad = IH.NAT.noder.bank;
+    // (den som har närmast till höger tar den sidan, så att de inte går om varandra. Den tredje tar bänken efter dem)
+    const l = (o1, i) => IH.langt(o1, NAMN[i], [IH.NAT.noder[NAMN[1 - i]]]); const rak = l(a, 0) + l(b, 1) <= l(a, 1) + l(b, 0) ? 1 : -1; BR.s = new Map([[a, -rak], [b, rak]]); a.bokad = rak > 0 ? IH.NAT.noder.brakV : IH.NAT.noder.brakH; b.bokad = rak > 0 ? IH.NAT.noder.brakH : IH.NAT.noder.brakV; tredje().bokad = IH.NAT.noder.bank;
     for (const x of BR.par) for (const [n, m] of Object.entries(MINER)) TU.mina(x, n, m);
     // Det är den som passade som börjar: skakar på huvudet, och den andra slår ut med handen.
     HEJ.svara(a, false); SM.vill(b, 'prat', 0.6);
   }
-  // (står den tredje för nära mattan, eller är på väg dit, får det vara. I telefonen också om hen är vid spegeln, för de ska gå förbi där)
-  const rum = () => { const x = folk.find((y) => y !== Bk.passar && y !== Bk.pressar); return [...NAMN, ...(TEL ? ['f'] : [])].every((n) => [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([p, q]) => Math.hypot(p - IH.NAT.noder[n][0], q - IH.NAT.noder[n][1]) > 98)); };
+  // (står den tredje för nära mattan, eller är på väg dit, får det vara.)
+  const rum = () => { const x = folk.find((y) => y !== Bk.passar && y !== Bk.pressar); return NAMN.every((n) => [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([p, q]) => Math.hypot(p - IH.NAT.noder[n][0], q - IH.NAT.noder[n][1]) > 98)); };
   function steg() {
     const f = Bk.fas;
     if (f === 'klar' && BR.fasen !== 'klar' && !G.stilla && !BR.fas && !OV.pagar() && nu() > BR.nasta && Bk.rep > 2 && Bk.passar && Bk.pressar && !avbryt() && folk.every((x) => x.slut < 0.3) && rum() && slump() < 0.8) borja(Bk.passar, Bk.pressar);

@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/typsnitt.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <body style="margin:0;background:#111"><script>window.GYM_BAKAR = true;</script><script type="module">
-// Bilden av gymmet AK Tretton (public/rum/gym-dator.webp, gym-tel.webp och deras -ljus), räknad i förväg med
+// Bilden av gymmet AK Tretton (public/rum/gym-dator.webp och dess -ljus), räknad i förväg med
 // node scripts/rum/gym.mjs. Samma rum många gånger om, och medelvärdet av alla: varje gång sitter ljuset på ett nytt
 // ställe i lamporna (så att skuggorna blir mjuka), och några strålar följs till första och andra stället de träffar,
 // som får lysa i sin egen färg (så att ljuset studsar mellan väggarna och golvet). Kanterna blir släta på samma sätt.
@@ -21,9 +21,9 @@ document.body.append(r.domElement);
 THREE.ShaderChunk.lights_pars_begin = THREE.ShaderChunk.lights_pars_begin.replace('float distanceFalloff = 1.0 / max( pow( lightDistance, decayExponent ), 0.01 );', 'float distanceFalloff = 1.0 / max( lightDistance * lightDistance, cutoffDistance > 0.0 ? 9000.0 : 900.0 );').replace('if ( cutoffDistance > 0.0 ) {', 'if ( false ) {');
 if (!THREE.ShaderChunk.lights_pars_begin.includes('9000.0')) throw new Error('hittar inte avståndet i three');
 
-// vy: 'dator', 'tel', 'dator-nere', 'tel-nere', 'dator-spegel' eller 'tel-spegel'; o: { n: varv, k: skala } → { hel, ljus } som png
+// vy: 'dator', 'dator-nere', 'dator-sten', 'dator-affisch' eller 'dator-spegel'; o: { n: varv, k: skala } → { hel, ljus } som png
 window.baka = async (vy, o = {}) => {
-  const N = o.n || 320; const TEL = vy.startsWith('tel'); const MATT = MATTEN[TEL ? 'tel' : 'dator']; const v = VY[vy];
+  const N = o.n || 320; const MATT = MATTEN.dator; const v = VY[vy];
   const W = Math.round(v.W * (o.k || 1)); const H = Math.round((W * v.th) / v.tw);
   const scen = new THREE.Scene(); scen.background = new THREE.Color('#000');
   let fro = 4711; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
@@ -61,10 +61,10 @@ window.baka = async (vy, o = {}) => {
     const m = patch(new THREE.MeshStandardMaterial({ map: t, side: q.dubbel ? THREE.DoubleSide : THREE.FrontSide, transparent: Boolean(q.klar), polygonOffset: Boolean(q.klar), polygonOffsetFactor: -2 }), 0, q); m.userData.snitt = new THREE.Color('#888'); return m;
   };
   const lys = (c, s) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(s) });
-  const kit = stomme({ THREE, RoundedBoxGeometry }, { TEL, MATT }, mat);
-  const { ror, gata } = saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT });
+  const kit = stomme({ THREE, RoundedBoxGeometry }, { MATT }, mat);
+  const { ror, gata } = saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MATT });
   // (rummet i spegeln: det som är bakom kameran är med, och det som sitter på väggen runt spegeln skymmer inte)
-  const ispegeln = vy.endsWith('-spegel'); if (ispegeln) framsidan(kit, { THREE }, { TEL, MATT });
+  const ispegeln = vy.endsWith('-spegel'); if (ispegeln) framsidan(kit, { THREE }, { MATT });
 
   // slå ihop per yta, så att varje varv går fort
   kit.grupp.updateMatrixWorld(true);
@@ -75,7 +75,7 @@ window.baka = async (vy, o = {}) => {
 
   // ---------- ljuset ----------
 
-  const LJ = 215000 * (o.ljus || 1) * (TEL ? 1.9 : 1); const KAST = 2; const STUDS = 2; const GATLJUS = gata.s * (o.gata || 1);
+  const LJ = 215000 * (o.ljus || 1); const KAST = 2; const STUDS = 2; const GATLJUS = gata.s * (o.gata || 1);
   const P = Array.from({ length: 2 }, () => { const l = new THREE.PointLight('#fff', 1, 0, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0015; l.shadow.normalBias = 1.2; l.shadow.camera.near = 1.2; l.shadow.camera.far = 2200; l.shadow.radius = 1.5; scen.add(l); return l; });
   const S = Array.from({ length: KAST * STUDS }, () => { const l = new THREE.SpotLight('#fff', 1, 1, 84 * Math.PI / 180, 1, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.003; l.shadow.normalBias = 2.5; l.shadow.camera.near = 6; l.shadow.camera.far = 2200; scen.add(l, l.target); return l; });
   // gatlyktan genom fönstret: en varm fläck med gallrets skugga på golvet
