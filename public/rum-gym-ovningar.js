@@ -302,7 +302,7 @@ export function ovningar(G) {
   if (MATT.boll) {
     // (åtta klyftor läder, sydda, med en rund lapp i var ända)
     const y = [new THREE.SphereGeometry(RB, 48, 24)]; const farg = [];
-    { const p = y[0].attributes.position; for (let i = 0; i < p.count; i++) { const v = Math.abs(((Math.atan2(p.getZ(i), p.getX(i)) / (PI / 4) + 16) % 1) - 0.5) * 2; const h = Math.abs(p.getY(i)) / RB; const som = h > 0.9 ? 1 : 1 - 0.55 * mjuk((v - 0.74) / 0.26); p.setXYZ(i, ...[p.getX(i), p.getY(i), p.getZ(i)].map((x) => x * (1 + 0.035 * (som - 1)))); const c = new THREE.Color(h > 0.9 ? '#3d2416' : '#6b4128').multiplyScalar(som); farg.push(c.r, c.g, c.b); } y[0].setAttribute('color', new THREE.Float32BufferAttribute(farg, 3)); y[0].computeVertexNormals(); }
+    { const p = y[0].attributes.position; for (let i = 0; i < p.count; i++) { const v = Math.abs(((Math.atan2(p.getZ(i), p.getX(i)) / (PI / 4) + 16) % 1) - 0.5) * 2; const h = Math.abs(p.getY(i)) / RB; const som = h > 0.9 ? 1 : 1 - 0.55 * mjuk((v - 0.74) / 0.26); p.setXYZ(i, ...[p.getX(i), p.getY(i), p.getZ(i)].map((x) => x * (1 + 0.035 * (som - 1)))); const c = new THREE.Color(h > 0.9 ? '#1d130d' : '#38261b').multiplyScalar(som); farg.push(c.r, c.g, c.b); } y[0].setAttribute('color', new THREE.Float32BufferAttribute(farg, 3)); y[0].computeVertexNormals(); }
     B.m = new THREE.Mesh(y[0], new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, envMapIntensity: 0.7 }));
     B.m.castShadow = B.m.receiveShadow = true; L.ror.add(B.m); B.p.set(MATT.boll.x, RB, MATT.boll.z); B.m.position.copy(B.p); B.m.rotation.set(0.5, 0.4, 0.3); B.q.copy(B.m.quaternion);
   }
@@ -396,7 +396,7 @@ export function ovningar(G) {
 
   // Situps: den ena på mattan, från sidan sett, och den andra vid fötterna.
   const SU = { fas: 'gar', rep: 0, dar: false }; const MS = MATT.situps;
-  const RAKNAR = 150; const fots = (F) => F.legs * 0.6;
+  const RAKNAR = TEL ? 136 : 150; const fots = (F) => F.legs * 0.6;
   // u: 0 på rygg med huvudet i luften, 1 uppe vid knäna. b: händerna i mattan bakom (på väg ner och upp)
   function situp(o1, q) {
     const F = o1.F; const a = andas(o1); const f = fots(F); const lut = lerp(-1.42, -0.14, q.u) + 0.015 * a - 0.12 * q.b;

@@ -146,7 +146,7 @@ export const MATTEN = {
       fram: [[-112, 70], [-24, 62]], framfor: [[104, 130]], bredvid: [],
     },
     vila: [{ x: 214, z: 96, vr: -0.6 }, { x: -196, z: 150, vr: 0.5 }], andan: { x: -138, z: 182, vr: 0.4 },
-    situps: { x: 12, z: 196, vr: -1.5 },
+    situps: { x: -3, z: 196, vr: -1.5 },
   },
 };
 
