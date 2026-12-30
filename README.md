@@ -2729,6 +2729,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
 - **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
   periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
   [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+- **Fler övningar i gymmet (2026-12-30, användarens önskemål):** "kan du komma på fler träningsmoment och få oss att se mer
+  naturliga ut när vi tränar". Se *Övningarna* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek
+  med många olika slumpfrön, totalt över en timme simulerad tid: ingen går rakt igenom någon annan, och den som kallas till
+  mattan mitt i något lägger undan det först. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8905,7 +8909,9 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   man trycker på stången. I telefonen ryms inte hela stången i bild. I datorn står DJ aldrig i mitten, för där skymmer han
   tavlan. Trycker man fram en skuld igen under lyftet byts skivorna när stången ligger på golvet.
 - **Vägarna** (`NAT` i rum-gym-ihop.js): den som ska till mattan eller stången går den kortaste vägen i ett nät av punkter,
-  runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`).
+  runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`). Vill två dit den andra står, eller möts
+  de och båda släpper fram, kliver den ena åt sidan tills den andra har gått förbi (`stegAt`), och har någon ställt sig på
+  vägen sedan hen gick stannar hen och tar en annan (`imur`).
 - **Stenlyftet** (2026-12-29, [scripts/rum/gym-stenlyftet.js](scripts/rum/gym-stenlyftet.js), platsen är `sten` i
   `MATTEN`): en affisch från München 1967, där Arnold Schwarzenegger vann och lyfte en sten på 508 tyska skålpund mellan
   benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
@@ -8960,6 +8966,17 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   det två curls medan den andra pustar. Händerna vänds runt stången utan att släppa, och aldrig längre än armen räcker. Stången ligger rakt över bänken, och huvudena får inte plats
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
+- **Övningarna** (2026-12-30, [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)): den som inte är vid bänken väljer
+  mellan marklyft, skivstångsrodd, frivändning med frontböj och hopprep (i telefonen hopprep, curl och sidolyft), aldrig samma
+  två gånger i rad (`valj`). Frivändningen avslutas med att stången sänks eller släpps, och då studsar den (`TH`). Var och
+  en hoppar på sitt sätt (`HOPP`): DL med en liten studs emellan, DT snabbt med en fot i taget, DJ högt och lugnt, och ibland
+  fastnar repet i fötterna. Repet räknas som en båge när det snurrar och som ett snöre annars. Efter ett set i bänken gör de
+  två ibland något ihop (`kanske`, `PR`): kastar medicinboll (rakt, ur vridning eller högt) eller situps på mattan medan den
+  andra räknar. I telefonen blir det bara situps, eftersom bollen inte får plats. Stången, bollen och händerna följer samma
+  siffror (`dra`, `svep`), så att händerna sitter kvar. Kallas någon till mattan avslutas det man håller på med först: bollen
+  fångas och läggs ner, repet läggs ifrån sig.
+  Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
+  intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
 - **Boxningssäcken** (2026-12-30, [public/rum-gym-sack.js](public/rum-gym-sack.js), platserna är `sack` och `handskar` i
   `MATTEN`): ibland går någon och hämtar handskarna på spiken vid tavlan, boxas i en dryg halv minut och hänger tillbaka
   dem (`lust`: aldrig samma person två gånger i rad, och minst två minuter mellan gångerna). De är nybörjare som tror att de

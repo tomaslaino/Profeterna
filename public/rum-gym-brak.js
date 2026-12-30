@@ -33,7 +33,7 @@ const FJ = {
 
 // G: det ur gymmet som behövs (rum-gym.js: brak({ … })).
 export function brak(G) {
-  const { V, E, THREE, folk, Bk, MATT, TEL, slump, nu, sp, varld, ur, armarna, kopia, hoften, hangande, svang, blanda, hall, star, ga, huvudet, golv, andas, IH, SM, HEJ, TU } = G;
+  const { V, E, THREE, folk, Bk, MATT, TEL, slump, nu, sp, varld, ur, armarna, kopia, hoften, hangande, svang, blanda, hall, star, ga, huvudet, golv, andas, IH, SM, HEJ, TU, OV } = G;
   const C = { x: MATT.matta.x, z: TEL ? 214 : 150 };
   const NAMN = ['brakV', 'brakH'];
 
@@ -169,8 +169,8 @@ export function brak(G) {
     tryck: (R, i) => { const B = RI.get(annan(R.o1)); const F = B.o1.F; const s = sp(i); const y = kl((R.P.h.y + R.o1.F.torso - 16 - B.P.h.y) / F.torso, 0.4, 0.88) * F.torso; return { ...flata(R, pa2(R, B, -s * F.w * 0.4, y, F.depth * 0.93), V(s * 0.12, 1, 0.1), V(0, 0, -1)), pole: V(s, -0.55, -0.1) }; },
     // tar tag i axlarna på den andra, så högt hen når; är det för långt dit håller hen i armen i stället
     tag: (R, i) => {
-      const B = RI.get(annan(R.o1)); const F = B.o1.F; const s = sp(i); const y = Math.min(F.torso - 13, R.P.h.y + R.o1.F.torso + 16 - B.P.h.y); const T = pa2(R, B, -s * (F.w + 1), y, F.depth * 0.25); const ax = axeln(R, i); const l = T.distanceTo(ax) / R.o1.len;
-      const w = mjuk((l - 0.98) / 0.16); if (w > 0) { const U = pa2(R, B, -s * F.w * 0.88, F.torso - 10, 0); const H = hit(R, B.nyA[1 - i].p); const q = kl(1 - (R.o1.len * 0.84) / Math.max(1, U.distanceTo(ax)), 0.2, 0.8); T.lerp(U.lerp(H, q).add(V(s * 6, -7, 0)), w); }
+      const B = RI.get(annan(R.o1)); const F = B.o1.F; const s = sp(i); const y = Math.min(F.torso - 13, R.P.h.y + R.o1.F.torso + 16 - B.P.h.y); const T = pa2(R, B, -s * (F.w + 1), y, F.depth * 0.25); const ax = axeln(R, i); const l = T.distanceTo(ax) / R.o1.lenM;
+      const w = mjuk((l - 0.98) / 0.16); if (w > 0) { const U = pa2(R, B, -s * F.w * 0.88, F.torso - 10, 0); const H = hit(R, B.nyA[1 - i].p); const q = kl(1 - (R.o1.lenM * 0.84) / Math.max(1, U.distanceTo(ax)), 0.2, 0.8); T.lerp(U.lerp(H, q).add(V(s * 6, -7, 0)), w); }
       return { ...flata(R, T, V(-s * 0.15, 0.2, 1), V(s, lerp(0.35, -0.5, w), 0)), pole: V(s, -0.5, -0.1) };
     },
     // slängs upp och ut när hen blir knuffad
@@ -214,6 +214,8 @@ export function brak(G) {
   const hogre = (a, b) => kl((a.hoft + a.F.torso - b.hoft - b.F.torso) / 65);
   const pa2 = (R, B, x, y, z) => hit(R, V(x, y, z).applyQuaternion(B.P.q).add(B.P.h));
   function lockar(p, F, i, u) { const s = sp(i); const b = 0.5 - 0.5 * Math.cos(u * 8.4 + i * 0.5); return { hand: 'vila', p: ur(p, s * F.w * 0.86, F.torso * 0.46 + 4 * b, F.depth + 27 - 5 * b), y: V(s * 0.12, 0.15 + 1.25 * b, 1 - 0.75 * b), z: V(s * 0.3, -1 + 0.65 * b, 0.25 + 0.75 * b), pole: V(s * 0.7, -1, -0.3) }; }
+  // De som sträcker sig efter den andra: med armen så lång den är
+  const TAR = new Set(['tryck', 'tag', 'slag', 'peka', 'panna', 'femma', 'nave', 'klapp', 'hjassa']);
   // Handen med fingrar (tecken, som i rum-gym-klick.js): pekfingret rakt och resten knutet.
   const PEK = { f: [0, 1, 1, 1], sp: [0, 0, 0, 0], tu: [-0.62, 0.5, -0.72], tb: 0.55 };
   function pekhand(o1, i) {
@@ -222,7 +224,7 @@ export function brak(G) {
   }
   function armarna1(R) {
     const { o1, P } = R; const hu = P.hu;
-    R.p.armar = R.arm.map((a, i) => SATT[a.gor](R, i, Math.max(0, nu() - a.t0), a.x)); const M = varld(R.p, R.S, o1.F); M.f = R.f; M.hu = hu;
+    R.p.armar = R.arm.map((a, i) => ({ ...(TAR.has(a.gor) ? { l: o1.alM } : {}), ...SATT[a.gor](R, i, Math.max(0, nu() - a.t0), a.x) })); const M = varld(R.p, R.S, o1.F); M.f = R.f; M.hu = hu;
     const ut = M.a.map((m, i) => { const a = R.arm[i]; const u = a.tid ? (nu() - a.t0) / a.tid : 1; if (u >= 1 || !a.P0) return m; const e = mj(u); const X = { h: M.h, q: M.q }; armarna(a.P0, M, X, e, e); return X.a[i]; });
     R.P = M; R.nyA = ut;
   }
@@ -380,7 +382,7 @@ export function brak(G) {
   }
   function steg() {
     const f = Bk.fas;
-    if (f === 'klar' && BR.fasen !== 'klar' && !G.stilla && !BR.fas && nu() > BR.nasta && Bk.rep > 2 && Bk.passar && Bk.pressar && !avbryt() && folk.every((x) => x.slut < 0.3) && slump() < 0.8) borja(Bk.passar, Bk.pressar);
+    if (f === 'klar' && BR.fasen !== 'klar' && !G.stilla && !BR.fas && !OV.pagar() && nu() > BR.nasta && Bk.rep > 2 && Bk.passar && Bk.pressar && !avbryt() && folk.every((x) => x.slut < 0.3) && slump() < 0.8) borja(Bk.passar, Bk.pressar);
     BR.fasen = f;
     if (BR.fas === 'samlas' && avbryt()) { BR.slutar = true; BR.fas = null; BR.nasta = nu() + slump(50, 110); for (const x of folk) x.bokad = null; }
   }

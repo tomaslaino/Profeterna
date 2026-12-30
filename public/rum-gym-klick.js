@@ -47,9 +47,10 @@ const EGNA = {
 };
 const ALLA = { ...TECKEN, ...EGNA };
 
-// G: det ur gymmet som behövs. pamattan(o1): betalar sin skuld just nu; slapper(o1): passar, och stången går lätt.
+// G: det ur gymmet som behövs. pamattan(o1): betalar sin skuld just nu; slapper(o1): passar, och stången går lätt;
+// haller(o1): båda händerna är upptagna fast de är öppna (medicinbollen, situps).
 export function klicken(G) {
-  const { THREE, V, E, v, kam, MOT_EN, nu, handQ, huvudet, pamattan, slapper, folk, sp } = G;
+  const { THREE, V, E, v, kam, MOT_EN, nu, handQ, huvudet, pamattan, slapper, haller, folk, sp } = G;
   const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const varv = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   const NOLL = V(0, 0, 0);
@@ -67,8 +68,8 @@ export function klicken(G) {
     return n;
   }
   // (med boxhandskar på går det inte att visa några fingrar, och mitt i ett halvbråk är händerna upptagna: då nickar hen)
-  const vilar = (o1) => !o1.handskar && !G.upptagen(o1) && o1.P.a.every((a) => a.t === 'vila');
-  const fri = (o1, i) => !o1.handskar && !G.upptagen(o1) && (o1.P.a[i].t === 'vila' || slapper(o1));
+  const vilar = (o1) => !o1.handskar && !haller(o1) && !G.upptagen(o1) && o1.P.a.every((a) => a.t === 'vila');
+  const fri = (o1, i) => !o1.handskar && !G.upptagen(o1) && ((o1.P.a[i].t === 'vila' && !haller(o1)) || slapper(o1));
   function klick(o1) {
     const t = nu(); const h = o1.klickt; const nyss = h && h.at != null && t < h.slut ? h : null;
     // (ett klick medan armen är på väg upp räknas inte: annars byter hen tecken direkt)
@@ -138,12 +139,13 @@ export function klicken(G) {
     const H = F.head; const m = V(0, F.arm * 1.3 * STOR, 0).applyQuaternion(q).add(p); const c = huvudet(o1); const r = F.arm * 1.5;
     const d = m.clone().sub(c); const f = Math.hypot(d.x / (H.rx + r), d.y / (H.ry + r), d.z / (H.rz + r)); if (f < 1) p.addScaledVector(d, (1 / Math.max(f, 0.3) - 1) * sm(0.1, 0.7, w));
     const ny = [...a]; const pole = b.pole.clone().lerp(L.pole, w).normalize();
-    if (w <= BYT) ny[i] = { ...b, p: p.sub(b.led.clone().applyQuaternion(q)), q, pole };
+    const l = b.l + (1 - b.l) * w;
+    if (w <= BYT) ny[i] = { ...b, l, p: p.sub(b.led.clone().applyQuaternion(q)), q, pole };
     else {
       const x = o1.arm[i];
       if (!x.H.tecken) { x.H.tecken = v.fingerHand(F.arm, o1.g.hud, o1.g.fig, s); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); }
       x.H.tecken.scale.setScalar(1 + (STOR - 1) * sm(BYT, 0.8, w)); v.fingrar(x.H.tecken, handen(LOS, L.form, sm(BYT, 0.85, w)));
-      ny[i] = { p, q, pole, t: 'tecken', led: NOLL };
+      ny[i] = { p, q, pole, l, t: 'tecken', led: NOLL };
     }
     return ny;
   }
