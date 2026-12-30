@@ -4547,8 +4547,10 @@ export async function figurer(canvas, opt = {}) {
     const l = (c - n) * LAPP_P;
     const len = x.meny.length;
     const pv = LPV[o.F.key];
-    const ha = LAPP_HALL[pv ? pv.hall : x.meny[(n + x.forst) % len]];
-    const hb = LAPP_HALL[pv ? pv.hall : x.meny[(n + 1 + x.forst) % len]];
+    // (röken i starten räknas från innan rummet fanns, och då är n mindre än noll)
+    const hall = (m) => LAPP_HALL[pv ? pv.hall : x.meny[(((m + x.forst) % len) + len) % len]];
+    const ha = hall(n);
+    const hb = hall(n + 1);
     const k = sm(LAPP_P - LAPP_BYT, LAPP_P, l);
     // vad man gör: en lucka i taget, och inte i varje
     let d = null;
