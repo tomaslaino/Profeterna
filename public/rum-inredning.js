@@ -101,6 +101,11 @@ const PYNT_BITAR = {
   // dörrens glas: kransen, lövruskorna vid posterna, lyktorna och fladdermössen
   pyntP: { plan: 0, box: { x: 20, y: 128, w: 236, h: 530 }, fore: 'canvas.rum-neon' },
 };
+// Gängets skylt i fönstret (rattSkylt): så många rätt har deras gemensamma kupong. Mitt under det målade bandet, mellan
+// neonen, som slutar vid x 565, och stjärnan. Duken finns bara när det finns en siffra att visa, och ligger framför
+// neonen och pyntet (fore), som hänger närmare glaset.
+const RATT = { x: 623, y: 142, w: 116, h: 92, d: 5 };
+const RATT_BIT = { ratt: { plan: 0, box: { x: 556, y: 116, w: 136, h: 130 }, fore: 'canvas.rum-neon + *' } };
 // närbilden: högst så många bildpunkter på dukens längsta led
 const SKARP = 2600;
 
@@ -188,7 +193,7 @@ export async function inredning(el, opt = {}) {
   let delad = true;
   // En sak: en scen med kamera och ljus, och duken den kopieras till.
   function bit(namn, cam, parent) {
-    const def = BITAR[namn] || PYNT_BITAR[namn];
+    const def = BITAR[namn] || PYNT_BITAR[namn] || RATT_BIT[namn];
     const { box } = def;
     const canvas = document.createElement('canvas');
     // neonen glappar som förut (rum-neon, .av i rum.css)
@@ -1435,12 +1440,15 @@ export async function inredning(el, opt = {}) {
       });
       b.mesh(new RB(rw, rh, 0.5, 1, 0.12), mat('#fff', { map: t, roughness: 0.42, envMapIntensity: 0.3 })).position.set(r.x + sedel.w / 2, -(r.y + sedel.h + 3 + rh / 2), 0.25);
     }
-    // kedjorna, från en plåt med en skruv på skivan upp till karmen
+    kedjor(b, [x + 26, x + w - 26], y, 138);
+  }
+  // kedjorna, från en plåt med en skruv på saken (överkanten y) upp till karmen (fran)
+  function kedjor(b, xs, y, fran) {
     const zink = mat('#c9c8bd', { metalness: 0.9, roughness: 0.34, envMapIntensity: 1 });
     const lank = new THREE.TorusGeometry(2.1, 0.5, 8, 16);
-    for (const kx of [x + 26, x + w - 26]) {
+    for (const kx of xs) {
       let i = 0;
-      for (let ky = 138; ky < y + 3; ky += 5.4, i++) {
+      for (let ky = fran; ky < y + 3; ky += 5.4, i++) {
         const l = b.mesh(lank, zink);
         l.scale.set(0.72, 1.24, 1);
         l.position.set(kx, -ky, 2);
@@ -1452,6 +1460,112 @@ export async function inredning(el, opt = {}) {
       s.scale.set(1, 0.42, 1);
       s.position.set(kx, -(y + 2), 1.6);
     }
+  }
+
+  // ---------- gängets skylt ----------
+
+  // Så många rätt som gängets gemensamma kupong har, på en skylt av samma målare som bandet STRYKTIPSET ovanför: samma
+  // oxidröda färg, kräm och bokstäver och lika nött. Den hänger i samma kedjor som skivan med löpsedlarna, och siffran
+  // står på en lös platta i två skenor, så att man bara byter plattan. Skuggan på glaset bakom är bakad, som skivans.
+  // → satt({ tal, nr }): målar om det som har ändrats.
+  function rattSkylt(b) {
+    const { x: X, y, w, h, d } = RATT;
+    const KRAM = '#fbeec6';
+    const sak = (geo, m, x, yy, z) => { const q = b.mesh(geo, m); q.position.set(x, -yy, z); return q; };
+    for (const [dx, dy, o] of [[1.6, 2.4, 0.3], [3.6, 5, 0.24], [6, 8, 0.12]]) {
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: o, depthWrite: false }));
+      q.position.set(X + dx, -(y + h / 2 + dy), -d - 1 - dx * 0.1);
+      b.scene.add(q);
+    }
+    // texten mitt på höjden efter bokstäverna själva
+    const mitt = (c, q, x, yy) => { const m = c.measureText(q); c.fillText(q, x, yy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); };
+    // nött längs kanterna, där man har tagit i den
+    const notta = (c, W, H, farg, antal, fro) => {
+      c.fillStyle = farg;
+      for (let i = 0; i < antal; i++) {
+        const sida = Math.floor(hash(fro + i) * 4), t = hash(fro + i + 0.3), in1 = hash(fro + i + 0.6) ** 3 * 9;
+        c.globalAlpha = 0.35 + hash(fro + i + 0.8) * 0.6;
+        c.beginPath();
+        c.ellipse(sida < 2 ? t * W : sida === 2 ? in1 : W - in1, sida === 0 ? in1 : sida === 1 ? H - in1 : t * H, 1 + hash(fro + i + 0.2) * 5, 1 + hash(fro + i + 0.5) * 3, hash(i) * 3, 0, 7);
+        c.fill();
+      }
+      c.globalAlpha = 1;
+    };
+    // framsidan: numret överst och RÄTT nederst, i en krämfärgad ram
+    const S = 12;
+    const framsida = (nr) => tex(w * S, h * S, (c, W, H) => {
+      c.fillStyle = '#8f1a10';
+      c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 220; i++) {
+        c.strokeStyle = `rgba(${hash(i) < 0.6 ? '40,4,2' : '210,80,50'},${0.05 + hash(i + 0.1) * 0.1})`;
+        c.lineWidth = 1 + hash(i + 0.2) * 4;
+        const yy = hash(i + 0.3) * H;
+        c.beginPath();
+        c.moveTo(0, yy);
+        c.bezierCurveTo(W * 0.3, yy + 8, W * 0.7, yy - 8, W, yy + 3);
+        c.stroke();
+      }
+      c.strokeStyle = KRAM;
+      c.lineWidth = 11;
+      c.strokeRect(38, 38, W - 76, H - 76);
+      c.font = `${12 * S}px "Alfa Slab One", Fraunces`;
+      c.textAlign = 'left';
+      // (bokstav för bokstav: Safari saknar letterSpacing på duken)
+      const rad = (q, yy, sp) => {
+        const steg = [...q].map((t) => c.measureText(t).width + sp * S);
+        const m = c.measureText(q);
+        const bas = yy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+        for (const [farg, f] of [['#350704', 12], [KRAM, 0]]) {
+          c.fillStyle = farg;
+          let x = (W - steg.reduce((a, t) => a + t, -sp * S)) / 2;
+          [...q].forEach((t, i) => { c.fillText(t, x + f, bas + f); x += steg[i]; });
+        }
+      };
+      rad(nr ? `KUPONG ${nr}` : 'KUPONGEN', 13.5 * S, 1);
+      rad('RÄTT', (h - 13) * S, 3);
+      c.fillStyle = KRAM;
+      for (const s of [-1, 1]) for (const r of [-1.6, 1.2]) c.fillRect(W / 2 + s * 38 * S - 9 * S, (h - 13 + r) * S, 18 * S, 0.9 * S);
+      notta(c, W, H, '#6b4a2a', 90, 11);
+      for (let i = 0; i < 260; i++) {
+        c.fillStyle = `rgba(70,44,24,${0.1 + hash(i + 0.31) * 0.25})`;
+        c.fillRect(hash(i + 0.13) * W, hash(i + 0.57) * H, 3 + hash(i + 0.77) * 12, 2 + hash(i + 0.17) * 5);
+      }
+    });
+    const kant = mat('#6b130b');
+    const fram = mat('#fff', { roughness: 0.62, envMapIntensity: 0.5 });
+    // (baksidan, omålat trä, syns från gatan: pyntUtifran)
+    sak(new THREE.BoxGeometry(w, h, d), [kant, kant, kant, kant, fram, mat('#6a4a2c', { roughness: 0.8 })], X, y + h / 2, -d / 2);
+    kedjor(b, [X - w / 2 + 14, X + w / 2 - 14], y, 124);
+    // plattan i sina skenor
+    const pw = 74, ph = 48, py = y + 45.5;
+    const list = mat('#5a3a1e', { roughness: 0.55 });
+    for (const s of [-1, 1]) sak(new RB(pw + 8, 3.6, 4, 2, 0.8), list, X, py + s * (ph / 2 + 0.6), 1.8);
+    const platta = (tal) => tex(pw * 14, ph * 14, (c, W, H) => {
+      const g = c.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#f9efd3');
+      g.addColorStop(1, '#e8d9b2');
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      for (let i = 0; i < 80; i++) {
+        c.fillStyle = `rgba(120,86,40,${0.03 + hash(i) * 0.05})`;
+        c.fillRect(0, hash(i + 0.4) * H, W, 1 + hash(i + 0.2) * 3);
+      }
+      c.fillStyle = '#1b1210';
+      c.font = `${H * 0.98}px "Alfa Slab One", Fraunces`;
+      c.textAlign = 'center';
+      mitt(c, String(tal), W / 2, H / 2);
+      notta(c, W, H, '#7a5a34', 24, 5);
+    });
+    const pk = mat('#d8c9a2');
+    const siffra = mat('#fff', { roughness: 0.5, envMapIntensity: 0.4 });
+    sak(new THREE.BoxGeometry(pw, ph, 1.4), [pk, pk, pk, pk, siffra, pk], X, py, 1.3);
+    const byt = (m, t) => { if (m.map) m.map.dispose(); m.map = t; m.needsUpdate = true; };
+    let nu = {};
+    return ({ tal, nr }) => {
+      if (!fram.map || nr !== nu.nr) byt(fram, framsida(nr));
+      if (!siffra.map || tal !== nu.tal) byt(siffra, platta(tal));
+      nu = { tal, nr };
+    };
   }
 
   // ---------- tavellamporna ----------
@@ -2020,11 +2134,17 @@ export async function inredning(el, opt = {}) {
     B.ram.paint();
   }
   // skivans material, för natten: gatan lyser in bakom den, och framsidan ligger i skugga
-  const skivMat = new Set();
-  B.skiva.scene.traverse((x) => {
-    if (x.isMesh && !x.material.isMeshBasicMaterial && !x.material.isShadowMaterial) for (const m of [x.material].flat()) skivMat.add(m);
-  });
-  for (const m of skivMat) m.userData.dag = m.color.clone();
+  const nattMat = (b) => {
+    const ut = new Set();
+    b.scene.traverse((x) => {
+      if (x.isMesh && !x.material.isMeshBasicMaterial && !x.material.isShadowMaterial) for (const m of [x.material].flat()) ut.add(m);
+    });
+    for (const m of ut) m.userData.dag = m.color.clone();
+    return ut;
+  };
+  const skivMat = nattMat(B.skiva);
+  // gängets skylt (rattSkylt): byggs första gången det finns en siffra att visa
+  const RS = { b: null, satt: null, mats: [], v: null, k: null };
   // (hur släckta taklamporna är, 0–1: glaset grånar och väggen och skivan mörknar i takt; morkt står överst)
   let takSteg = 0;
   let tavelSteg = 0;
@@ -2035,7 +2155,7 @@ export async function inredning(el, opt = {}) {
     for (const [l, i] of LAMP.ljus) l.intensity = i * (1 - 0.8 * g);
     malMat.color.copy(malMat.userData.dag).multiplyScalar(1 - 0.6 * g);
     for (const m of TAVEL_GLOD) m.emissiveIntensity = m.userData.glod * (1 - g);
-    for (const m of skivMat) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
+    for (const m of [...skivMat, ...RS.mats]) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
     if (LP) for (const m of LP.mats) m.color.copy(m.userData.dag).multiplyScalar(1 - 0.6 * g);
   }
   function natt(g) {
@@ -2059,6 +2179,7 @@ export async function inredning(el, opt = {}) {
     }
     B.skiva.paint();
     if (LP) B.radiolapp.paint();
+    if (RS.v && RS.b.malad) RS.b.paint();
     for (const b of Object.values(PY.B)) {
       PY.P.pyntNatt(b.pynt, g);
       b.paint();
@@ -2127,6 +2248,33 @@ export async function inredning(el, opt = {}) {
     };
     LAGER.spara([...SPARAS.map((k) => post(k, B[k], k === 'ram' ? namn : '')), ...Object.entries(PY.B).map(([k, b]) => post(`${k}-${PY.namn}`, b, ''))].filter(Boolean));
   }, 5000);
+  // Gängets skylt i fönstret: { tal, nr: kupongens nummer } eller null, då hänger den inte där (lappa i rum.js).
+  async function ratt(v) {
+    const k = v ? `${v.tal}|${v.nr || ''}` : null;
+    if (k === RS.k) return;
+    const ny = !RS.v;
+    RS.k = k;
+    RS.v = v;
+    if (!v) {
+      if (RS.b) RS.b.canvas.style.display = 'none';
+      return;
+    }
+    if (!RS.b) {
+      const { box } = RATT_BIT.ratt;
+      RS.b = bit('ratt', wallCam(box));
+      wallLights(RS.b, box);
+      RS.satt = rattSkylt(RS.b);
+      RS.mats = [...nattMat(RS.b)];
+      nattFarg(morkt);
+    }
+    RS.satt(v);
+    if (!RS.b.malad) await bygg(RS.b);
+    if (RS.k !== k) return;
+    RS.b.paint();
+    RS.b.canvas.style.display = '';
+    if (ny && !opt.calm && !(opt.still && opt.still())) RS.b.canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
+  }
+
   // ---------- högtidspyntet (rum-pynt.js) ----------
 
   // Runt högtiderna (pyntet i rum-pynt.js) hänger något i fönstret och står något på bardisken, byggt i
@@ -2172,16 +2320,16 @@ export async function inredning(el, opt = {}) {
     if (namn === 'jul' || namn === 'nyar') {
       // (ingen kula i bågen ovanför stjärnan)
       F.push(S.girlang(KROKAR, { s: 7, utan: [2] }));
-      // stjärnan i den högra rutan, mellan neonen och skivan, ovanför gänget
+      // stjärnan i den högra rutan, mellan gängets skylt (RATT) och skivan, ovanför gänget
       const R = 16;
       const st = S.stjarna({ R, snore: (200 - R * K - KARM) / K });
-      st.position.copy(PK(680, 200, -13));
+      st.position.copy(PK(738, 200, -13));
       st.rotation.y = -8 * DEG;
       F.push(st);
       D.push(S.ljusstake());
-      // halmstjärnor i luckorna ovanför gänget, och julkransen på dörrens glas under namnet, i ett band
+      // en halmstjärna under neonen, och julkransen på dörrens glas under namnet, i ett band
       // från en sugpropp
-      F.push(halm(498, 238, 7), halm(574, 224, 8), halm(744, 244, 6));
+      F.push(halm(498, 238, 7));
       const kr = S.krans({ typ: 'gran', R: 16, band: 7 });
       kr.position.copy(PK(136, 366, -18));
       DR.push(kr);
@@ -2197,8 +2345,8 @@ export async function inredning(el, opt = {}) {
         F.push(S.serpentiner(ut));
       }
     } else if (namn === 'pask') {
-      // äggen i band från karmen, ovanför gänget och kring mittposten
-      F.push(S.agg([[492, 226, 1.7], [548, 200, 1.5], [598, 238, 1.6], [646, 176, 1.8], [690, 222, 1.6], [728, 168, 1.7], [750, 214, 1.4]]
+      // äggen i band från karmen, ovanför gänget, tre på var sida om gängets skylt (RATT)
+      F.push(S.agg([[440, 232, 1.6], [494, 214, 1.7], [544, 236, 1.5], [700, 222, 1.6], [726, 168, 1.8], [750, 212, 1.4]]
         .map(([x, y, k]) => ({ ...PK(x, KARM, -13), ned: (y - KARM) / K, k }))));
       D.push(S.paskris({ hojd: 21 }));
       D.push(S.kycklingar([[-10, 4, 1.45, 0.6], [9.5, 2.5, 1.3, -0.5], [1.5, 10, 1.2, 0.2]]));
@@ -2216,9 +2364,8 @@ export async function inredning(el, opt = {}) {
       DR.push(v, h);
     } else if (namn === 'kraftor') {
       const krok = [244, 596, 760].map((x) => PK(x, KARM));
-      // lyktorna där neonen och skivan inte skymmer dem: längst till vänster, mellan neonen och mittposten
-      // och två i den högra rutan
-      F.push(S.lyktor(krok, [[0.075, 8.5, 0], [0.64, 8, 1], [0.79, 9, 0], [0.93, 8, 2]], { s: 2.5 }));
+      // lyktorna där neonen, gängets skylt (RATT) och skivan inte skymmer dem: längst till vänster och i den högra rutan
+      F.push(S.lyktor(krok, [[0.075, 8.5, 0], [0.93, 8.5, 2]], { s: 2.5 }));
       // fatet med kräftorna och brännvinet i hörnet, och två lyktor till på dörrens glas under namnet
       D.push(S.kraftfat());
       DR.push(S.lyktor([PK(54, 304), PK(218, 304)], [[0.28, 7, 1], [0.72, 7.5, 0]], { s: 2 }));
@@ -2234,7 +2381,7 @@ export async function inredning(el, opt = {}) {
       D.push(liten);
       // fladdermöss i trådar från karmen och från dörrens överkant
       const fl = (x, y, k, z = -13, topp = KARM) => ({ ...PK(x, topp, z), ned: (y - topp) / K, k, vrid: ((x * 7) % 5 - 2) * 0.12 });
-      F.push(S.fladdermoss([fl(492, 238, 1.6), fl(566, 216, 1.9), fl(628, 170, 1.7), fl(704, 196, 2), fl(746, 238, 1.5)]));
+      F.push(S.fladdermoss([fl(484, 240, 1.6), fl(534, 214, 1.9), fl(706, 204, 2), fl(742, 160, 1.7), fl(746, 238, 1.5)]));
       DR.push(S.fladdermoss([fl(96, 340, 1.9, -18, 140), fl(178, 372, 1.6, -18, 140)]));
     }
     const grupp = (lista) => {
@@ -2328,14 +2475,15 @@ export async function inredning(el, opt = {}) {
   // dras ut. Ljuset utifrån: dagsljuset mot glaset (dag 0–1) och lite ljus från gatan; det som lyser
   // lyser som inne. Skenet kring det som lyser ritas först för sig, så att det ligger bakom saken (inifrån
   // ligger det på glaset bakom den, utifrån skulle det annars hamna framför). Bara när fasaden ritas om
-  // (vädret, ljuset), aldrig i bildrutorna. → en duk (w × h) eller null utan pynt där.
+  // (vädret, ljuset), aldrig i bildrutorna. Gängets skylt (rattSkylt) hänger i samma fönster, längre in: dess baksida
+  // ritas först. → en duk (w × h) eller null när inget hänger där.
   // (fönstret från karmens överkant, en aning utanför glaset, så att girlangen syns under skylten och inte bara
   // dess nedre kant)
   const UT_GLAS = { pyntF: { x: 266, y: 117, w: 688 }, pyntP: { x: 50, y: 136, w: 172 } };
   function pyntUtifran(namn, { w, h, dag = 1 }) {
-    const b = PY.B[namn];
     const G = UT_GLAS[namn];
-    if (!b || !G || !(w > 1) || !(h > 1)) return null;
+    const lager = [namn === 'pyntF' && RS.v ? RS.b : null, PY.B[namn]].filter(Boolean);
+    if (!lager.length || !G || !(w > 1) || !(h > 1)) return null;
     const H = (G.w * h) / w;
     const cx = G.x + G.w / 2;
     const cy = -(G.y + H / 2);
@@ -2346,27 +2494,29 @@ export async function inredning(el, opt = {}) {
     const ute = [new THREE.HemisphereLight('#dfe6ee', '#3a3430', 0.25 + 0.55 * dag), new THREE.DirectionalLight('#fff4e4', 0.15 + 1.25 * dag)];
     ute[1].position.set(cx + 260, cy + 700, -2400);
     ute[1].target.position.set(cx, cy, 0);
-    b.scene.add(...ute, ute[1].target);
-    const sken = [];
-    const andra = [];
-    b.scene.traverse((x) => { if (x.isMesh) (x.material.userData && x.material.userData.sken ? sken : andra).push(x); });
     gl.setPixelRatio(1);
     gl.setSize(w, h, false);
     const ut = document.createElement('canvas');
     ut.width = w;
     ut.height = h;
     const g = ut.getContext('2d');
-    try {
-      for (const [syns, gom] of [[sken, andra], [andra, sken]]) {
-        if (!syns.length) continue;
-        for (const x of gom) x.visible = false;
-        gl.render(b.scene, cam);
-        g.drawImage(gl.domElement, 0, 0, w, h);
-        for (const x of gom) x.visible = true;
+    for (const { scene } of lager) {
+      scene.add(...ute, ute[1].target);
+      const sken = [];
+      const andra = [];
+      scene.traverse((x) => { if (x.isMesh) (x.material.userData && x.material.userData.sken ? sken : andra).push(x); });
+      try {
+        for (const [syns, gom] of [[sken, andra], [andra, sken]]) {
+          if (!syns.length) continue;
+          for (const x of gom) x.visible = false;
+          gl.render(scene, cam);
+          g.drawImage(gl.domElement, 0, 0, w, h);
+          for (const x of gom) x.visible = true;
+        }
+      } finally {
+        for (const x of [...sken, ...andra]) x.visible = true;
+        scene.remove(...ute, ute[1].target);
       }
-    } finally {
-      for (const x of [...sken, ...andra]) x.visible = true;
-      b.scene.remove(...ute, ute[1].target);
     }
     return ut;
   }
@@ -2398,5 +2548,5 @@ export async function inredning(el, opt = {}) {
     rad: LP.rad,
     nu(id) { if (LP.nu(id)) B.radiolapp.paint(); },
   };
-  return { draw: tick, namn: setNamn, skarp, natt, stopp, lapp, pyntLjus, lampLjus, pyntUtifran, pyntNamn: () => PY.namn || null };
+  return { draw: tick, namn: setNamn, skarp, natt, stopp, ratt: (v) => ratt(v).catch(() => { /* utan skylten: fönstret som vanligt */ }), lapp, pyntLjus, lampLjus, pyntUtifran, pyntNamn: () => PY.namn || null };
 }
