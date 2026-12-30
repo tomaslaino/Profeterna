@@ -5145,11 +5145,14 @@ export async function figurer(canvas, opt = {}) {
   // (per figur och per tid i body, slot), så i en fast bild och utan rörelser står den inte i vägen.
   const BLICK = { w: 8, v: 4.5 };
   const STILL_BLICK = new URLSearchParams(location.search).has('rum-t');
+  // (och när en figur ställs som den var då, för en rökpuff, poseDa, står fjädern kvar som den är nu: förut
+  // började den om, och alla tres huvuden ryckte till varje gång en puff föddes)
   function blickFolj(o, t, x) {
     if (opt.calm || STILL_BLICK) return x;
     const m = o.blick || (o.blick = []);
     const i = o.slot || 0;
     const s = m[i];
+    if (DA && s) return s.x.slice();
     const dt = s ? t - s.t : -1;
     if (!s || dt < 0 || dt > 0.25) { m[i] = { t, x: x.slice(), v: x.map(() => 0) }; return x; }
     if (dt === 0) return s.x.slice();
@@ -8228,9 +8231,87 @@ export async function figurer(canvas, opt = {}) {
     o.st = stalle(o, t);
     gaFlytta(o, o.st);
     body(o, t);
+    mjukKropp(o, t);
     o.torso.updateMatrix();
     o.fig.updateMatrix();
     o.huvForm = { t, K: huvudForm(o) };
+  }
+  // Ryck (2026-12-30): det gänget gör sätts ihop av många rörelser som börjar och slutar var för sig, och där två
+  // av dem krockar – korstecknet med handen som håller skylten, grälet, skylten som ställs ner medan man reser sig –
+  // hoppade handen, skylten eller huvudet från en bild till nästa. Här jämförs var bild med den förra: flyttar sig
+  // något längre än farten räcker till är det ett ryck (gräns + acc · dt²), och då fortsätter det därifrån det var
+  // och glider över på en knapp halv sekund (MJUK.w, kritiskt dämpat) i stället för att vara framme direkt.
+  // Rör sig allt som det ska händer ingenting här. Bara i bilden som ritas, inte när en figur ställs som den var
+  // då (DA), och inte i en fast bild.
+  let DA = false;
+  function poseDa(o, t) {
+    DA = true;
+    try { pose(o, t); } finally { DA = false; }
+  }
+  const MJUK = { w: 11, glapp: 0.25 };
+  // hur mycket av ett ryck som är kvar h sekunder efter det
+  const mjukKvar = (h) => (1 + MJUK.w * h) * Math.exp(-MJUK.w * h);
+  // x: talen (ett läge, eller en vinkel) vid t → talen utan ryck. n: vad det är, per figur
+  function mjuk(o, n, t, x, grans0, acc) {
+    if (DA || opt.calm || STILL_BLICK) return x;
+    const M0 = o.mjuk || (o.mjuk = {});
+    const s = M0[n];
+    const dt = s ? t - s.t : -1;
+    if (!s || dt < 0 || dt > MJUK.glapp) {
+      M0[n] = { t, x: x.slice(), v: x.map(() => 0), rest: null, fran: 0 };
+      return x;
+    }
+    if (dt > 0) {
+      const v = x.map((a, i) => (a - s.x[i]) / dt);
+      // (bilden efter ett ryck är farten okänd: då räknas den om)
+      const j = s.v ? v.map((a, i) => (a - s.v[i]) * dt) : null;
+      if (j && Math.hypot(...j) > grans0 + acc * dt * dt) {
+        const k = s.rest ? mjukKvar(t - s.fran) : 0;
+        s.rest = j.map((a, i) => (s.rest ? s.rest[i] * k : 0) - a);
+        s.fran = t;
+        s.v = null;
+      } else s.v = v;
+      s.x = x.slice();
+      s.t = t;
+    }
+    if (!s.rest) return x;
+    const k = mjukKvar(t - s.fran);
+    if (k < 0.004) { s.rest = null; return x; }
+    return x.map((v, i) => v + s.rest[i] * k);
+  }
+  // bålen, huvudet och benen (vinklarna i radianer)
+  function mjukKropp(o, t) {
+    const { rotation: b, position: p } = o.torso;
+    const h = o.hg.rotation;
+    let x = mjuk(o, 'bal', t, [b.x, b.y, b.z], 0.015, 25);
+    b.set(x[0], x[1], x[2]);
+    x = mjuk(o, 'huvud', t, [h.x, h.y, h.z], 0.025, 35);
+    h.set(x[0], x[1], x[2]);
+    p.y = mjuk(o, 'hojd', t, [p.y], 1, 1500)[0];
+    x = mjuk(o, 'ben', t, [o.knees[0].rotation.x, o.knees[1].rotation.x, o.feet[0].rotation.x, o.feet[1].rotation.x], 0.1, 120);
+    for (let i = 0; i < 2; i++) { o.knees[i].rotation.x = x[i]; o.feet[i].rotation.x = x[i + 2]; }
+  }
+  // handen (hp: läget, axlarna och armbågens håll)
+  const mjukV = (o, n, t, v, g, acc) => { const x = mjuk(o, n, t, [v.x, v.y, v.z], g, acc); return new THREE.Vector3(x[0], x[1], x[2]); };
+  function mjukHand(o, A, t, hp) {
+    if (DA || opt.calm || STILL_BLICK) return hp;
+    const n = o.arms.indexOf(A);
+    const y = hp.y.clone().normalize();
+    const z = hp.z.clone().normalize();
+    return { p: mjukV(o, `p${n}`, t, hp.p, 2.5, 4000), y: mjukV(o, `y${n}`, t, y, 0.1, 120), z: mjukV(o, `z${n}`, t, z, 0.1, 120), pole: mjukV(o, `a${n}`, t, hp.pole.clone().normalize(), 0.15, 300) };
+  }
+  // skylten, när den byter mellan handen och bordet (bara i bilden: läget i m är som lappStall satte det)
+  const lappMj = new THREE.Object3D();
+  const lappY = new THREE.Vector3();
+  const lappZ = new THREE.Vector3();
+  function mjukLapp(o, t) {
+    const m = o.lapp;
+    if (!m || !m.visible || DA || opt.calm || STILL_BLICK) return;
+    lappY.set(0, 1, 0).applyQuaternion(m.quaternion);
+    lappZ.set(0, 0, 1).applyQuaternion(m.quaternion);
+    orient(lappMj, mjukV(o, 'lp', t, m.position, 3, 4500), mjukV(o, 'ly', t, lappY, 0.15, 250), mjukV(o, 'lz', t, lappZ, 0.15, 250));
+    m.matrix.compose(lappMj.position, lappMj.quaternion, m.scale);
+    m.matrixWorldNeedsUpdate = true;
   }
   // Figuren vid t (klar: utom armarna är den redan ställd, draw).
   function pose(o, t, klar = false) {
@@ -8306,6 +8387,7 @@ export async function figurer(canvas, opt = {}) {
         if (A.bench) A.bench.visible = true;
         if (iLapp && A.cig) A.cig.visible = false;
       }
+      hp = mjukHand(o, A, t, hp);
       // handen ut ur huvudet, och armen runt det (huvudFri)
       const KA = armHuvuden(o, A, Ks);
       const fri = huvudFri(o, KA, A, H, hp);
@@ -8363,6 +8445,7 @@ export async function figurer(canvas, opt = {}) {
         A.cig.userData.halo.scale.setScalar(8 + 7 * g);
       }
     }
+    mjukLapp(o, t);
   }
 
   // Skylten i handen: en bit kartong, lite välvd, med handen under och tummen framför.
@@ -8497,6 +8580,8 @@ export async function figurer(canvas, opt = {}) {
       m.userData.lapp = true;
       m.userData.fast = true;
       m.matrixAutoUpdate = false;
+      // (skylten kommer efter att ljusbilden är gjord: utan det här fick den lampornas ljus utan rummets och blev grå)
+      if (LB) for (const x of [m, bak]) LB.pa(x.material);
       o.fig.add(m);
       o.lapp = m;
     }
@@ -8770,7 +8855,7 @@ export async function figurer(canvas, opt = {}) {
   }
   // och var den var vid t (ställer figuren så som den var då)
   function emitter(sk, src, t) {
-    pose(sk.o, t);
+    poseDa(sk.o, t);
     return emitterNu(sk, src);
   }
   // Hur tät puffen är när den föds vid tb (skylten i handen, nedan, gäller däremot just nu).
@@ -8927,7 +9012,7 @@ export async function figurer(canvas, opt = {}) {
   function ringFodd(o, tb) {
     const k = ringNyckel(o, tb);
     if (RING_F.has(k)) return RING_F.get(k);
-    pose(o, tb);
+    poseDa(o, tb);
     o.fig.updateMatrix();
     const h = huvudAxlar(o);
     const x = aktNu(o, tb);
@@ -9608,9 +9693,40 @@ export async function figurer(canvas, opt = {}) {
       inneStorlek();
       sikta();
       rendera(cam);
+      fartMat(t);
     }
     if (!UTE.kam && !LB && Q.skugga > 1 && Q.n++ % Q.skugga === 0) skuggaSen();
     if (ombyggda.length) slappOmbyggda();
+  }
+
+  // Hur fort det som rör sig mest gör det i bilden, i dukens punkter per sekund: näsorna, händerna, skyltarna och
+  // fötterna, från bild till bild. rum.js ritar gänget oftare när det går fort (ror i KVAL). Farten faller mjukt,
+  // så att takten inte växlar fram och tillbaka när en hand vänder.
+  const FART = { v: 0, t: null, p: new Map() };
+  const fartP = new THREE.Vector3();
+  function fartMat(t) {
+    const dt = FART.t === null ? -1 : t - FART.t;
+    if (dt === 0) return;
+    FART.t = t;
+    let m = 0;
+    const punkt = (x, z) => {
+      const e = x.matrixWorld.elements;
+      fartP.set(e[8] * z + e[12], e[9] * z + e[13], e[10] * z + e[14]).project(cam);
+      const a = (fartP.x * W) / 2;
+      const b = (fartP.y * H) / 2;
+      const f = FART.p.get(x);
+      // (utanför duken syns det inte)
+      if (f && f.t === t - dt && Math.abs(fartP.x) < 1.1) m = Math.max(m, Math.hypot(a - f.a, b - f.b));
+      if (f) { f.a = a; f.b = b; f.t = t; } else FART.p.set(x, { a, b, t });
+    };
+    for (const o of figs) {
+      punkt(o.hc, o.F.head.rz);
+      for (const A of o.arms) for (const h of [A.fingerHand, A.fist, A.wHand, A.hand]) if (h && h.visible) { punkt(h, 0); break; }
+      if (o.lapp && o.lapp.visible) punkt(o.lapp, 0);
+      for (const f of o.feet) punkt(f, 12);
+    }
+    if (FART.p.size > 60) FART.p.clear();
+    FART.v = dt > 0 && dt < 0.25 ? Math.max(m / dt, FART.v * Math.exp(-dt / 0.2)) : 0;
   }
 
   // Gänget utifrån, genom skyltfönstret (fasaden i rum-fasad.js): samma scen och samma ställning, men med en
@@ -10285,6 +10401,7 @@ export async function figurer(canvas, opt = {}) {
     fram.position.set(0, (LAPP_H / 2) * Math.cos(BL.luta), -(LAPP_H / 2) * Math.sin(BL.luta));
     fram.rotation.x = -BL.luta;
     const bak = new THREE.Mesh(lappGeo, new THREE.MeshStandardMaterial({ map: lappBak, alphaMap: mask, transparent: true, alphaTest: 0.04, roughness: 0.92, metalness: 0, envMapIntensity: 0.2, side: THREE.DoubleSide }));
+    if (LB) for (const x of [fram, bak]) LB.pa(x.material);
     bak.position.set(0, (LAPP_H / 2) * Math.cos(BL.luta), -(3 * LAPP_H / 2) * Math.sin(BL.luta));
     bak.rotation.x = BL.luta;
     for (const m of [fram, bak]) {
@@ -10528,5 +10645,5 @@ export async function figurer(canvas, opt = {}) {
       },
     };
   }
-  return { gpu: () => grafikkort(r), draw, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
+  return { gpu: () => grafikkort(r), draw, fart: () => FART.v, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
 }
