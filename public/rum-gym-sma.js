@@ -105,8 +105,8 @@ export function smasaker(G) {
       langd: [2.4, 3.6], armar: 2, var: ['star'],
       arm(o1, i, T, s, L) {
         const F = o1.F; const k = mjuk(T * 1.4) * mjuk((L - T) * 1.4); const v = 0.1 * k + 0.72 * k * Math.sin(T * 4.6) * sp(i); const f = 0.2 + 0.3 * k * Math.max(0, Math.sin(T * 4.6) * sp(i)); const ut = 0.17 - 0.1 * k * Math.max(0, v);
-        const r = (a, u) => V(s * Math.sin(u), -Math.cos(u) * Math.cos(a), Math.cos(u) * Math.sin(a)); const S = V(s * F.w * 0.88, F.torso - 10, 0); const K = S.clone().addScaledVector(r(v, ut), F.a);
-        const p = K.clone().addScaledVector(r(v + f, ut * 0.1), F.b); return { p, y: r(v + f * 0.8, ut * -0.2), z: V(s, 0, -0.2), pole: K.sub(S.add(p).multiplyScalar(0.5)) };
+        const r = (a, u) => V(s * Math.sin(u), -Math.cos(u) * Math.cos(a), Math.cos(u) * Math.sin(a)); const S = V(s * F.w * 0.88, F.torso - 10, 0); const K = S.clone().addScaledVector(r(v, ut), F.a * F.al);
+        const p = K.clone().addScaledVector(r(v + f, ut * 0.1), F.b * F.al); return { l: F.al, p, y: r(v + f * 0.8, ut * -0.2), z: V(s, 0, -0.2), pole: K.sub(S.add(p).multiplyScalar(0.5)) };
       },
       kropp: (T, s, L) => { const k = mjuk(T * 1.4) * mjuk((L - T) * 1.4); return { vrid: -0.13 * k * Math.sin(T * 4.6), huvud: [0, 0.09 * k * Math.sin(T * 4.6), 0] }; },
     },
@@ -210,7 +210,7 @@ export function smasaker(G) {
       // (upp mot ansiktet vänds handen ett halvt varv: via rakt fram, annars kan den vända åt fel håll)
       const k = mjuk(w); const till = qm.clone().multiply(handQ(L.y, L.z)); const via = S.via && qm.clone().multiply(handQ(V(-s * 0.35, 0, 1), V(s * 0.7, 0.7, 0)));
       const q = via ? b.q.clone().slerp(via, k).slerp(via.clone().slerp(till, k), k) : b.q.clone().slerp(till, k);
-      ny[i] = { ...b, p: p.applyQuaternion(qm).add(g.position).sub(b.led.clone().applyQuaternion(q)), q, pole: b.pole.clone().lerp(L.pole.normalize().applyQuaternion(qm), w).normalize() };
+      ny[i] = { ...b, l: lerp(b.l, L.l || Math.max(b.l, 0.9), w), p: p.applyQuaternion(qm).add(g.position).sub(b.led.clone().applyQuaternion(q)), q, pole: b.pole.clone().lerp(L.pole.normalize().applyQuaternion(qm), w).normalize() };
     }
     return ny;
   }

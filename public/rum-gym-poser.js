@@ -101,17 +101,27 @@ export function poser(G) {
   let vem = null; let vidS = false; let nasta = slump(10, 22);
   const jag = (o1) => P0.oga(huvudet(o1)); // (en själv i spegeln)
   const sedd = (o1) => folk.some((x) => x !== o1 && x.valV === o1 && x.blick);
+  // Händerna går runt huvudet, inte genom det (på väg upp från magen gick en näve igenom hakan)
+  function runt(o1, P) {
+    const R = o1.F.head; const c = V(0, o1.F.torso + o1.F.neck + 50, 0).applyQuaternion(P.q).add(P.h); const inv = P.q.clone().invert();
+    for (const a of P.a) {
+      // (i en båge framför ansiktet: ju närmare mitten, desto längre fram)
+      const x = a.p.clone().sub(c).applyQuaternion(inv); const r = (x.x / (1.2 * (R.rx + 9))) ** 2 + (x.y / (1.2 * (R.ry + 9))) ** 2; if (r >= 1) continue;
+      const m = (R.rz + 9) * 1.25 * (1 - r) ** 0.8 * (1 - (r ** 6)); const d = x.z - m; x.z = m + 0.5 * (d + Math.sqrt(d * d + 260 * (1 - r))); a.p.copy(x.applyQuaternion(P.q).add(c));
+    }
+    return P;
+  }
   // mot: det hen har framför sig. → true om hen blev påkommen (DJ)
   function* spann(o1, namn, mot, bryt) {
     const A = POSE[namn]; const Z = SATT[o1.k]; const u = o1.pos = { namn, i: slump() < 0.5 ? 0 : 1, k: 0.15, d: 0, s: 0 }; if (o1.posI === u.i && slump() < 0.8) u.i = 1 - u.i; o1.posI = u.i;
     // (står still med fötterna)
-    const st = () => { o1.tvT = Math.max(o1.tvT, nu() + 1.2); o1.trampT = 0; return star(o1, A.arm, u); };
+    const st = () => { o1.tvT = Math.max(o1.tvT, nu() + 1.2); o1.trampT = 0; return runt(o1, star(o1, A.arm, u)); };
     // (mot armen, men bara så långt att kinden inte tar i näven)
     const armen = (vrid, ner) => V(sp(u.i) * Math.sin(vrid), -ner, Math.cos(vrid)).multiplyScalar(90).applyQuaternion(o1.P.q).add(huvudet(o1));
     const blick = (s) => { o1.blick = !A.titt ? mot() : A.titt === 'puss' ? (s > 0.5 && s < 1.25 ? armen(0.95, 0.4) : mot()) : s > 0.35 && s < 0.35 + 0.55 * tid ? armen(0.8, 0.2) : mot(); };
     let tid = slump(...Z.tid); if (A.titt) tid += 0.5;
     o1.spantM = 0.4; o1.pumpM = 1; G.andasTill(o1, 0.34); blick(0);
-    yield* blanda(o1, st, A.tid * (o1.k === 'dt' ? 0.8 : 1));
+    yield* blanda(o1, st, 0.12 + A.tid * (o1.k === 'dt' ? 0.85 : 1), (P) => runt(o1, P));
     // tar i, och klämmer åt ett par gånger till
     const fas = slump(0, 9); const takt = slump(5, 6.4); const min = Z.min[Math.floor(slump(0, Z.min.length - 0.01))]; let kom = false;
     yield* hall(o1, (s) => {
@@ -126,7 +136,7 @@ export function poser(G) {
   // Pyser ut: bröstet sjunker, axlarna ner, och en blick till på det hela
   function* pys(o1, mot) {
     o1.spantM = 0; o1.pumpM = -0.7; o1.minNu = 'pust'; o1.blick = mot(); o1.pos = null;
-    let u = 1; yield* blanda(o1, () => star(o1, TOM, u), 0.75);
+    let u = 1; yield* blanda(o1, () => star(o1, TOM, u), 0.75, (P) => runt(o1, P));
     yield* hall(o1, (s) => { u = 1 - 0.6 * mjuk(s / 0.8); if (s > 0.35) o1.minNu = 'bas'; return star(o1, TOM, u); }, (s) => s > 0.8);
     o1.pumpM = 0; const f = u; yield* hall(o1, (s) => { u = f * (1 - mjuk(s / 0.4)); return star(o1, TOM, u); }, (s) => s > 0.4);
   }
@@ -141,7 +151,7 @@ export function poser(G) {
   // Påkommen: armarna ner fort, blicken i taket, och händerna får något annat att göra
   function* pakommen(o1, mot) {
     o1.spantM = 0; o1.pumpM = 0; o1.pos = null; o1.minNu = 'bas'; const h = huvudet(o1); const s = slump() < 0.5 ? -1 : 1; o1.blick = V(h.x + s * 150, h.y + 120, h.z + 160 * Math.cos(o1.vr));
-    yield* blanda(o1, () => star(o1), 0.52); SM.vill(o1, slump() < 0.6 ? 'kind' : 'mun', 0); yield* hall(o1, () => star(o1), (x) => x > 2.6); o1.blick = mot(); yield* hall(o1, () => star(o1), (x) => x > 0.7);
+    yield* blanda(o1, () => star(o1), 0.52, (P) => runt(o1, P)); SM.vill(o1, slump() < 0.6 ? 'kind' : 'mun', 0); yield* hall(o1, () => star(o1), (x) => x > 2.6); o1.blick = mot(); yield* hall(o1, () => star(o1), (x) => x > 0.7);
   }
   function* besok(o1, mot, bryt) {
     const Z = SATT[o1.k]; const rader = Z.rader.filter((x) => x !== o1.posF); const rad = o1.posF = rader[Math.floor(slump(0, rader.length - 0.001))];
@@ -174,7 +184,7 @@ export function poser(G) {
     const arm = slump() < 0.55 ? HOFT : KORS; o1.blick = pa; yield* blanda(o1, () => star(o1, arm), 0.8); const lang = slump(2.4, 4.2); yield* hall(o1, () => star(o1, arm), (s) => s > lang || bryt());
     if (namn === 'sten' && !bryt()) { const kom = yield* spann(o1, slump() < 0.5 ? 'krabba' : 'en', () => pa, bryt); if (kom) yield* pakommen(o1, () => pa); else { yield* pys(o1, () => pa); if (!bryt()) yield* domen(o1, () => pa, false); } }
   }
-  const lust = (o1) => !vem && nu() > nasta && o1.slut < 0.35 && IH.fritt(o1, 'spegel');
+  const lust = (o1) => !vem && !G.pagar() && nu() > nasta && o1.slut < 0.35 && IH.fritt(o1, 'spegel');
   // (bryt: måste sluta nu; behovs: någon väntar på hen när det är klart)
   function* runda(o1, bryt, behovs = bryt) {
     const t0 = slump(); const golv = ['andan', 'vilaF'].filter((n) => IH.fritt(o1, n)); const saker = Object.keys(TI).filter((n) => IH.fritt(o1, TI[n].nod) && n !== o1.tittF);
