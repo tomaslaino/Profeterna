@@ -87,9 +87,9 @@ export function poser(G) {
   function steg(o1, d) {
     o1.spant += (o1.spantM - o1.spant) * (1 - Math.exp(-d * (o1.spantM > o1.spant ? 9 : 5))); o1.pump += (o1.pumpM - o1.pump) * (1 - Math.exp(-d * 5));
   }
-  const brostet = (o1) => { const k = o1.pump; if (Math.abs(k) > 0.005) { const s = o1.g.chest.scale; s.x *= 1 + 0.035 * k; s.z *= 1 + 0.13 * k; } };
+  const brostet = (o1) => { const k = o1.pump + (o1.brost ? 0.55 * Math.max(...o1.brost) : 0); if (Math.abs(k) > 0.005) { const s = o1.g.chest.scale; s.x *= 1 + 0.035 * k; s.z *= 1 + 0.13 * k; } };
   function muskel(o1, i, S, K, W) {
-    const x = o1.arm[i]; const k = o1.spant; x.kula.visible = k > 0.02; if (!x.kula.visible) return;
+    const x = o1.arm[i]; const k = Math.max(o1.spant, o1.svall ? o1.svall[i] : 0); x.kula.visible = k > 0.02; if (!x.kula.visible) return;
     const F = o1.F; const r = F.arm; const du = K.clone().sub(S); const a = du.length(); du.divideScalar(a); const fu = W.clone().sub(K).normalize(); const h = k * mjuk((1 - du.dot(fu)) * 0.75);
     fu.addScaledVector(du, -fu.dot(du)).normalize(); const kort = !o1.kla.linne; // (i t-tröja nedanför ärmen)
     x.kula.position.copy(S).addScaledVector(du, a * (kort ? 0.69 : 0.57)).addScaledVector(fu, r * (0.1 + 0.62 * h)); x.kula.quaternion.setFromUnitVectors(UPP, du);
@@ -203,6 +203,6 @@ export function poser(G) {
   return {
     // (någon posar framför spegeln: då ställer sig ingen annan i vägen)
     upptagen: (o1) => vidS && vem !== o1,
-    lust, lott, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE,
+    lust, lott, runda, spann, vem: () => vem, steg, brostet, muskel, ny, POSE, arm, upp, // (de sista tre: till rum-gym-visar.js)
   };
 }
