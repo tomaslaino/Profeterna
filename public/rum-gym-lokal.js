@@ -28,17 +28,21 @@
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
 //     tick(t)                    droppen, benen i fönstret och den trötta glödlampan
 
+import { spegelPlan, spegeln } from './rum-gym-spegel.js';
+
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
 
 // Hur mycket bilderna visar: halva bredden och halva höjden, som tangens av vinkeln från kamerans mitt. Större än det
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
-// -nere: vyn vid mattan (nere i MATTEN).
-export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 } };
+// -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js).
+export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 }, 'tel-spegel': { tw: 0.16, th: 0.2, W: 640 } };
 export function bakKamera(THREE, MATT, namn) {
   const vy = VY[namn]; const K = namn.endsWith('-nere') ? MATT.nere : MATT.kamera;
   const k = new THREE.PerspectiveCamera((2 * Math.atan(vy.th)) / DEG, vy.tw / vy.th, 10, 6000);
-  k.position.set(...K.p); k.lookAt(...K.m); k.updateMatrixWorld();
+  k.position.set(...K.p); k.lookAt(...K.m);
+  if (namn.endsWith('-spegel')) { const P = spegelPlan(THREE, MATT); k.position.copy(P.oga(k.position)); k.lookAt(P.C); }
+  k.updateMatrixWorld();
   return k;
 }
 
@@ -63,7 +67,7 @@ function packaUpp(namn, bredd = 0) {
 const vyNamn = (TEL) => (TEL ? 'tel' : 'dator');
 if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) {
   const n = vyNamn(innerHeight > innerWidth);
-  for (const s of ['', '-ljus']) { if (n === 'dator' && Math.min(innerWidth, innerHeight) < 500) hamta(`gym-${n}${s}`).catch(() => {}); else { const l = packaUpp(`gym-${n}${s}`); l.catch(() => uppackade.delete(`gym-${n}${s}|0`)); uppackade.set(`gym-${n}${s}|0`, l); } }
+  for (const s of ['', '-ljus', '-spegel']) { if (n === 'dator' && Math.min(innerWidth, innerHeight) < 500) hamta(`gym-${n}${s}`).catch(() => {}); else { const l = packaUpp(`gym-${n}${s}`); l.catch(() => uppackade.delete(`gym-${n}${s}|0`)); uppackade.set(`gym-${n}${s}|0`, l); } }
 }
 
 // ---------- former ----------
@@ -324,7 +328,7 @@ export function lokal(v, { TEL, MATT }) {
     kast.push(t);
     return t;
   };
-  const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {});
+  const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {}); const ispegeln = bilden(`gym-${namn}-spegel`, { colorSpace: THREE.SRGBColorSpace }, VY[`${namn}-spegel`]);
   const bakM = (n) => { const k = bakKamera(THREE, MATT, n); return new THREE.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); };
   const LJ = MATT.ljus;
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
@@ -341,7 +345,7 @@ export function lokal(v, { TEL, MATT }) {
     defines: { ...(karta ? { KARTA: 1 } : {}), LAMPOR: MATT.lampor.length, LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
     uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uRor: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 24, z)) } },
   });
-  const skuggScen = new THREE.Scene(); kast.push(skuggYta);
+  const skuggScen = new THREE.Scene(); kast.push(skuggYta); let SP = null; let rummet = null;
   {
     const S = stomme(v, { TEL, MATT }, () => yta).grupp;
     S.updateMatrixWorld(true);
@@ -349,7 +353,8 @@ export function lokal(v, { TEL, MATT }) {
     const rum = new THREE.Mesh(mergeGeometries(l, false), yta); for (const g of l) g.dispose();
     rum.frustumCulled = false; rum.matrixAutoUpdate = false;
     const sk = new THREE.Mesh(rum.geometry, skuggYta); sk.frustumCulled = false; sk.matrixAutoUpdate = false;
-    scen.add(rum); skuggScen.add(sk);
+    scen.add(rum); skuggScen.add(sk); rummet = rum;
+    SP = spegeln(v, { MATT, scen, rum: rum.geometry, bild: ispegeln, bakM: bakM(`${namn}-spegel`), kast, fram: BAK + 1500, SB: MATT.SB });
   }
 
   // ---------- ljuset på det som rör sig ----------
@@ -418,7 +423,8 @@ export function lokal(v, { TEL, MATT }) {
     L1.updateMatrixWorld(true); L1.target.updateMatrixWorld(true); if (karta) L1.shadow.updateMatrices(L1);
   }
   const klar0 = new THREE.Color();
-  function mala(kam) {
+  // (ispegel: det som kan synas i spegeln)
+  function mala(kam, ispegel = [], glesa = false) {
     scen.updateMatrixWorld();
     if (karta) {
       scen.traverse((x) => { if (x.isMesh) { if (x.castShadow) x.layers.enable(1); else x.layers.disable(1); } });
@@ -428,6 +434,7 @@ export function lokal(v, { TEL, MATT }) {
       r.setClearColor(klar0, a);
     }
     r.setRenderTarget(skuggRut); r.render(skuggScen, kam);
+    SP.mala(kam, ispegel, [rummet], glesa);
     r.setRenderTarget(null); r.render(scen, kam);
   }
 
@@ -687,5 +694,5 @@ export function lokal(v, { TEL, MATT }) {
     return ut;
   };
 
-  return { scen, bygg, ror, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+  return { scen, bygg, ror, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }
