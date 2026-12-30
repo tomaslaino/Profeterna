@@ -2727,8 +2727,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   i ansiktet, ingen annan i vägen, och avbrott mitt i slag och sparkar. Den kostar inget extra att rita. Telefonen på höjden
   har ingen säck.
 - **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
-  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
-  [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Den första gick ut
+  genom väggen med fönstret: "Det är ju inte så logiskt att trappan går dit om det utanför är människor som går förbi
+  (fönstret)". Tre förslag visades i den riktiga scenen (A längs väggen, B upp till porten, C ett trapphus i rummet), och
+  användaren valde B. Se *Trappan* under [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek,
+  och ingen i gänget går in i trappan under tolv minuters träning. Inte provat i en riktig telefon.
 - **Fler övningar i gymmet (2026-12-30, användarens önskemål):** "kan du komma på fler träningsmoment och få oss att se mer
   naturliga ut när vi tränar". Se *Övningarna* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek
   med många olika slumpfrön, totalt över en timme simulerad tid: ingen går rakt igenom någon annan, och den som kallas till
@@ -9049,10 +9052,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
   och ritas om bara medan någon syns i den, trettio gånger i sekunden.
-- **Trappan** (2026-12-30, `trappa` i `MATTEN`): en öppning längst ut i bakväggen, till vänster i datorn och till höger i
-  telefonen, med en trappa upp mot gatan. Ett klick på den går ut på gatan, som Tillbaka (`upp` till `gymmet` i rum.js).
-  Trappan finns bara i bilden: i bakningen är öppningen ett hål i väggen (`hal` i `stomme`), och gatljuset faller längs
-  stegen och ut på golvet (`gata` i gym-saker.js, `GATLJUS` i gym.html). Ribbstolen står på vänstra sidoväggen.
+- **Trappan** (2026-12-30, `trappa` i `MATTEN`, `trapphuset` i rum-gym-lokal.js): fönstret visar trottoaren precis utanför
+  bakväggen, så trappan går upp inne i huset. I datorn går den längs vänstra väggen, genom ett hål i taket, till porten i
+  bakväggen. Porten ligger i höjd med trottoaren utanför fönstret och är samma port som man går in genom på fasaden. Telefonen
+  är för smal för det: där går trappan längs bakväggen och ut genom högra sidoväggen. Ett klick på trappan går ut på gatan,
+  som Tillbaka (`upp` till `gymmet` i rum.js), och knappen har trappans form (`form` i rum-gym.js). Trappan, muren och
+  trapphuset är riktiga former i `stomme`, så att de stämmer när kameran rör sig. Räcket, porten och ljuset i trapphuset
+  finns bara i bilden (`gata` i gym-saker.js, `TR` i gym.html). Ribbstolen står på högra sidoväggen (`ribbstol`), och rören
+  på trappans sida svänger upp genom taket där det öppnar sig.
 - **Spegeln och poserna** (2026-12-30, [public/rum-gym-spegel.js](public/rum-gym-spegel.js) och
   [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) mellan trappan och stenlyftet
   i datorn, under tavlan i telefonen, där den är vriden en aning så att man inte skymmer sin egen spegelbild. Mellan
