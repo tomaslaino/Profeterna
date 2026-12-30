@@ -262,6 +262,7 @@ export async function gym(o) {
   let ljud = null; let brus = null; // (här uppe: någon kan slå på säcken redan medan rummet byggs)
   let dt = 0;
   let fro = 7919;
+  let ljud = null; let brus = null; // (redan här: rummet spolas fram innan det visas, och då kan någon slå på säcken)
   const slump = (a = 0, b = 1) => { fro = (fro * 16807) % 2147483647; return a + (b - a) * (fro / 2147483647); };
   const B = MATT.bank;
   const TR = { ...MATT.tredje, vem: null };
@@ -1140,7 +1141,7 @@ export async function gym(o) {
   let prova = null; // (?rum-gym-prov: den övning som ska göras)
   // Boxningssäcken (rum-gym-sack.js)
   const SA = sacken({
-    THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, nu: () => t, dt: () => dt, blanda, hall, ga, star, TU, MOT_EN, andas,
+    THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, stilla: o.calm || o.frys != null, nu: () => t, dt: () => dt, blanda, hall, ga, star, TU, MOT_EN, andas,
     vag: (...x) => vagen(...x), smack: (x) => smack(x),
   });
   function* betala(o1) {
@@ -1176,8 +1177,10 @@ export async function gym(o) {
   // bänken får den vänta tills det har blivit något av det. Sedan bredvid mattan med händerna på knäna.
   function* boxas(o1) {
     yield* SA.boxar(o1, () => SK.nu === o1 || IH.bryt(), () => brytTredje(o1));
-    if (brytTredje(o1) || OV.pagar() || !IH.fritt(o1, 'andan')) return;
-    const S = MATT.andan; yield* ga(o1, [...vagen(o1, 'andan'), [S.x, S.z]], S.vr); o1.var = 'hejaV';
+    if (brytTredje(o1) || (OV.pagar() && tillTredje(o1))) return;
+    // (vilar bredvid mattan, eller vid bänken om någon är där: inte kvar vid spiken, mitt framför tavlan)
+    const [n, S] = [['andan', MATT.andan], ['vilaF', MATT.vila[1]], ['vilaH', MATT.vila[0]]].find(([k]) => IH.fritt(o1, k)) || []; if (!n) return;
+    yield* ga(o1, [...vagen(o1, n), [S.x, S.z]], S.vr); o1.var = n === 'andan' ? 'hejaV' : 'vila';
     if (o1.flas > 0.35 && !brytTredje(o1)) { yield* blanda(o1, () => hamtar(o1), 0.95); const lang = slump(2.2, 3.8); yield* hall(o1, () => hamtar(o1), (s) => s > lang || brytTredje(o1)); yield* blanda(o1, () => star(o1), 1.05); }
     if (!brytTredje(o1)) yield* vilar(o1, slump(6, 11), () => brytTredje(o1));
   }

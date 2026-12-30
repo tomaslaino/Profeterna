@@ -8984,7 +8984,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
 - **Boxningssäcken** (2026-12-30, [public/rum-gym-sack.js](public/rum-gym-sack.js), platserna är `sack` och `handskar` i
   `MATTEN`): ibland går någon och hämtar handskarna på spiken vid tavlan, boxas i en dryg halv minut och hänger tillbaka
-  dem (`lust`: aldrig samma person två gånger i rad, och minst två minuter mellan gångerna). De är nybörjare som tror att de
+  dem (`lust`: aldrig samma person två gånger i rad, minst två minuter mellan gångerna, och olika från besök till besök). De är nybörjare som tror att de
   är duktiga, och de är alltid allvarliga: var och en har sin egen stil (`STIL`), de sparkar högre än de når, får ont i
   handen, bugar för säcken och ställer sig stolta med garden nere precis när den svänger tillbaka (`beundrar`, `knuffad`).
   Säcken är två vikter i en kedja med riktig svängning (`rakna`): slagen träffar den där handsken är, och den knuffas av

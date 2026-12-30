@@ -61,7 +61,7 @@ const SLAG = {
 };
 
 export function sacken(G) {
-  const { THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, nu, dt, blanda, hall, ga, star, TU, MOT_EN, andas, smack, vag, BENEN } = G;
+  const { THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, nu, stilla, dt, blanda, hall, ga, star, TU, MOT_EN, andas, smack, vag, BENEN } = G;
   const M = MATT.sack;
   if (!M) return { finns: false, lust: () => false, steg() {}, stall() {}, skugga() {}, huvud: () => null, X: null };
   const Q = () => new THREE.Quaternion();
@@ -614,8 +614,9 @@ export function sacken(G) {
   }
 
   // Har hen lust? Ibland: aldrig samma person två gånger i rad, och inte så att säcken aldrig får vara i fred.
+  // (gymmet slumpar annars likadant vid varje besök, och då skulle det alltid dröja lika länge)
   let sist = null; let forstT = -1e9; let tvungen = null;
-  function lust(o1) { if (tvungen) return !vem && tvungen === o1; return !vem && sist !== o1 && nu() - forstT > 115 && slump() < (forstT < 0 ? 0.55 : 0.5); }
+  function lust(o1) { if (tvungen) return !vem && tvungen === o1; return !vem && sist !== o1 && nu() - forstT > 115 && (stilla ? slump() : Math.random()) < 0.52; }
 
   // Det huvudet gör utöver blicken: nickar
   const huvud = (o1) => { const X = o1.bx; if (vem !== o1 || !X || o1.var !== 'sack') return null; const n = X.k.nick[0]; return Math.abs(n) < 0.002 ? null : E(n, 0, X.k.sned[0]); };
