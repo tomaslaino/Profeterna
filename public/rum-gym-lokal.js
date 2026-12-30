@@ -1,10 +1,12 @@
 // Gymmet AK Tretton, lokalen (rum-gym.js har gänget och det de gör): källaren bakom porten bredvid affären, som en
 // tyngdlyftningsklubb på nittiotalet.
 //
-// Rummet står stilla och kameran också, så det är ljussatt i förväg (scripts/rum/gym.mjs, en gång per vy) med
-// lysrörens mjuka skuggor och ljuset som studsar mellan väggarna och golvet, och ligger som en bild i public/rum/:
-//   gym-dator.webp, gym-tel.webp              rummet, sett ur kameran (VY säger hur mycket av det som är med)
-//   gym-dator-ljus.webp, gym-tel-ljus.webp    hur stor del av ljuset som kommer rakt från lysrören (det gänget skymmer)
+// Rummet står stilla, så det är ljussatt i förväg (scripts/rum/gym.mjs, en gång per vy) med lampornas mjuka skuggor och
+// ljuset som studsar mellan väggarna och golvet, och ligger som en bild i public/rum/:
+//   gym-dator.webp, gym-tel.webp     rummet, sett ur kameran (VY säger hur mycket av det som är med)
+//   gym-….-nere.webp                 samma rum nere vid mattan (hämtas när någon går dit). På vägen dit och tillbaka går
+//                                    den ena bilden över i den andra (nere)
+//   gym-….-ljus.webp                 hur stor del av ljuset som kommer rakt från lamporna (det gänget skymmer)
 // Här läggs bilden på de ytor som gänget kan stå bakom eller kasta skugga på (stomme), i ett enda ritanrop, och
 // skuggorna räknas ovanpå: ur skuggkartan, och mjukt där fötter, kroppar och skivor är nära en yta (klot). Bara det som
 // rör sig är riktiga saker med riktigt ljus: gänget, stängerna, säcken, kritan på tavlan, siffrorna och droppen.
@@ -16,22 +18,27 @@
 //     v: verkstaden i rum-3d.js (gängets duk och byggare)
 //     TEL: telefonen på höjden (smalare och högre rum, hantlar i stället för plattformen)
 //     MATT: var allt står (MATTEN i rum-gym.js)
+//     nere(m)                    hur långt ner mot mattan kameran är (0–1): bilden och ljuset följer med; hamtaNere() före
+//     lagstang                   stången ni lastar tillsammans: visa(kg), glid(x), boj(cm), grupp
+//     tavla.stor(text, forra)    en stor siffra i stället för skulden, med den förra bortsuddad under
 //     tavla.rita(data, streck, jag)   krittavlan: { DL: { kvar, gjort } … }; streck { vem, p }: strecket som dras just nu;
 //                                jag: den du är
 //     klocka.satt(text, svag)    siffrorna
 //     bandspelare.pa(true)       lampan
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
-//     tick(t)                    droppen, benen i fönstret och det trötta lysröret
+//     tick(t)                    droppen, benen i fönstret och den trötta glödlampan
 
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
 
 // Hur mycket bilderna visar: halva bredden och halva höjden, som tangens av vinkeln från kamerans mitt. Större än det
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
-export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 } };
-export function bakKamera(THREE, MATT, vy) {
+// -nere: vyn vid mattan (nere i MATTEN).
+export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.7, th: 0.42, W: 2600 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 } };
+export function bakKamera(THREE, MATT, namn) {
+  const vy = VY[namn]; const K = namn.endsWith('-nere') ? MATT.nere : MATT.kamera;
   const k = new THREE.PerspectiveCamera((2 * Math.atan(vy.th)) / DEG, vy.tw / vy.th, 10, 6000);
-  k.position.set(...MATT.kamera.p); k.lookAt(...MATT.kamera.m); k.updateMatrixWorld();
+  k.position.set(...K.p); k.lookAt(...K.m); k.updateMatrixWorld();
   return k;
 }
 
@@ -80,7 +87,15 @@ export function svarv(THREE, profil, seg = 40) {
 }
 
 // Skivorna: kilo → färg, textens färg, radie och tjocklek. Gummi med upphöjd kant, en försänkt ring och nav i stål.
-export const SKIVOR = { 25: ['#97261f', '#f1ead6', 44, 10], 20: ['#1f4482', '#f1ead6', 44, 8.5], 15: ['#bd9423', '#1b1a17', 40, 8], 10: ['#356240', '#f1ead6', 34, 7], 5: ['#cfcab8', '#24221d', 25, 5.5] };
+// (50, 100 och 200 finns bara på stången ni lastar tillsammans)
+export const SKIVOR = { 200: ['#d9cda6', '#1f1c17', 44, 10], 100: ['#8d9294', '#17181a', 44, 10], 50: ['#1c1c1f', '#f1ead6', 44, 10], 25: ['#97261f', '#f1ead6', 44, 10], 20: ['#1f4482', '#f1ead6', 44, 8.5], 15: ['#bd9423', '#1b1a17', 40, 8], 10: ['#356240', '#f1ead6', 34, 7], 5: ['#cfcab8', '#24221d', 25, 5.5] };
+// Skivorna på en sida av stången ni lastar tillsammans, inifrån och ut: högst åtta stora och en liten. Blir det fler
+// byts två lika mot en dubbelt så tung.
+export function lastad(kg) {
+  const v = Math.min(1600, Math.round(kg / 5) * 5); const liten = v % 25; const ut = Array((v - liten) / 25).fill(25);
+  while (ut.length > 8) { ut.sort((x, y) => x - y); const i = ut.findIndex((x, j) => x < 200 && x === ut[j + 1]); if (i < 0) break; ut.splice(i, 2, ut[i] * 2); }
+  return [...ut.sort((x, y) => y - x), ...(liten ? [liten] : [])];
+}
 export function skivForm(THREE, kg, seg = 44) {
   const [, , R, t] = SKIVOR[kg]; const h = t / 2;
   const halv = [[2.9, h * 0.96], [7.4, h * 0.96], [8, h * 0.5], [R * 0.6, h * 0.5], [R * 0.65, h * 0.94], [R * 0.955, h * 0.94], [R, h * 0.62]];
@@ -160,6 +175,13 @@ export function stomme(kit, { TEL, MATT }, mat) {
     for (const s of [-1, 1]) lada(6, b.pall - 4, 48, 'stal', s * 52, (b.pall - 4) / 2, b.pass, g);
   }
   if (MATT.platt) { const q = MATT.platt; lada(q.w, q.h, q.d, 'plattform', q.x, q.h / 2, q.z); }
+  // Lamporna: en emaljerad skärm över varje plats, i en sladd från taket (glödlampan finns bara i bilden)
+  for (const [x, z, y] of MATT.lampor) {
+    const g = new THREE.Group(); g.position.set(x, y, z); grupp.add(g);
+    nat(svarv(THREE, [[43, -1], [44, 0], [41, 9], [31, 21], [14, 29], [8, 31], [7, 41], [3, 43]].reverse(), 48), 'emaljut', g);
+    nat(svarv(THREE, [[42.6, -0.6], [39.6, 8.6], [29.8, 20], [13, 28], [0.1, 28.5]].reverse(), 48), 'emaljin', g);
+    pinne(V(0, 42, 0), V(0, TAK - y, 0), 1.1, 'svart', g, 8);
+  }
   // mattan för armhävningarna
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);
   return { grupp, nat, lada, pinne, plan, V, TEL };
@@ -168,12 +190,12 @@ export const FONSTER = [190, 74];
 
 // ---------- rummets yta ----------
 
-const KLOT = 27;
+const KLOT = 31;
 const SKUGG_DEL = 0.4; // skuggornas bild, som del av skärmens
 const VERT = `
-uniform mat4 uBak;
-varying vec4 vB; varying vec3 vW;
-void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vB = uBak * w; gl_Position = projectionMatrix * viewMatrix * w; }`;
+uniform mat4 uBak; uniform mat4 uBak2;
+varying vec4 vB; varying vec4 vB2; varying vec3 vW;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vB = uBak * w; vB2 = uBak2 * w; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const SKUGG_VERT = `
 uniform mat4 uSkM; uniform float uSkN;
 varying vec3 vW; varying vec3 vN; varying vec4 vS;
@@ -183,12 +205,12 @@ void main() {
   gl_Position = projectionMatrix * viewMatrix * w;
 }`;
 const BRUS = 'float brus(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }';
-// Gängets skuggor på rummet, i en liten bild för sig: r hur mycket av lysröret som syns, g hur fritt det är omkring.
+// Gängets skuggor på rummet, i en liten bild för sig: r hur mycket av lampan som syns, g hur fritt det är omkring.
 // De är mjuka, så de behöver inte räknas i varje bildpunkt på skärmen.
 const SKUGGAN = `
 #include <common>
 #include <packing>
-uniform vec4 uKlot[${KLOT}]; uniform vec3 uL; uniform vec3 uRor[2]; // lysrören
+uniform vec4 uKlot[${KLOT}]; uniform vec3 uL; uniform vec3 uRor[LAMPOR]; // lamporna
 #ifdef KARTA
 uniform sampler2D uSk; uniform vec4 uSkK; // kartans storlek, nära, bort, tangens av halva vinkeln
 #endif
@@ -196,7 +218,7 @@ varying vec3 vW; varying vec3 vN; varying vec4 vS;
 ${BRUS}
 #ifdef KARTA
 float langd(vec2 u) { return -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(uSk, u)), uSkK.y, uSkK.z); }
-// Hur mycket av lysröret som syns (1: allt). Skuggan är skarp där fötterna står och mjukare ju längre bort det är som
+// Hur mycket av lampan som syns (1: allt). Skuggan är skarp där fötterna står och mjukare ju längre bort det är som
 // skymmer.
 float synligt() {
   if (vS.w <= 0.0) return 1.0;
@@ -214,12 +236,12 @@ float synligt() {
 void main() {
   vec3 n = normalize(vN); float nara = 1.0; float rakt = 1.0;
   vec3 tl = uL - vW; float dl = length(tl); tl /= dl; float vand = max(0.0, dot(n, tl));
-  float ror[2]; vec3 rl[2]; for (int j = 0; j < 2; j++) { ror[j] = 1.0; rl[j] = normalize(uRor[j] - vW); }
+  float ror[LAMPOR]; vec3 rl[LAMPOR]; for (int j = 0; j < LAMPOR; j++) { ror[j] = 1.0; rl[j] = normalize(uRor[j] - vW); }
   for (int i = 0; i < ${KLOT}; i++) {
     vec4 k = uKlot[i]; vec3 v = k.xyz - vW; float d2 = dot(v, v); float r2 = k.w * k.w;
     if (r2 < 1.0) continue;
-    // skuggan av ett klot under ett lysrör: mjukare ju längre bort klotet är
-    for (int j = 0; j < 2; j++) { float b = dot(v, rl[j]); if (b > 0.0) { float w = 5.0 + b * 0.34; ror[j] *= 1.0 - min(1.0, r2 * 1.6 / (w * w)) * (1.0 - smoothstep(-0.6, 0.7, (sqrt(max(0.0, d2 - b * b)) - k.w) / w)); } }
+    // skuggan av ett klot under en lampa: mjukare ju längre bort klotet är
+    for (int j = 0; j < LAMPOR; j++) { float b = dot(v, rl[j]); if (b > 0.0) { float w = 5.0 + b * 0.34; ror[j] *= 1.0 - min(1.0, r2 * 1.6 / (w * w)) * (1.0 - smoothstep(-0.6, 0.7, (sqrt(max(0.0, d2 - b * b)) - k.w) / w)); } }
     if (d2 > r2 * 60.0) continue;
     float d = sqrt(d2);
     nara *= 1.0 - 0.86 * clamp(dot(n, v) / d * 0.75 + 0.25, 0.0, 1.0) * min(1.0, r2 / d2);
@@ -234,28 +256,32 @@ void main() {
   rakt = 1.0 - (1.0 - rakt) * smoothstep(0.0, 0.12, vand) * 0.45;
   // (var och en av lamporna skymmer så mycket av ljuset som den ger just där)
   float a = 0.0; float g = 1e-9;
-  for (int j = 0; j < 2; j++) { vec3 q = uRor[j] - vW; float w = max(0.0, dot(n, rl[j])) / dot(q, q); a += w * ror[j]; g += w; }
+  for (int j = 0; j < LAMPOR; j++) { vec3 q = uRor[j] - vW; float w = max(0.0, dot(n, rl[j])) / dot(q, q); a += w * ror[j]; g += w; }
   rakt *= mix(1.0, a / g, min(1.0, g * 4e5));
   gl_FragColor = vec4(rakt * rakt, pow(nara, 1.9), 0.0, 1.0);
 }`;
 const FRAG = `
-uniform sampler2D uHel; uniform sampler2D uLjus; uniform sampler2D uSkugga; uniform vec2 uSkP; uniform vec4 uBlink; uniform vec2 uRes; uniform float uTopp;
-varying vec4 vB; varying vec3 vW;
+uniform sampler2D uHel; uniform sampler2D uLjus; uniform sampler2D uHel2; uniform sampler2D uLjus2; uniform float uMix; uniform sampler2D uSkugga; uniform vec2 uSkP; uniform vec4 uBlink; uniform vec2 uRes; uniform float uTopp;
+varying vec4 vB; varying vec4 vB2; varying vec3 vW;
 ${BRUS}
+// Rummet ur en av bilderna, och hur stor del av ljuset som kommer rakt från lamporna.
+// (i ett mycket brett fönster räcker bilden inte till: där speglas den, i mörkret)
+vec4 rummet(sampler2D hel, sampler2D ljus, vec4 b) {
+  vec2 u = b.xy / b.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y; u = 1.0 - abs(1.0 - abs(u));
+  return vec4(texture2D(hel, u, -0.6).rgb * exp(-dot(utanfor, vec2(1.0)) * 30.0), texture2D(ljus, u).r);
+}
 void main() {
-  vec2 u = vB.xy / vB.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y;
-  // (i ett mycket brett fönster räcker bilden inte till: där speglas den, i mörkret)
-  u = 1.0 - abs(1.0 - abs(u));
   vec2 s = gl_FragCoord.xy / uRes;
-  vec3 c = texture2D(uHel, u, -0.6).rgb; float del = texture2D(uLjus, u).r;
+  vec4 h = uMix < 1.0 ? rummet(uHel, uLjus, vB) : vec4(0.0); if (uMix > 0.0) h = mix(h, rummet(uHel2, uLjus2, vB2), uMix);
+  vec3 c = h.rgb; float del = h.a;
   vec2 sk = 0.25 * (texture2D(uSkugga, s + uSkP * vec2(0.75, 0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.25, 0.75)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.75, -0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(0.25, -0.75)).rg);
-  // (skuggan är svalare än ljuset, som i ett rum med två lysrör)
+  // (skuggan är svalare än ljuset, som i ett rum med glödlampor)
   c *= mix(vec3(1.0), vec3(0.2, 0.23, 0.26), (1.0 - sk.r) * min(0.94, del * 1.7));
   c *= mix(vec3(0.1), vec3(1.0), sk.g);
   c *= 1.0 - uBlink.w * exp(-distance(vW, uBlink.xyz) / 420.0);
   // mörkare ut mot kanterna, och upptill i telefonen så att namnet går att läsa
   float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
-  c *= mix(1.0, 0.36, smoothstep(0.5, 1.05, kant)); c *= exp(-dot(utanfor, vec2(1.0)) * 30.0);
+  c *= mix(1.0, 0.36, smoothstep(0.5, 1.05, kant));
   if (uTopp > 0.0) c *= mix(0.2, 1.0, smoothstep(0.35, 1.0, (uRes.y - gl_FragCoord.y) / uTopp));
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
@@ -285,10 +311,11 @@ export function lokal(v, { TEL, MATT }) {
   // ---------- rummet, som en bild ----------
 
   const namn = vyNamn(TEL); const vy = VY[namn];
-  const pa = [];
-  const bilden = (n, o) => {
+  const pa = []; let dod = false;
+  const bilden = (n, o, y = vy) => {
     const t = new THREE.Texture(); Object.assign(t, { flipY: false, generateMipmaps: !LATT, minFilter: LATT ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter, ...o });
-    pa.push(packaUpp(n, LATT && !TEL ? Math.round(vy.W / 2) : 0).then((im) => {
+    pa.push(packaUpp(n, LATT && !TEL ? Math.round(y.W / 2) : 0).then((im) => {
+      if (dod) { if (im.close) im.close(); return; } // (man hann gå ut)
       t.image = im; t.needsUpdate = true;
       // (när den ligger på grafikkortet behövs den inte i datorns minne också)
       t.onUpdate = () => { if (im.close) im.close(); t.onUpdate = null; };
@@ -298,21 +325,21 @@ export function lokal(v, { TEL, MATT }) {
     return t;
   };
   const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {});
-  const bk = bakKamera(THREE, MATT, vy);
+  const bakM = (n) => { const k = bakKamera(THREE, MATT, n); return new THREE.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); };
   const LJ = MATT.ljus;
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
   const skuggRut = new THREE.WebGLRenderTarget(4, 4, { generateMipmaps: false }); kast.push(skuggRut);
   const yta = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, toneMapped: false,
     uniforms: {
-      uHel: { value: hel }, uLjus: { value: ljus }, uBak: { value: new THREE.Matrix4().multiplyMatrices(bk.projectionMatrix, bk.matrixWorldInverse) },
+      uHel: { value: hel }, uLjus: { value: ljus }, uBak: { value: bakM(namn) }, uHel2: { value: null }, uLjus2: { value: null }, uBak2: { value: bakM(`${namn}-nere`) }, uMix: { value: 0 },
       uSkugga: { value: skuggRut.texture }, uSkP: { value: new THREE.Vector2(1, 1) }, uBlink: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector2(1, 1) }, uTopp: { value: 0 },
     },
   });
   const skuggYta = new THREE.ShaderMaterial({
     vertexShader: SKUGG_VERT, fragmentShader: SKUGGAN, toneMapped: false,
-    defines: { ...(karta ? { KARTA: 1 } : {}), LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
-    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uRor: { value: (TEL ? [-55, 55] : [-250, 270]).map((x) => V(x, TAK - 64, 40)) } },
+    defines: { ...(karta ? { KARTA: 1 } : {}), LAMPOR: MATT.lampor.length, LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
+    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uRor: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 24, z)) } },
   });
   const skuggScen = new THREE.Scene(); kast.push(skuggYta);
   {
@@ -327,23 +354,23 @@ export function lokal(v, { TEL, MATT }) {
 
   // ---------- ljuset på det som rör sig ----------
 
-  // Det som speglas i pannor, glasögon och krom: källaren själv, med lysrören, det varma fönstret och de gröna väggarna.
+  // Det som speglas i pannor, glasögon och krom: källaren själv, med lamporna, det varma fönstret och de gröna väggarna.
   if (!enkel) {
-    const m = new THREE.Scene(); const G = new THREE.PlaneGeometry(1, 1);
-    const b = (c, s, w, h, x, y, z, rx = 0, ry = 0) => { const q = new THREE.Mesh(G, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(s), side: THREE.DoubleSide })); q.scale.set(w, h, 1); q.position.set(x, y, z); q.rotation.set(rx, ry, 0); m.add(q); };
+    const m = new THREE.Scene(); const G = new THREE.PlaneGeometry(1, 1); const G2 = new THREE.CircleGeometry(0.5, 28);
+    const b = (c, s, w, h, x, y, z, rx = 0, ry = 0, g = G) => { const q = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(s), side: THREE.DoubleSide })); q.scale.set(w, h, 1); q.position.set(x, y, z); q.rotation.set(rx, ry, 0); m.add(q); };
     // (kring figurernas huvud, i meter)
     for (const [z, ry] of [[-3.4, 0], [9, 0]]) { b('#5c7a60', 0.55, 15, 1.8, 0, -1, z, 0, ry); b('#d9cc9c', 0.85, 15, 3.6, 0, 1.7, z, 0, ry); }
     for (const s of [-1, 1]) { b('#5c7a60', 0.5, 13, 1.8, s * 7.5, -1, 2.6, 0, Math.PI / 2); b('#d9cc9c', 0.7, 13, 3.6, s * 7.5, 1.7, 2.6, 0, Math.PI / 2); }
     b('#8b8777', 0.6, 15, 13, 0, -1.9, 2.6, Math.PI / 2); b('#7a7461', 0.35, 15, 13, 0, 3.6, 2.6, Math.PI / 2);
-    for (const x of TEL ? [0] : [-2.6, 2.6]) for (const z of [0.6, 3.4]) b('#f3ffe6', 15, 2.4, 0.3, x, 3, z, Math.PI / 2);
+    for (const [x, z] of TEL ? [[-1.6, 0.4], [1.4, 0.2], [0, 3.2]] : [[-3.4, 1.6], [0, 1.4], [3.4, 1.6]]) b('#ffe6b8', 22, 0.95, 0.95, x, 2.9, z, Math.PI / 2, 0, G2);
     b('#ffc36e', 3, 1.6, 0.7, TEL ? 1.6 : 5, 2.6, -3.3);
     const pm = new THREE.PMREMGenerator(r);
     if (LATT) pm._setSize = (n) => THREE.PMREMGenerator.prototype._setSize.call(pm, Math.min(n, 128));
     const rt = pm.fromScene(m, 0.02, 0.05, 40); scen.environment = rt.texture; kast.push(rt); pm.dispose();
-    m.traverse((x) => { if (x.material) x.material.dispose(); }); G.dispose();
+    m.traverse((x) => { if (x.material) x.material.dispose(); }); G.dispose(); G2.dispose();
   }
   // En lampa kastar skuggor, de andra lyser bara: framifrån, och en kant av ljus uppifrån och bakifrån.
-  const L1 = new THREE.SpotLight('#f2f6d8', LJ.styrka, 0, LJ.vinkel * DEG, 0.8, 0);
+  const L1 = new THREE.SpotLight('#ffe3b0', LJ.styrka, 0, LJ.vinkel * DEG, 0.8, 0);
   L1.position.set(...LJ.p); L1.target.position.set(...LJ.m);
   L1.castShadow = karta;
   L1.shadow.mapSize.set(LATT ? 1024 : 2048, LATT ? 1024 : 2048);
@@ -351,9 +378,9 @@ export function lokal(v, { TEL, MATT }) {
   skuggYta.uniforms.uSkM.value = L1.shadow.matrix;
   skuggYta.uniforms.uSkK.value.set(L1.shadow.mapSize.x, 60, 1500, Math.tan(LJ.vinkel * DEG));
   scen.add(L1, L1.target);
-  const hemi = new THREE.HemisphereLight('#e6e4bd', '#6f6a55', enkel ? 2.2 : 0.35);
-  const framf = new THREE.DirectionalLight('#fff0cc', 0.62); framf.position.set(-260, 300, 900);
-  const kant = new THREE.DirectionalLight('#dcf2e4', 1.7); kant.position.set(320, 620, -420);
+  const hemi = new THREE.HemisphereLight('#e6e4bd', '#6f6a55', enkel ? 1.5 : 0.14);
+  const framf = new THREE.DirectionalLight('#ffdfae', 0.26); framf.position.set(-260, 300, 900);
+  const kant = new THREE.DirectionalLight('#ffdca0', 2.55); kant.position.set(320, 620, -420);
   scen.add(hemi, framf, kant);
   // Skuggkartan ritas här och inte av three.js, för rummets skuggor behöver den innan själva bilden ritas. Det som kastar
   // skugga är med i lager 1 (och lamporna, annars byggs alla material om varje gång).
@@ -366,6 +393,30 @@ export function lokal(v, { TEL, MATT }) {
     scen.updateMatrixWorld(true); L1.shadow.updateMatrices(L1);
   }
   scen.matrixWorldAutoUpdate = false;
+
+  // ---------- nere vid mattan ----------
+
+  // Den andra bilden hämtas och packas upp först när någon är på väg till mattan, och är sedan kvar.
+  let nerePa = null; const NERE = `${namn}-nere`;
+  function hamtaNere() {
+    if (nerePa) return nerePa;
+    const n = pa.length; const u = yta.uniforms;
+    const h = bilden(`gym-${NERE}`, { colorSpace: THREE.SRGBColorSpace }, VY[NERE]); const l = bilden(`gym-${NERE}-ljus`, {}, VY[NERE]);
+    nerePa = Promise.all(pa.splice(n)).then(() => { u.uHel2.value = h; u.uLjus2.value = l; nereKlar = true; });
+    nerePa.catch(() => { nerePa = null; });
+    return nerePa;
+  }
+  let nereKlar = false; let nereM = 0;
+  const LN = MATT.ljusnere; const bl = (a, b, m) => a + (b - a) * m;
+  // m: 0 uppe, 1 nere. Bilden byts mitt på vägen, och lampan på gänget flyttas till den över mattan.
+  function nere(m) {
+    if (m === nereM) return; nereM = m;
+    const x = Math.max(0, Math.min(1, (m - 0.12) / 0.7)); yta.uniforms.uMix.value = nereKlar ? x * x * (3 - 2 * x) : 0;
+    L1.position.set(...LJ.p.map((a, i) => bl(a, LN.p[i], m))); L1.target.position.set(...LJ.m.map((a, i) => bl(a, LN.m[i], m)));
+    L1.intensity = bl(LJ.styrka, LN.styrka, m); if (!enkel) hemi.intensity = bl(0.14, 0.175, m); framf.intensity = bl(0.26, 0.384, m); kant.intensity = bl(2.55, 2.21, m);
+    skuggYta.uniforms.uL.value.copy(L1.position);
+    L1.updateMatrixWorld(true); L1.target.updateMatrixWorld(true); if (karta) L1.shadow.updateMatrices(L1);
+  }
   const klar0 = new THREE.Color();
   function mala(kam) {
     scen.updateMatrixWorld();
@@ -401,10 +452,15 @@ export function lokal(v, { TEL, MATT }) {
   const stal = new THREE.MeshStandardMaterial({ metalness: 1, roughness: 0.27, envMapIntensity: 1.15, vertexColors: true });
   const S0 = LATT ? 256 : 512; const KG = Object.keys(SKIVOR).map(Number);
   let atlas = null;
-  const skivYta = () => { atlas = atlas || new THREE.MeshStandardMaterial({ roughness: 0.52, envMapIntensity: 0.7, map: canvasTex(S0 * 3, S0 * 2, (g) => { KG.forEach((kg, i) => skivBild(g, kg, (i % 3) * S0, Math.floor(i / 3) * S0, S0)); }) }); return atlas; };
+  const skivYta = () => { atlas = atlas || new THREE.MeshStandardMaterial({ roughness: 0.52, envMapIntensity: 0.7, map: canvasTex(S0 * 3, S0 * 3, (g) => { KG.forEach((kg, i) => skivBild(g, kg, (i % 3) * S0, Math.floor(i / 3) * S0, S0)); }) }); return atlas; };
   const farga = (g, c, f = null) => { const k = new THREE.Color(c); const p = g.attributes.position; const a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const m = f ? f(p.getX(i), p.getY(i), p.getZ(i)) : 1; a[i * 3] = k.r * m; a[i * 3 + 1] = k.g * m; a[i * 3 + 2] = k.b * m; } g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
   const LIGG = new THREE.Matrix4().makeRotationZ(Math.PI / 2);
   const ihop = (l, m, p) => { const x = new THREE.Mesh(mergeGeometries(l, false), m); for (const g of l) g.dispose(); x.castShadow = x.receiveShadow = true; p.add(x); return x; };
+  const skiva = (kg, x, s) => {
+    const i = KG.indexOf(kg); const t = SKIVOR[kg][3]; const q = skivForm(THREE, kg, LATT ? 32 : 44);
+    const uv = q.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setXY(j, ((i % 3) + uv.getX(j)) / 3, 1 - (Math.floor(i / 3) + 1 - uv.getY(j)) / 3);
+    return q.applyMatrix4(new THREE.Matrix4().makeRotationY(0.4 + 2 * R())).applyMatrix4(LIGG).translate(s * (x + t / 2), 0, 0);
+  };
   // Stången längs x med skivorna inifrån och ut, lika på båda sidorna. L: halva längden, halv: där hylsan börjar.
   function stang(last, L = 176, halv = 100) {
     const g = new THREE.Group(); ror.add(g);
@@ -416,14 +472,48 @@ export function lokal(v, { TEL, MATT }) {
       cyl(s * halv, s * L, 4.6, '#c3c7c6'); cyl(s * L, s * (L + 1), 3.9, '#8d9190'); cyl(s * (halv - 1), s * (halv + 4), 7.4, '#b9bcbb', 24);
       let x = halv + 5;
       for (const kg of last) {
-        const i = KG.indexOf(kg); const t = SKIVOR[kg][3]; const q = skivForm(THREE, kg, LATT ? 32 : 44);
-        const uv = q.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setXY(j, ((i % 3) + uv.getX(j)) / 3, 1 - (Math.floor(i / 3) + 1 - uv.getY(j)) / 2);
-        q.applyMatrix4(new THREE.Matrix4().makeRotationY(0.4 + 2 * R())).applyMatrix4(LIGG).translate(s * (x + t / 2), 0, 0); sk.push(q); x += t + 0.8;
+        sk.push(skiva(kg, x, s)); x += SKIVOR[kg][3] + 0.8;
       }
       cyl(s * x, s * (x + 5.5), 7.6, '#6d7274', 20); cyl(s * (x + 1.6), s * (x + 3.9), 8.4, '#999d9e', 20);
     }
     ihop(st, stal, g); ihop(sk, skivYta(), g);
     return g;
+  }
+  // Stången ni lastar tillsammans (MATT.lagstang): skaftet går att böja, och hylsorna följer med som stela delar.
+  // visa(kg, nya): så tung är den; nya: de yttersta skivorna ligger ute på hylsan tills de glider in (glid 1 → 0).
+  const HYLSA = 125;
+  function lagstangen({ halv }) {
+    const g = new THREE.Group(); ror.add(g);
+    const n = 48; const skaft = farga(new THREE.CylinderGeometry(2.7, 2.7, halv * 2, 14, n).applyMatrix4(LIGG), '#d3d6d4', (x) => { const a = Math.abs(Math.abs(x) - 0.1); return (a / 44) % 1 > 0.94 ? 1 : 0.68; });
+    const y0 = Float32Array.from({ length: skaft.attributes.position.count }, (_, i) => skaft.attributes.position.getY(i));
+    const sk = new THREE.Mesh(skaft, stal); sk.castShadow = sk.receiveShadow = true; g.add(sk);
+    const sidor = [-1, 1].map((s) => {
+      const q = new THREE.Group(); q.position.x = s * halv; g.add(q); const st = [];
+      const cyl = (x0, x1, rad, c, m = 20) => { const y = new THREE.CylinderGeometry(rad, rad, x1 - x0, m).applyMatrix4(LIGG); y.translate(s * (x0 + x1) / 2, 0, 0); st.push(farga(y, c)); };
+      cyl(-1, 4, 7.4, '#b9bcbb', 24); cyl(0, HYLSA, 4.6, '#c3c7c6'); cyl(HYLSA, HYLSA + 1, 3.9, '#8d9190'); ihop(st, stal, q);
+      const las = new THREE.Group(); q.add(las); const ls = []; for (const [x0, x1, rad, c] of [[0, 5.5, 7.6, '#6d7274'], [1.6, 3.9, 8.4, '#999d9e']]) ls.push(farga(new THREE.CylinderGeometry(rad, rad, x1 - x0, 20).applyMatrix4(LIGG).translate(s * (x0 + x1) / 2, 0, 0), c)); ihop(ls, stal, las);
+      return { s, q, las, fast: null, lost: null };
+    });
+    const T = {
+      grupp: g, halv, rad: 4.6, ut: 5, last: [], nya: 0, vag: 0, bojd: 0,
+      visa(kg, nya = 0) {
+        const last = lastad(kg / 2); T.nya = Math.min(nya, last.length); T.last = last; T.rad = Math.max(4.6, ...last.map((x) => SKIVOR[x][2]));
+        for (const d of sidor) {
+          for (const k of ['fast', 'lost']) { if (d[k]) { d.q.remove(d[k]); d[k].geometry.dispose(); d[k] = null; } }
+          let x = 5; const a = []; const b = []; last.forEach((v, i) => { (i < last.length - T.nya ? a : b).push(skiva(v, x, d.s)); x += SKIVOR[v][3] + 0.8; }); T.ut = x;
+          if (a.length) d.fast = ihop(a, skivYta(), d.q); if (b.length) d.lost = ihop(b, skivYta(), d.q);
+        }
+        T.vag = Math.max(0, HYLSA - T.ut - 6); T.glid(T.nya ? 1 : 0);
+      },
+      glid(p) { for (const d of sidor) { if (d.lost) d.lost.position.x = d.s * T.vag * p; d.las.position.x = d.s * (T.ut + T.vag * p); } },
+      // hur mycket ändarna hänger, i cm; ner(x): hur mycket stången hänger där
+      ner: (x) => T.bojd * (Math.abs(x) / halv) ** 2.2,
+      boj(b) {
+        if (b === T.bojd) return; T.bojd = b; const p = skaft.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, y0[i] - T.ner(p.getX(i))); p.needsUpdate = true;
+        for (const d of sidor) { d.q.position.y = -b; d.q.rotation.z = -d.s * Math.atan((2.2 * b) / halv); }
+      },
+    };
+    return T;
   }
   let gummi = null;
   function hantel(p = null) {
@@ -473,10 +563,19 @@ export function lokal(v, { TEL, MATT }) {
     const n = Math.max(1, Math.min(ryms, d.kvar + gjort));
     return { n: d.kvar + gjort ? n : 0, gjort: Math.min(gjort, n), steg: Math.min(74, rum / n) };
   }
+  const KR = '#eef0e6';
+  const ren = () => { const g = tc.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tc.width, tc.height); g.setTransform(tk, 0, 0, tk, 0, 0); return g; };
+  // (kritan tar inte överallt)
+  const slitet = (g) => { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.5)'; for (const s of slit) g.fillRect(...s); g.globalCompositeOperation = 'source-over'; tT.needsUpdate = true; };
+  // En siffra så stor att den går att läsa från golvet, och en skugga av den förra som någon har suddat med handen.
+  function stor(txt, forra = '', px = TEL ? 900 : 640, y = TEL ? 735 : 480) {
+    const g = ren(); g.fillStyle = KR; g.textAlign = 'center'; g.font = `700 ${px}px Caveat`;
+    if (forra) { g.globalAlpha = 0.07; for (let i = 0; i < 5; i++) g.fillText(forra, tw / 2 - 40 + i * 22, y + 6 * darr(i + 7)); g.globalAlpha = 1; }
+    if (txt) g.fillText(txt, tw / 2 - 8, y);
+    slitet(g);
+  }
   function rita(data, streck = null, jag = null) {
-    const g = tc.getContext('2d');
-    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tc.width, tc.height); g.setTransform(tk, 0, 0, tk, 0, 0);
-    const KR = '#eef0e6';
+    const g = ren();
     g.fillStyle = KR; g.textAlign = 'center'; g.font = '700 98px Caveat'; g.fillText('Ett fel = tio armhävningar', tw / 2, 122); g.fillRect(90, 166, tw - 180, 5);
     g.lineCap = 'round';
     for (const [i, k] of ['DL', 'DT', 'DJ'].entries()) {
@@ -499,19 +598,18 @@ export function lokal(v, { TEL, MATT }) {
       if (l > 0) { const hel = Math.min(n, Math.max(1, Math.ceil(l))); const bx = x0 - 24; const ex = x0 + hel * steg - steg * 0.45; const q = dras && l > 0 ? (l * steg) / (hel * steg) : 1; g.strokeStyle = KR; g.lineWidth = 8; g.beginPath(); g.moveTo(bx, y + 2); g.lineTo(bx + (ex - bx) * q, y + 2 - 46 * q); g.stroke(); }
       g.textAlign = 'right'; g.font = '700 150px Caveat'; g.fillStyle = KR; g.globalAlpha = d.kvar ? 1 : 0.5; g.fillText(String(d.kvar * 10), tw - 84, y + 26); g.globalAlpha = 1;
     }
-    // (kritan tar inte överallt)
-    g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.5)';
-    for (const s of slit) g.fillRect(...s);
-    g.globalCompositeOperation = 'source-over';
-    tT.needsUpdate = true;
+    slitet(g);
   }
+  const krita = new THREE.MeshBasicMaterial({ map: tT, transparent: true, opacity: 0.93, toneMapped: false });
   {
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(T.w, T.h), new THREE.MeshBasicMaterial({ map: tT, transparent: true, opacity: 0.93, toneMapped: false }));
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(T.w, T.h), krita);
     p.position.set(T.x, T.y, BAK + 10); ror.add(p);
     rita(null);
   }
   const tavla = {
-    rita,
+    rita, stor, hel: [0, 0, tw, th],
+    // hur mycket som är kvar när någon suddar (1: allt)
+    kvar(x) { krita.opacity = 0.93 * x; },
     // de fyra hörnen av en ruta på tavlan, i världen
     ruta: (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => V(T.x + (x / tw - 0.5) * T.w, T.y + (0.5 - y / th) * T.h, BAK + 10)),
     rad: (k) => [60, RAD[k] - 96, tw - 50, RAD[k] + 88],
@@ -558,7 +656,7 @@ export function lokal(v, { TEL, MATT }) {
 
   // ---------- det som rör sig av sig självt ----------
 
-  yta.uniforms.uBlink.value.set(TEL ? 0 : 270, TAK - 60, 40, 0);
+  { const [x, z, y] = MATT.lampor[TEL ? 1 : 2]; yta.uniforms.uBlink.value.set(x, y, z, 0); }
   function tick(t) {
     // droppen: hänger och växer vid röret, och faller i hinken
     const p = (t % 3.9) / 3.9; const topp = TAK - 30;
@@ -571,7 +669,7 @@ export function lokal(v, { TEL, MATT }) {
     const n = Math.floor(t / 14); const g = (t % 14) / 3.4; const at = n % 2 ? 1 : -1;
     benen.visible = g < 1;
     if (benen.visible) { benen.material.map.offset.x = at * (0.95 - 1.9 * g); benen.position.y = fo.y + 1.2 * Math.abs(Math.sin(g * 11)); }
-    // det trötta lysröret blinkar till då och då
+    // den trötta glödlampan över bänken blinkar till då och då
     const b = t % 23; const sl = (b > 11 && b < 11.09) || (b > 11.2 && b < 11.26);
     yta.uniforms.uBlink.value.w = sl ? 0.4 : 0;
     if (sack) sack.rotation.set(0.012 * Math.sin(t * 1.35), 0, 0.009 * Math.sin(t * 1.35 + 0.8));
@@ -589,5 +687,5 @@ export function lokal(v, { TEL, MATT }) {
     return ut;
   };
 
-  return { scen, bygg, ror, stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+  return { scen, bygg, ror, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

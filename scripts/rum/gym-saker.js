@@ -1,4 +1,4 @@
-// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, lysrören, ribbstolen, hantelstället, bandspelarens
+// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolen, hantelstället, bandspelarens
 // låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND } from '/rum-gym-lokal.js';
@@ -9,12 +9,14 @@ export const YTOR = {
   vagg: { yta: 'vagg' }, golv: { yta: 'golv', env: 0.55 }, tak: { yta: 'tak' }, plattform: { yta: 'plattform' }, matta: { yta: 'matta' },
   jarn: { yta: 'metall', farg: '#2f2f29', r: 0.6, m: 0.3, skav: 0.06 }, stal: { yta: 'metall', farg: '#4a5358', r: 0.4, m: 0.35, skav: 0.05 },
   krom: { yta: 'metall', farg: '#cfd2d0', r: 0.2, m: 1, skav: -0.1 }, zink: { yta: 'metall', farg: '#9aa1a2', r: 0.42, m: 0.85, skav: 0, dubbel: true },
-  rorm: { yta: 'metall', farg: '#8f8a74', r: 0.45, m: 0.1, skav: 0.05 }, rost: { yta: 'metall', farg: '#6b4128', r: 0.85, m: 0.1, skav: 0.16 }, emalj: { yta: 'metall', farg: '#d9d6c6', r: 0.35, m: 0, skav: 0.02 },
+  rorm: { yta: 'metall', farg: '#8f8a74', r: 0.45, m: 0.1, skav: 0.05 }, rost: { yta: 'metall', farg: '#6b4128', r: 0.85, m: 0.1, skav: 0.16 }, emaljut: { yta: 'metall', farg: '#26372e', r: 0.3, m: 0, skav: 0.03 }, emaljin: { yta: 'slat', farg: '#e8e2cf', r: 0.4, dubbel: true },
   lind: { yta: 'lind', farg: '#c6bd9f' }, galon: { yta: 'galon', farg: '#7d211d' }, tejp: { yta: 'tejp', farg: '#a4a8aa' },
   gummi: { yta: 'slat', farg: '#1b1c1e', r: 0.8 }, plast: { yta: 'slat', farg: '#232528', r: 0.38 }, plastljus: { yta: 'slat', farg: '#5d6266', r: 0.35, m: 0.4 }, svart: { yta: 'slat', farg: '#0b0b0c', r: 0.5 },
   plywood: { yta: 'traliggande', farg: '#a77f49' }, trastaende: { yta: 'trastaende', farg: '#b98a4e' }, traliggande: { yta: 'traliggande', farg: '#c0925a' }, ramv: { yta: 'traliggande', farg: '#7c5630' }, rams: { yta: 'trastaende', farg: '#7c5630' },
   krita: { yta: 'slat', farg: '#f0eee4', r: 0.95 }, svamp: { yta: 'slat', farg: '#4a4038', r: 1 }, bakelit: { yta: 'slat', farg: '#3a332a', r: 0.3 }, vatten: { yta: 'slat', farg: '#1c2626', r: 0.04 },
 };
+
+const DAMM = 0.09; // hur mycket ljus som syns i dammet under en lampa
 
 export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT }) {
   const { nat, lada, pinne, plan, V, grupp } = kit;
@@ -52,22 +54,17 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   for (const y of [26, 250, TAK - 80]) { pinne(V(stup, y, BAK + 30), V(stup, y + 15, BAK + 30), 16.4, 'rorm', grupp, 36); pinne(V(stup, y + 15, BAK + 30), V(stup, y + 17, BAK + 30), 14.6, 'rorm', grupp, 36); }
   for (const y of [150, 380]) { lada(34, 4, 3, 'jarn', stup, y, BAK + 14); pinne(V(stup, y - 2, BAK + 30), V(stup, y + 2, BAK + 30), 14, 'jarn', grupp, 36); }
 
-  // lysrören: en vit låda med två rör, i kedjor
-  const LX = TEL ? [0] : [-250, 270];
+  // Glödlamporna (skärmarna är med i stomme), och ljuset som syns i dammet under dem: en strut som tonar ut mot golvet
   const ror = [];
-  for (const [i, x] of LX.entries()) {
-    const y = TAK - 54;
-    lada(232, 7, 15, 'emalj', x, y + 2.5, 40, grupp, 1.4);
-    // skärmen lutar ut åt båda sidor
-    for (const s of [-1, 1]) { const q = lada(232, 1.2, 17, 'emalj', x, y + 0.4, 40 + s * 14, grupp, 0.4); q.rotation.x = s * 0.42; }
-    for (const e of [-1, 1]) { lada(3, 12, 30, 'emalj', x + e * 116, y - 3, 40, grupp, 0.8); }
-    for (const z of [-7.5, 7.5]) {
-      const trott = i === LX.length - 1 && z > 0;
-      const t = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.6, 212, 24), lys(trott ? '#ffe2ad' : '#f1ffe4', trott ? 7 : 11)); t.rotation.z = Math.PI / 2; t.position.set(x, TAK - 63, 40 + z); grupp.add(t);
-      ror.push({ x, y: TAK - 64, z: 40 + z, l: 212, f: trott ? [1, 0.78, 0.5] : [0.95, 1, 0.84], s: trott ? 0.75 : 1 });
-      for (const e of [-1, 1]) { const h = pinne(V(x + e * 103, TAK - 63, 40 + z), V(x + e * 108, TAK - 63, 40 + z), 2.9, 'zink', grupp, 20); h.castShadow = false; lada(5, 9, 5, 'emalj', x + e * 110, TAK - 60, 40 + z).castShadow = false; }
-    }
-    for (const q of [-86, 86]) for (let k = 0; k < 9; k++) { const r = nat(new THREE.TorusGeometry(2.2, 0.55, 6, 14), 'zink'); r.scale.y = 1.5; r.position.set(x + q, y + 9 + k * 5.4, 40); r.rotation.y = k % 2 ? Math.PI / 2 : 0; }
+  const strut = duk(256, 256, (g) => {
+    const im = g.createImageData(256, 256); const r0 = 40; const r1 = TEL ? 180 : 230;
+    for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const v = j / 255; const k = Math.max(0, 1 - Math.abs((i / 255) * 2 - 1) / ((r0 + (r1 - r0) * v) / r1)); const p = (j * 256 + i) * 4; const a = 255 * (k * k * (3 - 2 * k)) * (1 - v) ** 1.3; im.data[p] = im.data[p + 1] = im.data[p + 2] = a; im.data[p + 3] = 255; }
+    g.putImageData(im, 0, 0);
+  });
+  for (const [x, z, y, damm = 1] of MATT.lampor) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), lys('#ffe3b4', 9)); b.scale.y = 1.15; b.position.set(x, y + 15, z); grupp.add(b);
+    ror.push({ x, y: y + 26, z, l: 10, f: [1, 0.86, 0.62], s: 1.05 });
+    if (damm) { const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(strut), color: new THREE.Color('#ffe2ac').multiplyScalar(DAMM * damm), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }); const q = new THREE.Mesh(new THREE.PlaneGeometry(TEL ? 360 : 460, y), m); q.position.set(x, y / 2, z - 30); grupp.add(q); }
   }
   // eldosan i taket och röret ner till klockan
   if (!TEL) { const K = MATT.klocka; const kx = K.x; const z = BAK + 3; pinne(V(kx, K.y + 30 * K.s, z), V(kx, TAK, z), 1.7, 'rorm', grupp, 12); for (let y = K.y + 60; y < TAK - 50; y += 60) lada(9, 3, 2.6, 'zink', kx, y, z); lada(20, 20, 9, 'bakelit', kx, TAK - 70, BAK + 5, grupp, 2); }

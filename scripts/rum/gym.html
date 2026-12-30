@@ -2,7 +2,7 @@
 <body style="margin:0;background:#111"><script>window.GYM_BAKAR = true;</script><script type="module">
 // Bilden av gymmet AK Tretton (public/rum/gym-dator.webp, gym-tel.webp och deras -ljus), räknad i förväg med
 // node scripts/rum/gym.mjs. Samma rum många gånger om, och medelvärdet av alla: varje gång sitter ljuset på ett nytt
-// ställe i lysrören (så att skuggorna blir mjuka), och några strålar följs till första och andra stället de träffar,
+// ställe i lamporna (så att skuggorna blir mjuka), och några strålar följs till första och andra stället de träffar,
 // som får lysa i sin egen färg (så att ljuset studsar mellan väggarna och golvet). Kanterna blir släta på samma sätt.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -21,9 +21,9 @@ document.body.append(r.domElement);
 THREE.ShaderChunk.lights_pars_begin = THREE.ShaderChunk.lights_pars_begin.replace('float distanceFalloff = 1.0 / max( pow( lightDistance, decayExponent ), 0.01 );', 'float distanceFalloff = 1.0 / max( lightDistance * lightDistance, cutoffDistance > 0.0 ? 9000.0 : 900.0 );').replace('if ( cutoffDistance > 0.0 ) {', 'if ( false ) {');
 if (!THREE.ShaderChunk.lights_pars_begin.includes('9000.0')) throw new Error('hittar inte avståndet i three');
 
-// vy: 'dator' eller 'tel'; o: { n: varv, k: skala } → { hel, ljus } som png
+// vy: 'dator', 'tel', 'dator-nere' eller 'tel-nere'; o: { n: varv, k: skala } → { hel, ljus } som png
 window.baka = async (vy, o = {}) => {
-  const N = o.n || 320; const TEL = vy === 'tel'; const MATT = MATTEN[vy]; const v = VY[vy];
+  const N = o.n || 320; const TEL = vy.startsWith('tel'); const MATT = MATTEN[TEL ? 'tel' : 'dator']; const v = VY[vy];
   const W = Math.round(v.W * (o.k || 1)); const H = Math.round((W * v.th) / v.tw);
   const scen = new THREE.Scene(); scen.background = new THREE.Color('#000');
   let fro = 4711; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
@@ -69,7 +69,7 @@ window.baka = async (vy, o = {}) => {
   const grupper = new Map(); kit.grupp.traverse((x) => { if (!x.isMesh) return; const k = `${x.material.uuid}|${x.castShadow}`; if (!grupper.has(k)) grupper.set(k, []); grupper.get(k).push(x); });
   const delar = [];
   for (const l of grupper.values()) { const g = mergeGeometries(l.map((x) => { const q = (x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone()).applyMatrix4(x.matrixWorld); for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k)) q.deleteAttribute(k); return q; }), false); const m = new THREE.Mesh(g, l[0].material); m.castShadow = l[0].castShadow; m.receiveShadow = true; m.frustumCulled = false; scen.add(m); delar.push(m); }
-  const grova = kit.grupp.children.flatMap((x) => (x.isMesh ? [x] : [])).filter((x) => ['vagg', 'golv', 'tak', 'plattform', 'matta', 'emalj'].includes(x.userData.yta));
+  const grova = kit.grupp.children.flatMap((x) => (x.isMesh ? [x] : [])).filter((x) => ['vagg', 'golv', 'tak', 'plattform', 'matta'].includes(x.userData.yta));
 
   // ---------- ljuset ----------
 
@@ -87,10 +87,11 @@ window.baka = async (vy, o = {}) => {
   const nm = new THREE.Matrix3();
   function traff(p, d) { strale.set(p, d); const t = strale.intersectObjects(grova, false)[0]; if (!t) return null; const n = t.face.normal.clone().applyMatrix3(nm.getNormalMatrix(t.object.matrixWorld)).normalize(); if (n.dot(d) > 0) n.negate(); let f = t.object.material.userData.snitt; if (t.object.userData.yta === 'vagg') f = new THREE.Color(t.point.y > RAND ? '#ab9f78' : '#4b6552'); return { p: t.point, n, f }; }
   function satt(i, j) {
-    P.forEach((l, k) => { const q = ror.length > 2 ? (k === 0 ? ror[i % 2] : ror[2 + (i % 2)]) : ror[(i + k) % 2]; l.position.set(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); l.color.setRGB(...q.f); l.intensity = LJ * q.s * (ror.length > 2 ? 1 : 0.5); });
+    P.forEach((l, k) => { const q = ror[(i * 2 + k) % ror.length]; l.position.set(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z + (R() - 0.5) * q.l); l.color.setRGB(...q.f); l.intensity = (LJ * q.s * ror.length) / 2; });
     for (let k = 0; k < KAST; k++) {
-      const q = ror[Math.floor(R() * ror.length)]; let p = V(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); let d = rikt(); if (d.y > 0.25) d.y *= -1; const f = new THREE.Color(...q.f).multiplyScalar((LJ * q.s * 4 * 2 * 0.62) / KAST);
-      for (let m = 0; m < STUDS; m++) { const l = S[k * STUDS + m]; const t = traff(p, d); if (!t) { for (let w = m; w < STUDS; w++) S[k * STUDS + w].intensity = 0; break; } f.multiply(t.f); p = t.p.clone().addScaledVector(t.n, 2.5); l.position.copy(p); l.target.position.copy(p).add(t.n); const s = Math.max(f.r, f.g, f.b, 1e-6); l.color.copy(f).multiplyScalar(1 / s); l.intensity = s * 1.25; d = omkring(t.n); }
+      const q = ror[Math.floor(R() * ror.length)]; let p = V(q.x + (R() - 0.5) * q.l * 0.97, q.y - 1.5, q.z); // (ut ur skärmen: nedåt)
+      let d = rikt(); if (d.y > -0.25) { d.y = -Math.abs(d.y) - 0.35; d.normalize(); } const f = new THREE.Color(...q.f).multiplyScalar((LJ * q.s * 4 * 2 * 0.62) / KAST);
+      for (let m = 0; m < STUDS; m++) { const l = S[k * STUDS + m]; const t = traff(p, d); if (!t) { for (let w = m; w < STUDS; w++) S[k * STUDS + w].intensity = 0; break; } f.multiply(t.f); p = t.p.clone().addScaledVector(t.n, 2.5); l.position.copy(p); l.target.position.copy(p).add(t.n); const s = Math.max(f.r, f.g, f.b, 1e-6); l.color.copy(f).multiplyScalar(1 / s); l.intensity = s * 0.525; d = omkring(t.n); }
     }
     F.position.set(fo.x + 150 + (R() - 0.5) * 16, fo.y + 190 + (R() - 0.5) * 16, MATT.BAK - 250); F.target.position.set(fo.x - 90, 0, 120); F.intensity = 0.55;
   }
@@ -99,7 +100,7 @@ window.baka = async (vy, o = {}) => {
 
   // ---------- varven ----------
 
-  const kam = bakKamera(THREE, MATT, v);
+  const kam = bakKamera(THREE, MATT, vy);
   const RT = (typ, mip = false) => new THREE.WebGLRenderTarget(W, H, { type: typ, minFilter: mip ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter, magFilter: mip ? THREE.LinearFilter : THREE.NearestFilter, generateMipmaps: mip, colorSpace: THREE.LinearSRGBColorSpace });
   const en = RT(THREE.HalfFloatType); let A = RT(THREE.FloatType); let B = RT(THREE.FloatType); let Da = RT(THREE.FloatType); let Db = RT(THREE.FloatType);
   const skarm = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); skarm.frustumCulled = false; const S2 = new THREE.Scene(); S2.add(skarm); const K2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -121,12 +122,12 @@ window.baka = async (vy, o = {}) => {
       S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
     if (i % 16 === 15) { r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().FLOAT, new Float32Array(4)); await new Promise((k) => setTimeout(k)); }
   }
-  // ---------- framkallningen: glöden kring lysrören, samma toner som gänget ritas med, och sRGB ----------
+  // ---------- framkallningen: glöden kring lamporna, samma toner som gänget ritas med, och sRGB ----------
 
   const mjuk = RT(THREE.HalfFloatType, true); plus.fragmentShader = `uniform sampler2D a; uniform float d; varying vec2 u; void main() { gl_FragColor = vec4(texture2D(a, u).rgb / d, 1.); }`; plus.uniforms.d = { value: N }; plus.needsUpdate = true; plus.uniforms.a.value = A.texture; skarm.material = plus; r.setRenderTarget(mjuk); r.render(S2, K2);
   const dir = RT(THREE.HalfFloatType, true); plus.uniforms.a.value = Da.texture; plus.uniforms.d.value = nd; r.setRenderTarget(dir); r.render(S2, K2);
   r.setRenderTarget(null); r.setSize(W, H, false);
-  const ut = new THREE.ShaderMaterial({ depthTest: false, toneMapped: false, vertexShader: VS, uniforms: { a: { value: mjuk.texture }, d: { value: dir.texture }, l: { value: 0 }, toneMappingExposure: { value: o.exp || 1.5 }, px: { value: new THREE.Vector2(1 / W, 1 / H) } }, fragmentShader: `#include <common>
+  const ut = new THREE.ShaderMaterial({ depthTest: false, toneMapped: false, vertexShader: VS, uniforms: { a: { value: mjuk.texture }, d: { value: dir.texture }, l: { value: 0 }, toneMappingExposure: { value: o.exp || 0.8 }, px: { value: new THREE.Vector2(1 / W, 1 / H) } }, fragmentShader: `#include <common>
     ${THREE.ShaderChunk.tonemapping_pars_fragment.replace('uniform float toneMappingExposure;', 'uniform float toneMappingExposure;')}
     uniform sampler2D a, d; uniform float l; uniform vec2 px; varying vec2 u;
     vec3 glod(float n, float rad) { vec3 s = vec3(0.); for (int i = 0; i < 48; i++) { float f = float(i) + .5; float w = f * 2.39996; s += max(textureLod(a, u + vec2(cos(w), sin(w)) * sqrt(f / 48.) * rad * px, n).rgb - vec3(.9), 0.); } return s / 48.; }
