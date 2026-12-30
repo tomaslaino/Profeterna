@@ -108,6 +108,13 @@ export function ihop(G) {
     const n = [nast, ...granne[nast].map(([k]) => k)].filter((k) => k !== 'pass' && !(paMattan() && N.pa.includes(k))).map((k) => N.noder[k]).filter((p) => langt(p) > 40 && langt(p) < 260 && rum(p)).sort((p, q) => langt(p) - langt(q))[0];
     return n ? { n, fran } : null;
   }
+  // Den som ska till mattan står just där den som är på väg därifrån ska ställa sig: då går hen fram till kanten så länge.
+  const intill = (a, b, l) => Math.hypot(a[0] - b[0], a[1] - b[1]) < l;
+  function kanten(o1) {
+    const m = N.noder.matta; const x = folk.find((y) => y !== o1 && y.mal && !y.vart && intill([y.x, y.z], m, 100) && intill(y.mal, [o1.x, o1.z], NARA - 4)); if (!x) return null;
+    const v = staende(o1); const fri = Object.keys(N.noder).filter((k) => k !== 'pass' && !N.pa.includes(k) && !intill(N.noder[k], m, 100) && v.every((p) => !intill(p, N.noder[k], NARA - 4))).map((k) => { const w = vagen(o1.x, o1.z, k, v, true); return { v: [...w.p, N.noder[k]], l: w.l + Math.hypot(N.noder[k][0] - m[0], N.noder[k][1] - m[1]) }; }).filter((w) => krock(o1, ivagen(o1), w.v) < 0.75);
+    return fri.sort((a, b) => a.l - b.l)[0] || null;
+  }
   function* vanta(o1, vag, st, hall) {
     try { yield* vantar1(o1, vag, st, hall); } finally { o1.vantar = null; }
   }
@@ -118,6 +125,8 @@ export function ihop(G) {
       if (nu() - sist > 0.3) { sist = nu(); const v = runt(o1, vag); const andra = /^lyft/.test(o1.var) && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < (TEL ? 300 : 460)); const mote = SK.nu !== o1 && nu() - fran < 3 && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < 250) && krock(o1, gaende(o1), v) > 0.8; if (!andra && !mote && !trangsel() && krock(o1, ivagen(o1), v) < 0.75) return;
         o1.vantar = v; const x = !klev && nu() - fran > 0.9 && folk.find((y) => y !== o1 && y.vantar && mitti(o1, y, v) && mitti(y, o1, y.vantar));
         const s = x && (rang(o1) > rang(x) || !stegAt(x, o1)) ? stegAt(o1, x) : null;
+        const k = !klev && !s && trangsel() ? kanten(o1) : null;
+        if (k) { klev = true; o1.vantar = null; yield* G.vandra(o1, k.v, Math.atan2(matta[0] - k.v[k.v.length - 1][0], matta[1] - k.v[k.v.length - 1][1]), null, hall); o1.forsta = true; o1.star = false; const sl = vag[vag.length - 1]; vag.splice(0, vag.length, ...vagTill(o1, 'matta'), sl); fran = nu(); sist = nu() + 0.3; }
         if (s) { klev = true; o1.vantar = null; yield* G.vandra(o1, [s.n], Math.atan2(x.x - s.n[0], x.z - s.n[1]), null, hall); o1.forsta = true; o1.star = false; vag.unshift(s.fran); fran = nu(); sist = nu() + 0.3; }
       }
       o1.P = st(); yield;

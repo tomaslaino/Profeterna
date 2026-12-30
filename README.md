@@ -2733,6 +2733,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   naturliga ut när vi tränar". Se *Övningarna* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek
   med många olika slumpfrön, totalt över en timme simulerad tid: ingen går rakt igenom någon annan, och den som kallas till
   mattan mitt i något lägger undan det först. Inte provat i en riktig telefon.
+- **Halvbråk i gymmet (2026-12-30, användarens önskemål):** "Ordna så att det kan bli 'halvbråk' mellan oss ibland på
+  gymmet". Se *Halvbråken* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek: alla fem sorterna
+  för alla paren, och många pass på tolv simulerade minuter med kallelser till mattan mitt i. Inte provat i en riktig
+  telefon. Samtidigt rättades två fel: i telefonen slutade alla träna för gott när någon hade betalat (den som hejade stod
+  i vägen för bänken), och gymmet gick inte att öppna om någon började boxas under de första sekunderna.
 
 ## Arkitektur
 
@@ -8986,6 +8991,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
   direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. Telefonen på höjden har ingen
   säck, för där finns ingen plats. I provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
+- **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
+  ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
+  Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
+  den andra ifrån sig med handen mot pannan), aldrig samma två gånger i rad, och det slutar alltid med skratt och en femma,
+  knytnävarna eller en klapp. Båda räknas på en gång (`rakna`) av ett manus som ger order, för det den ena gör känns hos
+  den andra: kroppen är fjädrar, fötterna tar själva de steg som behövs (`stegen`), och huvudena skjuts isär när de tar i
+  varandra (`isar`). Kallas någon till mattan eller stången slutar de direkt. Ett klick på någon mitt i ger en nick, och
+  tecknet kommer när händerna är lediga. I provläget: `__gym.BRAK.BR.nasta = 0` får dem att börja efter nästa set.
 - **Det man gör utan att tänka på det** ([public/rum-gym-sma.js](public/rum-gym-sma.js)): torkar sig om munnen, kliar sig,
   drar sig i skägget, rättar till svettbandet, hissar upp byxorna, knådar axeln, sträcker armen, rullar nacken, svingar
   armarna eller säger något med handen så att den andra nickar. Gesterna läggs ovanpå ställningen i `visa`, aldrig i `o1.P`,
