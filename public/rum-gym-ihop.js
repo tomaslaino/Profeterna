@@ -79,7 +79,7 @@ export function ihop(G) {
     return { p, l: d[till] };
   }
   // där de andra står, eller strax ska stå (bokad: dit hen ska, fast hen inte har börjat gå)
-  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])]);
+  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : []), ...(x.ligger || [])]); // (ligger: huvudet och bålen på den som ligger på mattan)
   const paMattan = () => Boolean(den() || SK.nu);
   // och där de som är på väg kommer att gå den närmaste tiden: hellre en annan väg än att mötas
   const gaende = (o1) => folk.filter((x) => x !== o1 && x.vart).flatMap((x) => [0.6, 1.2, 1.8, 2.4, 3, 3.6].map((u) => { const p = x.vart(u); return [p.x, p.z]; }));

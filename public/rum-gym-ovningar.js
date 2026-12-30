@@ -173,7 +173,7 @@ export function ovningar(G) {
     const ix = []; for (let i = 0; i < N; i++) for (let j = 0; j < SEG; j++) { const a = i * SEG + j; const b = i * SEG + ((j + 1) % SEG); ix.push(a, b, a + SEG, b, b + SEG, a + SEG); }
     repG.setIndex(ix); repG.setAttribute('position', new THREE.BufferAttribute(repP, 3).setUsage(THREE.DynamicDrawUsage)); repG.setAttribute('normal', new THREE.BufferAttribute(repN, 3).setUsage(THREE.DynamicDrawUsage));
   }
-  const repM = new THREE.Mesh(repG, L.M('#d9cfb6', { roughness: 0.85 })); repM.frustumCulled = false; repM.castShadow = repM.receiveShadow = true; L.ror.add(repM);
+  const repM = new THREE.Mesh(repG, L.M('#d9cfb6', { roughness: 0.85, transparent: true })); repM.frustumCulled = false; repM.castShadow = repM.receiveShadow = true; L.ror.add(repM);
   const tra = L.M('#a8672f', { roughness: 0.45 }); const handtag = [0, 1].map(() => { const x = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 2, 17, 12), tra); x.castShadow = x.receiveShadow = true; L.ror.add(x); return x; });
   const LIGGER = (i) => new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), V(sp(i) * Math.cos(RP.vr), 0, -sp(i) * Math.sin(RP.vr)));
   // (upprullat på golvet från början)
@@ -183,14 +183,31 @@ export function ovningar(G) {
   const tv = V(0, 0, 0); const tn = V(0, 0, 0); const tb = V(0, 0, 0); const ta = [V(0, 0, 0), V(0, 0, 0)];
 
   // Repet som en båge mellan handtagen, vid vinkeln th: 0 under fötterna, π/2 bakom, π över huvudet och 3π/2 framför.
-  function bage(o1, th, u, ut) {
-    const S = { x: o1.x, z: o1.z, vr: o1.vr }; const y0 = golv(S.x, S.z); const A = ta[0]; const B = ta[1]; const hy = (A.y + B.y) / 2;
+  // m: måtten i den här bilden (matt). Över händerna reser sig bågen fortare än en cirkel (hog): huvudena är stora, och
+  // annars ser det ut som om repet går in genom öronen när det är bakom dem.
+  const hog = (c) => (c < 0 ? c * (1.5 - 0.5 * c * c) : c);
+  function matt(h) { const y0 = golv(h.x, h.z); const hy = (ta[0].y + ta[1].y) / 2; const upp = huvudet(h).y + h.F.head.ry + 18 - hy; const ner = hy - y0 - 1.6; return { y0, upp, ner, djup: (upp + ner) * 0.46, sx: Math.sin(h.vr), sz: Math.cos(h.vr) }; }
+  function bage(m, th, u, ut) {
     const b = Math.sin(PI * u) ** 0.36; const v = th - 0.3 * (b - 1); const c = Math.cos(v); const s = Math.sin(v);
-    const upp = huvudet(o1).y + o1.F.head.ry + 16 - hy; const ner = hy - y0 - 1.6; const djup = (upp + ner) * 0.46;
     const e = 1 - 2 * u; const k = Math.sign(e) * Math.abs(e) ** 0.62; // (rakare sidor än en halvcirkel)
     const x = 0.5 - 0.5 * k * (1 + 0.55 * b * (0.5 - 0.5 * c));
-    ut.lerpVectors(A, B, x); ut.y += -c * b * (c > 0 ? ner : upp); const z = -s * b * djup; ut.x += z * Math.sin(S.vr); ut.z += z * Math.cos(S.vr); if (ut.y < y0 + 1.4) ut.y = y0 + 1.4;
+    ut.lerpVectors(ta[0], ta[1], x); ut.y += -hog(c) * b * (c > 0 ? m.ner : m.upp); const z = -s * b * m.djup; ut.x += z * m.sx; ut.z += z * m.sz; if (ut.y < m.y0 + 1.4) ut.y = m.y0 + 1.4;
     return ut;
+  }
+  // Fart: när repet går runt syns det som det gör på riktigt, som ett drag i luften efter sig (S.th: hur stor vinkel det
+  // hinner på en fyrtiondels sekund), och själva repet blir tunnare att se.
+  const SN = 6; const SM1 = N / 2; const SV = { th: 0, forra: null, m: null };
+  {
+    const g = new THREE.BufferGeometry(); const ix = []; const M = SM1 + 1; for (let j = 0; j < SN; j++) for (let i = 0; i < SM1; i++) { const a = j * M + i; ix.push(a, a + 1, a + M, a + 1, a + M + 1, a + M); }
+    g.setIndex(ix); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(M * (SN + 1) * 3), 3).setUsage(THREE.DynamicDrawUsage));
+    const f = new Float32Array(M * (SN + 1) * 4); for (let j = 0; j <= SN; j++) for (let i = 0; i < M; i++) f.set([1, 1, 1, (j / SN) ** 1.6 * Math.min(1, Math.sin((PI * i) / SM1) * 2.4)], (j * M + i) * 4);
+    g.setAttribute('color', new THREE.BufferAttribute(f, 4));
+    SV.m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#cfc3a4', vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, opacity: 0 })); SV.m.frustumCulled = false; SV.m.visible = false; L.ror.add(SV.m);
+  }
+  function draget(h, m, d) {
+    const v = SV.forra == null || !d ? 0 : R.th - SV.forra; SV.forra = R.th; const mal = kl(Math.abs(v) > 1.5 ? 0 : v / Math.max(d, 1e-3) / 40, -0.5, 0.5); SV.th += (mal - SV.th) * (1 - Math.exp(-d * 14));
+    const f = mjuk((Math.abs(SV.th) - 0.05) / 0.2) * R.w; repM.material.opacity = 1 - 0.35 * f; SV.m.visible = f > 0.01; if (!SV.m.visible) return; SV.m.material.opacity = 0.3 * f;
+    const p = SV.m.geometry.attributes.position; for (let j = 0; j <= SN; j++) for (let i = 0; i <= SM1; i++) { bage(m, R.th - SV.th * (1 - j / SN), i / SM1, tn); p.setXYZ(j * (SM1 + 1) + i, tn.x, tn.y, tn.z); } p.needsUpdate = true;
   }
   function repet(d) {
     // handtagen: i händerna, eller fallande
@@ -209,7 +226,7 @@ export function ovningar(G) {
         for (let m = 0; m < 14; m++) for (let j = 0; j < N; j++) { const i = m % 2 ? N - 1 - j : j; const a = R.p[i]; const b = R.p[i + 1]; tv.subVectors(b, a); const q = tv.length(); if (q <= l) continue; tv.multiplyScalar((q - l) / q); if (i === 0) b.sub(tv); else if (i === N - 1) a.add(tv); else { tv.multiplyScalar(0.5); a.add(tv); b.sub(tv); } }
       }
     }
-    if (R.w > 0 && h) for (let i = 0; i <= N; i++) { R.f[i].copy(R.p[i]); bage(h, R.th, i / N, tn); R.p[i].lerp(tn, R.w); }
+    if (R.w > 0 && h) { const m = matt(h); for (let i = 0; i <= N; i++) { R.f[i].copy(R.p[i]); bage(m, R.th, i / N, tn); R.p[i].lerp(tn, R.w); } draget(h, m, d); } else if (SV.m.visible) { SV.m.visible = false; SV.th = 0; SV.forra = null; repM.material.opacity = 1; }
     for (let i = 0; i <= N; i++) {
       const p = R.p[i]; tv.subVectors(R.p[Math.min(N, i + 1)], R.p[Math.max(0, i - 1)]).normalize(); tn.set(0.31, 0.12, 0.94); if (Math.abs(tv.dot(tn)) > 0.93) tn.set(0.2, 0.97, 0.1); tn.addScaledVector(tv, -tn.dot(tv)).normalize(); tb.crossVectors(tv, tn);
       for (let j = 0; j < SEG; j++) { const v = (2 * PI * j) / SEG; const c = Math.cos(v); const s = Math.sin(v); const o = (i * SEG + j) * 3; for (const [m, k] of [['x', 0], ['y', 1], ['z', 2]]) { const x = tn[m] * c + tb[m] * s; repN[o + k] = x; repP[o + k] = p[m] + 1.15 * x; } }
@@ -232,7 +249,7 @@ export function ovningar(G) {
   function hoppar(o1, q) {
     const F = o1.F; const a = andas(o1); const S = HOPP[o1.k]; const djup = Math.max(0, -q.y); const luft = Math.max(0, q.y); const tar = kl(0.16 + 0.3 * mjuk(luft / 10) - 0.012 * djup + 0.1 * q.ut, 0, 0.5) * q.ut;
     const p = { hoft: [o1.hoft - 2.5 * q.ut - 0.55 * djup + luft + (o1.k === 'dt' ? 1 : 0), -1], hx: 0.8 * gung(nu() * 1.3 + o1.fas), lut: 0.035 + 0.006 * djup + 0.12 * q.ner, ax: a + 0.1 * djup * q.ut, huvud: [0.03 + 0.008 * djup + 0.3 * q.ner, 0, 0.03 * gung(nu() * 0.8 + o1.fas)], kna: [V(-0.28, 0.1, 1), V(0.28, 0.1, 1)] };
-    p.fot = [0, 1].map((j) => { const lyft = j ? q.f1 : q.f0; const v = tar + 0.035 * lyft; const [ff, fu] = rull(v); return [sp(j) * F.w * lerp(0.4, 0.22, q.ut), ff - 0.55 * lyft + (j ? 1.5 : -1.5), sp(j) * 0.14, fu + luft + lyft, v]; });
+    p.fot = [0, 1].map((j) => { const lyft = j ? q.f1 : q.f0; const v = tar + 0.035 * lyft; const [ff, fu] = rull(v); return [sp(j) * F.w * lerp(0.4, 0.29, q.ut), ff - 0.55 * lyft + (j ? 1.5 : -1.5), sp(j) * 0.14, fu + luft + lyft, v]; });
     const r = S.hand * q.ut; const c = Math.cos(q.th - 0.5); const s = Math.sin(q.th - 0.5);
     p.armar = [0, 1].map((i) => ({
       p: ur(p, sp(i) * (F.w * 0.88 + lerp(9, 17, q.ut)), T0(F) * lerp(0.2, 0.36, q.ut) - r * c, lerp(6, 15, q.ut) - r * s),
@@ -401,9 +418,9 @@ export function ovningar(G) {
   function situp(o1, q) {
     const F = o1.F; const a = andas(o1); const f = fots(F); const lut = lerp(-1.42, -0.14, q.u) + 0.015 * a - 0.12 * q.b;
     const p = { hoft: [lerp(F.depth * 0.84 - 2, 15, mjuk(q.u)) + 0.6 * a, 0], lut, rygg: lerp(1, 0.55, q.u), ax: a + 2 * q.u, huvud: [lerp(0.62, 0.16, q.u) + q.n, 0, 0.02 * gung(nu() * 1.4)], fot: [[-F.w * 0.3, f, -0.12], [F.w * 0.3, f, 0.12]], kna: [V(-0.25, 1, 0.15), V(0.25, 1, 0.15)] };
-    const kors = [0, 1].map((i) => ({ hand: 'vila', p: ur(p, -sp(i) * F.w * 0.3, T0(F) * (i ? 0.66 : 0.56), F.depth + (i ? 14 : 5)), y: V(-sp(i), i ? 0.2 : 0.35, 0), z: V(0, 0.1, 1), pole: V(sp(i) * 0.9, -0.6, 0.5) }));
-    if (q.b > 0) kors.forEach((k, i) => { const e = q.b; k.p.lerp(V(sp(i) * F.w * 1.05, 5, -26), e); k.y.lerp(V(sp(i) * 0.5, -0.1, -1), e); k.z.lerp(V(0, 1, 0), e); k.pole.lerp(V(sp(i), 0.2, -0.6), e); });
-    for (const k of kors) { k.z.applyAxisAngle(V(1, 0, 0), lut * (1 - q.b)); k.y.applyAxisAngle(V(1, 0, 0), lut * (1 - q.b)); }
+    const kors = [0, 1].map((i) => ({ hand: 'vila', l: Math.max(F.al, 0.9), p: ur(p, -sp(i) * F.w * 0.12, T0(F) * (i ? 0.68 : 0.58), F.depth + (i ? 18 : 5)), y: V(-sp(i), i ? 0.12 : 0.3, i ? -0.25 : -0.1), z: V(0, 0.2, 1), pole: V(sp(i) * 0.9, -0.4, 0.9) }));
+    if (q.b > 0) kors.forEach((k, i) => { const e = q.b; k.p.lerp(V(sp(i) * F.w * 1.05, 5, -26), e); k.y.lerp(V(sp(i) * 0.5, -0.1, -1), e); k.z.lerp(V(0, 1, 0), e); k.pole.lerp(V(sp(i), 0.2, -0.6), e); const ute = Math.sin(PI * e); k.p.x += sp(i) * 15 * ute; k.p.z += 5 * ute; });
+    for (const k of kors) { k.z.applyAxisAngle(V(1, 0, 0), lut * (1 - q.b)); k.y.applyAxisAngle(V(1, 0, 0), lut * (1 - q.b)); k.pole.applyAxisAngle(V(1, 0, 0), lut * (1 - q.b)); }
     p.armar = kors; o1.hallT = nu(); return varld(p, { ...MS, y: 4 }, F);
   }
   const vidF = (o1, d = 0) => { const [x, z] = lokalt(MS, 0, fots(o1.F) + d); return { x, z }; };
@@ -413,7 +430,12 @@ export function ovningar(G) {
     p.armar = [0, 1].map((i) => ({ hand: 'vila', p: V(sp(i) * F.w * 1.1, 26, -8), y: V(sp(i) * 0.3, -0.8, -0.5), z: V(sp(i) * 0.6, 0.5, -0.4), pole: V(sp(i), 0.1, -0.6) }));
     return varld(p, { ...MS, y: 4 }, F);
   }
+  // (så långt når hen när hen ligger: de andra går runt)
+  const LIGGER_PA = [lokalt(MS, 0, -62), lokalt(MS, 0, -122)];
   function* pamattan(o1) {
+    o1.ligger = LIGGER_PA; try { yield* gorSitups(o1); } finally { o1.ligger = null; }
+  }
+  function* gorSitups(o1) {
     const q = { u: 1, n: 0, b: 1 }; const st = (x) => situp(o1, x); o1.minNu = 'tungt'; yield* blanda(o1, () => sattner(o1), 0.95); yield* blanda(o1, () => st(q), 0.6);
     if (!slut()) {
       yield* dra(o1, q, { b: 0 }, 0.55, st); SU.fas = 'gor'; SU.rep = 0; const antal = 7 + Math.floor(slump(0, 2.99)); const fas = slump(0, 9);
