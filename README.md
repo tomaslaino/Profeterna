@@ -8947,6 +8947,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
   hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar ger ett tecken som
   vanligt. Ett klick på någon annan rör aldrig skulden.
+- **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
+  samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
+  Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
+  och ritas om bara medan någon syns i den, trettio gånger i sekunden.
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.
 - **För prov:** `?rum-gym` öppnar gymmet direkt, `?rum-gym&rum-t=40` ger en stilla bild fyrtio sekunder in,
