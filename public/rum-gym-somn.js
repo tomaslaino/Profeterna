@@ -37,7 +37,7 @@ const VANDER = { rygg: ['sida'], sida: ['rygg', 'mage'], mage: ['sida'] }; // (s
 // i taget på samma ställe.
 const PLATSER = {
   golv: [{ id: 'mitt', x: -30, z: 186, nod: 'matta', s: 1 }, { id: 'mitt', x: 14, z: 186, nod: 'matta', s: -1 }, { id: 'v', x: -372, z: 262, nod: 'rep', s: 1 }, { id: 'h', x: 400, z: 236, nod: 'vilaH', s: -1 }],
-  sitt: [{ id: 'mitt', x: 0, z: 170, nod: 'matta', vr: -0.35 }, { id: 'v', x: -330, z: 236, nod: 'rep', vr: 0.42 }, { id: 'h', x: 392, z: 226, nod: 'vilaF', vr: -0.45 }],
+  sitt: [{ id: 'mitt', x: 0, z: 170, nod: 'matta', vr: -0.35 }, { id: 'v', x: -330, z: 236, nod: 'rep', vr: 0.42 }, { id: 'h', x: 366, z: 226, nod: 'vilaF', vr: -0.4, s: -1 }],
   vagg: [{ id: 'vagg', x: -316, z: -298, nod: 'sten', vr: 0.12, s: -1 }, { id: 'vagg', x: 150, z: -290, nod: 'h1', vr: -0.05, s: -1 }],
   bank: [{ id: 'bank', nod: 'bank' }], kant: [{ id: 'bank', nod: 'v3', s: 1 }], stang: [{ id: 'bank', nod: 'pass' }], tredje: [{ id: 'tredje', nod: 'tredje', s: 1 }], sack: [{ id: 'sack', nod: 'h2', s: -1 }],
 };
