@@ -2717,6 +2717,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   folk som kallas till mattan och lyfter, där ingen går rakt igenom någon annan (i telefonstorlek står de tätt vid stången),
   händerna sitter kvar på stängerna, och bilden håller sextio i sekunden. Provat i sex fönsterformat, med den enklaste
   grafiken och i lugnt läge. Inte provat i en riktig telefon.
+- **Nära affischerna i gymmet (2026-12-30, användarens önskemål):** "Ordna så att man kan zooma in på affischerna". Se *Nära
+  affischerna* under [Gymmet](#gymmet). Provat i headless Chrome som dator, telefon på höjden och på tvären och utan
+  rörelser, med alla fyra vägarna tillbaka. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8874,6 +8877,15 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
   svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt. Affischen hänger bara i datorn: i telefonen hamnar
   den delen av väggen utanför skärmen.
+- **Nära affischerna** (2026-12-30, `NARA` och `naraVy` i [public/rum-gym-lokal.js](public/rum-gym-lokal.js), `NA` i
+  rum-gym.js): ett tryck på en affisch och kameran går fram tills den fyller höjden (i telefonen bredden). Ett tryck var som
+  helst, Tillbaka, Esc eller bakåt går tillbaka in i rummet. Bilden av rummet är för grov för det, så väggen är räknad en
+  gång till från nära håll (`gym-dator-sten`, `gym-dator-affisch`, `gym-tel-sten`), lite ljusare (`exp` i `VY`), som när
+  ögat vänjer sig. De bilderna hämtas först när man pekar eller trycker på affischen, tonas in på vägen och släpps när man
+  har gått tillbaka. Den som står mellan kameran och
+  affischen tonas bort på vägen fram och är tillbaka när man går ut: rummet ritas en gång till ovanpå gänget (`ovanpa`).
+  Annars skymdes affischen en tredjedel av tiden i telefonen, och kameran gick rakt genom huvuden. Flyttas eller ritas en affisch om
+  behöver de räknas om (`gym.mjs`, som allt annat).
 - **Farten:** gymmet har sin egen takt, sextio bilder i sekunden, och går ner i skärpa och sedan till trettio om enheten
   inte hinner (`ORKAR`). Figurerna byggs med sex tiondelar av affärens detaljer (`grovt`), och gymmet byggs medan man går
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).

@@ -9,6 +9,7 @@
 //                på de strukna strecken tar tillbaka ett.
 //   klockan      vilan mellan seten: 1:30 räknas ner efter ett tryck, och piper.
 //   bandspelaren samma radio som i affären (rum-radio.js).
+//   affischerna  kameran går fram till den man trycker på (NA), och ett tryck till, Tillbaka eller Esc går tillbaka.
 //   gänget       som vid bordet i affären: ett tecken tillbaka, och du är den du klickade på (rum-gym-klick.js). Ett
 //                klick till på dig själv är som ett tryck på din rad.
 //
@@ -156,7 +157,8 @@ const ARMAR = 1.2;
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
 // o: { v: verkstaden, el, duk, calm, frys: tid eller null, data(): Promise<{ rounds, gjort }>, spara(vem, steg),
-//      radio: { pa(), tryck() }, vem: { jag(), valj(vem), ingen() } }
+//      radio: { pa(), tryck() }, vem: { jag(), valj(vem), ingen() }, lager(ut): något är framme (ut lägger bort det),
+//      eller inte längre (null) }
 export async function gym(o) {
   const { v, el, duk } = o;
   const { THREE, r, LATT, tex, knit, denim } = v;
@@ -1185,15 +1187,22 @@ export async function gym(o) {
   let ork = v.enkel() ? 3 : 0;
   let W = 0; let H = 0;
   // Vyn: över rummet, mot den för lyftet (l) och ner till mattan (m).
+  const still = o.calm || o.frys != null; const NA = { id: null, mal: 0, f: IH.fjader(), syns: 0, sen: null }; // (affischen man går fram till)
   const VYER = [MATT.kamera, MATT.lyft, MATT.nere]; const kamK = new THREE.PerspectiveCamera(30, 1, 10, 6000);
-  function vyn(k, l, m) {
+  // Och därifrån fram till affischen A (na: 0–1): lika många procent närmare hela vägen, annars rusar den fram på slutet.
+  function vyn(k, l, m, A = null, na = 0) {
     const b = (f) => lerp(lerp(f(VYER[0]), f(VYER[1]), l), f(VYER[2]), m); const a = W / H;
     // (det som ska synas är lika brett hur fönstret än ser ut: är det smalare vidgas bilden)
     const minst = b((K) => K.minst); const bak = a < minst ? minst / a : 1;
-    k.fov = 2 * Math.atan(Math.tan((b((K) => K.fov) * DEG) / 2) * bak) / DEG; k.aspect = a; k.updateProjectionMatrix();
-    k.position.set(...[0, 1, 2].map((i) => b((K) => K.p[i]))); k.lookAt(...[0, 1, 2].map((i) => b((K) => K.m[i]))); k.updateMatrixWorld();
+    let tg = Math.tan((b((K) => K.fov) * DEG) / 2) * bak; let p = [0, 1, 2].map((i) => b((K) => K.p[i])); let mot = [0, 1, 2].map((i) => b((K) => K.m[i]));
+    if (A && na > 0) {
+      const N = A.K; const tn = Math.tan((N.fov * DEG) / 2) * Math.max(1, N.minst / a); const d0 = p[2] - MATT.BAK; const d1 = N.p[2] - MATT.BAK;
+      const u = na >= 1 ? 1 : (d0 - d0 * (d1 / d0) ** na) / (d0 - d1); tg *= (tn / tg) ** na; p = p.map((x, i) => lerp(x, N.p[i], u)); mot = mot.map((x, i) => lerp(x, N.m[i], u));
+    }
+    k.fov = (2 * Math.atan(tg)) / DEG; k.aspect = a; k.updateProjectionMatrix();
+    k.position.set(...p); k.lookAt(...mot); k.updateMatrixWorld();
   }
-  function kameran() { vyn(kam, IH.KA.l.x, IH.KA.m.x); MOT_EN.copy(kam.position); L.nere(IH.KA.m.x); }
+  function kameran() { vyn(kam, IH.KA.l.x, IH.KA.m.x, L.affischer[NA.id], NA.f.x); MOT_EN.copy(kam.position); L.nere(IH.KA.m.x); }
   function storlek() {
     W = el.clientWidth || innerWidth; H = el.clientHeight || innerHeight;
     kameran();
@@ -1234,6 +1243,38 @@ export async function gym(o) {
   knapp('klocka', () => tryckKlocka()).setAttribute('aria-label', 'Vilan mellan seten');
   knapp('band', () => tryckBand()).setAttribute('aria-label', 'Bandspelaren');
   knapp('stang', () => { pip(520, 0.05, 0.05); IH.tryck(); knapparna(); }).setAttribute('aria-label', 'Lyft stången tillsammans');
+  const AFFISCH = { sten: 'Affischen från stenlyftet i München 1967', affisch: 'Affischen från SM i tyngdlyftning 1994' };
+  for (const id of Object.keys(L.affischer)) { const b = knapp(id, () => tillAffisch(id)); b.classList.add('fram'); b.setAttribute('aria-label', AFFISCH[id]); b.addEventListener('pointerenter', () => L.forNara(id)); }
+  // (framme vid en affisch är hela fönstret en knapp: tillbaka)
+  const bort = knapp('bort', () => franAffisch()); bort.classList.add('bort'); bort.hidden = true; bort.setAttribute('aria-label', 'Tillbaka');
+
+  // Affischen man är framme vid (NA.id), eller på väg till eller ifrån (f, 0–1). syns: bilden från nära håll tonar fram när
+  // den har kommit.
+  function tillAffisch(id) {
+    if (NA.mal) return;
+    if (NA.f.x && NA.id !== id) { NA.sen = id; return; } // (på väg från en annan: när kameran är hemma)
+    if (NA.id !== id) NA.syns = 0; NA.id = id; NA.mal = 1; NA.sen = null; HEJ.peka(null); knapparna(); if (o.lager) o.lager(franAffisch);
+    if (document.activeElement === kn[id] || document.activeElement === document.body) bort.focus({ preventScroll: true });
+    const l = L.hamtaNara(id); l.catch(() => {}); if (still) l.catch(() => {}).then(() => { if (NA.mal && NA.id === id) naraSteg(0, true); });
+  }
+  // nu: utan rörelse
+  function franAffisch(nu = false) {
+    if (!NA.mal) return false;
+    const fokus = document.activeElement === bort;
+    NA.mal = 0; NA.sen = null; if (o.lager) o.lager(null); knapparna(); if (fokus) kn[NA.id].focus({ preventScroll: true });
+    if (nu || still) { NA.f.x = NA.f.g = NA.f.v = 0; naraSteg(0, true); }
+    return true;
+  }
+  function naraSteg(d, rita1 = false) {
+    if (!NA.id) return;
+    const x0 = NA.f.x; const s0 = NA.syns;
+    if (still) { NA.f.x = NA.f.g = NA.mal; NA.syns = 1; } else { IH.dra(NA.f, NA.mal, d, NA.mal ? 5.2 : 5.6); if (L.naraKlar()) NA.syns = Math.min(1, NA.syns + d / 0.3); }
+    if (x0 === NA.f.x && s0 === NA.syns && !rita1) return;
+    kameran(); L.nara(NA.f.x, NA.syns);
+    if (!NA.mal && !NA.f.x) { NA.id = null; L.slappNara(); if (NA.sen) tillAffisch(NA.sen); }
+    if (still) bild();
+  }
+
   // Gänget: klicket går till den som syns där, också framför tavlan (en capture-lyssnare, före knapparna). Med fingret
   // räknas en bit runt om också, men då inte på en knapp.
   const jag = () => { const k = o.vem && o.vem.jag(); return (k && folk.find((x) => x.vem === k)) || null; };
@@ -1241,7 +1282,7 @@ export async function gym(o) {
   const mork = (e) => e.target.closest('.gym-morker');
   let typ = 'mouse'; let rorT = 0; let stillT = 0;
   function paFolk(e) {
-    if (mork(e) || !e.detail) return;
+    if (mork(e) || !e.detail || NA.mal) return;
     const b = e.target.closest('.gym-knapp'); const o1 = HEJ.under(...plats1(e), typ === 'mouse' || b ? 0 : 9);
     if (!o1) { if (!b && o.vem && jag()) { o.vem.ingen(); HEJ.spegla(null); tavlan(); if (o.calm) bild(); } return; }
     e.stopPropagation(); e.preventDefault();
@@ -1264,7 +1305,7 @@ export async function gym(o) {
   function markor(e) {
     typ = e.pointerType; if (o.calm || mork(e)) return;
     const ms = performance.now(); if (e.type === 'pointermove' && ms - rorT < 60) return; rorT = ms;
-    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') HEJ.peka(HEJ.under(...p));
+    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') HEJ.peka(NA.mal ? null : HEJ.under(...p));
   }
   const borta = () => HEJ.peka(null);
   const LYSSNA = [['click', paFolk], ['pointerdown', markor], ['pointermove', markor], ['pointerleave', borta]];
@@ -1275,10 +1316,12 @@ export async function gym(o) {
     Object.assign(b.style, { left: `${Math.min(...x)}px`, top: `${Math.min(...y)}px`, width: `${Math.max(...x) - Math.min(...x)}px`, height: `${Math.max(...y) - Math.min(...y)}px` });
   }
   function knapparna() {
-    if (!W || !kn.stang) return;
+    if (!W || !kn.bort) return;
+    kn.bort.hidden = !NA.mal; for (const [k, b] of Object.entries(kn)) if (k !== 'bort') b.classList.toggle('undan', Boolean(NA.mal));
     // (där de hamnar när kameran är framme, så att de inte flyttas medan den rör sig)
     vyn(kamK, IH.KA.malL, IH.KA.mal);
     { const S = L.lagstang; const P = MATT.lagstang; const x = S.halv + S.ut; kn.stang.hidden = !IH.kanLyfta(); lagg(kn.stang, [[-x, 0], [x, 0], [-x, 2 * S.rad], [x, 2 * S.rad]].map(([a, b]) => V(P.x + a, b, P.z))); }
+    for (const [id, A] of Object.entries(L.affischer)) lagg(kn[id], A.ruta);
     lagg(kn.klocka, L.klocka.ruta()); lagg(kn.band, L.bandspelare.ruta());
     for (const k of KEYS) {
       // (medan någon gör sina tio är hela tavlan hens rad)
@@ -1368,7 +1411,7 @@ export async function gym(o) {
   }
   // Strecket som dras, kameran och tavlan
   function vidare(d) {
-    IH.vidare(d);
+    IH.vidare(d); naraSteg(d);
     if (SK.streck && IH.skuld()) { SK.streck.p = kl((t - SK.streck.fran) / 0.55); if (SK.streck.p >= 1) SK.streck.klart(); else if (SK.streck.p) L.tavla.rita(SK.data, SK.streck, (jag() || {}).vem); }
   }
   function slinga(ms) {
@@ -1401,11 +1444,13 @@ export async function gym(o) {
   let nyT = 0;
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
 
-  const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { visa, tavlan, HEJ, SM, IH, vidare, slump, rita, stanna: () => { pa = false; }, jag, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
+  const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { NA, tillAffisch, franAffisch, naraSteg, visa, tavlan, HEJ, SM, IH, vidare, slump, rita, stanna: () => { pa = false; }, jag, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
   if (prov) window.__gym = prov;
 
   const har = {
     start() { pa = true; storlek(); bild(); if (o.calm || o.frys != null) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); L.forNere(); },
+    // (Esc: från affischen tillbaka in i rummet, och annars → false)
+    bak: () => franAffisch(),
     ut() {
       pa = false; cancelAnimationFrame(raf); clearTimeout(hamtT); clearTimeout(nyT); clearTimeout(stillaT);
       removeEventListener('resize', nyStorlek); document.removeEventListener('visibilitychange', synlig);
