@@ -45,7 +45,7 @@ const STIL = {
     gard: [[-17, -4, 50, 0.95], [20, 0, 60, 0.9]],
   },
   dj: {
-    studs: 0.35, takt: 1.75, huk: 14, bred: 1.3, vrid: -0.6, lut: 0.03, D: 192, paus: [0.5, 1.2], mod: 0.3, hojd: 0.05,
+    studs: 0.4, takt: 2.05, huk: 14, bred: 1.3, vrid: -0.6, lut: 0.03, D: 192, paus: [0.5, 1.2], mod: 0.3, hojd: 0.05,
     val: { hog: 3.2, front: 2.2, lag: 1.2, ettva: 1.4, krok: 0.8, kata: 1.7, kom: 1.4, sving: 0.6 },
     gard: [[-34, 6, 34, 0.7], [15, -34, 74, 0.2]],
   },
@@ -272,13 +272,14 @@ export function sacken(G) {
     if (studsar || X.flykt) {
       const b0 = X.b; X.b += d * (X.st.takt || 2) * (1 - 0.25 * o1.flas); const n = Math.floor(X.b) > Math.floor(b0); const u = X.b - Math.floor(X.b);
       if (n && !X.steg) X.flykt = X.fot.map((x, j) => { const m = platsen(o1, j); const dx = m.x - x.x; const dz = m.z - x.z; const l = Math.hypot(dx, dz); const k = Math.min(1, 34 / Math.max(l, 1)); return { fr: { ...x }, till: { x: x.x + dx * k, z: x.z + dz * k, vr: x.vr + kl(vinkel(x.vr, m.vr), -0.5, 0.5) } }; });
-      const L1 = 0.44; if (X.flykt) {
+      // (L1: så stor del av takten är hen i luften, lika länge som ett hopp så högt tar. Annars ser det ut som att hen svävar)
+      if (n || !X.L1) X.L1 = kl((X.st.takt || 2) * Math.sqrt((8 * STUDS * X.studs) / 981), 0.12, 0.44); const { L1 } = X; if (X.flykt) {
         const hf = STUDS * X.studs;
         X.fot.forEach((x, j) => { if (X.spark && X.spark.j === j) return; const w = kl((u - 0.03 * (1 - j)) / L1); const q = X.flykt[j]; const e = mjuk(w); x.x = lerp(q.fr.x, q.till.x, e); x.z = lerp(q.fr.z, q.till.z, e); x.vr = lerp(q.fr.vr, q.till.vr, e); x.y = 4 * hf * w * (1 - w); });
         if (u > L1 + 0.04) X.flykt = null;
         hopp = u < L1 ? 4 * hf * (u / L1) * (1 - u / L1) : 0;
       }
-      if (u >= L1) hopp = -4 * STUDS * X.studs * ((1 - L1) / (Math.PI * L1)) * Math.sin(Math.PI * ((u - L1) / (1 - L1)));
+      if (u >= L1) { const x = (u - L1) / (1 - L1); hopp = -4 * STUDS * X.studs * ((1 - L1) / L1) * x * (1 - x); }
     }
     if ((!studsar && !X.flykt) || X.steg) {
       if (!X.steg) {

@@ -30,6 +30,7 @@
 //     klocka.satt(text, svag)    siffrorna
 //     bandspelare.pa(true)       lampan
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
+//     sula(i, p, lut, vr)        en skosula, för den smala skuggan precis där den möter golvet
 //     tick(t)                    droppen, de som går förbi fönstret och den trötta glödlampan
 
 import { gatan } from './rum-gym-fonster.js';
@@ -236,7 +237,7 @@ export const FONSTER = [190, 74];
 
 // ---------- rummets yta ----------
 
-const KLOT = 31;
+const KLOT = 31; const SULOR = 6;
 const SKUGG_DEL = 0.4; // skuggornas bild, som del av skärmens
 const VERT = `
 uniform mat4 uBak; uniform mat4 uBak2; uniform mat4 uBak3;
@@ -256,7 +257,7 @@ const BRUS = 'float brus(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0
 const SKUGGAN = `
 #include <common>
 #include <packing>
-uniform vec4 uKlot[${KLOT}]; uniform vec3 uL; uniform vec3 uRor[LAMPOR]; // lamporna
+uniform vec4 uKlot[${KLOT}]; uniform vec4 uSula[${SULOR}]; uniform vec2 uSulan[${SULOR}]; uniform vec3 uL; uniform vec3 uRor[LAMPOR]; // lamporna
 #ifdef KARTA
 uniform sampler2D uSk; uniform vec4 uSkK; // kartans storlek, nära, bort, tangens av halva vinkeln
 #endif
@@ -295,6 +296,13 @@ void main() {
     // (utan skuggkarta: skuggan av samma klot, mjukare ju högre upp de är)
     float b = dot(v, tl); if (b > 0.0) { float h = sqrt(max(0.0, d2 - b * b)) - k.w; rakt *= smoothstep(-0.5, 0.5, h / (6.0 + b * 0.2)); }
 #endif
+  }
+  // tätt under skorna, där sulan möter golvet: smalt och mörkt, och borta när foten har lyft. Utan det ser de ut att sväva.
+  if (n.y > 0.7) for (int i = 0; i < ${SULOR}; i++) {
+    vec3 v = vW - uSula[i].xyz; if (abs(v.x) + abs(v.z) > 60.0 || v.y > 6.0) continue;
+    vec2 q = vec2(v.x * uSulan[i].y - v.z * uSulan[i].x, v.x * uSulan[i].x + v.z * uSulan[i].y);
+    float h = max(0.0, -v.y - clamp(q.y, -19.5, 19.5) * uSula[i].w); float ut = (length(q / vec2(11.6, 19.5)) - 1.0) * 14.0;
+    nara *= 1.0 - 0.62 * exp(-h * 0.22) * (1.0 - smoothstep(-3.0, 9.0 + h * 1.5, ut));
   }
 #ifdef KARTA
   rakt = synligt();
@@ -377,6 +385,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   const bakM = (n) => { const k = bakKamera(THREE, MATT, n); return new THREE.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); };
   const LJ = MATT.ljus;
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
+  const sulorna = Array.from({ length: SULOR }, () => new THREE.Vector4(0, -999, 0, 0)); const sulornas = Array.from({ length: SULOR }, () => new THREE.Vector2(0, 1));
   const skuggRut = new THREE.WebGLRenderTarget(4, 4, { generateMipmaps: false }); kast.push(skuggRut);
   const yta = new THREE.ShaderMaterial({
     vertexShader: VERT, fragmentShader: FRAG, toneMapped: false,
@@ -389,7 +398,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   const skuggYta = new THREE.ShaderMaterial({
     vertexShader: SKUGG_VERT, fragmentShader: SKUGGAN, toneMapped: false,
     defines: { ...(karta ? { KARTA: 1 } : {}), LAMPOR: MATT.lampor.length, LETA: LATT ? 8 : 12, PROV: LATT ? 16 : 28 },
-    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uL: { value: V(...LJ.p) }, uRor: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 24, z)) } },
+    uniforms: { uSk: { value: null }, uSkM: { value: new THREE.Matrix4() }, uSkN: { value: 0.8 }, uSkK: { value: new THREE.Vector4() }, uKlot: { value: klotet }, uSula: { value: sulorna }, uSulan: { value: sulornas }, uL: { value: V(...LJ.p) }, uRor: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 24, z)) } },
   });
   const skuggScen = new THREE.Scene(); kast.push(skuggYta); let SP = null; let rummet = null;
   let over = null; const ovanpa = [];
@@ -746,6 +755,8 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     if (bandspelare.spelar) for (const k of konor) k.scale.setScalar(1 + 0.05 * Math.max(0, Math.sin(t * 13.2)));
   }
   const klot = (i, x, y, z, rad) => { klotet[i].set(x, y, z, rad); };
+  // (p: mitt under sulan, lut: hur mycket hälen är uppe, vr: åt vilket håll tån pekar)
+  const sula = (i, p, lut, vr) => { sulorna[i].set(p.x, p.y, p.z, Math.tan(lut)); sulornas[i].set(Math.sin(vr), Math.cos(vr)); };
   // topp: hur långt ner det är mörkare upptill, i bildpunkter
   const storlek = (W, H, topp = 0) => { yta.uniforms.uRes.value.set(W, H); yta.uniforms.uTopp.value = topp; const w = Math.round(W * SKUGG_DEL); const h = Math.round(H * SKUGG_DEL); skuggRut.setSize(w, h); yta.uniforms.uSkP.value.set(1 / w, 1 / h); };
 
@@ -758,5 +769,5 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   };
 
   return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, bandspelare, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

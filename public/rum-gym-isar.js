@@ -15,6 +15,8 @@
 //     forbi(A, C, B, s)          stegets båge förbi den andra foten, bredvid(C, B, s): steget hamnar inte på den, och
 //                                undan(x, z, vr, H): inte med tån i något som står på golvet. De räknas när steget läggs,
 //                                så att fotterna sällan behöver rätta något
+//     platt(x, z, vr, golv)      var foten får stå platt: inte med tån eller hälen på kanten av något. → [x, z, golvets höjd]
+//     under(x, z, vr, golv)      hur högt golvet är under en fot
 //     kanten(x, z, H)            hur högt en fot som är i luften måste vara för att gå fri från det som står på golvet
 //   }
 
@@ -110,6 +112,15 @@ export function isar({ THREE }) {
     }
     return [x, z];
   }
+  // Steget flyttas en aning framåt eller bakåt om foten annars hade stått på en kant. Går det inte står den på det högsta.
+  const SULAN = [-11, 0, 13, 27];
+  // Hur högt golvet är under en fot: det högsta under hela sulan.
+  const under = (x, z, vr, golv) => { const s = Math.sin(vr); const c = Math.cos(vr); return Math.max(...SULAN.map((u) => golv(x + s * u, z + c * u))); };
+  function platt(x, z, vr, golv) {
+    const s = Math.sin(vr); const c = Math.cos(vr); let y = 0;
+    for (const d of [0, 4, -4, 8, -8, 12, -12, 16, -16]) { const h = SULAN.map((u) => golv(x + s * (u + d), z + c * (u + d))); const mest = Math.max(...h); if (!d) y = mest; if (mest === Math.min(...h)) return [x + s * d, z + c * d, mest]; }
+    return [x, z, y];
+  }
   // Steget C ({ p, vr }) hamnar bredvid foten som står i B, inte på den (s: ±1, åt vilket håll foten hör hemma)
   function bredvid(C, B, s) {
     const dx = C.p.x - B.p.x; const dz = C.p.z - B.p.z; const cs = Math.cos(C.vr); const sn = Math.sin(C.vr); const vrid = Math.abs(Math.sin(C.vr - B.vr));
@@ -124,5 +135,5 @@ export function isar({ THREE }) {
     }
     return Math.min(mest, 28);
   }
-  return { undan, bredvid, forbi, borja, huvud, handen, haller, langd, rakt, armbagen, fotterna, kanten };
+  return { undan, platt, under, bredvid, forbi, borja, huvud, handen, haller, langd, rakt, armbagen, fotterna, kanten };
 }
