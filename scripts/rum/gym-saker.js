@@ -1,4 +1,4 @@
-// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolen, hantelstället, bandspelarens
+// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolens fästen, hantelstället, bandspelarens
 // låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND, trapphuset } from '/rum-gym-lokal.js';
@@ -139,10 +139,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     const n = nat(new THREE.PlaneGeometry(15, 11), 'svart', h, false); n.material = karta(duk(240, 176, (c, W, H) => { c.fillStyle = '#d9d5c6'; c.textAlign = 'center'; c.font = '150px "Alfa Slab One"'; c.fillText(kg, W / 2, 142); }), { r: 0.7, klar: true }); n.position.y = 27.15; n.rotation.x = -Math.PI / 2; n.receiveShadow = true;
   };
   if (!TEL) {
-    // ribbstolen från skolans gymnastiksal
+    // ribbstolen från skolans gymnastiksal (stolparna och ribborna är med i stomme): fästena i väggen
     const [rv, rz] = MATT.ribbstol; const rs = G(rv * SB, 0, rz); rs.rotation.y = -rv * Math.PI / 2;
-    for (const q of [-62, 0, 62]) lada(7, 390, 15, 'trastaende', q, 195, 17, rs, 1.6);
-    for (let i = 0; i < 13; i++) { const y = 34 + i * 29; const b = pinne(V(-64, y, 26), V(64, y, 26), 3.6, 'tralangs', rs, 20); b.scale.z = 1.35; }
     for (const y of [70, 320]) for (const q of [-62, 62]) lada(11, 4, 12, 'jarn', q, y, 6, rs);
     // handduken: hänger över ribban
     {
