@@ -237,9 +237,6 @@ export async function gym(o) {
     g.ben = p.ben; g.armar = p.arm;
     v.klar(g, true);
     scen.add(g.fig);
-    const sk = tex.dj_skagg;
-    p.min = { bas: { bas: tex[k], blund: tex[`${k}_blund`], skagg: sk }, skratt: { bas: tex[`${k}_skratt`] || tex[k], skagg: tex.dj_skagg_skratt || sk } };
-    p.ans = { nu: p.min.bas, fran: p.min.bas, f: 1 };
     p.len = (F.a + F.b) * 0.975;
     // (armen när hen inte ligger i bänken eller på mattan, som del av den längsta: handleden i höjd med grenen, inte vid knäna)
     F.al = Math.min(1, Math.max(0.76, (F.torso - 8) / (F.a + F.b)));
@@ -667,7 +664,7 @@ export async function gym(o) {
     if (t - o1.blinkT > 0.13 && o1.blinkN == null) o1.blinkN = t + slump(1.4, 5.6);
     if (o1.blinkN != null && t > o1.blinkN) { o1.blinkT = t; o1.blinkN = null; }
     o1.bw += (bw - o1.bw) * (1 - Math.exp(-dt * 5));
-    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))];
+    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))] || o1.min.bas;
     if (mal !== a.nu) { a.fran = a.f > 0.5 ? a.nu : a.fran; a.nu = mal; a.f = 0; }
     a.f = Math.min(1, a.f + dt / 0.2);
   }
