@@ -172,7 +172,8 @@ export function poser(G) {
   const N = IH.NAT.noder;
   // (den som just har posat går brett en stund, och glömmer sedan bort det)
   const gang = (o1) => { if (o1.brett != null && nu() - o1.brett < 3) { const f = o1.brett; return { arm: BRED, u: () => 1 - mjuk((nu() - f - 2.2) / 3) }; } return null; };
-  const dit = (o1, nod, vr, mot) => ga(o1, [...IH.vag(o1, nod), nod === 'spegel' ? [N.spegel[0] + slump(-4, 4), N.spegel[1] + slump(-5, 5)] : N[nod]], vr, mot, gang(o1));
+  // (den som är här redan när man kommer in ställs på plats den första gången, men går sedan härifrån som vanligt)
+  function* dit(o1, nod, vr, mot) { yield* ga(o1, [...IH.vag(o1, nod), nod === 'spegel' ? [N.spegel[0] + slump(-4, 4), N.spegel[1] + slump(-5, 5)] : N[nod]], vr, mot, gang(o1)); o1.direkt = false; }
   const rikt = (nod, [x, , z]) => Math.atan2(x - N[nod][0], z - N[nod][1]);
   function* spegel(o1, bryt) {
     vidS = true; yield* dit(o1, 'spegel', Math.atan2(P0.C.x - N.spegel[0], P0.C.z - N.spegel[1]) + slump(-0.05, 0.05), P0.C.clone()); o1.var = 'spegel'; if (bryt()) return;

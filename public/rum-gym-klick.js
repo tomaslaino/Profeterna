@@ -47,6 +47,8 @@ export function klicken(G) {
     // (tar hen i något just nu, eller är på väg ner med armarna för det: de går klart först)
     if (h && h.gor === 'spann' && t < h.slut && (h.grep != null || gor !== 'spann')) { if (gor !== 'spann') { svara(o1, gor === 'nick'); if (gor === 'nick') o1.sen = t + 30; } return; }
     if (gor !== 'spann') { o1.sen = gor === 'nick' ? t + 30 : 0; o1.friT = null; o1.klickt = { gor, fran: t, at: t, slut: t + 1.5 }; return; }
+    // (är armarna på väg ner går de klart, och så kommer det en gång till)
+    if (nyss && t - nyss.at > nyss.ner + 0.05) { o1.sen = t + 30; o1.friT = t - 0.4; return; }
     // (armen närmast en, om den andra håller i stången)
     const en = vilar(o1) ? null : ifran(o1) > 0 ? 1 : 0; const T = nyss ? t - nyss.at : 0; const forra = nyss ? (nyss.en === en ? VI.byt(nyss, T) : null) : null; if (nyss && !forra) return;
     const h1 = { gor, en, fran: t, at: null, w0: forra ? VI.styrka(nyss, T) : 0 }; VI.rad(o1, h1, forra); h1.slut = t + 4 + h1.langd; o1.sen = 0; o1.friT = null;

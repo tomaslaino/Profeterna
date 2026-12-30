@@ -67,7 +67,7 @@ export function visar(G) {
     vev: {
       tid: 0.55, lang: 0.75, titt: (s) => (s > 0.75 ? 1 : 0),
       arm(p, F, u) {
-        const s = sp(u.i); const m = mjuk((u.s - 0.74) / 0.2); const k = u.k * m; const varv = -0.5 + 9.4 * mjuk(u.s / 1.1) ** 1.1; const n = 1 - m;
+        const s = sp(u.i); const m = mjuk((u.s - 0.7) / 0.3); const k = u.k * m; const varv = -0.5 + 9.4 * mjuk(u.s / 1.1) ** 1.1; const n = 1 - m;
         p.ax += 1.5 + 2 * k; p.sida -= s * (0.05 * k - 0.06 * n * Math.sin(varv)); p.lut += 0.05 * n * Math.cos(varv) - 0.03 * k; p.vrid += s * (0.1 * k - 0.08 * n * Math.cos(varv));
         const a = [0, 1].map((i) => hoften(p, F, i)); const ut = V(s * 0.62, Math.sin(varv) * 0.78, Math.cos(varv) * 0.78); const h = V(s, 0.08 + 0.24 * k, 0.12); const f = V(s * (0.34 - 0.2 * k) + 0.02 * u.d, 1, 0.14);
         a[u.i] = arm(p, F, u.i, ut.clone().lerp(h, m), ut.clone().add(V(0, 0.12, 0)).lerp(f, m), V(0, 0.1, s)); return a;
@@ -113,9 +113,9 @@ export function visar(G) {
   // Raden för ett klick. en: bara den armen är ledig. forra: posen hen redan står i.
   function rad(o1, h, forra = null) {
     const Z = SATT[o1.k]; const slut = o1.slut > 0.42; const namn = h.en != null ? [slut ? 'orkar' : 'en'] : slut ? ['orkar'] : Array.from({ length: Z.antal }, () => nasta(o1));
-    h.prog = forra ? [forra] : []; let T = 0; let i = Math.random() < 0.5 ? 0 : 1; h.fas = slump(0, 9); h.takt = slump(5, 6.4);
+    h.prog = forra ? [forra] : []; let T = 0; let i = Math.random() < 0.5 ? 0 : 1; h.ner = 1e9;
     for (const n of namn) {
-      i = 1 - i; const S = { namn: n, i: h.en != null ? h.en : i, fran: T, upp: POSE[n].tid * 1.1, tid: slump(...Z.tid) + POSE[n].lang, min: Z.min[Math.floor(slump(0, Z.min.length))] }; h.prog.push(S);
+      i = 1 - i; const S = { namn: n, i: h.en != null ? h.en : i, fran: T, upp: POSE[n].tid * 1.1, tid: slump(...Z.tid) + POSE[n].lang, min: Z.min[Math.floor(slump(0, Z.min.length))], fas: slump(0, 9), takt: slump(5, 6.4) }; h.prog.push(S);
       // (ju längre händerna ska, desto längre tid tar det)
       const m = h.prog.length - 1; if (m) { const [a, b] = [m - 1, m].map((x) => pose(o1, h, x, T).a.map((y) => handled(y, V(0, 0, 0)))); S.upp = Math.min(1.15, Math.max(S.upp, 0.42 + 0.0052 * Math.max(...a.map((y, j) => y.distanceTo(b[j]))))); }
       T += S.upp + S.tid;
@@ -137,8 +137,8 @@ export function visar(G) {
 
   function ta(o1, h, n, T) {
     const S = h.prog[n]; const A = POSE[S.namn]; const Z = SATT[o1.k]; const s = Math.max(0, T - S.fran - S.upp * 0.8);
-    const k = Z.kraft * (0.15 + 0.85 * mjuk(s / 0.3)) * (0.9 + 0.12 * Math.sin(s * h.takt) * mjuk(s - 0.3)) * (1 - 0.65 * slappt(h, n, T));
-    return { S, A, u: { namn: S.namn, i: S.i, k, s, d: darr(nu(), h.fas) * mjuk((s - 0.3) * 1.3) * (1 - slappt(h, n, T)) } };
+    const k = Z.kraft * (0.15 + 0.85 * mjuk(s / 0.3)) * (0.9 + 0.12 * Math.sin(s * S.takt) * mjuk(s - 0.3)) * (1 - 0.65 * slappt(h, n, T));
+    return { S, A, u: { namn: S.namn, i: S.i, k, s, d: darr(nu(), S.fas) * mjuk((s - 0.3) * 1.3) * (1 - slappt(h, n, T)) } };
   }
   // En pose i bålens axlar: { q, ax, hx, hy (kroppen), a (armarna), sv (musklerna), br (bröstmusklerna) }
   const PLATS = { x: 0, z: 0, vr: 0, y: 0 };
@@ -148,20 +148,23 @@ export function visar(G) {
     for (const a of P.a) { a.p.sub(c).applyQuaternion(qi); a.q.premultiply(qi); a.pole.applyQuaternion(qi); }
     return { q, ax: p.ax, hx: p.hx, hy: p.hoft[0], a: P.a, sv: [0, 1].map((i) => (A.svall ? A.svall(u, i) : 1) * (0.3 + 0.7 * u.k)), br: A.brost ? A.brost(u) : [0.3 * u.k, 0.3 * u.k] };
   }
+  // (på vägen pekar armbågarna utåt och neråt: annars kan de slå över när den ena posen har dem uppåt och den andra neråt)
+  const utat = V(0, 0, 0);
+  const armbagar = (P, s, q) => { const k = 5 * s * (1 - s); if (k > 0.001) P.a.forEach((a, i) => { utat.set(sp(i), -0.45, -0.12); if (q) utat.applyQuaternion(q); a.pole.addScaledVector(utat, k).normalize(); }); };
   const RAK = { h: V(0, 0, 0), q: I };
   function laget(o1, h, T) {
     const n = vilken(h, T); const L = pose(o1, h, n, T); if (!n) return L;
     const x = (T - h.prog[n].fran) / h.prog[n].upp; if (x >= 1) return L; const e = mj(x);
-    const F0 = pose(o1, h, n - 1, T); const P = { ...RAK }; armarna({ ...RAK, a: F0.a }, { ...RAK, a: L.a }, P, mj(x / 0.93), mj((x - 0.07) / 0.93));
+    const F0 = pose(o1, h, n - 1, T); const P = { ...RAK }; armarna({ ...RAK, a: F0.a }, { ...RAK, a: L.a }, P, mj(x / 0.93), mj((x - 0.07) / 0.93)); armbagar(P, e);
     const l = (a, b) => lerp(a, b, e); return { q: F0.q.slerp(L.q, e), ax: l(F0.ax, L.ax), hx: l(F0.hx, L.hx), hy: l(F0.hy, L.hy), a: P.a, sv: L.sv.map((x, i) => l(F0.sv[i], x)), br: L.br.map((x, i) => l(F0.br[i], x)) };
   }
 
   // Händerna går runt huvudet, i en båge framför ansiktet, aldrig genom det (runt i rum-gym-poser.js, men för handleden: den
   // står stilla när handen knyts)
   const w1 = V(0, 0, 0); const led = V(0, 0, 0);
-  function runtom(o1, P) {
+  function runtom(o1, P, en) {
     const R = o1.F.head; const c = V(0, o1.F.torso + o1.F.neck + 50, 0).applyQuaternion(P.q).add(P.h); const inv = P.q.clone().invert();
-    for (const a of P.a) {
+    for (const a of en == null ? P.a : [P.a[en]]) {
       led.copy(a.led).applyQuaternion(a.q); w1.copy(a.p).add(led).sub(c).applyQuaternion(inv); const r = (w1.x / (1.2 * (R.rx + 9))) ** 2 + (w1.y / (1.2 * (R.ry + 9))) ** 2; if (r >= 1) continue;
       const m = (R.rz + 12) * 1.25 * (1 - r) ** 0.8 * (1 - (r ** 6)); const d = w1.z - m; w1.z = m + 0.5 * (d + Math.sqrt(d * d + 260 * (1 - r))); a.p.copy(w1.applyQuaternion(P.q).add(c)).sub(led);
     }
@@ -181,8 +184,8 @@ export function visar(G) {
       o1.rakt = ut.q.clone().invert().multiply(P.q); // (huvudet är kvar där det var, och tittar dit det tittade)
     }
     const c = ut.h.clone(); c.y += 3; const M = { h: ut.h, q: ut.q, a: L.a.map((a, i) => (en != null && en !== i ? P.a[i] : { ...a, p: a.p.clone().applyQuaternion(ut.q).add(c), q: ut.q.clone().multiply(a.q), pole: a.pole.clone().applyQuaternion(ut.q) })) };
-    armarna(P, M, ut, w, w ** 1.2); if (en != null) ut.a[1 - en] = P.a[1 - en];
-    if (en == null) runtom(o1, ut);
+    armarna(P, M, ut, w, w ** 1.2); armbagar(ut, w, ut.q); if (en != null) ut.a[1 - en] = P.a[1 - en];
+    runtom(o1, ut, en);
     for (const [i, a] of ut.a.entries()) if (a.t === 'tecken') { const x = o1.arm[i]; if (!x.H.tecken) { x.H.tecken = v.fingerHand(F.arm, o1.g.hud, o1.g.fig, sp(i)); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); x.H.tecken.scale.setScalar(1.12); } v.fingrar(x.H.tecken, PEK); }
     return ut;
   }
