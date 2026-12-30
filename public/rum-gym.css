@@ -1,11 +1,11 @@
 /* Gymmet AK Tretton bakom porten på fasaden (rum-gym.js, gymmet i rum.js): gängets duk över hela fönstret, och
-   osynliga knappar över krittavlans rader, klockan och bandspelaren. Namnet och foten i rummet ligger över. */
-.rum-gym { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #050605; contain: strict; }
+   osynliga knappar (som går att svepa från, rum-gym-svep.js) över krittavlans rader, klockan och bandspelaren. Namnet och foten i rummet ligger över. */
+.rum-gym { position: absolute; inset: 0; z-index: 1; overflow: hidden; overflow: clip; background: #050605; contain: strict; touch-action: none; }
 .rum-gym canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* mörkret i porten: täcker medan man går in och ut */
 .gym-morker { position: absolute; inset: 0; z-index: 2; background: #050605; pointer-events: none; opacity: 0; transition: opacity 0.38s ease; }
 .gym-morker.pa { opacity: 1; pointer-events: auto; }
-.gym-knapp { position: absolute; z-index: 1; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.gym-knapp { position: absolute; z-index: 1; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px; -webkit-tap-highlight-color: transparent; touch-action: none; }
 .gym-knapp:disabled { cursor: default; }
 .gym-knapp.undan { display: none; }
 .gym-knapp.fram { cursor: zoom-in; }

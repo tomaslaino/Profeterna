@@ -3,7 +3,8 @@
 //
 // Rummet står stilla, så det är ljussatt i förväg (scripts/rum/gym.mjs, en gång per vy) med lampornas mjuka skuggor och
 // ljuset som studsar mellan väggarna och golvet, och ligger som en bild i public/rum/:
-//   gym-dator.webp, gym-tel.webp     rummet, sett ur kameran (VY säger hur mycket av det som är med)
+//   gym-dator.webp                   rummet, sett ur kameran (VY säger hur mycket av det som är med). Detsamma på alla
+//                                    skärmar: i telefonen sveper man åt sidorna (rum-gym-svep.js)
 //   gym-….-nere.webp                 samma rum nere vid mattan (hämtas när någon går dit). På vägen dit och tillbaka går
 //                                    den ena bilden över i den andra (nere)
 //   gym-….-sten, -affisch.webp       väggen kring affischerna, från nära håll (naraVy, nara): hämtas när man går fram
@@ -15,9 +16,8 @@
 // ÄNDRAS NÅGOT SOM STÅR STILL (stomme här, MATTEN i rum-gym.js, sakerna och ytorna i scripts/rum/gym-saker.js):
 // kör node scripts/rum/gym.mjs, annars stämmer inte bilden med det som rör sig.
 //
-//   lokal(v, { TEL, MATT }) → löfte om { scen, stang, tavla, klocka, bandspelare, hantel, klot, tick, … }
+//   lokal(v, { MATT }) → löfte om { scen, stang, tavla, klocka, bandspelare, klot, tick, … }
 //     v: verkstaden i rum-3d.js (gängets duk och byggare)
-//     TEL: telefonen på höjden (smalare och högre rum, hantlar i stället för plattformen)
 //     MATT: var allt står (MATTEN i rum-gym.js)
 //     frys, stilla: en fast tid i sekunder (?rum-t), och utan rörelser: fönstret (rum-gym-fonster.js)
 //     nere(m)                    hur långt ner mot mattan kameran är (0–1): bilden och ljuset följer med; hamtaNere() före
@@ -42,7 +42,7 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // Hur mycket bilderna visar: halva bredden och halva höjden, som tangens av vinkeln från kamerans mitt. Större än det
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
 // -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
-export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 }, 'dator-sten': { tw: 0.86, th: 0.42, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.42, W: 2860, exp: 1.85 }, 'tel-sten': { tw: 0.3, th: 0.57, W: 1040 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 }, 'tel-spegel': { tw: 0.16, th: 0.2, W: 640 } };
+export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
 export const NARA = ['sten', 'affisch'];
@@ -69,19 +69,14 @@ function hamta(namn) {
   }
   return hamtade.get(namn);
 }
-// Uppackad till bildpunkter, vid sidan av allt annat. Den första gången är det gjort innan man är inne. (En telefon på
-// tvären visar datorns vy i en liten ruta: halva bilden räcker.)
+// Uppackad till bildpunkter, vid sidan av allt annat. Den första gången är det gjort innan man är inne.
 const uppackade = new Map();
-function packaUpp(namn, bredd = 0) {
-  const k = `${namn}|${bredd}`; const l = uppackade.get(k) || hamta(namn).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(bredd ? { resizeWidth: bredd, resizeQuality: 'high' } : {}) }));
-  uppackade.delete(k);
+function packaUpp(namn) {
+  const l = uppackade.get(namn) || hamta(namn).then((b) => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
+  uppackade.delete(namn);
   return l;
 }
-const vyNamn = (TEL) => (TEL ? 'tel' : 'dator');
-if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) {
-  const n = vyNamn(innerHeight > innerWidth);
-  for (const s of ['', '-ljus', '-spegel']) { if (n === 'dator' && Math.min(innerWidth, innerHeight) < 500) hamta(`gym-${n}${s}`).catch(() => {}); else { const l = packaUpp(`gym-${n}${s}`); l.catch(() => uppackade.delete(`gym-${n}${s}|0`)); uppackade.set(`gym-${n}${s}|0`, l); } }
-}
+if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) for (const n of ['gym-dator', 'gym-dator-ljus', 'gym-dator-spegel']) { const l = packaUpp(n); l.catch(() => uppackade.delete(n)); uppackade.set(n, l); }
 
 // ---------- former ----------
 
@@ -144,24 +139,17 @@ export function skivBild(g, kg, x0, y0, S) {
 // Det i rummet som gänget kan stå bakom, stå på eller kasta skugga på. mat(namn): ytan (bara i bakningen; här har allt
 // samma yta, bilden). Allt annat i lokalen (rören, hantelstället, affischen …) finns bara i bilden (gym-saker.js).
 // Trappan upp till gatan (MATT.trappa). Fönstret visar trottoaren precis utanför bakväggen, så trappan går upp inne i huset:
-// i datorn längs vänstra väggen, genom ett hål i taket, till porten i bakväggen. Den ligger i höjd med trottoaren. Telefonen
-// är för smal för det: där går den längs bakväggen och ut genom sidoväggen.
-//   profil: trappan från sidan, [ut från väggen (telefonen: åt höger), upp]. nos(i): kanten på steg i.
+// längs vänstra väggen, genom ett hål i taket, till porten i bakväggen. Den ligger i höjd med trottoaren.
+//   profil: trappan från sidan, [ut från väggen, upp]. nos(i): kanten på steg i.
 //   kant: hörnen runt det man trycker på
-export function trapphuset(TEL, MATT) {
+export function trapphuset(MATT) {
   const T = MATT.trappa; const { BAK, SB } = MATT;
-  if (TEL) {
-    const n = Math.ceil((SB - T.x) / T.djup) + 6; const nos = (i) => [T.x + i * T.djup, (i + 1) * T.steg]; const p = [[T.x, 0]];
-    for (let i = 0; i < n; i++) { const [x, y] = nos(i); p.push([x, y], [x + T.djup, y]); }
-    const slut = T.x + n * T.djup; const z = BAK + T.bred; const m = Math.ceil((SB - T.x) / T.djup) - 1; const [mx, my] = nos(m);
-    return { n, nos, profil: [...p, [slut, 0]], slut, kant: [[T.x, 0, z], [T.x, T.steg + 98, z], [mx, my + 98, z], [mx, 0, z]] };
-  }
   const h = T.topp / T.antal; const nos = (i) => [T.plan + i * T.djup, T.topp - i * h]; const p = [[0, 0], [0, T.topp], nos(0)];
   for (let i = 1; i < T.antal; i++) p.push([nos(i - 1)[0], nos(i)[1]], nos(i));
   const fot = nos(T.antal - 1)[0]; const X = T.x1 + 9; const vid = (d, y) => [X, y, BAK + d];
   return { n: T.antal, h, nos, profil: [...p, [fot, 0]], X, fot, kant: [[T.x0, T.topp + 190, BAK], [X, T.topp + 190, BAK], vid(T.plan, T.topp + 94), vid(fot, h + 94), vid(fot + 8, 0), [T.x0, 0, BAK + fot + 8]] };
 }
-export function stomme(kit, { TEL, MATT }, mat) {
+export function stomme(kit, { MATT }, mat) {
   const { THREE, RoundedBoxGeometry } = kit;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const UPP = V(0, 1, 0);
@@ -174,20 +162,17 @@ export function stomme(kit, { TEL, MATT }, mat) {
 
   // väggarna, golvet och taket
   plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
-  const T = MATT.trappa; const H = trapphuset(TEL, MATT); const bort = BAK + 1500;
-  const sida = (s, z0, z1, y0 = 0) => { plan(z1 - z0, TAK - y0, 'vagg', s * SB, (TAK + y0) / 2, (z0 + z1) / 2).rotation.y = -s * Math.PI / 2; };
+  const T = MATT.trappa; const H = trapphuset(MATT); const bort = BAK + 1500;
+  const sida = (s, z0, z1) => { plan(z1 - z0, TAK, 'vagg', s * SB, TAK / 2, (z0 + z1) / 2).rotation.y = -s * Math.PI / 2; };
   const taket = (x0, x1, z0, z1) => { plan(x1 - x0, z1 - z0, 'tak', (x0 + x1) / 2, TAK, (z0 + z1) / 2).rotation.x = Math.PI / 2; };
-  sida(-1, BAK, bort); if (TEL) { sida(1, BAK + T.bred + 4, bort); sida(1, BAK, BAK + T.bred + 4, T.ut); } else sida(1, BAK, bort);
+  sida(-1, BAK, bort); sida(1, BAK, bort);
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
-  if (TEL) taket(-SB, SB, BAK, bort); else { taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort); }
+  taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort);
 
   // trappan, i ett stycke, och trapphusets väggar bakom öppningen
   const skiva = (punkter, tjock, m) => nat(new THREE.ExtrudeGeometry(new THREE.Shape(punkter.map(([a, b]) => new THREE.Vector2(a, b))), { depth: tjock, bevelEnabled: false }), m);
   const lucka = (x0, x1, y0, y1, z0, z1, m = 'kalk') => { const b = nat(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return b; };
-  if (TEL) {
-    skiva(H.profil, T.bred, 'betong').position.z = BAK;
-    const x1 = H.slut + 60; lucka(SB + 0.3, x1, 0, 720, BAK - 14, BAK - 0.2); lucka(SB + 12, x1, 0, 720, BAK + T.bred + 4, BAK + T.bred + 18); lucka(x1, x1 + 14, 0, 720, BAK - 14, BAK + T.bred + 18); lucka(SB + 0.3, x1, 720, 734, BAK - 14, BAK + T.bred + 18);
-  } else {
+  {
     // (profilen är ritad ut från väggen: vriden så att den går längs z)
     const vand = (q, x) => { q.rotation.y = -Math.PI / 2; q.position.set(x, 0, BAK); };
     vand(skiva(H.profil, T.x1 - T.x0, 'betong'), T.x1);
@@ -234,7 +219,7 @@ export function stomme(kit, { TEL, MATT }, mat) {
     lada(120, 4, 52, 'plywood', 0, b.pall - 2, b.pass, g);
     for (const s of [-1, 1]) lada(6, b.pall - 4, 48, 'stal', s * 52, (b.pall - 4) / 2, b.pass, g);
   }
-  if (MATT.platt) { const q = MATT.platt; lada(q.w, q.h, q.d, 'plattform', q.x, q.h / 2, q.z); }
+  { const q = MATT.platt; lada(q.w, q.h, q.d, 'plattform', q.x, q.h / 2, q.z); }
   // Lamporna: en emaljerad skärm över varje plats, i en sladd från taket (glödlampan finns bara i bilden)
   for (const [x, z, y] of MATT.lampor) {
     const g = new THREE.Group(); g.position.set(x, y, z); grupp.add(g);
@@ -245,7 +230,7 @@ export function stomme(kit, { TEL, MATT }, mat) {
   }
   // mattan för armhävningarna
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);
-  return { grupp, nat, lada, pinne, plan, V, TEL };
+  return { grupp, nat, lada, pinne, plan, V };
 }
 export const FONSTER = [190, 74];
 
@@ -352,7 +337,7 @@ void main() {
   gl_FragColor.rgb += (brus(gl_FragCoord.xy + 17.0) - 0.5) / 255.0;
 }`;
 
-export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
+export function lokal(v, { MATT, frys = null, stilla = false }) {
   const { THREE, r, mergeGeometries, LATT, canvasTex } = v;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const { TAK, BAK } = MATT;
@@ -374,11 +359,11 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
 
   // ---------- rummet, som en bild ----------
 
-  const namn = vyNamn(TEL); const vy = VY[namn];
+  const namn = 'dator'; const vy = VY[namn];
   const pa = []; let dod = false;
   const bilden = (n, o, y = vy) => {
     const t = new THREE.Texture(); Object.assign(t, { flipY: false, generateMipmaps: !LATT, minFilter: LATT ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter, ...o });
-    pa.push(packaUpp(n, LATT && !TEL ? Math.round(y.W / 2) : 0).then((im) => {
+    pa.push(packaUpp(n).then((im) => {
       if (dod) { if (im.close) im.close(); return; } // (man hann gå ut)
       t.image = im; t.needsUpdate = true;
       // (när den ligger på grafikkortet behövs den inte i datorns minne också)
@@ -409,7 +394,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   const skuggScen = new THREE.Scene(); kast.push(skuggYta); let SP = null; let rummet = null;
   let over = null; const ovanpa = [];
   {
-    const S = stomme(v, { TEL, MATT }, () => yta).grupp;
+    const S = stomme(v, { MATT }, () => yta).grupp;
     S.updateMatrixWorld(true);
     const l = []; S.traverse((x) => { if (x.isMesh) { const g = x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); l.push(g.applyMatrix4(x.matrixWorld)); x.geometry.dispose(); } });
     const rum = new THREE.Mesh(mergeGeometries(l, false), yta); for (const g of l) g.dispose();
@@ -437,8 +422,8 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     for (const [z, ry] of [[-3.4, 0], [9, 0]]) { b('#5c7a60', 0.55, 15, 1.8, 0, -1, z, 0, ry); b('#d9cc9c', 0.85, 15, 3.6, 0, 1.7, z, 0, ry); }
     for (const s of [-1, 1]) { b('#5c7a60', 0.5, 13, 1.8, s * 7.5, -1, 2.6, 0, Math.PI / 2); b('#d9cc9c', 0.7, 13, 3.6, s * 7.5, 1.7, 2.6, 0, Math.PI / 2); }
     b('#8b8777', 0.6, 15, 13, 0, -1.9, 2.6, Math.PI / 2); b('#7a7461', 0.35, 15, 13, 0, 3.6, 2.6, Math.PI / 2);
-    for (const [x, z] of TEL ? [[-1.6, 0.4], [1.4, 0.2], [0, 3.2]] : [[-3.4, 1.6], [0, 1.4], [3.4, 1.6]]) b('#ffe6b8', 22, 0.95, 0.95, x, 2.9, z, Math.PI / 2, 0, G2);
-    b('#ffc36e', 3, 1.6, 0.7, TEL ? 1.6 : 5, 2.6, -3.3);
+    for (const [x, z] of [[-3.4, 1.6], [0, 1.4], [3.4, 1.6]]) b('#ffe6b8', 22, 0.95, 0.95, x, 2.9, z, Math.PI / 2, 0, G2);
+    b('#ffc36e', 3, 1.6, 0.7, 5, 2.6, -3.3);
     const pm = new THREE.PMREMGenerator(r);
     if (LATT) pm._setSize = (n) => THREE.PMREMGenerator.prototype._setSize.call(pm, Math.min(n, 128));
     const rt = pm.fromScene(m, 0.02, 0.05, 40); scen.environment = rt.texture; kast.push(rt); pm.dispose();
@@ -548,7 +533,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   const list = new THREE.Mesh(new THREE.PlaneGeometry(FW + 4, 3), new THREE.MeshBasicMaterial({ color: '#0b0906', toneMapped: false }));
   list.position.set(fo.x, fo.y - (FH / 2 - 0.6) * fo.s, BAK + 14.6 * fo.s); list.scale.setScalar(fo.s); ror.add(list);
 
-  // ---------- stängerna och hantlarna ----------
+  // ---------- stängerna ----------
 
   const krom = M('#d3d6d4', { metalness: 1, roughness: 0.26, envMapIntensity: 1.15 });
   // (metallens nyans per del, så att hela stången är en enda del)
@@ -619,15 +604,6 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     };
     return T;
   }
-  let gummi = null;
-  function hantel(p = null) {
-    const g = new THREE.Group(); if (p) p.add(g);
-    gummi = gummi || M('#222426', { roughness: 0.62, envMapIntensity: 0.8 });
-    ihop([farga(new THREE.CylinderGeometry(3, 3, 28, 12), '#c3c7c6')], stal, g);
-    ihop([-1, 1].map((s) => svarv(THREE, [[3, 7], [11.4, 7], [14, 4.6], [14, -4.6], [11.4, -7], [3, -7]], 6).translate(0, s * 20, 0)), gummi, g);
-    return g;
-  }
-
   // droppen under röret, som faller i hinken
   const hi = MATT.hink;
   const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
@@ -665,7 +641,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   // (kritan tar inte överallt)
   const slitet = (g) => { g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.5)'; for (const s of slit) g.fillRect(...s); g.globalCompositeOperation = 'source-over'; tT.needsUpdate = true; };
   // En siffra så stor att den går att läsa från golvet, och en skugga av den förra som någon har suddat med handen.
-  function stor(txt, forra = '', px = TEL ? 900 : 640, y = TEL ? 735 : 480) {
+  function stor(txt, forra = '', px = 640, y = 480) {
     const g = ren(); g.fillStyle = KR; g.textAlign = 'center'; g.font = `700 ${px}px Caveat`;
     if (forra) { g.globalAlpha = 0.07; for (let i = 0; i < 5; i++) g.fillText(forra, tw / 2 - 40 + i * 22, y + 6 * darr(i + 7)); g.globalAlpha = 1; }
     if (txt) g.fillText(txt, tw / 2 - 8, y);
@@ -753,7 +729,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
 
   // ---------- det som rör sig av sig självt ----------
 
-  { const [x, z, y] = MATT.lampor[TEL ? 1 : 2]; yta.uniforms.uBlink.value.set(x, y, z, 0); }
+  { const [x, z, y] = MATT.lampor[2]; yta.uniforms.uBlink.value.set(x, y, z, 0); }
   function tick(t) {
     // droppen: hänger och växer vid röret, och faller i hinken
     const p = (t % 3.9) / 3.9; const topp = TAK - 66;
@@ -782,5 +758,5 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   };
 
   return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }
