@@ -2736,8 +2736,8 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
 - **Halvbråk i gymmet (2026-12-30, användarens önskemål):** "Ordna så att det kan bli 'halvbråk' mellan oss ibland på
   gymmet". Se *Halvbråken* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek: alla fem sorterna
   för alla paren, och många pass på tolv simulerade minuter med kallelser till mattan mitt i. Inte provat i en riktig
-  telefon. Samtidigt rättades två fel: i telefonen slutade alla träna för gott när någon hade betalat (den som hejade stod
-  i vägen för bänken), och gymmet gick inte att öppna om någon började boxas under de första sekunderna.
+  telefon. Samtidigt rättades ett fel: i telefonen slutade alla träna för gott när någon hade betalat, för den som
+  hejade stod i vägen för bänken.
 
 ## Arkitektur
 
