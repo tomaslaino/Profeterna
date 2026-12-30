@@ -9021,6 +9021,17 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   fångas och läggs ner, repet läggs ifrån sig.
   Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
   intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
+- **Ingen går genom sig själv eller någon annan** (2026-12-30, användaren: "Ibland blir det vissa buggar på vissa rörelser i
+  gymmet", med en bild på hopprepet; [public/rum-gym-isar.js](public/rum-gym-isar.js)): ställningarna vet inte hur tjock
+  kroppen är, så det rättas sist av allt, i `visa`. En hand i magen flyttas ut, armbågen vrids tills armen går utanför
+  bålen och huvudet, och fötterna hålls isär. Allt följer efter som fjädrar, så att inget rycker, och en armbåge som byter
+  sida eller en arm som byter längd går dit i stället för att hoppa. Stegen läggs förbi den andra foten (`forbi`,
+  `bredvid`) och aldrig med tån i pallen (`undan`, `kanten`). Skon är 23 cm bred och når 25 cm framför fotleden, och `F.w`
+  är halva kroppens bredd. Repet är tunnare och har ett svep efter sig när det går fort (`SV`), och ingen går där det slår
+  (`upptar`; repets plats står i `MATTEN.rep`, i `NAT` och i `STATIONER`, och de tre måste stämma överens). Den som väntar
+  på att få gå till mattan har inte ställt sig där än, så platsen väger lite när de andra väljer väg (`staende`). Och
+  `direkt` (är redan på plats när man kommer in) gäller bara den första platsen (`placerad`): förut kunde någon flyttas
+  flera meter på en gång en stund in i besöket.
 - **Boxningssäcken** (2026-12-30, [public/rum-gym-sack.js](public/rum-gym-sack.js), platserna är `sack` och `handskar` i
   `MATTEN`): ibland går någon och hämtar handskarna på spiken vid tavlan, boxas i en dryg halv minut och hänger tillbaka
   dem (`lust`: aldrig samma person två gånger i rad, minst två minuter mellan gångerna, och olika från besök till besök). De är nybörjare som tror att de

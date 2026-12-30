@@ -150,7 +150,7 @@ export const MATTEN = {
     },
     vila: [{ x: 556, z: 172, vr: -0.75 }, { x: 206, z: 226, vr: 0.3 }], andan: { x: -196, z: 206, vr: 0.4 },
     // rep: där man hoppar hopprep, boll: medicinbollen på golvet (vr: hur man står när man tar upp den), situps: höften och åt vilket håll fötterna är
-    rep: { x: -318, z: 232, vr: 0.3 }, boll: { x: -238, z: 54, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
+    rep: { x: -345, z: 238, vr: 0.3 }, boll: { x: -238, z: 54, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
   },
 };
 

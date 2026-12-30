@@ -28,7 +28,7 @@ const KVAR = 15; // så länge ringarna ligger kvar om man inte väljer, i sekun
 const STATIONER = {
   bank: { etikett: 'Bänkpressen', nod: ['bank'], ring: [292, 84, 78, 62], sak: [196, 476, 0, 150, -80, 50] },
   platt: { etikett: 'Skivstången', nod: ['tredje'], ring: [-420, 104, 116, 44], sak: [-600, -240, 0, 92, -40, 140] },
-  rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-290, 250, 60, 46], sak: [-330, -250, 0, 12, 215, 290] },
+  rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-345, 273, 60, 46], sak: [-385, -305, 0, 12, 238, 313] },
   sack: { etikett: 'Boxningssäcken', nod: ['sack', 'handskar'], ring: [-187, -100, 66, 58], sak: [-228, -146, 50, 320, -110, -110] },
   spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-492, -196, 78, 62], sak: [-572, -400, 47, 377, -322, -322] },
   matta: { etikett: 'Situps på mattan', nod: [], ring: [0, 128, 62, 84], sak: [-85, 85, 0, 8, 2, 250] },
