@@ -180,7 +180,9 @@ export function stomme(kit, { TEL, MATT }, mat) {
     const g = new THREE.Group(); g.position.set(x, y, z); grupp.add(g);
     nat(svarv(THREE, [[43, -1], [44, 0], [41, 9], [31, 21], [14, 29], [8, 31], [7, 41], [3, 43]].reverse(), 48), 'emaljut', g);
     nat(svarv(THREE, [[42.6, -0.6], [39.6, 8.6], [29.8, 20], [13, 28], [0.1, 28.5]].reverse(), 48), 'emaljin', g);
-    pinne(V(0, 42, 0), V(0, TAK - y, 0), 1.1, 'svart', g, 8);
+    if (MATT.ror === 'B' && z < 300) { pinne(V(0, 42, 0), V(0, 58, 0), 3.4, 'zink', g, 20); continue; }
+    pinne(V(0, 42, 0), V(0, TAK - y, 0), MATT.ror === 'A' ? 3 : 1.1, MATT.ror === 'A' ? 'zink' : 'svart', g, 12);
+    if (MATT.ror) nat(svarv(THREE, [[0, 0], [5, 0], [8.5, 3], [10, 9]].reverse(), 40), 'emaljut', g).position.set(0, TAK - y - 9, 0);
   }
   // mattan för armhävningarna
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);

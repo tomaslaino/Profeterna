@@ -40,6 +40,17 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   // ---------- taket ----------
 
   const muff = (x, y, z, rad, m) => { const q = pinne(V(x - 8, y, z), V(x + 8, y, z), rad, m, grupp, 28); return q; };
+  // en fläns där ett rör går in i en vägg eller i taket (d: åt vilket håll röret kommer ut)
+  const flans = (p, d, rad, m) => { pinne(p, p.clone().addScaledVector(d, 2.4), rad + 5, m, grupp, 36); pinne(p, p.clone().addScaledVector(d, 6), rad + 1.8, m, grupp, 32); };
+  // en krök: från a mot b, rundad i hörnet h
+  const krok = (a, h, b, rad, m, kr = rad * 2.4) => {
+    const u = a.clone().sub(h).normalize(); const w = b.clone().sub(h).normalize(); const p = h.clone().addScaledVector(u, kr); const q = h.clone().addScaledVector(w, kr);
+    pinne(a, p, rad, m, grupp, 32); pinne(q, b, rad, m, grupp, 32); nat(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(p, h, q), 20, rad, 32), m);
+    for (const [e, r2] of [[p, u], [q, w]]) pinne(e, e.clone().addScaledVector(r2, 5), rad + 1.6, m, grupp, 32);
+  };
+  const ratt = (x, y, z, m = 'rost') => { const v = G(x, y, z); pinne(V(0, 0, 0), V(0, -2, 15), 2.4, m, v); const h = nat(new THREE.TorusGeometry(9, 1.5, 10, 30), m, v); h.position.set(0, -2, 16); for (const a of [0, 1, 2]) pinne(V(9 * Math.cos(a * 2.1), -2 + 9 * Math.sin(a * 2.1), 16), V(0, -2, 16), 1.1, m, v, 8); };
+  const stup = TEL ? -SB + 40 : SB - 50; const F = MATT.ror;
+  if (!F) {
   for (const [y, z, rad, m] of [[TAK - 34, BAK + 46, 15, 'lind'], [TAK - 24, BAK + 92, 8, 'rorm'], [TAK - 22, BAK + 116, 6, 'rost']]) {
     pinne(V(-SB, y, z), V(SB, y, z), rad, m, grupp, 32);
     for (let x = -SB + 90; x < SB; x += 230) {
@@ -49,10 +60,39 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   }
   // röret som läcker, med en ventil
   { const x = MATT.hink.x; muff(x, TAK - 22, BAK + 116, 9.4, 'rost'); const v = G(x + 26, TAK - 22, BAK + 116); pinne(V(0, 0, 0), V(0, -2, 15), 2.4, 'rost', v); const h = nat(new THREE.TorusGeometry(9, 1.5, 10, 30), 'rost', v); h.position.set(0, -2, 16); for (const a of [0, 1, 2]) pinne(V(9 * Math.cos(a * 2.1), -2 + 9 * Math.sin(a * 2.1), 16), V(0, -2, 16), 1.1, 'rost', v, 8); }
-  const stup = TEL ? -SB + 40 : SB - 50;
   pinne(V(stup, 0, BAK + 30), V(stup, TAK, BAK + 30), 13, 'rorm', grupp, 36);
   for (const y of [26, 250, TAK - 80]) { pinne(V(stup, y, BAK + 30), V(stup, y + 15, BAK + 30), 16.4, 'rorm', grupp, 36); pinne(V(stup, y + 15, BAK + 30), V(stup, y + 17, BAK + 30), 14.6, 'rorm', grupp, 36); }
   for (const y of [150, 380]) { lada(34, 4, 3, 'jarn', stup, y, BAK + 14); pinne(V(stup, y - 2, BAK + 30), V(stup, y + 2, BAK + 30), 14, 'jarn', grupp, 36); }
+  } else {
+    // stupröret i hörnet, från golvet upp i taket
+    const vz = BAK + 30; pinne(V(stup, 0, vz), V(stup, TAK, vz), 13, 'rorm', grupp, 36); flans(V(stup, TAK, vz), V(0, -1, 0), 13, 'rorm');
+    for (const y of [26, 250]) { pinne(V(stup, y, vz), V(stup, y + 15, vz), 16.4, 'rorm', grupp, 36); pinne(V(stup, y + 15, vz), V(stup, y + 17, vz), 14.6, 'rorm', grupp, 36); }
+    for (const y of [150, 380]) { lada(34, 4, 3, 'jarn', stup, y, BAK + 14); pinne(V(stup, y - 2, vz), V(stup, y + 2, vz), 14, 'jarn', grupp, 36); }
+    const hx = MATT.hink.x; const hz = MATT.hink.z; const s = TEL ? -1 : 1;
+    if (F === 'A') {
+      // rören tätt i hörnet mellan väggen och taket
+      for (const [y, z, rad, m] of [[TAK - 18, BAK + 17, 13, 'lind'], [TAK - 11, BAK + 42, 6, 'rost']]) {
+        pinne(V(-SB, y, z), V(SB, y, z), rad, m, grupp, 32); for (const q of [-1, 1]) flans(V(q * SB, y, z), V(-q, 0, 0), rad, m === 'lind' ? 'zink' : m);
+        for (let x = -SB + 160; x < SB - 60; x += 300) { pinne(V(x - 2, y, z), V(x + 2, y, z), rad + 1.2, 'jarn', grupp, 30); pinne(V(x, y, z), V(x, TAK, z), 1.4, 'jarn', grupp, 8); }
+      }
+      muff(hx, TAK - 11, BAK + 42, 9, 'rost'); ratt(hx - s * 30, TAK - 11, BAK + 42);
+    } else if (F === 'D') {
+      // rören längs sidoväggarna, lika på båda sidor
+      for (const q of [-1, 1]) for (const [y, dx, rad, m] of [[TAK - 26, 24, 14, 'lind'], [TAK - 58, 13, 6, 'rost']]) {
+        const x = q * (SB - dx); pinne(V(x, y, BAK), V(x, y, 1160), rad, m, grupp, 32); flans(V(x, y, BAK), V(0, 0, 1), rad, m === 'lind' ? 'zink' : m);
+        for (let z = BAK + 110; z < 1100; z += 210) { pinne(V(x, y, z), V(x, y, z + 4), rad + 1.2, 'jarn', grupp, 30); lada(dx, 3, 4, 'jarn', q * (SB - dx / 2), y, z + 2); }
+      }
+    }
+    if (F === 'D') { krok(V(s * (SB - 13), TAK - 58, hz), V(hx, TAK - 58, hz), V(hx, TAK, hz), 6, 'rost', 13); flans(V(hx, TAK, hz), V(0, -1, 0), 6, 'rost'); pinne(V(s * (SB - 13), TAK - 58, hz - 9), V(s * (SB - 13), TAK - 58, hz + 9), 8.4, 'rost', grupp, 32); ratt((hx + s * SB) / 2 - s * 2, TAK - 58, hz); }
+    if (F === 'B' || F === 'C') { krok(V(s * SB, TAK - 34, hz), V(hx, TAK - 34, hz), V(hx, TAK, hz), 6, 'rost', 13); flans(V(s * SB, TAK - 34, hz), V(-s, 0, 0), 6, 'rost'); flans(V(hx, TAK, hz), V(0, -1, 0), 6, 'rost'); ratt((hx + s * SB) / 2 + s * 4, TAK - 34, hz); }
+    if (F === 'B') {
+      // ett enda rör tvärs över rummet, som lamporna sitter i
+      const L = MATT.lampor.filter((l) => l[1] < 300); const y = L[0][2] + 62; const z = L[0][1];
+      pinne(V(-SB, y, z), V(SB, y, z), 5, 'zink', grupp, 32); for (const q of [-1, 1]) flans(V(q * SB, y, z), V(-q, 0, 0), 5, 'zink');
+      for (const [x] of L) { pinne(V(x - 11, y, z), V(x + 11, y, z), 7.4, 'zink', grupp, 32); pinne(V(x, y, z), V(x, y - 13, z), 6.4, 'zink', grupp, 32); }
+      for (const x of TEL ? [-330, 0, 330] : [-600, -200, 200, 600]) { pinne(V(x - 2.5, y, z), V(x + 2.5, y, z), 6.4, 'jarn', grupp, 32); pinne(V(x, y, z), V(x, TAK, z), 1.6, 'jarn', grupp, 12); lada(16, 2, 8, 'jarn', x, TAK - 1, z); }
+    }
+  }
 
   // Glödlamporna (skärmarna är med i stomme), och ljuset som syns i dammet under dem: en strut som tonar ut mot golvet
   const ror = [];
