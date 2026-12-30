@@ -292,7 +292,7 @@ export function somn(G) {
   function fritt(o1) {
     const q = VAL.get(o1); if (upptaget(q) || (SORTER[q.sort].var === 'tredje' && TR.vem && TR.vem !== o1)) return false;
     const P = ST[q.sort](o1, q); const S = stod(o1, q); const n = hc(o1, P, V(0, 0, 0)); const l = [[S.x, S.z], ...kroppen({ P, mal: [(P.f[0].p.x + P.f[1].p.x) / 2, (P.f[0].p.z + P.f[1].p.z) / 2], bokad: [n.x, n.z] })];
-    if (!folk.every((x) => x === o1 || nere.has(x) || l.every(([a, c]) => Math.hypot(x.x - a, x.z - c) > 108))) return false;
+    if (!folk.every((x) => x === o1 || nere.has(x) || [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([u, w]) => l.every(([a, c]) => Math.hypot(u - a, w - c) > 108)))) return false;
     // (och vägen dit går inte genom någon som redan ligger)
     let a = [o1.x, o1.z]; for (const b1 of [...IH.vag(o1, q.nod), [S.x, S.z]]) { for (const x of nere) if (kroppen(x).some((k) => bort(k, a, b1) < Math.min(66 - 9 * Math.min(4, forsok), Math.hypot(k[0] - o1.x, k[1] - o1.z) - 5))) return false; a = b1; }
     return true;
