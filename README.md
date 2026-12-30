@@ -7332,6 +7332,32 @@ Bilderna är lika (ingen bildpunkt skiljer mer än 12 av 255, utom enstaka snöf
 Provat och bortvalt: gatans småbilder ritade av processorn (mer arbete, inte mindre), sakerna glesare i mörkret och pyntet hämtat
 tidigare (ingen skillnad), och CSS-animeringarna pausade (ingen skillnad: gatan gör ändå 60 bilder i sekunden).
 
+### Gänget rör sig utan ryck, och ritas oftare när det rör sig (2026-12-30)
+
+Användarens önskemål: "Kan du ordna så att våra rörelser flyter mer (utan att det drar så mkt mer grafik) kan kan kännas lite
+hackigt ibland nu". Mätt i figurernas egna rörelser, 60 steg i sekunden i drygt nio minuter, och i sidan. Två olika saker hackade:
+
+- **Riktiga ryck.** Ett tiotal gånger i minuten flyttade sig ett huvud, en hand eller en skylt på en enda bild, som mest 173 punkter.
+  - De flesta kom av röken: när en puff föds ställs figuren som den var då (`emitter`), och då började fjädern i blicken
+    (`blickFolj`) om från början, så att alla tres huvuden ryckte till. Nu rörs den inte (`poseDa`, `DA`).
+  - Resten kom där två rörelser krockar: korstecknet med handen som håller skylten, grälet, skylten som ställs ner medan någon
+    reser sig. `mjuk` i rum-3d.js jämför var bild med den förra. Flyttar sig bålen, huvudet, benen, en hand eller skylten längre än
+    farten räcker till fortsätter det därifrån det var och glider över på en knapp halv sekund. Rör sig allt som det ska gör den
+    ingenting. Efter ett ryck är farten okänd en bild (`s.v = null`): utan det slog den till i varje bild och handen hängde kvar.
+  - I samma drygt nio minuter blev 125 ryck 9, och det största 7 punkter.
+- **För få bilder.** Gänget ritades 30 gånger i sekunden (20 och 15 på steg 1 och 2), och en arm i fart gick då i synliga steg.
+  Nu säger gänget hur fort det som rör sig mest gör det på skärmen (`fart`), och över 25 punkter i sekunden (`ROR`) ritas det i
+  takten `ror` i `KVAL`: 60 på steg 0 (de extra bilderna är bara gänget, inte sakerna och gatan) och 30 på steg 1 och 2. Sitter
+  alla still är det som förut. Hinner datorn inte med vilar den extra takten först (`kanna`), innan något ser sämre ut. Gänget
+  ställs dessutom efter bildrutans tid och inte efter klockan när det blir dess tur (`frame`).
+
+**Det betalas av ljusbilden**, som nu gäller också på steg 0 (`bild`, se nästa avsnitt): en bild av gänget tar 7,9 ms i stället för
+13,6 på en Apple M1 och 5,4 i stället för 15,5 på en M5. Med drygt 44 bilder i sekunden i snitt blir det ändå mindre arbete än förut,
+och huvudtråden har lika mycket att göra (212–261 ms/s mot 225). På M1:an var alla bilder en eller två bildrutor långa. Skylten i
+handen och den på bordet görs efter ljusbilden och fick inte dess ljus, så de var gråa på steg 1–3; nu lämnas de in till den
+(`LB.pa`), och det måste allt göra som byggs senare med ett material som lyses upp. Steget sparas under ett nytt namn
+(`rum-kval6`), så att den som hade gått ner ett steg för att steg 0 var tungt får börja om.
+
 ### Gängets ljus ur en färdig bild (2026-12-29)
 
 Användarens önskemål: "Kan du förbättra grafiken på sidan matchfixarna och samtidigt göra så att det flyter bättre på sämre
