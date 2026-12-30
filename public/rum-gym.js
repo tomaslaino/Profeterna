@@ -708,7 +708,7 @@ export async function gym(o) {
     const F = o1.F; const [ex, ez] = vag[vag.length - 1]; const slut = { x: ex, z: ez, vr };
     const stilla = () => (hall ? star(o1, hall.arm, hall.u()) : star(o1));
     if (o1.direkt) { plats(o1, slut); o1.P = stilla(); return; }
-    vag = IH.runt(o1, vag); o1.VAGP = [[o1.x, o1.z], ...vag];
+    vag = IH.runt(o1, vag);
     const langt = Math.hypot(ex - o1.x, ez - o1.z);
     if (vag.length < 2 && langt < 14 && Math.abs(vinkel(o1.vr, vr)) < 0.5) { plats(o1, slut); yield* blanda(o1, stilla, 0.7); return; }
     const T = o1.satt; const kurva = new THREE.CatmullRomCurve3([V(o1.x, 0, o1.z), ...vag.map(([x, z]) => V(x, 0, z))], false, 'centripetal');

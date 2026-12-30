@@ -34,7 +34,7 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // Hur mycket bilderna visar: halva bredden och halva höjden, som tangens av vinkeln från kamerans mitt. Större än det
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
 // -nere: vyn vid mattan (nere i MATTEN).
-export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.7, th: 0.42, W: 2600 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 } };
+export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, tel: { tw: 0.3, th: 0.345, W: 1500 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'tel-nere': { tw: 0.3, th: 0.44, W: 1300 } };
 export function bakKamera(THREE, MATT, namn) {
   const vy = VY[namn]; const K = namn.endsWith('-nere') ? MATT.nere : MATT.kamera;
   const k = new THREE.PerspectiveCamera((2 * Math.atan(vy.th)) / DEG, vy.tw / vy.th, 10, 6000);

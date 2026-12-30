@@ -166,7 +166,7 @@ export function ihop(G) {
     while (kvar()) {
       // (blicken på den som sliter, och ibland på varandra)
       const d = den(); const pa = SK.nu === d && d.var === 'matta'; o1.blick = pa || slump() < 0.7 ? huvudet(d) : huvudet(folk.find((x) => x !== o1 && x !== d));
-      const fast = pa ? d : null; const f = gor(o1, valj(o1, pa), () => !kvar() || (!pa && SK.nu === d && d.var === 'matta'));
+      const fast = pa ? d : null; const f = gor(o1, valj(o1, pa), () => !kvar() || (pa ? SK.nu !== d || SK.antal >= 10 : SK.nu === d && d.var === 'matta'));
       for (let n = f.next(); !n.done; n = f.next()) { if (fast) o1.blick = huvudet(fast); yield; }
     }
     if (SK.nu === m && SK.antal >= 10) { o1.blick = huvudet(m); yield* firar(o1); }
@@ -195,7 +195,7 @@ export function ihop(G) {
     if (!allaKlara()) LY.vill = false;
     else if (!stilla && !LY.vill) { let l = null; try { l = localStorage.getItem(LYFT); } catch { /* utan */ } if (l !== SK.data.id) { LY.vill = true; LY.tidigast = nu() + 1.4; } }
   }
-  const ledigt = () => (!SK.nu || SK.antal >= 10) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && nu() > LY.tidigast;
+  const ledigt = () => (!SK.nu || (SK.antal >= 10 && folk.indexOf(SK.nu) !== SKYMMER)) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && nu() > LY.tidigast;
   const lyfts = (o1) => Boolean(LY.fas && !LY.klara.has(o1));
   const plats = (o1) => ({ x: LS.x + (LY.ord.get(o1) - 1) * LS.isar, z: LS.z, vr: 0 });
   // Så håller hen i den: händerna där stången är just där, och kroppen så långt upp som den hinner.
@@ -205,11 +205,13 @@ export function ihop(G) {
   }
   const toppen = () => Math.min(...folk.map((o1) => lyftHojd(o1, 1) + S0.ner(plats(o1).x - LS.x)));
   const tungt = () => kl(LY.kg / 500);
-  // (så att de går så lite som möjligt, och den som ligger på mattan tar mitten)
+  // (så att de går så lite som möjligt, och den som ligger på mattan tar mitten; i datorn står DJ aldrig där, för då skymmer
+  // han tavlan)
+  const SKYMMER = TEL ? -1 : folk.findIndex((x) => x.vem === 'DJ');
   function platserna() {
     let bast = null;
     for (const o of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) {
-      if (SK.nu && o[folk.indexOf(SK.nu)] !== 1) continue;
+      if ((SK.nu && o[folk.indexOf(SK.nu)] !== 1) || o[SKYMMER] === 1) continue;
       const l = folk.reduce((s, x, i) => s + vagen(x.x, x.z, `lyft${o[i]}`, SK.nu && SK.nu !== x ? [[SK.nu.x, SK.nu.z]] : [], Boolean(SK.nu)).l, 0); if (!bast || l < bast.l) bast = { l, o };
     }
     folk.forEach((x, i) => { LY.ord.set(x, bast.o[i]); const S = plats(x); x.mal = [S.x, S.z + G.BORTA]; });

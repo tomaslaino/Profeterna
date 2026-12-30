@@ -2711,6 +2711,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   sidan": namnen förgyllda på hyllans kant. Den är tillfällig medan nästa idé skissas, så allt står i en egen fil. Raden *DJ 6,
   DT 3, DL 1* under närbilden är borta: det ska inte kännas som en tävling. Se *Pokalhyllan* under
   [Tobaksaffären](#tobaksaffären).
+- **Lampor, mattan och en gemensam stång i gymmet (2026-12-30, användarens önskemål):** "Gör gymsidan betydligt bättre - ge
+  mig förslag!" Tre förslag ritades i den riktiga scenen, och svaret blev "Bygg alla tre". Se *Lamporna*, *Nere på mattan* och
+  *Er stång* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek: tio simulerade minuter i taget med
+  folk som kallas till mattan och lyfter, där ingen går rakt igenom någon annan (i telefonstorlek står de tätt vid stången),
+  händerna sitter kvar på stängerna, och bilden håller sextio i sekunden. Provat i sex fönsterformat, med den enklaste
+  grafiken och i lugnt läge. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8832,14 +8838,29 @@ går ut på gatan igen. Gänget, stängerna och allt som rör sig ritas i three.
 förväg, och gänget lyfter i linnen, bälte och pannband.
 
 - **Rummet är en bild** (2026-12-28, [public/rum-gym-lokal.js](public/rum-gym-lokal.js)): kameran och rummet står stilla,
-  så ljuset räknas en gång för alla i datorn: 420 varv där ljuset sitter på nya ställen i lysrören och studsar mellan
+  så ljuset räknas en gång för alla i datorn: 420 varv där ljuset sitter på nya ställen i lamporna och studsar mellan
   väggarna och golvet. Resultatet ligger i `public/rum/gym-dator.webp` och `gym-tel.webp`, och `-ljus` säger hur stor del
-  av ljuset som kommer rakt från lysrören. På sajten läggs bilden på de ytor gänget kan stå bakom (`stomme`), i ett enda
+  av ljuset som kommer rakt från lamporna. `gym-dator-nere` och `gym-tel-nere` är samma rum sett nerifrån mattan. De hämtas
+  först när någon ska göra sina tio, och medan kameran åker blandas de två bilderna. På sajten läggs bilden på de ytor gänget kan stå bakom (`stomme`), i ett enda
   ritanrop, och gängets skuggor räknas i en liten bild för sig (`SKUGGAN`, fyra tiondelar av skärmens bredd) och läggs
   ovanpå. I en enhet utan skuggkarta räknas samma skuggor ur klot.
   **Ändras något som står still** (`stomme`, `MATTEN`, eller sakerna och ytorna i
   [scripts/rum/gym-saker.js](scripts/rum/gym-saker.js) och [gym-ytor.js](scripts/rum/gym-ytor.js)): kör
   `node scripts/rum/gym.mjs` (ett par minuter, kräver Chrome och `cwebp`), annars stämmer inte bilden med det som rör sig.
+- **Lamporna** (2026-12-30, `lampor` i `MATTEN`): emaljerade skärmar i stället för lysrör, en över varje plats, och mörkt
+  runt omkring, så att blicken hamnar på gänget och inte på väggarna. I telefonen syns två, den tredje lyser över mattan utanför bild.
+- **Nere på mattan** (2026-12-30, [public/rum-gym-ihop.js](public/rum-gym-ihop.js)): när någon gör sina tio åker kameran ner
+  till mattan (`nere` i `MATTEN`). De andra två lägger undan det de har, ställer sig på varsin sida och hejar (`hejar`): de
+  applåderar, pumpar med en näve eller med båda, eller böjer sig ner med händerna på knäna, aldrig samma sak
+  samtidigt. Tavlan räknar med en enda stor siffra. Efter den tionde står det 10 en stund, strecket stryks och kameran åker
+  upp. Är det flera på tur stannar den nere tills alla är klara. Ett tryck på tavlan där nere avbryter.
+- **Er stång** (2026-12-30, samma fil, `lagstang`): varje tia lägger tio kilo på en gemensam stång längst fram på golvet, för
+  alla omgångar från och med `START`. När ingen är skyldig något längre går alla tre dit och lyfter den tillsammans, och
+  tavlan visar vikten. Det händer av sig självt en gång per omgång och enhet (`rum-gym-lyft` i localStorage), och sedan när
+  man trycker på stången. I telefonen ryms inte hela stången i bild. I datorn står DJ aldrig i mitten, för där skymmer han
+  tavlan. Trycker man fram en skuld igen under lyftet byts skivorna när stången ligger på golvet.
+- **Vägarna** (`NAT` i rum-gym-ihop.js): den som ska till mattan eller stången går den kortaste vägen i ett nät av punkter,
+  runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`).
 - **Stenlyftet** (2026-12-29, [scripts/rum/gym-stenlyftet.js](scripts/rum/gym-stenlyftet.js), platsen är `sten` i
   `MATTEN`): en affisch från München 1967, där Arnold Schwarzenegger vann och lyfte en sten på 508 tyska skålpund mellan
   benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
@@ -8932,6 +8953,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   `?rum-gym-skuld=<adress>` byter tjänst, och `?rum-gym-prov` lägger allt i `window.__gym` (`spola(s)` går framåt utan att
   rita). Provat i headless Chrome i dator- och telefonstorlek och med åtta minuters gång där ingen gick in i någon annan.
   Inte provat i en riktig telefon.
+- **Lugnt läge** (`prefers-reduced-motion`): ett tryck på tavlan stryker strecket direkt, kameran står still och ingen lyfter.
 
 ### Kupongen i handen
 
