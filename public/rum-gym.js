@@ -253,6 +253,7 @@ export async function gym(o) {
   let t = 0;
   let dt = 0;
   let fro = 7919;
+  let ljud = null; let brus = null; // (redan här: rummet spolas fram innan det visas, och då kan någon slå på säcken)
   const slump = (a = 0, b = 1) => { fro = (fro * 16807) % 2147483647; return a + (b - a) * (fro / 2147483647); };
   const B = MATT.bank;
   const TR = { ...MATT.tredje, vem: null };
@@ -1102,7 +1103,7 @@ export async function gym(o) {
   });
   // Boxningssäcken (rum-gym-sack.js)
   const SA = sacken({
-    THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, nu: () => t, dt: () => dt, blanda, hall, ga, star, TU, MOT_EN, andas,
+    THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, stilla: o.calm || o.frys != null, nu: () => t, dt: () => dt, blanda, hall, ga, star, TU, MOT_EN, andas,
     vag: (...x) => vagen(...x), smack: (x) => smack(x),
   });
   function* betala(o1) {
@@ -1355,7 +1356,6 @@ export async function gym(o) {
   }
   function tavlan() { if (IH.skuld()) L.tavla.rita(SK.data, SK.streck, (jag() || {}).vem); knapparna(); }
 
-  let ljud = null;
   function pip(hz = 880, tid = 0.09, styrka = 0.12, om = 0) {
     try {
       ljud = ljud || new (window.AudioContext || window.webkitAudioContext)();
@@ -1374,7 +1374,6 @@ export async function gym(o) {
   }
 
   // handsken mot säcken: dovt, med ett kort läderklatsch (x: hur hårt)
-  let brus = null;
   function smack(x) {
     if (!ljud || ljud.state !== 'running') return;
     if (!brus) { brus = ljud.createBuffer(1, ljud.sampleRate * 0.12, ljud.sampleRate); const d = brus.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; }
