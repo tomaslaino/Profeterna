@@ -73,7 +73,7 @@ window.baka = async (vy, o = {}) => {
 
   // ---------- ljuset ----------
 
-  const LJ = 215000 * (o.ljus || 1) * (TEL ? 1.9 : 1); const KAST = 2; const STUDS = 2; const GATLJUS = (TEL ? 1.7e6 : 2.6e6) * (o.gata || 1);
+  const LJ = 215000 * (o.ljus || 1) * (TEL ? 1.9 : 1); const KAST = 2; const STUDS = 2; const GATLJUS = (TEL ? 1.7e6 : 4.4e6) * (o.gata || 1);
   const P = Array.from({ length: 2 }, () => { const l = new THREE.PointLight('#fff', 1, 0, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0015; l.shadow.normalBias = 1.2; l.shadow.camera.near = 4; l.shadow.camera.far = 2200; l.shadow.radius = 1.5; scen.add(l); return l; });
   const S = Array.from({ length: KAST * STUDS }, () => { const l = new THREE.SpotLight('#fff', 1, 1, 84 * Math.PI / 180, 1, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.003; l.shadow.normalBias = 2.5; l.shadow.camera.near = 6; l.shadow.camera.far = 2200; scen.add(l, l.target); return l; });
   // gatlyktan genom fönstret: en varm fläck med gallrets skugga på golvet
