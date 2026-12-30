@@ -315,20 +315,21 @@
         { "id": "DJ", "namn": "Daniel Johansson" },
         { "id": "HB", "namn": "Hasse Backe" }
       ],
+      "klar": "2026-12-30T22:26:29.970Z",
       "matcher": [
-        { "id": "401879186", "match": "Tottenham Hotspur – Brighton & Hove Albion", "avspark": "2026-12-29T19:30:00.000Z", "tips": { "DL": "X2", "DT": "1X2", "DJ": "X2", "HB": "12" }, "folket": [26, 27, 47] },
-        { "id": "401879190", "match": "Hull City – Leeds United", "avspark": "2026-12-29T19:30:00.000Z", "tips": { "DL": "12", "DT": "2", "DJ": "1X2", "HB": "X2" }, "folket": [22, 28, 50] },
-        { "id": "401879674", "match": "Derby County – Sheffield United", "avspark": "2026-12-29T19:45:00.000Z", "tips": { "DL": "X2", "DT": "X2", "DJ": "X2", "HB": "12" }, "folket": [23, 28, 49] },
-        { "id": "401879669", "match": "Swansea City – Queens Park Rangers", "avspark": "2026-12-29T19:45:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "X", "HB": "1X2" }, "folket": [51, 26, 23] },
-        { "id": "401879192", "match": "Everton – Manchester City", "avspark": "2026-12-29T20:15:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "2", "HB": "2" }, "folket": [9, 19, 72] },
-        { "id": "401879670", "match": "Southampton – West Ham United", "avspark": "2026-12-29T20:15:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "1X", "HB": "12" }, "folket": [37, 27, 36] },
-        { "id": "401879191", "match": "Fulham – Arsenal", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "X2", "HB": "2" }, "folket": [6, 17, 77] },
-        { "id": "401879187", "match": "Newcastle United – Nottingham Forest", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "12", "HB": "1X2" }, "folket": [55, 25, 20] },
-        { "id": "401879188", "match": "Manchester United – Sunderland", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X", "HB": "1" }, "folket": [70, 19, 11] },
-        { "id": "401878730", "match": "Coventry City – Brentford", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X2", "DT": "12", "DJ": "X2", "HB": "1X2" }, "folket": [15, 22, 63] },
-        { "id": "401879193", "match": "Crystal Palace – AFC Bournemouth", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "12", "HB": "12" }, "folket": [29, 25, 46] },
-        { "id": "401879194", "match": "Aston Villa – Liverpool", "avspark": "2026-12-30T20:15:00.000Z", "tips": { "DL": "12", "DT": "1X", "DJ": "1X", "HB": "1X2" }, "folket": [40, 24, 36] },
-        { "id": "401879189", "match": "Ipswich Town – Chelsea", "avspark": "2026-12-30T20:15:00.000Z", "tips": { "DL": "2", "DT": "X2", "DJ": "2", "HB": "2" }, "folket": [11, 18, 71] }
+        { "id": "401879186", "match": "Tottenham Hotspur – Brighton & Hove Albion", "avspark": "2026-12-29T19:30:00.000Z", "tips": { "DL": "X2", "DT": "1X2", "DJ": "X2", "HB": "12" }, "folket": [26, 27, 47], "resultat": "1–1", "modell": [28, 26, 46] },
+        { "id": "401879190", "match": "Hull City – Leeds United", "avspark": "2026-12-29T19:30:00.000Z", "tips": { "DL": "12", "DT": "2", "DJ": "1X2", "HB": "X2" }, "folket": [22, 28, 50], "resultat": "0–5", "modell": [24, 28, 48] },
+        { "id": "401879674", "match": "Derby County – Sheffield United", "avspark": "2026-12-29T19:45:00.000Z", "tips": { "DL": "X2", "DT": "X2", "DJ": "X2", "HB": "12" }, "folket": [23, 28, 49], "resultat": "2–2", "modell": [32, 27, 41] },
+        { "id": "401879669", "match": "Swansea City – Queens Park Rangers", "avspark": "2026-12-29T19:45:00.000Z", "tips": { "DL": "1X2", "DT": "1X2", "DJ": "X", "HB": "1X2" }, "folket": [51, 26, 23], "resultat": "2–2", "modell": [47, 26, 27] },
+        { "id": "401879192", "match": "Everton – Manchester City", "avspark": "2026-12-29T20:15:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "2", "HB": "2" }, "folket": [9, 19, 72], "resultat": "0–0", "modell": [19, 23, 58] },
+        { "id": "401879670", "match": "Southampton – West Ham United", "avspark": "2026-12-29T20:15:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "1X", "HB": "12" }, "folket": [37, 27, 36], "resultat": "0–3", "modell": [38, 24, 38] },
+        { "id": "401879191", "match": "Fulham – Arsenal", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "2", "DT": "2", "DJ": "X2", "HB": "2" }, "folket": [6, 17, 77], "resultat": "1–2", "modell": [16, 23, 61] },
+        { "id": "401879187", "match": "Newcastle United – Nottingham Forest", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X", "DT": "1", "DJ": "12", "HB": "1X2" }, "folket": [55, 25, 20], "resultat": "2–2", "modell": [53, 24, 23] },
+        { "id": "401879188", "match": "Manchester United – Sunderland", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "12", "DT": "1X2", "DJ": "1X", "HB": "1" }, "folket": [70, 19, 11], "resultat": "2–0", "modell": [54, 25, 21] },
+        { "id": "401878730", "match": "Coventry City – Brentford", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X2", "DT": "12", "DJ": "X2", "HB": "1X2" }, "folket": [15, 22, 63], "resultat": "1–3", "modell": [23, 22, 55] },
+        { "id": "401879193", "match": "Crystal Palace – AFC Bournemouth", "avspark": "2026-12-30T19:30:00.000Z", "tips": { "DL": "1X", "DT": "12", "DJ": "12", "HB": "12" }, "folket": [29, 25, 46], "resultat": "0–2", "modell": [32, 26, 42] },
+        { "id": "401879194", "match": "Aston Villa – Liverpool", "avspark": "2026-12-30T20:15:00.000Z", "tips": { "DL": "12", "DT": "1X", "DJ": "1X", "HB": "1X2" }, "folket": [40, 24, 36], "resultat": "2–5", "modell": [37, 24, 39] },
+        { "id": "401879189", "match": "Ipswich Town – Chelsea", "avspark": "2026-12-30T20:15:00.000Z", "tips": { "DL": "2", "DT": "X2", "DJ": "2", "HB": "2" }, "folket": [11, 18, 71], "resultat": "0–4", "modell": [19, 20, 61] }
       ]
     }
   ]

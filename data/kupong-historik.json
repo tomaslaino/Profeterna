@@ -123,6 +123,29 @@
         "modell": "claude-opus-5-5",
         "skriven": "2026-12-26T22:02:56.611Z"
       }
+    },
+    {
+      "id": "2026-12-29",
+      "namn": "Pochettino fick drömjobbet till slut",
+      "spel": "Europatipset",
+      "datum": "2026-12-29",
+      "till": "2026-12-30",
+      "källa": "sidan",
+      "matcher": [
+        { "match": "Everton – Manchester City", "tecken": "2", "resultat": "0–0", "modell": [19, 23, 58], "id": "401879192" },
+        { "match": "Tottenham Hotspur – Brighton & Hove Albion", "tecken": "X2", "resultat": "1–1", "modell": [28, 26, 46], "id": "401879186" },
+        { "match": "Hull City – Leeds United", "tecken": "X2", "resultat": "0–5", "modell": [24, 28, 48], "id": "401879190" },
+        { "match": "Aston Villa – Liverpool", "tecken": "1X", "resultat": "2–5", "modell": [37, 24, 39], "id": "401879194" },
+        { "match": "Fulham – Arsenal", "tecken": "X2", "resultat": "1–2", "modell": [16, 23, 61], "id": "401879191" },
+        { "match": "Ipswich Town – Chelsea", "tecken": "2", "resultat": "0–4", "modell": [19, 20, 61], "id": "401879189" },
+        { "match": "Newcastle United – Nottingham Forest", "tecken": "12", "resultat": "2–2", "modell": [53, 24, 23], "id": "401879187" },
+        { "match": "Manchester United – Sunderland", "tecken": "1X", "resultat": "2–0", "modell": [54, 25, 21], "id": "401879188" },
+        { "match": "Coventry City – Brentford", "tecken": "12", "resultat": "1–3", "modell": [23, 22, 55], "id": "401878730" },
+        { "match": "Crystal Palace – AFC Bournemouth", "tecken": "12", "resultat": "0–2", "modell": [32, 26, 42], "id": "401879193" },
+        { "match": "Derby County – Sheffield United", "tecken": "X2", "resultat": "2–2", "modell": [32, 27, 41], "id": "401879674" },
+        { "match": "Southampton – West Ham United", "tecken": "1X", "resultat": "0–3", "modell": [38, 24, 38], "id": "401879670" },
+        { "match": "Swansea City – Queens Park Rangers", "tecken": "1X", "resultat": "2–2", "modell": [47, 26, 27], "id": "401879669" }
+      ]
     }
   ]
 }
