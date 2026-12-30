@@ -3,7 +3,7 @@
 // på riktigt, och det slutar alltid med att de är vänner igen.
 //
 //   knuffen     en knuff i bröstet, en tillbaka, och sedan tar de tag i varandra och trycker
-//   stirrar     bröst mot bröst och panna mot panna, tills den ena börjar skratta
+//   stirrar     bröst mot bröst och panna mot panna, tills den ena nickar: godkänt
 //   boxas       garden uppe: ett slag i garden, ett i luften och ett i magen
 //   tjafs       ett finger i bröstet, det slås bort, och den ena vänder ryggen till
 //   avstand     bara när DJ är med: handen mot pannan, och den korta når inte fram
@@ -28,7 +28,7 @@ const RADIE = 72; // halva avståndet mellan dem när de står och ser på varan
 // Kroppens fjädrar: hur fort (w) och hur mycket den gungar efter (z, 1: inte alls)
 const FJ = {
   d: [7.5, 0.9], vr: [6, 0.95], lut: [9.5, 0.55], vrid: [10, 0.6], sida: [9, 0.6], ner: [10, 0.7], ta: [8, 1], hx: [7, 0.8], hz: [9, 0.6],
-  hp: [12, 0.65], hy: [11, 0.8], hr: [9, 0.65], ax: [11, 0.6], skratt: [5, 1], andra: [6, 1],
+  hp: [12, 0.65], hy: [11, 0.8], hr: [9, 0.65], ax: [11, 0.6], andra: [6, 1],
 };
 
 // G: det ur gymmet som behövs (rum-gym.js: brak({ … })).
@@ -100,14 +100,14 @@ export function brak(G) {
   function kroppen(R, d) {
     const { o1, s, k } = R; const F = o1.F; const a = andas(o1); const t = nu(); fjadrar(R, d);
     const q = plats(s, k.d - BR.skjut, BR.ax); const vr = mot(s, BR.ax) + k.vr; R.G += (golv(q.x, q.z) - R.G) * (1 - Math.exp(-d * 12)); const S = { x: q.x, z: q.z, vr, y: R.G };
-    const f = stegen(R, d); const ha = k.skratt * Math.abs(Math.sin(t * 11.5 + R.oro)); const w = gung(t * 0.9 + R.oro);
+    const f = stegen(R, d); const w = gung(t * 0.9 + R.oro);
     const p = {
-      hoft: [o1.hoft - 1.4 - k.ner + 7 * mjuk(k.ta) - 0.8 * ha, k.hz - 15 * k.lut], hx: k.hx + 0.8 * w, lut: 0.02 + k.lut + 0.012 * a + 0.05 * o1.flas - 0.035 * ha, vrid: k.vrid, sida: k.sida - 0.004 * w, hv: -0.5 * k.vrid, hl: -0.4 * k.sida,
-      ax: k.ax + 0.8 * a * (1 + o1.flas) + 3.4 * ha, huvud: [0, 0, 0], fot: [[0, 0], [0, 0]], kna: [V(-0.42, 0.1, 1), V(0.42, 0.1, 1)], armar: [],
+      hoft: [o1.hoft - 1.4 - k.ner + 7 * mjuk(k.ta), k.hz - 15 * k.lut], hx: k.hx + 0.8 * w, lut: 0.02 + k.lut + 0.012 * a + 0.05 * o1.flas, vrid: k.vrid, sida: k.sida - 0.004 * w, hv: -0.5 * k.vrid, hl: -0.4 * k.sida,
+      ax: k.ax + 0.8 * a * (1 + o1.flas), huvud: [0, 0, 0], fot: [[0, 0], [0, 0]], kna: [V(-0.42, 0.1, 1), V(0.42, 0.1, 1)], armar: [],
     };
     TU.trott(o1, p); p.hoft[0] = hoften1(R, p, S, f);
     for (const i of [0, 1]) svang(o1, i, 0.05 + 0.02 * w, 0.22 + 0.03 * a);
-    p.sv = o1.sv; R.p = p; R.S = S; R.f = f; R.ha = ha;
+    p.sv = o1.sv; R.p = p; R.S = S; R.f = f;
   }
   function hel(R) { R.P = varld(R.p, R.S, R.o1.F); R.P.f = R.f; }
   // Huvudet: mot den andra (eller dit hen ser), och det fjädrarna gör till.
@@ -118,7 +118,7 @@ export function brak(G) {
     const m = x === 'hen' ? V(0, B.o1.F.torso + B.o1.F.neck + 50, 0).applyQuaternion(B.P.q).add(B.P.h) : x === 'oss' ? G.MOT_EN.clone() : x === 'ner' ? V(0, 0, 60).applyQuaternion(P.q).add(P.h) : x;
     m.sub(q).applyQuaternion(blickQ.copy(P.q).invert()); const w = 15; const mal = [kl(Math.atan2(m.x, m.z), -1.1, 1.1), kl(-Math.atan2(m.y, Math.hypot(m.x, m.z)), -0.5, 0.55)];
     for (let n = Math.max(1, Math.ceil(d / 0.0167)), h = d / n; n > 0; n--) { R.bv[0] += ((mal[0] - R.by) * w * w - 1.9 * w * R.bv[0]) * h; R.by += R.bv[0] * h; R.bv[1] += ((mal[1] - R.bp) * w * w - 1.9 * w * R.bv[1]) * h; R.bp += R.bv[1] * h; }
-    P.hu.copy(E(R.bp + k.hp - 0.1 * R.ha, R.by + k.hy + 0.2 * R.s * R.ut, k.hr + 0.05 * k.skratt * Math.sin(nu() * 3 + R.oro), 'YXZ'));
+    P.hu.copy(E(R.bp + k.hp, R.by + k.hy + 0.2 * R.s * R.ut, k.hr, 'YXZ'));
   }
   // Skjuter isär dem där huvudena, eller ett huvud och ett bröst, tar i varandra.
   const klotet = (R) => {
@@ -270,7 +270,7 @@ export function brak(G) {
     A.m.hr = 0.16; B.m.hr = 0.16; const d0 = [A.m.d, B.m.d];
     yield* vanta(slump(2.6, 3.4), (s) => { const x = 13 * Math.sin(s * 2.7) + 4 * Math.sin(s * 6.1); A.m.d = d0[0] + 7 + x; B.m.d = d0[1] + 7 - x; BR.axm = R1 + h * 0.42 * Math.sin(kl(s / 3, 0, 1.2) * 2.6); min(x > 6 ? A : B, 'bit'); min(x > 6 ? B : A, 'arg'); for (const R of [A, B]) { R.m.lut = 0.26 + 0.03 * Math.sin(s * 9 + R.s); R.o1.flas = Math.max(R.o1.flas, kl(s / 4)); } });
     for (const R of [A, B]) { satt(R, { lut: 0.02, ner: 0, hp: 0, hr: 0, d: 0 }); R.stans = [2, -4]; R.bredd = 0.46; } BR.axm = R1; arm(A, 'hang', 0.5); arm(B, 'hang', 0.55);
-    yield* vanta(0.45); yield* skrattar(A, B);
+    yield* vanta(0.45); yield* nickar(A, B);
   }
   function* stirrar(A, B) {
     min(A, 'arg'); min(B, 'arg'); arm(A, 'stor', 0.5); satt(A, { d: 8, lut: -0.13, hp: -0.06 }); yield* vanta(0.7);
@@ -280,10 +280,10 @@ export function brak(G) {
     satt(lang, { d: 16, lut: 0.1 + 0.2 * olika, ner: 3 + 7 * olika, hp: 0.05 }); satt(kort, { d: 16, lut: 0.1, ta: 0.35 + 0.65 * olika, hp: -0.1 * olika });
     for (const R of [A, B]) R.stans = [10, -12];
     const L = slump(2.8, 4); yield* vanta(L, (s) => { const x = 6 * Math.sin(s * 3.1) + 3 * Math.sin(s * 7.3); A.m.d = 18 + x; B.m.d = 18 - x; A.m.hr = 0.05 * Math.sin(s * 2.3); B.m.hr = -0.05 * Math.sin(s * 2.3 + 0.6); if (s > L * 0.55) B.m.ax = 2 + 2 * Math.sin(s * 24); });
-    // (den ena försöker hålla sig, men det går inte)
-    min(B, 'skratt'); B.m.ax = 0; satt(B, { skratt: 1, lut: -0.1, hp: 0.05, d: 0, ta: 0, ner: 0, hr: 0 }); arm(B, 'mage', 0.45); yield* vanta(0.65);
+    // (den ena har sett nog: rätar på sig, och ett ögonbryn upp)
+    min(B, 'skratt'); B.m.ax = 0; satt(B, { lut: -0.06, hp: -0.06, d: 0, ta: 0, ner: 0, hr: 0 }); arm(B, 'hang', 0.45); yield* vanta(0.65);
     satt(A, { lut: 0, ta: 0, ner: 0, d: 0, hr: 0, hp: 0 }); arm(A, 'sidan', 0.5); for (const R of [A, B]) R.stans = [2, -4]; yield* vanta(0.35);
-    yield* skrattar(A, B, B);
+    yield* nickar(A, B, B);
   }
   function* boxas(A, B) {
     const fr = nu(); const gard = (R) => { arm(R, 'gard', 0.4); R.stans = [R.s < 0 ? 12 : -14, R.s < 0 ? -14 : 12]; R.bredd = 0.5; satt(R, { lut: 0.1, ner: 6, d: 2, hp: 0.08, vrid: -0.12 * R.s }); min(R, 'arg'); };
@@ -304,9 +304,9 @@ export function brak(G) {
     arm(B, 'mage', 0.2); min(B, 'skall'); satt(B, { lut: 0.52, ner: 12, hp: 0.2, sida: 0, hx: 0, vrid: 0 }); B.stans = [4, -6]; A.m.d = 0; yield* vanta(0.75, () => { A.m.ner = 6 + 3 * Math.sin(nu() * 8.2); });
     // (var det så hårt? händerna ner, fram för att se efter)
     arm(A, 'ut', 0.45); satt(A, { ner: 3, lut: 0.17, d: 4, vrid: 0, hx: 0, sida: 0, hp: 0.05 }); A.stans = [2, -4]; min(A, 'bas'); yield* vanta(0.85);
-    // Nej då: upp igen med ett skratt.
-    B.m.skratt = 1; min(B, 'skratt'); satt(B, { lut: 0, ner: 0, hp: -0.05, d: 0 }); BR.axm = 0; A.bredd = B.bredd = 0.46; yield* vanta(0.55); satt(A, { lut: 0, ner: 0, d: 0, hp: 0 });
-    yield* skrattar(A, B, B);
+    // Nej då: upp igen, som om det inte kändes.
+    min(B, 'bas'); arm(B, 'hang', 0.5); satt(B, { lut: 0, ner: 0, hp: -0.05, d: 0 }); BR.axm = 0; A.bredd = B.bredd = 0.46; yield* vanta(0.55); satt(A, { lut: 0, ner: 0, d: 0, hp: 0 });
+    yield* nickar(A, B, B);
   }
   function* tjafs(A, B) {
     arm(B, 'kors', 0.55); min(B, 'arg'); satt(B, { lut: -0.05, hp: -0.06 }); const i = A.s < 0 ? 0 : 1; arm(A, 'peka', 0.42, i); arm(A, 'sidan', 0.45, 1 - i); satt(A, { lut: 0.13, d: 6 }); min(A, 'arg'); A.puls = 0; yield* vanta(0.55, pratar(A));
@@ -321,7 +321,7 @@ export function brak(G) {
     arm(B, 'asch', 0.2, j); min(B, 'arg'); yield* vanta(0.5); B.se = 'oss'; satt(B, { vr: B.s * 1.75, d: 0, lut: 0 }); arm(B, 'kors', 0.6); arm(A, 'sidan', 0.5); min(A, 'arg'); satt(A, { lut: 0, d: 0 }); yield* vanta(1.5);
     // (kom igen nu: slår ut med händerna, och hen sneglar över axeln och vänder sig om)
     min(A, 'bas'); satt(A, { d: 6, lut: 0.1, hp: 0.05 }); arm(A, 'ut', 0.45); yield* vanta(0.7); B.se = 'hen'; min(B, 'tungt'); yield* vanta(0.7);
-    satt(B, { vr: 0 }); arm(B, 'hang', 0.6); yield* vanta(0.7); satt(A, { d: 0, lut: 0 }); min(B, 'skratt'); min(A, 'skratt'); B.m.skratt = A.m.skratt = 0.5;
+    satt(B, { vr: 0 }); arm(B, 'hang', 0.6); yield* vanta(0.7); satt(A, { d: 0, lut: 0 }); min(B, 'skratt'); min(A, 'skratt');
     yield* vanta(0.3); yield* sams(A, B, ['femma', 'nave', 'klapp']);
   }
   // DJ sträcker ut armen, och den korta kommer inte närmare hur fort nävarna än går.
@@ -334,22 +334,23 @@ export function brak(G) {
     yield* vanta(T, (s) => {
       band(); min(K, s % 1.1 < 0.6 ? 'bit' : 'skall'); K.stans = Math.sin(s * 7.5) > 0 ? [16, -18] : [-14, 14]; K.m.hx = 4 * Math.sin(s * 10.5); K.o1.flas = Math.max(K.o1.flas, kl(s / T));
       // (ser sig omkring så länge, mot en, och ner igen)
-      L.se = s > 0.9 && s < T - 0.7 ? 'oss' : 'hen'; L.m.hr = s > 1.5 ? 0.12 : 0; min(L, s > 1.6 ? 'skratt' : 'bas');
+      L.se = s > 0.9 && s < T - 0.7 ? 'oss' : 'hen'; L.m.hr = s > 1.5 ? 0.12 : 0; min(L, 'bas');
     });
     // Och så tar han bort handen.
     BR.bandet = null; L.se = 'hen'; L.m.hr = 0; arm(L, 'sidan', 0.4, i); satt(L, { d: -10 }); K.v.lut += 1.6; K.v.d += 95; satt(K, { d: K.m.d + 17, hx: 0 }); arm(K, 'flax', 0.25); min(K, 'skall'); yield* vanta(0.45);
     satt(K, { lut: 0.02, hp: 0, ner: 0 }); K.stans = [2, -4]; arm(K, 'hang', 0.5); min(K, 'tungt'); yield* vanta(0.5); satt(K, { d: 0 }); satt(L, { d: 0, lut: 0.04 }); min(K, 'skratt'); yield* vanta(0.3);
-    const h = { upp: 0 }; arm(L, 'hjassa', 0.45, i, h); yield* vanta(1.4); yield* vanta(0.26, (s) => { h.upp = mjuk(s / 0.25); }); arm(L, 'hang', 0.5); yield* skrattar(A, B, K);
+    const h = { upp: 0 }; arm(L, 'hjassa', 0.45, i, h); yield* vanta(1.4); yield* vanta(0.26, (s) => { h.upp = mjuk(s / 0.25); }); arm(L, 'hang', 0.5); yield* nickar(A, B, K);
   }
   // Den korta där handen är: så långt fram att armen är nästan rak
   function band() {
     const b = BR.bandet; if (!b) return; const { L, K, i } = b; const F = L.o1.F; const s = V(sp(i) * F.w * 0.88, F.torso - 10, 0).applyQuaternion(L.P.q).add(L.P.h); const H = klotet(K)[0]; const v = s.clone().sub(H.c).normalize();
     const l = H.c.addScaledVector(v, stod(H, v)).distanceTo(s); K.m.d = kl(K.m.d + (l - (F.a + F.b) * 1.02 - F.arm) * 0.12, -60, 10);
   }
-  // Skrattar åt det, den ena mer (mest), och blir sams.
-  function* skrattar(A, B, mest = slump() < 0.5 ? A : B) {
-    const den = mest === A ? B : A; min(mest, 'skratt'); mest.m.skratt = 1; if (mest.arm[0].gor !== 'mage') arm(mest, 'mage', 0.5); satt(mest, { lut: 0.2, hp: 0.05 }); yield* vanta(0.4);
-    min(den, 'skratt'); den.m.skratt = 0.7; if (den.arm[0].gor !== 'sidan') arm(den, 'sidan', 0.5); yield* vanta(slump(0.8, 1.3)); mest.m.lut = 0; mest.m.skratt = 0.3; den.m.skratt = 0.2; arm(mest, 'hang', 0.5); yield* vanta(0.3);
+  // Erkänner det, som efter en rond: den ena (forst) nickar en gång, långsamt, den andra tillbaka, och så är de sams.
+  function* nickar(A, B, forst = slump() < 0.5 ? A : B) {
+    const den = forst === A ? B : A; const nick = function* (R) { min(R, 'skratt'); R.m.hp = -0.09; yield* vanta(0.22); R.m.hp = 0.24; yield* vanta(0.32); R.m.hp = 0; };
+    if (forst.arm[0].gor !== 'hang') arm(forst, 'hang', 0.5); satt(forst, { lut: 0.03 }); yield* vanta(0.2); yield* nick(forst);
+    if (den.arm[0].gor !== 'sidan') arm(den, 'sidan', 0.5); yield* vanta(slump(0.15, 0.4)); yield* nick(den); forst.m.lut = 0; yield* vanta(0.35);
     yield* sams(A, B, ['femma', 'nave', 'klapp']);
   }
   function* sams(A, B, l) {
@@ -359,7 +360,7 @@ export function brak(G) {
       arm(A, sort, 0.45, 0); arm(A, 'hang', 0.45, 1); yield* vanta(0.12); arm(B, sort, 0.45, 0); arm(B, 'hang', 0.45, 1); for (const R of [A, B]) satt(R, { lut: 0.07, vrid: 0.16 }); yield* vanta(0.5);
       yield* vanta(0.12, (s) => { A.nar = B.nar = mjuk(s / 0.11) ** 1.5; }); A.nar = B.nar = 1; for (const R of [A, B]) { R.v.ax += 9; R.v.lut -= 0.35; } yield* vanta(sort === 'femma' ? 0.16 : 0.3);
     }
-    for (const R of [A, B]) { satt(R, { lut: 0, vrid: 0, hr: 0, d: 0, skratt: 0 }); arm(R, 'hang', 0.55); } yield* vanta(0.55);
+    for (const R of [A, B]) { satt(R, { lut: 0, vrid: 0, hr: 0, d: 0 }); arm(R, 'hang', 0.55); } yield* vanta(0.55);
   }
   // Någon ska till mattan eller stången: de släpper varandra direkt.
   function* lugna() { BR.bandet = null; for (const o1 of BR.par) { const R = RI.get(o1); satt(R, Object.fromEntries(Object.keys(FJ).map((n) => [n, n === 'd' ? Math.min(0, R.m.d) : 0]))); R.se = 'hen'; R.stans = [2, -4]; R.bredd = 0.46; arm(R, 'hang', 0.4); min(R, 'bas'); } BR.axm = BR.ax; yield* vanta(0.4); }

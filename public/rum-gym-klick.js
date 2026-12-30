@@ -12,7 +12,8 @@
 //   håller i något    tittar upp och nickar, och ger tecknet när händerna är fria (sen); den som passar släpper med ena
 //                     handen, så länge stången går lätt
 //   betalar på mattan skakar på huvudet: inte nu
-//   slut efteråt      en öppen hand: vänta lite
+//   slut efteråt      en öppen hand: vänta lite. Ligger eller sitter hen på mattan (rum-gym-slut.js) lyfter hen den rakt
+//                     upp, och tappar den
 //
 // Tecknet ligger ovanpå det hen gör: hens liv (liv i rum-gym.js) går vidare under det, och o1.P rörs aldrig. Tar hen i
 // något medan tecknet pågår går armen dit.
@@ -44,6 +45,12 @@ const EGNA = {
     hand: () => ({ f: [0.05, 0.02, 0.02, 0.06], sp: [-0.15, -0.05, 0.06, 0.18], tu: [0.9, 0.45, -0.1], tb: 0 }),
     kropp: () => ({ pitch: 0.05 }),
   },
+};
+EGNA.nere = {
+  langd: 1.5,
+  lage: (T) => { const f = sm(1.1, 1.5, T); return { p: [0.3, 0.86 - 0.5 * f, 0.3], y: [0.05 + 0.4 * f, 1 - 0.5 * f, 0.1 + 0.3 * f], z: [0, 0.12, -1], pole: [1, -0.4, 0.2] }; },
+  hand: EGNA.vanta.hand,
+  kropp: () => ({}),
 };
 const ALLA = { ...TECKEN, ...EGNA };
 
@@ -77,7 +84,7 @@ export function klicken(G) {
     const gor = pamattan(o1) ? 'nej' : fri(o1, 0) || fri(o1, 1) ? 'tecken' : 'nick';
     o1.sen = gor === 'nick' ? t + 30 : 0; o1.friT = null;
     if (gor !== 'tecken') { o1.klickt = { gor, fran: t, at: t, slut: t + 1.5 }; return; }
-    const namn = o1.slut > 0.42 ? 'vanta' : vilket();
+    const namn = G.nere(o1) ? 'nere' : o1.slut > 0.42 ? 'vanta' : vilket();
     const d = ifran(o1); const p = o1.P.h.clone().project(kam);
     const nara = Math.abs(d) > 0.3 ? (d > 0 ? 1 : 0) : p.x > 0 ? 1 : 0; // (armen närmast en, annars den yttre)
     const i = nyss && nyss.gor === 'tecken' ? nyss.i : fri(o1, nara) ? nara : 1 - nara;
@@ -96,7 +103,7 @@ export function klicken(G) {
   const svaren = (o1) => (o1.svar || []).filter((x) => nu() - x.at < 1.5);
   function starta(o1) {
     const h = o1.klickt; if (!h || h.at != null) return;
-    if (!h.forra && Math.abs(ifran(o1)) > 1.3 && nu() - h.fran < 3 && !G.calm) return;
+    if (!h.forra && Math.abs(ifran(o1)) > 1.3 && nu() - h.fran < 3 && !G.calm && !G.nere(o1)) return; // (den som ligger vänder sig inte)
     h.at = nu(); h.slut = h.at + ALLA[h.namn].langd + UT;
   }
   const styrka = (h, t) => { const T = t - h.at; const L = ALLA[h.namn].langd; return (h.w0 + (1 - h.w0) * sm(0, IN, T)) * (1 - sm(L, L + UT, T)) * (h.gomd || 1); };
@@ -170,7 +177,7 @@ export function klicken(G) {
   let pekad = null; const sg = { o1: null, p: V(0, 0, 0), at: -9 };
   const qi = new THREE.Quaternion();
   // räcker halsen dit? (inte för den som ligger eller har ansiktet i mattan)
-  const ser = (o1, p) => { const d = p.clone().sub(huvudet(o1)).normalize().applyQuaternion(qi.copy(o1.P.q).invert()); return d.z > 0.12 && Math.abs(Math.atan2(d.x, d.z)) < 1.35 && !pamattan(o1); };
+  const ser = (o1, p) => { const d = p.clone().sub(huvudet(o1)).normalize().applyQuaternion(qi.copy(o1.P.q).invert()); return d.z > 0.12 && Math.abs(Math.atan2(d.x, d.z)) < 1.35 && !pamattan(o1) && !G.nere(o1); };
   function blick(o1) {
     if ((pagar(o1) || pekad === o1 || (o1.svar && svaren(o1).length)) && ser(o1, MOT_EN)) return MOT_EN;
     if (sg.o1 === o1 && nu() - sg.at < KVAR && vilar(o1) && ser(o1, sg.p)) return sg.p;

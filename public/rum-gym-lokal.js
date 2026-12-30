@@ -533,7 +533,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   const list = new THREE.Mesh(new THREE.PlaneGeometry(FW + 4, 3), new THREE.MeshBasicMaterial({ color: '#0b0906', toneMapped: false }));
   list.position.set(fo.x, fo.y - (FH / 2 - 0.6) * fo.s, BAK + 14.6 * fo.s); list.scale.setScalar(fo.s); ror.add(list);
 
-  // ---------- stängerna och hantlarna ----------
+  // ---------- stängerna ----------
 
   const krom = M('#d3d6d4', { metalness: 1, roughness: 0.26, envMapIntensity: 1.15 });
   // (metallens nyans per del, så att hela stången är en enda del)

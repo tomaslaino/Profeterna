@@ -10,6 +10,7 @@
 //   klockan      vilan mellan seten: 1:30 räknas ner efter ett tryck, och piper.
 //   bandspelaren samma radio som i affären (rum-radio.js).
 //   halvbråk     ibland gör två av dem upp på mattan om den sista räknades (rum-gym-brak.js).
+//   slut         ibland orkar någon inte mer, och sitter eller ligger på mattan en stund (rum-gym-slut.js).
 //   affischerna  kameran går fram till den man trycker på (NA), och ett tryck till, Tillbaka eller Esc går tillbaka.
 //   gänget       som vid bordet i affären: ett tecken tillbaka, och du är den du klickade på (rum-gym-klick.js). Ett
 //                klick till på dig själv är som ett tryck på din rad.
@@ -47,6 +48,7 @@ import { brak } from './rum-gym-brak.js';
 import { ovningar } from './rum-gym-ovningar.js';
 import { sacken } from './rum-gym-sack.js';
 import { svepet } from './rum-gym-svep.js';
+import { utmattad } from './rum-gym-slut.js';
 import { andetag, avtryckVid, darr, fotLutar, gung, iLuften, mj, rull, sattet, stegplan, svingen, vinkel } from './rum-gym-gang.js';
 
 const DEG = Math.PI / 180;
@@ -226,9 +228,6 @@ export async function gym(o) {
     g.ben = p.ben; g.armar = p.arm;
     v.klar(g, true);
     scen.add(g.fig);
-    const sk = tex.dj_skagg;
-    p.min = { bas: { bas: tex[k], blund: tex[`${k}_blund`], skagg: sk }, skratt: { bas: tex[`${k}_skratt`] || tex[k], skagg: tex.dj_skagg_skratt || sk } };
-    p.ans = { nu: p.min.bas, fran: p.min.bas, f: 1 };
     p.len = (F.a + F.b) * 0.975;
     // (armen när hen inte ligger i bänken eller på mattan, som del av den längsta: handleden i höjd med grenen, inte vid knäna)
     F.al = Math.min(1, Math.max(0.76, (F.torso - 8) / (F.a + F.b)));
@@ -563,10 +562,10 @@ export async function gym(o) {
   // Mattan: på huk med händerna i golvet (armhävningen och resten av skulden: rum-gym-tungt.js)
   const MA = { x: MATT.matta.x, z: MATT.matta.z, vr: 0 };
   const STAR_Z = -52;
-  function huk(o1) {
+  function huk(o1, S = { ...MA, y: 4 }) {
     const F = o1.F; const p = { hoft: [13 + F.legs * 0.5, STAR_Z - 8], lut: 1.08, huvud: [-0.7, 0, 0], fot: [[-F.w * 0.42, STAR_Z, -0.2, 3, 0.35], [F.w * 0.42, STAR_Z, 0.2, 3, 0.35]] };
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * F.w * 1.25, 6, 0), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2, -0.5) }));
-    return varld(p, { ...MA, y: 4 }, F);
+    return varld(p, S, F);
   }
 
   // ---------- från ställningen till figuren ----------
@@ -576,7 +575,7 @@ export async function gym(o) {
   const langst = (S, P, max) => { const d = v1.copy(P).sub(S); const l = d.length(); return l > max ? P.sub(d.multiplyScalar(1 - max / l)) : P; };
   function visa(o1) {
     const P = o1.P; const F = o1.F; const g = o1.g;
-    TU.brostet(o1); PO.brostet(o1);
+    TU.brostet(o1); PO.brostet(o1); UT.brostet(o1, dt);
     g.torso.position.copy(P.h); g.torso.position.y += 3; g.torso.quaternion.copy(P.q);
     const sma = SM.kropp(o1); if (sma) g.torso.quaternion.multiply(sma.q);
     g.torso.children[0].rotation.set(0, 0.4 * P.bx[0], 0.55 * P.bx[1]); // (mindre än benen: annars sticker de ut genom tröjan)
@@ -635,7 +634,7 @@ export async function gym(o) {
     if (t - o1.blinkT > 0.13 && o1.blinkN == null) o1.blinkN = t + slump(1.4, 5.6);
     if (o1.blinkN != null && t > o1.blinkN) { o1.blinkT = t; o1.blinkN = null; }
     o1.bw += (bw - o1.bw) * (1 - Math.exp(-dt * 5));
-    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))];
+    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))] || o1.min.bas;
     if (mal !== a.nu) { a.fran = a.f > 0.5 ? a.nu : a.fran; a.nu = mal; a.f = 0; }
     a.f = Math.min(1, a.f + dt / 0.2);
   }
@@ -808,9 +807,10 @@ export async function gym(o) {
   // näst på tur: den som pressade för längst sedan
   // (den som har hejat och står kvar intill bänken tar nästa set: där är det annars inte plats för någon annan att gå förbi)
   const intill = () => folk.find((x) => x !== SK.nu && !x.vart && /^heja/.test(x.var) && Math.hypot(x.x - IH.NAT.noder.bank[0], x.z - IH.NAT.noder.bank[1]) < 100);
-  const naste = () => intill() || folk.filter((x) => x !== SK.nu).sort((a, b) => a.senast - b.senast)[0];
+  // (den som ligger på mattan och är slut räknas inte: de andra två fortsätter)
+  const naste = () => intill() || folk.filter((x) => x !== SK.nu && x !== UT.vem()).sort((a, b) => a.senast - b.senast)[0];
   // den som ska passa: den av de andra som pressade senast (då är den tredje utvilad och näst på tur)
-  const passare = () => Bk.pressar && folk.filter((x) => x !== SK.nu && x !== Bk.pressar && x.slut < 0.45).sort((a, b) => b.senast - a.senast)[0];
+  const passare = () => Bk.pressar && folk.filter((x) => x !== SK.nu && x !== Bk.pressar && x !== UT.vem() && x.slut < 0.45).sort((a, b) => b.senast - a.senast)[0];
   const huvudet = (o1) => V(0, o1.F.torso + o1.F.neck + 50, 0).applyQuaternion(o1.P.q).add(o1.P.h);
   const MOT_EN = V(...MATT.kamera.p); // (kameran, också när den rör sig)
 
@@ -824,6 +824,7 @@ export async function gym(o) {
       for (const x of andra(o1)) val.push(x);
       if (BRAK.pagar()) val.push(...BRAK.par(), ...BRAK.par(), ...BRAK.par());
       if (PO.vem() && PO.vem() !== o1) val.push(PO.vem(), PO.vem());
+      if (UT.vem() && UT.vem() !== o1) val.push(UT.vem(), UT.vem());
       val.push('en');
       o1.valV = val[Math.floor(slump(0, val.length))]; o1.lutaM = slump() < 0.45 ? slump(-0.09, 0.09) : 0;
     }
@@ -926,7 +927,7 @@ export async function gym(o) {
     o1.fs = [[-F2.w * 0.42, 0, -0.2], [F2.w * 0.42, 4, 0.26]];
     yield* blanda(o1, () => star(o1), 1.05, reserSig);
     Bk.pressar = null; Bk.fas = 'ledig'; Bk.vila = t + (SK.nu ? 0 : slump(3, 7));
-    o1.var = 'bank'; if (!kallad() && Bk.rep > 2 && !BRAK.pagar()) OV.kanske(o1, Bk.med);
+    o1.var = 'bank'; if (!kallad() && Bk.rep > 2 && !BRAK.pagar() && !UT.lust(o1) && UT.vem() !== Bk.med) OV.kanske(o1, Bk.med);
     // (står kvar ett ögonblick och skakar loss armarna: då hinner nästa komma, och hen vet vart hen ska)
     if (!kallad() && slump() < 0.45) { o1.valT = 0; if (slump() < 0.7) SM.vill(o1, slump() < 0.6 ? 'axel' : 'mun'); yield* hall(o1, () => { tittaPa(o1); return star(o1); }, (s) => s > 1.2 || kallad()); } else if (!kallad()) { const fr = t; yield* blanda(o1, () => star(o1, SKAK, t - fr), 0.4); yield* hall(o1, () => star(o1, SKAK, t - fr), () => t - fr > 1.25 || kallad()); }
   }
@@ -1036,6 +1037,7 @@ export async function gym(o) {
       yield* blanda(o1, () => star(o1), 1.05);
       if (sen > vek && sen < 0.88 && !brytTredje(o1)) yield* promenad(o1);
     }
+    if (UT.lust(o1)) return;
     if (!SA.vem && PO.lust(o1) && !brytRunda(o1)) yield* PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1)); else if (!brytTredje(o1)) yield* vilar(o1, slump(8, 15), () => brytTredje(o1));
   }
 
@@ -1081,7 +1083,7 @@ export async function gym(o) {
   // Klicken på gänget (rum-gym-klick.js)
   const HEJ = klicken({
     THREE, V, E, v, kam, MOT_EN, handQ, huvudet, folk, sp, calm: o.calm, nu: () => t,
-    pamattan: (o1) => SK.nu === o1 && o1.var === 'matta', haller: (o1) => OV.haller(o1), upptagen: (o1) => BRAK.upptagen(o1), slapper: (o1) => Bk.passar === o1 && Bk.redo && Bk.fas === 'pressar',
+    pamattan: (o1) => SK.nu === o1 && o1.var === 'matta', nere: (o1) => Boolean(o1.nere), haller: (o1) => OV.haller(o1), upptagen: (o1) => BRAK.upptagen(o1), slapper: (o1) => Bk.passar === o1 && Bk.redo && Bk.fas === 'pressar',
   });
   // Det de gör ihop: hejar runt mattan och lyfter er stång (rum-gym-ihop.js)
   const IH = ihop({
@@ -1107,6 +1109,11 @@ export async function gym(o) {
   const SA = sacken({
     THREE, V, E, v, L, MATT, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, stilla: o.calm || o.frys != null, nu: () => t, dt: () => dt, blanda, hall, ga, star, TU, MOT_EN, andas,
     vag: (...x) => vagen(...x), smack: (x) => smack(x),
+  });
+  // Den som är helt slut (rum-gym-slut.js)
+  const UT = utmattad({
+    THREE, V, E, folk, SK, MATT, slump, nu: () => t, dt: () => dt, sp, varld, ur, lokalt, golv, andas, kopia, mix, armarna, hangande, blanda, hall, ga, star, huk, STAR_Z, kommerUpp, plats, IH, TU, OV, BRAK,
+    vilar: (...x) => vilar(...x), stilla: o.calm || o.frys != null, slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
   });
   function* betala(o1) {
     // (ångrat redan innan hen har gått)
@@ -1159,6 +1166,7 @@ export async function gym(o) {
       else if (OV.iPar(o1)) yield* OV.par(o1);
       else if (IH.vantar(o1)) yield* vilar(o1, 6, () => SK.nu === o1 || !IH.vantar(o1));
       else if (BRAK.med(o1)) yield* BRAK.brakar(o1);
+      else if (UT.lust(o1)) yield* UT.ligger(o1, () => brytTredje(o1));
       else if (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) yield* pressa(o1);
       else if (utanPass() && passare() === o1) yield* passa(o1);
       // (den som står på tur väntar vid bänken när setet är nästan slut)
@@ -1168,7 +1176,7 @@ export async function gym(o) {
         // (också där någon är på väg att gå förbi eller ställa sig)
         const tomt = (S) => Math.min(...andra(o1).flatMap((x) => [[x.x, x.z], ...(x.mal ? [x.mal] : []), ...(x.vart ? [1, 2, 3, 4, 5, 6].map((u) => { const p = x.vart(u); return [p.x, p.z]; }) : [])]).map(([x, z]) => Math.hypot(x - S.x, z - S.z)));
         const [A, C] = MATT.vila; const S = tomt(A) > 130 || tomt(A) > tomt(C) ? A : C; if (tomt(S) < 100) { yield* vilar(o1, 1.5, () => SK.nu === o1 || IH.bryt()); continue; } vagen(o1, 'vila'); yield* ga(o1, [[S.x, S.z]], S.vr); o1.var = 'vila';
-      } else yield* vilar(o1, slump(5, 9), () => SK.nu === o1 || IH.bryt() || OV.iPar(o1) || (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) || (utanPass() && passare() === o1) || tillTredje(o1) || ivagen(o1) || BRAK.med(o1));
+      } else yield* vilar(o1, slump(5, 9), () => SK.nu === o1 || IH.bryt() || OV.iPar(o1) || (ledig() && naste() === o1 && IH.fritt(o1, 'bank')) || (utanPass() && passare() === o1) || tillTredje(o1) || ivagen(o1) || BRAK.med(o1) || UT.lust(o1));
       o1.direkt = false;
       yield;
     }
@@ -1498,7 +1506,7 @@ export async function gym(o) {
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
 
   const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { NA, SV, tillAffisch, franAffisch, naraSteg, OV, prova: (x) => { prova = x; }, fro: (x) => { fro = x; }, TH, visa1: visa, visa, tavlan, HEJ, SM, IH, PO, SA, TU, brytTredje, vidare, slump, rita, stanna: () => { pa = false; }, jag, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
-  if (prov) window.__gym = Object.assign(prov, { BRAK });
+  if (prov) window.__gym = Object.assign(prov, { BRAK, UT });
 
   const har = {
     // (i telefonen ser man sig om en gång när man kommer ner, från trappan bort till bänken: då syns det att rummet fortsätter åt sidorna.
