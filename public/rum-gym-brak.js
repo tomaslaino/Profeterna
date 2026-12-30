@@ -33,7 +33,7 @@ const FJ = {
 
 // G: det ur gymmet som behövs (rum-gym.js: brak({ … })).
 export function brak(G) {
-  const { V, E, THREE, folk, Bk, MATT, slump, nu, sp, varld, ur, armarna, kopia, hoften, hangande, svang, blanda, hall, star, ga, huvudet, golv, andas, IH, SM, HEJ, TU, OV } = G;
+  const { V, E, THREE, folk, Bk, MATT, slump, nu, sp, varld, ur, armarna, kopia, hoften, hangande, svang, blanda, hall, star, ga, huvudet, golv, under, andas, IH, SM, HEJ, TU, OV } = G;
   const C = { x: MATT.matta.x, z: 150 };
   const NAMN = ['brakV', 'brakH'];
 
@@ -51,7 +51,7 @@ export function brak(G) {
   // k: var fjädrarna är, v: farten, m: dit de ska. s: −1 till vänster och 1 till höger. stans: hur långt fram var fot står.
   function rigg(o1, s) {
     const k = {}; const v = {}; const m = {}; for (const n of Object.keys(FJ)) k[n] = v[n] = m[n] = 0;
-    const fot = o1.P.f.map((f) => { const y = 13 + golv(f.p.x, f.p.z); return { p: V(f.p.x, y, f.p.z), vr: o1.vr, steg: null }; });
+    const fot = o1.P.f.map((f) => { const y = 13 + under(f.p.x, f.p.z, o1.vr); return { p: V(f.p.x, y, f.p.z), vr: o1.vr, steg: null }; });
     return { o1, s, k, v, m, fot, stans: [2, -4], bredd: 0.46, G: golv(o1.x, o1.z), se: 'hen', by: o1.by, bp: o1.bp, bv: [0, 0], arm: [0, 1].map(() => ({ gor: 'hang', t0: nu(), tid: 0, P0: null })), P: kopia(o1.P), nyA: kopia(o1.P).a, puls: 0, ut: 0, oro: slump(0, 9) };
   }
   const satt = (R, m) => Object.assign(R.m, m);
@@ -83,7 +83,7 @@ export function brak(G) {
       let lyft = 0; let v = 0.5 * mjuk(R.k.ta);
       if (f.steg) {
         const S = f.steg; S.u = Math.min(1, S.u + d / S.tid); const w = mj(S.u); const h = S.mal; const e = (1 - Math.exp(-d * 11)) * (1 - S.u); h.x += (hem[j].x - h.x) * e; h.z += (hem[j].z - h.z) * e; h.vr += vinkel(h.vr, hem[j].vr) * e;
-        f.p.set(lerp(S.x, h.x, w), lerp(S.y, 13 + golv(h.x, h.z), w), lerp(S.z, h.z, w)); f.vr = S.vr + vinkel(S.vr, h.vr) * w;
+        f.p.set(lerp(S.x, h.x, w), lerp(S.y, 13 + under(h.x, h.z, h.vr), w), lerp(S.z, h.z, w)); f.vr = S.vr + vinkel(S.vr, h.vr) * w;
         const b = Math.sin(Math.PI * S.u) ** 1.2; lyft = S.hog * b; v += 0.26 * b * (1 - 0.8 * S.u); if (S.u >= 1) f.steg = null;
       }
       const [ff, fu] = rull(v);

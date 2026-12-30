@@ -3,7 +3,9 @@
 //
 // Stegen räknas i b: steg n sätts ner vid b = n − 0,2 och börjar vid n − 1, så båda fötterna är i golvet en femtedel av
 // varje steg, som när man promenerar. Foten som bär rullar från hälen över sulan till tån utan att glida (rull), och
-// höften går så högt som benen räcker till (sattet), i en båge över den foten.
+// höften vilar på benen (hoftvag): den är så hög som de räcker till, högst mitt över den fot som bär, sjunker när nästa häl
+// tar i och knät ger efter för tyngden. Den räknas ett steg i förväg, ur stegen som de faktiskt läggs, så att
+// foten i golvet alltid når ner, också i en sväng eller av pallen.
 
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
@@ -37,31 +39,36 @@ export function rull(v) {
   return [z - (y * s + z * c), -(y * c - z * s) - 13];
 }
 
-export const TA = 0.72; const HAL = 0.3; const FRAM = 0.36; const SVING = 0.8;
+const HAL = 0.3; const FRAM = 0.29; const SVING = 0.8;
 
 // Hur var och en går. steg: av benets längd; takt: steg i sekunden; bredd: mellan fötterna, av kroppens; sida: hur mycket
 // tyngden flyttas; list: höften som sjunker över benet i luften; hoft och axlar: hur mycket de vrids mot varandra; arm och
-// boj: armarnas sving och armbågarna; studs: upp och ner. DL går tungt och brett, DT kort och raskt, DJ långt och löst.
+// boj: armarnas sving och armbågarna; ta: hur högt hälen är när tån lämnar golvet (korta ben, stora skor: mindre). DL går tungt och brett, DT kort och raskt, DJ långt och löst.
 const SATT = {
-  dl: { steg: 0.7, takt: 1.74, bredd: 0.26, sida: 3.8, list: 0.075, hoft: 0.09, axlar: 0.12, arm: 0.3, boj: 0.2, lut: 0.045, studs: 2.5 },
-  dt: { steg: 0.74, takt: 1.96, bredd: 0.27, sida: 2.6, list: 0.055, hoft: 0.1, axlar: 0.15, arm: 0.38, boj: 0.3, lut: 0.06, studs: 2.2 },
-  dj: { steg: 0.71, takt: 1.55, bredd: 0.28, sida: 3.2, list: 0.065, hoft: 0.11, axlar: 0.1, arm: 0.29, boj: 0.15, lut: 0.02, studs: 3.4 },
+  dl: { steg: 0.7, takt: 1.74, bredd: 0.26, sida: 4.6, list: 0.075, hoft: 0.09, axlar: 0.12, arm: 0.3, boj: 0.2, lut: 0.045, ta: 0.6 },
+  dt: { steg: 0.74, takt: 1.96, bredd: 0.27, sida: 3.5, list: 0.055, hoft: 0.1, axlar: 0.15, arm: 0.38, boj: 0.3, lut: 0.06, ta: 0.52 },
+  dj: { steg: 0.71, takt: 1.55, bredd: 0.28, sida: 4, list: 0.065, hoft: 0.11, axlar: 0.1, arm: 0.29, boj: 0.15, lut: 0.02, ta: 0.68 },
 };
-// ben: lårets och underbenets längd ihop. hojd(am): höftens medelhöjd över golvet när stegen är am av de fulla.
-export function sattet(k, ben) {
-  const S = { ...SATT[k], Ls: SATT[k].steg * ben };
-  const rad = [0, 0.25, 0.5, 0.75, 1].map((am) => {
-    const L = S.Ls * am; const nar = 0.99 * ben; let y = 13 + 0.985 * ben;
-    for (let i = 0; i <= 40; i++) {
-      const b = i / 40; const upp = S.studs * am * Math.cos(2 * Math.PI * (b - 0.4));
-      const prova = (x, v) => { const [f, u] = rull(v); const dx = x + f; y = Math.min(y, 13 + u + Math.sqrt(Math.max(1, nar ** 2 - dx ** 2 - 64)) - upp); };
-      prova((FRAM - b) * L, TA * am * kl((b - 0.38) / 0.62) ** 1.9);
-      if (b >= 0.78) prova((1 + FRAM - b) * L, -HAL * am);
-    }
-    return y;
-  });
-  S.hojd = (am) => { const x = kl(am) * 4; const i = Math.min(3, Math.floor(x)); return lerp(rad[i], rad[i + 1], x - i); };
-  return S;
+// ben: lårets och underbenets längd ihop.
+export const sattet = (k, ben) => ({ ...SATT[k], Ls: SATT[k].steg * ben });
+
+// Hur långt benet får vara (av hela längden) när foten har burit i q steg: nästan rakt när hälen tar i, sedan ger knät efter
+// för tyngden och rätas ut igen. a: stegets längd av det fulla.
+// (en aning över ett: hoftvag går en bit under)
+export const bar = (q, a) => 1.004 - 0.036 * a * Math.sin(Math.PI * kl(q / 0.46)) ** 2;
+// Höftens väg under ett tak (tak(i): höjden som benen räcker till, PER värden per steg, n stycken): aldrig över det, aldrig
+// brantare än BRANT cm per steg, och utan knyckar: det lägsta omkring, och sedan medelvärdet av det. Den räknas lite i
+// taget, ungefär ett steg framåt, så att det inte hackar när någon börjar gå.
+export const PER = 24; const BRANT = 34; const SER = 17; const LAGST = 2; const MJUKT = 4;
+const VIKT = Array.from({ length: 2 * MJUKT + 1 }, (_, i) => (1 + Math.cos((Math.PI * (i - MJUKT)) / (MJUKT + 1))) / (2 * MJUKT + 2));
+export function hoftvag(tak, n) {
+  const minns = (f) => { const l = []; return (i) => { const k = kl(i, 0, n - 1); return l[k] === undefined ? (l[k] = f(k)) : l[k]; }; };
+  const T = minns(tak);
+  const brant = minns((i) => { let y = 1e9; for (let k = -SER; k <= SER; k++) y = Math.min(y, T(i + k) + (Math.abs(k) * BRANT) / PER); return y; });
+  const lagst = minns((i) => { let y = 1e9; for (let k = -LAGST; k <= LAGST; k++) y = Math.min(y, brant(i + k)); return y; });
+  const ut = minns((i) => VIKT.reduce((s, v, q) => s + v * lagst(i + q - MJUKT), 0));
+  // (mellan värdena: en mjuk kurva, inte raka streck)
+  return (x) => { const u = kl(x, 0, n - 1); const i = Math.min(n - 2, Math.floor(u)); const w = u - i; const [a, b, c, e] = [ut(i - 1), ut(i), ut(i + 1), ut(i + 2)]; return b + 0.5 * w * (c - a + w * (2 * a - 5 * b + 4 * c - e + w * (3 * (b - c) + e - a))); };
 }
 
 // Stegen längs en väg som är D lång. rikt(s): vägens riktning; vr: hur man står, slut: hur man ska stå. Är det långt att
@@ -98,11 +105,11 @@ export function stegplan({ D, Ls, rikt, vr, slut, forst = 0 }) {
 export const avtryckVid = (n) => n + FRAM;
 
 // Foten i golvet: hur den lutar vid b. n: steget som satte ner den (null: där den stod från början), upp: när den lyfts
-// (null: den står kvar), am(b): stegens längd.
-export function fotLutar(b, n, upp, am) {
+// (null: den står kvar), am(b): stegens längd, ta: hur högt hälen går.
+export function fotLutar(b, n, upp, am, ta) {
   let v = 0;
   if (n != null) v -= HAL * am(n - 0.3) * (1 - mjuk((b - (n - 0.2)) / 0.18));
-  if (upp != null) v += TA * am(upp + 0.35) * kl((b - (upp - 0.62)) / 0.62) ** 1.9;
+  if (upp != null) v += ta * am(upp + 0.35) * kl((b - (upp - 0.62)) / 0.62) ** 1.9;
   return v;
 }
 // Foten i luften, w 0–1 genom svingen: [hur långt den har kommit, hur den lutar, hur högt över golvet sulan är]. v0 och v1:
