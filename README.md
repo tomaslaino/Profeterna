@@ -2750,6 +2750,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   på gymmet - som om vi vore proffs". Se *Proffsminerna* under [Gymmet](#gymmet). Halvbråken slutar med en nick i stället för
   skratt. Provat i headless Chrome i dator- och telefonstorlek: alla fem halvbråken och sjutton simulerade minuter. Inte provat i
   en riktig telefon.
+- **Välj station i gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att man klickar på någon i gymmet och
+  därefter väljer en station som man ställer sig vid och tränar". Se *Välja station* under [Gymmet](#gymmet). Provat med
+  riktiga klick i headless Chrome i dator- och telefonstorlek, på tvären och i lugnt läge, och med slumpade val under två och
+  en halv timmes simulerad träning: ingen gick in i någon annan, som närmast var de 61 cm isär. Det visade också att de förut
+  kunde gå rakt igenom varandra när någon kallades till mattan, och det är rättat. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9056,6 +9061,16 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
   hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar ger ett tecken som
   vanligt. Ett klick på någon annan rör aldrig skulden.
+- **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och då ritas
+  kritringar på golvet, en under hen och en vid varje station: bänken, plattformen, hopprepet, säcken, spegeln och mattan. I
+  telefonen är det bänken, hantlarna, spegeln och mattan. Ett tryck på ringen eller redskapet, och hen nickar, lägger ifrån
+  sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Ringen
+  ligger kvar tills hen är framme. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
+  `ivagen`), och den som skickas till bänken får någon som passar. Skulden och den gemensamma stången går före. Ett klick på
+  tomt golv släpper valet, och efter femton sekunder försvinner ringarna av sig själva (`KVAR`). `o1.vill` är dit hen är
+  skickad men inte har börjat gå, `o1.bad` det hen gör för att någon bad om det. Ett klick till på dig själv räknas som tio
+  på skulden bara när du redan är vald. Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
+  plats i nästa bild.
 - **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden

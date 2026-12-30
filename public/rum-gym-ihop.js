@@ -147,12 +147,14 @@ export function ihop(G) {
   const vantar = (o1) => (den() === o1 && SK.nu !== o1) || (LY.vill && !LY.fas);
   // de är på väg till stången, eller strax
   const samling = () => Boolean(LY.fas || LY.vill);
-  // Vem som står var: så att de går så lite som möjligt, och den som redan står där blir kvar.
+  // Vem som står var: så att de går så lite som möjligt, och den som redan står där blir kvar, om inte den andra då måste
+  // gå rakt över hen.
   let plan = null;
   function platsen(o1) {
     const m = den();
     if (m && (!plan || plan.vem !== m)) {
-      const [a, b] = folk.filter((x) => x !== m); const l = (x, n, u) => vagen(x.x, x.z, n, [N.noder[u]], true).l; const rak = l(a, 'hejaV', 'hejaH') + l(b, 'hejaH', 'hejaV') <= l(b, 'hejaV', 'hejaH') + l(a, 'hejaH', 'hejaV');
+      const [a, b] = folk.filter((x) => x !== m); const l = (x, n, u) => vagen(x.x, x.z, n, intill([x.x, x.z], N.noder[u], 60) ? [] : [N.noder[u]], true).l; // (den som står på den andras plats går därifrån först)
+      const rak = l(a, 'hejaV', 'hejaH') + l(b, 'hejaH', 'hejaV') <= l(b, 'hejaV', 'hejaH') + l(a, 'hejaH', 'hejaV');
       plan = { vem: m, m: new Map([[a, rak ? 'hejaV' : 'hejaH'], [b, rak ? 'hejaH' : 'hejaV']]) };
     }
     return plan && plan.m.get(o1);
