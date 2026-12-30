@@ -9038,6 +9038,16 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   (`o1.ytor` i `staende`), gör inga situps där och börjar inget halvbråk, men medicinbollen kastar de gärna över hen. Kallas
   någon till mattan eller stången reser hen sig direkt. Väljer man den som ligger försöker hen spänna ena armen, och tappar den
   (`nere` i rum-gym-visar.js). I provläget: `__gym.UT.tvinga(person, ['bakat', 'rygg'])`.
+- **Sömnen** (2026-12-30, [public/rum-gym-somn.js](public/rum-gym-somn.js), användarens önskemål: olika varianter på hur de ser
+  ut när de sover på gymmet): mellan 22.30 och sju sover gänget här som i affären (`RumFolk.somn()`), var och en på sitt sätt.
+  Elva sätt (`SORTER`): på rygg med öppen mun, hopkrupen på sidan, på mage, på knä med rumpan i vädret, med armarna om knäna,
+  mot väggen, på bänken (sjunker åt sidan och rycker till), på knä med huvudet på bänken, hängande över stången, mitt i
+  marklyftet och stående mot boxningssäcken. Sätten och platserna (`PLATSER`)
+  lottas vid varje besök (`fordela`): aldrig två likadana, inte samma som sist, och ingen i vägen för någon annans ansikte.
+  Den som ligger på golvet vänder sig ibland. Är de vakna när natten kommer går de och lägger sig en i taget, den mitt på
+  golvet sist. Ett klick och hen tittar upp och somnar om. Musiken, ett tryck på tavlan eller er stång väcker alla, och de
+  lägger sig igen efter 75 lugna sekunder (`VAKEN`). Stången lyfts inte av sig själv på natten. Prov: `?rum-gym&rum-somn`.
+  Ställningarna är provade för alla tre i dator- och telefonstorlek och med 350 nätter utan att rita, där ingen fastnade.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller

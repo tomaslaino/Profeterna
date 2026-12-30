@@ -202,7 +202,7 @@ export function utmattad(G) {
   function* ligger(o1, behovs) { const allt = besok(o1, behovs); while (!allt.next().done) { if (o1.nere) for (const a of o1.P.a) a.p.y = Math.max(a.p.y, golv(a.p.x, a.p.z) + 5); yield; } }
   // behovs: någon väntar på hen när hen är uppe igen
   function* besok(o1, behovs) {
-    if (!plan || plan.o1 !== o1) plan = planera(o1); const { rad, S, ytor } = plan; plan = null; vem = sist = o1; tvungen = null; o1.slutF = rad.join(); const bryt = o1.brytS = () => SK.nu === o1 || IH.bryt();
+    if (!plan || plan.o1 !== o1) plan = planera(o1); const { rad, S, ytor } = plan; plan = null; vem = sist = o1; tvungen = null; o1.slutF = rad.join(); const bryt = o1.brytS = () => SK.nu === o1 || IH.bryt() || G.natt();
     G.slapp(o1); o1.blick = null; o1.gest = -1; o1.ytor = ytor; o1.slut = Math.max(o1.slut, 0.8); const T = lokal(S, rad[0] === 'mage' ? -o1.th - o1.sh * 0.86 : bort(o1.F)); let namn = rad[0]; const direkt = o1.direkt;
     if (!direkt) { yield* ga(o1, [...IH.vag(o1, 'matta'), [T.x, T.z]], S.vr); o1.var = 'mattan'; }
     if (!bryt()) {
