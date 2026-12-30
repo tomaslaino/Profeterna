@@ -380,8 +380,8 @@ export function brak(G) {
     // Det är den som passade som börjar: skakar på huvudet, och den andra slår ut med handen.
     HEJ.svara(a, false); SM.vill(b, 'prat', 0.6);
   }
-  // (står den tredje för nära mattan, eller är på väg dit, får det vara)
-  const rum = () => { const x = folk.find((y) => y !== Bk.passar && y !== Bk.pressar); return NAMN.every((n) => [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([p, q]) => Math.hypot(p - IH.NAT.noder[n][0], q - IH.NAT.noder[n][1]) > 98)); };
+  // (står den tredje för nära mattan, eller är på väg dit, får det vara. I telefonen också om hen är vid spegeln, för de ska gå förbi där)
+  const rum = () => { const x = folk.find((y) => y !== Bk.passar && y !== Bk.pressar); return [...NAMN, ...(TEL ? ['f'] : [])].every((n) => [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([p, q]) => Math.hypot(p - IH.NAT.noder[n][0], q - IH.NAT.noder[n][1]) > 98)); };
   function steg() {
     const f = Bk.fas;
     if (f === 'klar' && BR.fasen !== 'klar' && !G.stilla && !BR.fas && !OV.pagar() && nu() > BR.nasta && Bk.rep > 2 && Bk.passar && Bk.pressar && !avbryt() && folk.every((x) => x.slut < 0.3) && rum() && slump() < 0.8) borja(Bk.passar, Bk.pressar);
