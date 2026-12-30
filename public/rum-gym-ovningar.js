@@ -262,7 +262,7 @@ export function ovningar(G) {
       yield* hall(o1, () => { R.th = q.th; return st(q); }, (s) => s > 0.22);
       // och så hoppar hen: varvet räknas i c, och c = 1, 2 … är när repet går under fötterna
       const antal = Math.round(S.fart * slump(5.5, 9)); const miss = n < omg && slump() < S.miss; let c = q.th / (2 * PI); let f = 0.5; let fart = 0;
-      const slutar = () => (bryt(o1) && c > 1.2 ? Math.ceil(c) : antal); let sista = antal;
+      const slutar = () => (bryt(o1) && c > 1.2 ? Math.ceil(c + 0.9) : antal) /* (aldrig mitt i ett hopp) */; let sista = antal;
       while (c < sista - 0.045) {
         sista = Math.min(sista, slutar()); fart += (S.fart * (1 + 0.03 * gung(nu() * 0.7 + o1.fas)) - fart) * (1 - Math.exp(-dt() * 7)); f = Math.max(fart, S.fart * 0.75); c = Math.min(sista - 0.045, c + fart * dt());
         q.y = hojden(S, f, c, sista);
@@ -291,8 +291,8 @@ export function ovningar(G) {
     const fria = (TEL ? ['situps'] : PR.forra === 'boll' ? ['situps', 'boll'] : PR.forra || slump() < 0.5 ? ['boll', 'situps'] : ['situps', 'boll']).filter((x) => ledigt(x, folk.find((y) => y !== a && y !== b)));
     if (!fria.length) return; PR.sedan = 0; PR.vad = fria[0]; PR.forra = PR.vad; PR.vem = [a, b]; PR.inne.clear(); PR.klara.clear(); B.kast = 0; B.redo.clear(); B.klart = false; SU.fas = 'gar'; SU.rep = 0; SU.dar = false; PR.delat = false;
   }
-  // (den tredje får inte stå där de ska vara)
-  function ledigt(vad, o3) { const p = o3.mal || [o3.x, o3.z]; const S = MATT.situps; return (vad === 'boll' ? [G.punkt('hejaV'), G.punkt('hejaH')] : [[S.x, S.z], lokalt(S, 0, 44), lokalt(S, 0, 44 + RAKNAR)]).every(([x, z]) => Math.hypot(x - p[0], z - p[1]) > 104); }
+  // (den tredje får inte stå där de ska vara, och bollen kastas inte framför säcken när någon boxas)
+  function ledigt(vad, o3) { if (vad === 'boll' && G.boxar()) return false; const p = o3.mal || [o3.x, o3.z]; const S = MATT.situps; return (vad === 'boll' ? [G.punkt('hejaV'), G.punkt('hejaH')] : [[S.x, S.z], lokalt(S, 0, 44), lokalt(S, 0, 44 + RAKNAR)]).every(([x, z]) => Math.hypot(x - p[0], z - p[1]) > 104); }
   const iPar = (o1) => Boolean(PR.vad && PR.vem.includes(o1) && !PR.klara.has(o1));
   function* par(o1) { if (slut()) { PR.klara.add(o1); return; } PR.inne.add(o1); yield* (PR.vad === 'boll' ? boll : situps)(o1); o1.mal = null; o1.blick = null; o1.minNu = 'bas'; PR.klara.add(o1); }
   const med = (o1) => PR.vem.find((x) => x !== o1);
@@ -459,7 +459,7 @@ export function ovningar(G) {
   // håller på: då vilar hen hellre)
   const kan = (o1, n) => {
     const var1 = n === 'rep' && !TEL ? 'rep' : 'tredje'; if (!G.fritt(o1, var1) || (n === 'rep' && (R.hos || (PR.vad && o1.ovn === 'rep')))) return false;
-    return TEL || o1.var === var1 || !['rep', 'tredje'].includes(o1.var) || (!PR.vad && G.fritt(o1, 'hejaV'));
+    return TEL || o1.var === var1 || !(o1.var === 'rep' || (var1 === 'rep' && /^(tredje|sack|handskar)$/.test(o1.var))) || (!PR.vad && G.fritt(o1, 'hejaV'));
   };
   const valbara = (o1) => Object.keys(LISTA).filter((n) => kan(o1, n));
   function valj(o1) {

@@ -144,19 +144,22 @@ export function tungt(G) {
     slut: ['oro', 'slut', 'flam', 0.85, 9],
   };
   const MUN = { dl: { y: 45, w: 21, h: 16, veck: true }, dt: { y: 46, w: 24, h: 17, veck: false }, dj: { y: 46, w: 17, h: 13, veck: false } };
+  function minan(k, [b, o, m, rod, svett]) {
+    const [t, g] = yta(tex[k]);
+    g.clearRect(-50, -34, 100, 46);
+    if (k !== 'dj') sudda(g, k, tex[k]);
+    hetta(g, rod, 0, true);
+    let sk = null;
+    if (k === 'dj') { if (tex.dj_skagg) { const [s, q] = yta(tex.dj_skagg); sudda(q, k, tex.dj_skagg); munnen(q, m, MUN.dj); sk = s; } } else munnen(g, m, MUN[k]);
+    brynen(g, k, b); ogonen(g, k, o); hetta(g, 0, svett);
+    return { bas: t, skagg: sk };
+  }
+  // en till, första gången den behövs (rum-gym-sack.js)
+  const mina = (o1, namn, spec) => { if (!o1.min[namn]) o1.min[namn] = minan(o1.k, spec); };
   function miner(k) {
     const ut = {};
-    for (const [namn, [b, o, m, rod, svett]] of Object.entries(MINER)) {
-      const [t, g] = yta(tex[k]);
-      g.clearRect(-50, -34, 100, 46);
-      if (k !== 'dj') sudda(g, k, tex[k]);
-      hetta(g, rod, 0, true);
-      let sk = null;
-      if (k === 'dj') { if (tex.dj_skagg) { const [s, q] = yta(tex.dj_skagg); sudda(q, k, tex.dj_skagg); munnen(q, m, MUN.dj); sk = s; } } else munnen(g, m, MUN[k]);
-      brynen(g, k, b); ogonen(g, k, o); hetta(g, 0, svett);
-      ut[namn] = { bas: t, skagg: sk };
-    }
-    ut.flam.blund = ut.pust.blund = ut.slut.bas; ut.fokus.blund = ut.fokusblund.bas;
+    for (const [namn, spec] of Object.entries(MINER)) ut[namn] = minan(k, spec);
+    ut.flam.blund = ut.slut.bas; ut.pust.blund = ut.slut.bas; ut.fokus.blund = ut.fokusblund.bas;
     return ut;
   }
 
@@ -397,5 +400,5 @@ export function tungt(G) {
   function brostet(o1) { const m = 0.24 + 0.76 * Math.max(o1.slut, o1.flas * 0.5); const a = G.andas(o1); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
 
   function ny(o1) { Object.assign(o1.min, miner(o1.k)); Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
-  return { ny, betala, andan, vila, minen, trott, brostet, droppar };
+  return { ny, mina, betala, andan, vila, minen, trott, brostet, droppar };
 }

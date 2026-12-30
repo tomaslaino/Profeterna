@@ -67,8 +67,9 @@ export function klicken(G) {
     let n = nasta(); while (n === 'kyss') n = nasta();
     return n;
   }
-  const vilar = (o1) => !haller(o1) && o1.P.a.every((a) => a.t === 'vila');
-  const fri = (o1, i) => (o1.P.a[i].t === 'vila' && !haller(o1)) || slapper(o1);
+  // (med boxhandskar på går det inte att visa några fingrar: då nickar hen)
+  const vilar = (o1) => !o1.handskar && !haller(o1) && o1.P.a.every((a) => a.t === 'vila');
+  const fri = (o1, i) => !o1.handskar && ((o1.P.a[i].t === 'vila' && !haller(o1)) || slapper(o1));
   function klick(o1) {
     const t = nu(); const h = o1.klickt; const nyss = h && h.at != null && t < h.slut ? h : null;
     // (ett klick medan armen är på väg upp räknas inte: annars byter hen tecken direkt)
