@@ -27,6 +27,7 @@ const R = 36; // säckens radie
 const HL = 130; // halva längden
 const RING = HL + 44; // från mitten till ringen där remmarna möts
 const PAR = 75; // massorna, så långt från mitten att den vrider sig som en riktig säck
+const STUDS = 5; // så högt studsar den som studsar
 const LG = 39; // från handleden till knogarna i handsken
 const TYNGD = 2300; // (figurerna är tre meter höga, så allt faller fortare än i verkligheten)
 
@@ -34,17 +35,17 @@ const TYNGD = 2300; // (figurerna är tre meter höga, så allt faller fortare �
 // paus mellan sakerna; mod: hur ofta hen slår utan att säcken är framme; val: vad hen gör, och hur ofta.
 const STIL = {
   dl: {
-    studs: 0, takt: 0, huk: 8, bred: 1.12, vrid: -0.4, lut: 0.11, D: 156, paus: [0.45, 1.1], mod: 0.35, hojd: 0.1,
+    studs: 0, takt: 0, huk: 8, bred: 1.12, vrid: -0.4, lut: 0.11, D: 180, paus: [0.45, 1.1], mod: 0.35, hojd: 0.1,
     val: { ettva: 2.2, krok: 2, sving: 3.4, smatter: 1.3, front: 1.3, lag: 0.9, ihop: 1, nasa: 0.8, ont: 0 },
     gard: [[-23, -20, 40, 0.5], [27, -25, 58, 0.55]],
   },
   dt: {
-    studs: 1, takt: 2.5, huk: 6, bred: 0.92, vrid: -0.46, lut: 0.08, D: 150, paus: [0.25, 0.8], mod: 0.6, hojd: 0,
+    studs: 1, takt: 2.5, huk: 6, bred: 0.92, vrid: -0.46, lut: 0.08, D: 170, paus: [0.25, 0.8], mod: 0.6, hojd: 0,
     val: { jabbar: 4, ettva: 1.6, smatter: 1.6, duckar: 2.4, shuffle: 1.6, lag: 1.5, front: 0.8, nasa: 1, kom: 1 },
-    gard: [[-17, -10, 50, 0.95], [20, -6, 60, 0.9]],
+    gard: [[-17, -4, 50, 0.95], [20, 0, 60, 0.9]],
   },
   dj: {
-    studs: 0.35, takt: 1.75, huk: 14, bred: 1.3, vrid: -0.6, lut: 0.03, D: 168, paus: [0.5, 1.2], mod: 0.3, hojd: 0.05,
+    studs: 0.35, takt: 1.75, huk: 14, bred: 1.3, vrid: -0.6, lut: 0.03, D: 192, paus: [0.5, 1.2], mod: 0.3, hojd: 0.05,
     val: { hog: 3.2, front: 2.2, lag: 1.2, ettva: 1.4, krok: 0.8, kata: 1.7, kom: 1.4, sving: 0.6 },
     gard: [[-34, 6, 34, 0.7], [15, -34, 74, 0.2]],
   },
@@ -56,7 +57,7 @@ const SLAG = {
   jab: { upp: 0.07, ut: 0.1, hem: 0.2, psi: 0.05, stot: 15, bage: 0, djup: 3.5, trott: 0.025, bak: 0.35 },
   rak: { upp: 0.15, ut: 0.12, hem: 0.3, psi: 0.08, stot: 42, bage: 3, djup: 7, trott: 0.05, bak: 0.8 },
   krok: { upp: 0.2, ut: 0.15, hem: 0.34, psi: 1.0, stot: 52, bage: 20, djup: 8, trott: 0.06, bak: 1 },
-  sving: { upp: 0.5, ut: 0.2, hem: 0.5, psi: 0.62, stot: 84, bage: 34, djup: 11, trott: 0.12, bak: 1.6 },
+  sving: { upp: 0.5, ut: 0.2, hem: 0.5, psi: 0.62, stot: 122, bage: 34, djup: 11, trott: 0.12, bak: 1.6 },
 };
 
 export function sacken(G) {
@@ -99,8 +100,10 @@ export function sacken(G) {
           const s = kl(n1.subVectors(q.p, C).dot(a), -HL, HL); n1.copy(C).addScaledVector(a, s).sub(q.p); const l = n1.length(); const djup = q.r + R - l;
           if (djup <= 0 || l < 1) continue;
           n1.multiplyScalar(1 / l); const [w0, w1] = vikt(s); const m = djup / (w0 * w0 + w1 * w1);
-          const fart = -(w0 * f[0].dot(n1) + w1 * f[1].dot(n1)); if (fart > q.fart) { q.fart = fart; q.n.copy(n1); }
-          p[0].addScaledVector(n1, m * w0); p[1].addScaledVector(n1, m * w1);
+          const fart = -(w0 * f[0].dot(n1) + w1 * f[1].dot(n1)); if (fart > q.fart) q.fart = fart;
+          // (flyttas ut utan att det blir fart av det: den stannar mot kroppen och trycks undan, den studsar inte)
+          const ut = Math.max(0, Math.min(45, djup * 9) + fart) * h * (1 / (w0 * w0 + w1 * w1));
+          for (const [i, w] of [[0, w0], [1, w1]]) { p[i].addScaledVector(n1, m * w); fore[i].addScaledVector(n1, m * w); p[i].addScaledVector(n1, ut * w); }
         }
       }
       for (const i of [0, 1]) f[i].subVectors(p[i], fore[i]).multiplyScalar(1 / h);
@@ -135,12 +138,12 @@ export function sacken(G) {
     const px = v.LATT ? 512 : 1024;
     const karta = v.canvasTex(px, px, (g, W) => {
       g.save(); g.scale(W / 1024, W / 1024); const H = 1024; W = 1024;
-      g.fillStyle = '#7d4027'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#6b3520'; g.fillRect(0, 0, W, H);
       for (let i = 0; i < 260; i++) { const x = r1() * W; const y = r1() * H; const s = 20 + r1() * 90; const q = g.createRadialGradient(x, y, 0, x, y, s); const c = r1() < 0.55 ? '40,16,8' : '176,112,72'; q.addColorStop(0, `rgba(${c},${0.05 + r1() * 0.09})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(x - s, y - s, s * 2, s * 2); }
       // trycket, vänt mot rummet
-      g.fillStyle = '#e9dcbc'; g.textAlign = 'center'; g.font = '92px "Alfa Slab One"'; g.fillText('TRETTON', W / 2, 318); g.fillRect(W / 2 - 214, 344, 428, 9); g.fillRect(W / 2 - 214, 218, 428, 9);
+      g.fillStyle = '#d8c9a4'; g.textAlign = 'center'; g.font = '66px "Alfa Slab One"'; g.fillText('TRETTON', W / 2, 306); g.fillRect(W / 2 - 152, 328, 304, 7); g.fillRect(W / 2 - 152, 234, 304, 7);
       // (slaget har nött bort det mesta på mitten: ljust, matt läder och fina sprickor)
-      for (let i = 0; i < 700; i++) { const x = W / 2 + (r1() - 0.5) * 520; const y = 210 + r1() * 150; g.strokeStyle = `rgba(${r1() < 0.8 ? '118,60,36' : '70,32,18'},${0.4 + r1() * 0.5})`; g.lineWidth = 0.8 + r1() * 2.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r1() - 0.5) * 30, y + (r1() - 0.5) * 16); g.stroke(); }
+      for (let i = 0; i < 620; i++) { const x = W / 2 + (r1() - 0.5) * 380; const y = 222 + r1() * 122; g.strokeStyle = `rgba(${r1() < 0.8 ? '104,52,31' : '62,28,16'},${0.4 + r1() * 0.5})`; g.lineWidth = 0.8 + r1() * 2.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r1() - 0.5) * 30, y + (r1() - 0.5) * 16); g.stroke(); }
       for (let i = 0; i < 60; i++) { const x = r1() * W; const y = 330 + r1() * 330; const s = 30 + r1() * 70; const q = g.createRadialGradient(x, y, 0, x, y, s); q.addColorStop(0, `rgba(196,140,98,${0.08 + r1() * 0.16})`); q.addColorStop(1, 'rgba(196,140,98,0)'); g.fillStyle = q; g.fillRect(x - s, y - s, s * 2, s * 2); }
       for (let i = 0; i < 240; i++) { const x = r1() * W; const y = 300 + r1() * 460; g.strokeStyle = `rgba(44,18,8,${0.12 + r1() * 0.3})`; g.lineWidth = 0.6 + r1(); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + (r1() - 0.5) * 30, y + 8, x + (r1() - 0.5) * 40, y + 10 + r1() * 26); g.stroke(); }
       // sömmarna
@@ -222,8 +225,8 @@ export function sacken(G) {
     const S = { x: o1.x, z: o1.z, vr: o1.vr }; const st = STIL[o1.k]; const k = {}; for (const n of KAN) k[n] = [0, 0];
     const r = V(0, 0, 0);
     o1.bx = {
-      S, vS: [0, 0, 0], st, k, add: {}, w: 9, fi: Math.atan2(M.x - o1.x, M.z - o1.z), D: st.D, Dn: null, b: 0, studs: 0, studsM: 1, taT: 0,
-      fot: o1.P.f.map((x) => { r.set(0, 0, 1).applyQuaternion(x.q); return { x: x.p.x, z: x.p.z, vr: Math.atan2(r.x, r.z), v: 0, y: 0 }; }), steg: null, flykt: null, spark: null, vin: null, kn: 0, knT: -9, traff: 0,
+      S, vS: [0, 0, 0], st, k, add: {}, w: 9, fi: Math.atan2(M.x - o1.x, M.z - o1.z), D: st.D, Dn: null, b: 0, studs: 0, studsM: 1,
+      fot: o1.P.f.map((x) => { r.set(0, 0, 1).applyQuaternion(x.q); return { x: x.p.x, z: x.p.z, vr: Math.atan2(r.x, r.z), v: 0, y: 0 }; }), steg: null, flykt: null, spark: null, vin: null, sank: 0, traff: 0,
       arm: [0, 1].map(() => ({ nu: 'gard', fr: null, f: 1, tid: 0.2, T: nu(), wb: 0, wt: 0, typ: null, y: 0, nar: 9, djup: 0 })), blick: null, forra: [], par: 0,
     };
     return o1.bx;
@@ -247,12 +250,14 @@ export function sacken(G) {
     ont: (o1, i, s, T) => ({ p: V(s * (o1.F.w - 2 + 3 * Math.sin(T * 29)), o1.F.torso * 0.34 + 2.5 * Math.sin(T * 25 + 1), o1.F.depth + 26), y: V(-s * 0.35 + 0.35 * Math.sin(T * 29), -0.45, 0.8), z: V(s * 0.6, 0.7, 0.2), pole: V(s, -0.3, -0.7) }),
     // kom igen då: den främre handsken vinkar åt säcken
     kom: (o1, i, s, T) => { const u = Math.max(0, Math.sin((T - 0.2) * 8.4)); return { p: V(s * 13, o1.F.torso - 26, o1.F.depth + 44 - 6 * u), y: V(-s * 0.1, 0.25 + 1.1 * u, 1 - 0.9 * u), z: V(0, -1, 0.35), pole: V(s * 0.6, -1, -0.1) }; },
+    // garden nere: handskarna vid höfterna, bröstet fram
+    stolt: (o1, i, s) => ({ p: V(s * (o1.F.w + 13), o1.F.torso * 0.24, o1.F.depth * 0.75), y: V(-s * 0.5, -0.75, 0.45), z: V(s * 0.6, 0.2, 0.7), pole: V(s, 0.1, -0.6) }),
     // händerna längs sidorna, för bugningen
     rak: (o1, i, s) => ({ p: V(s * (o1.F.w * 0.98), -5, o1.F.depth * 0.5), y: V(-s * 0.05, -1, 0.1), z: V(s, 0, 0), pole: V(s * 0.4, 0, -1) }),
     // stilen från filmen: den ena handen högt bakom, den andra ritar en cirkel
     kata: (o1, i, s, T) => { const w = T * 3.1; return i ? { p: V(s * (16 + 20 * Math.sin(w)), o1.F.torso - 26 + 20 * Math.cos(w), o1.F.depth + 38), y: V(-s * 0.3, 0.6 + 0.4 * Math.cos(w), 0.7), z: V(s * 0.3, 0.2, 1), pole: V(s, -0.6, -0.1) } : { p: V(s * 46, o1.F.torso + 22, -6), y: V(-s * 0.35, 0.7, 0.65), z: V(s * 0.4, 0.8, -0.2), pole: V(s, 0.5, -0.4) }; },
     // håller i säcken så att den hänger still (i rummets axlar)
-    haller(o1, i, s) { const X = o1.bx; const y = o1.P.h.y + o1.F.torso * 0.72; const q = ytan(X.S, y, s * 0.62); return { rum: true, p: q.p.clone().addScaledVector(q.n, 9).add(V(0, -17, 0)), y: V(0, 1, 0).addScaledVector(q.n, -0.35), z: q.n.clone(), pole: sida(X.S.vr, s, -0.9, 0) }; },
+    haller(o1, i, s) { const X = o1.bx; const y = o1.P.h.y + o1.F.torso * 0.72; const q = ytan(X.S, y, s * 0.62); return { rum: true, p: q.p.clone().addScaledVector(q.n, 16).add(V(0, -17, 0)), y: V(0, 1, 0).addScaledVector(q.n, -0.35), z: q.n.clone(), pole: sida(X.S.vr, s, -0.9, 0) }; },
   };
   const sida = (vr, x, y, z) => V(x * Math.cos(vr) + z * Math.sin(vr), y, -x * Math.sin(vr) + z * Math.cos(vr));
   // byter läge på en arm (eller båda, i null) på så lång tid
@@ -266,14 +271,14 @@ export function sacken(G) {
     let hopp = 0; const studsar = X.studs > 0.12;
     if (studsar || X.flykt) {
       const b0 = X.b; X.b += d * (X.st.takt || 2) * (1 - 0.25 * o1.flas); const n = Math.floor(X.b) > Math.floor(b0); const u = X.b - Math.floor(X.b);
-      if (n && !X.steg) X.flykt = X.fot.map((x, j) => { const m = platsen(o1, j); const dx = m.x - x.x; const dz = m.z - x.z; const l = Math.hypot(dx, dz); const k = Math.min(1, 17 / Math.max(l, 1)); return { fr: { ...x }, till: { x: x.x + dx * k, z: x.z + dz * k, vr: x.vr + kl(vinkel(x.vr, m.vr), -0.5, 0.5) } }; });
+      if (n && !X.steg) X.flykt = X.fot.map((x, j) => { const m = platsen(o1, j); const dx = m.x - x.x; const dz = m.z - x.z; const l = Math.hypot(dx, dz); const k = Math.min(1, 34 / Math.max(l, 1)); return { fr: { ...x }, till: { x: x.x + dx * k, z: x.z + dz * k, vr: x.vr + kl(vinkel(x.vr, m.vr), -0.5, 0.5) } }; });
       const L1 = 0.44; if (X.flykt) {
-        const hf = 3.4 * X.studs;
+        const hf = STUDS * X.studs;
         X.fot.forEach((x, j) => { if (X.spark && X.spark.j === j) return; const w = kl((u - 0.03 * (1 - j)) / L1); const q = X.flykt[j]; const e = mjuk(w); x.x = lerp(q.fr.x, q.till.x, e); x.z = lerp(q.fr.z, q.till.z, e); x.vr = lerp(q.fr.vr, q.till.vr, e); x.y = 4 * hf * w * (1 - w); });
         if (u > L1 + 0.04) X.flykt = null;
         hopp = u < L1 ? 4 * hf * (u / L1) * (1 - u / L1) : 0;
       }
-      if (u >= L1) hopp = -4 * 3.4 * X.studs * ((1 - L1) / (Math.PI * L1)) * Math.sin(Math.PI * ((u - L1) / (1 - L1)));
+      if (u >= L1) hopp = -4 * STUDS * X.studs * ((1 - L1) / (Math.PI * L1)) * Math.sin(Math.PI * ((u - L1) / (1 - L1)));
     }
     if ((!studsar && !X.flykt) || X.steg) {
       if (!X.steg) {
@@ -315,7 +320,8 @@ export function sacken(G) {
     P.f = X.fot.map(fotP);
     // (höften aldrig högre än att benen räcker)
     const ben = (o1.th + o1.sh) * 0.992; const sock = (j) => V(sp(j) * F.w * 0.4, 0, 0).applyQuaternion(P.qb).add(P.h);
-    for (const j of [0, 1]) { if (X.spark && X.spark.j === j) continue; const q = sock(j); const A = P.f[j].p; const l2 = (q.x - A.x) ** 2 + (q.z - A.z) ** 2; const hog = A.y + Math.sqrt(Math.max(100, ben * ben - l2)); const over = q.y - hog; if (over > -3) P.h.y -= over > 3 ? over : (over + 3) ** 2 / 12; }
+    let sank = 0; for (const j of [0, 1]) { const fri = X.spark && X.spark.j === j ? 150 * X.spark.u : 0; if (fri > 140) continue; const q = sock(j); const A = P.f[j].p; const l2 = (q.x - A.x) ** 2 + (q.z - A.z) ** 2; const hog = A.y + Math.sqrt(Math.max(100, ben * ben - l2)); const over = q.y - hog - fri; if (over > -3) sank = Math.max(sank, over > 3 ? over : (over + 3) ** 2 / 12); }
+    X.sank += (sank - X.sank) * (1 - Math.exp(-d * 15)); P.h.y -= X.sank;
     P.kn = X.fot.map((x) => V(Math.sin(x.vr), 0.12, Math.cos(x.vr)));
     if (X.spark) sparkbenet(o1, P);
     armarna(o1, P, d);
@@ -372,11 +378,11 @@ export function sacken(G) {
   }
 
   // Det av boxaren som säcken tar i: huvudet, bröstet och handskarna i garden
-  const KLOT = [0, 1, 2, 3].map(() => ({ p: V(0, 0, 0), r: 0, fart: 0, n: V(0, 0, 0) }));
+  const KLOT = [0, 1, 2, 3].map(() => ({ p: V(0, 0, 0), r: 0, fart: 0 }));
   function klotet(o1) {
     const X = o1.bx; const ut = []; const lagg = (i, q, r) => { const k = KLOT[i]; k.p.copy(q); k.r = r; k.fart = 0; ut.push(k); };
     lagg(0, huvudet(o1), Math.min(o1.F.head.rx, o1.F.head.rz) * 0.97); lagg(1, V(0, o1.F.torso * 0.6, 0).applyQuaternion(o1.P.q).add(o1.P.h), o1.F.depth + 5);
-    o1.P.a.forEach((x, i) => { const A = X.arm[i]; if (A.typ || A.nu === 'haller' || (A.fr && A.f < 1 && A.nu === 'gard')) return; lagg(2 + i, V(0, 20, 0).applyQuaternion(x.q).add(x.p), 11); });
+    o1.P.a.forEach((x, i) => { const A = X.arm[i]; if (A.typ || !['gard', 'skydd'].includes(A.nu) || A.f < 1) return; lagg(2 + i, V(0, 20, 0).applyQuaternion(x.q).add(x.p), 11); });
     return ut;
   }
 
@@ -422,7 +428,7 @@ export function sacken(G) {
     yield* under(o1, T.ut * tr, (u) => { A.wt = u ** 1.8; });
     o1.flas = Math.min(1, o1.flas + T.trott * (q.kraft || 1)); const kraft = T.stot * (q.kraft || 1) * slump(0.85, 1.12);
     if (A.nar > 1.02) { A.miss = true; yield* snubblar(o1, i, T, stor); return false; }
-    stot(A.m, A.r, kraft); traffen(A.m, A.r, T.djup * (q.kraft || 1)); smack(kraft / 84);
+    stot(A.m, A.r, kraft); traffen(A.m, A.r, T.djup * (q.kraft || 1)); smack(kraft / 110);
     // kvar ett ögonblick, så att det syns att det tog, och tillbaka till garden
     const dj = T.djup * (q.kraft || 1); yield* under(o1, 0.055 + 0.02 * stor, (u) => { A.djup = dj * Math.sin(Math.PI * 0.5 * u); });
     X.w = 11; X.add = {}; X.tryck = 0; A.hem = true;
@@ -434,7 +440,7 @@ export function sacken(G) {
 
   // Luft: armen drar med sig hela kroppen ett halvt varv, och så ett kliv för att inte ramla.
   function* snubblar(o1, i, T, stor) {
-    const X = o1.bx; const A = X.arm[i]; const s = sp(i); X.w = 10; X.add = { vrid: -s * (0.75 + 0.3 * stor), hz: 16 * stor, lut: 0.16 + 0.12 * stor, sida: s * 0.08 * stor, hx: -s * 8 * stor, ner: 5, nick: 0.12 }; const D0 = X.D; if (stor > 0.9) X.Dn = Math.max(96, X.D - 16 * stor);
+    const X = o1.bx; const A = X.arm[i]; const s = sp(i); X.w = 10; X.add = { vrid: -s * (0.75 + 0.3 * stor), hz: 16 * stor, lut: 0.16 + 0.12 * stor, sida: s * 0.08 * stor, hx: -s * 8 * stor, ner: 5, nick: 0.12 }; const D0 = X.D; if (stor > 0.9) X.Dn = X.D - 34 * stor;
     if (stor > 0.9) { o1.minNu = 'aj'; byt(o1, 1 - i, 'balans', 0.22); }
     yield* under(o1, 0.16 + 0.14 * stor);
     A.hem = true; X.vin = stor > 0.9 ? { t: nu(), a: 0.75 * stor } : null; X.add = { ner: 5 }; X.w = 8;
@@ -450,6 +456,13 @@ export function sacken(G) {
     if (slump() < 0.55) { byt(o1, 0, 'nasa', 0.3); yield* under(o1, 0.72); byt(o1, 0, 'gard', 0.28); yield* under(o1, 0.2); }
   }
 
+  // Det där satt. Släpper garden, kliver fram och låter det sjunka in, vänd mot publiken. Säcken är på väg tillbaka.
+  function* beundrar(o1) {
+    const X = o1.bx; lugn(o1); X.studsM = 0; X.w = 6; X.add = { ner: -3, lut: -0.1, vrid: 0.22 }; X.Dn = X.st.D - 78; byt(o1, null, 'stolt', 0.5); X.blick = MOT_EN; const fr = nu();
+    while (nu() - fr < 2.5 && !X.traff) { const s = nu() - fr; const n = Math.sin(Math.PI * kl((s - 0.75) / 0.5)) + Math.sin(Math.PI * kl((s - 1.3) / 0.45)); X.add.nick = 0.2 * n; bild(o1); yield; }
+    X.blick = null; X.Dn = null; if (!X.traff) { byt(o1, null, 'gard', 0.4); lugn(o1); X.studsM = 1; yield* under(o1, 0.3); }
+  }
+
   // Säcken kom tillbaka: på hälarna, garden upp för sent, ett par steg bakåt.
   function* knuffad(o1) {
     const X = o1.bx; const v1 = X.traff; X.traff = 0; for (const A of X.arm) { A.typ = null; A.wt = A.wb = 0; } if (X.spark) X.spark = null;
@@ -462,17 +475,17 @@ export function sacken(G) {
   function* sparka(o1, typ) {
     const X = o1.bx; const { F } = o1; const fr = typ === 'front'; const j = fr && slump() < 0.35 ? 1 : 0; const s = sp(j); const L0 = o1.th + o1.sh; const hog = typ === 'hog';
     // (så nära att benet räcker, tror hen: DT:s ben är för korta)
-    X.Dn = fr ? L0 + R + 22 : Math.max(o1.k === 'dt' ? 104 : 92, L0 * 0.86 + R * 0.7); X.w = 8; X.add = { lut: -0.03, hx: -s * F.w * 0.2, hz: 4 }; byt(o1, j, 'gard', 0.2);
-    yield* under(o1, 0.3); let vantat = 0; while (Math.hypot(X.S.x - M.x, X.S.z - M.z) - X.Dn > 7 && vantat < 0.6) { vantat += dt(); bild(o1); yield; }
+    X.Dn = fr ? L0 + R + 22 : Math.max(o1.k === 'dt' ? slump(97, 112) : 100, L0 * 1.04 + R * 0.6); X.w = 8; X.add = { lut: -0.03, hx: -s * F.w * 0.2, hz: 4 }; byt(o1, j, 'gard', 0.2);
+    yield* under(o1, 0.3); let vantat = 0; const langt = () => Math.max(...X.fot.map((x, k) => { const m = platsen(o1, k); return Math.hypot(m.x - x.x, m.z - x.z); })); while ((Math.hypot(X.S.x - M.x, X.S.z - M.z) - X.Dn > 7 || langt() > 11) && vantat < 1.2) { vantat += dt(); bild(o1); yield; }
     while (X.steg || X.flykt) { bild(o1); yield; }
-    const y = fr ? o1.hoft * slump(0.98, 1.1) : hog ? o1.hoft * slump(1.12, 1.24) : Math.max(M.y0 + 14, o1.hoft * 0.84);
+    const y = fr ? o1.hoft * slump(0.98, 1.1) : hog ? o1.hoft * slump(1.36, 1.5) : Math.max(M.y0 + 14, o1.hoft * 0.84);
     const K = X.spark = { j, typ: fr ? 'front' : 'rund', u: 0, y, djup: 0, nar: 9 }; const st = X.fot[1 - j]; const vr0 = st.vr;
     // knät upp, tyngden över på det andra benet, och bålen lutar emot
-    X.w = 9; X.add = { lut: fr ? -0.2 : -0.22, sida: fr ? 0 : s * 0.12, hx: -s * F.w * 0.32, hz: fr ? 2 : 8, ner: -3, hl: s * 0.16, vrid: fr ? 0.2 : -s * 0.1, nick: 0.1 }; byt(o1, j, 'balans', 0.3); if (hog) byt(o1, 1 - j, 'balans', 0.34); o1.minNu = 'bit';
+    X.w = 9; X.add = { lut: fr ? -0.2 : -0.26, sida: 0, hx: -s * F.w * 0.32, hz: fr ? 2 : 8, ner: -3, hl: s * 0.16, vrid: fr ? 0.2 : -s * 0.1, nick: 0.1 }; byt(o1, j, 'balans', 0.3); if (hog) byt(o1, 1 - j, 'balans', 0.34); o1.minNu = 'bit';
     yield* under(o1, (hog ? 0.36 : 0.27) * trog(o1), (u) => { K.u = u; });
     // och ut: höften vrids in i sparken, och foten hen står på vrids med
-    X.w = 16; X.add = { lut: fr ? -0.34 : hog ? -0.5 : -0.34, sida: fr ? 0 : s * (hog ? 0.3 : 0.2), hx: -s * F.w * 0.3, hz: fr ? 15 : 13, ner: -5, hl: s * 0.34, vrid: fr ? 0.3 : -s * 0.85, hv: -s * 0.15, nick: 0.24, ax: 4 }; if (hog || fr) o1.minNu = 'vral';
-    yield* under(o1, (fr ? 0.16 : 0.15) * trog(o1), (u) => { K.u = 1 + u ** 1.6; if (!fr) st.vr = vr0 - s * 0.7 * mjuk(u); });
+    X.w = 16; X.add = { lut: fr ? -0.34 : hog ? -0.66 : -0.36, sida: fr ? 0 : -s * 0.05, hx: -s * F.w * 0.3, hz: fr ? 15 : 13, ner: -5, hl: s * 0.34, vrid: fr ? 0.3 : -s * 0.85, hv: -s * 0.15, nick: 0.24, ax: 4 }; if (hog || fr) o1.minNu = 'vral';
+    yield* under(o1, (fr ? 0.18 : 0.21) * trog(o1), (u) => { K.u = 1 + u ** 1.6; if (!fr) st.vr = vr0 - s * 0.7 * mjuk(u); });
     o1.flas = Math.min(1, o1.flas + 0.13); const tog = K.nar < 1.04 && K.y > C.y - HL * a.y - 4; const hard = (fr ? 118 : hog ? 92 : 58) * slump(0.88, 1.1);
     if (tog) { stot(K.m, K.n.clone().multiplyScalar(-1), hard); traffen(K.m, K.n, 8); smack(hard / 90); }
     yield* under(o1, tog ? 0.075 : 0.04, (u) => { K.djup = tog ? 7 * u : 0; });
@@ -486,6 +499,7 @@ export function sacken(G) {
     // (hoppar till på ett ben innan det bär)
     yield* under(o1, hog ? 0.5 : 0.22); byt(o1, null, 'gard', 0.4); lugn(o1); yield* under(o1, 0.18);
     // DT missade med en decimeter, och är mycket nöjd ändå
+    if (fr && tog && !X.traff && slump() < 0.5) { yield* beundrar(o1); return; }
     if (!tog && !X.traff) { X.add = { nick: 0.2 }; yield* under(o1, 0.2); X.add = {}; yield* under(o1, 0.2); } else if (hog && !X.traff && slump() < 0.6) yield* oberord(o1);
   }
 
@@ -495,9 +509,9 @@ export function sacken(G) {
   const SAKER = {
     *jabbar(o1) { const n = 2 + Math.floor(slump(0, 2.99)); for (let i = 0; i < n && !o1.bx.traff; i++) { yield* sla(o1, 1, 'jab', { fort: 0.92 }); yield* under(o1, slump(0.03, 0.16)); } },
     *ettva(o1) { yield* sla(o1, 1, 'jab'); if (!o1.bx.traff) { const tog = yield* sla(o1, 0, 'rak'); if (tog && slump() < 0.22) yield* aj(o1, 0); } },
-    *krok(o1) { const i = slump() < 0.6 ? 1 : 0; const tog = yield* sla(o1, i, 'krok'); if (tog && !o1.bx.traff && slump() < 0.4) yield* sla(o1, 1 - i, 'krok'); else if (tog && slump() < 0.2) yield* aj(o1, i); },
+    *krok(o1) { const i = slump() < 0.6 ? 1 : 0; const tog = yield* sla(o1, i, 'krok'); if (tog && !o1.bx.traff && slump() < 0.4) yield* sla(o1, 1 - i, 'krok'); else if (tog && !o1.bx.traff && slump() < 0.3) yield* beundrar(o1); else if (tog && slump() < 0.2) yield* aj(o1, i); },
     // den stora: allt hen har, från golvet och bakifrån
-    *sving(o1) { const X = o1.bx; X.add = { ner: 4 }; yield* under(o1, 0.12); const tog = yield* sla(o1, 0, 'sving'); if (tog) { if (slump() < 0.42) yield* aj(o1, 0); else { X.add = { nick: 0.22, ner: -2 }; yield* under(o1, 0.24); X.add = {}; yield* under(o1, 0.3); } } },
+    *sving(o1) { const X = o1.bx; X.add = { ner: 4 }; yield* under(o1, 0.12); const tog = yield* sla(o1, 0, 'sving'); if (tog) { const u = slump(); if (u < 0.34) yield* aj(o1, 0); else if (u < 0.78) yield* beundrar(o1); else { X.add = { nick: 0.22, ner: -2 }; yield* under(o1, 0.24); X.add = {}; yield* under(o1, 0.3); } } },
     // så många slag som möjligt, och sedan är luften slut
     *smatter(o1) {
       const n = 6 + Math.floor(slump(0, 4.99)); o1.minNu = 'bit'; for (let i = 0; i < n && !o1.bx.traff; i++) { o1.minNu = i > n / 2 ? 'vral' : 'bit'; const T = SLAG.jab; const A = o1.bx.arm[i % 2]; const X = o1.bx; const s = sp(i % 2); if (A.nu !== 'gard') byt(o1, i % 2, 'gard', 0.1); A.typ = 'jab'; A.y = hojden(o1) + 6; A.wb = 0; A.hem = false; X.w = 20; X.add = { vrid: 0.4 - s * 0.24, hz: 6, lut: 0.08, ner: 3 };
@@ -547,7 +561,7 @@ export function sacken(G) {
   }
 
   // det som inte görs två gånger i rad
-  function valj(o1) { const X = o1.bx; const l = Object.entries(X.st.val).filter(([n, w]) => w && !X.forra.includes(n) && !(o1.flas > 0.75 && ['smatter', 'sving', 'hog'].includes(n))); let r = slump(0, l.reduce((s, x) => s + x[1], 0)); for (const [n, w] of l) { r -= w; if (r <= 0) { X.forra = [n, X.forra[0]]; return n; } } return 'nasa'; }
+  function valj(o1) { const X = o1.bx; if (X.tur && X.tur.length) return X.tur.shift(); const l = Object.entries(X.st.val).filter(([n, w]) => w && !X.forra.includes(n) && !(o1.flas > 0.75 && ['smatter', 'sving', 'hog'].includes(n))); let r = slump(0, l.reduce((s, x) => s + x[1], 0)); for (const [n, w] of l) { r -= w; if (r <= 0) { X.forra = [n, X.forra[0]]; return n; } } return 'nasa'; }
 
   // Händerna mot spiken, medan hen står vid väggen (u: hur nära, resten är hur hen står)
   function vidSpiken(o1) {
@@ -559,7 +573,7 @@ export function sacken(G) {
     const P = star(o1); const F = o1.F; P.a = [0, 1].map((i) => { const s = sp(i); const u = Math.max(0, Math.sin(T * 6 + i * Math.PI)); const y = V(-s * 0.55, 0.35, 0.7).normalize().applyQuaternion(P.q); return { p: torso(P, V(s * (23 + 3 * u), F.torso * 0.42 + 4 * u, F.depth + 19)), q: handQ(y, V(s * 0.4, 0.8, 0.1).applyQuaternion(P.q)), pole: sida(o1.vr, s, -0.6, -0.2).normalize(), t: 'vila', led: NOLL }; }); return P;
   }
   const HS = { x: MATT.handskar.x + 6, z: MATT.BAK + 80, vr: Math.PI - 0.12 };
-  const PLATS = { x: M.x - Math.sin(M.fi) * 156, z: M.z - Math.cos(M.fi) * 156, vr: M.fi };
+  const PLATS = { x: M.x - Math.sin(M.fi) * 180, z: M.z - Math.cos(M.fi) * 180, vr: M.fi };
   const sikte = V(M.x, 200, M.z);
 
   // Hela rundan: handskarna, uppvärmningen, några ronder saker i en ny ordning varje gång, och handskarna tillbaka.
@@ -606,5 +620,5 @@ export function sacken(G) {
   function skugga(satt) { satt(axeln(M.y0 + 30), R * 0.94); }
 
   ner(); stall();
-  return { finns: true, lust, boxar, steg, stall, skugga, huvud, ny, stallning, SAKER, sla, sparka, stot, C, a, f, p, M, TEL, tar, slapper, bugar, tackar, knuffad, garde, get vem() { return vem; }, satt: (o1) => { vem = o1; }, tvinga(o1) { tvungen = o1; } };
+  return { finns: true, lust, boxar, steg, stall, skugga, huvud, ny, stallning, SAKER, sla, sparka, stot, C, a, f, p, M, TEL, tar, slapper, bugar, tackar, knuffad, beundrar, garde, get vem() { return vem; }, satt: (o1) => { vem = o1; }, tvinga(o1) { tvungen = o1; } };
 }
