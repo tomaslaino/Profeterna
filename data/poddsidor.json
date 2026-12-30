@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-30T02:32:56.834Z",
+ "uppdaterad": "2026-12-30T02:49:36.135Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2885,10 +2885,10 @@
     "Sunderland"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-30T01:53:02.443Z",
-   "rubrik": "Unitedpodden fruktar segern som kan stoppa januariköpen",
+   "skriven": "2026-12-30T02:49:36.135Z",
+   "rubrik": "Sunderlands plan: vänta tills Old Trafford börjar bua",
    "ingress": null,
-   "summering": "United-supportrarna ser ett lag som bara vågar pressa hemma och oroar sig för vad en seger gör med ägarnas plånbok. I Sunderland handlar det om Tutierovs slit kontra Isidors klass, och en poäng räcker gott.",
+   "summering": "United har spelare som enligt de egna supportrarna fruktar läktaren, och en Rashford som ingen buar åt. Sunderland ser mer organiserade ut än på länge och nöjer sig gärna med en poäng.",
    "delar": [
     {
      "lag": "Manchester United",
@@ -2898,6 +2898,13 @@
        "avsnitt": "The Tactics Show: Wide Overloads and Runners in Behind",
        "datum": "2026-12-29",
        "adress": "https://podcasts.apple.com/gb/podcast/no-question-about-that-a-manchester-united-podcast/id327751771?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "United We Stand Podcast",
+       "avsnitt": "United We` Stand podcast 756. A win and clean sheet.",
+       "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/united-we-stand-podcast/id1096678620?uo=4",
        "typ": "podd"
       },
       {
@@ -3037,16 +3044,16 @@
        ]
       },
       {
-       "amne": "match",
+       "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna är glada att matchen inte spelas på Stadium of Light. De varnar ändå för att det fysiska Sunderland blir mycket svårare än Forest i duellerna, och att Uniteds svagare spelare kan förlora dem om laget pressar lika högt.",
+         "t": "Supporterföreningen MUST menar att den dåliga stämningen kring klubben syns på planen. Spelarna är rädda att misslyckas och tar inte de kreativa riskerna, eftersom de väntar sig burop från läktaren.",
          "s": "o",
          "podd": [
-          "No Question About That - a Manchester United podcast"
+          "United We Stand Podcast"
          ],
          "datum": [
-          "2026-12-29"
+          "2026-12-28"
          ],
          "typ": "podd"
         }
@@ -3054,25 +3061,34 @@
       }
      ],
      "text": [
-      "I podden No Question About That är det en seger som skrämmer: den kan få ägarna att strunta i både en nia och en snabb vänsterfotad mittback i januari.",
-      "I spelet ser värdarna ett lag som bara vågar pressa högt på Old Trafford. Den här gången är det visserligen hemmamatch. Men Sunderland är betydligt mer fysiskt än Forest, och med lika hög press riskerar lagets svagare spelare att förlora duellerna.",
-      "Arenan har å sin sida aldrig vänt sig mot Marcus Rashford, och hans mål mot Forest var säsongens mest omtyckta där."
+      "Supporterföreningen MUST tror att Uniteds problem sitter lika mycket på läktaren som på planen. Spelarna är rädda att misslyckas och avstår från de kreativa riskerna, eftersom de väntar sig burop.",
+      "Undantaget heter Marcus Rashford. I United We Stand Podcast var det hans löpningar i djupled som drog med sig Bruno Fernandes och Bryan Mbeumo mot Forest, och man vill ha honom kvar på backlinjens axel.",
+      "Han har också en särställning på arenan: trots disciplinproblem och två misslyckade lån blev hans mål mot Forest säsongens mest omtyckta."
      ],
      "citat": {
-      "sagt": "Jim Ratcliffe sitter säkert i Monaco och tänker: vi kanske inte behöver lägga så mycket pengar i vinter ändå.",
+      "sagt": "Inte ens när Rashford har underpresterat och haft det lite tungt har någon gett sig på honom för det.",
       "vem": null,
       "podd": "No Question About That - a Manchester United podcast",
       "typ": "podd",
       "datum": "2026-12-28"
      },
      "namn": [
-      "Marcus Rashford"
+      "Marcus Rashford",
+      "Bruno Fernandes",
+      "Bryan Mbeumo"
      ],
-     "paSpel": "Säsongens första två raka ligasegrar, och kanske ägarnas ursäkt att snåla."
+     "paSpel": "Att visa att Forestmatchen var ett steg framåt, inte före två bakåt."
     },
     {
      "lag": "Sunderland",
      "kallor": [
+      {
+       "podd": "Haway The Podcast – Sunderland AFC",
+       "avsnitt": "MATCH PREVIEW | Man Utd vs Sunderland | Can We Pile The Pressure On?",
+       "datum": "2026-12-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/haway-the-podcast-sunderland-afc/id1800684854?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Haway The Podcast – Sunderland AFC",
        "avsnitt": "Luke O'Nien for England?! | Is Tutierov A Better Fit Than Isidor? | Unfiltered",
@@ -3118,16 +3134,16 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
+       "amne": "trupp",
        "punkter": [
         {
-         "t": "Med Nilson Angulo avstängd räknar värdarna med Isidor och Tutierov tillsammans på topp på Old Trafford. Pressen från de två på topp mot Everton var säsongens bästa, så de tror inte att Le Bris går tillbaka till en ensam anfallare.",
-         "s": "o",
+         "t": "Det går rykten om att Habib Diarra har fått en känning och att även Dayann Methalie har problem. Inget är bekräftat, och värdarna är irriterade över att skadenyheter läcker ut från klubben dagen före matcherna.",
+         "s": "h",
          "podd": [
           "Haway The Podcast – Sunderland AFC"
          ],
          "datum": [
-          "2026-12-29"
+          "2026-12-30"
          ],
          "typ": "podd"
         }
@@ -3136,6 +3152,17 @@
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Supportrarna ser en paradox. Med Brian Brobbey på topp ser spelet bättre ut i nästan all statistik, men laget tar fler poäng utan honom. Sedan han skadades har Sunderland gjort två mål från spel i var och en av de senaste tre matcherna.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna ser bytet till tre mittbackar och wingbacks som förklaringen till lyftet. Fler spelare kommer högt upp i banan, och kantspelarna gör mer nytta när de spelar högt och smalt.",
          "s": "o",
@@ -3148,6 +3175,17 @@
          "typ": "forum"
         },
         {
+         "t": "United har släppt in flest mål på hörnor, frisparkar och inkast, och fyra av Sunderlands sex mål sedan bytet till fembackslinje har kommit just så. Wilson Isidor anses dessutom få fler frisparkar än Brobbey.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Luke O'Nien har enligt värdarna varit Sunderlands bästa spelare de senaste sex till åtta veckorna. Sedan han kom tillbaka i laget har han blivit bättre och knappt gjort ett misstag, och hans passningsspel med båda fötterna underskattas.",
          "s": "o",
          "podd": [
@@ -3157,50 +3195,6 @@
           "2026-12-29"
          ],
          "typ": "podd"
-        },
-        {
-         "t": "Conor Bromley anser att Tymur Tutierov passar Sunderlands spelsätt bättre än Wilson Isidor tack vare sin pressning och sina löpningar. Han medger samtidigt att Tutierov inte är den bättre spelaren.",
-         "s": "o",
-         "podd": [
-          "Haway The Podcast – Sunderland AFC"
-         ],
-         "datum": [
-          "2026-12-29"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Värdarna har sett att Sunderland blir sämre när Tutierov byts ut. Mot Crystal Palace dominerade laget efter paus men tappade allt driv när han gick av efter ungefär 65 minuter, eftersom hans press mot backlinjen försvann.",
-         "s": "h",
-         "podd": [
-          "Haway The Podcast – Sunderland AFC"
-         ],
-         "datum": [
-          "2026-12-29"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Isidor har bättre avslut och teknik, men när det inte går för honom försvinner han ur matcherna. Tutierov fortsätter däremot att jobba utan boll och störa mittbackarna även när han spelar dåligt.",
-         "s": "o",
-         "podd": [
-          "Haway The Podcast – Sunderland AFC"
-         ],
-         "datum": [
-          "2026-12-29"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Supportrarna vill att Régis Le Bris håller fast vid tre mittbackar med Trai Hume som vingback. De tycker att han har vågat pröva något nytt och hittat en uppställning som fungerar, till skillnad från David Moyes som aldrig ändrar något.",
-         "s": "o",
-         "podd": [
-          "Wise Men Say"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
         }
        ]
       },
@@ -3208,13 +3202,40 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Värdarna menar att de egna supportrarna systematiskt underskattar spelare som kommit via akademin eller lägre divisioner, som O'Nien, Trai Hume och Tutierov. Hade samma spelare köpts dyrt hade de hyllats för samma prestationer.",
+         "t": "Värdarna menar att laget har blivit mer organiserat sedan lagkaptenen Granit Xhaka försvann och att andra har klivit fram som ledare. Målen kommer nu på inkast, frisparkar och tidiga inlägg, och det struntar de i.",
          "s": "o",
          "podd": [
           "Haway The Podcast – Sunderland AFC"
          ],
          "datum": [
-          "2026-12-29"
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Bortasegern mot Everton ses som mallen. Där började Evertons fans bua och gnälla efter en kvart när laget inte fick som det ville, och samma sak har de sett hända på Old Trafford den här säsongen.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Den viktigaste duellen är enligt supportrarna Jules Ahoka mot Bruno Fernandes. Ahoka har enligt dem de bästa defensiva siffrorna av alla defensiva mittfältare under 23 år i Europa.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2026-12-30"
          ],
          "typ": "podd"
         }
@@ -3222,27 +3243,24 @@
       }
      ],
      "text": [
-      "I podden Haway The Podcast hävdar en av värdarna att Tymur Tutierov passar spelet bättre än Wilson Isidor, fast han inte är den bättre spelaren.",
-      "När Tutierov byts ut försvinner pressen och laget tappar drivet. Isidor blir i stället osynlig när det går dåligt för honom. Att Régis Le Bris har valt Tutierov före rekordvärvningen Malick Fofana säger enligt värdarna allt om hur tränaren värderar honom.",
-      "De tycker också att supportrarna snålar med beröm åt spelare utan dyr prislapp och kallar Luke O'Nien lagets bästa på senare tid."
+      "I Haway The Podcast är Evertonmatchen mallen: där började hemmapubliken bua och gnälla efter en kvart, och samma sak har man sett hända på Old Trafford den här säsongen.",
+      "Lagkaptenen Granit Xhaka saknas inte heller. Andra har klivit fram som ledare, och att målen nu kommer på inkast, frisparkar och tidiga inlägg bryr sig ingen om.",
+      "Mer delade är meningarna om Tymur Tutierov. Conor Bromley tycker att han passar spelsättet bättre än Wilson Isidor, fast han inte är den bättre spelaren. Mot Crystal Palace tappade laget allt driv när han byttes ut."
      ],
      "citat": {
-      "sagt": "Vi som supporterskara ger verkligen inte spelarna tillräckligt med erkännande, kanske för att utgångspunkten inte var en övergång för 50 miljoner pund.",
+      "sagt": "Vi förlorade Granit Xhaka, och plötsligt ser vi mer organiserade ut.",
       "vem": null,
       "podd": "Haway The Podcast – Sunderland AFC",
       "typ": "podd",
-      "datum": "2026-12-29"
+      "datum": "2026-12-30"
      },
      "namn": [
+      "Granit Xhaka",
       "Tymur Tutierov",
-      "Wilson Isidor",
-      "Tutierov",
-      "Isidor",
-      "Régis Le Bris",
-      "Malick Fofana",
-      "Luke O'Nien"
+      "Conor Bromley",
+      "Wilson Isidor"
      ],
-     "paSpel": "Ingen större press: en poäng räcker, och Hull väntar hemma 2 januari."
+     "paSpel": "Inte mycket: en poäng räcker gott, helst före Hull hemma den 2 januari."
     }
    ]
   },
