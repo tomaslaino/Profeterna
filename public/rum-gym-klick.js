@@ -172,6 +172,7 @@ export function klicken(G) {
   // räcker halsen dit? (inte för den som ligger eller har ansiktet i mattan)
   const ser = (o1, p) => { const d = p.clone().sub(huvudet(o1)).normalize().applyQuaternion(qi.copy(o1.P.q).invert()); return d.z > 0.12 && Math.abs(Math.atan2(d.x, d.z)) < 1.35 && !pamattan(o1); };
   function blick(o1) {
+    if (o1.sover) return null; // (rum-gym-somn.js)
     if ((pagar(o1) || pekad === o1 || (o1.svar && svaren(o1).length)) && ser(o1, MOT_EN)) return MOT_EN;
     if (sg.o1 === o1 && nu() - sg.at < KVAR && vilar(o1) && ser(o1, sg.p)) return sg.p;
     return o1.blick;
