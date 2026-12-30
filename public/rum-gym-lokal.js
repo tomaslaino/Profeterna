@@ -492,7 +492,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   const gata = gatan({ W: FW, H: FH, px: LATT ? 2 : 3, frys, stilla });
   const gataT = new THREE.CanvasTexture(gata.duk); Object.assign(gataT, { colorSpace: THREE.SRGBColorSpace, generateMipmaps: false, minFilter: THREE.LinearFilter });
   const ruta = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshBasicMaterial({ map: gataT, toneMapped: false }));
-  ruta.position.set(fo.x, fo.y, BAK + 3 * fo.s); ruta.scale.setScalar(fo.s); ruta.visible = false; ror.add(ruta);
+  ruta.position.set(fo.x, fo.y, BAK + 3 * fo.s); ruta.scale.setScalar(fo.s); ruta.visible = false; ror.add(ruta); igen(ruta);
   // (karmens överkant nertill: i den bakade bilden har den en rand av snön som låg där)
   const list = new THREE.Mesh(new THREE.PlaneGeometry(FW + 4, 3), new THREE.MeshBasicMaterial({ color: '#0b0906', toneMapped: false }));
   list.position.set(fo.x, fo.y - (FH / 2 - 0.6) * fo.s, BAK + 14.6 * fo.s); list.scale.setScalar(fo.s); ror.add(list);
@@ -596,8 +596,8 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
 
   // (det som sitter på väggen men inte är med i bilden av den: en gång till, ovanpå det som tonar bort gänget)
   function igen(p) {
-    const m = p.material.clone(); m.transparent = true; const q = new THREE.Mesh(p.geometry, m); q.position.copy(p.position); q.renderOrder = 12; q.visible = false;
-    q.onBeforeRender = () => { m.opacity = p.material.opacity * over.uniforms.uTackning.value; }; ror.add(q); ovanpa.push(q);
+    const m = p.material.clone(); m.transparent = true; const q = new THREE.Mesh(p.geometry, m); q.position.copy(p.position); q.scale.copy(p.scale); q.renderOrder = 12; q.visible = false;
+    q.onBeforeRender = () => { m.opacity = p.visible ? p.material.opacity * over.uniforms.uTackning.value : 0; }; ror.add(q); ovanpa.push(q);
   }
 
   // ---------- kritan på tavlan ----------
