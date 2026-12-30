@@ -2743,6 +2743,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   headless Chrome i dator- och telefonstorlek: alla tre kommer dit, ungefär en gång i minuten sammanlagt, ingen är närmare
   någon annan än en meter på vägen, och en pose släpps på två sekunder när någon kallas till mattan. Samtidigt rättades att
   gymmet inte gick att öppna om någon slog på säcken just när rummet byggdes. Inte provat i en riktig telefon.
+- **Seriösa miner i gymmet (2026-12-30, användarens önskemål):** "Kan du också få våra ansiktsuttryck att verka seriösa nere
+  på gymmet - som om vi vore proffs". Se *Proffsminerna* under [Gymmet](#gymmet). Halvbråken slutar med en nick i stället för
+  skratt. Provat i headless Chrome i dator- och telefonstorlek: alla fem halvbråken och sjutton simulerade minuter. Inte provat i
+  en riktig telefon.
 
 ## Arkitektur
 
@@ -8961,6 +8965,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
   droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
   dropparna ritas bara när någon svettas.
+- **Proffsminerna** (2026-12-30, `MINER` i rum-gym-tungt.js): i affären är ansiktena ritade glada, men här nere är de tre
+  proffs. Vardagsminen (`bas`) är samlad: låga bryn, stadig blick och stängd, rak mun. Ingen skrattar i gymmet. Den som
+  är nöjd (`skratt`, namnet är kvar från affären) höjer ena ögonbrynet och drar ena mungipan en aning uppåt. Var och en har
+  sina egna bryn (`LYFT`). Ansträngningen, tröttheten och ilskan ser ut som förut. En min som inte finns blir `bas`.
 - **Rörelserna** (räkningen i [public/rum-gym-gang.js](public/rum-gym-gang.js), ställningarna i rum-gym.js): varje steg
   planeras i förväg, så att foten står still på golvet och rullar från häl till tå, och det sista steget landar där hen ska
   stå. Höften går i en båge över benet som bär, axlarna vrids emot, och armarna är pendlar som släpar efter (`svang`). Den
@@ -8999,8 +9007,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
-  den andra ifrån sig med handen mot pannan), aldrig samma två gånger i rad, och det slutar alltid med skratt och en femma,
-  knytnävarna eller en klapp. Båda räknas på en gång (`rakna`) av ett manus som ger order, för det den ena gör känns hos
+  den andra ifrån sig med handen mot pannan), aldrig samma två gånger i rad, och det slutar alltid med att de nickar åt
+  varandra, som efter en rond (`nickar`), och en femma, knytnävarna eller en klapp. Båda räknas på en gång (`rakna`) av ett manus som ger order, för det den ena gör känns hos
   den andra: kroppen är fjädrar, fötterna tar själva de steg som behövs (`stegen`), och huvudena skjuts isär när de tar i
   varandra (`isar`). Kallas någon till mattan eller stången slutar de direkt. Ett klick på någon mitt i ger en nick, och
   tecknet kommer när händerna är lediga. I provläget: `__gym.BRAK.BR.nasta = 0` får dem att börja efter nästa set.
@@ -9058,7 +9066,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   i datorn, under tavlan i telefonen, där den är vriden en aning så att man inte skymmer sin egen spegelbild. Mellan
   övningarna går den tredje ibland en runda (`runda`): oftast till spegeln, ibland till affischen eller fönstret, och ibland
   spänner hen sig mitt på golvet. Sju poser, två eller tre i taget. DL är grundlig, DT byter fort och är nöjd med det mesta,
-  och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar och skrattar. Efteråt andas
+  och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar på med ett ögonbryn upp. Efteråt andas
   hen ut, nickar eller skakar på huvudet åt det hen såg och går därifrån lite bredare än nyss. Bänken får vänta en stund på
   den som poserar, men inte skulden. Ingen går till spegeln medan någon boxas eller två tränar ihop, och ingen boxas medan
   någon poserar. Händerna går runt huvudet mellan poserna (`runt`).
