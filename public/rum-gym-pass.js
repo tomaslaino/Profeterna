@@ -65,9 +65,9 @@ const UPP = {
 };
 
 // Där man kan ställa sig och vila: noder i nätet (NAT i rum-gym-ihop.js), och hur gärna. De mitt i vägen väger lite.
-const PLATSER = { vilaH: 1, vilaF: 1.2, andan: 1.2, hejaH: 0.7, hejaV: 0.35, brakV: 0.5, brakH: 0.6, lyft0: 0.7, lyft2: 0.7, sten: 0.8, h2: 0.5, m0: 0.3, t1: 0.35 };
+const PLATSER = { vilaH: 1, vilaF: 1.2, andan: 1.2, hejaH: 0.7, hejaV: 0.35, brakV: 0.5, brakH: 0.6, lyft0: 0.7, lyft2: 0.7, sten: 0.6, horn: 0.4, h2: 0.5, m0: 0.3, t1: 0.35 };
 // Vilka platser man ser bänken och plattformen bra från, och var man vankar.
-const SER = { bank: ['vilaF', 'hejaH', 'brakH', 'vilaH'], platt: ['andan', 'hejaV', 'brakV', 'sten'] };
+const SER = { bank: ['vilaF', 'hejaH', 'brakH', 'vilaH'], platt: ['andan', 'hejaV', 'brakV', 'rep'] };
 const VANKAR = [['hejaH', 'vilaF'], ['andan', 'hejaV'], ['vilaF', 'lyft2'], ['andan', 'lyft0'], ['m0', 'h2'], ['vilaF', 'vilaH'], ['brakV', 'brakH']];
 
 export function passet(G) {
@@ -127,7 +127,7 @@ export function passet(G) {
 
   // ---------- var man ställer sig ----------
 
-  const B = MATT.bank; const PL = MATT.platt; const SP = MATT.spegel; const SC = MATT.sack; const TP = MATT.trappa;
+  const B = MATT.bank; const PL = MATT.platt; const SC = MATT.sack; const TP = MATT.trappa;
   // fritt golv: inte i bänken, på plattformen, under säcken, i trappan eller i väggen
   function golvet(x, z) {
     const dx = x - B.x; const dz = z - B.z; const bx = dx * Math.cos(B.vr) - dz * Math.sin(B.vr); const bz = dx * Math.sin(B.vr) + dz * Math.cos(B.vr);

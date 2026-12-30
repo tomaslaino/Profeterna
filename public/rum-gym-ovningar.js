@@ -297,7 +297,7 @@ export function ovningar(G) {
   const slut = () => bryt(null) || G.slutar();
   // Efter ett set: ibland gör de som hade bänken något tillsammans, och den tredje fortsätter med sitt.
   function kanske(a, b) {
-    if (PR.vad || ensam.vem || !a || !b || slut()) return; PR.sedan++; if (slump() > (PR.sedan > 1 ? 0.6 : 0.2)) return;
+    if (PR.vad || ensam.vem || !a || !b || a.gor || b.gor || a.arende || b.arende || slut()) return; PR.sedan++; if (slump() > (PR.sedan > 1 ? 0.6 : 0.2)) return;
     const fria = (PR.forra === 'boll' ? ['situps', 'boll'] : PR.forra || slump() < 0.5 ? ['boll', 'situps'] : ['situps', 'boll']).filter((x) => ledigt(x, folk.find((y) => y !== a && y !== b)));
     if (!fria.length) return; PR.sedan = 0; PR.vad = fria[0]; PR.forra = PR.vad; PR.vem = [a, b]; PR.inne.clear(); PR.klara.clear(); B.kast = 0; B.redo.clear(); B.klart = false; SU.fas = 'gar'; SU.rep = 0; SU.dar = false; PR.delat = false;
   }

@@ -27,12 +27,12 @@ const LYFT = 'rum-gym-lyft'; // den senaste omgången som är lyft på den här 
 const NAT = {
   pa: ['matta', 'fa', 'fb', 'lyft1', 'brakV', 'brakH'], heja: { hejaV: { x: -178, z: 36, vr: 0.62 }, hejaH: { x: 178, z: 24, vr: -0.62 } },
   noder: {
-    bank: [302, 63], r1: [470, 112], r2: [522, 10], r3: [548, -92], r4: [512, -204], pass: [416, -193], v1: [262, -232], v2: [186, -130], v3: [190, -10],
-    h1: [80, -206], h2: [-60, -96], n1: [-165, -222], t0: [-355, -165], sack: [-335, -213], handskar: [-124, -250], tredje: [-420, 18], t1: [-310, -78], m0: [0, -56], hejaV: [-178, 36], hejaH: [178, 24],
-    vilaH: [556, 172], vilaF: [206, 226], andan: [-196, 206], rep: [-345, 238], brakV: [-72, 150], brakH: [72, 150], matta: [0, 144], fa: [28, 288], fb: [-28, 288], lyft0: [-132, 356], lyft1: [0, 356], lyft2: [132, 356],
-    spegel: [-540, -100], sten: [-318, -132],
+    bank: [364, 63], r1: [532, 112], r2: [584, 10], r3: [610, -92], r4: [574, -204], pass: [478, -193], v1: [324, -232], v2: [248, -130], v3: [252, -10],
+    h1: [80, -206], h2: [-60, -96], n1: [-165, -222], t0: [-286, -180], sack: [-338, -213], handskar: [-106, -250], tredje: [-476, 38], t1: [-296, -66], m0: [0, -56], hejaV: [-178, 36], hejaH: [178, 24],
+    vilaH: [618, 172], vilaF: [230, 226], andan: [-196, 206], rep: [-415, 238], brakV: [-72, 150], brakH: [72, 150], matta: [0, 144], fa: [28, 288], fb: [-28, 288], lyft0: [-132, 356], lyft1: [0, 356], lyft2: [132, 356],
+    spegel: [-446, -95], horn: [-560, -190], sten: [170, -190],
   },
-  kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-bank v3-hejaH bank-hejaH bank-vilaF vilaF-hejaH vilaH-r1 vilaH-vilaF v1-h1 h1-h2 h2-m0 m0-v3 m0-hejaH m0-hejaV m0-matta h1-n1 n1-t0 t0-tredje t0-t1 tredje-t1 t1-hejaV h1-handskar h2-handskar handskar-n1 handskar-sack sack-n1 sack-t0 sack-t1 hejaV-matta hejaH-matta hejaV-andan andan-lyft0 hejaV-lyft0 vilaF-lyft2 vilaF-fa fa-lyft1 fa-fb fb-lyft1 fb-andan fa-lyft2 fb-lyft0 fa-matta fb-matta vilaF-matta hejaH-lyft2 r1-lyft2 lyft0-lyft1 lyft1-lyft2 andan-matta rep-andan rep-hejaV rep-lyft0 tredje-spegel t0-spegel spegel-sten t1-sten t0-sten brakV-hejaV brakV-andan brakV-fb brakH-hejaH brakH-vilaF brakH-bank brakH-fa',
+  kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-bank v3-hejaH bank-hejaH bank-vilaF vilaF-hejaH vilaH-r1 vilaH-vilaF v1-h1 h1-h2 h2-m0 m0-v3 m0-hejaH m0-hejaV m0-matta h1-n1 n1-t0 t0-t1 tredje-t1 t1-hejaV h1-handskar h2-handskar handskar-n1 handskar-sack sack-n1 sack-t0 sack-t1 hejaV-matta hejaH-matta hejaV-andan andan-lyft0 hejaV-lyft0 vilaF-lyft2 vilaF-fa fa-lyft1 fa-fb fb-lyft1 fb-andan fa-lyft2 fb-lyft0 fa-matta fb-matta vilaF-matta hejaH-lyft2 r1-lyft2 lyft0-lyft1 lyft1-lyft2 andan-matta rep-andan rep-hejaV rep-lyft0 tredje-spegel t0-spegel t1-spegel spegel-horn sten-h1 sten-v1 sten-v2 brakV-hejaV brakV-andan brakV-fb brakH-hejaH brakH-vilaF brakH-bank brakH-fa',
 };
 
 // Två nävar framför bröstet som pumpar (u 0–1), och armarna i vädret (u 1: som högst)

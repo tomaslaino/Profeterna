@@ -130,16 +130,16 @@ export function tjanst(adress) {
 // start: dit man tittar när man har kommit in, i radianer: bänken, för där är det nästan alltid någon (mitt i rummet är det tomt fyra gånger av fem).
 export const MATTEN = {
   dator: {
-    TAK: 560, BAK: -330, SB: 760, namn: { x: -411, y: 432, fs: 45 }, fonster: { x: 560, y: 452, s: 1 },
-    bank: { x: 336, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
-    platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
-    matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-370, 50, 462], [0, 50, 462, 0.45], [370, 50, 462]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 250, 1420], m: [0, 230, 0], minst: 1.8 },
-    trappa: { x0: -760, x1: -650, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 8, vr: -2.5, lut: 0 }, burk: [-352, -286], sack: { x: -187, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -130, y: 186 },
-    hink: { x: 660, z: -240, ror: -240 }, affisch: { x: 634, y: 295, w: 130 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
-    tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
-    kamera: { fov: 26, p: [0, 262, 1500], m: [0, 236, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
+    TAK: 610, BAK: -330, SB: 846, namn: { x: -462, y: 474, fs: 46 }, fonster: { x: 622, y: 452, s: 1 },
+    bank: { x: 398, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
+    platt: { x: -476, z: 60, w: 400, d: 230, h: 7 }, tredje: { x: -476, z: 82, vr: 0.32 },
+    matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-440, 50, 500], [0, 50, 500, 0.45], [432, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8 },
+    trappa: { x0: -846, x1: -736, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[660, 10], [712, 15]], spegel: { x: -374, y: 220, w: 196, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
+    hink: { x: 746, z: -240, ror: -240 }, affisch: { x: 708, y: 295, w: 130 }, sten: { x: 290, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 574, y: 226 },
+    tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 290, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
+    kamera: { fov: 26, p: [0, 272, 1650], m: [0, 246, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
     hog: {
-      start: 0.17, kamera: { fov: 29.5, p: [0, 262, 1500], m: [0, 236, 0], minst: 0.54, kant: 0.49 }, lyft: { fov: 33, p: [0, 262, 1560], m: [0, 236, 0], minst: 0.56, kant: 0.47 },
+      start: 0.19, kamera: { fov: 30, p: [0, 272, 1650], m: [0, 246, 0], minst: 0.54, kant: 0.465 }, lyft: { fov: 29.5, p: [0, 272, 1700], m: [0, 246, 0], minst: 0.56, kant: 0.46 },
       nere: { fov: 33, p: [0, 152, 950], m: [0, 196, -100], minst: 0.56, kant: 0.66 },
     },
     ljus: { p: [40, 900, 380], m: [0, 0, -30], styrka: 5.5, vinkel: 47 }, ljusnere: { p: [20, 760, 330], m: [0, 0, 90], styrka: 4.2, vinkel: 47 },
@@ -147,12 +147,12 @@ export const MATTEN = {
     // och bakom allt till den tredje platsen (fran), och fram därifrån; från mattan till bänken, och bredvid mattan.
     // vila: där man väntar. andan: bredvid mattan, där den som har gjort sina tio hämtar andan.
     vag: {
-      runt: [[470, 112], [522, 10], [548, -92], [512, -204]], vanster: [[262, -232], [186, -130], [190, 0]], hit: [[262, -240], [80, -206], [-24, -60]], fran: [[262, -240], [90, -222], [-165, -222], [-355, -165]],
-      fram: [[-310, -74], [-185, 28], [-70, -22], [130, 40]], framfor: [[140, 84]], bredvid: [[-310, -78], [-180, 10]],
+      runt: [[532, 112], [584, 10], [610, -92], [574, -204]], vanster: [[324, -232], [248, -130], [252, 0]], hit: [[324, -240], [80, -206], [-24, -60]], fran: [[324, -240], [90, -222], [-165, -222], [-286, -180], [-296, -66]],
+      fram: [[-296, -66], [-185, 28], [-70, -22], [190, 40]], framfor: [[190, 84]], bredvid: [[-296, -66], [-180, 10]],
     },
-    vila: [{ x: 556, z: 172, vr: -0.75 }, { x: 206, z: 226, vr: 0.3 }], andan: { x: -196, z: 206, vr: 0.4 },
+    vila: [{ x: 618, z: 172, vr: -0.75 }, { x: 230, z: 226, vr: 0.3 }], andan: { x: -196, z: 206, vr: 0.4 },
     // rep: där man hoppar hopprep, boll: medicinbollen på golvet (vr: hur man står när man tar upp den), situps: höften och åt vilket håll fötterna är
-    rep: { x: -345, z: 238, vr: 0.3 }, boll: { x: -238, z: 54, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
+    rep: { x: -415, z: 238, vr: 0.3 }, boll: { x: -246, z: 66, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
   },
 };
 
@@ -785,14 +785,15 @@ export async function gym(o) {
     // en blick på någon av de andra på vägen, ibland
     const glans = !mot && M > 4 && slump() < 0.55 ? { fr: slump(1.2, 2), till: slump(2.6, 3.4), vem: andra(o1)[Math.floor(slump(0, 2))] } : null;
     let vantat = 0; let mote = null; let motT = 0; let stopp = false; o1.brom = 1;
-    // (någon har ställt sig på vägen sedan hen gick: stannar och tar en annan väg)
+    // (någon har ställt sig på vägen sedan hen gick: stannar och tar en annan väg. Så också när två släpper förbi varandra
+    // och ingen av dem har någonstans att kliva åt sidan)
     const imur = () => (o1.klev || !o1.vart ? null : andra(o1).find((x) => !x.vart && Math.hypot(ex - x.x, ez - x.z) > 110 && Math.hypot(o1.x - x.x, o1.z - x.z) > 74 && [0.5, 0.8, 1.1, 1.4].some((u) => { const p = o1.vart(u); return Math.hypot(p.x - x.x, p.z - x.z) < 58; })) || null);
     while (b < M + 0.96) {
       // (släpper förbi: stannar när båda fötterna är i golvet, och går vidare när det är fritt)
       const b1 = b; o1.vart = kort ? null : (u) => pos(pl.s(kl(b1 + u * T.takt * fart1 * (1 - 0.27 * tung), 0, M)));
       if (t > motT) { motT = t + 0.1; mote = b < M - 0.6 && !kort ? (vantat < 6 ? moter(o1) : null) || imur() : null; o1.star = Boolean(mote); } // (star: släpper förbi just nu)
       o1.kvar = () => { const ut = []; for (let s = pl.s(kl(b1, 0, M)) + 40; s < D - 30; s += 60) { const q = pos(s); ut.push([q.x, q.z]); } ut.push([ex, ez]); return ut; };
-      if (mote && stopp && !o1.klev && !mote.vart && o1.brom < 0.05) { const kvar = o1.kvar(); o1.vart = null; const c = Math.cos(o1.vr); const s = Math.sin(o1.vr); o1.fs = o1.P.f.map((f, j) => { const x = f.p.x - o1.x; const z = f.p.z - o1.z; return [x * c - z * s, x * s + z * c, sp(j) * 0.14]; }); return { kvar }; } // (fötterna står där de står)
+      if (mote && stopp && !o1.klev && o1.brom < 0.05 && (!mote.vart || (vantat > 3 && mote.star && rang(o1) > rang(mote)))) { const kvar = o1.kvar(); o1.vart = null; const c = Math.cos(o1.vr); const s = Math.sin(o1.vr); o1.fs = o1.P.f.map((f, j) => { const x = f.p.x - o1.x; const z = f.p.z - o1.z; return [x * c - z * s, x * s + z * c, sp(j) * 0.14]; }); return { kvar }; } // (fötterna står där de står)
       if (mote && stopp && !o1.klev && vantat > 0.7 && o1.brom < 0.05 && mote.star && mote.brom < 0.05 && mote.kvar && (rang(o1) > rang(mote) || !IH.stegAt(mote, o1))) {
         const s = IH.stegAt(o1, mote); if (s) { const kvar = o1.kvar(); const l = ([x, z]) => Math.hypot(x - s.n[0], z - s.n[1]); let i = 0; kvar.forEach((p, j) => { if (l(p) < l(kvar[i])) i = j; }); o1.vart = null; return { n: s.n, x: mote, kvar: kvar.slice(i) }; }
       }
