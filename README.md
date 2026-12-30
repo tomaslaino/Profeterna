@@ -2759,6 +2759,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   datorn, och man sveper åt sidorna, se *Svepa i telefonen* under [Gymmet](#gymmet). Provat med pekhändelser i headless Chrome
   i fem skärmstorlekar, vriden och utan rörelser. En bild tar 3–8 ms i stället för 12 (fyra gånger långsammare dator). Inte
   provat i en riktig telefon.
+- **Välj station i gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att man klickar på någon i gymmet och
+  därefter väljer en station som man ställer sig vid och tränar". Se *Välja station* under [Gymmet](#gymmet). Provat med
+  riktiga klick i headless Chrome i dator- och telefonstorlek, på tvären och i lugnt läge, och med slumpade val under flera
+  timmars simulerad träning: i 22 av 24 omgångar på drygt fyra minuter kom ingen närmare någon annan än en halvmeter. Är det
+  trångt och de har väntat i åtta sekunder kan de fortfarande tränga sig förbi varandra, och skickas alla tre samtidigt kan
+  den som behövs som passare tappa sin station. Inte provat i en riktig telefon.
 - **Den man väljer i gymmet spänner sig (2026-12-30, användarens önskemål):** "När man väljer någon i gymmet ska personen göra
   olika spännrörelser - såsom att de hade mycket muskler (även om de kanske inte har det...)". Se *Uppvisningen* under
   [Gymmet](#gymmet). Vid bordet i affären ger de tecken som förut. Samtidigt rättades att den som stod vid spegeln när man kom
@@ -9105,6 +9111,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   sig om först. Den som är slut orkar inte riktigt (`orkar`), och den som ligger på mattan får bara upp ena armen (`nere`).
   Ett klick till mitt i går vidare till nya poser. Allt räknas ur hur länge uppvisningen har pågått och ligger ovanpå det hen
   gör: `o1.P` ändras aldrig. Mät och blanda handleden (`p + led·q`), inte `p`: den punkten hoppar när handen knyts.
+- **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och då ritas
+  kritringar på golvet, en under hen och en vid varje station: bänken, plattformen, hopprepet, säcken, spegeln och mattan. I
+  telefonen sveper man åt sidan till den station man vill ha, och då ligger ringarna kvar. Ett tryck på ringen eller redskapet, och hen nickar, lägger ifrån
+  sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Ringen
+  ligger kvar tills hen är framme. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
+  `ivagen`), och den som skickas till bänken får någon som passar. Skulden och den gemensamma stången går före, och
+  sedan går hen dit hen var på väg. Ett klick på
+  tomt golv släpper valet, och efter femton sekunder försvinner ringarna av sig själva (`KVAR`). `o1.vill` är dit hen är
+  skickad men inte har börjat gå, `o1.bad` det hen gör för att någon bad om det. Ett klick till på dig själv räknas som tio
+  på skulden bara när du redan är vald. Den som är helt slut reser sig när hen skickas någonstans, eller när någon annan
+  ska till mattan. Sover de väcker ett val av station alla (`skickad` i rum-gym-somn.js). Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
+  plats i nästa bild.
 - **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden

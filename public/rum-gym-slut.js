@@ -9,7 +9,8 @@
 //   mage     raklång på mage med kinden i mattan
 //
 // Var och en har sina sätt (SATT): en rad är ett besök, ställning för ställning. Ibland försöker hen komma upp, kommer en bit
-// och faller tillbaka (forsok). Kallas hen, eller någon annan, till mattan reser hen sig på en gång.
+// och faller tillbaka (forsok). Kallas hen, eller någon annan, till mattan reser hen sig på en gång,
+// och likadant när någon av dem skickas till en station (rum-gym-station.js).
 //
 //   utmattad(G) → { lust(o1), ligger(o1), vem(), brostet(o1), STALL, … }
 //     STALL[namn](o1, S)  ställningen i rummet. S: { x, z, vr } är höften. I de fyra första är fötterna åt vr och huvudet
@@ -137,7 +138,7 @@ export function utmattad(G) {
   const TIDER = [2, 3, 4, 5, 6, 7, 8, 9];
   const fritt = (o1, ytor) => folk.every((x) => x === o1 || [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(x.vart ? TIDER.map((u) => { const p = x.vart(u); return [p.x, p.z]; }) : [[x.x, x.z]])].every(([a, b]) => ytor.every(([c, d]) => Math.hypot(a - c, b - d) > 100)));
   function lust(o1) {
-    if (stilla || vem || IH.bryt() || OV.pagar() || BRAK.pagar()) return false;
+    if (stilla || vem || IH.bryt() || OV.pagar() || OV.ensam.vem || BRAK.pagar() || G.vantad(o1)) return false;
     if (tvungen ? tvungen !== o1 : nu() < nasta || sist === o1 || o1.flas < 0.3) return false;
     if (!plan || plan.o1 !== o1) plan = planera(o1);
     return fritt(o1, plan.hela);
@@ -202,7 +203,7 @@ export function utmattad(G) {
   function* ligger(o1, behovs) { const allt = besok(o1, behovs); while (!allt.next().done) { if (o1.nere) for (const a of o1.P.a) a.p.y = Math.max(a.p.y, golv(a.p.x, a.p.z) + 5); yield; } }
   // behovs: någon väntar på hen när hen är uppe igen
   function* besok(o1, behovs) {
-    if (!plan || plan.o1 !== o1) plan = planera(o1); const { rad, S, ytor } = plan; plan = null; vem = sist = o1; tvungen = null; o1.slutF = rad.join(); const bryt = o1.brytS = () => SK.nu === o1 || IH.bryt() || G.natt();
+    if (!plan || plan.o1 !== o1) plan = planera(o1); const { rad, S, ytor } = plan; plan = null; vem = sist = o1; tvungen = null; o1.slutF = rad.join(); const bryt = o1.brytS = () => SK.nu === o1 || IH.bryt() || G.natt() || G.flyttar(o1);
     G.slapp(o1); o1.blick = null; o1.gest = -1; o1.ytor = ytor; o1.slut = Math.max(o1.slut, 0.8); const T = lokal(S, rad[0] === 'mage' ? -o1.th - o1.sh * 0.86 : bort(o1.F)); let namn = rad[0]; const direkt = o1.direkt;
     if (!direkt) { yield* ga(o1, [...IH.vag(o1, 'matta'), [T.x, T.z]], S.vr); o1.var = 'mattan'; }
     if (!bryt()) {

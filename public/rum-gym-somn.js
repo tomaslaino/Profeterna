@@ -9,7 +9,7 @@
 //   sacken     står och lutar sig mot boxningssäcken
 //
 // Den som ligger på golvet vänder sig ibland. Ett klick och hen lyfter på huvudet, tittar på en och somnar om. Musiken, ett
-// tryck på tavlan eller er stång väcker alla, och de somnar igen när det har varit lugnt en stund (VAKEN).
+// tryck på tavlan, er stång eller en station (rum-gym-station.js) väcker alla, och de somnar igen när det har varit lugnt en stund (VAKEN).
 //
 // Ställningarna är i platsens axlar (S: x, z och vr) och byggs av höften, åt vilket håll bålen pekar (upp) och är vänd
 // (fram), och detsamma för huvudet, fötterna och händerna (bygg). Huvudena är större än bålen är tjock, så huvudet lyfts
@@ -374,7 +374,7 @@ export function somn(G) {
   function vack(o1) { if (!o1.sover) return false; if (nere.has(o1)) o1.vackt = nu() + 2.4; return true; }
 
   function steg(d) {
-    if (SK.nu || SK.ko.length || IH.bryt() || G.musik()) till = nu() + VAKEN;
+    if (SK.nu || SK.ko.length || IH.bryt() || G.musik() || G.skickad()) till = nu() + VAKEN;
     const s = G.natt() && nu() > till; if (s && !somn) { gar = null; fordela(); } somn = s;
     if (somn) for (const o1 of nere) o1.and += d * (TAKT[o1.k] - 0.24);
     rita();

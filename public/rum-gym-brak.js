@@ -41,7 +41,7 @@ export function brak(G) {
   const BR = { fas: null, par: [], sort: null, forra: null, forraSlut: null, nasta: slump(20, 70), framme: new Set(), klara: new Set(), manus: null, tid: -1, ax: 0, axv: 0, axm: 0, skjut: 0, bandet: null };
   const annan = (o1) => BR.par[BR.par[0] === o1 ? 1 : 0]; const tredje = () => folk.find((x) => !BR.par.includes(x));
   const med = (o1) => Boolean(BR.fas && BR.par.includes(o1) && !BR.klara.has(o1));
-  const avbryt = () => IH.bryt();
+  const avbryt = () => IH.bryt() || G.slutar();
 
   // ---------- kroppen ----------
 
@@ -384,7 +384,7 @@ export function brak(G) {
   const rum = () => { const x = folk.find((y) => y !== Bk.passar && y !== Bk.pressar); return NAMN.every((n) => [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([p, q]) => Math.hypot(p - IH.NAT.noder[n][0], q - IH.NAT.noder[n][1]) > 98)); };
   function steg() {
     const f = Bk.fas;
-    if (f === 'klar' && BR.fasen !== 'klar' && !G.stilla && !BR.fas && !OV.pagar() && nu() > BR.nasta && Bk.rep > 2 && Bk.passar && Bk.pressar && !avbryt() && folk.every((x) => x.slut < 0.3) && rum() && slump() < 0.8) borja(Bk.passar, Bk.pressar);
+    if (f === 'klar' && BR.fasen !== 'klar' && !G.stilla && !BR.fas && !OV.pagar() && nu() > BR.nasta && Bk.rep > 2 && Bk.passar && Bk.pressar && !avbryt() && folk.every((x) => x.slut < 0.3) && rum() && !G.nagon() && slump() < 0.8) borja(Bk.passar, Bk.pressar);
     BR.fasen = f;
     if (BR.fas === 'samlas' && avbryt()) { BR.slutar = true; BR.fas = null; BR.nasta = nu() + slump(50, 110); for (const x of folk) x.bokad = null; }
   }
