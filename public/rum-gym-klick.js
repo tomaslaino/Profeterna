@@ -103,7 +103,7 @@ export function klicken(G) {
   const svaren = (o1) => (o1.svar || []).filter((x) => nu() - x.at < 1.5);
   function starta(o1) {
     const h = o1.klickt; if (!h || h.at != null) return;
-    if (!h.forra && Math.abs(ifran(o1)) > 1.3 && nu() - h.fran < 3 && !G.calm) return;
+    if (!h.forra && Math.abs(ifran(o1)) > 1.3 && nu() - h.fran < 3 && !G.calm && !G.nere(o1)) return; // (den som ligger vänder sig inte)
     h.at = nu(); h.slut = h.at + ALLA[h.namn].langd + UT;
   }
   const styrka = (h, t) => { const T = t - h.at; const L = ALLA[h.namn].langd; return (h.w0 + (1 - h.w0) * sm(0, IN, T)) * (1 - sm(L, L + UT, T)) * (h.gomd || 1); };

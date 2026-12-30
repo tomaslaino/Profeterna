@@ -119,26 +119,28 @@ export function utmattad(G) {
   // ---------- vem och var ----------
 
   const { stilla } = G; const lott = (a = 0, b = 1) => a + (b - a) * Math.random(); // (olika vid varje besök, som säcken)
-  let vem = null; let sist = null; let plan = null; let tvungen = null; let nasta = lott(5, 95);
+  let vem = null; let sist = null; let plan = null; let tvungen = null; let nasta = lott(5, 70);
   // (ibland ligger någon redan där när man kommer in)
-  if (!stilla && lott() < 0.2) tvungen = folk[Math.floor(lott(0, 2.999))];
+  if (!stilla && lott() < 0.3) tvungen = folk[Math.floor(lott(0, 2.999))];
 
   // Så långt når hen från höften: [åt huvudet, åt fötterna]
   const langd = (o1) => { const h = o1.F.head; return [o1.g.hg.position.y + o1.g.hc.position.y + h.ry + 8, o1.th + o1.sh]; };
   function planera(o1, rad = null) {
     const l = SATT[o1.k].filter((x) => x.join() !== o1.slutF); const r = rad || l[Math.floor(lott(0, l.length - 0.001))]; const ner = r.some((x) => LIGG.has(x)); const s = lott() < 0.5 ? -1 : 1;
     const vr = s * (ner ? 1.36 : r[0] === 'bakat' ? 1.05 : 0.62); const [h, f] = langd(o1); const at = r[0] === 'mage' ? -1 : 1; const m = ner ? (at * (h - f)) / 2 : 0;
-    const S = { x: M0.x + Math.sin(vr) * m, z: M0.z + Math.cos(vr) * m, vr }; const d = ner ? Math.min(110, (h + f) / 2 - 80) : 0;
-    return { o1, rad: r, S, ytor: ner ? [-1, 0, 1].map((k) => [M0.x + Math.sin(vr) * k * d, M0.z + Math.cos(vr) * k * d]) : [[S.x, S.z]] };
+    const S = { x: M0.x + Math.sin(vr) * m, z: M0.z + Math.cos(vr) * m, vr }; const l2 = (h + f) / 2;
+    // (golvet hen tar upp, och hela: ända ut i hjässan och fötterna, så att ingen står precis intill när hen lägger sig)
+    const yta = (d) => (ner ? [-1, -0.5, 0, 0.5, 1].map((k) => [M0.x + Math.sin(vr) * k * d, M0.z + Math.cos(vr) * k * d]) : [[S.x, S.z]]);
+    return { o1, rad: r, S, ytor: yta(Math.min(110, l2 - 45)), hela: yta(l2 - 25) };
   }
-  // ingen annan står där eller är på väg förbi
-  const TIDER = [0, 0.5, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8];
-  const fritt = (o1, ytor) => folk.every((x) => x === o1 || [[x.x, x.z], ...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(x.vart ? TIDER.map((u) => { const p = x.vart(u); return [p.x, p.z]; }) : [])].every(([a, b]) => ytor.every(([c, d]) => Math.hypot(a - c, b - d) > 100)));
+  // ingen annan står där, eller går där när hen har hunnit fram
+  const TIDER = [2, 3, 4, 5, 6, 7, 8, 9];
+  const fritt = (o1, ytor) => folk.every((x) => x === o1 || [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(x.vart ? TIDER.map((u) => { const p = x.vart(u); return [p.x, p.z]; }) : [[x.x, x.z]])].every(([a, b]) => ytor.every(([c, d]) => Math.hypot(a - c, b - d) > 100)));
   function lust(o1) {
     if (stilla || vem || IH.bryt() || OV.pagar() || BRAK.pagar()) return false;
-    if (tvungen ? tvungen !== o1 : nu() < nasta || sist === o1 || o1.flas < 0.42) return false;
+    if (tvungen ? tvungen !== o1 : nu() < nasta || sist === o1 || o1.flas < 0.3) return false;
     if (!plan || plan.o1 !== o1) plan = planera(o1);
-    return fritt(o1, plan.ytor);
+    return fritt(o1, plan.hela);
   }
 
   // ---------- hela besöket ----------
@@ -146,15 +148,15 @@ export function utmattad(G) {
   const min = (o1, namn) => { o1.minNu = namn; };
   // Står dubbelvikt eller på huk och sätter sig. direkt ner på rygg: höften i golvet och resten efter, i ett svep.
   function* ner(o1, S, forst) {
-    const F = o1.F;
     if (forst === 'mage') {
       // ner på knä, svajar, och faller framåt som en fura
       min(o1, 'bas'); yield* blanda(o1, () => paKna(o1, S), 0.95); const fr = nu(); const lang = slump(1.1, 1.9); yield* hall(o1, () => paKna(o1, S, 0.07 * Math.sin((nu() - fr) * 2.4)), (s) => s > lang || o1.brytS());
       if (o1.brytS()) return; min(o1, 'slut'); yield* faller(o1, () => STALL.mage(o1, S), 0.62); return;
     }
     yield* blanda(o1, () => sattner(o1, S), 0.9); min(o1, 'kamp');
-    if (LIGG.has(forst)) { yield* faller(o1, () => STALL.sitter(o1, S, { upp: 1 }), 0.24); min(o1, 'slut'); yield* faller(o1, () => STALL[forst](o1, S), 0.6); } else { yield* faller(o1, () => STALL.sitter(o1, S, { upp: 0.6 }), 0.26); min(o1, 'bas'); yield* blanda(o1, () => STALL[forst](o1, S), 0.9); }
-    void F;
+    // (händerna tar emot bakom ryggen)
+    yield* faller(o1, () => STALL.bakat(o1, S, { upp: 1, b0: 1, b1: 1 }), 0.3);
+    if (LIGG.has(forst)) { min(o1, 'slut'); yield* faller(o1, () => STALL[forst](o1, S), 0.6); } else { min(o1, 'bas'); yield* blanda(o1, () => STALL[forst](o1, S), 0.9); }
   }
   // Från det ena till det andra: från sittande till liggande ger hen upp och låter sig falla
   function* over(o1, S, fran, till) {
@@ -196,8 +198,10 @@ export function utmattad(G) {
     if (!fort) { yield* blanda(o1, () => TU.knahand(o1, an(), 0.9, T), 0.9); const l = slump(1, 2); yield* hall(o1, () => TU.knahand(o1, an(), 0.9, T), (s) => s > l || o1.brytS()); }
     yield* blanda(o1, () => star(o1), fort ? 0.8 : 1.1);
   }
+  // (händerna går aldrig ner i golvet på väg mellan två ställningar)
+  function* ligger(o1, behovs) { const allt = besok(o1, behovs); while (!allt.next().done) { if (o1.nere) for (const a of o1.P.a) a.p.y = Math.max(a.p.y, golv(a.p.x, a.p.z) + 5); yield; } }
   // behovs: någon väntar på hen när hen är uppe igen
-  function* ligger(o1, behovs) {
+  function* besok(o1, behovs) {
     if (!plan || plan.o1 !== o1) plan = planera(o1); const { rad, S, ytor } = plan; plan = null; vem = sist = o1; tvungen = null; o1.slutF = rad.join(); const bryt = o1.brytS = () => SK.nu === o1 || IH.bryt();
     G.slapp(o1); o1.blick = null; o1.gest = -1; o1.ytor = ytor; o1.slut = Math.max(o1.slut, 0.8); const T = lokal(S, rad[0] === 'mage' ? -o1.th - o1.sh * 0.86 : bort(o1.F)); let namn = rad[0]; const direkt = o1.direkt;
     if (!direkt) { yield* ga(o1, [...IH.vag(o1, 'matta'), [T.x, T.z]], S.vr); o1.var = 'mattan'; }
@@ -217,12 +221,12 @@ export function utmattad(G) {
         yield* upp(o1, S, namn, bryt());
       } else { plats(o1, T); yield* blanda(o1, () => star(o1), 0.8); }
     }
-    o1.nere = false; o1.ytor = null; vem = null; o1.minNu = 'bas'; nasta = nu() + lott(100, 230);
+    o1.nere = false; o1.ytor = null; vem = null; o1.minNu = 'bas'; nasta = nu() + lott(70, 170);
     const hem = !behovs() && !bryt() && ['andan', 'vilaF', 'vilaH'].find((n) => IH.fritt(o1, n)); if (hem) { yield* ga(o1, [...IH.vag(o1, hem), IH.NAT.noder[hem]], hem === 'andan' ? 0.4 : -0.3, null); o1.var = 'runda'; if (!behovs()) yield* G.vilar(o1, slump(4, 8), behovs); }
   }
 
   // Bröstet och magen går upp och ner så att det syns tvärs över rummet
   function brostet(o1, d) { o1.nereW = (o1.nereW || 0) + ((o1.nere ? 1 : 0) - (o1.nereW || 0)) * (1 - Math.exp(-d * 4)); if (o1.nereW > 0.01) o1.g.chest.scale.z *= 1 + 0.085 * o1.nereW * (0.25 + 0.75 * o1.slut) * (andas(o1) + 0.3); }
 
-  return { lust, ligger, vem: () => vem, brostet, STALL, SATT, sattner, paKna, faller, under, lokal, M0, planera, tvinga(o1, rad = null) { tvungen = o1; plan = planera(o1, rad); }, vanta(s) { nasta = nu() + s; tvungen = null; } };
+  return { lust, ligger, vem: () => vem, nar: () => nasta, brostet, STALL, SATT, sattner, paKna, faller, under, lokal, M0, planera, tvinga(o1, rad = null) { tvungen = o1; plan = planera(o1, rad); }, vanta(s) { nasta = nu() + s; tvungen = null; } };
 }
