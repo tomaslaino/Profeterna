@@ -142,7 +142,7 @@ export function skivBild(g, kg, x0, y0, S) {
 }
 
 // Det i rummet som gänget kan stå bakom, stå på eller kasta skugga på. mat(namn): ytan (bara i bakningen; här har allt
-// samma yta, bilden). Allt annat i lokalen (rören, ribbstolen, affischen …) finns bara i bilden (gym-saker.js).
+// samma yta, bilden). Allt annat i lokalen (rören, hantelstället, affischen …) finns bara i bilden (gym-saker.js).
 // Trappan upp till gatan (MATT.trappa). Fönstret visar trottoaren precis utanför bakväggen, så trappan går upp inne i huset:
 // i datorn längs vänstra väggen, genom ett hål i taket, till porten i bakväggen. Den ligger i höjd med trottoaren. Telefonen
 // är för smal för det: där går den längs bakväggen och ut genom sidoväggen.
@@ -194,6 +194,13 @@ export function stomme(kit, { TEL, MATT }, mat) {
     // muren under stegen, ut mot rummet, följer kanterna på dem
     const [fx, fy] = H.nos(T.antal - 1); vand(skiva([[0, 0], [0, T.topp + 2], [T.plan + 2, T.topp + 2], [fx + 2, fy + 2], [fx + 2, 0]], H.X - T.x1, 'mur'), H.X);
     const y1 = T.tak; const z1 = T.hal; lucka(-SB - 14, H.X + 14, TAK, y1, BAK - 14, BAK); lucka(-SB - 14, -SB, TAK, y1, BAK, z1 + 14); lucka(H.X, H.X + 14, TAK + 0.4, y1, BAK, z1 + 14); lucka(-SB, H.X, TAK + 0.4, y1, z1, z1 + 14); lucka(-SB - 14, H.X + 14, y1, y1 + 14, BAK - 14, z1 + 14);
+  }
+
+  // ribbstolen på sidoväggen, nära affischen: stolparna och ribborna
+  if (MATT.ribbstol) {
+    const [s, z] = MATT.ribbstol; const g = new THREE.Group(); g.position.set(s * SB, 0, z); g.rotation.y = -s * Math.PI / 2; grupp.add(g);
+    for (const q of [-62, 0, 62]) lada(7, 390, 15, 'trastaende', q, 195, 17, g, 1.6);
+    for (let i = 0; i < 13; i++) { const y = 34 + i * 29; pinne(V(-64, y, 26), V(64, y, 26), 3.6, 'tralangs', g, 20).scale.z = 1.35; }
   }
 
   // fönstrets galler (de som går förbi utanför är bakom det)

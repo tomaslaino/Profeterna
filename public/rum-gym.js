@@ -36,7 +36,6 @@
 //
 // Duken och figurbyggaren är gängets egna (verkstad i rum-3d.js): en WebGL till hade tagit för mycket minne i telefonen.
 
-import { mobla } from "./rum-gym-skiss.js";
 import { lokal, trapphuset } from './rum-gym-lokal.js';
 import { tungt } from './rum-gym-tungt.js';
 import { kropp } from './rum-gym-kropp.js';
@@ -123,7 +122,7 @@ export const MATTEN = {
     bank: { x: 336, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
     platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
     matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-370, 50, 462], [0, 50, 462, 0.45], [370, 50, 462]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 250, 1420], m: [0, 230, 0], minst: 1.8 },
-    trappa: { x0: -760, x1: -640, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 8, vr: -2.5, lut: 0 }, burk: [-352, -286], sack: { x: -187, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -130, y: 186 },
+    trappa: { x0: -760, x1: -650, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 8, vr: -2.5, lut: 0 }, burk: [-352, -286], sack: { x: -187, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -130, y: 186 },
     hink: { x: 660, z: -240, ror: -240 }, affisch: { x: 634, y: 295, w: 130 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 26, p: [0, 262, 1500], m: [0, 236, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
@@ -144,12 +143,12 @@ export const MATTEN = {
     bank: { x: 72, z: -80, vr: -0.16, y: 44, fram: 62, bak: -58, stolpe: 80, krok: { y: 142, z: -66 }, pall: 16, pass: -190 },
     platt: null, tredje: { x: -146, z: 10, vr: 0.3 },
     matta: { x: 0, z: 268, w: 170, d: 250 }, lampor: [[-140, -10, 712], [140, -10, 712], [0, 344, 756, 0]], lagstang: { x: -76, z: 400, halv: 174, isar: 118 }, lyft: { fov: 34, p: [-76, 470, 1660], m: [-76, 325, -40], minst: 0.47 },
-    trappa: { x: 180, bred: 70, steg: 18.5, djup: 23, ut: 480 }, spegel: { x: -170, y: 233, w: 150, h: 326, ut: 23, vr: 12, lut: 0 }, lutade: [[-48, 20]], hink: { x: -236, z: -292, ror: -270 }, sack: null, sten: { x: 6, y: 318, w: 138, vrid: 0.016 },
+    trappa: { x: 182, bred: 64, steg: 18.5, djup: 23, ut: 480 }, spegel: { x: -170, y: 233, w: 150, h: 326, ut: 23, vr: 12, lut: 0 }, lutade: [[-48, 20]], hink: { x: -236, z: -292, ror: -270 }, sack: null, sten: { x: 6, y: 318, w: 138, vrid: 0.016 },
     tavla: { x: -84, y: 580, w: 330, h: 270 }, klocka: { x: 172, y: 545, s: 0.96 }, band: { x: 172, y: 372, z: -300, hylla: true },
     kamera: { fov: 34, p: [0, 470, 1540], m: [0, 325, -40], minst: 0.47 }, nere: { fov: 42, p: [73, 172, 940], m: [-26, 288, -50], minst: 0.47 },
     ljus: { p: [40, 980, 420], m: [0, 0, -20], styrka: 6, vinkel: 32 }, ljusnere: { p: [30, 940, 470], m: [0, 0, 110], styrka: 4.6, vinkel: 32 },
     vag: {
-      runt: [[214, 28], [236, -70], [232, -178], [168, -212]], vanster: [[-16, -262], [-70, -190], [-72, -40]], hit: [[-16, -262], [-72, -190], [-72, -40], [-24, 62]], fran: [[-50, -278], [-180, -220], [-226, -90]],
+      runt: [[214, 28], [236, -70], [232, -178], [166, -206]], vanster: [[-16, -262], [-70, -190], [-72, -40]], hit: [[-16, -262], [-72, -190], [-72, -40], [-24, 62]], fran: [[-50, -278], [-180, -220], [-226, -90]],
       fram: [[-112, 70], [-24, 62]], framfor: [[104, 130]], bredvid: [],
     },
     vila: [{ x: 214, z: 96, vr: -0.6 }, { x: -196, z: 150, vr: 0.5 }], andan: { x: -138, z: 182, vr: 0.4 },

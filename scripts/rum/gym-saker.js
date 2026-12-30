@@ -1,4 +1,4 @@
-// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolen, hantelstället, bandspelarens
+// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolens fästen, hantelstället, bandspelarens
 // låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND, trapphuset } from '/rum-gym-lokal.js';
@@ -139,10 +139,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     const n = nat(new THREE.PlaneGeometry(15, 11), 'svart', h, false); n.material = karta(duk(240, 176, (c, W, H) => { c.fillStyle = '#d9d5c6'; c.textAlign = 'center'; c.font = '150px "Alfa Slab One"'; c.fillText(kg, W / 2, 142); }), { r: 0.7, klar: true }); n.position.y = 27.15; n.rotation.x = -Math.PI / 2; n.receiveShadow = true;
   };
   if (!TEL) {
-    // ribbstolen från skolans gymnastiksal
+    // ribbstolen från skolans gymnastiksal (stolparna och ribborna är med i stomme): fästena i väggen
     const [rv, rz] = MATT.ribbstol; const rs = G(rv * SB, 0, rz); rs.rotation.y = -rv * Math.PI / 2;
-    for (const q of [-62, 0, 62]) lada(7, 390, 15, 'trastaende', q, 195, 17, rs, 1.6);
-    for (let i = 0; i < 13; i++) { const y = 34 + i * 29; const b = pinne(V(-64, y, 26), V(64, y, 26), 3.6, 'tralangs', rs, 20); b.scale.z = 1.35; }
     for (const y of [70, 320]) for (const q of [-62, 62]) lada(11, 4, 12, 'jarn', q, y, 6, rs);
     // handduken: hänger över ribban
     {
@@ -236,12 +234,12 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
       for (const [o, r] of [[90, 2.3], [46, 1.4]]) { stang(P(7, o), P(T.plan, o), r); stang(P(T.plan, o), P(fot, o), r); }
       stang(P(fot, 90), P(fot, 0), 2.3); for (const d of [7, T.plan]) pinne(P(d, 0), P(d, 90), 2, 'jarn', grupp, 14); for (let i = 1; i < 7; i++) { const d = T.plan + ((fot - T.plan) * i) / 7; pinne(P(d, 0), P(d, 90), 1.5, 'jarn', grupp, 12); }
       // Porten: två dörrblad i brunt trä med frostade rutor, som ljuset från gatan lyser igenom, och det välvda fönstret över
-      const G0 = T.topp; const DW = 108; const DH = 210; const z = BAK;
+      const G0 = T.topp; const DW = 96; const DH = 210; const z = BAK;
       const ruta = (bw, bh, x, yy, valv) => {
         const g = valv ? new THREE.ShapeGeometry(new THREE.Shape().moveTo(-bw / 2, 0).lineTo(bw / 2, 0).lineTo(bw / 2, bh * 0.45).quadraticCurveTo(bw / 2, bh, 0, bh).quadraticCurveTo(-bw / 2, bh, -bw / 2, bh * 0.45).lineTo(-bw / 2, 0), 20) : new THREE.PlaneGeometry(bw, bh);
         const m = new THREE.Mesh(g, valv ? lys('#e3b26c', 0.9) : karta(duk(192, 512, (c, W, HH) => { const l = c.createLinearGradient(0, 0, 0, HH); l.addColorStop(0, '#cf9e5c'); l.addColorStop(0.45, '#ecc384'); l.addColorStop(1, '#a98a5e'); c.fillStyle = l; c.fillRect(0, 0, W, HH); const q = c.createRadialGradient(W * 0.6, HH * 0.3, 0, W * 0.6, HH * 0.3, W * 0.9); q.addColorStop(0, 'rgba(255,240,205,.65)'); q.addColorStop(1, 'rgba(255,240,205,0)'); c.fillStyle = q; c.fillRect(0, 0, W, HH); for (let x = 0; x < W; x += 3) { c.fillStyle = `rgba(70,44,16,${0.03 + 0.05 * Math.abs(Math.sin(x * 12.9))})`; c.fillRect(x, 0, 1.5, HH); } }), { lyser: 1.1 })); m.position.set(x, yy, z + 9.4); grupp.add(m);
       };
-      lada(DW + 18, 5, 14, 'betong', xm, G0 + 2, z + 6, grupp, 1); for (const s of [-1, 1]) lada(8, DH + 4, 11, 'ek', xm + s * (DW / 2 + 4), G0 + DH / 2, z + 5.5, grupp, 1.2); lada(DW + 18, 9, 12, 'ek', xm, G0 + DH + 4, z + 6, grupp, 1.2);
+      lada(DW + 13, 5, 14, 'betong', xm, G0 + 2, z + 6, grupp, 1); for (const s of [-1, 1]) lada(7, DH + 4, 11, 'ek', xm + s * (DW / 2 + 3.5), G0 + DH / 2, z + 5.5, grupp, 1.2); lada(DW + 14, 9, 12, 'ek', xm, G0 + DH + 4, z + 6, grupp, 1.2);
       for (const s of [-1, 1]) {
         const cx = xm + (s * DW) / 4; const bw = DW / 2 - 1.2; const kar = 7.5; const mb = bw - 2 * kar;
         lada(bw, DH - 6, 3, 'ek', cx, G0 + DH / 2 + 2, z + 6, grupp, 0.6); for (const q of [-1, 1]) lada(kar, DH - 6, 3, 'ek', cx + q * (bw / 2 - kar / 2), G0 + DH / 2 + 2, z + 9, grupp, 0.8);
