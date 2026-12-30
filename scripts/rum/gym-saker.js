@@ -71,6 +71,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   if (!TEL) { const K = MATT.klocka; const kx = K.x; const z = BAK + 3; pinne(V(kx, K.y + 30 * K.s, z), V(kx, TAK, z), 1.7, 'rorm', grupp, 12); for (let y = K.y + 60; y < TAK - 50; y += 60) lada(9, 3, 2.6, 'zink', kx, y, z); lada(20, 20, 9, 'bakelit', kx, TAK - 70, BAK + 5, grupp, 2); }
 
   // ---------- fönstret ----------
+  // (rutan täcks av public/rum-gym-fonster.js, med dem som går förbi)
 
   {
     const fo = MATT.fonster; const [FW, FH] = FONSTER; const g = G(fo.x, fo.y, BAK); g.scale.setScalar(fo.s);
