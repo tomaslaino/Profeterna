@@ -36,7 +36,7 @@
 //
 // Duken och figurbyggaren är gängets egna (verkstad i rum-3d.js): en WebGL till hade tagit för mycket minne i telefonen.
 
-import { lokal } from './rum-gym-lokal.js';
+import { lokal, trapphuset } from './rum-gym-lokal.js';
 import { tungt } from './rum-gym-tungt.js';
 import { kropp } from './rum-gym-kropp.js';
 import { klicken } from './rum-gym-klick.js';
@@ -115,15 +115,15 @@ export function tjanst(adress) {
 
 // I cm, med golvet i y = 0 och z mot en. lampor: x, z, höjd, och hur mycket av ljuset som syns i dammet. hink: under röret som läcker (ror: rörets z). kamera, nere: vyn
 // över rummet och den vid mattan (minst: smalare fönster än så och kameran går bakåt), ljus, ljusnere: lampan på gänget där. lagstang: stången
-// ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. trappa: öppningen i väggen, upp till gatan (mitten, bredden och höjden). ribbstol: var på vänstra väggen (z). bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
+// ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. trappa: trappan upp till gatan (trapphuset i rum-gym-lokal.js): i datorn upp till porten (bredden x0 till x1, portens höjd topp, stegen, vilplanet, hålet i taket fram till hal), i telefonen längs bakväggen och ut genom sidoväggen (börjar vid x, ut: öppningens höjd). ribbstol: vilken vägg (-1 vänster) och var på den (z). bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
 // de går runt sakerna och inte genom varandra: ut från platsen, och vidare till nästa.
 export const MATTEN = {
   dator: {
-    TAK: 560, BAK: -330, SB: 760, namn: { x: -446, y: 432, fs: 56 }, fonster: { x: 560, y: 452, s: 1 },
+    TAK: 560, BAK: -330, SB: 760, namn: { x: -411, y: 432, fs: 45 }, fonster: { x: 560, y: 452, s: 1 },
     bank: { x: 336, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
     platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
     matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-370, 50, 462], [0, 50, 462, 0.45], [370, 50, 462]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 250, 1420], m: [0, 230, 0], minst: 1.8 },
-    trappa: { x: -675, w: 140, h: 214 }, ribbstol: -188, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 8, vr: -2.5, lut: 0 }, burk: [-352, -286], sack: { x: -187, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -130, y: 186 },
+    trappa: { x0: -760, x1: -650, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], spegel: { x: -486, y: 212, w: 172, h: 330, ut: 8, vr: -2.5, lut: 0 }, burk: [-352, -286], sack: { x: -187, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -130, y: 186 },
     hink: { x: 660, z: -240, ror: -240 }, affisch: { x: 634, y: 295, w: 130 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 26, p: [0, 262, 1500], m: [0, 236, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
@@ -144,12 +144,12 @@ export const MATTEN = {
     bank: { x: 72, z: -80, vr: -0.16, y: 44, fram: 62, bak: -58, stolpe: 80, krok: { y: 142, z: -66 }, pall: 16, pass: -190 },
     platt: null, tredje: { x: -146, z: 10, vr: 0.3 },
     matta: { x: 0, z: 268, w: 170, d: 250 }, lampor: [[-140, -10, 712], [140, -10, 712], [0, 344, 756, 0]], lagstang: { x: -76, z: 400, halv: 174, isar: 118 }, lyft: { fov: 34, p: [-76, 470, 1660], m: [-76, 325, -40], minst: 0.47 },
-    trappa: { x: 213, w: 92, h: 210 }, spegel: { x: -170, y: 233, w: 150, h: 326, ut: 23, vr: 12, lut: 0 }, lutade: [[-48, 20]], hink: { x: -236, z: -292, ror: -270 }, sack: null, sten: { x: 6, y: 318, w: 138, vrid: 0.016 },
+    trappa: { x: 182, bred: 64, steg: 18.5, djup: 23, ut: 480 }, spegel: { x: -170, y: 233, w: 150, h: 326, ut: 23, vr: 12, lut: 0 }, lutade: [[-48, 20]], hink: { x: -236, z: -292, ror: -270 }, sack: null, sten: { x: 6, y: 318, w: 138, vrid: 0.016 },
     tavla: { x: -84, y: 580, w: 330, h: 270 }, klocka: { x: 172, y: 545, s: 0.96 }, band: { x: 172, y: 372, z: -300, hylla: true },
     kamera: { fov: 34, p: [0, 470, 1540], m: [0, 325, -40], minst: 0.47 }, nere: { fov: 42, p: [73, 172, 940], m: [-26, 288, -50], minst: 0.47 },
     ljus: { p: [40, 980, 420], m: [0, 0, -20], styrka: 6, vinkel: 32 }, ljusnere: { p: [30, 940, 470], m: [0, 0, 110], styrka: 4.6, vinkel: 32 },
     vag: {
-      runt: [[214, 28], [236, -70], [232, -190], [176, -272]], vanster: [[-16, -262], [-70, -190], [-72, -40]], hit: [[-16, -262], [-72, -190], [-72, -40], [-24, 62]], fran: [[-50, -278], [-180, -220], [-226, -90]],
+      runt: [[214, 28], [236, -70], [232, -178], [166, -206]], vanster: [[-16, -262], [-70, -190], [-72, -40]], hit: [[-16, -262], [-72, -190], [-72, -40], [-24, 62]], fran: [[-50, -278], [-180, -220], [-226, -90]],
       fram: [[-112, 70], [-24, 62]], framfor: [[104, 130]], bredvid: [],
     },
     vila: [{ x: 214, z: 96, vr: -0.6 }, { x: -196, z: 150, vr: 0.5 }], andan: { x: -138, z: 182, vr: 0.4 },
@@ -236,9 +236,6 @@ export async function gym(o) {
     g.ben = p.ben; g.armar = p.arm;
     v.klar(g, true);
     scen.add(g.fig);
-    const sk = tex.dj_skagg;
-    p.min = { bas: { bas: tex[k], blund: tex[`${k}_blund`], skagg: sk }, skratt: { bas: tex[`${k}_skratt`] || tex[k], skagg: tex.dj_skagg_skratt || sk } };
-    p.ans = { nu: p.min.bas, fran: p.min.bas, f: 1 };
     p.len = (F.a + F.b) * 0.975;
     // (armen när hen inte ligger i bänken eller på mattan, som del av den längsta: handleden i höjd med grenen, inte vid knäna)
     F.al = Math.min(1, Math.max(0.76, (F.torso - 8) / (F.a + F.b)));
@@ -672,7 +669,7 @@ export async function gym(o) {
     if (t - o1.blinkT > 0.13 && o1.blinkN == null) o1.blinkN = t + slump(1.4, 5.6);
     if (o1.blinkN != null && t > o1.blinkN) { o1.blinkT = t; o1.blinkN = null; }
     o1.bw += (bw - o1.bw) * (1 - Math.exp(-dt * 5));
-    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))];
+    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))] || o1.min.bas;
     if (mal !== a.nu) { a.fran = a.f > 0.5 ? a.nu : a.fran; a.nu = mal; a.f = 0; }
     a.f = Math.min(1, a.f + dt / 0.2);
   }
@@ -1401,13 +1398,19 @@ export async function gym(o) {
     const q = horn.map((p) => p.clone().project(kamK)); const x = q.map((p) => (p.x + 1) / 2 * W); const y = q.map((p) => (1 - p.y) / 2 * H);
     Object.assign(b.style, { left: `${Math.min(...x)}px`, top: `${Math.min(...y)}px`, width: `${Math.max(...x) - Math.min(...x)}px`, height: `${Math.max(...y) - Math.min(...y)}px` });
   }
+  // (en knapp med samma form som det den hör till: hörnen i ordning, och bara det som är i fönstret)
+  function form(b, horn) {
+    const q = horn.map((p) => p.project(kamK)).map((p) => [Math.min(W, Math.max(0, ((p.x + 1) / 2) * W)), Math.min(H, Math.max(0, ((1 - p.y) / 2) * H))]);
+    const x = Math.min(...q.map((p) => p[0])); const y = Math.min(...q.map((p) => p[1])); const px = (a) => `${a.toFixed(1)}px`;
+    Object.assign(b.style, { left: px(x), top: px(y), width: px(Math.max(...q.map((p) => p[0])) - x), height: px(Math.max(...q.map((p) => p[1])) - y), clipPath: `polygon(${q.map((p) => `${px(p[0] - x)} ${px(p[1] - y)}`).join(', ')})` });
+  }
   function knapparna() {
     if (!W || !kn.bort) return;
     kn.bort.hidden = !NA.mal; for (const [k, b] of Object.entries(kn)) if (k !== 'bort') b.classList.toggle('undan', Boolean(NA.mal));
     // (där de hamnar när kameran är framme, så att de inte flyttas medan den rör sig)
     vyn(kamK, IH.KA.malL, IH.KA.mal);
     { const S = L.lagstang; const P = MATT.lagstang; const x = S.halv + S.ut; kn.stang.hidden = !IH.kanLyfta(); lagg(kn.stang, [[-x, 0], [x, 0], [-x, 2 * S.rad], [x, 2 * S.rad]].map(([a, b]) => V(P.x + a, b, P.z))); }
-    if (kn.trappa) { const T = MATT.trappa; lagg(kn.trappa, [[-1, 0], [1, 0], [-1, T.h], [1, T.h]].map(([a, b]) => V(T.x + (a * T.w) / 2, b, MATT.BAK))); }
+    if (kn.trappa) form(kn.trappa, trapphuset(TEL, MATT).kant.map((p) => V(...p)));
     for (const [id, A] of Object.entries(L.affischer)) lagg(kn[id], A.ruta);
     lagg(kn.klocka, L.klocka.ruta()); lagg(kn.band, L.bandspelare.ruta());
     for (const k of KEYS) {
