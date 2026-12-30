@@ -38,7 +38,7 @@ export function brak(G) {
   const NAMN = ['brakV', 'brakH'];
 
   // fas: null, 'samlas' (på väg), 'pagar'. par: [den som börjar, den andra]. ax: hur linjen mellan dem är vriden.
-  const BR = { fas: null, par: [], sort: null, forra: null, forraSlut: null, nasta: slump(20, 70), framme: new Set(), klara: new Set(), manus: null, tid: -1, ax: 0, axv: 0, axm: 0, skjut: 0, bandet: null };
+  const BR = { fas: null, par: [], sort: null, forra: null, forraSlut: null, nasta: slump(20, 170), framme: new Set(), klara: new Set(), manus: null, tid: -1, ax: 0, axv: 0, axm: 0, skjut: 0, bandet: null };
   const annan = (o1) => BR.par[BR.par[0] === o1 ? 1 : 0]; const tredje = () => folk.find((x) => !BR.par.includes(x));
   const med = (o1) => Boolean(BR.fas && BR.par.includes(o1) && !BR.klara.has(o1));
   const avbryt = () => IH.bryt() || G.slutar();
