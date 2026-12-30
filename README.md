@@ -8284,10 +8284,17 @@ kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två l
   på det, som sakerna inne, och ett klick på ramen eller benen (`.rf-stall-knapp`) och kameran går fram till det
   (`nara` i rum-fasad.js, `fasadSedel` i rum.js), som till affischerna på skivan: samma gata på närmare håll, med
   fönstret och dörren i kanterna, och ramen fyller det mesta av höjden mellan namnet och foten (i en telefon på höjden
-  bredden). Förstoringen ändras lika många procent i varje steg, som vägen till tv:n. De som går och kör förbi framför
+  bredden). Förstoringen ändras lika många procent i varje steg, som vägen till tv:n. Bilarna och regnet
   går kameran förbi (`.rf-fram` tonar bort och ritas inte där, inte heller himlen och stången), och sedeln får mer ljus
   på kvällen, som affischerna inne. Ett klick var som helst, Esc eller Tillbaka går tillbaka till hela fasaden (inte in
   i affären). För bilder: `?rum-fasad=sedel`.
+- **Någon går förbi framför löpsedeln (2026-12-30, användarens önskemål):** "så att de gående ibland hamnar framför
+  affischen här. Alltså så att de syns när de går förbi". I närbilden skymmer de som går närmast väggen sedeln när de
+  passerar: samma människor i samma steg som i hela fasaden, tre eller fyra sällskap i minuten (`nara` i `folket`; alla
+  när det är glest på gatan), och de andra går bakom kameran. De är ur fokus, eftersom ögat är ställt på sedeln
+  (skarpa såg de platta och utklippta ut så nära). De ritas i en egen liten duk (`naraDuk`, `ritaNara`, `.rf-nara`)
+  som bara finns medan man står där, och oskärpan görs i den, utan filter: 0,2–0,8 ms per bild, mindre än hela fasaden.
+  Med prefers-reduced-motion går ingen förbi.
 - **Putsen har levt (2026-11-16):** stora mjuka fläckar i putsen, mörkare och ljusare, rinnmärken under blecken på
   våningarna, under gesimsen och från fönsterbänken ned över bröstningen, fukt nertill på väggen där regnet stänker upp
   (mörkare när stenen är våt) och en glans i sockelns överkant. Stupröret har fästen och en böj nertill; när det regnar
