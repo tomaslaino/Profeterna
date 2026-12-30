@@ -66,6 +66,11 @@ export function tungt(G) {
       if (sort === 'knip') {
         g.beginPath(); g.moveTo(q * 34, -8.5); g.quadraticCurveTo(q * 22, -4, q * 11, -1.5); g.quadraticCurveTo(q * 22, 1, q * 33, 5.5); g.stroke();
         g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.6; for (const [a, d] of [[-10, -5], [-2, 0], [6, 5]]) { g.beginPath(); g.moveTo(q * 37, a); g.lineTo(q * 45, a + d * 0.8); g.stroke(); } g.globalAlpha = 1;
+      } else if (sort === 'blanga') {
+        // blänger: locket snett ner mot näsan, och hela irisen syns under det
+        g.save(); g.beginPath(); g.moveTo(q * 9, -2.5); g.lineTo(q * 34, -11); g.quadraticCurveTo(q * 37, -2, q * 30, 3.5); g.quadraticCurveTo(q * 19, 7, q * 9, -2.5); g.closePath(); g.fillStyle = '#f7f1ea'; g.fill(); g.clip();
+        for (const [c, x, y, r] of [[k === 'dj' ? '#5a3a24' : '#6f8ea8', 0, -1.6, 5.6], ['#140e0c', 0, -1.6, 2.9], ['#ffffff', -1.7, -3.4, 1.2]]) { g.fillStyle = c; g.beginPath(); g.arc(q * 20.5 + x, y, r, 0, 7); g.fill(); }
+        g.restore(); g.lineWidth = 3.6; g.beginPath(); g.moveTo(q * 7.5, -2); g.lineTo(q * 35.5, -11.5); g.stroke();
       } else if (sort === 'slut') {
         g.beginPath(); g.moveTo(q * 10, -3); g.quadraticCurveTo(q * 22, 4.5, q * 34, -1); g.stroke();
       } else {
@@ -132,9 +137,12 @@ export function tungt(G) {
     slut: ['oro', 'slut', 'flam', 0.85, 9],
   };
   const MUN = { dl: { y: 45, w: 21, h: 16, veck: true }, dt: { y: 46, w: 24, h: 17, veck: false }, dj: { y: 46, w: 17, h: 13, veck: false } };
-  function miner(k) {
+  // Och de som bara behövs i ett halvbråk (rum-gym-brak.js), ritade första gången: arg, och arg med munnen öppen.
+  const BRAK = { arg: ['ilska', 'blanga', 'pressad', 0.3, 0], skall: ['ilska', 'blanga', 'vral', 0.45, 0] };
+  function brakminer(o1) { if (!o1.min.arg) Object.assign(o1.min, miner(o1.k, BRAK)); }
+  function miner(k, sorter = MINER) {
     const ut = {};
-    for (const [namn, [b, o, m, rod, svett]] of Object.entries(MINER)) {
+    for (const [namn, [b, o, m, rod, svett]] of Object.entries(sorter)) {
       const [t, g] = yta(tex[k]);
       g.clearRect(-50, -34, 100, 46);
       if (k !== 'dj') sudda(g, k, tex[k]);
@@ -144,7 +152,7 @@ export function tungt(G) {
       brynen(g, k, b); ogonen(g, k, o); hetta(g, 0, svett);
       ut[namn] = { bas: t, skagg: sk };
     }
-    ut.flam.blund = ut.slut.bas; ut.pust.blund = ut.slut.bas;
+    if (ut.flam) { ut.flam.blund = ut.slut.bas; ut.pust.blund = ut.slut.bas; }
     return ut;
   }
 
@@ -385,5 +393,5 @@ export function tungt(G) {
   function brostet(o1) { const m = 0.24 + 0.76 * Math.max(o1.slut, o1.flas * 0.5); const a = G.andas(o1); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
 
   function ny(o1) { Object.assign(o1.min, miner(o1.k)); Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
-  return { ny, betala, andan, vila, minen, trott, brostet, droppar };
+  return { ny, brakminer, betala, andan, vila, minen, trott, brostet, droppar };
 }

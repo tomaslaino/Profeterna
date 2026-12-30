@@ -26,22 +26,22 @@ const LYFT = 'rum-gym-lyft'; // den senaste omgången som är lyft på den här 
 // Platserna där man hejar (V till vänster om mattan, H till höger), och vägarna mellan allt: punkter och kanter.
 const NAT = {
   dator: {
-    pa: ['matta', 'fa', 'fb', 'lyft1'], heja: { hejaV: { x: -178, z: 36, vr: 0.62 }, hejaH: { x: 178, z: 24, vr: -0.62 } },
+    pa: ['matta', 'fa', 'fb', 'lyft1', 'brakV', 'brakH'], heja: { hejaV: { x: -178, z: 36, vr: 0.62 }, hejaH: { x: 178, z: 24, vr: -0.62 } },
     noder: {
       bank: [302, 63], r1: [470, 112], r2: [522, 10], r3: [548, -92], r4: [512, -204], pass: [416, -193], v1: [262, -232], v2: [186, -130], v3: [190, -10],
       h1: [80, -206], h2: [-84, -100], n1: [-150, -190], t0: [-340, -120], tredje: [-420, 18], t1: [-310, -78], m0: [0, -56], hejaV: [-178, 36], hejaH: [178, 24],
-      vilaH: [556, 172], vilaF: [206, 226], andan: [-196, 206], matta: [0, 144], fa: [28, 288], fb: [-28, 288], lyft0: [-132, 356], lyft1: [0, 356], lyft2: [132, 356],
+      vilaH: [556, 172], vilaF: [206, 226], andan: [-196, 206], brakV: [-72, 150], brakH: [72, 150], matta: [0, 144], fa: [28, 288], fb: [-28, 288], lyft0: [-132, 356], lyft1: [0, 356], lyft2: [132, 356],
     },
-    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-bank v3-hejaH bank-hejaH bank-vilaF vilaF-hejaH vilaH-r1 vilaH-vilaF v1-h1 h1-h2 h2-hejaV h2-m0 m0-v3 m0-hejaH m0-hejaV h1-n1 n1-t0 t0-tredje t0-t1 tredje-t1 t1-hejaV t1-h2 hejaV-matta hejaH-matta hejaV-andan andan-lyft0 hejaV-lyft0 vilaF-lyft2 vilaF-fa fa-lyft1 fa-fb fb-lyft1 fb-andan fa-lyft2 fb-lyft0 fa-matta fb-matta vilaF-matta hejaH-lyft2 r1-lyft2 lyft0-lyft1 lyft1-lyft2 andan-matta',
+    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-bank v3-hejaH bank-hejaH bank-vilaF vilaF-hejaH vilaH-r1 vilaH-vilaF v1-h1 h1-h2 h2-hejaV h2-m0 m0-v3 m0-hejaH m0-hejaV h1-n1 n1-t0 t0-tredje t0-t1 tredje-t1 t1-hejaV t1-h2 hejaV-matta hejaH-matta hejaV-andan andan-lyft0 hejaV-lyft0 vilaF-lyft2 vilaF-fa fa-lyft1 fa-fb fb-lyft1 fb-andan fa-lyft2 fb-lyft0 fa-matta fb-matta vilaF-matta hejaH-lyft2 r1-lyft2 lyft0-lyft1 lyft1-lyft2 andan-matta brakV-hejaV brakV-andan brakV-fb brakH-hejaH brakH-vilaF brakH-bank brakH-fa',
   },
   tel: {
-    pa: ['matta', 'mb', 'lyft1'], heja: { hejaV: { x: -130, z: 70, vr: 0.6 }, hejaH: { x: 116, z: 40, vr: -0.55 } },
+    pa: ['matta', 'mb', 'lyft1', 'brakV', 'brakH'], heja: { hejaV: { x: -130, z: 70, vr: 0.6 }, hejaH: { x: 116, z: 40, vr: -0.55 } },
     noder: {
       bank: [59, 3], r1: [226, 24], r2: [236, -70], r3: [232, -190], r4: [176, -272], pass: [102, -267], v1: [-16, -262], v2: [-70, -190], v3: [-72, -40], f: [-24, 62],
       n1: [-180, -220], n2: [-226, -90], tredje: [-146, -5], hejaV: [-130, 70], hejaH: [116, 40],
-      vilaH: [214, 96], vilaF: [-196, 150], andan: [-138, 182], matta: [0, 216], mb: [-76, 236], k: [132, 250], lyft0: [-194, 356], lyft1: [-76, 356], lyft2: [42, 356],
+      vilaH: [214, 96], vilaF: [-196, 150], andan: [-138, 182], brakV: [-72, 214], brakH: [72, 214], matta: [0, 216], mb: [-76, 236], k: [132, 250], lyft0: [-194, 356], lyft1: [-76, 356], lyft2: [42, 356],
     },
-    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-f f-bank f-hejaH f-hejaV hejaV-tredje v1-n1 n1-n2 n2-tredje hejaV-vilaF hejaV-andan vilaF-andan vilaF-lyft0 andan-lyft0 bank-hejaH f-matta f-mb matta-mb mb-lyft1 matta-lyft2 matta-k hejaH-r1 hejaH-k r1-vilaH vilaH-k vilaH-hejaH k-lyft2 lyft0-lyft1 lyft1-lyft2 hejaV-matta hejaH-matta andan-matta',
+    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-f f-bank f-hejaH f-hejaV hejaV-tredje v1-n1 n1-n2 n2-tredje hejaV-vilaF hejaV-andan vilaF-andan vilaF-lyft0 andan-lyft0 bank-hejaH f-matta f-mb matta-mb mb-lyft1 matta-lyft2 matta-k hejaH-r1 hejaH-k r1-vilaH vilaH-k vilaH-hejaH k-lyft2 lyft0-lyft1 lyft1-lyft2 hejaV-matta hejaH-matta andan-matta brakV-hejaV brakV-andan brakV-mb brakH-hejaH brakH-bank brakH-k',
   },
 };
 
