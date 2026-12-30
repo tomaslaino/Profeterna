@@ -229,7 +229,7 @@ export function ihop(G) {
       S0.visa(k, nya); GL.p = nya ? 1 : 0; lastat = k; LY.y = S0.rad; S0.boj(0);
     }
     if (!allaKlara()) LY.vill = false;
-    else if (!stilla && !LY.vill) { let l = null; try { l = localStorage.getItem(LYFT); } catch { /* utan */ } if (l !== SK.data.id) { LY.vill = true; LY.tidigast = nu() + 1.4; } }
+    else if (!stilla && !LY.vill && !G.sover()) { let l = null; try { l = localStorage.getItem(LYFT); } catch { /* utan */ } if (l !== SK.data.id) { LY.vill = true; LY.tidigast = nu() + 1.4; } }
   }
   const ledigt = () => (!SK.nu || (SK.antal >= 10 && folk.indexOf(SK.nu) !== SKYMMER)) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && nu() > LY.tidigast;
   const lyfts = (o1) => Boolean(LY.fas && !LY.klara.has(o1));

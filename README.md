@@ -2761,9 +2761,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   provat i en riktig telefon.
 - **Välj station i gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att man klickar på någon i gymmet och
   därefter väljer en station som man ställer sig vid och tränar". Se *Välja station* under [Gymmet](#gymmet). Provat med
-  riktiga klick i headless Chrome i dator- och telefonstorlek, på tvären och i lugnt läge, och med slumpade val under två och
-  en halv timmes simulerad träning: ingen gick in i någon annan, som närmast var de 61 cm isär. Det visade också att de förut
-  kunde gå rakt igenom varandra när någon kallades till mattan, och det är rättat. Inte provat i en riktig telefon.
+  riktiga klick i headless Chrome i dator- och telefonstorlek, på tvären och i lugnt läge, och med slumpade val under flera
+  timmars simulerad träning: i 22 av 24 omgångar på drygt fyra minuter kom ingen närmare någon annan än en halvmeter. Är det
+  trångt och de har väntat i åtta sekunder kan de fortfarande tränga sig förbi varandra, och skickas alla tre samtidigt kan
+  den som behövs som passare tappa sin station. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9038,6 +9039,16 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   (`o1.ytor` i `staende`), gör inga situps där och börjar inget halvbråk, men medicinbollen kastar de gärna över hen. Kallas
   någon till mattan eller stången reser hen sig direkt. Ett klick på den som ligger ger en trött hand i luften (`EGNA.nere` i
   rum-gym-klick.js). I provläget: `__gym.UT.tvinga(person, ['bakat', 'rygg'])`.
+- **Sömnen** (2026-12-30, [public/rum-gym-somn.js](public/rum-gym-somn.js), användarens önskemål: olika varianter på hur de ser
+  ut när de sover på gymmet): mellan 22.30 och sju sover gänget här som i affären (`RumFolk.somn()`), var och en på sitt sätt.
+  Elva sätt (`SORTER`): på rygg med öppen mun, hopkrupen på sidan, på mage, på knä med rumpan i vädret, med armarna om knäna,
+  mot väggen, på bänken (sjunker åt sidan och rycker till), på knä med huvudet på bänken, hängande över stången, mitt i
+  marklyftet och stående mot boxningssäcken. Sätten och platserna (`PLATSER`)
+  lottas vid varje besök (`fordela`): aldrig två likadana, inte samma som sist, och ingen i vägen för någon annans ansikte.
+  Den som ligger på golvet vänder sig ibland. Är de vakna när natten kommer går de och lägger sig en i taget, den mitt på
+  golvet sist. Ett klick och hen tittar upp och somnar om. Musiken, ett tryck på tavlan eller er stång väcker alla, och de
+  lägger sig igen efter 75 lugna sekunder (`VAKEN`). Stången lyfts inte av sig själv på natten. Prov: `?rum-gym&rum-somn`.
+  Ställningarna är provade för alla tre i dator- och telefonstorlek och med 350 nätter utan att rita, där ingen fastnade.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
@@ -9097,7 +9108,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   tomt golv släpper valet, och efter femton sekunder försvinner ringarna av sig själva (`KVAR`). `o1.vill` är dit hen är
   skickad men inte har börjat gå, `o1.bad` det hen gör för att någon bad om det. Ett klick till på dig själv räknas som tio
   på skulden bara när du redan är vald. Den som är helt slut reser sig när hen skickas någonstans, eller när någon annan
-  ska till mattan. Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
+  ska till mattan. Sover de väcker ett val av station alla (`skickad` i rum-gym-somn.js). Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
   plats i nästa bild.
 - **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
