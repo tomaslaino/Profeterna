@@ -2766,6 +2766,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   timmars simulerad träning: i 22 av 24 omgångar på drygt fyra minuter kom ingen närmare någon annan än en halvmeter. Är det
   trångt och de har väntat i åtta sekunder kan de fortfarande tränga sig förbi varandra, och skickas alla tre samtidigt kan
   den som behövs som passare tappa sin station. Inte provat i en riktig telefon.
+- **Fusk i gymmet (2026-12-30, användarens önskemål):** "Kan du göra så att vi fuskar då och då med träningen och att vi då
+  hoppas att ingen annan ser oss - gör det för de olika träningsmomenten". Se *Fusket* under [Gymmet](#gymmet). Mätt i
+  headless Chrome i dator- och telefonstorlek: vart och ett av fusken, med och utan att någon ser det, och långa pass
+  (upp till två och en halv simulerad timme) med kallelser till mattan mitt i. Det blir ett fusk ungefär var annan minut, och
+  ett av fyra blir upptäckt. Inte provat i en riktig telefon.
 - **Den man väljer i gymmet spänner sig (2026-12-30, användarens önskemål):** "När man väljer någon i gymmet ska personen göra
   olika spännrörelser - såsom att de hade mycket muskler (även om de kanske inte har det...)". Se *Uppvisningen* under
   [Gymmet](#gymmet). Vid bordet i affären ger de tecken som förut. Samtidigt rättades att den som stod vid spegeln när man kom
@@ -9074,6 +9079,16 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den andra: kroppen är fjädrar, fötterna tar själva de steg som behövs (`stegen`), och huvudena skjuts isär när de tar i
   varandra (`isar`). Kallas någon till mattan eller stången slutar de direkt. Ett klick på någon mitt i ger en nick, och
   tecknet kommer när händerna är lediga. I provläget: `__gym.BRAK.BR.nasta = 0` får dem att börja efter nästa set.
+- **Fusket** (2026-12-30, [public/rum-gym-fusk.js](public/rum-gym-fusk.js)): då och då tar någon en genväg. Först en blick på
+  de andra ur ögonvrån (`spanar`), och tittar någon får det vara. Sedan fusket, med blicken på de andra hela tiden (`vaktar`),
+  och en liten nick om det gick vägen (`undan`). Ser någon det blir det tvärstopp, en blick i taket (`oskyldig`), och den som
+  såg det skakar på huvudet. Varje övning har sitt: i bänken tre korta medan passaren tittar bort, i marklyftet lättar skivorna
+  knappt, i rodden vilar stången mot låren, frontböjen är en nick med knäna, hopprepet hänger medan händerna snurrar, i
+  situpsen räknar den som ligger själv, medicinbollen rullas, säcken får en kram, armhävningarna görs på knä medan de som hejar
+  tittar på varandra, och vid er stång är det ibland en som bara håller i (`latsas` i rum-gym-ihop.js). Bara en i taget, och
+  aldrig samma sak två gånger i rad för samma person (`nar`). Det är blicken som avgör: `ser(x, o1)` räknar ut vad x har
+  framför näsan. De tio på mattan räknas som vanligt, i samma takt, och de sista görs alltid ordentligt. I provläget:
+  `__gym.FU.X.tvinga = 'mark'` ger det fusket nästa gång någon gör övningen.
 - **Det man gör utan att tänka på det** ([public/rum-gym-sma.js](public/rum-gym-sma.js)): torkar sig om munnen, kliar sig,
   drar sig i skägget, rättar till svettbandet, hissar upp byxorna, knådar axeln, sträcker armen, rullar nacken, svingar
   armarna eller säger något med handen så att den andra nickar. Gesterna läggs ovanpå ställningen i `visa`, aldrig i `o1.P`,
