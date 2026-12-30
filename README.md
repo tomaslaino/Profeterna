@@ -2758,7 +2758,8 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   mobilen - just nu ser det ut som att man har försökt att trycka in allting på ett ställe". Telefonen har nu samma rum som
   datorn, och man sveper åt sidorna, se *Svepa i telefonen* under [Gymmet](#gymmet). Provat med pekhändelser i headless Chrome
   i fem skärmstorlekar, vriden och utan rörelser. En bild tar 3–8 ms i stället för 12 (fyra gånger långsammare dator). Inte
-  provat i en riktig telefon.
+  provat i en riktig telefon. Samtidigt rättades att rummet och gymmet vid ungefär en start av hundra kunde
+  förbli svart när skyltarna var uppe (`lappNu` i rum-3d.js: röken i starten räknas från innan klockan började).
 - **Välj station i gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att man klickar på någon i gymmet och
   därefter väljer en station som man ställer sig vid och tränar". Se *Välja station* under [Gymmet](#gymmet). Provat med
   riktiga klick i headless Chrome i dator- och telefonstorlek, på tvären och i lugnt läge, och med slumpade val under flera
