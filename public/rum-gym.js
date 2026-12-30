@@ -1167,8 +1167,10 @@ export async function gym(o) {
   // bänken får den vänta tills det har blivit något av det. Sedan bredvid mattan med händerna på knäna.
   function* boxas(o1) {
     yield* SA.boxar(o1, () => SK.nu === o1 || IH.bryt(), () => brytTredje(o1));
-    if (brytTredje(o1) || OV.pagar() || !IH.fritt(o1, 'andan')) return;
-    const S = MATT.andan; yield* ga(o1, [...vagen(o1, 'andan'), [S.x, S.z]], S.vr); o1.var = 'hejaV';
+    if (brytTredje(o1) || (OV.pagar() && tillTredje(o1))) return;
+    // (vilar bredvid mattan, eller vid bänken om någon är där: inte kvar vid spiken, mitt framför tavlan)
+    const [n, S] = [['andan', MATT.andan], ['vilaF', MATT.vila[1]], ['vilaH', MATT.vila[0]]].find(([k]) => IH.fritt(o1, k)) || []; if (!n) return;
+    yield* ga(o1, [...vagen(o1, n), [S.x, S.z]], S.vr); o1.var = n === 'andan' ? 'hejaV' : 'vila';
     if (o1.flas > 0.35 && !brytTredje(o1)) { yield* blanda(o1, () => hamtar(o1), 0.95); const lang = slump(2.2, 3.8); yield* hall(o1, () => hamtar(o1), (s) => s > lang || brytTredje(o1)); yield* blanda(o1, () => star(o1), 1.05); }
     if (!brytTredje(o1)) yield* vilar(o1, slump(6, 11), () => brytTredje(o1));
   }
