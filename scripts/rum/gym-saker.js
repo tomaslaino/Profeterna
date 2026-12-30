@@ -157,10 +157,6 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
       for (let j = 0; j < 5; j++) hex(g, -62 + j * 31, y + 15.5, 5, i ? 0.8 : 0.97, i ? 5 + j : 12 + j * 2);
     }
     lada(170, 3, 42, 'plywood', 0, 116.4, 0, g, 0.6);
-    // burken
-    const bu = G(MATT.burk[0], 0, MATT.burk[1]); bu.rotation.y = 0.5;
-    nat(new THREE.CylinderGeometry(25, 25, 54, 64, 1, true), 'gummi', bu).material = karta(duk(2048, 512, (c, W, H) => { c.scale(2, 2); W = 1024; H = 256; c.fillStyle = '#d2ab28'; c.fillRect(0, 0, W, H); c.fillStyle = '#15161a'; c.fillRect(0, 0, W, 34); c.fillRect(0, H - 26, W, 26); c.fillStyle = '#9c241c'; c.font = '104px Anton'; c.textAlign = 'center'; for (const q of [256, 768]) c.fillText('GAINER', q, 160); c.font = '30px Skrivmaskin'; c.fillStyle = '#15161a'; for (const q of [256, 768]) c.fillText('5 KG BANAN', q, 206); flackar(c, W, H, 22, (a) => `rgba(60,44,14,${a})`, 0.05, 0.25, 20, 90); }), { r: 0.42 });
-    bu.children[0].position.y = 28; sv([[0, 6], [23, 6], [26.4, 4.4], [26.4, -4], [25, -5]], 64, 'plast', bu, 0, 57, 0); sv([[25.4, 2], [25.4, -2], [0, -2]], 64, 'plast', bu, 0, 2, 0);
   }
 
   // ---------- hinken under röret som droppar ----------

@@ -2776,6 +2776,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   [Gymmet](#gymmet). Vid bordet i affären ger de tecken som förut. Samtidigt rättades att den som stod vid spegeln när man kom
   in kunde flyttas ett steg i ett hopp. Provat i headless Chrome i dator- och telefonstorlek, med riktiga musklick och med
   slumpade klick i fem simulerade minuter. Inte provat i en riktig telefon.
+- **Större och luftigare gym (2026-12-30, användarens önskemål):** "Kan du göra om det som finns i bakgrunden så att t ex
+  spegeln får bättre plats", "Allt ser liksom väldigt tight ut nu". Av tre förslag (samma rum omflyttat, en större lokal, en
+  spegelvägg) valde användaren den större lokalen, med ungefär tre skärmar att svepa i telefonen. Den gula burken och skivan som
+  stod i vägen är borta. Se *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome före och efter, över fem
+  simulerade timmar var: ingen når längre in i trappräcket, och de går inte in i varandra oftare än förut. Inte provat i en
+  riktig telefon.
 
 ## Arkitektur
 
@@ -8941,6 +8947,11 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   `node scripts/rum/gym.mjs` (ett par minuter, kräver Chrome och `cwebp`), annars stämmer inte bilden med det som rör sig.
 - **Lamporna** (2026-12-30, `lampor` i `MATTEN`): emaljerade skärmar i stället för lysrör, en över varje plats, och mörkt
   runt omkring, så att blicken hamnar på gänget och inte på väggarna.
+- **Möbleringen** (2026-12-30, `MATTEN`): var sak har luft runt sig, och inget hänger bakom något annat. Från vänster:
+  trappan, plattformen, spegeln, säcken, tavlan över mattan, stenlyftet under klockan, bänken under fönstret och SM 1994.
+  Lokalen är 17 meter bred, det mesta som ryms i telefonen på tre skärmar. Flyttas något står platsen också i `NAT`
+  (rum-gym-ihop.js), `STATIONER` (rum-gym-station.js), `PLATSER` (rum-gym-somn.js) och `TITTAR` (rum-gym-poser.js), och
+  bilderna av rummet måste räknas om.
 - **Svepa i telefonen** (2026-12-30, [public/rum-gym-svep.js](public/rum-gym-svep.js), `hog` i `MATTEN`): rummet är detsamma
   på alla skärmar. Är fönstret högre än det är brett ser man en del i taget och sveper åt sidorna, från trappan till
   ribbstolen. (Först hade telefonen ett eget, smalare rum, men det såg ut som om allt var intryckt på ett ställe.)
@@ -8968,7 +8979,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
   gulnat, vikt och upptejpat. Remsan med segraren är klistrad över efteråt, i två rader så att namnet går att läsa tvärs över
   rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
-  München det var, så det står inte. Den hänger under *AK TRETTON*, och räknas med i bilderna av rummet som allt annat
+  München det var, så det står inte. Den hänger under klockan, och räknas med i bilderna av rummet som allt annat
   (`gym.mjs`).
 - **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `affisch` i `MATTEN`): affischen
   under fönstret, med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
@@ -9163,8 +9174,9 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   finns bara i bilden (`gata` i gym-saker.js, `TR` i gym.html). Ribbstolen står på högra sidoväggen (`ribbstol`), och rören
   på trappans sida svänger upp genom taket där det öppnar sig.
 - **Spegeln och poserna** (2026-12-30, [public/rum-gym-spegel.js](public/rum-gym-spegel.js) och
-  [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) mellan trappan och stenlyftet
-  i datorn, under tavlan i telefonen, där den är vriden en aning så att man inte skymmer sin egen spegelbild. Mellan
+  [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) på den fria
+  väggen mellan plattformen och säcken. Den som lyfter syns bakifrån i den, och den som poserar står en bit till vänster om
+  den, så att man inte skymmer sin egen spegelbild. Mellan
   övningarna går den tredje ibland en runda (`runda`): oftast till spegeln, ibland till affischen eller fönstret, och ibland
   spänner hen sig mitt på golvet. Sju poser, två eller tre i taget. DL är grundlig, DT byter fort och är nöjd med det mesta,
   och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar på med ett ögonbryn upp. Efteråt andas
