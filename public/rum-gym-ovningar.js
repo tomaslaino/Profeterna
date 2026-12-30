@@ -79,8 +79,13 @@ export function ovningar(G) {
     const l1 = lut - 0.08; const M = { ...H, hy: hy + 1, lut: l1, nk: -l1 * 0.62 - 0.05, ax: 3.5, by: hy + 4 + T * 0.36 * Math.cos(l1) - d * Math.sin(l1), bz: hz + T * 0.36 * Math.sin(l1) + d * Math.cos(l1), ro: 1 };
     return (o1.lutad = [H, M]);
   }
+  // från det ena läget till det andra med stången hängande i raka armar
+  function* rakt(o1, q, till, tid) {
+    const T = T0(o1.F); const hang = (x) => [x.hy + 3 + T * Math.cos(x.lut) - ned(o1), x.hz + T * Math.sin(x.lut)]; const f = { ...q }; const a = hang(f); const b = hang(till);
+    yield* dra(o1, q, till, tid, (x) => { const w = kl((x.lut - f.lut) / (till.lut - f.lut)); const h = hang(x); x.by = h[0] + lerp(f.by - a[0], till.by - b[0], w); x.bz = h[1] + lerp(f.bz - a[1], till.bz - b[1], w); return skiv(o1, x); });
+  }
   function* rodd(o1) {
-    const [H, M] = lutad(o1); const antal = 7 + Math.floor(slump(0, 2.99)); const fas = slump(0, 9); const st = (q) => skiv(o1, q);
+    const [H, M] = lutad(o1); const U = { ...fran(o1, 1) }; const antal = 7 + Math.floor(slump(0, 2.99)); const fas = slump(0, 9); const st = (q) => skiv(o1, q); const fu = G.fusk().nar(o1, 'rodd', antal);
     yield* greppa(o1); const q = fran(o1, 0); o1.minNu = 'fokus';
     yield* dra(o1, q, H, 1.05, st); yield* hall(o1, () => st(q), (s) => s > 0.35);
     for (let i = 1; i <= antal; i++) {
@@ -93,6 +98,7 @@ export function ovningar(G) {
       yield* dra(o1, q, H, 0.85 * v, st, (u) => mjuk(u ** 1.12));
       if (bryt(o1)) break;
       yield* hall(o1, () => st(q), (s) => s > 0.08 + 0.3 * tr);
+      if (i === fu) yield* G.fusk().rodd(o1, () => st(q), () => st(q), () => rakt(o1, q, U, 0.95), (brattom) => rakt(o1, q, H, brattom ? 0.5 : 0.95), () => bryt(o1));
     }
     const f = { ...q }; const m = fran(o1, 0); o1.minNu = 'fokus'; Object.assign(q, f); yield* dra(o1, q, m, 0.7, st, (u) => mjuk(u ** 1.15)); TH.z = 0; G.duns(0.7);
     yield* hall(o1, () => marklyft(o1, 0), (s) => s > 0.3);
@@ -112,7 +118,7 @@ export function ovningar(G) {
     return (o1.vandn = { uppe, bojd, strackt, under });
   }
   function* frivand(o1) {
-    const { uppe, bojd, strackt, under } = vandning(o1); const st = (q) => skiv(o1, q); const antal = 3 + Math.floor(slump(0, 1.99)); const fas = slump(0, 9);
+    const { uppe, bojd, strackt, under } = vandning(o1); const st = (q) => skiv(o1, q); const antal = 3 + Math.floor(slump(0, 1.99)); const fas = slump(0, 9); const fu = G.fusk().nar(o1, 'frivand', antal, 1);
     yield* greppa(o1); const q = fran(o1, 0); G.andasTill(o1, 0.3); o1.minNu = 'kamp'; o1.flas = Math.max(o1.flas, 0.45);
     for (let u = 0; u < 1;) { u = Math.min(1, u + dt() / 0.86); Object.assign(q, fran(o1, 0.62 * u ** 1.75)); o1.P = st(q); yield; }
     yield* svep(o1, q, [[0.17, strackt], [0.36, under], [0.52, bojd(0.3)], [0.68, bojd(0.38)], [1.3, uppe]], st, (t) => { if (t > 0.5) o1.minNu = 'bit'; });
@@ -124,6 +130,7 @@ export function ovningar(G) {
       // (trögast en bit upp)
       yield* dra(o1, f, { d: 0 }, (0.9 + 0.75 * tr * tr) * v, s1, (u) => { const e = mjuk(u ** 0.95); return e + (0.03 + 0.05 * tr) * (Math.sin(2 * PI * (e + 0.1)) - Math.sin(0.2 * PI)); });
       Object.assign(q, uppe); o1.minNu = 'fokus'; const paus = slump(0.35, 0.6) + 0.4 * tr; yield* hall(o1, () => st(q), (s) => s > paus);
+      if (i === fu) { yield* G.fusk().halva(o1, 'frivand', 0.2, (u) => { o1.P = s1({ d: u }); }, () => st(q), () => bryt(o1)); Object.assign(q, uppe); }
     }
     // Ner: ett litet dopp, stången av axlarna och fångad i raka armar mot låren.
     o1.minNu = 'fokus'; const hang = fran(o1, 0.93);
@@ -151,13 +158,14 @@ export function ovningar(G) {
   }
   function* sidolyft(o1) {
     yield* blanda(o1, () => G.plocka(o1), 1.1); o1.arm.forEach((a, i) => { a.sak = G.hant[i]; }); yield* blanda(o1, () => sida(o1, 0), 1.15);
-    const antal = 7 + Math.floor(slump(0, 2.99)); const q = { u: 0, f: 0 }; const st = (x) => sida(o1, x.u, x.f); const fas = slump(0, 9);
+    const antal = 7 + Math.floor(slump(0, 2.99)); const q = { u: 0, f: 0 }; const st = (x) => sida(o1, x.u, x.f); const fas = slump(0, 9); const fu = G.fusk().nar(o1, 'sidolyft', antal);
     for (let i = 1; i <= antal; i++) {
       const tr = i / antal; const v = slump(0.93, 1.08); o1.minNu = tr > 0.5 ? 'kamp' : 'fokus'; o1.flas = Math.max(o1.flas, tr * 0.8); G.andasTill(o1, 0.3);
       if (tr > 0.55) yield* dra(o1, q, { f: 0.5 * tr }, 0.2, st);
       const hog = i === antal ? 0.86 : lerp(1, 0.93, tr); yield* dra(o1, q, { u: hog, f: 0 }, (0.66 + 0.3 * tr * tr) * v, st, (u) => mjuk(u ** (0.95 + 0.25 * tr)));
       yield* hall(o1, () => sida(o1, hog + 0.012 * tr * tr * darr(nu(), fas)), (s) => s > 0.1 + 0.1 * tr); yield* dra(o1, q, { u: 0 }, 1 * v, st);
       if (bryt(o1)) break; yield* hall(o1, () => st(q), (s) => s > 0.05 + 0.25 * tr);
+      if (i === fu) yield* G.fusk().halva(o1, 'sidolyft', 0.34, (u) => { o1.P = sida(o1, u, 0.9 * u); }, () => st(q), () => bryt(o1));
     }
     o1.minNu = 'bas'; yield* blanda(o1, () => G.plocka(o1), 1.1); o1.arm.forEach((a) => { a.sak = null; }); G.hantelHem(o1.F);
   }
@@ -255,7 +263,9 @@ export function ovningar(G) {
     yield* blanda(o1, () => repner(o1), 1.15); R.hos = o1; R.w = 0;
     const q = { y: 0, th: 0, ut: 0, f0: 0, f1: 0, ner: 0 }; const st = (x) => hoppar(o1, x); yield* blanda(o1, () => st(q), 1.1);
     const omg = 2 + (slump() < 0.4 ? 1 : 0); o1.fs = [[-o1.F.w * 0.4, -1.5, -0.14], [o1.F.w * 0.4, 1.5, 0.14]];
+    const fu = G.fusk().nar(o1, 'rep', omg, 1, omg);
     for (let n = 1; n <= omg && !bryt(o1); n++) {
+      if (n === fu) { yield* G.fusk().rep(o1, S.fart, (y, th, k) => { Object.assign(q, { y, th, ut: 0.55 * k, ner: 0 }); o1.P = st(q); }, () => st(q), () => bryt(o1)); q.th = 0; if (bryt(o1)) break; }
       // bakåt över huvudet, så att det hamnar bakom hälarna
       o1.minNu = 'fokus'; yield* dra(o1, q, { ut: 1, ner: 0 }, 0.5, st);
       q.th = -0.35; R.th = q.th; yield* dra(o1, q, { th: -2 * PI + 0.5 }, 0.85, (x) => { R.th = x.th; R.w = Math.min(1, R.w + dt() / 0.24); return st(x); }, (u) => mjuk(u ** 0.9)); q.th += 2 * PI;
@@ -298,7 +308,7 @@ export function ovningar(G) {
   const med = (o1) => PR.vem.find((x) => x !== o1);
 
   // Medicinbollen. B.hos: den som håller i den; luft: { fran, fart, t, tid, till }
-  const RB = 18; const B = { p: V(0, 0, 0), q: new THREE.Quaternion(), hos: null, luft: null, snurr: V(1, 0, 0), redo: new Set(), kast: 0, m: null };
+  const RB = 18; const B = { p: V(0, 0, 0), q: new THREE.Quaternion(), hos: null, luft: null, snurr: V(1, 0, 0), redo: new Set(), kast: 0, fusk: 0, rulla: null, m: null };
   if (MATT.boll) {
     // (åtta klyftor läder, sydda, med en rund lapp i var ända)
     const y = [new THREE.SphereGeometry(RB, 48, 24)]; const farg = [];
@@ -351,6 +361,26 @@ export function ovningar(G) {
     o1.minNu = 'kamp'; yield* dra(o1, q, { ut: 0.06, op: 0, lu: -0.05, kn: 0.7 }, 0.27, st, (u) => 1 - (1 - u) ** 2.1); o1.minNu = 'fokus'; yield* dra(o1, q, { lu: 0, kn: 0.25 }, slut() ? 0.12 : slump(0.2, 0.55), st);
     o1.flas = Math.min(0.7, o1.flas + 0.05);
   }
+  // Fusket: rullar den till den andra i stället, med ögonen på den som inte är med. skjuter: ner med den och i väg.
+  function* skjuter(o1, q) {
+    const o2 = med(o1); const st = () => kastar(o1, q); o1.blick = null; o1.minNu = 'smyg'; yield* blanda(o1, () => bollner(o1), 0.95); yield* hall(o1, () => bollner(o1), (s) => s > 0.12);
+    const p0 = famn(o1.P, V(0, 0, 0)); const p1 = famn(bollner(o2), V(0, 0, 0)); B.hos = null; B.luft = { rull: true, fran: p0, mal: p1, y: p0.y, t: 0, tid: 1.9, till: o2 }; B.snurr.set(Math.cos(o1.vr), 0, -Math.sin(o1.vr)); B.kast++;
+    yield* hall(o1, () => { o1.blick = B.p; return bollner(o1); }, (s) => s > 0.25); Object.assign(q, VANTAR); yield* blanda(o1, st, 0.85);
+  }
+  function* plockar(o1, q) {
+    const l = B.luft; const st = () => kastar(o1, q); yield* hall(o1, () => { o1.blick = B.p; return st(); }, () => l.t > l.tid - 1.05); yield* blanda(o1, () => bollner(o1), 0.9);
+    while (B.luft === l) { o1.P = bollner(o1); yield; }
+    yield* hall(o1, () => bollner(o1), (s) => s > 0.12); o1.blick = null; Object.assign(q, { ut: 0.06, kn: 0.25, lu: 0, vr: 0, op: 0, ta: 0 }); yield* blanda(o1, st, 0.9);
+  }
+  function* rullar(o1, q) {
+    const FU = G.fusk(); const o2 = med(o1); const st = () => kastar(o1, q); const o3 = folk.find((x) => x !== o1 && x !== o2); B.fusk = 0; if (!FU.borjar(o1, 'boll', o2)) return;
+    const sag = yield* FU.spanar(o1, st, { vilka: [o3], lang: 0.95 }); if ((sag && FU.X.tvinga !== 'boll') || slut() || !iPar(o2) || !B.redo.has(o2)) { FU.avstar(o1); return; }
+    B.rulla = o2; yield* skjuter(o1, q);
+    // (väntar på att den ska komma tillbaka, och håller utkik så länge)
+    const fr = nu(); while (!(B.luft && B.luft.till === o1) && iPar(o2) && nu() - fr < 12) { FU.vaktar(o1); o1.P = st(); yield; }
+    if (B.luft && B.luft.till === o1) yield* (B.luft.rull ? plockar(o1, q) : folja(o1, fangar(o1, q)));
+    B.rulla = null; if (B.hos === o1) { if (FU.X.kom) yield* FU.oskyldig(o1, st); else yield* FU.undan(o1, st); } FU.slutar(o1);
+  }
   function* boll(o1) {
     const o2 = med(o1); if (!o1.sidan || o1.sidan === o2.sidan || !PR.delat) { const [a, b] = PR.vem; const rak = G.langt(a, 'hejaV') + G.langt(b, 'hejaH') < G.langt(a, 'hejaH') + G.langt(b, 'hejaV'); a.sidan = rak ? 'V' : 'H'; b.sidan = rak ? 'H' : 'V'; PR.delat = true; }
     const S = VID(o1); const namn = o1.sidan === 'V' ? 'hejaV' : 'hejaH'; const q = { ...VANTAR }; const st = (x) => kastar(o1, x); const V1 = o1.sidan === 'V';
@@ -360,15 +390,17 @@ export function ovningar(G) {
       if (!slut()) yield* ga(o1, [[S.x, S.z]], S.vr, huvudet(o2), { arm: BAR, u: () => 0 });
     } else { yield* ga(o1, [...G.vag(o1, namn), [S.x, S.z]], S.vr, huvudet(o2)); o1.var = namn; }
     if (!slut()) {
-      Object.assign(q, V1 ? { ut: 0.06, kn: 0.25, op: 0 } : {}); yield* blanda(o1, () => st(q), 0.6); B.redo.add(o1); const antal = 8 + 2 * Math.floor(slump(0, 2.99));
+      Object.assign(q, V1 ? { ut: 0.06, kn: 0.25, op: 0 } : {}); yield* blanda(o1, () => st(q), 0.6); B.redo.add(o1); const antal = 8 + 2 * Math.floor(slump(0, 2.99)); if (V1) { B.fusk = G.fusk().nar(o1, 'boll', antal, 2, 5); B.rulla = null; }
       let fran = nu();
       for (;;) {
         o1.blick = B.luft ? B.p : B.hos === o1 || !B.hos ? huvudet(o2) : B.p;
         if (B.hos === o1) {
           if (V1 && (slut() || (B.kast && B.kast >= antal))) break;
           if (!B.redo.has(o2) || !iPar(o2)) { if (slut() || !iPar(o2)) break; o1.P = st(q); yield; continue; }
+          if (B.rulla === o1 && !slut() && !G.fusk().X.kom) { B.rulla = null; yield* skjuter(o1, q); o1.minNu = 'bas'; fran = nu(); continue; }
+          if (B.fusk && B.kast >= B.fusk && !slut()) { yield* rullar(o1, q); fran = nu(); continue; }
           yield* folja(o1, kasta(o1, q)); fran = nu(); if (!V1 && slut()) break;
-        } else if (B.luft && B.luft.till === o1) { yield* folja(o1, fangar(o1, q)); fran = nu(); } else {
+        } else if (B.luft && B.luft.till === o1) { yield* (B.luft.rull ? plockar(o1, q) : folja(o1, fangar(o1, q))); fran = nu(); } else {
           // (väntar med händerna framme; är det slut och bollen är hos V går H)
           if (!V1 && (slut() || PR.klara.has(o2) || B.klart) && !B.luft && B.hos !== o1) break; if (nu() - fran > 14) break;
           q.kn = 0.25 + 0.12 * Math.sin(nu() * 2.1 + o1.fas); o1.P = st(q); yield;
@@ -388,7 +420,13 @@ export function ovningar(G) {
   function bollen(d) {
     if (!B.m) return;
     if (B.hos) famn(B.hos.P, B.p); else if (B.luft) {
-      const l = B.luft; l.t = Math.min(l.tid, l.t + d); B.p.copy(l.fran).addScaledVector(l.fart, l.t); B.p.y -= 0.5 * G9 * l.t * l.t; B.q.premultiply(tq.setFromAxisAngle(B.snurr, -d * 3.2)); if (l.t >= l.tid) { B.hos = l.till; B.luft = null; }
+      const l = B.luft; l.t = Math.min(l.tid, l.t + d);
+      if (l.rull) {
+        // (längs golvet, upp på mattan och ner igen, och långsammare mot slutet)
+        const x = B.p.x; const z = B.p.z; const e = 1 - (1 - l.t / l.tid) ** 1.5; B.p.lerpVectors(l.fran, l.mal, e); const g = Math.max(...[-12, 0, 12].map((k) => golv(B.p.x + k * B.snurr.z * -1, B.p.z + k * B.snurr.x))); l.y += (RB + g - l.y) * (1 - Math.exp(-d * 16)); B.p.y = l.t > l.tid - 0.12 ? lerp(l.mal.y, l.y, (l.tid - l.t) / 0.12) : l.y;
+        B.q.premultiply(tq.setFromAxisAngle(B.snurr, Math.hypot(B.p.x - x, B.p.z - z) / RB)); if (l.t >= l.tid) { B.hos = l.till; B.luft = null; } B.m.position.copy(B.p); B.m.quaternion.copy(B.q); return;
+      }
+      B.p.copy(l.fran).addScaledVector(l.fart, l.t); B.p.y -= 0.5 * G9 * l.t * l.t; B.q.premultiply(tq.setFromAxisAngle(B.snurr, -d * 3.2)); if (l.t >= l.tid) { B.hos = l.till; B.luft = null; }
     } else if (B.p.y < RB) B.p.y = RB;
     B.m.position.copy(B.p); B.m.quaternion.copy(B.q);
   }
@@ -416,9 +454,11 @@ export function ovningar(G) {
   function* pamattan(o1) {
     const q = { u: 1, n: 0, b: 1 }; const st = (x) => situp(o1, x); o1.minNu = 'tungt'; yield* blanda(o1, () => sattner(o1), 0.95); yield* blanda(o1, () => st(q), 0.6);
     if (!slut()) {
-      yield* dra(o1, q, { b: 0 }, 0.55, st); SU.fas = 'gor'; SU.rep = 0; const antal = 7 + Math.floor(slump(0, 2.99)); const fas = slump(0, 9);
+      yield* dra(o1, q, { b: 0 }, 0.55, st); SU.fas = 'gor'; SU.rep = 0; const antal = 7 + Math.floor(slump(0, 2.99)); const fas = slump(0, 9); const fu = G.fusk().nar(o1, 'situps', antal, 3, antal - 3);
       yield* dra(o1, q, { u: 0 }, 1.1, st);
       for (let i = 1; i <= antal && !slut(); i++) {
+        // (ligger kvar, och räknar ändå)
+        if (i === fu && iPar(med(o1))) i += yield* G.fusk().situps(o1, med(o1), q, () => st(q), () => { SU.rep++; }, slut);
         const tr = i / antal; const v = slump(0.94, 1.08); const sist = i === antal; o1.flas = Math.max(o1.flas, 0.9 * tr); o1.minNu = tr > 0.75 ? 'vral' : tr > 0.4 ? 'kamp' : 'fokus'; G.andasTill(o1, 0.4);
         // (huvudet först, och den sista stannar halvvägs)
         yield* dra(o1, q, { n: 0.16 }, 0.1, st);
@@ -435,7 +475,7 @@ export function ovningar(G) {
   // Räknar: en nick för varje, och hejar på mot slutet.
   function* raknar(o1) {
     const { HOFT, KORS, PEPP, APPLAD, EN } = G.armar; const o2 = med(o1); let arm = [HOFT, KORS, EN][Math.floor(slump(0, 2.99))]; o1.en = o1.tvM > 0 ? 1 : 0; let rep = 0; let nickT = -9; const f = slump(7, 8.6); const t0 = nu();
-    const st = () => { o1.blick = huvudet(o2); if (SU.rep !== rep) { rep = SU.rep; nickT = nu(); } const P = star(o1, arm, arm === PEPP ? (0.5 + 0.5 * Math.sin((nu() - t0) * f)) ** 1.6 : arm === APPLAD ? Math.abs(Math.cos((nu() - t0) * f)) ** 0.7 : 0); const n = nu() - nickT; if (n < 0.5) P.hu.multiply(E(0.18 * Math.sin((PI * n) / 0.5) ** 2, 0, 0)); return P; };
+    const st = () => { o1.blick = G.fusk().bort(o1) || huvudet(o2); if (SU.rep !== rep) { rep = SU.rep; nickT = nu(); } const P = star(o1, arm, arm === PEPP ? (0.5 + 0.5 * Math.sin((nu() - t0) * f)) ** 1.6 : arm === APPLAD ? Math.abs(Math.cos((nu() - t0) * f)) ** 0.7 : 0); const n = nu() - nickT; if (n < 0.5) P.hu.multiply(E(0.18 * Math.sin((PI * n) / 0.5) ** 2, 0, 0)); return P; };
     yield* blanda(o1, st, 0.7); const klar = () => SU.fas === 'klar' || slut() || !iPar(o2);
     yield* hall(o1, st, () => klar() || SU.rep >= 5);
     if (!klar()) { arm = PEPP; o1.minNu = 'skratt'; yield* blanda(o1, st, 0.45); const lang = slump(2.2, 3.4); yield* hall(o1, st, (s) => klar() || s > lang); arm = HOFT; o1.minNu = 'bas'; if (!klar()) yield* blanda(o1, st, 0.6); yield* hall(o1, st, klar); }

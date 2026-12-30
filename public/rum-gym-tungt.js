@@ -252,6 +252,14 @@ export function tungt(G) {
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * (gx + 17 * ut), 6, 13 * ut), y: V(-sp(i) * (0.12 + 0.3 * ut), 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((q.u - 0.8) * 3), -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
+  // Fusket: samma sak med knäna i mattan och fotlederna i vädret. u: 0 uppe, 1 nere
+  function knan(o1, u) {
+    const F = o1.F; const Tb = F.torso - 10; const gx = F.w * 1.25; const L = o1.th + Tb; const upp = 8 + Math.sqrt(o1.len ** 2 - (gx - F.w * 0.88) ** 2) - 3; const ner = F.depth + 13; const yk = 7;
+    const zk = 3 - Math.sqrt(Math.max(1, L * L - ((upp + ner) / 2 - yk) ** 2)); const y = lerp(upp, ner, u); const z = zk + Math.sqrt(Math.max(1, L * L - (y - yk) ** 2)); const k = o1.th / L; const hy = lerp(yk, y, k); const hz = lerp(zk, z, k); const lut = LUGN - Math.atan2(y - hy, z - hz); const v = 0.9 - 0.12 * u;
+    const p = { hoft: [hy, hz], lut, rygg: 1, huvud: [-lut + 0.12, 0, 0], fot: [-10, 10].map((x) => [x, zk - o1.sh * Math.cos(v), 0, yk + o1.sh * Math.sin(v) - 13, LUGN + v + 0.35]), kna: [V(-0.1, -1, 0.1), V(0.1, -1, 0.1)] };
+    p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * gx, 6, 0), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((u - 0.8) * 3), -0.5) }));
+    return varld(p, { ...MA, y: 4 }, F);
+  }
   // På alla fyra: knäna i mattan, huvudet hänger. a: andningen −1–1
   function fyra(o1, a, n = 0.62) {
     const F = o1.F; const zh = -F.torso * 0.86; const hy = o1.th + 5 + 1.2 * a; const Tb = F.torso - 10;
@@ -312,8 +320,9 @@ export function tungt(G) {
 
     // (samma svårigheter, men inte i samma ordning som förra gången: tre till sex, och sju till nio)
     const manus = [...MANUS[o1.vem]]; for (const [a, b] of [[2, 5], [6, 8]]) for (let i = b; i > a; i--) { const j = Math.min(i, a + Math.floor(slump(0, i - a + 1))); [manus[i], manus[j]] = [manus[j], manus[i]]; }
-    let klart = 0;
+    let klart = 0; const FU = G.fusk(); const fu = FU.nar(o1, 'armar', 10, 3, 7);
     for (let i = 1; i <= 10 && vill(); i++) {
+      if (i === fu) { i += yield* FU.armar(o1, () => armh(o1, q, sk * 0.5), (u) => knan(o1, u), (n) => { klart = i + n - 1; G.antal(klart); }, () => !vill()); if (!vill()) break; }
       const tr = i / 10; const vad = manus[i - 1].split(' ');
       o1.flas = tr; o1.slut = Math.max(o1.slut, 0.12 + 0.78 * tr); o1.svettas = 0.25 + 2.6 * tr * tr; o1.vat = tr;
       const min = i < 3 ? 'tungt' : i < 6 ? 'bit' : 'kamp'; const dr = 0.1 + 1.15 * tr * tr; const hjass = 0.1 + 0.2 * tr;
@@ -405,5 +414,5 @@ export function tungt(G) {
   function brostet(o1) { const m = 0.24 + 0.76 * Math.max(o1.slut, o1.flas * 0.5); const a = G.andas(o1); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
 
   function ny(o1) { Object.assign(o1.min, miner(o1.k)); Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
-  return { ny, mina, betala, andan, vila, minen, trott, brostet, droppar };
+  return { ny, mina, betala, andan, vila, minen, trott, brostet, droppar, knan, armh };
 }

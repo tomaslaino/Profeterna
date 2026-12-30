@@ -531,6 +531,17 @@ export function sacken(G) {
     *kom(o1) { byt(o1, 1, 'kom', 0.26); o1.bx.add = { lut: -0.06, nick: -0.1 }; yield* under(o1, 1.45); lugn(o1); byt(o1, 1, 'gard', 0.26); yield* under(o1, 0.2); },
     *kata(o1) { const X = o1.bx; X.studsM = 0; byt(o1, null, 'kata', 0.5); X.w = 5; X.add = { ner: 10, vrid: -0.12, lut: -0.05 }; yield* under(o1, slump(2.1, 2.8)); lugn(o1); byt(o1, null, 'gard', 0.4); X.studsM = 1; yield* under(o1, 0.25); if (!X.traff && slump() < 0.7) yield* sparka(o1, 'hog'); },
   };
+  // Fusket: famnen om säcken, kinden mot lädret, och vila. Ser någon det var det bara en paus mellan två slag.
+  function* klinch(o1) {
+    const X = o1.bx; const FU = G.fusk(); if (!FU.borjar(o1, 'sack')) return; lugn(o1); o1.minNu = 'smyg'; let sag = null; const l = folk.filter((x) => x !== o1);
+    for (const x of l) { let sedd = 0; yield* under(o1, slump(0.55, 0.8), () => { X.blick = FU.snegla(o1)(x); if (FU.ser(x, o1)) sedd += dt(); }); if (sedd > 0.3) sag = x; }
+    X.blick = null; if (X.traff || (sag && FU.X.tvinga !== 'sack')) { FU.avstar(o1); o1.minNu = 'allvar'; return; }
+    X.studsM = 0; X.med = false; X.Dn = 104; yield* under(o1, 0.3); byt(o1, null, 'haller', 0.4); yield* under(o1, 0.45, (u) => { X.haller = mjuk(u * 1.4 - 0.4); }); X.haller = 1;
+    X.w = 4.5; X.Dn = 92; const s = slump() < 0.5 ? -1 : 1; X.add = { lut: 0.2, nick: 0.16, sned: 0.3 * s, ner: 5 }; o1.minNu = 'pust'; const fr = nu(); const lang = slump(3, 4.2);
+    while (nu() - fr < lang && !FU.marks(o1)) { if (nu() - fr > 1.5) { o1.minNu = 'smyg'; FU.vaktar(o1); X.blick = o1.blick; } bild(o1); o1.flas *= Math.exp(-dt() * 0.12); yield; }
+    const kom = FU.X.kom; X.w = kom ? 13 : 8; X.add = {}; X.haller = 0; byt(o1, null, 'gard', kom ? 0.2 : 0.4); X.Dn = null; X.blick = kom ? huvudet(kom) : null; if (kom) FU.gor(kom, 'nej', 0.4); yield* under(o1, kom ? 0.45 : 0.35);
+    X.blick = null; X.studsM = 1; X.med = true; lugn(o1); if (kom) { for (let i = 0; i < 2 && !X.traff; i++) yield* sla(o1, 1, 'jab', { fort: 0.92 }); } FU.slutar(o1);
+  }
   // Aj. Handen ner och skakas, ansiktet säger det, och så minns hen att det finns folk här.
   function* aj(o1, i) {
     const X = o1.bx; X.studsM = 0; byt(o1, i, 'ont', 0.22); o1.minNu = 'aj'; X.w = 8; X.add = { lut: 0.08, vrid: 0.25 * -sp(i), ner: 3 }; X.blick = 'ner';
@@ -595,9 +606,10 @@ export function sacken(G) {
       o1.var = 'sack'; borjan = nu(); const X = ny(o1); X.med = false; X.studsM = 0; o1.minNu = 'allvar';
       yield* blanda(o1, () => stallning(o1), 0.55); X.studsM = 1; X.med = true;
       if (!bryt()) yield* VARM[o1.k](o1);
-      const slut = nu() + slump(24, 38);
+      const slut = nu() + slump(24, 38); let fu = G.fusk().nar(o1, 'sack', 6, 2, 5);
       while (nu() < slut && !bryt()) {
         if (X.traff) yield* knuffad(o1);
+        if (fu && !--fu) { yield* klinch(o1); continue; }
         const namn = valj(o1); if (['jabbar', 'ettva', 'krok', 'sving', 'front'].includes(namn)) yield* vantar(o1);
         if (!X.traff) yield* SAKER[namn](o1);
         if (X.traff) yield* knuffad(o1);
@@ -624,5 +636,5 @@ export function sacken(G) {
   function skugga(satt) { satt(axeln(M.y0 + 30), R * 0.94); }
 
   ner(); stall();
-  return { finns: true, lust, boxar, steg, stall, skugga, huvud, ny, stallning, SAKER, sla, sparka, stot, C, a, f, p, M, TEL, tar, slapper, bugar, tackar, knuffad, beundrar, garde, get vem() { return vem; }, satt: (o1) => { vem = o1; }, tvinga(o1) { tvungen = o1; } };
+  return { finns: true, lust, boxar, steg, stall, skugga, huvud, ny, stallning, SAKER, klinch, sla, sparka, stot, C, a, f, p, M, TEL, tar, slapper, bugar, tackar, knuffad, beundrar, garde, get vem() { return vem; }, satt: (o1) => { vem = o1; }, tvinga(o1) { tvungen = o1; } };
 }

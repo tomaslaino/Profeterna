@@ -200,7 +200,7 @@ export function ihop(G) {
       // (blicken på den som sliter, och ibland på varandra)
       const d = den(); const pa = SK.nu === d && d.var === 'matta'; o1.blick = pa || slump() < 0.7 ? huvudet(d) : huvudet(folk.find((x) => x !== o1 && x !== d));
       const fast = pa ? d : null; const f = gor(o1, valj(o1, pa), () => !kvar() || (pa ? SK.nu !== d || SK.antal >= 10 : SK.nu === d && d.var === 'matta'));
-      for (let n = f.next(); !n.done; n = f.next()) { if (fast) o1.blick = huvudet(fast); yield; }
+      for (let n = f.next(); !n.done; n = f.next()) { if (fast) o1.blick = G.fusk().bort(o1) || huvudet(fast); yield; }
     }
     if (SK.nu === m && SK.antal >= 10) { o1.blick = huvudet(m); yield* firar(o1); }
     o1.minNu = 'bas'; o1.heja = null; o1.blick = null; o1.mal = null;
@@ -252,6 +252,8 @@ export function ihop(G) {
   function starta() {
     platserna();
     LY.vill = false; LY.kg = kg(); for (const s of [LY.framme, LY.greppat, LY.klara]) s.clear(); fas('samlas');
+    // (ibland är det en som håller i den men inte tar i)
+    const FU = G.fusk(); LY.lat = FU.X.tvinga === 'lyft' || FU.lott() < 0.45 ? folk[Math.floor(FU.lott(0, 2.99))] : null; LY.titt = 0; if (LY.lat) FU.miner(LY.lat);
     try { localStorage.setItem(LYFT, SK.data.id); } catch { /* utan */ }
   }
   function fas(f) { LY.fas = f; LY.s = 0; }
@@ -272,6 +274,14 @@ export function ihop(G) {
       if (u >= 1) { fas('klar'); G.duns(1); }
     } else if (LY.fas === 'klar') { S0.boj(S0.bojd * Math.exp(-d * 16)); if (S0.bojd < 0.02) S0.boj(0); LY.y = R + S0.bojd; LY.dar = 0; if (LY.klara.size === 3) { LY.fas = null; S0.boj(0); LY.y = R; if (LY.igen) { LY.igen = false; nyData(); } } }
   }
+  // Den som inte tar i: tittar på de andra och upp i taket medan de sliter, och tar i allt vad hen kan när någon tittar dit.
+  function latsas(o1, vid, i) {
+    if (LY.fas !== 'upp' && LY.fas !== 'haller') { o1.blick = null; return; }
+    const FU = G.fusk(); const l = [0, 1, 2].filter((n) => n !== i).map(vid); const t = LY.fas === 'upp' ? LY.s : 99;
+    if (t < 0.35 || FU.vittne(o1)) { o1.minNu = 'kamp'; o1.blick = null; return; }
+    if (nu() > LY.titt) { LY.titt = nu() + slump(0.5, 0.95); LY.pa = l[l[0] === LY.pa ? 1 : 0]; }
+    o1.minNu = LY.fas === 'haller' ? 'visslar' : 'smyg'; o1.blick = FU.snegla(o1)(LY.pa);
+  }
   function* lyfter(o1) {
     const S = plats(o1); const i = LY.ord.get(o1); const z = S.z + G.BORTA; const vid = (n) => folk.find((x) => LY.ord.get(x) === n); G.slapp(o1); o1.blick = null; o1.heja = null; o1.mal = [S.x, z];
     const sak1 = V(S.x, 40, S.z + 8);
@@ -282,7 +292,8 @@ export function ihop(G) {
     yield* hall(o1, () => { o1.blick = huvudet(vid(i === 1 ? (nu() % 3 < 1.5 ? 0 : 2) : 1)); return star(o1); }, () => LY.fas !== 'samlas');
     const vanta = [0.3, 0, 0.55][i] + slump(0, 0.15); o1.blick = i === 1 ? null : o1.blick; yield* hall(o1, () => star(o1), (s) => s > vanta);
     o1.blick = null; yield* blanda(o1, () => lyft(o1), 1.2); LY.greppat.add(o1);
-    while (LY.fas !== 'klar' && LY.fas) { o1.minNu = LY.fas === 'greppar' ? 'tungt' : LY.fas === 'upp' ? (LY.s < 0.5 ? 'bit' : 'kamp') : LY.fas === 'haller' && tungt() > 0.35 && (i + Math.floor(LY.s * 1.3)) % 3 === 0 ? 'vral' : 'kamp'; o1.P = lyft(o1); yield; }
+    while (LY.fas !== 'klar' && LY.fas) { o1.minNu = LY.fas === 'greppar' ? 'tungt' : LY.fas === 'upp' ? (LY.s < 0.5 ? 'bit' : 'kamp') : LY.fas === 'haller' && tungt() > 0.35 && (i + Math.floor(LY.s * 1.3)) % 3 === 0 ? 'vral' : 'kamp'; if (LY.lat === o1) latsas(o1, vid, i); o1.P = lyft(o1); yield; }
+    o1.blick = null;
     yield* hall(o1, () => lyft(o1), (s) => s > 0.25 + 0.12 * i);
     o1.minNu = 'skratt'; G.plats(o1, { x: S.x, z, vr: 0 }); o1.fs = [[-o1.F.w * 0.42, 0, -0.22], [o1.F.w * 0.42, 3, 0.26]];
     o1.blick = MOT_EN; yield* blanda(o1, () => star(o1), 0.9); yield* firar(o1);
