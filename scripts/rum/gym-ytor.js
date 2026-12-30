@@ -27,7 +27,7 @@ Yta vagg(vec3 p, vec3 n) {
   // den svarta randen, dragen för hand
   float rand = smoothstep(3.7, 3.2, abs(y - RANDY + (f3(vec3(q.x * .05, 2., 8.)) - .5) * 1.4 + (ns(s * 1.3) - .5) * .5)); o.f = mix(o.f, lin(26., 29., 25.), rand * .93);
   // klubbens namn, målat med schablon och slitet
-  if (!sida && uText.z > 0.) { vec2 t = (q - uText.xy) / uText.zw + .5; if (t.x > 0. && t.x < 1. && t.y > 0. && t.y < 1.) { float a = texture2D(uTextT, t).r; a *= smoothstep(.36, .5, fb(s * .14) + .1) * (.75 + .25 * f3(s * .8)); o.f = mix(o.f, lin(38., 54., 42.), a * .9); o.r = mix(o.r, .7, a); } }
+  if (!sida && p.z < 0. && uText.z > 0.) { vec2 t = (q - uText.xy) / uText.zw + .5; if (t.x > 0. && t.x < 1. && t.y > 0. && t.y < 1.) { float a = texture2D(uTextT, t).r; a *= smoothstep(.36, .5, fb(s * .14) + .1) * (.75 + .25 * f3(s * .8)); o.f = mix(o.f, lin(38., 54., 42.), a * .9); o.r = mix(o.r, .7, a); } }
   // smuts: från golvet, i hörnen, och svarta märken efter skivor
   float ned = exp(-y / 34.); o.f *= 1. - .5 * ned * (.5 + fb(s * .06)); o.r += .25 * ned;
   float marke = smoothstep(.6, .9, ns(vec3(q.x * .05 + .6 * ns(s * .04), q.y * .16 + q.x * .012, 21.))) * smoothstep(95., 20., y) * fb(s * .5); o.f *= 1. - .3 * marke;
@@ -42,7 +42,7 @@ Yta vagg(vec3 p, vec3 n) {
   float mog = smoothstep(.55, .72, fb(s * .16 + 60.) * .7 + .3 * ns(s * 1.6)) * (smoothstep(uTAK - 120., uTAK, y) * .8 + ned * .7) * smoothstep(.42, .6, fb(s * .012 + 13.)); o.f = mix(o.f, lin(34., 38., 28.), mog * .75);
   // färgen har släppt i sjok: först ett äldre lager, sedan puts, och längst in tegel
   float fl = .74 * fb(s * .0115 + 7.) + .2 * fb(s * .045 + 3.) + .06 * fb(s * .22); fl += .045 * exp(-y / 45.) + .03 * vat - .022 * topp;
-  if (!sida && uText.z > 0.) { vec2 t = abs((q - uText.xy) / uText.zw); fl -= .12 * smoothstep(.62, .45, max(t.x, t.y)); }
+  if (!sida && p.z < 0. && uText.z > 0.) { vec2 t = abs((q - uText.xy) / uText.zw); fl -= .12 * smoothstep(.62, .45, max(t.x, t.y)); }
   float T = .628; // (det äldre lagret skymtar bara här och där: en ljus kant runt varje fläck såg ut som ett fel i bilden)
   float glimt = smoothstep(.5, .68, ns(s * .1 + 31.)); float aldre = smoothstep(T - .011 * glimt - .001, T - .007 * glimt + .003, fl); float puts = smoothstep(T - .001, T + .006, fl); float kr = smoothstep(T - .035, T - .012, fl) * (1. - aldre); float te = smoothstep(T + .05, T + .058, fl + .02 * (ns(s * .5) - .5));
   o.f *= 1. + .06 * kr; o.h += .06 * kr;
