@@ -615,7 +615,7 @@ export function sacken(G) {
 
   // Har hen lust? Ibland: aldrig samma person två gånger i rad, och inte så att säcken aldrig får vara i fred.
   let sist = null; let forstT = -1e9; let tvungen = null;
-  function lust(o1) { if (tvungen) return !vem && tvungen === o1; return !vem && sist !== o1 && nu() - forstT > 45 && slump() < (forstT < 0 ? 0.55 : 0.5); }
+  function lust(o1) { if (tvungen) return !vem && tvungen === o1; return !vem && sist !== o1 && nu() - forstT > 115 && slump() < (forstT < 0 ? 0.55 : 0.5); }
 
   // Det huvudet gör utöver blicken: nickar
   const huvud = (o1) => { const X = o1.bx; if (vem !== o1 || !X || o1.var !== 'sack') return null; const n = X.k.nick[0]; return Math.abs(n) < 0.002 ? null : E(n, 0, X.k.sned[0]); };

@@ -2720,6 +2720,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
 - **Nära affischerna i gymmet (2026-12-30, användarens önskemål):** "Ordna så att man kan zooma in på affischerna". Se *Nära
   affischerna* under [Gymmet](#gymmet). Provat i headless Chrome som dator, telefon på höjden och på tvären och utan
   rörelser, med alla fyra vägarna tillbaka. Inte provat i en riktig telefon.
+- **Boxningssäcken i gymmet (2026-12-30, användarens önskemål):** "Ordna så att vi ibland går och slår och sparkar på
+  boxningssäcken där nere på gymmet. Gör det snyggt!", och sedan "Vi ska stå och slå på ett sätt som att vi är nybörjare men
+  att vi tror att vi är duktiga och seriösa". Säcken flyttades från högra hörnet till väggen mellan plattformen och tavlan,
+  där den syns. Se *Boxningssäcken* under [Gymmet](#gymmet). Provat i headless Chrome, bild för bild: inga ryck, inga handskar
+  i ansiktet, ingen annan i vägen, och avbrott mitt i slag och sparkar. Den kostar inget extra att rita. Telefonen på höjden
+  har ingen säck.
 - **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
   periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
   [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
@@ -8928,6 +8934,15 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   det två curls medan den andra pustar. Händerna vänds runt stången utan att släppa, och aldrig längre än armen räcker. Stången ligger rakt över bänken, och huvudena får inte plats
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
+- **Boxningssäcken** (2026-12-30, [public/rum-gym-sack.js](public/rum-gym-sack.js), platserna är `sack` och `handskar` i
+  `MATTEN`): ibland går någon och hämtar handskarna på spiken vid tavlan, boxas i en dryg halv minut och hänger tillbaka
+  dem (`lust`: aldrig samma person två gånger i rad, och minst två minuter mellan gångerna). De är nybörjare som tror att de
+  är duktiga, och de är alltid allvarliga: var och en har sin egen stil (`STIL`), de sparkar högre än de når, får ont i
+  handen, bugar för säcken och ställer sig stolta med garden nere precis när den svänger tillbaka (`beundrar`, `knuffad`).
+  Säcken är två vikter i en kedja med riktig svängning (`rakna`): slagen träffar den där handsken är, och den knuffas av
+  den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
+  direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. Telefonen på höjden har ingen
+  säck, för där finns ingen plats. I provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
 - **Det man gör utan att tänka på det** ([public/rum-gym-sma.js](public/rum-gym-sma.js)): torkar sig om munnen, kliar sig,
   drar sig i skägget, rättar till svettbandet, hissar upp byxorna, knådar axeln, sträcker armen, rullar nacken, svingar
   armarna eller säger något med handen så att den andra nickar. Gesterna läggs ovanpå ställningen i `visa`, aldrig i `o1.P`,
