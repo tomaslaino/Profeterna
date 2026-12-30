@@ -288,7 +288,7 @@ export function somn(G) {
     const P = ST[q.sort](o1, q); const S = stod(o1, q); const n = hc(o1, P, V(0, 0, 0)); const l = [[S.x, S.z], ...kroppen({ P, mal: [(P.f[0].p.x + P.f[1].p.x) / 2, (P.f[0].p.z + P.f[1].p.z) / 2], bokad: [n.x, n.z] })];
     if (!folk.every((x) => x === o1 || nere.has(x) || [[x.x, x.z], ...(x.mal ? [x.mal] : [])].every(([u, w]) => l.every(([a, c]) => Math.hypot(u - a, w - c) > 108 - 8 * Math.min(4, forsok))))) return false;
     // (och vägen dit går inte genom någon som redan ligger)
-    let a = [o1.x, o1.z]; for (const b1 of [...IH.vag(o1, q.nod), [S.x, S.z]]) { for (const x of nere) if (kroppen(x).some((k) => bort(k, a, b1) < Math.min(66 - 9 * Math.min(4, forsok), Math.hypot(k[0] - o1.x, k[1] - o1.z) - 5))) return false; a = b1; }
+    let a = [o1.x, o1.z]; for (const b1 of IH.runt(o1, [...IH.vag(o1, q.nod), [S.x, S.z]])) { for (const x of nere) if (kroppen(x).some((k) => bort(k, a, b1) < Math.min(66 - 9 * Math.min(4, forsok), Math.hypot(k[0] - o1.x, k[1] - o1.z) - 5))) return false; a = b1; }
     return true;
   }
   const bort = ([px, pz], [ax, az], [bx, bz]) => { const x = bx - ax; const z = bz - az; const u = kl(((px - ax) * x + (pz - az) * z) / (x * x + z * z || 1)); return Math.hypot(ax + x * u - px, az + z * u - pz); };
