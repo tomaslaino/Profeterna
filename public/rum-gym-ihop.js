@@ -318,7 +318,7 @@ export function ihop(G) {
   S0.grupp.position.set(LS.x, S0.rad, LS.z); S0.visa(0); S0.grupp.visible = false; LY.y = S0.rad;
 
   return {
-    LY, KA, TV, GL, NAT: N, steg, vidare, nyData, tionde, hejas, hejar, lyfts, lyfter, vantar, allaKlara,
+    LY, KA, TV, GL, NAT: N, fjader, dra, steg, vidare, nyData, tionde, hejas, hejar, lyfts, lyfter, vantar, allaKlara,
     vag: vagTill, runt, fritt, vanta,
     // något de ska göra ihop pågår: alla lägger undan det de har
     bryt: () => Boolean(den() || samling()), samling, lyfter1: () => Boolean(LY.fas),

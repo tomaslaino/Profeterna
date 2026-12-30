@@ -7,9 +7,9 @@
 // (isXRRenderTarget: three.js använder då samma program som till skärmen, i stället för att bygga ett till av varje).
 //
 //   spegelPlan(THREE, MATT) → { C, R, U, N, w, h, oga(p), kamera(k, p) }: var glaset sitter (MATT.spegel) och kameran bakom det
-//   spegeln(v, { MATT, scen, rum, bild, kast }) → { mala(kam, folk), skiva, k }
+//   spegeln(v, { MATT, scen, rum, bild, kast }) → { mala(kam, klot, dolj, glesa), fri(f), skiva, k }
 //     rum: rummets yta (geometrin i rum-gym-lokal.js); bild: bilden av rummet i spegeln
-//     mala(kam, klot, px): innan rummet ritas. klot: [x, y, z, radie], det som kan synas; px: bildpunkter per cm på skärmen
+//     mala: innan rummet ritas. klot: [x, y, z, radie], det som kan synas; dolj: det som inte ska med; glesa: varannan bild
 
 const DEG = Math.PI / 180;
 
@@ -44,7 +44,7 @@ const GLAS_VERT = 'varying vec2 u; void main() { u = uv; gl_Position = projectio
 // Glaset: spegelbilden en aning grön och mattare, silvret som har släppt längs kanterna, och en spricka i ett hörn där
 // bilden hoppar till.
 const GLAS_FRAG = `
-uniform sampler2D uBild; uniform sampler2D uSmuts; uniform vec2 uRes; varying vec2 u;
+uniform sampler2D uBild; uniform sampler2D uSmuts; uniform vec2 uRes; uniform float uTackning; varying vec2 u;
 void main() {
   vec4 s = texture2D(uSmuts, u);
   float bit = step(0.0, dot(u - vec2(0.80, 0.0), vec2(0.72, -0.62))) * 1.0;
@@ -52,7 +52,7 @@ void main() {
   vec3 c = texture2D(uBild, clamp(q, 0.0, 1.0)).rgb * vec3(0.90, 0.95, 0.91) + vec3(0.010, 0.014, 0.011);
   c = mix(c, s.rgb, s.a);
   vec2 p = gl_FragCoord.xy / uRes; c *= mix(1.0, 0.6, smoothstep(0.5, 1.05, length((p - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72));
-  gl_FragColor = vec4(c, 1.0);
+  gl_FragColor = vec4(c, uTackning);
 }`;
 
 // Det som sitter på glaset: silvret som har släppt, fingrar, damm och sprickan (färg och hur mycket det täcker).
@@ -84,8 +84,11 @@ export function spegeln(v, { MATT, scen, rum, bild, bakM, kast, fram, SB }) {
   const r1 = new THREE.Mesh(rum, m); const r2 = new THREE.Mesh(new THREE.PlaneGeometry(2 * SB, MATT.TAK), m); r2.position.set(0, MATT.TAK / 2, fram); r2.rotation.y = Math.PI; for (const x of [r1, r2]) { x.frustumCulled = false; inne.add(x); } inne.updateMatrixWorld(true);
   // glaset
   const sm = v.canvasTex(LATT ? 256 : 400, LATT ? 490 : 768, smutsen); sm.colorSpace = THREE.NoColorSpace; kast.push(sm);
-  const glas = new THREE.ShaderMaterial({ vertexShader: GLAS_VERT, fragmentShader: GLAS_FRAG, toneMapped: false, uniforms: { uBild: { value: rut.texture }, uSmuts: { value: sm }, uRes: { value: new THREE.Vector2(1, 1) } } });
+  const glas = new THREE.ShaderMaterial({ vertexShader: GLAS_VERT, fragmentShader: GLAS_FRAG, toneMapped: false, uniforms: { uBild: { value: rut.texture }, uSmuts: { value: sm }, uRes: { value: new THREE.Vector2(1, 1) }, uTackning: { value: 1 } } });
   const skiva = new THREE.Mesh(new THREE.PlaneGeometry(P.w, P.h), glas); skiva.position.copy(P.C); skiva.quaternion.copy(P.q); scen.add(skiva); skiva.updateMatrixWorld(true);
+  // (glaset en gång till, ovanpå gänget, när de tonas bort framför affischerna: nara i rum-gym-lokal.js)
+  const over = new THREE.Mesh(skiva.geometry, new THREE.ShaderMaterial({ vertexShader: GLAS_VERT, fragmentShader: GLAS_FRAG, toneMapped: false, transparent: true, depthWrite: false, uniforms: { ...glas.uniforms, uTackning: { value: 0 } } })); over.position.copy(P.C); over.quaternion.copy(P.q); over.renderOrder = 12; over.visible = false; scen.add(over);
+  const fri = (f) => { over.material.uniforms.uTackning.value = f; over.visible = f > 0; };
 
   const fr = new THREE.Frustum(); const m4 = new THREE.Matrix4(); const kula = new THREE.Sphere(); const sist = V(1e9, 0, 0); let folkSist = true; let nr = 0;
   // glesa: varannan bild räcker (en svag enhet)
@@ -98,10 +101,10 @@ export function spegeln(v, { MATT, scen, rum, bild, bakM, kast, fram, SB }) {
     // (är det tomt i glaset, och var det i förra bilden också, är spegelbilden densamma)
     const lika = !ny && sist.distanceToSquared(kam.position) < 0.01; if (lika && ((!syns && !folkSist) || (glesa && nr++ % 2))) return false;
     sist.copy(kam.position); folkSist = syns;
-    const fore = dolj.map((x) => x.visible); for (const x of dolj) x.visible = false; skiva.visible = false; inne.visible = true;
+    dolj = [...dolj, over]; const fore = dolj.map((x) => x.visible); for (const x of dolj) x.visible = false; skiva.visible = false; inne.visible = true;
     r.setRenderTarget(rut); r.render(scen, k); r.setRenderTarget(null);
     inne.visible = false; skiva.visible = true; dolj.forEach((x, i) => { x.visible = fore[i]; });
     return true;
   }
-  return { P, k, skiva, rut, mala };
+  return { P, k, skiva, rut, mala, fri };
 }
