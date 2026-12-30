@@ -198,6 +198,7 @@ export function stomme(kit, { TEL, MATT, hal = false }, mat) {
     nat(svarv(THREE, [[43, -1], [44, 0], [41, 9], [31, 21], [14, 29], [8, 31], [7, 41], [3, 43]].reverse(), 48), 'emaljut', g);
     nat(svarv(THREE, [[42.6, -0.6], [39.6, 8.6], [29.8, 20], [13, 28], [0.1, 28.5]].reverse(), 48), 'emaljin', g);
     pinne(V(0, 42, 0), V(0, TAK - y, 0), 1.1, 'svart', g, 8);
+    nat(svarv(THREE, [[0, 0], [5, 0], [8.5, 3], [10, 9]].reverse(), 40), 'emaljut', g).position.y = TAK - y - 9; // (koppen i taket)
   }
   // mattan för armhävningarna
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);
@@ -517,8 +518,9 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     const uv = q.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setXY(j, ((i % 3) + uv.getX(j)) / 3, 1 - (Math.floor(i / 3) + 1 - uv.getY(j)) / 3);
     return q.applyMatrix4(new THREE.Matrix4().makeRotationY(0.4 + 2 * R())).applyMatrix4(LIGG).translate(s * (x + t / 2), 0, 0);
   };
-  // Stången längs x med skivorna inifrån och ut, lika på båda sidorna. L: halva längden, halv: där hylsan börjar.
-  function stang(last, L = 176, halv = 100) {
+  // Stången längs x med skivorna inifrån och ut, lika på båda sidorna. L: halva längden, halv: där hylsan börjar, rad: så stora är
+  // skivorna av de vanliga.
+  function stang(last, L = 176, halv = 100, rad = 1) {
     const g = new THREE.Group(); ror.add(g);
     const st = []; const sk = [];
     const cyl = (x0, x1, rad, c, n = 16, h = 1, f = null) => { const q = new THREE.CylinderGeometry(rad, rad, Math.abs(x1 - x0), n, h).applyMatrix4(LIGG); q.translate((x0 + x1) / 2, 0, 0); st.push(farga(q, c, f)); };
@@ -528,7 +530,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
       cyl(s * halv, s * L, 4.6, '#c3c7c6'); cyl(s * L, s * (L + 1), 3.9, '#8d9190'); cyl(s * (halv - 1), s * (halv + 4), 7.4, '#b9bcbb', 24);
       let x = halv + 5;
       for (const kg of last) {
-        sk.push(skiva(kg, x, s)); x += SKIVOR[kg][3] + 0.8;
+        sk.push(skiva(kg, x, s).scale(1, rad, rad)); x += SKIVOR[kg][3] + 0.8;
       }
       cyl(s * x, s * (x + 5.5), 7.6, '#6d7274', 20); cyl(s * (x + 1.6), s * (x + 3.9), 8.4, '#999d9e', 20);
     }
@@ -583,7 +585,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   // droppen under röret, som faller i hinken
   const hi = MATT.hink;
   const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
-  droppe.position.set(hi.x, 100, hi.z); ror.add(droppe);
+  droppe.position.set(hi.x, 100, hi.ror); ror.add(droppe);
 
   // (det som sitter på väggen men inte är med i bilden av den: en gång till, ovanpå det som tonar bort gänget)
   function igen(p) {
@@ -708,7 +710,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   { const [x, z, y] = MATT.lampor[TEL ? 1 : 2]; yta.uniforms.uBlink.value.set(x, y, z, 0); }
   function tick(t) {
     // droppen: hänger och växer vid röret, och faller i hinken
-    const p = (t % 3.9) / 3.9; const topp = TAK - 30;
+    const p = (t % 3.9) / 3.9; const topp = TAK - 66;
     const fall = Math.max(0, p - 0.72) / 0.28;
     droppe.position.y = topp + (46 - topp) * Math.min(1, fall * fall * 1.05);
     // (genomskinlig, och utdragen när den faller fort: annars en vit prick mitt på affischen)

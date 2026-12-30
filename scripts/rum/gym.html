@@ -74,7 +74,7 @@ window.baka = async (vy, o = {}) => {
   // ---------- ljuset ----------
 
   const LJ = 215000 * (o.ljus || 1) * (TEL ? 1.9 : 1); const KAST = 2; const STUDS = 2; const GATLJUS = (TEL ? 1.7e6 : 4.4e6) * (o.gata || 1);
-  const P = Array.from({ length: 2 }, () => { const l = new THREE.PointLight('#fff', 1, 0, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0015; l.shadow.normalBias = 1.2; l.shadow.camera.near = 4; l.shadow.camera.far = 2200; l.shadow.radius = 1.5; scen.add(l); return l; });
+  const P = Array.from({ length: 2 }, () => { const l = new THREE.PointLight('#fff', 1, 0, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.0015; l.shadow.normalBias = 1.2; l.shadow.camera.near = 1.2; l.shadow.camera.far = 2200; l.shadow.radius = 1.5; scen.add(l); return l; });
   const S = Array.from({ length: KAST * STUDS }, () => { const l = new THREE.SpotLight('#fff', 1, 1, 84 * Math.PI / 180, 1, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.003; l.shadow.normalBias = 2.5; l.shadow.camera.near = 6; l.shadow.camera.far = 2200; scen.add(l, l.target); return l; });
   // gatlyktan genom fönstret: en varm fläck med gallrets skugga på golvet
   const fo = MATT.fonster; const F = new THREE.SpotLight('#ffb765', 0, 0, 0.5, 0.4, 0); { F.castShadow = true; F.shadow.mapSize.set(2048, 2048); F.shadow.bias = -0.001; F.shadow.camera.near = 40; F.shadow.camera.far = 1600; scen.add(F, F.target); }
@@ -82,6 +82,9 @@ window.baka = async (vy, o = {}) => {
   const TR = new THREE.SpotLight('#ffcb8c', 0, 0, 0.5, 0.5, 2); { TR.castShadow = true; TR.shadow.mapSize.set(2048, 2048); TR.shadow.bias = -0.0012; TR.shadow.normalBias = 1; TR.shadow.camera.near = 20; TR.shadow.camera.far = 1800; scen.add(TR, TR.target); }
   // klockans röda sken på väggen
   const kl = new THREE.PointLight('#ff3018', 2600, 0, 2); kl.position.set(MATT.klocka.x, MATT.klocka.y, MATT.BAK + 46); scen.add(kl);
+
+  // det svaga ljuset överallt: allt som studsar fler gånger än strålarna följs
+  const FYLL = 0.2; const fyll = new THREE.AmbientLight('#ffdca8', FYLL); scen.add(fyll);
 
   const strale = new THREE.Raycaster(); strale.far = 4000;
   const rikt = () => { const z = R() * 2 - 1; const a = R() * 6.2832; const q = Math.sqrt(1 - z * z); return V(q * Math.cos(a), z, q * Math.sin(a)); };
@@ -120,9 +123,9 @@ window.baka = async (vy, o = {}) => {
     satt(i); const jx = ((i * 0.7548777) % 1) - 0.5; const jy = ((i * 0.5698403) % 1) - 0.5;
     kam.setViewOffset(W, H, jx, jy, W, H); kam.updateProjectionMatrix();
     r.setRenderTarget(en); r.render(scen, kam); lagg(B, A, en); [A, B] = [B, A];
-    if (i % 3 === 0) { const sp = S.map((l) => l.intensity); const e = scen.environmentIntensity; for (const l of S) l.intensity = 0; F.intensity = TR.intensity = kl.intensity = 0; const env = scen.environment; scen.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.visible = false; if (x.isMesh && x.material.envMapIntensity !== undefined) { x.userData.e = x.material.envMapIntensity; } }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) { m.userData.e = m.envMapIntensity; m.envMapIntensity = 0; }
+    if (i % 3 === 0) { const sp = S.map((l) => l.intensity); const e = scen.environmentIntensity; for (const l of S) l.intensity = 0; F.intensity = TR.intensity = kl.intensity = fyll.intensity = 0; const env = scen.environment; scen.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.visible = false; if (x.isMesh && x.material.envMapIntensity !== undefined) { x.userData.e = x.material.envMapIntensity; } }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) { m.userData.e = m.envMapIntensity; m.envMapIntensity = 0; }
       r.shadowMap.autoUpdate = false; r.setRenderTarget(en); r.render(scen, kam); r.shadowMap.autoUpdate = true; lagg(Db, Da, en); [Da, Db] = [Db, Da]; nd++;
-      S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
+      S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; fyll.intensity = FYLL; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
     if (i % 16 === 15) { r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().FLOAT, new Float32Array(4)); await new Promise((k) => setTimeout(k)); }
   }
   // ---------- framkallningen: glöden kring lamporna, samma toner som gänget ritas med, och sRGB ----------
