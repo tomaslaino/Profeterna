@@ -164,7 +164,7 @@ export function visar(G) {
   }
   // (på vägen pekar armbågarna utåt och neråt: annars kan de slå över när den ena posen har dem uppåt och den andra neråt)
   const utat = V(0, 0, 0);
-  const armbagar = (P, s, q) => { const k = 5 * s * (1 - s); if (k > 0.001) P.a.forEach((a, i) => { utat.set(sp(i), -0.45, -0.12); if (q) utat.applyQuaternion(q); a.pole.addScaledVector(utat, k).normalize(); }); };
+  const armbagar = (P, s, q) => { const k = 5 * s * (1 - s); if (k > 0.001) P.a.forEach((a, i) => { utat.set(sp(i), -0.45, -0.55); if (q) utat.applyQuaternion(q); a.pole.addScaledVector(utat, k).normalize(); }); };
   const RAK = { h: V(0, 0, 0), q: I };
   function laget(o1, h, T) {
     const n = vilken(h, T); const L = pose(o1, h, n, T); if (!n) return L;
