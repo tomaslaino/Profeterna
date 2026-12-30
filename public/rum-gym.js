@@ -152,7 +152,7 @@ const KLADER = (OV) => ({
   dt: { D: {}, troja: '#c9c4b2', tryck: ['AKT', '#26324f', 120], band: '#c8313a', svett: '#c8313a', shorts: '#2b3448', strumpa: 24 },
   dj: { D: { ben: 'lang', prassel: true, byxa: [OV.dj[0].c[0], OV.dj[0].c[3]] }, linne: true, troja: '#e9e4d6', tryck: ['13', '#1a5cab', 160], svett: '#1a5cab' },
 });
-const ARMAR = 1.2;
+const ARMAR = 1.2; // (de når runt huvudet i bänken; annars är de kortare: al i figur)
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
 // o: { v: verkstaden, el, duk, calm, frys: tid eller null, data(): Promise<{ rounds, gjort }>, spara(vem, steg),
@@ -228,8 +228,10 @@ export async function gym(o) {
     p.min = { bas: { bas: tex[k], blund: tex[`${k}_blund`], skagg: sk }, skratt: { bas: tex[`${k}_skratt`] || tex[k], skagg: tex.dj_skagg_skratt || sk } };
     p.ans = { nu: p.min.bas, fran: p.min.bas, f: 1 };
     p.len = (F.a + F.b) * 0.975;
-    // (axeln till stången i marklyftet: armarna så raka som benen tillåter, för den med korta ben måste stången ändå upp)
-    p.lenM = Math.max(p.len * 0.97, Math.min(lerp(p.len, F.a + F.b + 3 + F.arm * 1.2, 0.6), F.legs * BENEN * 0.985 + 13 + 3 + F.torso - 10 - 70));
+    // (armen när hen inte ligger i bänken eller på mattan, som del av den längsta: handleden i höjd med grenen, inte vid knäna)
+    F.al = Math.min(1, Math.max(0.76, (F.torso - 8) / (F.a + F.b)));
+    // (axeln till stången när hen lyfter från golvet: raka armar, och stången mot låren när hen står upp. alM: så långa är de då)
+    p.lenM = F.torso - 1; p.alM = (p.lenM - 3.2 - F.arm * 1.2) / ((F.a + F.b) * 0.985);
     // (byxorna en aning smalare, så att de inte sticker ut genom tröjan när höften sänks på ena sidan)
     g.torso.children[0].scale.x *= 0.93; g.torso.children[0].scale.z *= 0.93;
     p.satt = sattet(k, F.legs * BENEN); p.forst = i % 2;
@@ -270,7 +272,7 @@ export async function gym(o) {
     return Qn().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 0).crossVectors(Y, Z), Y, Z));
   }
   const NOLL = V(0, 0, 0);
-  const GOLV_Y = 44; // stångens höjd när skivorna står i golvet
+  const GOLV_Y = 36; // stångens höjd när skivorna står i golvet
   // En ställning i platsens axlar (S: x, z, vr och golvets y) → rummets.
   //   hoft [y, z], hx, lut (framåt), vrid, sida; rygg: hur mycket höften följer bålen (1: ligger); huvud [ner, åt sidan, lutat]
   //   fot [[x, z, vinkel, lyft, tå]], kna: åt vilket håll; armar [{ p, y, z, pole, hand }] (grepp: z tas mot axeln)
@@ -291,14 +293,14 @@ export async function gym(o) {
         let z = a.z;
         if (!z) z = V((i ? 1 : -1) * F.w * 0.88, F.torso - 10, 0).applyQuaternion(ql).add(h).sub(a.p);
         const hand = a.hand || 'grepp';
-        return { p: w(a.p), q: Y.clone().multiply(handQ(a.y, z)), pole: d(a.pole).normalize(), t: hand, led: hand === 'grepp' ? V(0, -F.arm * 0.3, 3.2 + F.arm * 1.2) : NOLL };
+        return { p: w(a.p), q: Y.clone().multiply(handQ(a.y, z)), pole: d(a.pole).normalize(), t: hand, l: a.l || F.al, led: hand === 'grepp' ? V(0, -F.arm * 0.3, 3.2 + F.arm * 1.2) : NOLL };
       }),
     };
   }
   // en punkt i bålens axlar → platsens
   const ur = (p, x, y, z) => V(x, y, z).applyQuaternion(E(p.lut || 0, p.vrid || 0, p.sida || 0)).add(V(p.hx || 0, p.hoft[0] + 3, p.hoft[1]));
 
-  const kopia = (P) => ({ h: P.h.clone(), q: P.q.clone(), qb: P.qb.clone(), bx: [...P.bx], hu: P.hu.clone(), f: P.f.map((f) => ({ p: f.p.clone(), q: f.q.clone() })), kn: P.kn.map((x) => x.clone()), a: P.a.map((a) => ({ p: a.p.clone(), q: a.q.clone(), pole: a.pole.clone(), t: a.t, led: a.led })) });
+  const kopia = (P) => ({ h: P.h.clone(), q: P.q.clone(), qb: P.qb.clone(), bx: [...P.bx], hu: P.hu.clone(), f: P.f.map((f) => ({ p: f.p.clone(), q: f.q.clone() })), kn: P.kn.map((x) => x.clone()), a: P.a.map((a) => ({ p: a.p.clone(), q: a.q.clone(), pole: a.pole.clone(), t: a.t, l: a.l, led: a.led })) });
   // Från ställning A till M (u 0–1). Huvudet är framme först, sedan höften och bålen, och armarna sist, den ena strax före
   // den andra och i en båge ut från kroppen. Fötterna flyttas en i taget (j0 först), med tyngden på den andra så länge.
   function mix(A, M, u, j0 = 0, a0 = 0) {
@@ -335,7 +337,7 @@ export async function gym(o) {
         w = l0.lerp(l1, s); const ut = Math.hypot(w.x, w.z) || 1; w.x += (w.x / ut) * bage; w.z += (w.z / ut) * bage; w.applyQuaternion(P.q).add(P.h).lerp(still, 1 - c);
       }
       const t1 = a.t === m.t ? a.t : a.t === 'grepp' ? (s < 0.14 ? a.t : m.t) : s < 0.86 ? a.t : m.t; const led = t1 === a.t ? a.led : m.led;
-      return { p: w.sub(led.clone().applyQuaternion(q)), q, pole, t: t1, led };
+      return { p: w.sub(led.clone().applyQuaternion(q)), q, pole, t: t1, l: lerp(a.l, m.l, s), led };
     });
   }
 
@@ -344,7 +346,7 @@ export async function gym(o) {
   function hangande(p, F, i, th, fi, ut = 0.17) {
     const S = ur(p, sp(i) * F.w * 0.88, F.torso - 10 + (p.ax || 0), 0); const Y = E(0, p.vrid || 0, 0);
     const r1 = (v, u) => V(sp(i) * Math.sin(u), -Math.cos(u) * Math.cos(v), Math.cos(u) * Math.sin(v)).applyQuaternion(Y);
-    const K = S.clone().addScaledVector(r1(th, ut), F.a); const W = K.clone().addScaledVector(r1(th + fi, ut * 0.1), F.b);
+    const K = S.clone().addScaledVector(r1(th, ut), F.a * F.al); const W = K.clone().addScaledVector(r1(th + fi, ut * 0.1), F.b * F.al);
     return { hand: 'vila', p: W, y: r1(th + fi * 0.8, ut * -0.2), z: V(sp(i), 0, -0.2).applyQuaternion(Y), pole: K.sub(S.clone().add(W).multiplyScalar(0.5)) };
   }
   const HANG = (p, F) => [0, 1].map((i) => (p.sv ? hangande(p, F, i, p.sv[i].a, p.sv[i].b) : hangande(p, F, i, 0.05, 0.2)));
@@ -423,17 +425,19 @@ export async function gym(o) {
   // Händerna på knäna och ut med luften: efter det som var tungt.
   function hamtar(o1) {
     const F = o1.F; const a = andas(o1); const T = F.torso - 10; const L = F.legs * BENEN; const hy = 13 + L * 0.9; const ky = 13 + L * 0.5;
-    const lut = Math.acos(kl((ky + o1.len * 0.93 - hy - 3) / T, 0.36, 0.9)) - 0.025 * a;
+    const lut = Math.acos(kl((ky + o1.len * F.al * 0.96 - hy - 3) / T, 0.36, 0.9)) - 0.025 * a;
     const p = { hoft: [hy, -15], hx: 1.5 * gung(t * 0.8 + o1.fas), lut, huvud: [-lut * 0.42 - 0.05 * a, 0, 0.04 * gung(t * 0.6)], ax: 1.6 * a, fot: [[-F.w * 0.46, -2, -0.3], [F.w * 0.46, 2, 0.3]], kna: [V(-0.4, 0, 1), V(0.4, 0, 1)] };
     p.armar = [0, 1].map((i) => ({ hand: 'vila', p: V(sp(i) * F.w * 0.5, ky + 9, 13), y: V(-sp(i) * 0.25, -0.45, 0.9), z: V(sp(i) * 0.2, 1, 0.5), pole: V(sp(i), 0.1, -0.3) }));
     return varld(p, { x: o1.x, z: o1.z, vr: o1.vr, y: golv(o1.x, o1.z) }, F);
   }
   // Böjer sig ner med raka armar till höjden y och djupet z i platsens axlar (u: hur långt upp, 0–1); höften hamnar där
   // händerna når. Benen trycker först, med ryggen i samma vinkel, och sedan går höften fram.
-  function boj(o1, y, z, u, g, bak = 0) {
+  const HOFTN = { dl: 0.71, dt: 0.8, dj: 0.62 };
+  function boj(o1, y, z, u, g, bak = 0, y0 = GOLV_Y) {
     const F = o1.F; const T = F.torso - 10;
     const ner = Math.sqrt(Math.max(1, o1.lenM ** 2 - (g - F.w * 0.88) ** 2 - (bak * mjuk((u - 0.3) * 1.6)) ** 2));
-    const lut0 = Math.max(0.56, Math.acos(kl((Math.min(y, GOLV_Y) + ner - 16 - F.legs * 0.62) / T, Math.cos(1.25), 0.98)));
+    // (nere: höften en bit under där den är när hen står, lägre ju längre ben, och ryggen framåt så mycket som det blir över)
+    const lut0 = Math.acos(kl((Math.min(y, y0) + ner - 3 - o1.hoft * HOFTN[o1.k]) / T, Math.cos(1.12), Math.cos(0.5)));
     const lut = Math.max(-0.05, Math.min(lerp(lut0, -0.03, mjuk((u - 0.22) / 0.78)), Math.acos(kl((y + ner - 3 - o1.hoft) / T, -1, 1))));
     const hy = Math.min(o1.hoft, y + ner - 3 - Math.cos(lut) * T);
     // (höften bromsar in fram mot stången, den stannar inte tvärt)
@@ -459,12 +463,12 @@ export async function gym(o) {
   function lyftHojd(o1, u) { const F = o1.F; const topp = o1.hoft + 3 + F.torso - 10 - o1.lenM + 2; return lerp(GOLV_Y, Math.max(GOLV_Y + 20, topp), u); }
   function marklyft(o1, u, skak = 0, S = TR, hojd = null) {
     const F = o1.F; const y = hojd ? hojd(0) : lyftHojd(o1, u) + skak; const g = F.w * 1.04;
-    const p = boj(o1, y, -4, u, g, BAK(o1)); const a = andas(o1);
+    const p = boj(o1, y, -4, u, g, BAK(o1), hojd ? 44 : GOLV_Y); const a = andas(o1);
     p.hx = 0.7 * gung(t * 1.1 + o1.fas); p.sida = 0.012 * skak; p.ax = 1.2 * a + 2 * mjuk((u - 0.8) * 5); p.huvud[0] += 0.02 * a; p.huvud[2] = 0.03 * gung(t * 0.8 + o1.fas);
     // (tar sats: höften upp och ner innan stången lättar)
     const la = (o1.sats || 0) * (1 - mjuk(u * 6)); if (la) { p.hoft[0] += 7 * la; p.hoft[1] -= 2 * la; p.lut += 0.11 * la; p.huvud[0] -= 0.14 * la; }
     p.fot = [[-F.w * 0.5, -21, -0.5], [F.w * 0.5, -21, 0.5]]; knabak(o1, p, BAK(o1));
-    p.armar = [0, 1].map((i) => ({ p: V(sp(i) * g, hojd ? hojd(sp(i) * g) : y, 0), y: V(1, 0, 0), pole: V(sp(i), 0, -0.5) }));
+    p.armar = [0, 1].map((i) => ({ l: o1.alM, p: V(sp(i) * g, hojd ? hojd(sp(i) * g) : y, 0), y: V(1, 0, 0), pole: V(sp(i), 0, -0.5) }));
     return varld(p, { x: S.x, z: S.z, vr: S.vr, y: golv(S.x, S.z) }, F);
   }
   // Hantlarna (i telefonen): från golvet, och en arm i taget upp till axeln (u0, u1)
@@ -472,7 +476,7 @@ export async function gym(o) {
   function plocka(o1) {
     const F = o1.F; const p = boj(o1, 15, 6, 0.05, HX(F));
     p.fot = [[-F.w * 0.5, -15, -0.3], [F.w * 0.5, -15, 0.3]];
-    p.armar = [0, 1].map((i) => ({ p: V(sp(i) * HX(F), 15, 6), y: V(0, 0, 1), pole: V(sp(i), 0, -0.5) }));
+    p.armar = [0, 1].map((i) => ({ l: o1.alM, p: V(sp(i) * HX(F), 15, 6), y: V(0, 0, 1), pole: V(sp(i), 0, -0.5) }));
     return varld(p, { ...TR, y: 0 }, F);
   }
   function hantlar(o1, u) {
@@ -481,8 +485,8 @@ export async function gym(o) {
     const p = { hoft: [o1.hoft - 1 - 1.4 * Math.sin(Math.PI * kl(m)), -15], hx: -2.2 * d, lut: 0.05 - 0.09 * m + 0.012 * a, vrid: -0.09 * d, hv: 0.05 * d, sida: 0.035 * d, ax: a + 1.5 * m, huvud: [0.05 + 0.05 * m, 0.1 * d, 0.03 * d], fot: [[-F.w * 0.5, -15, -0.3], [F.w * 0.5, -15, 0.3]] };
     p.armar = [0, 1].map((i) => {
       const a = lerp(-1.42, 0.95, mjuk(u[i]));
-      const e = ur(p, sp(i) * (F.w + 7), F.torso - 10 - F.a * 0.97, 2);
-      return { p: e.add(V(-sp(i) * 5 * u[i], Math.sin(a), Math.cos(a)).multiply(V(1, F.b + 6, F.b + 6))), y: V(1, 0, 0.35 * sp(i) * (1 - u[i])), pole: V(sp(i) * 0.3, -0.6, -1) };
+      const e = ur(p, sp(i) * (F.w + 7), F.torso - 10 - F.a * F.al * 0.97, 2); const fb = F.b * F.al + 6;
+      return { p: e.add(V(-sp(i) * 5 * u[i], Math.sin(a), Math.cos(a)).multiply(V(1, fb, fb))), y: V(1, 0, 0.35 * sp(i) * (1 - u[i])), pole: V(sp(i) * 0.3, -0.6, -1) };
     });
     return varld(p, { ...TR, y: 0 }, F);
   }
@@ -510,7 +514,7 @@ export async function gym(o) {
     const F = o1.F; const a = andas(o1); const z = AXEL + F.torso - 10; const br = o1.bryg || 0;
     const p = { hoft: [ligg(F) - 3 + 0.8 * a + 5 * br, z], lut: -Math.PI / 2 + 0.04 - 0.05 * br, vrid: 0.5 * St.snett * (stang ? 1 : 0), rygg: 1, ax: (stang ? 0.4 : 1) * a, huvud: [nick - 0.03 * a - 0.1 * br, 0, 0.05 * br * Math.sin(t * 3.1)], fot: [[-F.w * 0.4 - 15, z + 20, -0.35], [F.w * 0.4 + 15, z + 20, 0.35]], kna: [V(-0.4 - 0.25 * br, 1, 0.5), V(0.4 + 0.25 * br, 1, 0.5)] };
     p.armar = [0, 1].map((i) => (stang
-      ? { p: V(sp(i) * GREPP, St.y + sp(i) * St.snett * GREPP, St.z), y: V(1, 0, 0), z: V(sp(i) * 0.25, -1, -0.1), pole: V(sp(i), -0.45, 0.3) }
+      ? { l: 1, p: V(sp(i) * GREPP, St.y + sp(i) * St.snett * GREPP, St.z), y: V(1, 0, 0), z: V(sp(i) * 0.25, -1, -0.1), pole: V(sp(i), -0.45, 0.3) }
       : { hand: 'vila', p: V(sp(i) * 19, ligg(F) + F.depth + 5, z - 26), y: V(-sp(i) * 0.95, 0.05, 0.3), z: V(0, 1, 0), pole: V(sp(i), 0.2, 0.2) }));
     return varld(p, { ...B, y: 0 }, F);
   }
@@ -568,7 +572,7 @@ export async function gym(o) {
       // (vänds aldrig längre än att armen räcker till: ju mer underifrån, desto längre bort hamnar handleden)
       const z = (v) => ax.clone().applyAxisAngle(V(1, 0, 0), -v); const for1 = (v) => { const h = z(v); h.x = 0; return ax.distanceTo(h.setLength(3.2 + F.arm * 1.2)) > (F.a + F.b) * 1.44; };
       let v = UNDER * vand[i]; if (v && for1(v)) { let v0 = 0; for (let k = 0; k < 9; k++) { const m = (v0 + v) / 2; if (for1(m)) v = m; else v0 = m; } v = v0; }
-      return { p: q, y: V(1, 0, 0), z: z(v), pole: V(sp(i), -0.35 - 0.5 * vand[i], -0.2) };
+      return { l: 1, p: q, y: V(1, 0, 0), z: z(v), pole: V(sp(i), -0.35 - 0.5 * vand[i], -0.2) };
     });
     return varld(p, { ...B, y: B.pall }, F);
   }
@@ -578,7 +582,7 @@ export async function gym(o) {
   const STAR_Z = -52;
   function huk(o1) {
     const F = o1.F; const p = { hoft: [13 + F.legs * 0.5, STAR_Z - 8], lut: 1.08, huvud: [-0.7, 0, 0], fot: [[-F.w * 0.42, STAR_Z, -0.2, 3, 0.35], [F.w * 0.42, STAR_Z, 0.2, 3, 0.35]] };
-    p.armar = [0, 1].map((i) => ({ hand: 'vila', p: V(sp(i) * F.w * 1.25, 6, 0), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2, -0.5) }));
+    p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * F.w * 1.25, 6, 0), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2, -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
 
@@ -616,8 +620,8 @@ export async function gym(o) {
       H.position.copy(a.p); H.quaternion.copy(a.q);
       const W = H.userData.wrist.clone().applyQuaternion(a.q).add(a.p);
       // (räcker armen inte till sträcks den, upp till en tredjedel: det syns inte, men en hand bredvid stången gör det)
-      const max = F.a + F.b - 0.4; const d = S.distanceTo(W); const lang = kl(d / max, 1, Bk.passar === o1 ? 1.5 : TANJ); const [fa, fb] = [F.a * lang, F.b * lang];
-      if (d > max * lang) { const f = W.clone(); langst(S, W, max * lang); H.position.add(W.clone().sub(f)); o1.kort = Math.max(o1.kort || 0, d - max * lang); }
+      const hel = F.a + F.b - 0.4; const d = S.distanceTo(W); const lang = kl(d / hel, a.l || 1, Bk.passar === o1 ? 1.5 : TANJ); const [fa, fb] = [F.a * lang, F.b * lang];
+      if (d > hel * lang) { const f = W.clone(); langst(S, W, hel * lang); H.position.add(W.clone().sub(f)); o1.kort = Math.max(o1.kort || 0, d - hel * lang); }
       const K = v.ik(S, W, fa, fb, a.pole);
       v.place(A.up, S, K); v.place(A.lo, K, W); A.up.scale.y = A.lo.scale.y = lang;
       const du = K.clone().sub(S).normalize();
@@ -863,7 +867,7 @@ export async function gym(o) {
       yield* flytta(UNDAN.y, UNDAN.z, 1.1, () => sitter(o1), (u) => mjuk(u * 1.7), (u) => mjuk((u - 0.38) / 0.62));
       yield* blanda(o1, () => ligger(o1), 1.3, laggerSig);
       // och ner i händerna
-      Bk.fas = 'av';
+      Bk.fas = 'av'; o1.minNu = 'fokus';
       yield* flytta(T, -38, 1.15, () => ligger(o1), (u) => mjuk((u - 0.5) / 0.5));
       yield* blanda(o1, () => ligger(o1, { stang: true }), 0.6);
       yield* hall(o1, haller, (s) => s > 0.4);
@@ -880,7 +884,7 @@ export async function gym(o) {
         andasTill(o1, 0.02); // (andas in på väg ner och ut på väg upp)
         yield* press(N, -26, (1.25 + 0.3 * trott) * v, ned, trott * 0.5);
         yield* hall(o1, () => ligger(o1, { stang: true, nick: o1.nick || NICK }), (s) => s > 0.07);
-        o1.minNu = trott > 0.55 ? 'kamp' : 'bas';
+        o1.minNu = trott > 0.55 ? 'kamp' : 'fokus';
         o1.flas = Math.min(1, trott);
         if (!sist) yield* press(T, -38, (0.82 + 0.6 * trott * trott) * v, upp(trott), trott);
         else {
@@ -945,7 +949,7 @@ export async function gym(o) {
       Bk.redo = true;
       let nick = -1;
       while (Bk.pressar === med && ['pa vag', 'ligger', 'av', 'pressar', 'fast', 'hem'].includes(Bk.fas) && !(SK.nu === o1 && Bk.fas === 'pa vag')) {
-        o1.minNu = Bk.fas === 'fast' && Bk.hjalp > 0.4 ? 'kamp' : 'bas';
+        o1.minNu = Bk.fas === 'fast' && Bk.hjalp > 0.4 ? 'kamp' : Bk.fas === 'av' || Bk.fas === 'pressar' || Bk.fas === 'fast' ? 'fokus' : 'bas';
         hallVidare(o1); o1.P = passar(o1);
         // räknar med huvudet: en nick för varje repetition
         if (Bk.rep !== nick) { nick = Bk.rep; o1.nickT = t; }
@@ -968,7 +972,7 @@ export async function gym(o) {
   }
 
   // Den tredje: marklyft på plattformen, eller hantlar i telefonen
-  const stangT = MATT.platt ? L.stang([25, 20, 10], 176, 96) : null;
+  const stangT = MATT.platt ? L.stang([25, 20, 10], 176, 96, 36 / 44) : null;
   const TH = { y: GOLV_Y };
   const hant = MATT.platt ? [] : [L.hantel(ror), L.hantel(ror)];
   function hantelHem(F) { hant.forEach((h, i) => { const [x, z] = lokalt(TR, sp(i) * HX(F), 6); h.position.set(x, 12, z); h.rotation.set(Math.PI / 2, 0, -TR.vr, 'YXZ'); h.quaternion.copy(E(0, TR.vr, 0).multiply(E(Math.PI / 2, 0, 0))); }); }
@@ -1001,7 +1005,7 @@ export async function gym(o) {
     if (!brytTredje(o1)) {
       const antal = 5 + Math.floor(slump(0, 2.5)); const fas = slump(0, 9);
       // (tittar på det som ska upp, och laddar)
-      const sak = V(TR.x + 12 * Math.sin(TR.vr), 40, TR.z + 12 * Math.cos(TR.vr)); o1.blick = sak;
+      const sak = V(TR.x + 12 * Math.sin(TR.vr), 40, TR.z + 12 * Math.cos(TR.vr)); o1.blick = sak; o1.minNu = 'fokus';
       yield* laddar(o1);
       o1.blick = null;
       if (MATT.platt) {
@@ -1011,14 +1015,14 @@ export async function gym(o) {
         yield* greppa();
         const [upp1, ned1, vila1] = STIL[o1.k]; const om = slump() < 0.45 ? 2 + Math.floor(slump(0, 1.99)) : 0;
         for (let i = 1; i <= antal; i++) {
-          const tr = i / antal; o1.minNu = tr > 0.3 ? 'kamp' : 'bas'; o1.flas = Math.max(o1.flas, tr * 0.9);
+          const tr = i / antal; o1.minNu = tr > 0.3 ? 'kamp' : 'fokus'; o1.flas = Math.max(o1.flas, tr * 0.9);
           // Långsamt från golvet, trögast vid knäna, och höften fram på slutet; ner lite fortare, och skivorna tar i golvet.
           const v = slump(0.92, 1.1);
           andasTill(o1, 0.3);
           for (let u = 0; u < 1;) { u = Math.min(1, u + dt / ((1.0 + 0.65 * tr * tr) * v * upp1)); const k = 0.03 + 0.05 * tr; const e0 = mjuk(u ** (1.12 + 0.3 * tr)); const e = e0 + k * (Math.sin(2 * Math.PI * (e0 + 0.08)) - Math.sin(2 * Math.PI * 0.08)); const d = tr > 0.5 ? tr * darr(t, fas) * Math.sin(Math.PI * u) : 0; TH.y = lyftHojd(o1, e) + 0.4 * d; o1.P = marklyft(o1, e, 0.4 * d); yield; }
           const paus = slump(0.3, 0.5); yield* hall(o1, () => marklyft(o1, 1), (s) => s > paus);
           for (let u = 0; u < 1;) { u = Math.min(1, u + dt / (0.95 * v * ned1)); const e = 1 - mjuk(u ** 1.1); TH.y = lyftHojd(o1, e); o1.P = marklyft(o1, e); yield; }
-          o1.minNu = 'bas';
+          o1.minNu = 'fokus';
           yield* hall(o1, () => marklyft(o1, 0), (s) => s > (0.35 + 0.5 * tr) * vila1 + (i === antal ? 0.35 : 0));
           if (brytTredje(o1)) break;
           // (släpper och ställer sig upp mitt i, skakar loss, och tar om greppet)
@@ -1029,7 +1033,7 @@ export async function gym(o) {
         o1.arm.forEach((a, i) => { a.sak = hant[i]; });
         yield* blanda(o1, () => hantlar(o1, [0, 0]), 1.15);
         for (let i = 1; i <= antal * 2; i++) {
-          const j = i % 2; const tr = i / (antal * 2); o1.minNu = tr > 0.5 ? 'kamp' : 'bas'; o1.flas = Math.max(o1.flas, tr * 0.8);
+          const j = i % 2; const tr = i / (antal * 2); o1.minNu = tr > 0.5 ? 'kamp' : 'fokus'; o1.flas = Math.max(o1.flas, tr * 0.8);
           const U = (0.8 + 0.3 * tr * tr) * slump(0.94, 1.08); const S1 = 0.12; const N = 1.05; const vl = slump(0.02, 0.14) + 0.12 * tr;
           yield* hall(o1, (s) => { const u = [0, 0]; u[j] = s < U ? (s / U) ** (1 + 0.25 * tr) : s < U + S1 ? 1 : 1 - (s - U - S1) / N; return hantlar(o1, u.map((x1) => kl(x1))); }, (s) => s > U + S1 + N + vl);
           if (brytTredje(o1)) break;

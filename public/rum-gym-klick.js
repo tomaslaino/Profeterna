@@ -137,12 +137,13 @@ export function klicken(G) {
     const H = F.head; const m = V(0, F.arm * 1.3 * STOR, 0).applyQuaternion(q).add(p); const c = huvudet(o1); const r = F.arm * 1.5;
     const d = m.clone().sub(c); const f = Math.hypot(d.x / (H.rx + r), d.y / (H.ry + r), d.z / (H.rz + r)); if (f < 1) p.addScaledVector(d, (1 / Math.max(f, 0.3) - 1) * sm(0.1, 0.7, w));
     const ny = [...a]; const pole = b.pole.clone().lerp(L.pole, w).normalize();
-    if (w <= BYT) ny[i] = { ...b, p: p.sub(b.led.clone().applyQuaternion(q)), q, pole };
+    const l = b.l + (1 - b.l) * w;
+    if (w <= BYT) ny[i] = { ...b, l, p: p.sub(b.led.clone().applyQuaternion(q)), q, pole };
     else {
       const x = o1.arm[i];
       if (!x.H.tecken) { x.H.tecken = v.fingerHand(F.arm, o1.g.hud, o1.g.fig, s); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); }
       x.H.tecken.scale.setScalar(1 + (STOR - 1) * sm(BYT, 0.8, w)); v.fingrar(x.H.tecken, handen(LOS, L.form, sm(BYT, 0.85, w)));
-      ny[i] = { p, q, pole, t: 'tecken', led: NOLL };
+      ny[i] = { p, q, pole, l, t: 'tecken', led: NOLL };
     }
     return ny;
   }

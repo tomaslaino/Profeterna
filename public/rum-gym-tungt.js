@@ -52,9 +52,10 @@ export function tungt(G) {
     g.strokeStyle = BRYN[k]; g.lineWidth = k === 'dj' ? 7 : 5;
     for (const q of [-1, 1]) {
       g.beginPath();
-      if (sort === 'oro') { g.moveTo(q * 8, -23.5); g.quadraticCurveTo(q * 20, -19.5, q * 35, -11.5); } else { g.moveTo(q * 8, -11); g.quadraticCurveTo(q * 20, -20, q * 35, -21); }
+      if (sort === 'fast') { g.moveTo(q * 9, -14.5); g.quadraticCurveTo(q * 21, -21.5, q * 35, -18.5); } else if (sort === 'oro') { g.moveTo(q * 8, -23.5); g.quadraticCurveTo(q * 20, -19.5, q * 35, -11.5); } else { g.moveTo(q * 8, -11); g.quadraticCurveTo(q * 20, -20, q * 35, -21); }
       g.stroke();
     }
+    if (sort === 'fast') return;
     g.strokeStyle = VECK; g.lineWidth = 1.7; g.globalAlpha = 0.65;
     if (sort === 'oro') for (const [y, b] of [[-32, 15], [-38, 11]]) { g.beginPath(); g.moveTo(-b, y + 2); g.quadraticCurveTo(0, y - 2.4, b, y + 2); g.stroke(); } else for (const x of [-3, 3]) { g.beginPath(); g.moveTo(x, -22); g.lineTo(x * 0.7, -11); g.stroke(); }
     g.globalAlpha = 1;
@@ -68,6 +69,11 @@ export function tungt(G) {
         g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.6; for (const [a, d] of [[-10, -5], [-2, 0], [6, 5]]) { g.beginPath(); g.moveTo(q * 37, a); g.lineTo(q * 45, a + d * 0.8); g.stroke(); } g.globalAlpha = 1;
       } else if (sort === 'slut') {
         g.beginPath(); g.moveTo(q * 10, -3); g.quadraticCurveTo(q * 22, 4.5, q * 34, -1); g.stroke();
+      } else if (sort === 'oppna') {
+        // öppna, med blicken på det hen gör
+        g.save(); g.beginPath(); g.moveTo(q * 10, -1.5); g.quadraticCurveTo(q * 22, -13, q * 34, -3); g.quadraticCurveTo(q * 23, 6.5, q * 10, -1.5); g.closePath(); g.fillStyle = '#f7f1ea'; g.fill(); g.clip();
+        for (const [c, x, y, r] of [[k === 'dj' ? '#5a3a24' : '#6f8ea8', 0, -2.6, 5.6], ['#140e0c', 0, -2.6, 2.8], ['#ffffff', -1.8, -4.6, 1.3]]) { g.fillStyle = c; g.beginPath(); g.arc(q * 21.5 + x, y, r, 0, 7); g.fill(); }
+        g.restore(); g.lineWidth = 3.4; g.beginPath(); g.moveTo(q * 9, -1); g.quadraticCurveTo(q * 22, -13.4, q * 35.5, -3); g.stroke();
       } else {
         // halvslutna: locket hänger över halva ögat, och blicken ligger lågt
         g.save(); g.beginPath(); g.moveTo(q * 10, -2); g.quadraticCurveTo(q * 22, -6.5, q * 34, -2.5); g.quadraticCurveTo(q * 23, 6.5, q * 10, -2); g.closePath(); g.fillStyle = '#f7f1ea'; g.fill(); g.clip();
@@ -75,14 +81,18 @@ export function tungt(G) {
         g.restore(); g.lineWidth = 3.6; g.beginPath(); g.moveTo(q * 9, -1.8); g.quadraticCurveTo(q * 22, -7, q * 35, -2.4); g.stroke();
       }
       // påsarna under ögonen
-      if (sort !== 'knip') { g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.5; g.beginPath(); g.moveTo(q * 13, 7.5); g.quadraticCurveTo(q * 22, 11, q * 31, 7); g.stroke(); g.globalAlpha = 1; }
+      if (sort !== 'knip' && sort !== 'oppna') { g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.5; g.beginPath(); g.moveTo(q * 13, 7.5); g.quadraticCurveTo(q * 22, 11, q * 31, 7); g.stroke(); g.globalAlpha = 1; }
     }
   }
   function munnen(g, sort, x) {
     const [y, w] = [x.y, x.w];
     const tander = (h) => { g.strokeStyle = 'rgba(90,60,50,.5)'; g.lineWidth = 1; for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(i * w * 0.24, y - h); g.lineTo(i * w * 0.225, y + h); g.stroke(); } };
     const kant = () => { g.strokeStyle = '#5a1f1a'; g.lineWidth = 2.6; g.stroke(); };
-    if (sort === 'pressad') {
+    if (sort === 'rak') {
+      // stängd, en aning bestämd
+      g.strokeStyle = '#6a2a22'; g.lineWidth = 3; g.beginPath(); g.moveTo(-w * 0.5, y + 0.8); g.quadraticCurveTo(0, y - 1.6, w * 0.5, y + 1.2); g.stroke();
+      g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-w * 0.26, y + 7.5); g.quadraticCurveTo(0, y + 9, w * 0.26, y + 7.5); g.stroke(); g.globalAlpha = 1;
+    } else if (sort === 'pressad') {
       // hopbiten, med mungiporna neråt
       g.strokeStyle = '#6a2a22'; g.lineWidth = 3.2; g.beginPath(); g.moveTo(-w * 0.8, y + 4.5); g.bezierCurveTo(-w * 0.4, y - 4, w * 0.3, y - 3.5, w * 0.8, y + 5); g.stroke();
       g.strokeStyle = VECK; g.globalAlpha = 0.7; g.lineWidth = 1.6; g.beginPath(); g.moveTo(-w * 0.42, y + 10); g.quadraticCurveTo(0, y + 6.5, w * 0.42, y + 10); g.stroke(); g.globalAlpha = 1;
@@ -104,7 +114,7 @@ export function tungt(G) {
       g.restore(); form(); kant();
     }
     // vecken från näsan ner mot mungiporna
-    if (x.veck && sort !== 'pressad') { g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.7; for (const q of [-1, 1]) { g.beginPath(); g.moveTo(q * 12, 25); g.quadraticCurveTo(q * (w + 7), 28, q * (w + 6), y + 2); g.stroke(); } g.globalAlpha = 1; }
+    if (x.veck && sort !== 'pressad' && sort !== 'rak') { g.strokeStyle = VECK; g.globalAlpha = 0.6; g.lineWidth = 1.7; for (const q of [-1, 1]) { g.beginPath(); g.moveTo(q * 12, 25); g.quadraticCurveTo(q * (w + 7), 28, q * (w + 6), y + 2); g.stroke(); } g.globalAlpha = 1; }
   }
   const droppe = (g, x, y, z) => { g.fillStyle = 'rgba(216,238,250,.94)'; g.beginPath(); g.moveTo(x, y - 5.6 * z); g.quadraticCurveTo(x + 3.9 * z, y + 0.4 * z, x, y + 3 * z); g.quadraticCurveTo(x - 3.9 * z, y + 0.4 * z, x, y - 5.6 * z); g.fill(); g.strokeStyle = 'rgba(70,96,120,.55)'; g.lineWidth = 0.7; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 0.9 * z, y + 0.2, 0.9 * z, 0, 7); g.fill(); };
   // rodnaden över hela ansiktet, och svetten: rännilar och droppar (mer för varje steg)
@@ -123,6 +133,8 @@ export function tungt(G) {
   }
   // [bryn, ögon, mun, rodnad, svett]
   const MINER = {
+    fokus: ['fast', 'oppna', 'rak', 0, 0],
+    fokusblund: ['fast', 'slut', 'rak', 0, 0],
     tungt: ['oro', 'halv', 'pressad', 0, 0],
     bit: ['ilska', 'knip', 'bit', 0.45, 3],
     kamp: ['ilska', 'knip', 'bit', 0.8, 6],
@@ -144,7 +156,7 @@ export function tungt(G) {
       brynen(g, k, b); ogonen(g, k, o); hetta(g, 0, svett);
       ut[namn] = { bas: t, skagg: sk };
     }
-    ut.flam.blund = ut.slut.bas; ut.pust.blund = ut.slut.bas;
+    ut.flam.blund = ut.pust.blund = ut.slut.bas; ut.fokus.blund = ut.fokusblund.bas;
     return ut;
   }
 
@@ -229,7 +241,7 @@ export function tungt(G) {
     const ta = 1.1 + 0.45 * mjuk((q.u - 1) * 4);
     const p = { hoft: [hy, hz], hx: dar * 0.5 + (q.x || 0), lut, vrid: q.v, rygg: 1, huvud: [-lut + q.n, 0, q.r + 0.012 * dar], fot: [[-13, za, 0, ya - 13, ta], [13, za, 0, ya - 13, ta]], kna: [V(-0.1, -1, 0.2), V(0.1, -1, 0.2)] };
     const ut = q.ut || 0;
-    p.armar = [0, 1].map((i) => ({ hand: 'vila', p: V(sp(i) * (gx + 17 * ut), 6, 13 * ut), y: V(-sp(i) * (0.12 + 0.3 * ut), 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((q.u - 0.8) * 3), -0.5) }));
+    p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * (gx + 17 * ut), 6, 13 * ut), y: V(-sp(i) * (0.12 + 0.3 * ut), 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((q.u - 0.8) * 3), -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
   // På alla fyra: knäna i mattan, huvudet hänger. a: andningen −1–1
@@ -238,7 +250,7 @@ export function tungt(G) {
     const y = Math.min(Math.sqrt(o1.len ** 2 - (F.w * 0.3) ** 2) - 4, hy + Tb * 0.62) - 3 + 2.2 * a; const lut = Math.acos(kl((y - hy) / Tb, -0.9, 0.95));
     const p = { hoft: [hy, zh], lut, rygg: 0.6, huvud: [-lut + n - 0.05 * a, 0, 0], fot: [[-F.w * 0.4, zh - o1.sh * 0.98, 0, -4, 1.5], [F.w * 0.4, zh - o1.sh * 0.98, 0, -4, 1.5]], kna: [V(0, -0.6, 1), V(0, -0.6, 1)] };
     const z = zh + Tb * Math.sin(lut);
-    p.armar = [0, 1].map((i) => ({ hand: 'vila', p: V(sp(i) * F.w * 1.18, 6, z + 4), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2, -0.5) }));
+    p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * F.w * 1.18, 6, z + 4), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2, -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
   // Står dubbelvikt med händerna på knäna och flåsar. d: hur djupt (1 = längst ner)
@@ -378,7 +390,7 @@ export function tungt(G) {
   // Minen när hen inte gör något särskilt: flåsar så länge hen är slut, och ser tung ut på väg till mattan.
   function minen(o1) {
     const m = o1.minNu || 'bas'; if (m !== 'bas' && !(m === 'skratt' && o1.slut > 0.35)) return m;
-    if (o1.slut > 0.3) return G.andas(o1) > -0.1 ? 'flam' : 'pust';
+    if (o1.slut > 0.3 || (m === 'bas' && o1.flas > 0.62)) return G.andas(o1) > -0.1 ? 'flam' : 'pust';
     return o1.motvillig || o1.slut > 0.14 ? 'tungt' : m;
   }
   // Bröstkorgen: vidgas med varje andetag.

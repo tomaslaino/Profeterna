@@ -461,8 +461,9 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     const uv = q.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setXY(j, ((i % 3) + uv.getX(j)) / 3, 1 - (Math.floor(i / 3) + 1 - uv.getY(j)) / 3);
     return q.applyMatrix4(new THREE.Matrix4().makeRotationY(0.4 + 2 * R())).applyMatrix4(LIGG).translate(s * (x + t / 2), 0, 0);
   };
-  // Stången längs x med skivorna inifrån och ut, lika på båda sidorna. L: halva längden, halv: där hylsan börjar.
-  function stang(last, L = 176, halv = 100) {
+  // Stången längs x med skivorna inifrån och ut, lika på båda sidorna. L: halva längden, halv: där hylsan börjar, rad: så stora är
+  // skivorna av de vanliga.
+  function stang(last, L = 176, halv = 100, rad = 1) {
     const g = new THREE.Group(); ror.add(g);
     const st = []; const sk = [];
     const cyl = (x0, x1, rad, c, n = 16, h = 1, f = null) => { const q = new THREE.CylinderGeometry(rad, rad, Math.abs(x1 - x0), n, h).applyMatrix4(LIGG); q.translate((x0 + x1) / 2, 0, 0); st.push(farga(q, c, f)); };
@@ -472,7 +473,7 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
       cyl(s * halv, s * L, 4.6, '#c3c7c6'); cyl(s * L, s * (L + 1), 3.9, '#8d9190'); cyl(s * (halv - 1), s * (halv + 4), 7.4, '#b9bcbb', 24);
       let x = halv + 5;
       for (const kg of last) {
-        sk.push(skiva(kg, x, s)); x += SKIVOR[kg][3] + 0.8;
+        sk.push(skiva(kg, x, s).scale(1, rad, rad)); x += SKIVOR[kg][3] + 0.8;
       }
       cyl(s * x, s * (x + 5.5), 7.6, '#6d7274', 20); cyl(s * (x + 1.6), s * (x + 3.9), 8.4, '#999d9e', 20);
     }
