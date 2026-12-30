@@ -5106,6 +5106,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const G = R.gym;
       if (!G) return false;
       R.gym = null;
+      lagerUt('affischen');
       lagerUt('gymmet');
       const hem = () => {
         if (G.g) {
@@ -5160,7 +5161,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         upp: () => gymmet(false),
         radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
         // (den du är: samma val som i affären, och det följer med mellan rummen)
-        vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu } });
+        vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu },
+        lager: (ut) => (ut ? lager('affischen', ut) : lagerUt('affischen')) });
     };
     let bygge = null;
     const inne = async () => {
@@ -8938,7 +8940,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // ute på trottoaren (fasad): Esc går in igen (eller från löpsedelsstället tillbaka ut), och inget annat i
       // rummet går att nå därifrån
       if (R.gym) {
-        if (k === 'escape') gymmet(false);
+        // (från en affisch: tillbaka in i gymmet)
+        if (k === 'escape' && !(R.gym.g && R.gym.g.bak())) gymmet(false);
         return;
       }
       if (R.fasad) {
