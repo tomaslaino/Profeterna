@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-30T02:06:49.326Z",
+ "uppdaterad": "2026-12-30T02:18:11.238Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1647,10 +1647,10 @@
     "Arsenal"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-30T01:51:03.825Z",
-   "rubrik": "I Fulham är det en seger man fruktar mest",
+   "skriven": "2026-12-30T02:07:32.936Z",
+   "rubrik": "Fulhamsupportrarna som fruktar en seger",
    "ingress": null,
-   "summering": "Fulham spelar under ägarnas blickar med en tränare vars öde kanske redan är avgjort. Arsenals supportrar leder serien utan glädje och fruktar att ge en krisande motståndare en nytändning.",
+   "summering": "Fulham spelar under ägarnas blickar med en tränare som kanske redan är på väg ut. Arsenal kommer med mycket boll, få chanser och en obehaglig vana att ge krisande lag nytt liv.",
    "delar": [
     {
      "lag": "Fulham",
@@ -1666,6 +1666,13 @@
        "podd": "Fulhamish",
        "avsnitt": "Arbeloa's Festive Sack",
        "datum": "2026-12-28",
+       "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
+       "typ": "podd"
+      },
+      {
+       "podd": "Fulhamish",
+       "avsnitt": "This'll Catch On: The Christmas Edition",
+       "datum": "2026-12-24",
        "adress": "https://podcasts.apple.com/gb/podcast/fulhamish/id1152978569?uo=4",
        "typ": "podd"
       },
@@ -1806,9 +1813,8 @@
       }
      ],
      "text": [
-      "På forumet Friends of Fulham fruktar en del supportrar inte en förlust utan en seger, eftersom styrelsen då behåller Álvaro Arbeloa ”tills det är för sent att rädda säsongen”.",
-      "Fulhamish skriver att Shahid och Tony Khan är i London för att se matchen och redan planerar ett tränarbyte, så att inte ens en seger säkert räddar honom.",
-      "I podden Cottage Talk ser Suhail matchen som ett prov på omklädningsrummet. Han tror att spelarna är missnöjda men inte har gett upp. Lägger de sig är saken klar, men slåss de är det för att de vet att tränarens jobb hänger på en tråd."
+      "På forumet Friends of Fulham fruktar en del en seger: den skulle bara få styrelsen att behålla Álvaro Arbeloa ”tills det är för sent att rädda säsongen”. Ägarna Shahid och Tony Khan är i London för matchen och planerar enligt Fulhamish redan ett tränarbyte.",
+      "I podden Cottage Talk ser Suhail matchen som ett prov för omklädningsrummet. Lägger sig spelarna har de gett upp på tränaren, slåss de vet de att hans jobb hänger på en tråd. Emilio Dinella tycker sig redan se svaret från läktaren, i kroppsspråket och i att ingen längre klappar varandra i händerna."
      ],
      "citat": {
       "sagt": "Vi som är på arenan vecka efter vecka ser rörelserna, kroppsspråket, snacket. Inga high fives. Frustration.",
@@ -1818,9 +1824,13 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Álvaro Arbeloa"
+      "Álvaro Arbeloa",
+      "Shahid",
+      "Tony Khan",
+      "Suhail",
+      "Emilio Dinella"
      ],
-     "paSpel": "Arbeloas jobb, inför ägare som redan letar efter hans efterträdare."
+     "paSpel": "Kanske Arbeloas sista match, med ägarna Khan på plats på läktaren."
     },
     {
      "lag": "Arsenal",
@@ -1830,6 +1840,13 @@
        "avsnitt": "Arsenal Are Top, Is It Time To Panic?",
        "datum": "2026-12-28",
        "adress": "https://www.arsenalvisionpodcast.com/episodes/episode-1063",
+       "typ": "podd"
+      },
+      {
+       "podd": "Arseblog Arsecast, The Arsenal Podcast",
+       "avsnitt": "Arsecast Extra Episode 727 - 28.12.2026",
+       "datum": "2026-12-28",
+       "adress": "https://shows.acast.com/arseblog/episodes/arsecast-extra-episode-727-28122026",
        "typ": "podd"
       },
       {
@@ -1969,6 +1986,17 @@
          "typ": "podd"
         },
         {
+         "t": "Trots att Arsenal dominerar bollen skapar laget mycket få chanser. Varje mål kräver ett perfekt utfört drag, och därför känns varje miss så tung: ingen vet när nästa stora chans kommer.",
+         "s": "o",
+         "podd": [
+          "Arseblog Arsecast, The Arsenal Podcast"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Arsenal äger bollen och trycker ner motståndarna men saknar djupledspassningar och löpningar i sista tredjedelen. Supportrarna lägger skulden både på tränarstaben och på att Tzolis, Havertz, Madueke och Merino inte klarar att leverera det jämnt.",
          "s": "o",
          "podd": [
@@ -1996,21 +2024,10 @@
          "typ": "podd"
         },
         {
-         "t": "Värdarna tycker att det är dags att kritisera laget medan det fortfarande leder serien. Att hänvisa till tabellen fungerar som försvar bara tills den inte längre gör det.",
+         "t": "Arsenal leder ligan klart men har enligt värdarna tappat sin identitet. Tränarens omställningar och värvningarna har gjort laget till en samling delar utan tydlig helhet, och nu läcker försvaret dessutom mer än vanligt.",
          "s": "o",
          "podd": [
-          "The ArsenalVision Podcast - Arsenal FC"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
-        },
-        {
-         "t": "Arsenal har enligt värdarna gått från att vara ett storlag till att bara vara ett bra och stabilt lag. Det har räckt eftersom konkurrenterna är svaga, men lagets målskillnad i förväntade mål har sjunkit för varje år.",
-         "s": "o",
-         "podd": [
-          "The ArsenalVision Podcast - Arsenal FC"
+          "Arseblog Arsecast, The Arsenal Podcast"
          ],
          "datum": [
           "2026-12-28"
@@ -2021,22 +2038,21 @@
       }
      ],
      "text": [
-      "På Online Gooner är man mindre rädd för Fulhams kris än för att Arsenal ska lösa den åt dem: ”Behöver ett lag en hjälpande hand är vi det perfekta laget.”",
-      "I ArsenalVision-podden kallar man spelet för steril dominans, där varje anfall ska vara perfekt i stället för att laget kommer ”igen och igen och igen”.",
-      "Glädjen saknas också. På Arsenal Mania säger supportrar som inte vill bli av med Mikel Arteta att det var roligare att samla fjärdeplatser under Wenger än att leda ligan med det här spelet."
+      "Arsenalsupportrarna oroar sig mindre för Fulham än för lagets egen vana att väcka krisande lag till liv. ”Arsenals återupplivningstjänst är på väg”, varnar Arsecast.",
+      "Grundproblemet är detsamma i podd och forum: Arsenal äger bollen men skapar nästan ingenting. Att ta sig framåt liknas vid ”att rulla ett stenblock uppför en backe”, så varje miss svider.",
+      "Myles Lewis-Skelly har blivit symbolen för frustrationen. Han fick inte ens plats på bänken mot Palace, och hans genombrott kom just hemma mot Fulham förra säsongen."
      ],
      "citat": {
-      "sagt": "Och sedan börjar jag tänka: vi blir faktiskt sämre på försvarsspelet också, det vi verkligen är i världsklass på.",
-      "vem": "Tim",
+      "sagt": "Man fortsätter att peka på tabellen som försvar för saker man ser är fel, ända tills tabellen inte längre är något försvar.",
+      "vem": null,
       "podd": "The ArsenalVision Podcast - Arsenal FC",
       "typ": "podd",
       "datum": "2026-12-28"
      },
      "namn": [
-      "Mikel Arteta",
-      "Wenger"
+      "Myles Lewis-Skelly"
      ],
-     "paSpel": "Ett Londonderby, och hoppet om att serieledningen ska bli roligare att se."
+     "paSpel": "Ett Londonderby, och rädslan att återigen blåsa liv i ett lag i kris."
     }
    ]
   },
