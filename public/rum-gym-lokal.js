@@ -126,7 +126,8 @@ export function skivBild(g, kg, x0, y0, S) {
 
 // Det i rummet som gänget kan stå bakom, stå på eller kasta skugga på. mat(namn): ytan (bara i bakningen; här har allt
 // samma yta, bilden). Allt annat i lokalen (rören, ribbstolen, affischen …) finns bara i bilden (gym-saker.js).
-export function stomme(kit, { TEL, MATT }, mat) {
+// hal: öppningen till trappan är ett hål i väggen (i bakningen, som har trappan bakom; här är den en del av bilden).
+export function stomme(kit, { TEL, MATT, hal = false }, mat) {
   const { THREE, RoundedBoxGeometry } = kit;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const UPP = V(0, 1, 0);
@@ -138,7 +139,10 @@ export function stomme(kit, { TEL, MATT }, mat) {
   const plan = (w, h, m, x, y, z, p = grupp, kastar = false) => { const q = nat(new THREE.PlaneGeometry(w, h), m, p, kastar); q.position.set(x, y, z); return q; };
 
   // väggarna, golvet och taket
-  plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
+  if (hal) {
+    const T = MATT.trappa; const a = T.x - T.w / 2; const b = T.x + T.w / 2;
+    plan(a + SB, TAK, 'vagg', (a - SB) / 2, TAK / 2, BAK); plan(SB - b, TAK, 'vagg', (b + SB) / 2, TAK / 2, BAK); plan(T.w, TAK - T.h, 'vagg', T.x, (TAK + T.h) / 2, BAK);
+  } else plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
   for (const s of [-1, 1]) plan(1500, TAK, 'vagg', s * SB, TAK / 2, BAK + 750).rotation.y = -s * Math.PI / 2;
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
   plan(2 * SB, 1500, 'tak', 0, TAK, BAK + 750).rotation.x = Math.PI / 2;

@@ -107,7 +107,7 @@ export function tjanst(adress) {
 
 // I cm, med golvet i y = 0 och z mot en. lampor: x, z, höjd, och hur mycket av ljuset som syns i dammet. kamera, nere: vyn
 // över rummet och den vid mattan (minst: smalare fönster än så och kameran går bakåt), ljus, ljusnere: lampan på gänget där. lagstang: stången
-// ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
+// ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. trappa: öppningen i väggen, upp till gatan (mitten, bredden och höjden). ribbstol: var på vänstra väggen (z). bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
 // de går runt sakerna och inte genom varandra: ut från platsen, och vidare till nästa.
 export const MATTEN = {
   dator: {
@@ -115,7 +115,7 @@ export const MATTEN = {
     bank: { x: 336, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
     platt: { x: -420, z: 40, w: 400, d: 230, h: 7 }, tredje: { x: -420, z: 62, vr: 0.32 },
     matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-420, 40, 468], [0, 130, 468, 0.45], [336, -20, 468]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 250, 1420], m: [0, 230, 0], minst: 1.8 },
-    ribbstol: -648, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], sack: { x: 700, z: 40, y0: 120, y1: 330 },
+    trappa: { x: -675, w: 140, h: 214 }, ribbstol: -188, hylla: 0, lutade: [[176, 20], [586, 10], [640, 15]], sack: { x: 700, z: 40, y0: 120, y1: 330 },
     hink: { x: 660, z: -240 }, affisch: { x: 634, y: 295, w: 130 }, sten: { x: -306, y: 297, w: 138, vrid: -0.018 }, lapp: { x: 512, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 268, y: 440, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 26, p: [0, 262, 1500], m: [0, 236, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
@@ -134,7 +134,7 @@ export const MATTEN = {
     bank: { x: 72, z: -80, vr: -0.16, y: 44, fram: 62, bak: -58, stolpe: 80, krok: { y: 142, z: -66 }, pall: 16, pass: -190 },
     platt: null, tredje: { x: -146, z: 10, vr: 0.3 },
     matta: { x: 0, z: 268, w: 170, d: 250 }, lampor: [[-146, 0, 726], [100, -70, 726], [0, 344, 756, 0]], lagstang: { x: -76, z: 400, halv: 174, isar: 118 }, lyft: { fov: 34, p: [-76, 470, 1660], m: [-76, 325, -40], minst: 0.47 },
-    lutade: [[-110, 20]], hink: { x: -236, z: -292 }, sack: null, sten: { x: -18, y: 318, w: 138, vrid: 0.016 },
+    trappa: { x: 213, w: 92, h: 210 }, lutade: [[-110, 20]], hink: { x: -236, z: -292 }, sack: null, sten: { x: -18, y: 318, w: 138, vrid: 0.016 },
     tavla: { x: -84, y: 580, w: 330, h: 270 }, klocka: { x: 172, y: 545, s: 0.96 }, band: { x: 172, y: 372, z: -300, hylla: true },
     kamera: { fov: 34, p: [0, 470, 1540], m: [0, 325, -40], minst: 0.47 }, nere: { fov: 42, p: [73, 172, 940], m: [-26, 288, -50], minst: 0.47 },
     ljus: { p: [40, 980, 420], m: [0, 0, -20], styrka: 6, vinkel: 32 }, ljusnere: { p: [30, 940, 470], m: [0, 0, 110], styrka: 4.6, vinkel: 32 },
@@ -156,7 +156,7 @@ const ARMAR = 1.2;
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
 // o: { v: verkstaden, el, duk, calm, frys: tid eller null, data(): Promise<{ rounds, gjort }>, spara(vem, steg),
-//      radio: { pa(), tryck() }, vem: { jag(), valj(vem), ingen() } }
+//      upp(): ut på gatan, radio: { pa(), tryck() }, vem: { jag(), valj(vem), ingen() } }
 export async function gym(o) {
   const { v, el, duk } = o;
   const { THREE, r, LATT, tex, knit, denim } = v;
@@ -1234,6 +1234,8 @@ export async function gym(o) {
   knapp('klocka', () => tryckKlocka()).setAttribute('aria-label', 'Vilan mellan seten');
   knapp('band', () => tryckBand()).setAttribute('aria-label', 'Bandspelaren');
   knapp('stang', () => { pip(520, 0.05, 0.05); IH.tryck(); knapparna(); }).setAttribute('aria-label', 'Lyft stången tillsammans');
+  // (trappan upp till gatan)
+  if (o.upp) knapp('trappa', () => o.upp()).setAttribute('aria-label', 'Upp på gatan');
   // Gänget: klicket går till den som syns där, också framför tavlan (en capture-lyssnare, före knapparna). Med fingret
   // räknas en bit runt om också, men då inte på en knapp.
   const jag = () => { const k = o.vem && o.vem.jag(); return (k && folk.find((x) => x.vem === k)) || null; };
@@ -1279,6 +1281,7 @@ export async function gym(o) {
     // (där de hamnar när kameran är framme, så att de inte flyttas medan den rör sig)
     vyn(kamK, IH.KA.malL, IH.KA.mal);
     { const S = L.lagstang; const P = MATT.lagstang; const x = S.halv + S.ut; kn.stang.hidden = !IH.kanLyfta(); lagg(kn.stang, [[-x, 0], [x, 0], [-x, 2 * S.rad], [x, 2 * S.rad]].map(([a, b]) => V(P.x + a, b, P.z))); }
+    if (kn.trappa) { const T = MATT.trappa; lagg(kn.trappa, [[-1, 0], [1, 0], [-1, T.h], [1, T.h]].map(([a, b]) => V(T.x + (a * T.w) / 2, b, MATT.BAK))); }
     lagg(kn.klocka, L.klocka.ruta()); lagg(kn.band, L.bandspelare.ruta());
     for (const k of KEYS) {
       // (medan någon gör sina tio är hela tavlan hens rad)

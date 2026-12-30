@@ -5099,7 +5099,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     return true;
   }
   // Gymmet AK Tretton (rum-gym.js), bakom porten till vänster om affären: ett klick på porten på fasaden och man går in
-  // medan det mörknar; Tillbaka, Esc och bakåt går ut på gatan igen. Gymmet ritas i gängets duk, som så länge flyttas
+  // medan det mörknar; trappan i gymmet, Tillbaka, Esc och bakåt går ut på gatan igen. Gymmet ritas i gängets duk, som så länge flyttas
   // dit (verkstad i rum-3d.js), och fasaden släpper sina dukar (vila), så att telefonen aldrig har båda i minnet.
   function gymmet(pa = true, glid = !calm()) {
     if (!pa) {
@@ -5157,6 +5157,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const s = typeof KP !== 'undefined' && KP.data && KP.data.samtal;
       return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
+        upp: () => gymmet(false),
         radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
         // (den du är: samma val som i affären, och det följer med mellan rummen)
         vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu } });
