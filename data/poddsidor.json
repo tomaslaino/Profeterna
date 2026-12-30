@@ -5,7 +5,7 @@
   "namn": "Europatipset",
   "nr": 2637
  },
- "uppdaterad": "2026-12-29T06:26:32.757Z",
+ "uppdaterad": "2026-12-30T01:51:37.694Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1235,10 +1235,10 @@
     "Liverpool"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-29T05:03:00.336Z",
-   "rubrik": "Liverpool måste vinna varje match två gånger",
+   "skriven": "2026-12-30T01:50:36.703Z",
+   "rubrik": "Liverpool får vinna varje match två gånger",
    "ingress": null,
-   "summering": "Villa har fått en bredd som supportrarna litar på, men fruktar ett långsamt mittfält och sina egna förväntningar. Liverpool kan inte hålla en ledning och vet inte om laget ska satsa eller vila.",
+   "summering": "Villa går in utan den gamla skräcken för storlagen men med rädsla för sina egna förväntningar. Liverpool vacklar mellan rotation och full styrka och har ännu inte lärt sig att hålla en ledning.",
    "delar": [
     {
      "lag": "Aston Villa",
@@ -1259,17 +1259,24 @@
       },
       {
        "podd": "Vital Villa",
+       "avsnitt": "Aston Villa vs. Liverpool Wed 12/30/26 15:15 Eastern Standard Time *8:15 GMT ;-) · Other Clubs News Discussion Thread · The Johan Manzambi Thread",
+       "datum": "2026-12-30",
+       "adress": "https://forums.vitalfootball.co.uk/threads/aston-villa-vs-liverpool-wed-12-30-26-15-15-eastern-standard-time-8-15-gmt.152881/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Vital Villa",
        "avsnitt": "Aston Villa vs. Liverpool Wed 12/30/26 15:15 Eastern Standard Time *8:15 GMT ;-) · The Ross Barkley Thread · Aston Villa v Leeds, Saturday 26th December 2026, 12.30pm",
        "datum": "2026-12-28",
        "adress": "https://forums.vitalfootball.co.uk/threads/aston-villa-vs-liverpool-wed-12-30-26-15-15-eastern-standard-time-8-15-gmt.152881/",
        "typ": "forum"
       },
       {
-       "podd": "Vital Villa",
-       "avsnitt": "Aston Villa vs. Liverpool Wed 12/30/26 15:15 Eastern Standard Time *8:15 GMT ;-) · Aston Villa v Leeds, Saturday 26th December 2026, 12.30pm · The Alejandro Garnacho Thread",
-       "datum": "2026-12-28",
-       "adress": "https://forums.vitalfootball.co.uk/threads/aston-villa-vs-liverpool-wed-12-30-26-15-15-eastern-standard-time-8-15-gmt.152881/",
-       "typ": "forum"
+       "podd": "Aston Villa Review",
+       "avsnitt": "Aston Villa team news, predicted line-up, TV details and match preview for Premier League clash v Liverpool",
+       "datum": "2026-12-29",
+       "adress": "https://www.astonvillareview.com/p/aston-villa-team-news-liverpool-predicted-xi-premier-league",
+       "typ": "media"
       },
       {
        "podd": "AVillaFan.com",
@@ -1286,11 +1293,18 @@
        "typ": "media"
       },
       {
-       "podd": "The Villa Blogger",
-       "avsnitt": "Aston Villa’s Progress Is Clear, But One or Two Players Are Giving Me Cause for Concern",
-       "datum": "2026-12-27",
-       "adress": "https://thevillablogger.substack.com/p/aston-villas-progress-is-clear-but",
-       "typ": "media"
+       "podd": "Aston Villa",
+       "avsnitt": "Unai Emery looks ahead to Liverpool",
+       "datum": "2026-12-29",
+       "adress": "https://www.avfc.co.uk/news/2026/december/29/prematch-emery-looks-ahead-to-liverpool/",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Aston Villa",
+       "avsnitt": "Team news for Liverpool encounter",
+       "datum": "2026-12-29",
+       "adress": "https://www.avfc.co.uk/news/2026/december/29/prematch-team-news-for-liverpool-encounter/",
+       "typ": "lokal"
       }
      ],
      "grupper": [
@@ -1394,22 +1408,25 @@
       }
      ],
      "text": [
-      "Rotationen, som för några månader sedan kändes som en del av problemet, ser man i podden The Villa Filler nu som en av lagets största styrkor. Mot Leeds anade värdarna till och med att laget sparade på krafterna med Liverpool i bakhuvudet.",
-      "På forumet Vital Villa är oron en annan: Boubacar Kamara och Ross Barkley styrde mittfältet, men när en snabb inhoppare kom in sprang han två gånger rakt igenom laget.",
-      "Allra mest fruktar supportrarna förväntningarna, för det är precis när Villa ska vinna som laget brukar göra en dålig match. Och guldtron hänger på att hemmasegrarna börjar komma."
+      "På forumet Vital Villa går man numera in i matcher mot Liverpool utan att tänka ”bara vi inte blir överkörda”. Det som skrämmer nu är förväntningarna: alla väntar sig en seger, och det är precis då Villa brukar göra en dålig match.",
+      "Oron på planen gäller tempot på mittfältet. Med João Gomes avstängd väntas Boubacar Kamara och Ross Barkley styra centralt, som de gjorde mot Leeds, men en inhoppare därifrån sprang två gånger rakt igenom dem.",
+      "Kamara ses ändå som nyckeln, framför allt för att stoppa Dominik Szoboszlais distansskott."
      ],
      "citat": {
-      "sagt": "Att vinna den här utan att någonsin behöva trampa gasen i botten och spela för fullt tycker jag är väldigt lovande.",
-      "vem": "Dan Wiseman",
+      "sagt": "Ett riktigt bra lackmustest på var det här Villa står just nu. Jag ser särskilt fram emot Liverpoolmatchen.",
+      "vem": null,
       "podd": "The Villa Filler Podcast",
       "typ": "podd",
       "datum": "2026-12-27"
      },
      "namn": [
+      "João Gomes",
       "Boubacar Kamara",
-      "Ross Barkley"
+      "Ross Barkley",
+      "Kamara",
+      "Dominik Szoboszlai"
      ],
-     "paSpel": "Supportrarnas lackmustest, och chansen att äntligen vinna hemma medan guldtron lever."
+     "paSpel": "Ett lackmustest, och den hemmaseger som guldtron fortfarande saknar."
     },
     {
      "lag": "Liverpool",
@@ -1430,9 +1447,9 @@
       },
       {
        "podd": "NOT606",
-       "avsnitt": "Hull v Liverpool · The SIR Kenny Dalglish Public House · Injury update 2026/2027",
-       "datum": "2026-12-27",
-       "adress": "https://not606.com/threads/hull-v-liverpool.426084/",
+       "avsnitt": "Transfer Rumours thread · Hull v Liverpool · The SIR Kenny Dalglish Public House",
+       "datum": "2026-12-29",
+       "adress": "https://not606.com/threads/transfer-rumours-thread.56510/",
        "typ": "forum"
       },
       {
@@ -1441,6 +1458,13 @@
        "datum": "2026-12-27",
        "adress": "https://not606.com/threads/hull-v-liverpool.426084/",
        "typ": "forum"
+      },
+      {
+       "podd": "Empire of the Kop",
+       "avsnitt": "‘Impossible to say’ – Andoni Iraola provides Liverpool squad update ahead of Aston Villa clash",
+       "datum": "2026-12-29",
+       "adress": "https://www.empireofthekop.com/2026/12/29/iraola-provides-liverpool-squad-update-ahead-of-villa-clash/",
+       "typ": "media"
       },
       {
        "podd": "Anfield Index",
@@ -1457,31 +1481,24 @@
        "typ": "media"
       },
       {
-       "podd": "Seat 206",
-       "avsnitt": "Hull 1 Liverpool 1 Premier League 26th December 2026",
-       "datum": "2026-12-27",
-       "adress": "https://seat206.substack.com/p/hull-1-liverpool-1-premier-league",
-       "typ": "media"
-      },
-      {
        "podd": "Liverpool.com",
-       "avsnitt": "Virgil van Dijk among 13 players at risk of missing Aston Villa vs Liverpool",
-       "datum": "2026-12-28",
-       "adress": "https://www.liverpool.com/liverpool-fc-news/features/virgil-van-dijk-among-13-35110172",
+       "avsnitt": "14 players could miss Aston Villa vs Liverpool after 'difficult week' for Iraola",
+       "datum": "2026-12-29",
+       "adress": "https://www.liverpool.com/liverpool-fc-news/features/aston-villa-injuries-premier-league-35115931",
        "typ": "lokal"
       },
       {
        "podd": "Liverpool FC",
-       "avsnitt": "Andoni Iraola press conference | Every word after Hull City 1-1 Liverpool - Liverpool FC",
-       "datum": "2026-12-26",
-       "adress": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-every-word-hull-city-1-1-liverpool",
+       "avsnitt": "Aston Villa v Liverpool: Team news - Liverpool FC",
+       "datum": "2026-12-29",
+       "adress": "https://www.liverpoolfc.com/news/aston-villa-v-liverpool-team-news-december-2026",
        "typ": "lokal"
       },
       {
-       "podd": "Liverpool.com",
-       "avsnitt": "Andoni Iraola offers Virgil van Dijk update with Liverpool 'process' ongoing",
-       "datum": "2026-12-26",
-       "adress": "https://www.liverpool.com/liverpool-fc-news/features/breaking-iraola-vvd-liverpool-injury-35107380",
+       "podd": "Liverpool FC",
+       "avsnitt": "Andoni Iraola press conference: Fitness update and requirements at Aston Villa - Liverpool FC",
+       "datum": "2026-12-29",
+       "adress": "https://www.liverpoolfc.com/news/andoni-iraola-press-conference-fitness-update-and-requirements-at-aston-villa",
        "typ": "lokal"
       }
      ],
@@ -1490,18 +1507,18 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "Virgil van Dijk är troligen fortfarande borta med en knäskada. Ronald Araújo, som var avstängd mot Hull, väntas därför ta platsen bredvid Jérémy Jacquet i mittförsvaret.",
-         "s": "h",
+         "t": "En sjukdomsvåg går genom Liverpools trupp. Iraola säger att det är omöjligt att veta vilka som kan spela, att nya spelare får feber nästan dagligen och att även några som startade mot Hull inte hade tränat i veckan.",
+         "s": "b",
          "podd": [
-          "Anfield Index"
+          "Empire of the Kop"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-29"
          ],
          "typ": "media"
         },
         {
-         "t": "Skador och sjukdom har stört lagbygget. Det är oklart om Florian Wirtz, Bradley Barcola och Cody Gakpo kan spela. Mot Hull saknades Barcola och Gakpo, och Wirtz fick bara plats på bänken.",
+         "t": "Virgil van Dijk är troligen fortfarande borta med en knäskada. Ronald Araújo, som var avstängd mot Hull, väntas därför ta platsen bredvid Jérémy Jacquet i mittförsvaret.",
          "s": "h",
          "podd": [
           "Anfield Index"
@@ -1596,9 +1613,9 @@
       }
      ],
      "text": [
-      "I The Anfield Wrap har man hittat säsongens formel: Liverpool tar ledningen och får sedan ”vinna en match två gånger”. Ledningsmålen kommer sent i första halvlek, alla andas ut och efter paus är trycket borta.",
-      "Om Villa Park är värdarna oense. En vill rotera och spara de piggaste till Coventry och Sunderland, en annan tror att Iraola, som inget fruktar mer än att bli överkörd som mot Chelsea, ställer upp sitt starkaste lag.",
-      "Alexander Isak delar också podden: den ene kallar honom en opålitlig målskytt som laget ändå hänger på, den andre tyckte inte att han gjorde en dålig match mot Hull."
+      "I The Anfield Wrap har man hittat säsongens formel: Liverpool tar ledningen och måste sedan vinna matchen en gång till. Målet kommer ofta mellan minut 33 och 42, och då går en kollektiv suck av lättnad genom lag och läktare, som om saken vore klar.",
+      "Inför Villa Park är värdarna oense om elvan. En vill rotera inför Coventry och Sunderland, en annan tror att Andoni Iraola är för rädd för att bli överkörd igen, som mot Chelsea, för att våga.",
+      "Och Alexander Isak, som laget är helt beroende av, verkade efter missen mot Hull tveka i allt."
      ],
      "citat": {
       "sagt": "Gillar vi supportrar ens det här laget? Jag kunde inte tro hur mycket skit Bradley Barcola fick på arenan.",
@@ -1608,10 +1625,10 @@
       "datum": "2026-12-23"
      },
      "namn": [
-      "Iraola",
+      "Andoni Iraola",
       "Alexander Isak"
      ],
-     "paSpel": "Oavgjort duger gott, frågan är bara om krafterna sparas till Coventry och Sunderland."
+     "paSpel": "Helst en poäng, med Coventry och Sunderland väntande strax efter."
     }
    ]
   },
@@ -1624,10 +1641,10 @@
     "Arsenal"
    ],
    "avspark": "2026-12-30T19:30:00.000Z",
-   "skriven": "2026-12-29T05:26:15.805Z",
-   "rubrik": "Arsenalmatchen blir Fulhamspelarnas omröstning om Arbeloa",
+   "skriven": "2026-12-30T01:51:03.825Z",
+   "rubrik": "I Fulham är det en seger man fruktar mest",
    "ingress": null,
-   "summering": "I Fulham läses varje gest som ett besked om tränaren, ägarens flygplan inräknat. I Arsenal oroar man sig mer för det egna tandlösa bollinnehavet och för att ge en krisande motståndare nytt liv.",
+   "summering": "Fulham spelar under ägarnas blickar med en tränare vars öde kanske redan är avgjort. Arsenals supportrar leder serien utan glädje och fruktar att ge en krisande motståndare en nytändning.",
    "delar": [
     {
      "lag": "Fulham",
@@ -1648,17 +1665,24 @@
       },
       {
        "podd": "Friends of Fulham",
-       "avsnitt": "The Arsenal match · Sky Sports: Alvaro Arbeloa expected to continue as Fulham head coach · What was your first car and do you remember the reg number??",
+       "avsnitt": "The Arsenal match · Sky Sports: Alvaro Arbeloa expected to continue as Fulham head coach · How does a new manager change things?",
        "datum": "2026-12-29",
        "adress": "https://www.friendsoffulham.com/forum/index.php?topic=101866.0",
        "typ": "forum"
       },
       {
        "podd": "Friends of Fulham",
-       "avsnitt": "The Arsenal match · Sky Sports: Alvaro Arbeloa expected to continue as Fulham head coach · Khan in UK",
-       "datum": "2026-12-28",
+       "avsnitt": "The Arsenal match · Sky Sports: Alvaro Arbeloa expected to continue as Fulham head coach · What was your first car and do you remember the reg number??",
+       "datum": "2026-12-29",
        "adress": "https://www.friendsoffulham.com/forum/index.php?topic=101866.0",
        "typ": "forum"
+      },
+      {
+       "podd": "Fulhamish",
+       "avsnitt": "From the Press Box: Arbeloa “sure we will improve” - but time is running out",
+       "datum": "2026-12-29",
+       "adress": "https://www.fulhamish.co.uk/p/from-the-press-box-arbeloa-sure-we",
+       "typ": "media"
       },
       {
        "podd": "Hammy End",
@@ -1677,22 +1701,6 @@
      ],
      "grupper": [
       {
-       "amne": "spel",
-       "punkter": [
-        {
-         "t": "En supporter menar att mittbacksparet Affengruber och Bassey är farligt: båda kliver upp i banan samtidigt och lämnar stora hål bakom sig. Affengruber skulle göra sig bättre bredvid en lång mittback som håller positionen.",
-         "s": "o",
-         "podd": [
-          "Friends of Fulham"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "klubb",
        "punkter": [
         {
@@ -1707,30 +1715,41 @@
          "typ": "podd"
         },
         {
-         "t": "Supportrarna har tappat tron på tränaren. En av dem skriver att han inte bara har tappat omklädningsrummet, utan aldrig har haft det, och att hans coachning och laguttagningar gör det svårare för laget att vinna.",
+         "t": "Supportrarna pratar om att Arbeloa har tappat omklädningsrummet. De pekar på ett klipp där Calvin Bassey joggar och inte följer med hem vid Brightons första mål. En supporter tycker att ägarfamiljen Khan är galna som behåller honom.",
          "s": "o",
          "podd": [
           "Friends of Fulham"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-29"
          ],
          "typ": "forum"
         },
         {
-         "t": "En av värdarna säger sig veta via bekanta att det är mycket oro och bråk både på träningsplanen och i omklädningsrummet.",
-         "s": "h",
+         "t": "Flera vill att Arbeloa ska bort oavsett resultat. En supporter fruktar till och med en seger mot Arsenal, eftersom styrelsen då behåller honom tills det är för sent att rädda säsongen.",
+         "s": "o",
          "podd": [
-          "Cottage Talk: Fulham Podcast"
+          "Friends of Fulham"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-29"
          ],
-         "typ": "podd"
+         "typ": "forum"
         },
         {
-         "t": "Suhail tror att spelarnas största problem med Arbeloa är att han favoriserar de spanska spelarna. Det tydligaste exemplet är värvningen av Gonzalo García för 34 miljoner pund, en anfallare som inte gör mål i Premier League.",
-         "s": "o",
+         "t": "Arbeloas jobb hänger på en tråd. Ägarna Shahid och Tony Khan är i London och ska se matchen, och enligt skribenten planerar de redan ett tränarbyte, så även en seger kanske inte räddar honom.",
+         "s": "h",
+         "podd": [
+          "Fulhamish"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "En av värdarna säger sig veta via bekanta att det är mycket oro och bråk både på träningsplanen och i omklädningsrummet.",
+         "s": "h",
          "podd": [
           "Cottage Talk: Fulham Podcast"
          ],
@@ -1781,9 +1800,9 @@
       }
      ],
      "text": [
-      "I podden Cottage Talk blir onsdagen domen: lägger sig spelarna har de gett upp på Álvaro Arbeloa, slåss de är det för att ”hans huvud ligger på stupstocken”. Kevin har redan lagt ut något på nätet som supportrarna läser som glädje över att tränaren snart är borta.",
-      "Ändå tror forumet att Arbeloa leder laget, eftersom ingen kan ta över tillfälligt. Under tiden spårar supportrarna ägaren Shahid Khans privatplan på flygradarn över England och hoppas att besöket betyder sparken.",
-      "I Fulhamish fruktar man Arsenals press, eftersom hela spelet bygger på ett långsamt uppspel bakifrån."
+      "På forumet Friends of Fulham fruktar en del supportrar inte en förlust utan en seger, eftersom styrelsen då behåller Álvaro Arbeloa ”tills det är för sent att rädda säsongen”.",
+      "Fulhamish skriver att Shahid och Tony Khan är i London för att se matchen och redan planerar ett tränarbyte, så att inte ens en seger säkert räddar honom.",
+      "I podden Cottage Talk ser Suhail matchen som ett prov på omklädningsrummet. Han tror att spelarna är missnöjda men inte har gett upp. Lägger de sig är saken klar, men slåss de är det för att de vet att tränarens jobb hänger på en tråd."
      ],
      "citat": {
       "sagt": "Vi som är på arenan vecka efter vecka ser rörelserna, kroppsspråket, snacket. Inga high fives. Frustration.",
@@ -1793,12 +1812,9 @@
       "datum": "2026-12-28"
      },
      "namn": [
-      "Álvaro Arbeloa",
-      "Kevin",
-      "Arbeloa",
-      "Shahid Khan"
+      "Álvaro Arbeloa"
      ],
-     "paSpel": "Tränarens jobb, och svaret på om spelarna fortfarande spelar för honom."
+     "paSpel": "Arbeloas jobb, inför ägare som redan letar efter hans efterträdare."
     },
     {
      "lag": "Arsenal",
@@ -1809,6 +1825,27 @@
        "datum": "2026-12-28",
        "adress": "https://www.arsenalvisionpodcast.com/episodes/episode-1063",
        "typ": "podd"
+      },
+      {
+       "podd": "Arsenal Mania",
+       "avsnitt": "Premier League: Fulham vs Arsenal | Wednesday 30th December | KO: 19:30 GMT | Sky Sports · Points difference 26/27 vs 25/26 - Currently: +7 (92pts) · General Hale End Talk",
+       "datum": "2026-12-30",
+       "adress": "https://arsenal-mania.com/forum/threads/premier-league-fulham-vs-arsenal-wednesday-30th-december-ko-19-30-gmt-sky-sports.37602/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Online Gooner",
+       "avsnitt": "Fulham Furburgers A Wed Dec 30th KO 730pm · ALL Transfer talk - merged thread · Other Matches Thread",
+       "datum": "2026-12-30",
+       "adress": "https://forum.onlinegooner.com/viewtopic.php?t=40878",
+       "typ": "forum"
+      },
+      {
+       "podd": "NOT606",
+       "avsnitt": "Fulham vs Arsenal - Matchday Thread · Crystal Palace vs Arsenal - Matchday Thread · Transfer Rumours Thread",
+       "datum": "2026-12-29",
+       "adress": "https://not606.com/threads/fulham-vs-arsenal-matchday-thread.426134/",
+       "typ": "forum"
       },
       {
        "podd": "Arsenal Mania",
@@ -1832,25 +1869,11 @@
        "typ": "forum"
       },
       {
-       "podd": "Online Gooner",
-       "avsnitt": "Fulham Furburgers A Wed Dec 30th KO 730pm · Myles Lewis-Skelly ONE OF OUR OWN. · CHAMPIONS 2025/2026",
-       "datum": "2026-12-28",
-       "adress": "https://forum.onlinegooner.com/viewtopic.php?t=40878",
-       "typ": "forum"
-      },
-      {
-       "podd": "NOT606",
-       "avsnitt": "Crystal Palace vs Arsenal - Matchday Thread · Transfer Rumours Thread · Club Related News",
-       "datum": "2026-12-28",
-       "adress": "https://not606.com/threads/crystal-palace-vs-arsenal-matchday-thread.426052/",
-       "typ": "forum"
-      },
-      {
-       "podd": "Arsenal Mania",
-       "avsnitt": "Points difference 26/27 vs 25/26 - Currently: +7 (92pts) · General Hale End Talk · WIN Premier League: Arsenal 3 - 2 Manchester United | Sunday, December 20th | KO: 16:30 GMT | Sky Sports",
-       "datum": "2026-12-27",
-       "adress": "https://arsenal-mania.com/forum/threads/points-difference-26-27-vs-25-26-currently-7-92pts.37529/",
-       "typ": "forum"
+       "podd": "Pain in the Arsenal",
+       "avsnitt": "Fulham vs Arsenal: Preview, Prediction & Lineups",
+       "datum": "2026-12-29",
+       "adress": "https://paininthearsenal.com/fulham-vs-arsenal-preview-prediction-lineups-30-12-26",
+       "typ": "media"
       },
       {
        "podd": "Arsenal Core",
@@ -1867,11 +1890,11 @@
        "typ": "media"
       },
       {
-       "podd": "Arseblog News",
-       "avsnitt": "Arteta expects Saka to hit the ground running, but he's not ready just yet",
-       "datum": "2026-12-23",
-       "adress": "https://arseblog.news/2026/12/arteta-expects-saka-to-hit-the-ground-running-but-hes-not-ready-just-yet/",
-       "typ": "media"
+       "podd": "Arsenal",
+       "avsnitt": "Preview: Fulham v Arsenal",
+       "datum": "2026-12-29",
+       "adress": "https://www.arsenal.com/news/preview-fulham-v-arsenal-aIWmK3v7r2Gc",
+       "typ": "lokal"
       },
       {
        "podd": "Arsenal.com",
@@ -1886,17 +1909,6 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "Bukayo Saka var den 23 december ännu inte tillbaka i full lagträning efter sin lårskada. Mikel Arteta sa att han ligger före i rehabiliteringen och uteslöt inte spel mot Fulham, men att de senaste träningspassen avgör.",
-         "s": "b",
-         "podd": [
-          "Arseblog News"
-         ],
-         "datum": [
-          "2026-12-23"
-         ],
-         "typ": "media"
-        },
-        {
          "t": "Tränaren Mikel Arteta sa på presskonferensen den 23 december att Bukayo Saka, borta sedan 21 oktober med en lårskada, skulle börja träna med laget i slutet av veckan. Arteta sa att han ligger före tidsplanen.",
          "s": "b",
          "podd": [
@@ -1906,6 +1918,22 @@
           "2026-12-23"
          ],
          "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Lewis-Skelly kom inte ens med i matchtruppen mot Palace, och många supportrar tycker att det är obegripligt. De pekar på att laget vann alla ligamatcher han startat.",
+         "s": "h",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-12-28"
+         ],
+         "typ": "forum"
         }
        ]
       },
@@ -1935,7 +1963,7 @@
          "typ": "podd"
         },
         {
-         "t": "Supportrarna ser ett bollinnehav utan udd. Arsenal håller bollen och trycker ner motståndaren men slår aldrig de djupledsbollar eller gör de löpningar som skapar något i sista tredjedelen.",
+         "t": "Arsenal äger bollen och trycker ner motståndarna men saknar djupledspassningar och löpningar i sista tredjedelen. Supportrarna lägger skulden både på tränarstaben och på att Tzolis, Havertz, Madueke och Merino inte klarar att leverera det jämnt.",
          "s": "o",
          "podd": [
           "NOT606"
@@ -1987,22 +2015,22 @@
       }
      ],
      "text": [
-      "På Online Gooner fruktar man att krisande Fulham får nytt liv just mot Arsenal och plötsligt ser ut som ”70-talets Ajax, 80-talets Milan”.",
-      "Bollinnehavet saknar udd, och i podden ArsenalVision konstaterar man att mittfältet knappt hittar in i straffområdet ens mot ligans sämsta försvar. Värst är att försvaret som vann ligan nu börjar släppa in det enda mål som ändrar resultatet.",
-      "Myles Lewis-Skelly, som inte ens fick plats på bänken, har blivit frustrationens symbol. På forumen misstänker man en konflikt med Mikel Arteta och ser ett mönster av unga som inte får förtroende."
+      "På Online Gooner är man mindre rädd för Fulhams kris än för att Arsenal ska lösa den åt dem: ”Behöver ett lag en hjälpande hand är vi det perfekta laget.”",
+      "I ArsenalVision-podden kallar man spelet för steril dominans, där varje anfall ska vara perfekt i stället för att laget kommer ”igen och igen och igen”.",
+      "Glädjen saknas också. På Arsenal Mania säger supportrar som inte vill bli av med Mikel Arteta att det var roligare att samla fjärdeplatser under Wenger än att leda ligan med det här spelet."
      ],
      "citat": {
-      "sagt": "Man fortsätter att peka på tabellen som försvar för saker man ser är fel, ända tills tabellen inte längre är något försvar.",
-      "vem": null,
+      "sagt": "Och sedan börjar jag tänka: vi blir faktiskt sämre på försvarsspelet också, det vi verkligen är i världsklass på.",
+      "vem": "Tim",
       "podd": "The ArsenalVision Podcast - Arsenal FC",
       "typ": "podd",
       "datum": "2026-12-28"
      },
      "namn": [
-      "Myles Lewis-Skelly",
-      "Mikel Arteta"
+      "Mikel Arteta",
+      "Wenger"
      ],
-     "paSpel": "Att inte bli laget som ger en krisklubb nytändning."
+     "paSpel": "Ett Londonderby, och hoppet om att serieledningen ska bli roligare att se."
     }
    ]
   },
@@ -2015,10 +2043,10 @@
     "Chelsea"
    ],
    "avspark": "2026-12-30T20:15:00.000Z",
-   "skriven": "2026-12-29T05:38:24.280Z",
-   "rubrik": "Alukos namn sjungs medan klubben förhandlar med Corberán",
+   "skriven": "2026-12-30T01:51:37.694Z",
+   "rubrik": "Ipswichs läktare vände före laget",
    "ingress": null,
-   "summering": "Ipswich bärs av en läktare som har andats ut och ett tätare mittfält, men Corberán delar supportrarna. Chelsea grubblar över Fofana, Alonsos makt och ett knä som kan lämna anfallet tomt.",
+   "summering": "Ipswich har fått tillbaka glädjen och ett tätare mittfält under Aluko. Chelsea har en publik som är färdig med Fofana och oroar sig för vad som händer utan João Pedro.",
    "delar": [
     {
      "lag": "Ipswich Town",
@@ -2039,6 +2067,20 @@
       },
       {
        "podd": "TWTD",
+       "avsnitt": "Anyone else get the feeling that Corberan isn't our man? · Late night KO 's · Netanyahu coming to Trump’s aid on Cuba",
+       "datum": "2026-12-30",
+       "adress": "https://www.twtd.co.uk/forum/646426/anyone-else-get-the-feeling-that-corberan-isnt-our-man/#31",
+       "typ": "forum"
+      },
+      {
+       "podd": "NOT606",
+       "avsnitt": "Chelski at home · Todays match! · Who's next then?",
+       "datum": "2026-12-29",
+       "adress": "https://not606.com/threads/chelski-at-home.426124/",
+       "typ": "forum"
+      },
+      {
+       "podd": "TWTD",
        "avsnitt": "Hard to see how we stay up with this appointment · The negativity of some of you astounds me! · I still don't understand who we were supposed to hire.",
        "datum": "2026-12-29",
        "adress": "https://www.twtd.co.uk/forum/646345/hard-to-see-how-we-stay-up-with-this-appointment/#23",
@@ -2053,37 +2095,23 @@
       },
       {
        "podd": "TWTD",
-       "avsnitt": "Manager appt. aside, who realistically thinks we’ll stay up? · I still don't understand who we were supposed to hire. · Who next to manage Ipswich Town?",
-       "datum": "2026-12-28",
-       "adress": "https://www.twtd.co.uk/forum/646356/manager-appt.-aside-who-realistically-thinks-we%E2%80%99ll-stay-up/#14",
-       "typ": "forum"
+       "avsnitt": "Aluko: A Privilege to Face Alonso - Ipswich Town News",
+       "datum": "2026-12-29",
+       "adress": "https://www.twtd.co.uk/ipswich-town-news/53508/aluko-a-privilege-to-face-alonso",
+       "typ": "media"
       },
       {
-       "podd": "NOT606",
-       "avsnitt": "Chelski at home · Who's next then? · Todays match!",
-       "datum": "2026-12-28",
-       "adress": "https://not606.com/threads/chelski-at-home.426124/",
-       "typ": "forum"
+       "podd": "TWTD",
+       "avsnitt": "Aluko: I Don't Know What My Situation Will Be - Ipswich Town News",
+       "datum": "2026-12-29",
+       "adress": "https://www.twtd.co.uk/ipswich-town-news/53507",
+       "typ": "media"
       },
       {
        "podd": "TWTD",
        "avsnitt": "Corberán in Advanced Talks - Ipswich Town News",
        "datum": "2026-12-29",
        "adress": "https://www.twtd.co.uk/ipswich-town-news/53497/corber%C3%A1n-in-advanced-talks",
-       "typ": "media"
-      },
-      {
-       "podd": "TWTD",
-       "avsnitt": "Ipswich Town 0-0 Brentford - Match Report - Ipswich Town News",
-       "datum": "2026-12-26",
-       "adress": "https://www.twtd.co.uk/ipswich-town-news/53485/ipswich-town-0-0-brentford--match-report",
-       "typ": "media"
-      },
-      {
-       "podd": "TWTD",
-       "avsnitt": "Risk vs Reward: Who Is Anthony Barry? - Ipswich Town News",
-       "datum": "2026-12-23",
-       "adress": "https://www.twtd.co.uk/ipswich-town-news/53466/risk-vs-reward-who-is-anthony-barry",
        "typ": "media"
       }
      ],
@@ -2193,24 +2221,26 @@
       }
      ],
      "text": [
-      "I podden Blue Monday säger man att stämningen vände på läktaren innan den vände på planen. När tränarfrågan var ur världen sjöngs Sone Alukos namn, och pressen fick ny energi.",
-      "Sasa Lukic sjönk ner mellan mittbackarna och gjorde backlinjen till en femma, och Azor Matusiwa ”ser helt enkelt rätt ut” efter operationen.",
-      "Klubben förhandlar långt gånget med Carlos Corberán, och på forumet TWTD är man kluven. Många tror att han tätar försvaret men inte vinner tillräckligt många matcher, medan andra ser hans försiktiga fotboll som en nykomlings enda väg."
+      "Stämningen kring Ipswich vände på läktaren innan den vände på planen, säger Rich i podden Blue Monday. När tränarfrågan kring Gary O'Neil försvann sjöngs Sone Alukos namn, och spelarna fick ny energi i pressen.",
+      "Mot Brentford sjönk Lukic ner mellan mittbackarna från första minuten, laget försvarade med fem i linje och han gjorde sin bästa match sedan säsongsstarten. Bredvid honom spelade Azor Matusiwa, tillbaka efter sin operation.",
+      "Carlos Corberán, som klubben förhandlar med, väcker ingen entusiasm på forumen, men många menar att en klubb i Ipswichs läge inte har mycket att välja mellan."
      ],
      "citat": {
-      "sagt": "Det frustrerande är att vi lät det hålla på en vecka till.",
-      "vem": "Rich",
+      "sagt": "Han ser helt enkelt rätt ut, han vinner andrabollarna och slarvar nästan aldrig bort bollen.",
+      "vem": "Dave",
       "podd": "Blue Monday: An Ipswich Town Podcast",
       "typ": "podd",
       "datum": "2026-12-27"
      },
      "namn": [
+      "Rich",
+      "Gary O'Neil",
       "Sone Aluko",
-      "Sasa Lukic",
+      "Lukic",
       "Azor Matusiwa",
       "Carlos Corberán"
      ],
-     "paSpel": "Alukos andra match som tillfällig tränare, och uppladdningen inför den viktiga Coventrymatchen."
+     "paSpel": "En bonus: varje poäng ger fart inför bottenmötet med Coventry."
     },
     {
      "lag": "Chelsea",
@@ -2231,17 +2261,24 @@
       },
       {
        "podd": "The Shed End",
+       "avsnitt": "Xabi Alonso - New Chelsea Manager · BlueCo buy Chelsea FC · Wesley Fofana at Chelsea *Official*",
+       "datum": "2026-12-29",
+       "adress": "https://www.theshedend.com/threads/xabi-alonso-new-chelsea-manager.37502/",
+       "typ": "forum"
+      },
+      {
+       "podd": "The Shed End",
        "avsnitt": "Xabi Alonso - New Chelsea Manager · BlueCo buy Chelsea FC · Joao Pedro",
        "datum": "2026-12-28",
        "adress": "https://www.theshedend.com/threads/xabi-alonso-new-chelsea-manager.37502/",
        "typ": "forum"
       },
       {
-       "podd": "The Shed End",
-       "avsnitt": "Xabi Alonso - New Chelsea Manager · BlueCo buy Chelsea FC · Morgan Rogers",
-       "datum": "2026-12-28",
-       "adress": "https://www.theshedend.com/threads/xabi-alonso-new-chelsea-manager.37502/",
-       "typ": "forum"
+       "podd": "The Pride of London",
+       "avsnitt": "Ipswich vs Chelsea: Premier League preview, predictions, team news and TV info",
+       "datum": "2026-12-29",
+       "adress": "https://theprideoflondon.com/ipswich-vs-chelsea-premier-league-preview-predictions-team-news-and-tv-info",
+       "typ": "media"
       },
       {
        "podd": "Absolute Chelsea",
@@ -2269,6 +2306,17 @@
       {
        "amne": "trupp",
        "punkter": [
+        {
+         "t": "João Pedro gjorde hattrick i comebacken mot Coventry men tvingades kliva av strax efter timmen. Han ska ha klarat sig undan en allvarlig skada, och man hoppas att han är spelbar.",
+         "s": "b",
+         "podd": [
+          "The Pride of London"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "media"
+        },
         {
          "t": "João Pedro är tveksam till matchen. Han byttes ut med ett knäproblem mot Coventry, i samma match som han gjorde hattrick i comebacken från en lårskada.",
          "s": "b",
@@ -2319,7 +2367,7 @@
          "typ": "podd"
         },
         {
-         "t": "En supporter menar att laget saknar fysik. Spelarna sprintar inte och orkar inte med motståndarnas tempo, och efter en fräsch säsongsinledning börjar de gå sönder. Han ger sportvetenskapsavdelningen skulden.",
+         "t": "En supporter menar att laget saknar fysik. Spelarna sprintar inte och orkar inte med motståndarnas tempo, och när säsongen satt sig blir de skadade, avslöjade och knuffade omkring av andra lag.",
          "s": "o",
          "podd": [
           "The Shed End"
@@ -2346,50 +2394,37 @@
          "typ": "podd"
         },
         {
-         "t": "Värdarna räknar med att Apollo-lånet kostar runt 100 miljoner pund i ränta om året för en klubb som går med stora förluster. De fruktar ingen konkurs, men att Chelsea får för lite pengar till laget, som Manchester United under Glazers.",
+         "t": "Supportrarna har sällan varit så eniga som om Wesley Fofana. Både de som går på matcherna och de som följer laget på nätet är klara med honom, och tvingas han på publiken befarar de att stämningen blir giftig.",
          "s": "o",
          "podd": [
-          "Chelsea FanCast"
+          "The Shed End"
          ],
          "datum": [
-          "2026-12-28"
+          "2026-12-29"
          ],
-         "typ": "podd"
-        },
-        {
-         "t": "Ekonomin går bara ihop med Champions League, och dit tror värdarna inte att Chelsea når. De är rädda att klubben glider ner och blir medelmåttig.",
-         "s": "o",
-         "podd": [
-          "Chelsea FanCast"
-         ],
-         "datum": [
-          "2026-12-28"
-         ],
-         "typ": "podd"
+         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "Wesley Fofana buas ut av egen publik, och på The Shed End kallar man det ”nästan grymt” av Xabi Alonso att fortsätta ställa in honom. Många misstänker att uttagningarna styrs av klubbens sportvetenskapsavdelning och inte av honom själv.",
-      "Knät på João Pedro oroar mer än vanligt. Står han över saknas båda de ordinarie anfallarna, och ingen litar på Danny Welbeck.",
-      "I Chelsea FanCast fruktar man lag som ställer tio man bakom bollen och kontrar, och Julio Encisos distansskott. Han har redan gjort mål mot Chelsea två gånger."
+      "Om Wesley Fofana är Chelseas supportrar ovanligt eniga: de är klara med honom. Han buades ut av den egna bortapubliken, och i podden London Is Blue skyller man på hans långa bortförklaringar.",
+      "På forumet The Shed End ses hans offentliga ursäkt som påtvingad, och man fruktar en giftig stämning om han tvingas på publiken.",
+      "Framåt hänger nästan allt på João Pedro, och i Chelsea FanCast undrar man om laget alls får in bollen om hans knä sviker. Där varnar man också för Ipswichs distansskott, särskilt Julio Encisos, som redan har gjort mål mot Chelsea två gånger."
      ],
      "citat": {
-      "sagt": "Vår tredje anfallare borde aldrig ha varit Welbeck. Vårt sätt att värva spelare passar för en ung och explosiv tredje anfallare.",
-      "vem": "19seventyone",
+      "sagt": "För fansen finns det ingen väg tillbaka för honom. Det är nästan grymt av Alonso att slänga in honom.",
+      "vem": "yaz",
       "podd": "The Shed End",
       "typ": "forum",
       "datum": "2026-12-27"
      },
      "namn": [
       "Wesley Fofana",
-      "Xabi Alonso",
       "João Pedro",
-      "Danny Welbeck",
       "Julio Enciso"
      ],
-     "paSpel": "En match där bara resultatet räknas, inte det vackra spelet."
+     "paSpel": "Ingen tid för vackert spel: mot jumbon räknas bara resultatet."
     }
    ]
   },
