@@ -6,7 +6,7 @@
 //   knan       sitter med armarna om knäna och kinden på dem                      vagg      sitter mot väggen med benen rakt ut
 //   nick       sitter på bänken, sjunker åt sidan och rycker till                 kant      på knä med huvudet på bänken
 //   stangen    står på pallen och hänger över stången                             lyftet    somnade mitt i lyftet
-//   sacken     står och kramar boxningssäcken (bara i datorn)
+//   sacken     står och lutar sig mot boxningssäcken
 //
 // Den som ligger på golvet vänder sig ibland. Ett klick och hen lyfter på huvudet, tittar på en och somnar om. Musiken, ett
 // tryck på tavlan eller er stång väcker alla, och de somnar igen när det har varit lugnt en stund (VAKEN).
@@ -36,22 +36,15 @@ const VANDER = { rygg: ['sida'], sida: ['rygg', 'mage'], mage: ['sida'] }; // (s
 // Platserna. nod: punkten i nätet (NAT i rum-gym-ihop.js) man går till först. s: åt vilket håll huvudet är. id: bara en
 // i taget på samma ställe.
 const PLATSER = {
-  dator: {
-    golv: [{ id: 'mitt', x: -30, z: 186, nod: 'matta', s: 1 }, { id: 'mitt', x: 14, z: 186, nod: 'matta', s: -1 }, { id: 'v', x: -372, z: 262, nod: 'rep', s: 1 }, { id: 'h', x: 400, z: 236, nod: 'vilaH', s: -1 }],
-    sitt: [{ id: 'mitt', x: 0, z: 170, nod: 'matta', vr: -0.35 }, { id: 'v', x: -330, z: 236, nod: 'rep', vr: 0.42 }, { id: 'h', x: 392, z: 226, nod: 'vilaF', vr: -0.45 }],
-    vagg: [{ id: 'vagg', x: -316, z: -298, nod: 'sten', vr: 0.12, s: -1 }, { id: 'vagg', x: 150, z: -290, nod: 'h1', vr: -0.05, s: -1 }],
-    bank: [{ id: 'bank', nod: 'bank' }], kant: [{ id: 'bank', nod: 'v3', s: 1 }], stang: [{ id: 'bank', nod: 'pass' }], tredje: [{ id: 'tredje', nod: 'tredje', s: 1 }], sack: [{ id: 'sack', nod: 'h2', s: -1 }],
-  },
-  tel: {
-    golv: [{ id: 'mitt', x: -44, z: 262, nod: 'matta', s: 1 }, { id: 'mitt', x: 44, z: 262, nod: 'matta', s: -1 }],
-    sitt: [{ id: 'mitt', x: 0, z: 236, nod: 'matta', vr: -0.3 }, { id: 'tredje', x: -142, z: 56, nod: 'hejaV', vr: 0.35 }],
-    vagg: [], bank: [{ id: 'bank', nod: 'bank', s: 1 }], kant: [{ id: 'bank', nod: 'v3', s: 1 }], stang: [{ id: 'bank', nod: 'pass' }], tredje: [{ id: 'tredje', nod: 'tredje', s: -1 }], sack: [],
-  },
+  golv: [{ id: 'mitt', x: -30, z: 186, nod: 'matta', s: 1 }, { id: 'mitt', x: 14, z: 186, nod: 'matta', s: -1 }, { id: 'v', x: -372, z: 262, nod: 'rep', s: 1 }, { id: 'h', x: 400, z: 236, nod: 'vilaH', s: -1 }],
+  sitt: [{ id: 'mitt', x: 0, z: 170, nod: 'matta', vr: -0.35 }, { id: 'v', x: -330, z: 236, nod: 'rep', vr: 0.42 }, { id: 'h', x: 392, z: 226, nod: 'vilaF', vr: -0.45 }],
+  vagg: [{ id: 'vagg', x: -316, z: -298, nod: 'sten', vr: 0.12, s: -1 }, { id: 'vagg', x: 150, z: -290, nod: 'h1', vr: -0.05, s: -1 }],
+  bank: [{ id: 'bank', nod: 'bank' }], kant: [{ id: 'bank', nod: 'v3', s: 1 }], stang: [{ id: 'bank', nod: 'pass' }], tredje: [{ id: 'tredje', nod: 'tredje', s: 1 }], sack: [{ id: 'sack', nod: 'h2', s: -1 }],
 };
 
 export function somn(G) {
-  const { THREE, V, E, MATT, TEL, folk, SK, TR, sp, handQ, slump, golv, lokalt, blanda, hall, ga, star, andas, marklyft, plocka, plats, TU, SA, IH, stilla, MOT_EN } = G;
-  const B = MATT.bank; const nu = G.nu; const PL = PLATSER[TEL ? 'tel' : 'dator'];
+  const { THREE, V, E, MATT, folk, SK, TR, sp, handQ, slump, golv, lokalt, blanda, hall, ga, star, andas, marklyft, plats, TU, SA, IH, stilla, MOT_EN } = G;
+  const B = MATT.bank; const nu = G.nu; const PL = PLATSER;
   const Q = () => new THREE.Quaternion(); const NOLL = V(0, 0, 0); const UPP = V(0, 1, 0);
 
   // ---------- ställningarna ----------
@@ -205,11 +198,10 @@ export function somn(G) {
       b.hj = V(s, 0.42, 0.24); b.an = V(-0.15 * s, -0.12, 1); b.under = S.y - y0 + 3 + 0.6 * a;
       return bygg(o1, { ...B, y: y0 }, b);
     },
-    // Somnade mitt i lyftet, med händerna kvar på stången (hantlarna i telefonen)
+    // Somnade mitt i lyftet, med händerna kvar på stången
     lyftet(o1, q) {
-      const a = andas(o1); const s = q.s; const P = plocka && !MATT.platt ? plocka(o1) : marklyft(o1, 0); P.h.y -= 5 - 0.7 * a; P.bx[2] = 1.2 * a; const Y = E(0, TR.vr, 0);
-      const n = TEL ? [0.6, 0.72, 0.42, -0.3] : [0.52, 0.52, 0.62, -0.5]; // (i telefonen ser man det mer uppifrån)
-      P.hu = huvudet(o1, P, V(n[0] * s, n[1] + 0.02 * a, n[2]).applyQuaternion(Y), V(-0.1 * s, n[3], 0.85).applyQuaternion(Y), null); return P;
+      const a = andas(o1); const s = q.s; const P = marklyft(o1, 0); P.h.y -= 5 - 0.7 * a; P.bx[2] = 1.2 * a; const Y = E(0, TR.vr, 0);
+      P.hu = huvudet(o1, P, V(0.52 * s, 0.52 + 0.02 * a, 0.62).applyQuaternion(Y), V(-0.1 * s, -0.5, 0.85).applyQuaternion(Y), null); return P;
     },
     // Står och lutar hela sig mot säcken, med kinden mot lädret och armarna hängande
     sacken(o1, q) {
@@ -246,7 +238,7 @@ export function somn(G) {
       case 'bank': return P(B, 0, B.fram + 22, B.vr);
       case 'kant': { const { kx, z0 } = kantmatt(o1); return P(B, -s * (kx + o1.sh * 0.97), z0, B.vr + (s * PI) / 2); }
       case 'stang': return P(B, 0, B.pass, B.vr);
-      case 'tredje': return P(TR, 0, MATT.platt ? G.BORTA : -15, TR.vr);
+      case 'tredje': return P(TR, 0, G.BORTA, TR.vr);
       default: { const { fx } = sackmatt(o1); return { x: MATT.sack.x - s * fx, z: MATT.sack.z, vr: (s * PI) / 2 }; }
     }
   }
@@ -274,11 +266,13 @@ export function somn(G) {
     for (let n = 0; n < 60 && !(bast && bast.s < 4); n++) {
       const ut = [...kvar]; let s = 0;
       for (const o1 of vilka) {
-        const l = Object.keys(SORTER).filter((x) => PL[SORTER[x].var].length && !ut.some((y) => y.q.sort === x) && x !== SIST.get(o1) && !(SORTER[x].var === 'golv' && ut.filter((y) => SORTER[y.q.sort].var === 'golv').length > 1)); const sort = en(l);
+        const l = Object.keys(SORTER).filter((x) => !ut.some((y) => y.q.sort === x) && x !== SIST.get(o1) && !(SORTER[x].var === 'golv' && ut.filter((y) => SORTER[y.q.sort].var === 'golv').length > 1)); const sort = en(l);
         const p = en(PL[SORTER[sort].var]); const q = { sort, id: p.id, nod: p.nod, s: p.s || (lott(2) ? 1 : -1), v: lott(6), k: 2 * (lott(100) / 100) - 1, dr: 0, l: 0.75, nt: 0, S: p.x == null ? null : { x: p.x, z: p.z, vr: SORTER[sort].var === 'golv' ? 0 : p.vr, y: SORTER[sort].var === 'vagg' ? 0 : golv(p.x, p.z) } };
         if (ut.some((y) => y.q.id === q.id)) { s = 1e9; break; }
         const v0 = o1.vak; o1.vak = 0; const K = klot(o1, ST[sort](o1, q)); o1.vak = v0; for (const y of ut) s += trangt(K, y.K); if (sort === 'lyftet' && o1.k === 'dt') s += 2; ut.push({ o1, q, K });
       }
+      // (i telefonen ser man bara en del av rummet: någon ska synas där blicken stannar, vid bänken)
+      if (innerHeight > innerWidth && !ut.some((y) => y.q.id === 'bank' || y.q.id === 'h')) s += 50;
       if (s < 1e9 && (!bast || s < bast.s)) bast = { s, ut };
     }
     for (const { o1, q } of bast ? bast.ut : []) if (o1) { VAL.set(o1, q); SIST.set(o1, q.sort); }
@@ -362,7 +356,7 @@ export function somn(G) {
       if (somn) { TU.mina(o1, 'snark', ['fast', 'slut', 'flam', 0, 0]); o1.minNu = 'snark'; yield* hall(o1, (s) => { const P = star(o1); P.hu.multiply(E(-0.2 * Math.sin(PI * kl(s / 1.5)) ** 2, 0, 0)); return P; }, (s) => s > 1.5); trott(o1); }
       if (!somn) { slutar(o1); return; }
     }
-    minerna(o1, q); if (q.sort === 'lyftet') { TR.vem = o1; if (!MATT.platt) G.hantelHem(o1.F); }
+    minerna(o1, q); if (q.sort === 'lyftet') TR.vem = o1;
     if (o1.direkt) { o1.vak = 0; o1.sover = true; o1.direkt = false; o1.P = dromma(o1, q); } else yield* ner(o1, q);
     nere.add(o1); redo.delete(o1); ligger(o1, q); let vand = nu() + slump(35, 90);
     while (somn) {

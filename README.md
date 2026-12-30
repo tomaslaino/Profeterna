@@ -2754,6 +2754,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   bara sitter/ligger ner". Se *Den som är helt slut* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och
   telefonstorlek, över två timmar simulerad tid: inga ryck, ingen går på den som ligger, inga händer eller huvuden genom
   golvet, och den som kallas till mattan eller stången är på benen inom några sekunder. Inte provat i en riktig telefon.
+- **Svepa i gymmet i telefonen (2026-12-30, användarens önskemål):** "kan du ordna så att man kan swipea runt i gymmet även på
+  mobilen - just nu ser det ut som att man har försökt att trycka in allting på ett ställe". Telefonen har nu samma rum som
+  datorn, och man sveper åt sidorna, se *Svepa i telefonen* under [Gymmet](#gymmet). Provat med pekhändelser i headless Chrome
+  i fem skärmstorlekar, vriden och utan rörelser. En bild tar 3–8 ms i stället för 12 (fyra gånger långsammare dator). Inte
+  provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8909,8 +8914,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 
 - **Rummet är en bild** (2026-12-28, [public/rum-gym-lokal.js](public/rum-gym-lokal.js)): kameran och rummet står stilla,
   så ljuset räknas en gång för alla i datorn: 420 varv där ljuset sitter på nya ställen i lamporna och studsar mellan
-  väggarna och golvet. Resultatet ligger i `public/rum/gym-dator.webp` och `gym-tel.webp`, och `-ljus` säger hur stor del
-  av ljuset som kommer rakt från lamporna. `gym-dator-nere` och `gym-tel-nere` är samma rum sett nerifrån mattan. De hämtas
+  väggarna och golvet. Resultatet ligger i `public/rum/gym-dator.webp`, och `gym-dator-ljus` säger hur stor del
+  av ljuset som kommer rakt från lamporna. `gym-dator-nere` är samma rum sett nerifrån mattan. Den hämtas
   först när någon ska göra sina tio, och medan kameran åker blandas de två bilderna. På sajten läggs bilden på de ytor gänget kan stå bakom (`stomme`), i ett enda
   ritanrop, och gängets skuggor räknas i en liten bild för sig (`SKUGGAN`, fyra tiondelar av skärmens bredd) och läggs
   ovanpå. I en enhet utan skuggkarta räknas samma skuggor ur klot.
@@ -8918,7 +8923,15 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   [scripts/rum/gym-saker.js](scripts/rum/gym-saker.js) och [gym-ytor.js](scripts/rum/gym-ytor.js)): kör
   `node scripts/rum/gym.mjs` (ett par minuter, kräver Chrome och `cwebp`), annars stämmer inte bilden med det som rör sig.
 - **Lamporna** (2026-12-30, `lampor` i `MATTEN`): emaljerade skärmar i stället för lysrör, en över varje plats, och mörkt
-  runt omkring, så att blicken hamnar på gänget och inte på väggarna. I telefonen syns två, den tredje lyser över mattan utanför bild.
+  runt omkring, så att blicken hamnar på gänget och inte på väggarna.
+- **Svepa i telefonen** (2026-12-30, [public/rum-gym-svep.js](public/rum-gym-svep.js), `hog` i `MATTEN`): rummet är detsamma
+  på alla skärmar. Är fönstret högre än det är brett ser man en del i taget och sveper åt sidorna, från trappan till
+  ribbstolen. (Först hade telefonen ett eget, smalare rum, men det såg ut som om allt var intryckt på ett ställe.)
+  Kameran står kvar och vrids, så datorns bilder räcker till båda. Fingret håller i det man tog i, släpper man i farten glider
+  det vidare, och vid väggarna tar det mjukt emot. När man kommer in går blicken en gång från trappan genom rummet och
+  stannar vid bänken (`start`): där syns nästan alltid någon, medan mitten av rummet är tom fyra gånger av fem. När någon
+  gör sina tio, eller ni lyfter er stång, vrids kameran till mitten. Ett tryck medan det glider stannar det bara, och ett
+  svep som börjar på en knapp trycker inte på den.
 - **Nere på mattan** (2026-12-30, [public/rum-gym-ihop.js](public/rum-gym-ihop.js)): när någon gör sina tio åker kameran ner
   till mattan (`nere` i `MATTEN`). De andra två lägger undan det de har, ställer sig på varsin sida och hejar (`hejar`): de
   applåderar, pumpar med en näve eller med båda, eller böjer sig ner med händerna på knäna, aldrig samma sak
@@ -8927,7 +8940,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 - **Er stång** (2026-12-30, samma fil, `lagstang`): varje tia lägger tio kilo på en gemensam stång längst fram på golvet, för
   alla omgångar från och med `START`. När ingen är skyldig något längre går alla tre dit och lyfter den tillsammans, och
   tavlan visar vikten. Det händer av sig självt en gång per omgång och enhet (`rum-gym-lyft` i localStorage), och sedan när
-  man trycker på stången. I telefonen ryms inte hela stången i bild. I datorn står DJ aldrig i mitten, för där skymmer han
+  man trycker på stången. I telefonen ryms inte hela stången i bild. DJ står aldrig i mitten, för där skymmer han
   tavlan. Trycker man fram en skuld igen under lyftet byts skivorna när stången ligger på golvet.
 - **Vägarna** (`NAT` i rum-gym-ihop.js): den som ska till mattan eller stången går den kortaste vägen i ett nät av punkter,
   runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`). Vill två dit den andra står, eller möts
@@ -8938,18 +8951,17 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
   gulnat, vikt och upptejpat. Remsan med segraren är klistrad över efteråt, i två rader så att namnet går att läsa tvärs över
   rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
-  München det var, så det står inte. I datorn hänger den under *AK TRETTON*, i telefonen under krittavlan: väggen till höger
-  om klockan hamnar utanför skärmen där. Den räknas med i bilderna av rummet som allt annat (`gym.mjs`).
+  München det var, så det står inte. Den hänger under *AK TRETTON*, och räknas med i bilderna av rummet som allt annat
+  (`gym.mjs`).
 - **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `affisch` i `MATTEN`): affischen
   under fönstret, med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
   mustasch och pannband och är ingen särskild person. Han är modellerad i formler
   ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
-  svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt. Affischen hänger bara i datorn: i telefonen hamnar
-  den delen av väggen utanför skärmen.
+  svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt.
 - **Nära affischerna** (2026-12-30, `NARA` och `naraVy` i [public/rum-gym-lokal.js](public/rum-gym-lokal.js), `NA` i
   rum-gym.js): ett tryck på en affisch och kameran går fram tills den fyller höjden (i telefonen bredden). Ett tryck var som
   helst, Tillbaka, Esc eller bakåt går tillbaka in i rummet. Bilden av rummet är för grov för det, så väggen är räknad en
-  gång till från nära håll (`gym-dator-sten`, `gym-dator-affisch`, `gym-tel-sten`), lite ljusare (`exp` i `VY`), som när
+  gång till från nära håll (`gym-dator-sten`, `gym-dator-affisch`), lite ljusare (`exp` i `VY`), som när
   ögat vänjer sig. De bilderna hämtas först när man pekar eller trycker på affischen, tonas in på vägen och släpps när man
   har gått tillbaka. Den som står mellan kameran och
   affischen tonas bort på vägen fram och är tillbaka när man går ut: rummet ritas en gång till ovanpå gänget (`ovanpa`).
@@ -8992,12 +9004,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   under den, så passaren håller den mot bröstet (`UNDAN`) medan den andra lägger sig eller sätter sig upp. I marklyftet
   går hen fram till stången och böjer sig bakom den, så att den aldrig går genom benen.
 - **Övningarna** (2026-12-30, [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)): den som inte är vid bänken väljer
-  mellan marklyft, skivstångsrodd, frivändning med frontböj och hopprep (i telefonen hopprep, curl och sidolyft), aldrig samma
+  mellan marklyft, skivstångsrodd, frivändning med frontböj och hopprep, aldrig samma
   två gånger i rad (`valj`). Frivändningen avslutas med att stången sänks eller släpps, och då studsar den (`TH`). Var och
   en hoppar på sitt sätt (`HOPP`): DL med en liten studs emellan, DT snabbt med en fot i taget, DJ högt och lugnt, och ibland
   fastnar repet i fötterna. Repet räknas som en båge när det snurrar och som ett snöre annars. Efter ett set i bänken gör de
   två ibland något ihop (`kanske`, `PR`): kastar medicinboll (rakt, ur vridning eller högt) eller situps på mattan medan den
-  andra räknar. I telefonen blir det bara situps, eftersom bollen inte får plats. Stången, bollen och händerna följer samma
+  andra räknar. Stången, bollen och händerna följer samma
   siffror (`dra`, `svep`), så att händerna sitter kvar. Kallas någon till mattan avslutas det man håller på med först: bollen
   fångas och läggs ner, repet läggs ifrån sig.
   Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
@@ -9009,8 +9021,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   handen, bugar för säcken och ställer sig stolta med garden nere precis när den svänger tillbaka (`beundrar`, `knuffad`).
   Säcken är två vikter i en kedja med riktig svängning (`rakna`): slagen träffar den där handsken är, och den knuffas av
   den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
-  direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. Telefonen på höjden har ingen
-  säck, för där finns ingen plats. I provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
+  direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. I
+  provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
 - **Den som är helt slut** (2026-12-30, [public/rum-gym-slut.js](public/rum-gym-slut.js)): då och då, efter ett tungt set, går
   någon till mattan, står med händerna på knäna och sätter sig eller faller ihop. Där blir hen kvar ungefär en minut medan de
   andra två fortsätter. Fem ställningar (`STALL`): sitter med huvudet hängande, sitter med händerna bakom sig och näsan i
@@ -9025,7 +9037,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   ut när de sover på gymmet): mellan 22.30 och sju sover gänget här som i affären (`RumFolk.somn()`), var och en på sitt sätt.
   Elva sätt (`SORTER`): på rygg med öppen mun, hopkrupen på sidan, på mage, på knä med rumpan i vädret, med armarna om knäna,
   mot väggen, på bänken (sjunker åt sidan och rycker till), på knä med huvudet på bänken, hängande över stången, mitt i
-  marklyftet och stående mot boxningssäcken. I telefonen finns nio, utan väggen och säcken. Sätten och platserna (`PLATSER`)
+  marklyftet och stående mot boxningssäcken. Sätten och platserna (`PLATSER`)
   lottas vid varje besök (`fordela`): aldrig två likadana, inte samma som sist, och ingen i vägen för någon annans ansikte.
   Den som ligger på golvet vänder sig ibland. Är de vakna när natten kommer går de och lägger sig en i taget, den mitt på
   golvet sist. Ett klick och hen tittar upp och somnar om. Musiken, ett tryck på tavlan eller er stång väcker alla, och de
@@ -9052,8 +9064,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (håller i
-  stången hela vägen, nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen,
-  eller med hantlar i telefonen. Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
+  stången hela vägen, nickar för varje repetition och tar i när den sista fastnar), och den tredje med marklyft på plattformen.
+  Efter setet applåderar passaren, och de går vidare: den som pressade passar nästa, den
   som passade lyfter, och den tredje lägger sig på bänken. Går någon till mattan lägger hen tillbaka stången först, och
   de andra två fortsätter med varandra.
 - **Så rör de sig:** var och en är en generator (`liv`) som ger en ställning per bild i rummets egna axlar (`varld`): höft,
@@ -9102,7 +9114,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den som poserar, men inte skulden. Ingen går till spegeln medan någon boxas eller två tränar ihop, och ingen boxas medan
   någon poserar. Händerna går runt huvudet mellan poserna (`runt`).
   Spegelbilden är på riktigt: gänget ritas en gång till ur en kamera bakom glaset, varannan bild när ingen står nära, och inte
-  alls när glaset är tomt. Rummet i spegeln är en bakad bild för sig (`gym-dator-spegel`, `gym-tel-spegel`), med klädskåpen
+  alls när glaset är tomt. Rummet i spegeln är en bakad bild för sig (`gym-dator-spegel`), med klädskåpen
   och bänken bakom kameran, som annars aldrig syns (`framsidan` i gym-saker.js).
 - **Klicken:** gymmet har gängets duk över hela fönstret, så rum-folk.js får inte leta efter gänget där (`.rum-gym`):
   klicket på en rad på tavlan gick annars till den som satt på samma ställe i affären.

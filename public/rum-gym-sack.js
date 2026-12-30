@@ -61,7 +61,7 @@ const SLAG = {
 };
 
 export function sacken(G) {
-  const { THREE, V, E, v, L, MATT, TEL, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, nu, stilla, dt, blanda, hall, ga, star, TU, MOT_EN, andas, smack, vag, BENEN } = G;
+  const { THREE, V, E, v, L, MATT, folk, varld, golv, lokalt, sp, slump, handQ, huvudet, nu, stilla, dt, blanda, hall, ga, star, TU, MOT_EN, andas, smack, vag, BENEN } = G;
   const M = MATT.sack;
   if (!M) return { finns: false, lust: () => false, steg() {}, stall() {}, skugga() {}, huvud: () => null, X: null };
   const Q = () => new THREE.Quaternion();
@@ -624,5 +624,5 @@ export function sacken(G) {
   function skugga(satt) { satt(axeln(M.y0 + 30), R * 0.94); }
 
   ner(); stall();
-  return { finns: true, lust, boxar, steg, stall, skugga, huvud, ny, stallning, SAKER, sla, sparka, stot, C, a, f, p, M, TEL, tar, slapper, bugar, tackar, knuffad, beundrar, garde, get vem() { return vem; }, satt: (o1) => { vem = o1; }, tvinga(o1) { tvungen = o1; } };
+  return { finns: true, lust, boxar, steg, stall, skugga, huvud, ny, stallning, SAKER, sla, sparka, stot, C, a, f, p, M, tar, slapper, bugar, tackar, knuffad, beundrar, garde, get vem() { return vem; }, satt: (o1) => { vem = o1; }, tvinga(o1) { tvungen = o1; } };
 }

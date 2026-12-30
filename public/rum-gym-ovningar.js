@@ -1,13 +1,12 @@
-// Övningarna i gymmet (rum-gym.js) utöver bänkpressen, marklyftet och hantlarna:
+// Övningarna i gymmet (rum-gym.js) utöver bänkpressen och marklyftet:
 //
 //   för sig själv, den tredje medan de andra har bänken (valj: aldrig samma som förra gången)
 //     rodd       framåtlutad på plattformen, stången från raka armar till magen
 //     frivand    från golvet till axlarna i ett svep, och sedan några frontböj innan stången går ner igen
 //     rep        hopprep. DL hoppar tungt med ett litet mellanhopp, DT springer i det, DJ hoppar högt och löst. Ibland
 //                fastnar det, och då kastas det bakåt över huvudet igen. Annars ligger det på golvet.
-//     sidolyft   i telefonen: hantlarna rakt ut åt sidorna
 //   två och två, mellan två set i bänken (kanske): de som just har pressat och passat
-//     boll       medicinbollen från bröst till bröst över mattan (bara i datorn: det är för trångt i telefonen)
+//     boll       medicinbollen från bröst till bröst över mattan
 //     situps     den ena på mattan, den andra vid fötterna räknar med huvudet
 //
 // En ställning räknas ur några få siffror (q), och det är siffrorna som glider: då är händerna kvar på stången hela
@@ -26,7 +25,7 @@ const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
 const PI = Math.PI; const G9 = 981;
 
 export function ovningar(G) {
-  const { THREE, V, E, ur, varld, sp, slump, nu, dt, L, MATT, TEL, TR, MA, TH, folk, SK, blanda, hall, ga, star, plats, golv, lokalt, andas, staende, boj, knabak, BAK, marklyft, lyftHojd, GOLV_Y, huvudet, bryt } = G;
+  const { THREE, V, E, ur, varld, sp, slump, nu, dt, L, MATT, TR, MA, TH, folk, SK, blanda, hall, ga, star, plats, golv, lokalt, andas, staende, boj, knabak, BAK, marklyft, lyftHojd, GOLV_Y, huvudet, bryt } = G;
   const T0 = (F) => F.torso - 10;
 
   // q till mal på tid sekunder; st(q): ställningen
@@ -142,29 +141,9 @@ export function ovningar(G) {
     TH.z *= Math.exp(-d * 6);
   }
 
-  // Sidolyftet i telefonen: rakt ut till axelhöjd, med lite sväng i kroppen mot slutet.
-  function sida(o1, u, fusk = 0) {
-    const F = o1.F; const a = andas(o1); const n = (F.a + F.b) * F.al * 0.97;
-    const p = { hoft: [o1.hoft - 1 - 3 * fusk, -15], hx: 0.6 * gung(nu() * 0.9), lut: 0.06 - 0.05 * u + 0.16 * fusk + 0.012 * a, ax: a + 4 * u * u, huvud: [0.05 - 0.06 * fusk, 0, 0.02 * gung(nu() * 0.7)], fot: [[-F.w * 0.5, -15, -0.3], [F.w * 0.5, -15, 0.3]] };
-    p.armar = [0, 1].map((i) => { const v = lerp(0.2, 1.5, u); const d = V(sp(i) * Math.sin(v), -Math.cos(v), 0.16 + 0.1 * u).normalize(); return { p: ur(p, sp(i) * F.w * 0.88, T0(F), 0).addScaledVector(d, n), y: V(-0.12 * sp(i), 0.12 * u, 1), z: d.clone().negate(), pole: V(sp(i) * 0.3, 0.4, -1) }; });
-    return varld(p, { ...TR, y: 0 }, F);
-  }
-  function* sidolyft(o1) {
-    yield* blanda(o1, () => G.plocka(o1), 1.1); o1.arm.forEach((a, i) => { a.sak = G.hant[i]; }); yield* blanda(o1, () => sida(o1, 0), 1.15);
-    const antal = 7 + Math.floor(slump(0, 2.99)); const q = { u: 0, f: 0 }; const st = (x) => sida(o1, x.u, x.f); const fas = slump(0, 9);
-    for (let i = 1; i <= antal; i++) {
-      const tr = i / antal; const v = slump(0.93, 1.08); o1.minNu = tr > 0.5 ? 'kamp' : 'fokus'; o1.flas = Math.max(o1.flas, tr * 0.8); G.andasTill(o1, 0.3);
-      if (tr > 0.55) yield* dra(o1, q, { f: 0.5 * tr }, 0.2, st);
-      const hog = i === antal ? 0.86 : lerp(1, 0.93, tr); yield* dra(o1, q, { u: hog, f: 0 }, (0.66 + 0.3 * tr * tr) * v, st, (u) => mjuk(u ** (0.95 + 0.25 * tr)));
-      yield* hall(o1, () => sida(o1, hog + 0.012 * tr * tr * darr(nu(), fas)), (s) => s > 0.1 + 0.1 * tr); yield* dra(o1, q, { u: 0 }, 1 * v, st);
-      if (bryt(o1)) break; yield* hall(o1, () => st(q), (s) => s > 0.05 + 0.25 * tr);
-    }
-    o1.minNu = 'bas'; yield* blanda(o1, () => G.plocka(o1), 1.1); o1.arm.forEach((a) => { a.sak = null; }); G.hantelHem(o1.F);
-  }
-
   // ---------- hopprepet ----------
 
-  const RP = TEL ? { ...MATT.tredje } : MATT.rep; const N = 44; const SEG = 6; const LANG = 372;
+  const RP = MATT.rep; const N = 44; const SEG = 6; const LANG = 372;
   const HT = [[-15, 2.4, 24], [15, 2.4, 24]]; // handtagen på golvet, i platsens axlar
   const R = { p: [], f: [], n: [], hos: null, w: 0, th: 0, vaken: 3, ht: [], v: [0, 0] };
   const rum = (S, x, y, z) => { const [a, b] = lokalt(S, x, z); return V(a, y + golv(a, b), b); };
@@ -248,7 +227,7 @@ export function ovningar(G) {
   }
   function* rep(o1) {
     const S = HOPP[o1.k];
-    if (!TEL) { yield* ga(o1, o1.direkt || o1.var === 'rep' ? [[RP.x, RP.z]] : [...G.vag(o1, 'rep'), [RP.x, RP.z]], RP.vr); o1.var = 'rep'; } else yield* ga(o1, [[RP.x, RP.z]], RP.vr);
+    yield* ga(o1, o1.direkt || o1.var === 'rep' ? [[RP.x, RP.z]] : [...G.vag(o1, 'rep'), [RP.x, RP.z]], RP.vr); o1.var = 'rep';
     if (o1.direkt) { plats(o1, RP); o1.direkt = false; }
     if (bryt(o1)) return;
     o1.blick = rum(o1, 0, 0, 34); yield* hall(o1, () => star(o1), (s) => s > 0.35); o1.blick = null;
@@ -288,11 +267,11 @@ export function ovningar(G) {
   // Efter ett set: ibland gör de som hade bänken något tillsammans, och den tredje fortsätter med sitt.
   function kanske(a, b) {
     if (PR.vad || !a || !b || slut()) return; PR.sedan++; if (slump() > (PR.sedan > 1 ? 0.6 : 0.2)) return;
-    const fria = (TEL ? ['situps'] : PR.forra === 'boll' ? ['situps', 'boll'] : PR.forra || slump() < 0.5 ? ['boll', 'situps'] : ['situps', 'boll']).filter((x) => ledigt(x, folk.find((y) => y !== a && y !== b)));
+    const fria = (PR.forra === 'boll' ? ['situps', 'boll'] : PR.forra || slump() < 0.5 ? ['boll', 'situps'] : ['situps', 'boll']).filter((x) => ledigt(x, folk.find((y) => y !== a && y !== b)));
     if (!fria.length) return; PR.sedan = 0; PR.vad = fria[0]; PR.forra = PR.vad; PR.vem = [a, b]; PR.inne.clear(); PR.klara.clear(); B.kast = 0; B.redo.clear(); B.klart = false; SU.fas = 'gar'; SU.rep = 0; SU.dar = false; PR.delat = false;
   }
   // (den tredje får inte stå där de ska vara eller på vägen dit, och bollen kastas inte framför säcken när någon boxas)
-  function ledigt(vad, o3) { if (vad === 'boll' ? G.boxar() : o3.ytor) return false; /* (ytor: den tredje ligger utslagen på mattan) */ const p = o3.mal || [o3.x, o3.z]; const S = MATT.situps; return (vad === 'boll' ? [G.punkt('hejaV'), G.punkt('hejaH')] : [[S.x, S.z], lokalt(S, 0, 44), lokalt(S, 0, 44 + RAKNAR), ...(TEL ? [G.punkt('andan')] : [])]).every(([x, z]) => Math.hypot(x - p[0], z - p[1]) > 104); }
+  function ledigt(vad, o3) { if (vad === 'boll' ? G.boxar() : o3.ytor) return false; /* (ytor: den tredje ligger utslagen på mattan) */ const p = o3.mal || [o3.x, o3.z]; const S = MATT.situps; return (vad === 'boll' ? [G.punkt('hejaV'), G.punkt('hejaH')] : [[S.x, S.z], lokalt(S, 0, 44), lokalt(S, 0, 44 + RAKNAR)]).every(([x, z]) => Math.hypot(x - p[0], z - p[1]) > 104); }
   const iPar = (o1) => Boolean(PR.vad && PR.vem.includes(o1) && !PR.klara.has(o1));
   function* par(o1) { if (slut()) { PR.klara.add(o1); return; } PR.inne.add(o1); yield* (PR.vad === 'boll' ? boll : situps)(o1); o1.mal = null; o1.blick = null; o1.minNu = 'bas'; PR.klara.add(o1); }
   const med = (o1) => PR.vem.find((x) => x !== o1);
@@ -396,7 +375,7 @@ export function ovningar(G) {
 
   // Situps: den ena på mattan, från sidan sett, och den andra vid fötterna.
   const SU = { fas: 'gar', rep: 0, dar: false }; const MS = MATT.situps;
-  const RAKNAR = TEL ? 136 : 150; const fots = (F) => F.legs * 0.6;
+  const RAKNAR = 150; const fots = (F) => F.legs * 0.6;
   // u: 0 på rygg med huvudet i luften, 1 uppe vid knäna. b: händerna i mattan bakom (på väg ner och upp)
   function situp(o1, q) {
     const F = o1.F; const a = andas(o1); const f = fots(F); const lut = lerp(-1.42, -0.14, q.u) + 0.015 * a - 0.12 * q.b;
@@ -446,20 +425,20 @@ export function ovningar(G) {
     // (den som just har pressat får stå)
     // (så långt ifrån att huvudena går fria när den andra sätter sig upp och reser sig, och dit bakom mattan)
     const S = ligger ? { ...vidF(o1, -2), vr: MS.vr } : { ...vidF(o2, RAKNAR), vr: MS.vr + PI };
-    o1.mal = [S.x, S.z]; yield* ga(o1, [...G.vag(o1, ligger ? 'matta' : TEL ? 'andan' : 'hejaV'), ...(ligger || TEL ? [] : [G.punkt('hejaV')]), [S.x, S.z]], S.vr, huvudet(o2)); o1.var = 'mattan'; if (slut()) return;
+    o1.mal = [S.x, S.z]; yield* ga(o1, [...G.vag(o1, ligger ? 'matta' : 'hejaV'), ...(ligger ? [] : [G.punkt('hejaV')]), [S.x, S.z]], S.vr, huvudet(o2)); o1.var = 'mattan'; if (slut()) return;
     if (ligger) { yield* hall(o1, () => { o1.blick = huvudet(o2); return star(o1); }, (s) => (s > 0.4 && SU.dar) || slut() || !iPar(o2) || s > 9); if (!slut()) yield* pamattan(o1); PR.forst = null; } else { SU.dar = true; yield* raknar(o1); SU.dar = false; }
   }
 
   // ---------- den tredje väljer ----------
 
   // var: noden där den görs (tomt: där de andra redskapen är). lust: hur gärna var och en gör den.
-  const LISTA = TEL ? { curl: [1, 1.2, 1], sidolyft: [1, 1, 1], rep: [0.8, 1.1, 1] } : { mark: [1.4, 1, 0.9], rodd: [1.1, 0.9, 1], frivand: [1.2, 1, 0.8], rep: [0.7, 1.3, 1.2] };
+  const LISTA = { mark: [1.4, 1, 0.9], rodd: [1.1, 0.9, 1], frivand: [1.2, 1, 0.8], rep: [0.7, 1.3, 1.2] };
   let forra = null;
   // (mellan repet och plattformen går man förbi hejaV: då får ingen stå där. Och inte repet två gånger i rad medan de andra
   // håller på: då vilar hen hellre)
   const kan = (o1, n) => {
-    const var1 = n === 'rep' && !TEL ? 'rep' : 'tredje'; if (!G.fritt(o1, var1) || (n === 'rep' && (R.hos || (PR.vad && o1.ovn === 'rep')))) return false;
-    return TEL || o1.var === var1 || !(o1.var === 'rep' || (var1 === 'rep' && /^(tredje|sack|handskar)$/.test(o1.var))) || (!PR.vad && G.fritt(o1, 'hejaV'));
+    const var1 = n === 'rep' ? 'rep' : 'tredje'; if (!G.fritt(o1, var1) || (n === 'rep' && (R.hos || (PR.vad && o1.ovn === 'rep')))) return false;
+    return o1.var === var1 || !(o1.var === 'rep' || (var1 === 'rep' && /^(tredje|sack|handskar)$/.test(o1.var))) || (!PR.vad && G.fritt(o1, 'hejaV'));
   };
   const valbara = (o1) => Object.keys(LISTA).filter((n) => kan(o1, n));
   function valj(o1) {
@@ -476,5 +455,5 @@ export function ovningar(G) {
   }
   // (händerna är upptagna, för klicken)
   const haller = (o1) => B.hos === o1 || nu() - (o1.hallT || -9) < 0.06;
-  return { valj, valbara, haller, rodd, frivand, rep, sidolyft, kanske, iPar, par, pagar: () => Boolean(PR.vad), steg, PR, B, R, SU, HOPP, skiv, fran, vandning, lutad };
+  return { valj, valbara, haller, rodd, frivand, rep, kanske, iPar, par, pagar: () => Boolean(PR.vad), steg, PR, B, R, SU, HOPP, skiv, fran, vandning, lutad };
 }
