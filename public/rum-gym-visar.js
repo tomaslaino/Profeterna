@@ -91,14 +91,14 @@ export function visar(G) {
       arm(p, F, u) { const s = sp(u.i); const n = mjuk((u.s - 0.95) / 0.5); const k = u.k * (1 - n); const d = 0.045 * u.d * (1 - n); p.ax += 1.5 * k - 3 * n; p.lut += 0.05 + 0.08 * n; p.sida -= s * 0.05 * k; const a = [0, 1].map((i) => hoften(p, F, i)); a[u.i] = arm(p, F, u.i, V(s * (1 - 0.45 * n), -0.12 + 0.14 * k + d - 0.75 * n, 0.2), V(s * (0.5 - 0.3 * k) + d, 1 - 0.75 * n, 0.25 + 0.4 * n), V(0, 0.1, s)); return a; },
       svall: (u, i) => (i === u.i ? 0.45 * (1 - mjuk((u.s - 0.9) / 0.3)) : 0),
     },
-    // sitter eller ligger på mattan: samma försök med ena armen, åt taket. På rygg överarmen rakt upp, på mage armbågen i
-    // golvet och underarmen upp.
+    // sitter eller ligger på mattan: samma försök med ena armen, åt taket. På rygg överarmen rakt upp, och så dimper den ner
+    // dit den låg, på magen eller bredvid; på mage armbågen i golvet och underarmen upp.
     nere: {
       tid: 0.9, lang: 0.5,
       arm(p, F, u) {
         const s = sp(u.i); const a = NYA.orkar.arm(p, F, u); const w = mjuk((Math.abs(u.fram) - 0.6) / 0.3); if (!w) return a;
-        const n = mjuk((u.s - 1) / 0.45); const d = 0.05 * u.d * (1 - n); const [ud, fd] = u.fram > 0 ? [V(s * (0.5 + 0.4 * n), -0.1, 1 - 0.7 * n), V(s * (0.15 + 0.5 * n) + d, 0.8 - 0.3 * n, 0.25 + 0.2 * u.k + d - 0.7 * n)] : [V(s, 0.25, 0), V(s * (-0.1 + 0.3 * n) + d, 0.2 - 1.1 * n + d, -1 + 0.9 * n)];
-        const b = arm(p, F, u.i, ud, fd, u.fram > 0 ? V(0, 0.1, s) : V(s, 0, 0)); a[u.i] = w < 1 ? { ...b, p: a[u.i].p.clone().lerp(b.p, w) } : b; return a;
+        const n = mjuk((u.s - 1) / 0.45); const d = 0.05 * u.d * (1 - n); const [ud, fd] = u.fram > 0 ? (u.inat ? [V(s * (0.5 + 0.4 * n), -0.1 - 0.2 * n, 1 - 0.65 * n), V(s * (0.15 - 0.85 * n) + d, 0.8 - 1.3 * n, 0.25 + 0.2 * u.k + d)] : [V(s * (0.5 + 0.4 * n), -0.1, 1 - 0.7 * n), V(s * (0.15 + 0.5 * n) + d, 0.8 - 0.3 * n, 0.25 + 0.2 * u.k + d - 0.7 * n)]) : [V(s, 0.25, 0), V(s * (-0.1 + 0.3 * n) + d, 0.2 - 1.1 * n + d, -1 + 0.9 * n)];
+        const b = arm(p, F, u.i, ud, fd, u.fram > 0 ? V(0, 0.1, s) : V(s, 0, 0)); const c = a[u.i]; for (const n1 of ['p', 'y', 'z', 'pole']) b[n1] = c[n1].clone().lerp(b[n1], w); a[u.i] = b; return a;
       },
       svall: (u, i) => NYA.orkar.svall(u, i),
     },
@@ -124,7 +124,7 @@ export function visar(G) {
   // Raden för ett klick. en: bara den armen är ledig. forra: posen hen redan står i.
   function rad(o1, h, forra = null) {
     const Z = SATT[o1.k]; const slut = o1.slut > 0.42; const namn = h.en != null ? [G.nere(o1) ? 'nere' : slut ? 'orkar' : 'en'] : slut ? ['orkar'] : Array.from({ length: Z.antal }, () => nasta(o1));
-    h.prog = forra ? [forra] : []; let T = 0; let i = Math.random() < 0.5 ? 0 : 1; h.ner = 1e9;
+    h.fram = forra ? h.fram : G.nere(o1) ? fram(o1) : 0; if (h.en != null && !forra) h.inat = Math.abs(w1.copy(o1.P.a[h.en].p).sub(o1.P.h).applyQuaternion(o1.P.q.clone().invert()).x) < o1.F.w * 0.8; h.prog = forra ? [forra] : []; let T = 0; let i = Math.random() < 0.5 ? 0 : 1; h.ner = 1e9;
     for (const n of namn) {
       i = 1 - i; const S = { namn: n, i: h.en != null ? h.en : i, fran: T, upp: POSE[n].tid * 1.1, tid: slump(...Z.tid) + POSE[n].lang, min: Z.min[Math.floor(slump(0, Z.min.length))], fas: slump(0, 9), takt: slump(5, 6.4) }; h.prog.push(S);
       // (ju längre händerna ska, desto längre tid tar det)
@@ -147,11 +147,12 @@ export function visar(G) {
   // ---------- läget ----------
 
   const ax = V(0, 0, 0);
-  // (fram: hur mycket bröstet är vänt uppåt, 1 på rygg och −1 på mage)
+  // hur mycket bröstet är vänt uppåt: 1 på rygg och −1 på mage. (h.fram: när hen började; vänder hen på sig tas armen ner)
+  const fram = (o1) => ax.set(0, 0, 1).applyQuaternion(o1.P.q).y;
   function ta(o1, h, n, T) {
     const S = h.prog[n]; const A = POSE[S.namn]; const Z = SATT[o1.k]; const s = Math.max(0, T - S.fran - S.upp * 0.8);
     const k = Z.kraft * (0.15 + 0.85 * mjuk(s / 0.3)) * (0.9 + 0.12 * Math.sin(s * S.takt) * mjuk(s - 0.3)) * (1 - 0.65 * slappt(h, n, T));
-    return { S, A, u: { namn: S.namn, i: S.i, k, s, fram: ax.set(0, 0, 1).applyQuaternion(o1.P.q).y, d: darr(nu(), S.fas) * mjuk((s - 0.3) * 1.3) * (1 - slappt(h, n, T)) } };
+    return { S, A, u: { namn: S.namn, i: S.i, k, s, fram: h.fram || 0, inat: h.inat, d: darr(nu(), S.fas) * mjuk((s - 0.3) * 1.3) * (1 - slappt(h, n, T)) } };
   }
   // En pose i bålens axlar: { q, ax, hx, hy (kroppen), a (armarna), sv (musklerna), br (bröstmusklerna) }
   const PLATS = { x: 0, z: 0, vr: 0, y: 0 };
@@ -175,12 +176,12 @@ export function visar(G) {
   // Händerna går runt huvudet, i en båge framför ansiktet, aldrig genom det (runt i rum-gym-poser.js, men för handleden: den
   // står stilla när handen knyts)
   const w1 = V(0, 0, 0); const led = V(0, 0, 0);
-  function runtom(o1, P, en) {
+  function runtom(o1, P, en, w) {
     const R = o1.F.head; const ned = G.nere(o1); // (på golvet hänger eller vilar huvudet åt något håll)
     const c = (ned ? o1.g.hc.position.clone().applyQuaternion(P.hu).add(o1.g.hg.position) : V(0, o1.F.torso + o1.F.neck + 50, 0)).applyQuaternion(P.q).add(P.h); const q = ned ? P.q.clone().multiply(P.hu) : P.q; const inv = q.clone().invert();
     for (const a of en == null ? P.a : [P.a[en]]) {
       led.copy(a.led).applyQuaternion(a.q); w1.copy(a.p).add(led).sub(c).applyQuaternion(inv); const r = (w1.x / (1.2 * (R.rx + 9))) ** 2 + (w1.y / (1.2 * (R.ry + 9))) ** 2; if (r >= 1) continue;
-      const m = (R.rz + 12) * 1.25 * (1 - r) ** 0.8 * (1 - (r ** 6)); const d = w1.z - m; w1.z = lerp(w1.z, m + 0.5 * (d + Math.sqrt(d * d + 260 * (1 - r))), mjuk((1 - r) / 0.2)); /* (mjukt i kanten, också för en hand som är längre bak) */ a.p.copy(w1.applyQuaternion(q).add(c)).sub(led);
+      const m = (R.rz + 12) * 1.25 * (1 - r) ** 0.8 * (1 - (r ** 6)); const d = w1.z - m; w1.z = lerp(w1.z, m + 0.5 * (d + Math.sqrt(d * d + 260 * (1 - r))), w * mjuk((1 - r) / 0.2)); /* (mjukt i kanten, också för en hand som är längre bak) */ a.p.copy(w1.applyQuaternion(q).add(c)).sub(led);
     }
   }
 
@@ -198,7 +199,7 @@ export function visar(G) {
     }
     const c = ut.h.clone(); c.y += 3; const M = { h: ut.h, q: ut.q, a: L.a.map((a, i) => (en != null && en !== i ? P.a[i] : { ...a, p: a.p.clone().applyQuaternion(ut.q).add(c), q: ut.q.clone().multiply(a.q), pole: a.pole.clone().applyQuaternion(ut.q) })) };
     armarna(P, M, ut, w, w ** 1.2); armbagar(ut, w, ut.q); if (en != null) ut.a[1 - en] = P.a[1 - en];
-    runtom(o1, ut, en);
+    runtom(o1, ut, en, mjuk(w * 3)); // (lite i taget: en hand som redan är vid huvudet, som på mattan, hoppar annars)
     for (const [i, a] of ut.a.entries()) if (a.t === 'tecken') { const x = o1.arm[i]; if (!x.H.tecken) { x.H.tecken = v.fingerHand(F.arm, o1.g.hud, o1.g.fig, sp(i)); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); x.H.tecken.scale.setScalar(1.12); } v.fingrar(x.H.tecken, PEK); }
     return ut;
   }
@@ -242,5 +243,5 @@ export function visar(G) {
     return T - S.fran > S.upp * 0.9 ? S.min : n ? h.prog[n - 1].min : 'bas';
   }
 
-  return { rad, byt, styrka, over, brosten, blicken, minen, puls, POSE, ALLA, SATT };
+  return { rad, fram, byt, styrka, over, brosten, blicken, minen, puls, POSE, ALLA, SATT };
 }

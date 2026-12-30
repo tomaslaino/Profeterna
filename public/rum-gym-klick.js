@@ -55,7 +55,7 @@ export function klicken(G) {
     if (nyss && t - nyss.at > nyss.ner + 0.05) { o1.sen = t + 30; o1.friT = t - 0.4; return; }
     // (armen närmast en, om den andra håller i stången)
     const en = vilar(o1) ? null : narmast(o1); const T = nyss ? t - nyss.at : 0; const forra = nyss ? (nyss.en === en ? VI.byt(nyss, T) : null) : null; if (nyss && !forra) return;
-    const h1 = { gor, en, fran: t, at: null, w0: forra ? VI.styrka(nyss, T) : 0 }; VI.rad(o1, h1, forra); h1.slut = t + 4 + h1.langd; o1.sen = 0; o1.friT = null;
+    const h1 = { gor, en, fram: nyss ? nyss.fram : 0, inat: nyss ? nyss.inat : false, fran: t, at: null, w0: forra ? VI.styrka(nyss, T) : 0 }; VI.rad(o1, h1, forra); h1.slut = t + 4 + h1.langd; o1.sen = 0; o1.friT = null;
     // (at: null tills hen har vänt sig hitåt, starta)
     o1.klickt = h1; starta(o1);
   }
@@ -95,7 +95,7 @@ export function klicken(G) {
     // (den som håller i något: bröstmusklerna hoppar, och armarna spänns där de är)
     if (!h) { const n = o1.klickt; if (n && n.gor === 'nick') { const T = t - n.at; const p = (a) => VI.puls(T, a, 0.3); o1.brost = [p(0.3) + p(0.86), p(0.58) + p(1.14)]; o1.svall = [0, 1].map(() => 0.8 * sm(0.1, 0.35, T) * (1 - sm(1.1, 1.45, T))); } }
     // (tar hen i något går armarna dit, på en halv sekund)
-    else { if (!fri(o1, h)) slapp(h, t); const w = styrka(h, t); if (w > 0.004) { const P = VI.over(o1, h, t - h.at, w); VI.brosten(o1, o1.brost); return P; } }
+    else { if (!fri(o1, h) || (h.prog[0].namn === 'nere' && Math.abs(VI.fram(o1) - h.fram) > 0.3)) slapp(h, t); const w = styrka(h, t); if (w > 0.004) { const P = VI.over(o1, h, t - h.at, w); VI.brosten(o1, o1.brost); return P; } }
     VI.brosten(o1, o1.brost); return o1.P;
   }
   // Det huvudet gör till: två nickar eller nej. Och så mycket som det rätas upp när kroppen vrids under det.
