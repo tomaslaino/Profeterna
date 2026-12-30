@@ -47,9 +47,10 @@ const EGNA = {
 };
 const ALLA = { ...TECKEN, ...EGNA };
 
-// G: det ur gymmet som behövs. pamattan(o1): betalar sin skuld just nu; slapper(o1): passar, och stången går lätt.
+// G: det ur gymmet som behövs. pamattan(o1): betalar sin skuld just nu; slapper(o1): passar, och stången går lätt;
+// haller(o1): båda händerna är upptagna fast de är öppna (medicinbollen, situps).
 export function klicken(G) {
-  const { THREE, V, E, v, kam, MOT_EN, nu, handQ, huvudet, pamattan, slapper, folk, sp } = G;
+  const { THREE, V, E, v, kam, MOT_EN, nu, handQ, huvudet, pamattan, slapper, haller, folk, sp } = G;
   const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const varv = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   const NOLL = V(0, 0, 0);
@@ -66,8 +67,8 @@ export function klicken(G) {
     let n = nasta(); while (n === 'kyss') n = nasta();
     return n;
   }
-  const vilar = (o1) => o1.P.a.every((a) => a.t === 'vila');
-  const fri = (o1, i) => o1.P.a[i].t === 'vila' || slapper(o1);
+  const vilar = (o1) => !haller(o1) && o1.P.a.every((a) => a.t === 'vila');
+  const fri = (o1, i) => (o1.P.a[i].t === 'vila' && !haller(o1)) || slapper(o1);
   function klick(o1) {
     const t = nu(); const h = o1.klickt; const nyss = h && h.at != null && t < h.slut ? h : null;
     // (ett klick medan armen är på väg upp räknas inte: annars byter hen tecken direkt)
