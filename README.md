@@ -12537,6 +12537,17 @@ sitter rakt så länge. Den i mitten håller den högt framför tinningen (`mell
 rakt upp, där grannens huvud skymde siffran. Uppmätt: förut var skylten inne i ett huvud i ungefär hälften av lägena, nu i
 inget av dem, med och utan högtidernas huvudbonader.
 
+*Händerna tar i skylten på riktigt* (2026-12-30, användarens felanmälan: "nåt med händerna som inte alltid stämmer").
+Kartongen är välvd, men greppet var en fast ställning som inte räknade med det: handflatan och fingertopparna stack ut på
+framsidan, och tummen gick rakt igenom i stället för runt kanten. Nu räknas greppet ut efter kartongen varje bild
+(`lappGrepp` i rum-3d.js): skylten ligger mot handflatan, fingrarna böjs tills topparna tar i baksidan, och tummen går upp
+under kanten och lägger sig framför. Vägen från bordet är också ny. Handen ligger platt på kanten, reser skylten
+framför fingertopparna och tar sedan om den (`lappTar`, `lpVand`, `lpTag`), och till ett grepp i skyltens sida går den
+förbi upprätt (rakt emellan slår handen runt på en enda bild). Den andra handen kommer underifrån (`lappAndra`), och ingen
+arm töjs (`lappNar`). Korstecknet väntar tills skylten ligger på bordet; förut blev den hängande i luften. Halsdukens
+ändar räknas med när skylten hålls med båda händerna (`lappDuk`), och på platsen till vänster hålls den under hakan i
+stället för mot bröstet när den som sitter där har halsduk. Uppmätt i alla hållningar på alla tre platserna: inget går igenom.
+
 En flaska som ligger, tomflaskan på fönsterbänken och DT:s dagen efter en dålig omgång, vilar på hela kroppen (`LIGG`).
 Förut lutade den några grader, så botten gick ner i bänken: glaset skymdes där, men etiketten syntes under den.
 
