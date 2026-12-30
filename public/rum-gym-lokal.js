@@ -580,19 +580,6 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     return g;
   }
 
-  // boxningssäcken
-  let sack = null;
-  if (MATT.sack) {
-    const s = MATT.sack;
-    sack = new THREE.Group(); sack.position.set(s.x, TAK, s.z); ror.add(sack);
-    const y0 = s.y0 - TAK; const y1 = s.y1 - TAK; const h = y1 - y0;
-    const cyl = (r0, r1, y, l, c, n = 32) => farga(new THREE.CylinderGeometry(r1, r0, l, n).translate(0, y, 0), c);
-    ihop([cyl(38, 40, y0 + 4, 8, '#3f2015'), cyl(40, 40, y0 + 8 + (h - 16) / 2, h - 16, '#6a3722'), cyl(40, 37, y1 - 4, 8, '#3f2015'), cyl(40.7, 40.7, y0 + 73, 26, '#a9adae'), cyl(40.5, 40.5, y1 - 26, 4, '#3f2015')],
-      new THREE.MeshStandardMaterial({ roughness: 0.5, envMapIntensity: 0.8, vertexColors: true }), sack);
-    const lina = (a, b, rad) => { const c = new THREE.CylinderGeometry(rad, rad, a.distanceTo(b), 8); c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize())); const m = a.clone().add(b).multiplyScalar(0.5); return farga(c.translate(m.x, m.y, m.z), '#aeb2b1'); };
-    ihop([...[-1, 1].map((q) => lina(V(q * 30, y1, 0), V(0, y1 + 60, 0), 1.5)), lina(V(0, y1 + 60, 0), V(0, 0, 0), 2)], stal, sack);
-  }
-
   // droppen under röret, som faller i hinken
   const hi = MATT.hink;
   const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
@@ -732,7 +719,6 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     // den trötta glödlampan över bänken blinkar till då och då
     const b = t % 23; const sl = (b > 11 && b < 11.09) || (b > 11.2 && b < 11.26);
     yta.uniforms.uBlink.value.w = sl ? 0.4 : 0;
-    if (sack) sack.rotation.set(0.012 * Math.sin(t * 1.35), 0, 0.009 * Math.sin(t * 1.35 + 0.8));
     if (bandspelare.spelar) for (const k of konor) k.scale.setScalar(1 + 0.05 * Math.max(0, Math.sin(t * 13.2)));
   }
   const klot = (i, x, y, z, rad) => { klotet[i].set(x, y, z, rad); };
@@ -747,6 +733,6 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
     return ut;
   };
 
-  return { scen, bygg, ror, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
+  return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
     affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, hantel, tavla, klocka, bandspelare, klot, storlek, skuggRut, mala, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

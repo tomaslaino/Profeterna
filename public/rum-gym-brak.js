@@ -21,6 +21,8 @@ import { gung, mj, rull, vinkel } from './rum-gym-gang.js';
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, s) => a + (b - a) * s;
 const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
+// Minerna som bara behövs här (rum-gym-tungt.js), ritade första gången: arg, och arg med munnen öppen
+const MINER = { arg: ['ilska', 'blanga', 'pressad', 0.3, 0], skall: ['ilska', 'blanga', 'vral', 0.45, 0] };
 const RADIE = 72; // halva avståndet mellan dem när de står och ser på varandra
 
 // Kroppens fjädrar: hur fort (w) och hur mycket den gungar efter (z, 1: inte alls)
@@ -372,7 +374,7 @@ export function brak(G) {
     // (den som har närmast till höger tar den sidan, så att de inte går om varandra. I telefonen är det trängre: den som passade
     // går längs väggen till höger, och den som pressade rakt fram från bänken. Den tredje tar bänken efter dem)
     const l = (o1, i) => IH.langt(o1, NAMN[i], [IH.NAT.noder[NAMN[1 - i]]]); const rak = !TEL && l(a, 0) + l(b, 1) <= l(a, 1) + l(b, 0) ? 1 : -1; BR.s = new Map([[a, -rak], [b, rak]]); a.bokad = rak > 0 ? IH.NAT.noder.brakV : IH.NAT.noder.brakH; b.bokad = rak > 0 ? IH.NAT.noder.brakH : IH.NAT.noder.brakV; tredje().bokad = IH.NAT.noder.bank;
-    TU.brakminer(a); TU.brakminer(b);
+    for (const x of BR.par) for (const [n, m] of Object.entries(MINER)) TU.mina(x, n, m);
     // Det är den som passade som börjar: skakar på huvudet, och den andra slår ut med handen.
     HEJ.svara(a, false); SM.vill(b, 'prat', 0.6);
   }
