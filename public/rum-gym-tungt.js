@@ -253,13 +253,13 @@ export function tungt(G) {
     return varld(p, { ...MA, y: 4 }, F);
   }
   // På alla fyra: knäna i mattan, huvudet hänger. a: andningen −1–1
-  function fyra(o1, a, n = 0.62) {
+  function fyra(o1, a, n = 0.62, S = { ...MA, y: 4 }) {
     const F = o1.F; const zh = -F.torso * 0.86; const hy = o1.th + 5 + 1.2 * a; const Tb = F.torso - 10;
     const y = Math.min(Math.sqrt(o1.len ** 2 - (F.w * 0.3) ** 2) - 4, hy + Tb * 0.62) - 3 + 2.2 * a; const lut = Math.acos(kl((y - hy) / Tb, -0.9, 0.95));
     const p = { hoft: [hy, zh], lut, rygg: 0.6, huvud: [-lut + n - 0.05 * a, 0, 0], fot: [[-F.w * 0.4, zh - o1.sh * 0.98, 0, -4, 1.5], [F.w * 0.4, zh - o1.sh * 0.98, 0, -4, 1.5]], kna: [V(0, -0.6, 1), V(0, -0.6, 1)] };
     const z = zh + Tb * Math.sin(lut);
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * F.w * 1.18, 6, z + 4), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2, -0.5) }));
-    return varld(p, { ...MA, y: 4 }, F);
+    return varld(p, S, F);
   }
   // Står dubbelvikt med händerna på knäna och flåsar. d: hur djupt (1 = längst ner)
   function knahand(o1, a, d = 1, S = { ...MA, z: MA.z + STAR_Z }) {
@@ -405,5 +405,5 @@ export function tungt(G) {
   function brostet(o1) { const m = 0.24 + 0.76 * Math.max(o1.slut, o1.flas * 0.5); const a = G.andas(o1); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
 
   function ny(o1) { Object.assign(o1.min, miner(o1.k)); Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
-  return { ny, mina, betala, andan, vila, minen, trott, brostet, droppar };
+  return { ny, mina, fyra, knahand, betala, andan, vila, minen, trott, brostet, droppar };
 }
