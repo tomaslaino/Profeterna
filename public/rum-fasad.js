@@ -5152,7 +5152,7 @@ window.RumFasad = (() => {
       if (vi) {
         const { sk, dm, dir, k0, fart, kant, tc, start } = vi;
         lap = {
-          start, slut: start + tc, fart, dir, fran: dir > 0 ? V.x - kant : V.x + V.w + kant,
+          start, slut: start + tc, fart, dir, dm, fran: dir > 0 ? V.x - kant : V.x + V.w + kant,
           folk: sk.vem.map((x) => {
             const dmm = Math.min(0.82, Math.max(0.12, dm + (x.ddm || 0)));
             const k = skala(dmm) * M / 100 * (x.k || x.o.h || 1);
@@ -5164,8 +5164,11 @@ window.RumFasad = (() => {
       if (minne.size > 4 * n + 4) minne.delete(minne.keys().next().value);
       return lap;
     }
-    // de som syns vid tiden t: [figuren, delarna, x, y, varvet], de bortre först
     return {
+      // de som går högst så långt ut från väggen (dm) går framför löpsedeln i närbilden av den (ritaNara): tre och ett
+      // halvt sällskap i minuten, eller alla när det är glest på gatan
+      nara: 0.3 + 0.4 * Math.min(1, 3.5 / ((1 - LUGN.tom) * 60 * n / P)),
+      // de som syns vid tiden t: [figuren, delarna, x, y, varvet], de bortre först
       vid(t) {
         const ut = [];
         for (let i = 0; i < n; i++) {
@@ -5764,15 +5767,72 @@ window.RumFasad = (() => {
     return fort;
   }
 
+  // De som går förbi vid tiden t och den som har stannat vid fönstret, de bortre först: [figuren, delarna, x, y]
+  function deSomGar(R, t) {
+    const lista = R.folk ? R.folk.vid(t) : [];
+    const st = R.stanna && R.stanna(t);
+    if (st) lista.unshift([{ k: st.f.k, dir: st.sta ? 1 : st.f.dir, sta: st.sta, stil: st.f.stil, dm: STANNA.dm, liv: st.f.liv }, st.sta ? st.f.B : st.f.D, st.x, markY(STANNA.dm)]);
+    return lista;
+  }
+  function ritaGaende(c, R, [f, D, x, y], t) {
+    const L = R.L;
+    const z = morkSteg(x, L);
+    ritaFigur(c, f, D, x, y, t, L, { A: R.A, rand: randLjus(x, L), lykta: underLykta(x, L), z, zBen: benSteg(x, z, L), liv: true });
+  }
+  // (i dimma: samma dis över dem som över allt bakom, bara där något är ritat; r: rutan)
+  function dis(c, R, r) {
+    if (!R.dimma) return;
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    c.globalAlpha = R.dimma.a;
+    c.fillStyle = R.dimma.c;
+    c.fillRect(r.x, r.y, r.w, r.h);
+    c.restore();
+  }
+
+  // De som går förbi framför löpsedeln medan kameran står vid den (naraDuk i bygg): samma människor i samma steg som
+  // i hela fasaden, i rutan r som syns därifrån, men bara de sällskap som går närmast väggen (folket.nara: några i
+  // minuten). De andra går bakom kameran. Ögat är ställt på sedeln, så de är ur fokus, och lite utdragna åt det håll de
+  // går. Oskärpan görs i duken, som är liten (inget filter): bilden läggs ihop med sig själv, förskjuten åt två motsatta
+  // håll, om och om igen mellan två dukar (FORBI, i världens mått). Alla kopior på en gång blev fel färg i det mörka:
+  // en fjortondel av en mörk färg avrundas till en annan. Går ingen där töms duken en gång.
+  const FORBI = [0, 1, 2, 3, 4].map((i) => [1.8 * 0.5 * Math.cos(i * Math.PI / 5), 0.5 * Math.sin(i * Math.PI / 5)]);
+  function ritaNara(R, t) {
+    const { c, skiss, r, px } = R.nara;
+    const lista = deSomGar(R, t).filter(([, , x, , lopp]) => (!lopp || lopp.dm <= R.folk.nara) && x > r.x - 260 && x < r.x + r.w + 260);
+    if (!lista.length && R.nara.tom) return;
+    const w = c.canvas.width;
+    const h = c.canvas.height;
+    c.clearRect(0, 0, w, h);
+    R.nara.tom = !lista.length;
+    if (R.nara.tom) return;
+    skiss.setTransform(1, 0, 0, 1, 0, 0);
+    skiss.globalCompositeOperation = 'source-over';
+    skiss.globalAlpha = 1;
+    skiss.clearRect(0, 0, w, h);
+    skiss.setTransform(px, 0, 0, px, -r.x * px, -r.y * px);
+    for (const g of lista) ritaGaende(skiss, R, g, t);
+    dis(skiss, R, r);
+    skiss.setTransform(1, 0, 0, 1, 0, 0);
+    // (ett udda antal gånger: den sista hamnar i duken som syns)
+    let [fran, till] = [skiss, c];
+    for (const [dx, dy] of FORBI) {
+      till.globalAlpha = 0.5;
+      till.globalCompositeOperation = 'copy';
+      till.drawImage(fran.canvas, dx * px, dy * px);
+      till.globalCompositeOperation = 'lighter';
+      till.drawImage(fran.canvas, -dx * px, -dy * px);
+      [fran, till] = [till, fran];
+    }
+  }
+
   // Det framför, en bild: speglingarna av dem som går i den våta stenen (tonade nedåt), bilarna i glaset,
   // de som går och den som har stannat, bilarna och bussarna på gatan (rum-fasad-gatan.js), regnet, snön och
   // blixten. Syns inget som rör sig töms duken en gång.
   function ritaFram(R, t) {
     const { V, L } = R;
     const c = R.fram;
-    const lista = R.folk ? R.folk.vid(t) : [];
-    const st = R.stanna && R.stanna(t);
-    if (st) lista.unshift([{ k: st.f.k, dir: st.sta ? 1 : st.f.dir, sta: st.sta, stil: st.f.stil, dm: STANNA.dm, liv: st.f.liv }, st.sta ? st.f.B : st.f.D, st.x, markY(STANNA.dm)]);
+    const lista = deSomGar(R, t);
     const bilar = R.bilar.some((b) => { const x = glidX(b.g, t); return x < DORR.x + DORR.w + 100 && x + b.w > FON.x - 100; });
     // (bilarna och bussarna på gatan framför, rum-fasad-gatan.js)
     const gata = R.gata ? GATA().syns(R.gata, t, V) : null;
@@ -5802,10 +5862,7 @@ window.RumFasad = (() => {
     if (R.liv) LIV().lov(c, R.liv, t, 0);
     const duvMark = R.liv ? LIV().MARK : 0;
     let i = 0;
-    const figur = ([f, D, x, y]) => {
-      const z = morkSteg(x, L);
-      ritaFigur(c, f, D, x, y, t, L, { A: R.A, rand: randLjus(x, L), lykta: underLykta(x, L), z, zBen: benSteg(x, z, L), liv: true });
-    };
+    const figur = (g) => ritaGaende(c, R, g, t);
     for (; i < lista.length && R.liv && lista[i][0].dm < duvMark; i++) figur(lista[i]);
     if (R.liv) LIV().duvor(c, R.liv, t, lista.map(([f, , x]) => [x, f.dm, f.sta ? 0 : f.dir]), false);
     for (; i < lista.length; i++) figur(lista[i]);
@@ -5820,15 +5877,7 @@ window.RumFasad = (() => {
       GATA().rita(c, R.gata, gata, t);
     }
     if (R.liv) LIV().lov(c, R.liv, t, 2);
-    // (i dimma: samma dis över dem som över allt bakom, bara där något är ritat)
-    if (R.dimma) {
-      c.save();
-      c.globalCompositeOperation = 'source-atop';
-      c.globalAlpha = R.dimma.a;
-      c.fillStyle = R.dimma.c;
-      c.fillRect(V.x, V.y, V.w, V.h);
-      c.restore();
-    }
+    dis(c, R, V);
     ritaNederbord(c, R.N, V, t, R.K, L.dag);
     if (!gata) ritaStank(c, R.N, R.K, t, L.dag);
   }
@@ -5878,7 +5927,7 @@ window.RumFasad = (() => {
     // varje ombygge av scenen (rita) och varje gång man gick ut och in igen (ut). Scenens dukar, bilarnas och
     // molnens (dukarna).
     const slapp = (c) => { if (c && c.width) { c.width = 0; c.height = 0; } };
-    const dukarna = (R) => (R ? [R.fram && R.fram.canvas, R.bak && R.bak.canvas, R.barber && R.barber.canvas,
+    const dukarna = (R) => (R ? [R.fram && R.fram.canvas, R.nara && R.nara.c.canvas, R.nara && R.nara.skiss.canvas, R.bak && R.bak.canvas, R.barber && R.barber.canvas,
       ...(R.bilar || []).map((b) => b.bild), ...((R.himlen && R.himlen.moln) || []).map((m) => m.bild)] : []);
     // (scenen i fönstrets punkter: F.k punkter per enhet i världen, passa)
     const duk = (cls, r, px) => `<canvas class="${cls}" width="${Math.max(1, Math.round(r.w * px))}" height="${Math.max(1, Math.round(r.h * px))}" style="left:${r1((r.x - F.V.x) * F.k)}px; top:${r1((r.y - F.V.y) * F.k)}px; width:${r1(r.w * F.k)}px; height:${r1(r.h * F.k)}px"></canvas>`;
@@ -5968,6 +6017,7 @@ window.RumFasad = (() => {
       R.bak = himlen ? scen.querySelector('.rf-bak').getContext('2d') : null;
       R.barber = barberR ? scen.querySelector('.rf-barber').getContext('2d') : null;
       F.ro = R;
+      if (F.nara) naraDuk(true, false);
       F.sedelHtml = '';
       sedeln();
       pynt(pyntBild);
@@ -6004,13 +6054,14 @@ window.RumFasad = (() => {
     //
     // Ett klick på löpsedelsstället och kameran går fram till det, som till affischerna inne (sak i rum.js): samma
     // gata på närmare håll, stället står kvar där det står, och ramen fyller det mesta av höjden mellan namnet och
-    // foten, så att rubriken och det lilla trycket går att läsa. De som går och kör förbi framför går kameran förbi:
-    // det framför (.rf-fram) tonar bort och ritas inte medan den står där, och inte heller himlen och stången, som
-    // inte syns därifrån. Sedeln får mer ljus på kvällen, som affischerna inne (.nara i rum-fasad.css). Ett klick var
-    // som helst, Esc eller Tillbaka går tillbaka till hela fasaden (fasadSedel i rum.js). Förstoringen ändras lika
+    // foten, så att rubriken och det lilla trycket går att läsa. Bilarna och regnet går kameran förbi: det framför
+    // (.rf-fram) tonar bort och ritas inte medan den står där, och inte heller himlen och stången, som inte syns
+    // därifrån. De som går förbi går närmare väggen, mellan kameran och sedeln, och skymmer den när de passerar
+    // (2026-12-30, användarens önskemål: "så att de gående ibland hamnar framför affischen": naraDuk). Sedeln får mer
+    // ljus på kvällen, som affischerna inne (.nara i rum-fasad.css). Ett klick var som helst, Esc eller Tillbaka går tillbaka till hela fasaden (fasadSedel i rum.js). Förstoringen ändras lika
     // många procent i varje steg, som kamerans väg till tv:n (zoomVag i rum.js). glid: med rörelse (annars genast).
     //   nara() står den vid stället, nara(pa, glid) dit eller tillbaka; sant om den går dit
-    const NARA = { topp: 64, fot: 64, h: 0.94, b: 0.9, ms: 600, steg: 24 };
+    const NARA = { topp: 64, fot: 64, h: 0.94, b: 0.9, ms: 600, steg: 24, tat: 0.4 };
     function kamMal() {
       const S = F.stall;
       if (!S || !F.V) return null;
@@ -6023,7 +6074,7 @@ window.RumFasad = (() => {
       const h = S.rh * k;
       const hojd = H - NARA.topp - NARA.fot;
       const z = Math.min((W * NARA.b) / w, (hojd * NARA.h) / h);
-      return { dx: W / 2 - z * (x + w / 2), dy: NARA.topp + hojd / 2 - z * (y + h / 2), z };
+      return { dx: W / 2 - z * (x + w / 2), dy: NARA.topp + hojd / 2 - z * (y + h / 2), z, k, W, H };
     }
     const kamT = (m) => `translate(${r1(m.dx)}px, ${r1(m.dy)}px) scale(${+m.z.toFixed(5)})`;
     // där kameran är just nu, också mitt i en glidning
@@ -6056,6 +6107,44 @@ window.RumFasad = (() => {
       const a = (F.kamA = kam.animate(kamVag(fran, mal || { dx: 0, dy: 0, z: 1 }), { duration: NARA.ms, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }));
       a.finished.then(() => { if (F.kamA === a) F.kamA = null; }, () => {});
     }
+    // Duken för dem som går förbi medan kameran står vid sedeln (ritaNara): den del av fasaden som syns därifrån. Den
+    // finns bara så länge, och har få bildpunkter (NARA.tat per punkt på skärmen): de är ändå ur fokus. Tonar fram när
+    // det andra framför tonar bort, och tvärtom.
+    function naraDuk(pa, glid) {
+      const R = F.ro;
+      if (!R) return;
+      const g = R.nara;
+      const ton = (n, a, b) => n.animate([{ opacity: a }, { opacity: b }], { duration: 350, easing: 'ease', fill: 'both' });
+      const bort = () => {
+        g.c.canvas.remove();
+        slapp(g.c.canvas);
+        slapp(g.skiss.canvas);
+        if (R.nara === g) R.nara = null;
+      };
+      if (!pa) {
+        if (!g) return;
+        if (glid) ton(g.c.canvas, 1, 0).finished.then(bort, () => {});
+        else bort();
+        return;
+      }
+      const m = R.folk ? kamMal() : null;
+      if (g) bort();
+      if (!m) return;
+      const e = m.z * m.k;
+      // (lite utanför bilden: där duken slutar blir oskärpan genomskinlig)
+      const u = 5;
+      const r = { x: F.V.x - m.dx / e - u, y: F.V.y - m.dy / e - u, w: m.W / e + 2 * u, h: m.H / e + 2 * u };
+      const px = e * NARA.tat;
+      scen.insertAdjacentHTML('beforeend', duk('rf-nara', r, px));
+      const c = scen.lastElementChild.getContext('2d');
+      const s = document.createElement('canvas');
+      s.width = scen.lastElementChild.width;
+      s.height = scen.lastElementChild.height;
+      const skiss = s.getContext('2d');
+      if (!c || !skiss) return;
+      R.nara = { c, skiss, r, px, tom: true };
+      if (glid) ton(c.canvas, 0, 1);
+    }
     function nara(pa, glid = !calm() && o.still == null) {
       if (pa === undefined) return F.nara;
       pa = Boolean(pa);
@@ -6068,6 +6157,8 @@ window.RumFasad = (() => {
         F.framme = false;
         rorelse(true);
       }
+      naraDuk(pa, glid);
+      if (pa) rorelse(true);
       kamera(glid);
       // framme: det framför, himlen och stången vilar
       if (pa) F.naraT = setTimeout(() => { if (F.nara) F.framme = true; }, glid ? NARA.ms + 50 : 0);
@@ -6192,6 +6283,11 @@ window.RumFasad = (() => {
         R.sFram = ms;
         ritaFram(R, t);
       }
+      // (de som går förbi löpsedeln: nära går de fort över bilden)
+      if (R.nara && (nu || ms - (R.nara.sist || 0) >= 1000 / 60 - 4)) {
+        R.nara.sist = ms;
+        ritaNara(R, t);
+      }
       if (R.bak && dags(R.sBak, R.fort ? TAKT : 8)) {
         R.sBak = ms;
         const c = R.bak;
@@ -6241,7 +6337,11 @@ window.RumFasad = (() => {
       passa();
       if (F.nara) kamera(false);
       clearTimeout(storlekT);
-      storlekT = setTimeout(() => { if (el.isConnected && !F.vila) rita(); }, 300);
+      storlekT = setTimeout(() => {
+        if (!el.isConnected || F.vila) return;
+        rita();
+        if (F.nara) naraDuk(true, false);
+      }, 300);
     };
     addEventListener('resize', storlek);
     // (ett fel när scenen byggs får inte lämna kvar en fasad som inte går att klicka bort: rum.js sätter
