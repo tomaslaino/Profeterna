@@ -145,7 +145,12 @@
         { "match": "Derby County – Sheffield United", "tecken": "X2", "resultat": "2–2", "modell": [32, 27, 41], "id": "401879674" },
         { "match": "Southampton – West Ham United", "tecken": "1X", "resultat": "0–3", "modell": [38, 24, 38], "id": "401879670" },
         { "match": "Swansea City – Queens Park Rangers", "tecken": "1X", "resultat": "2–2", "modell": [47, 26, 27], "id": "401879669" }
-      ]
+      ],
+      "ai": {
+        "text": "Nio rätt av 13 ligger nära det väntade 9,2, medan modellens eget tips stannade på 7 av 13. Garderingarna gjorde skillnad: X2 på Tottenham Hotspur – Brighton & Hove Albion och Derby County – Sheffield United samt 1X på Swansea City – Queens Park Rangers satt på oavgjort, där modellens tips föll. Däremot höll inte Manchester City som borta­favorit, med modellens odds 1,72, och 12 på Newcastle United – Nottingham Forest, med odds 1,32, sprack på 2–2.",
+        "modell": "claude-opus-5-5",
+        "skriven": "2026-12-30T22:31:50.369Z"
+      }
     }
   ]
 }
