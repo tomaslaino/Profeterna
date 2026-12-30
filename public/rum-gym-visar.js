@@ -162,9 +162,9 @@ export function visar(G) {
     for (const a of P.a) { a.p.sub(c).applyQuaternion(qi); a.q.premultiply(qi); a.pole.applyQuaternion(qi); }
     return { q, ax: p.ax, hx: p.hx, hy: p.hoft[0], a: P.a, sv: [0, 1].map((i) => (A.svall ? A.svall(u, i) : 1) * (0.3 + 0.7 * u.k)), br: A.brost ? A.brost(u) : [0.3 * u.k, 0.3 * u.k] };
   }
-  // (på vägen pekar armbågarna utåt och neråt: annars kan de slå över när den ena posen har dem uppåt och den andra neråt)
+  // (på vägen pekar armbågarna utåt, neråt och bakåt: annars kan de slå över när den ena posen har dem uppåt och den andra neråt)
   const utat = V(0, 0, 0);
-  const armbagar = (P, s, q) => { const k = 5 * s * (1 - s); if (k > 0.001) P.a.forEach((a, i) => { utat.set(sp(i), -0.45, -0.55); if (q) utat.applyQuaternion(q); a.pole.addScaledVector(utat, k).normalize(); }); };
+  const armbagar = (P, s, q, bak = -0.55) => { const k = 5 * s * (1 - s); if (k > 0.001) P.a.forEach((a, i) => { utat.set(sp(i), -0.45, bak); if (q) utat.applyQuaternion(q); a.pole.addScaledVector(utat, k).normalize(); }); };
   const RAK = { h: V(0, 0, 0), q: I };
   function laget(o1, h, T) {
     const n = vilken(h, T); const L = pose(o1, h, n, T); if (!n) return L;
@@ -198,7 +198,7 @@ export function visar(G) {
       o1.rakt = ut.q.clone().invert().multiply(P.q); // (huvudet är kvar där det var, och tittar dit det tittade)
     }
     const c = ut.h.clone(); c.y += 3; const M = { h: ut.h, q: ut.q, a: L.a.map((a, i) => (en != null && en !== i ? P.a[i] : { ...a, p: a.p.clone().applyQuaternion(ut.q).add(c), q: ut.q.clone().multiply(a.q), pole: a.pole.clone().applyQuaternion(ut.q) })) };
-    armarna(P, M, ut, w, w ** 1.2); armbagar(ut, w, ut.q); if (en != null) ut.a[1 - en] = P.a[1 - en];
+    armarna(P, M, ut, w, w ** 1.2); armbagar(ut, w, ut.q, h.prog[0].namn === 'nere' ? -0.12 : -0.55); /* (den som sitter på mattan stöder sig på en hand bakom ryggen) */ if (en != null) ut.a[1 - en] = P.a[1 - en];
     runtom(o1, ut, en, mjuk(w * 3)); // (lite i taget: en hand som redan är vid huvudet, som på mattan, hoppar annars)
     for (const [i, a] of ut.a.entries()) if (a.t === 'tecken') { const x = o1.arm[i]; if (!x.H.tecken) { x.H.tecken = v.fingerHand(F.arm, o1.g.hud, o1.g.fig, sp(i)); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); x.H.tecken.scale.setScalar(1.12); } v.fingrar(x.H.tecken, PEK); }
     return ut;
