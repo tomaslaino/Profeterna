@@ -43,7 +43,7 @@ const NAT = {
       vilaH: [214, 96], vilaF: [-196, 150], andan: [-138, 182], brakV: [-72, 214], brakH: [72, 214], matta: [0, 216], mb: [-76, 236], k: [132, 250], lyft0: [-194, 356], lyft1: [-76, 356], lyft2: [42, 356],
       spegel: [-86, 48],
     },
-    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-f f-bank f-hejaH f-hejaV hejaV-tredje v1-n1 n1-n2 n2-tredje hejaV-vilaF hejaV-andan vilaF-andan vilaF-lyft0 andan-lyft0 bank-hejaH f-matta f-mb matta-mb mb-lyft1 matta-lyft2 matta-k hejaH-r1 hejaH-k r1-vilaH vilaH-k vilaH-hejaH k-lyft2 lyft0-lyft1 lyft1-lyft2 hejaV-matta hejaH-matta andan-matta tredje-spegel v3-spegel f-spegel hejaV-spegel spegel-andan brakV-hejaV brakV-andan brakV-mb brakV-f brakH-hejaH brakH-bank brakH-k',
+    kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-f f-bank f-hejaH f-hejaV hejaV-tredje v1-n1 n1-n2 n2-tredje hejaV-vilaF hejaV-andan vilaF-andan vilaF-lyft0 andan-lyft0 bank-hejaH f-matta f-mb matta-mb mb-lyft1 matta-lyft2 matta-k hejaH-r1 hejaH-k r1-vilaH vilaH-k vilaH-hejaH k-lyft2 lyft0-lyft1 lyft1-lyft2 hejaV-matta hejaH-matta andan-matta tredje-spegel tredje-v3 v3-spegel f-spegel hejaV-spegel spegel-andan brakV-hejaV brakV-andan brakV-mb brakV-f brakH-hejaH brakH-bank brakH-k',
   },
 };
 
@@ -110,11 +110,14 @@ export function ihop(G) {
     const n = [nast, ...granne[nast].map(([k]) => k)].filter((k) => k !== 'pass' && !(paMattan() && N.pa.includes(k))).map((k) => N.noder[k]).filter((p) => langt(p) > 40 && langt(p) < 260 && rum(p)).sort((p, q) => langt(p) - langt(q))[0];
     return n ? { n, fran } : null;
   }
-  // Den som ska till mattan står just där den som är på väg därifrån ska ställa sig: då går hen fram till kanten så länge.
+  // Den som ska till mattan står just där den som är på väg därifrån ska ställa sig: då går hen fram till kanten så länge,
+  // men helst inte till en plats som den andra måste gå över.
   const intill = (a, b, l) => Math.hypot(a[0] - b[0], a[1] - b[1]) < l;
   function kanten(o1) {
     const m = N.noder.matta; const x = folk.find((y) => y !== o1 && y.mal && !y.vart && intill([y.x, y.z], m, 100) && intill(y.mal, [o1.x, o1.z], NARA - 4)); if (!x) return null;
-    const v = staende(o1); const fri = Object.keys(N.noder).filter((k) => k !== 'pass' && !N.pa.includes(k) && !intill(N.noder[k], m, 100) && v.every((p) => !intill(p, N.noder[k], NARA - 4))).map((k) => { const w = vagen(o1.x, o1.z, k, v, true); return { v: [...w.p, N.noder[k]], l: w.l + Math.hypot(N.noder[k][0] - m[0], N.noder[k][1] - m[1]) }; }).filter((w) => krock(o1, ivagen(o1), w.v) < 0.75);
+    const v = staende(o1); let till = null; for (const n of Object.keys(N.noder)) if (!till || intill(N.noder[n], x.mal, Math.hypot(N.noder[till][0] - x.mal[0], N.noder[till][1] - x.mal[1]))) till = n;
+    const ut = [[x.x, x.z], ...vagen(x.x, x.z, till, staende(x).filter((p) => p[0] !== o1.x || p[1] !== o1.z), true).p, x.mal]; const over = (p) => ut.some((b, i) => i && bort(p, ut[i - 1], b) < NARA - 4);
+    const fri = Object.keys(N.noder).filter((k) => k !== 'pass' && !N.pa.includes(k) && !intill(N.noder[k], m, 100) && v.every((p) => !intill(p, N.noder[k], NARA - 4))).map((k) => { const w = vagen(o1.x, o1.z, k, v, true); return { v: [...w.p, N.noder[k]], l: w.l + Math.hypot(N.noder[k][0] - m[0], N.noder[k][1] - m[1]) + (over(N.noder[k]) ? 2000 : 0) }; }).filter((w) => krock(o1, ivagen(o1).filter((p) => p !== x.mal), w.v) < 0.75); // (där den andra ska stå är det tomt än)
     return fri.sort((a, b) => a.l - b.l)[0] || null;
   }
   function* vanta(o1, vag, st, hall) {
@@ -122,9 +125,10 @@ export function ihop(G) {
   }
   function* vantar1(o1, vag, st, hall) {
     let klev = false; const matta = N.noder.matta; if (SK.nu && SK.nu !== o1 && Math.hypot(o1.x - matta[0], o1.z - matta[1]) < 100) return; // (ur vägen direkt för den som ska till mattan)
-    const trangsel = () => SK.nu === o1 && folk.some((x) => x !== o1 && [[x.x, x.z], ...(x.mal ? [x.mal] : [])].some(([a, b]) => Math.hypot(a - matta[0], b - matta[1]) < 100)); const max = SK.nu !== o1 || trangsel() ? 8 : 3; let fran = nu(); let sist = -9;
+    const trangsel = () => SK.nu === o1 && folk.some((x) => x !== o1 && [[x.x, x.z], ...(x.mal ? [x.mal] : [])].some(([a, b]) => Math.hypot(a - matta[0], b - matta[1]) < 100)); const max = SK.nu !== o1 || trangsel() ? 8 : 3; let fran = nu(); let sist = -9; let fri = null; // (fri: sedan när det är tomt vid mattan)
     while (nu() - fran < max) {
-      if (nu() - sist > 0.3) { sist = nu(); const v = runt(o1, vag); const andra = /^lyft/.test(o1.var) && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < (TEL ? 300 : 460)); const mote = SK.nu !== o1 && nu() - fran < 3 && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < 250) && krock(o1, gaende(o1), v) > 0.8; if (!andra && !mote && !trangsel() && krock(o1, ivagen(o1), v) < 0.75) return;
+      if (nu() - sist > 0.3) { sist = nu(); const v = runt(o1, vag); const andra = /^lyft/.test(o1.var) && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < (TEL ? 300 : 460)); if (fri == null && !trangsel()) fri = nu();
+        const mote = nu() - (SK.nu === o1 ? (fri ?? nu()) + 0.6 : fran) < 3 && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < 250) && krock(o1, gaende(o1), v) > 0.8; if (!andra && !mote && !trangsel() && krock(o1, ivagen(o1), v) < 0.75) return;
         o1.vantar = v; const x = !klev && nu() - fran > 0.9 && folk.find((y) => y !== o1 && y.vantar && mitti(o1, y, v) && mitti(y, o1, y.vantar));
         const s = x && (rang(o1) > rang(x) || !stegAt(x, o1)) ? stegAt(o1, x) : null;
         const k = !klev && !s && trangsel() ? kanten(o1) : null;
