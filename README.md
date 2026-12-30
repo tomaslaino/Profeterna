@@ -2727,8 +2727,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   i ansiktet, ingen annan i vägen, och avbrott mitt i slag och sparkar. Den kostar inget extra att rita. Telefonen på höjden
   har ingen säck.
 - **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
-  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
-  [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Den första gick ut
+  genom väggen med fönstret: "Det är ju inte så logiskt att trappan går dit om det utanför är människor som går förbi
+  (fönstret)". Tre förslag visades i den riktiga scenen (A längs väggen, B upp till porten, C ett trapphus i rummet), och
+  användaren valde B. Se *Trappan* under [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek,
+  och ingen i gänget går in i trappan under tolv minuters träning. Inte provat i en riktig telefon.
 - **Fler övningar i gymmet (2026-12-30, användarens önskemål):** "kan du komma på fler träningsmoment och få oss att se mer
   naturliga ut när vi tränar". Se *Övningarna* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek
   med många olika slumpfrön, totalt över en timme simulerad tid: ingen går rakt igenom någon annan, och den som kallas till
@@ -2743,6 +2746,14 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   headless Chrome i dator- och telefonstorlek: alla tre kommer dit, ungefär en gång i minuten sammanlagt, ingen är närmare
   någon annan än en meter på vägen, och en pose släpps på två sekunder när någon kallas till mattan. Samtidigt rättades att
   gymmet inte gick att öppna om någon slog på säcken just när rummet byggdes. Inte provat i en riktig telefon.
+- **Seriösa miner i gymmet (2026-12-30, användarens önskemål):** "Kan du också få våra ansiktsuttryck att verka seriösa nere
+  på gymmet - som om vi vore proffs". Se *Proffsminerna* under [Gymmet](#gymmet). Halvbråken slutar med en nick i stället för
+  skratt. Provat i headless Chrome i dator- och telefonstorlek: alla fem halvbråken och sjutton simulerade minuter. Inte provat i
+  en riktig telefon.
+- **Helt slut i gymmet (2026-12-30, användarens önskemål):** "Kan du få någon som då och då är helt utmattad på gymmet som
+  bara sitter/ligger ner". Se *Den som är helt slut* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och
+  telefonstorlek, över två timmar simulerad tid: inga ryck, ingen går på den som ligger, inga händer eller huvuden genom
+  golvet, och den som kallas till mattan eller stången är på benen inom några sekunder. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8961,6 +8972,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
   droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
   dropparna ritas bara när någon svettas.
+- **Proffsminerna** (2026-12-30, `MINER` i rum-gym-tungt.js): i affären är ansiktena ritade glada, men här nere är de tre
+  proffs. Vardagsminen (`bas`) är samlad: låga bryn, stadig blick och stängd, rak mun. Ingen skrattar i gymmet. Den som
+  är nöjd (`skratt`, namnet är kvar från affären) höjer ena ögonbrynet och drar ena mungipan en aning uppåt. Var och en har
+  sina egna bryn (`LYFT`). Ansträngningen, tröttheten och ilskan ser ut som förut. En min som inte finns blir `bas`.
 - **Rörelserna** (räkningen i [public/rum-gym-gang.js](public/rum-gym-gang.js), ställningarna i rum-gym.js): varje steg
   planeras i förväg, så att foten står still på golvet och rullar från häl till tå, och det sista steget landar där hen ska
   stå. Höften går i en båge över benet som bär, axlarna vrids emot, och armarna är pendlar som släpar efter (`svang`). Den
@@ -8996,11 +9011,21 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
   direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. Telefonen på höjden har ingen
   säck, för där finns ingen plats. I provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
+- **Den som är helt slut** (2026-12-30, [public/rum-gym-slut.js](public/rum-gym-slut.js)): då och då, efter ett tungt set, går
+  någon till mattan, står med händerna på knäna och sätter sig eller faller ihop. Där blir hen kvar ungefär en minut medan de
+  andra två fortsätter. Fem ställningar (`STALL`): sitter med huvudet hängande, sitter med händerna bakom sig och näsan i
+  vädret, på rygg med armarna utåt, på rygg med händerna på magen, och på mage med kinden i mattan. Var och en har sina sätt
+  (`SATT`), aldrig samma person två gånger i rad (`lust`), och en till tre minuter mellan gångerna. Ibland ligger någon redan
+  där när man kommer in. Hen lyfter huvudet någon gång för att se hur det går för de andra, och ibland kommer hen halvvägs upp
+  och faller tillbaka (`forsok`). Huvudet vilar mot golvet hur stort det än är (`vilar`). De andra går runt den som ligger
+  (`o1.ytor` i `staende`), gör inga situps där och börjar inget halvbråk, men medicinbollen kastar de gärna över hen. Kallas
+  någon till mattan eller stången reser hen sig direkt. Ett klick på den som ligger ger en trött hand i luften (`EGNA.nere` i
+  rum-gym-klick.js). I provläget: `__gym.UT.tvinga(person, ['bakat', 'rygg'])`.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
-  den andra ifrån sig med handen mot pannan), aldrig samma två gånger i rad, och det slutar alltid med skratt och en femma,
-  knytnävarna eller en klapp. Båda räknas på en gång (`rakna`) av ett manus som ger order, för det den ena gör känns hos
+  den andra ifrån sig med handen mot pannan), aldrig samma två gånger i rad, och det slutar alltid med att de nickar åt
+  varandra, som efter en rond (`nickar`), och en femma, knytnävarna eller en klapp. Båda räknas på en gång (`rakna`) av ett manus som ger order, för det den ena gör känns hos
   den andra: kroppen är fjädrar, fötterna tar själva de steg som behövs (`stegen`), och huvudena skjuts isär när de tar i
   varandra (`isar`). Kallas någon till mattan eller stången slutar de direkt. Ett klick på någon mitt i ger en nick, och
   tecknet kommer när händerna är lediga. I provläget: `__gym.BRAK.BR.nasta = 0` får dem att börja efter nästa set.
@@ -9049,16 +9074,20 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
   och ritas om bara medan någon syns i den, trettio gånger i sekunden.
-- **Trappan** (2026-12-30, `trappa` i `MATTEN`): en öppning längst ut i bakväggen, till vänster i datorn och till höger i
-  telefonen, med en trappa upp mot gatan. Ett klick på den går ut på gatan, som Tillbaka (`upp` till `gymmet` i rum.js).
-  Trappan finns bara i bilden: i bakningen är öppningen ett hål i väggen (`hal` i `stomme`), och gatljuset faller längs
-  stegen och ut på golvet (`gata` i gym-saker.js, `GATLJUS` i gym.html). Ribbstolen står på vänstra sidoväggen.
+- **Trappan** (2026-12-30, `trappa` i `MATTEN`, `trapphuset` i rum-gym-lokal.js): fönstret visar trottoaren precis utanför
+  bakväggen, så trappan går upp inne i huset. I datorn går den längs vänstra väggen, genom ett hål i taket, till porten i
+  bakväggen. Porten ligger i höjd med trottoaren utanför fönstret och är samma port som man går in genom på fasaden. Telefonen
+  är för smal för det: där går trappan längs bakväggen och ut genom högra sidoväggen. Ett klick på trappan går ut på gatan,
+  som Tillbaka (`upp` till `gymmet` i rum.js), och knappen har trappans form (`form` i rum-gym.js). Trappan, muren och
+  trapphuset är riktiga former i `stomme`, så att de stämmer när kameran rör sig. Räcket, porten och ljuset i trapphuset
+  finns bara i bilden (`gata` i gym-saker.js, `TR` i gym.html). Ribbstolen står på högra sidoväggen (`ribbstol`), och rören
+  på trappans sida svänger upp genom taket där det öppnar sig.
 - **Spegeln och poserna** (2026-12-30, [public/rum-gym-spegel.js](public/rum-gym-spegel.js) och
   [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) mellan trappan och stenlyftet
   i datorn, under tavlan i telefonen, där den är vriden en aning så att man inte skymmer sin egen spegelbild. Mellan
   övningarna går den tredje ibland en runda (`runda`): oftast till spegeln, ibland till affischen eller fönstret, och ibland
   spänner hen sig mitt på golvet. Sju poser, två eller tre i taget. DL är grundlig, DT byter fort och är nöjd med det mesta,
-  och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar och skrattar. Efteråt andas
+  och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar på med ett ögonbryn upp. Efteråt andas
   hen ut, nickar eller skakar på huvudet åt det hen såg och går därifrån lite bredare än nyss. Bänken får vänta en stund på
   den som poserar, men inte skulden. Ingen går till spegeln medan någon boxas eller två tränar ihop, och ingen boxas medan
   någon poserar. Händerna går runt huvudet mellan poserna (`runt`).
@@ -12593,14 +12622,23 @@ Helgarderat på pulten öppnar tidningen, som då handlar om omgången (se [Tidn
 vanligt. Sedan 2026-12-12 (användarens val D av fyra skisser) håller de upp dem redan medan matcherna pågår, från den första
 ställningen, med hur många rätt var och en har just nu: slutspelade matcher och det som gäller i ordinarie tid i dem som
 pågår (`nu` i `lappar` i rum-block.js). Siffran byts när ett mål ändrar den, och målen tar de emot med skylten i handen.
-Gängets kupong har en egen skylt, vikt som ett tält och ställd längst fram mitt på bordet i kupongens bläck (`bordLapp` i
-rum-3d.js, `gang` ur `Samtal.pult.gang().val`, två ritanrop). Den står så länge de andra gör det. Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
+Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
 (`lappar` i rum-block.js läser då den förra omgången, `forra` i GET /samtal), men inte sedan den har börjat. Så länge
 lägger ett klick på någon i gänget ner hens skylt på bordet, och ett klick till på hen eller skylten tar upp den igen
 (`lappKlick` i rum.js, `lappVand` och `PLATSER[].skylt` i rum-3d.js). Klicket gör inget annat: inget tecken, och man
 byter inte vem man är. Läget gäller på enheten för den omgången. Den som somnar eller går iväg lägger ner sin och tar
 upp den igen när hen är tillbaka. Modellens siffra står på
 videons blå ruta på håll.
+
+**Gängets skylt i fönstret** (2026-12-30, användarens önskemål: det gemensamma resultatet är det viktigaste men tog minst
+plats). Hur många rätt gängets gemensamma kupong har står på en röd skylt mitt i fönstret, *Kupong 6 · 4 · Rätt*, målad som
+bandet STRYKTIPSET ovanför och upphängd i samma kedjor som skivan med löpsedlarna (`rattSkylt`, `RATT` och `ratt` i
+rum-inredning.js; A av två skisser, B var en träskylt som skivan). Siffran står på en lös platta i skenor. Talet är `gang` ur
+`lappar` i rum-block.js och skickas av `lappa` i rum.js, med numret ur `couponNumber`. Skylten hänger så länge gänget håller
+upp sina skyltar och en gemensam kupong finns, målas bara om när siffran, numret eller nattljuset ändras, och byggs först när
+den behövs. Den ersatte den vikta lappen på bordet, och gängets egna skyltar blev samtidigt mindre (`LAPP_V` och `LAPP_H` i
+rum-3d.js: 0,72 av förut). Från gatan syns dess baksida (`pyntUtifran`). Pyntet i fönstret hänger vid sidan av den, också när
+den inte är uppe, så att inget flyttar sig: nytt pynt får inte hänga mellan x 565 och 681 ovanför y 240.
 
 **De fyra senaste på korktavlan** (2026-12-28, användarens önskemål). Tavlan visar säsongens fyra senaste färdigspelade
 omgångar (`korkTavla` i rum.js, ur `data/tippare.json`). Förut visade den bara omgångar där gänget hade sparat en

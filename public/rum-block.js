@@ -213,9 +213,9 @@
   // och när omgången är spelad allas rätt till måndagen efter kl. 16, då nästa kupong kommer
   // (autoRound i worker/samtal.mjs), också om någon har valt matcher till en ny omgång för hand före det.
   // omgangar: de att välja bland, den senaste först. Dolda resultat ger inget (tpScore).
-  // kupong: gängets kupong ({ id: omgången, val: { matchens id: tecken } }) – den står på bordet.
+  // kupong: gängets kupong ({ id: omgången, val: { matchens id: tecken } }) – den står på skylten i fönstret.
   // → { id: omgången, slut: när tiden är ute, nu: matcherna pågår, vem: { dl: { tal, ink }, … },
-  //   gang: { tal, ink } eller null }, eller null.
+  //   gang: { tal } eller null }, eller null.
   function lappar(omgangar, now = Date.now(), kupong = null) {
     if (typeof tpScore !== 'function') return null;
     for (const round of omgangar) {
@@ -233,7 +233,7 @@
         vem[p.id.toLowerCase()] = { tal: ratt(p.rows), ink: INK[Math.max(0, (round.gang || []).findIndex((g) => g.id === p.id))] };
       }
       const val = kupong && kupong.id === round.id && kupong.val && typeof tpRows === 'function' ? kupong.val : null;
-      const gang = val && round.matcher.some((x) => val[x.id]) ? { tal: ratt(tpRows(round, val, now)), ink: KUPONG.ink } : null;
+      const gang = val && round.matcher.some((x) => val[x.id]) ? { tal: ratt(tpRows(round, val, now)) } : null;
       if (Object.keys(vem).length) return { id: round.id, slut, nu, vem, gang };
     }
     return null;

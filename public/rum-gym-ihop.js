@@ -38,7 +38,7 @@ const NAT = {
   tel: {
     pa: ['matta', 'mb', 'lyft1', 'brakV', 'brakH'], heja: { hejaV: { x: -130, z: 70, vr: 0.6 }, hejaH: { x: 116, z: 40, vr: -0.55 } },
     noder: {
-      bank: [59, 3], r1: [226, 24], r2: [236, -70], r3: [232, -190], r4: [176, -272], pass: [102, -267], v1: [-16, -262], v2: [-70, -190], v3: [-72, -40], f: [-24, 62],
+      bank: [59, 3], r1: [226, 24], r2: [236, -70], r3: [232, -178], r4: [166, -206], pass: [102, -267], v1: [-16, -262], v2: [-70, -190], v3: [-72, -40], f: [-24, 62],
       n1: [-180, -220], n2: [-226, -90], tredje: [-146, -5], hejaV: [-130, 70], hejaH: [116, 40],
       vilaH: [214, 96], vilaF: [-196, 150], andan: [-138, 182], brakV: [-72, 214], brakH: [72, 214], matta: [0, 216], mb: [-76, 236], k: [132, 250], lyft0: [-194, 356], lyft1: [-76, 356], lyft2: [42, 356],
       spegel: [-86, 48],
@@ -79,11 +79,13 @@ export function ihop(G) {
     return { p, l: d[till] };
   }
   // där de andra står, eller strax ska stå (bokad: dit hen ska, fast hen inte har börjat gå)
-  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])]);
+  // (ytor: golvet den som sitter eller ligger tar upp, rum-gym-slut.js)
+  const staende = (o1) => folk.filter((x) => x !== o1).flatMap((x) => [...(x.ytor || []), ...(x.mal ? [x.mal] : []), ...(x.bokad ? [x.bokad] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])]);
   const paMattan = () => Boolean(den() || SK.nu);
   // och där de som är på väg kommer att gå den närmaste tiden: hellre en annan väg än att mötas
   const gaende = (o1) => folk.filter((x) => x !== o1 && x.vart).flatMap((x) => [0.6, 1.2, 1.8, 2.4, 3, 3.6].map((u) => { const p = x.vart(u); return [p.x, p.z]; }));
-  const vagTill = (o1, till) => vagen(o1.x, o1.z, till, staende(o1), paMattan(), gaende(o1)).p;
+  const slut = (o1) => folk.some((x) => x !== o1 && x.ytor); // (någon ligger på mattan)
+  const vagTill = (o1, till) => vagen(o1.x, o1.z, till, staende(o1), paMattan() || slut(o1), gaende(o1)).p;
   const langt = (o1, till, hinder = []) => vagen(o1.x, o1.z, till, hinder).l;
   const fritt = (o1, namn) => staende(o1).every(([x, z]) => Math.hypot(x - N.noder[namn][0], z - N.noder[namn][1]) > NARA - 4) && !folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - N.noder[namn][0], x.z - N.noder[namn][1]) < NARA - 4);
   // Går någon förbi där den närmaste tiden? Då ställer man sig inte där än.
@@ -97,7 +99,7 @@ export function ihop(G) {
     if (krock(o1, h, vag) < 0.12) return vag;
     const [ex, ez] = vag[vag.length - 1]; let till = null; for (const n of Object.keys(N.noder)) if (!till || Math.hypot(N.noder[n][0] - ex, N.noder[n][1] - ez) < Math.hypot(N.noder[till][0] - ex, N.noder[till][1] - ez)) till = n;
     if (Math.hypot(N.noder[till][0] - ex, N.noder[till][1] - ez) > 60) return vag;
-    const ny = [...vagen(o1.x, o1.z, till, h, paMattan() && SK.nu !== o1).p, [ex, ez]]; return l(ny) < l(vag) - 30 ? ny : vag;
+    const ny = [...vagen(o1.x, o1.z, till, h, (paMattan() && SK.nu !== o1) || slut(o1)).p, [ex, ez]]; return l(ny) < l(vag) - 30 ? ny : vag;
   }
 
   // Innan hen går: står någon i vägen, är någon på väg förbi just där, eller är någon annan på väg från stången, väntar hen en stund.

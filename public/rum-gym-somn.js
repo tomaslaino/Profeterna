@@ -284,7 +284,7 @@ export function somn(G) {
     for (const { o1, q } of bast ? bast.ut : []) if (o1) { VAL.set(o1, q); SIST.set(o1, q.sort); }
   }
   // Det i vägen för den som går (IH.staende): fötterna, höften och huvudet
-  function ligger(o1, q) { const P = o1.P; const n = hc(o1, P, V(0, 0, 0)); o1.x = P.h.x; o1.z = P.h.z; o1.mal = [(P.f[0].p.x + P.f[1].p.x) / 2, (P.f[0].p.z + P.f[1].p.z) / 2]; o1.bokad = [n.x, n.z]; void q; }
+  function ligger(o1, q) { const P = o1.P; const n = hc(o1, P, V(0, 0, 0)); o1.x = P.h.x; o1.z = P.h.z; o1.mal = [(P.f[0].p.x + P.f[1].p.x) / 2, (P.f[0].p.z + P.f[1].p.z) / 2]; o1.bokad = [n.x, n.z]; if (q.id === 'mitt') o1.ytor = kroppen(o1); }
 
   // De går och lägger sig en i taget, den först som har fritt dit hen ska.
   const nere = new Set(); const redo = new Set(); let gar = null; let nast = 0; let fastT = null; let forsok = 0; // (forsok: är det trångt får det bli allt närmare)
@@ -347,7 +347,7 @@ export function somn(G) {
     const via = SORTER[q.sort].via; const T = lang1(o1); trott(o1); o1.vackt = -1; const l0 = q.l; const fr = nu();
     yield* hall(o1, () => { ovaken(o1, 1, G.dt(), 1.7); q.dr *= 0.9; q.l = lerp(l0, 0.05, mjuk((nu() - fr) / 0.6)); return ST[q.sort](o1, q); }, (s) => s > 0.75);
     if (via) yield* blanda(o1, () => ST[via](o1, q), (q.sort === 'sida' ? 1.65 : 1.3) * T, via === 'fyra' ? null : G.kommerUpp);
-    const S = stod(o1, q); plats(o1, S); o1.fs = [[-o1.F.w * 0.42, 0, -0.2], [o1.F.w * 0.42, 4, 0.26]]; o1.framme = null; o1.mal = o1.bokad = null;
+    const S = stod(o1, q); plats(o1, S); o1.fs = [[-o1.F.w * 0.42, 0, -0.2], [o1.F.w * 0.42, 4, 0.26]]; o1.framme = null; o1.mal = o1.bokad = o1.ytor = null;
     yield* blanda(o1, () => star(o1), 1.45 * T, q.sort === 'stangen' || q.sort === 'sacken' || q.sort === 'lyftet' ? null : G.reserSig);
     o1.sover = false; o1.vak = 0; o1.minNu = 'bas';
   }
