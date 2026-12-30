@@ -2,7 +2,7 @@
 // varje station. Ett tryck på en ring, eller på det som står där, och hen lägger ifrån sig det hen har, går dit och tränar:
 //
 //   bank     bänkpressen (den av de andra som är ledig passar)
-//   platt    stången på plattformen; i telefonen hantlarna och hopprepet, som ligger på samma ställe
+//   platt    stången på plattformen
 //   rep      hopprepet
 //   sack     boxningssäcken
 //   spegel   spänner sig framför spegeln
@@ -26,25 +26,17 @@ const KVAR = 15; // så länge ringarna ligger kvar om man inte väljer, i sekun
 // nod: platserna i nätet (rum-gym-ihop.js) som ska vara fria. ring: mitten och halva bredden och djupet, i cm. sak: det som
 // står där (x, y och z från och till), så att det också går att trycka på.
 const STATIONER = {
-  dator: {
-    bank: { etikett: 'Bänkpressen', nod: ['bank'], ring: [292, 84, 78, 62], sak: [196, 476, 0, 150, -80, 50] },
-    platt: { etikett: 'Skivstången', nod: ['tredje'], ring: [-420, 104, 116, 44], sak: [-600, -240, 0, 92, -40, 140] },
-    rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-290, 250, 60, 46], sak: [-330, -250, 0, 12, 215, 290] },
-    sack: { etikett: 'Boxningssäcken', nod: ['sack', 'handskar'], ring: [-187, -100, 66, 58], sak: [-228, -146, 50, 320, -110, -110] },
-    spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-492, -196, 78, 62], sak: [-572, -400, 47, 377, -322, -322] },
-    matta: { etikett: 'Situps på mattan', nod: [], ring: [0, 128, 62, 84], sak: [-85, 85, 0, 8, 2, 250] },
-  },
-  tel: {
-    bank: { etikett: 'Bänkpressen', nod: ['bank'], ring: [60, 26, 62, 50], sak: [-10, 156, 0, 150, -150, 0] },
-    platt: { etikett: 'Hantlarna och hopprepet', nod: ['tredje'], ring: [-144, 34, 70, 52], sak: [-214, -76, 0, 34, -20, 70] },
-    spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-160, -196, 60, 52], sak: [-245, -95, 70, 396, -307, -307] },
-    matta: { etikett: 'Situps på mattan', nod: [], ring: [0, 206, 62, 84], sak: [-85, 85, 0, 8, 75, 322] },
-  },
+  bank: { etikett: 'Bänkpressen', nod: ['bank'], ring: [292, 84, 78, 62], sak: [196, 476, 0, 150, -80, 50] },
+  platt: { etikett: 'Skivstången', nod: ['tredje'], ring: [-420, 104, 116, 44], sak: [-600, -240, 0, 92, -40, 140] },
+  rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-290, 250, 60, 46], sak: [-330, -250, 0, 12, 215, 290] },
+  sack: { etikett: 'Boxningssäcken', nod: ['sack', 'handskar'], ring: [-187, -100, 66, 58], sak: [-228, -146, 50, 320, -110, -110] },
+  spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-492, -196, 78, 62], sak: [-572, -400, 47, 377, -322, -322] },
+  matta: { etikett: 'Situps på mattan', nod: [], ring: [0, 128, 62, 84], sak: [-85, 85, 0, 8, 2, 250] },
 };
 
 export function stationer(G) {
-  const { THREE, V, L, MATT, TEL, folk, nu, golv, lokalt, SK, Bk, IH, OV, PO, SA, BRAK, calm } = G;
-  const S = STATIONER[TEL ? 'tel' : 'dator']; const NAMN = Object.keys(S).filter((n) => n !== 'sack' || SA.finns);
+  const { THREE, V, L, MATT, folk, nu, golv, lokalt, SK, Bk, IH, OV, PO, SA, BRAK, calm } = G;
+  const S = STATIONER; const NAMN = Object.keys(S).filter((n) => n !== 'sack' || SA.finns);
   for (const o1 of folk) o1.vill = o1.bad = o1.gor = null;
 
   // ---------- vem ska vart ----------
@@ -79,8 +71,7 @@ export function stationer(G) {
   // och det två gör ihop: den ena är skickad någonstans, eller så behövs mattan eller någon som passar
   const parSlut = () => folk.some((x) => x.vill && (OV.PR.vem.includes(x) || x.vill === 'matta' || x.vill === 'bank' || (x.vill === 'sack' && OV.PR.vad === 'boll')));
   const brakSlut = () => folk.some((x) => x.vill && (BRAK.par().includes(x) || x.vill === 'matta' || x.vill === 'bank'));
-  // (i telefonen står man för nära hantlarna när man speglar sig)
-  const vantad = (n, o1) => folk.some((x) => x !== o1 && x.vill && (x.vill === n || (TEL && [n, x.vill].every((k) => k === 'platt' || k === 'spegel'))));
+  const vantad = (n, o1) => folk.some((x) => x !== o1 && x.vill && x.vill === n);
   const nagon = () => folk.some((x) => x.vill || x.bad);
 
   // → false om hen redan är där
@@ -103,7 +94,7 @@ export function stationer(G) {
   }
   const bild = new THREE.CanvasTexture(duk); bild.anisotropy = 4; bild.wrapS = THREE.RepeatWrapping;
   function ringen(x, z, rx, rz) {
-    const p = []; const uv = []; const ix = []; const a0 = -2.1 + 0.8 * R(); const f1 = 6 * R(); const f2 = 6 * R(); const K = MATT.kamera.p; const b = TEL ? 2.9 : 2.5; const bz = Math.min(0.24 * rz, (b * Math.hypot(K[1], K[2] - z)) / K[1]);
+    const p = []; const uv = []; const ix = []; const a0 = -2.1 + 0.8 * R(); const f1 = 6 * R(); const f2 = 6 * R(); const K = MATT.kamera.p; const b = 2.5; const bz = Math.min(0.24 * rz, (b * Math.hypot(K[1], K[2] - z)) / K[1]);
     for (let i = 0; i <= N; i++) {
       const u = i / N; const a = a0 + u * (2 * Math.PI + 0.24); const m = 1 + 0.018 * Math.sin(2 * a + f1) + 0.012 * Math.sin(3 * a + f2) + 0.06 * (u - 0.5); const w = Math.min(1, 0.35 + u * 14, 0.2 + (1 - u) * 11); const c = Math.cos(a); const s = Math.sin(a);
       for (const k of [-1, 1]) { p.push(c * (rx * m + k * b * w), 0, s * (rz * m + k * bz * w)); uv.push(u * 1.6, k < 0 ? 0 : 1); }
@@ -123,6 +114,8 @@ export function stationer(G) {
     if (!vald) NAMN.forEach((n, i) => { if (!ringar[n].op) ringar[n].vanta = 0.12 + 0.07 * i; }); else under.p = under.op = 0;
     vald = o1; fran = nu(); pekad = null; G.andrad();
   }
+  // (så länge man sveper åt sidorna ligger ringarna kvar)
+  function kvar() { if (vald) fran = nu(); }
   function slapp() { if (!vald) return false; vald = null; pekad = null; G.andrad(); return true; }
   // de stationer man kan välja just nu
   const syns = (n) => Boolean(vald) && hos(vald) !== n;
@@ -145,7 +138,7 @@ export function stationer(G) {
   const hel = (n) => { const s = S[n].sak; return [...ring(n), ...[0, 1].flatMap((i) => [2, 3].flatMap((j) => [4, 5].map((k) => V(s[i], s[j], s[k]))))]; };
 
   return {
-    NAMN, etikett: (n) => S[n].etikett, ring, hel, valj, slapp, vald: () => vald, syns, peka: (n) => { pekad = n; }, steg, ringar,
+    NAMN, etikett: (n) => S[n].etikett, ring, hel, valj, kvar, slapp, vald: () => vald, syns, peka: (n) => { pekad = n; }, steg, ringar,
     skicka, kan, hos, undan, ivagen, plats, bankSlut, parSlut, brakSlut, nagon, vantad, mot,
   };
 }

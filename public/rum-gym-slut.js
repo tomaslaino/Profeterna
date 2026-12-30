@@ -29,8 +29,8 @@ const SATT = {
 const LIGG = new Set(['rygg', 'magen', 'mage']);
 
 export function utmattad(G) {
-  const { THREE, V, E, folk, SK, MATT, TEL, slump, nu, dt, sp, varld, ur, lokalt, golv, andas, kopia, mix, armarna, hangande, blanda, hall, ga, star, huk, plats, IH, TU, OV, BRAK } = G;
-  const M0 = { x: MATT.matta.x, z: TEL ? 205 : 150 }; const MY = 4; // mitten, och mattans höjd
+  const { THREE, V, E, folk, SK, MATT, slump, nu, dt, sp, varld, ur, lokalt, golv, andas, kopia, mix, armarna, hangande, blanda, hall, ga, star, huk, plats, IH, TU, OV, BRAK } = G;
+  const M0 = { x: MATT.matta.x, z: 150 }; const MY = 4; // mitten, och mattans höjd
 
   // ---------- huvudet mot golvet ----------
 

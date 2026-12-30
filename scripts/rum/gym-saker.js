@@ -20,7 +20,7 @@ export const YTOR = {
 
 const DAMM = 0.09; // hur mycket ljus som syns i dammet under en lampa
 
-export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL, MATT }) {
+export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MATT }) {
   const { nat, lada, pinne, plan, V, grupp } = kit;
   const { TAK, BAK, SB } = MATT;
   let fro = 11; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
@@ -49,7 +49,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   const hi = MATT.hink; const hs = Math.sign(hi.x); const KR = 13;
   for (const q of [-1, 1]) for (const [y, ut, rad, m] of [[TAK - 26, 24, 14, 'lind'], [TAK - 58, 13, 6, 'rost']]) {
     // (på trappans sida slutar rören där taket öppnar sig: de svänger upp genom det)
-    const x = q * (SB - ut); const lack = m === 'rost' && q === hs; const upp = !TEL && q < 0; const kr = m === 'lind' ? 24 : KR; const zu = upp ? MATT.trappa.hal + 30 : 0; const z0 = lack ? hi.ror + KR : upp ? zu + kr : BAK; const ytan = m === 'lind' ? 'zink' : m;
+    const x = q * (SB - ut); const lack = m === 'rost' && q === hs; const upp = q < 0; const kr = m === 'lind' ? 24 : KR; const zu = upp ? MATT.trappa.hal + 30 : 0; const z0 = lack ? hi.ror + KR : upp ? zu + kr : BAK; const ytan = m === 'lind' ? 'zink' : m;
     pinne(V(x, y, z0), V(x, y, BAK + 1490), rad, m, grupp, 32); if (upp) { krok(V(x, y, zu + kr), V(x, y, zu), V(x, y + kr, zu), rad, m); pinne(V(x, y + kr, zu), V(x, TAK, zu), rad, m, grupp, 32); flans(V(x, TAK, zu), V(0, -1, 0), rad, ytan); } else if (!lack) flans(V(x, y, BAK), V(0, 0, 1), rad, ytan);
     for (let z = BAK + 110; z < BAK + 1430; z += 210) if (z > z0 + 12) { pinne(V(x, y, z), V(x, y, z + 4), rad + 1.2, 'jarn', grupp, 30); lada(ut, 3, 4, 'jarn', q * (SB - ut / 2), y, z + 2); }
   }
@@ -62,7 +62,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     for (const a of [0, 1, 2]) pinne(V(9 * Math.cos(a * 2.1), -2 + 9 * Math.sin(a * 2.1), 16), V(0, -2, 16), 1.1, d, v, 8);
   }
   // stupröret i hörnet, från golvet upp i taket
-  const stup = TEL ? -SB + 40 : SB - 50; const vz = BAK + 30;
+  const stup = SB - 50; const vz = BAK + 30;
   pinne(V(stup, 0, vz), V(stup, TAK, vz), 13, 'rorm', grupp, 36); flans(V(stup, TAK, vz), V(0, -1, 0), 13, 'rorm');
   for (const y of [26, 250]) { pinne(V(stup, y, vz), V(stup, y + 15, vz), 16.4, 'rorm', grupp, 36); pinne(V(stup, y + 15, vz), V(stup, y + 17, vz), 14.6, 'rorm', grupp, 36); }
   for (const y of [150, 380]) { lada(34, 4, 3, 'jarn', stup, y, BAK + 14); pinne(V(stup, y - 2, vz), V(stup, y + 2, vz), 14, 'jarn', grupp, 36); }
@@ -70,17 +70,17 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   // Glödlamporna (skärmarna är med i stomme), och ljuset som syns i dammet under dem: en strut som tonar ut mot golvet
   const ror = [];
   const strut = duk(256, 256, (g) => {
-    const im = g.createImageData(256, 256); const r0 = 40; const r1 = TEL ? 180 : 230;
+    const im = g.createImageData(256, 256); const r0 = 40; const r1 = 230;
     for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const v = j / 255; const k = Math.max(0, 1 - Math.abs((i / 255) * 2 - 1) / ((r0 + (r1 - r0) * v) / r1)); const p = (j * 256 + i) * 4; const a = 255 * (k * k * (3 - 2 * k)) * (1 - v) ** 1.3; im.data[p] = im.data[p + 1] = im.data[p + 2] = a; im.data[p + 3] = 255; }
     g.putImageData(im, 0, 0);
   });
   for (const [x, z, y, damm = 1] of MATT.lampor) {
     const b = new THREE.Mesh(new THREE.SphereGeometry(8, 24, 16), lys('#ffe3b4', 9)); b.scale.y = 1.15; b.position.set(x, y + 15, z); grupp.add(b);
     ror.push({ x, y: y + 26, z, l: 10, f: [1, 0.86, 0.62], s: 1.05 });
-    if (damm) { const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(strut), color: new THREE.Color('#ffe2ac').multiplyScalar(DAMM * damm), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }); const q = new THREE.Mesh(new THREE.PlaneGeometry(TEL ? 360 : 460, y), m); q.position.set(x, y / 2, z - 30); grupp.add(q); }
+    if (damm) { const m = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(strut), color: new THREE.Color('#ffe2ac').multiplyScalar(DAMM * damm), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }); const q = new THREE.Mesh(new THREE.PlaneGeometry(460, y), m); q.position.set(x, y / 2, z - 30); grupp.add(q); }
   }
   // eldosan i taket och röret ner till klockan
-  if (!TEL) { const K = MATT.klocka; const kx = K.x; const z = BAK + 3; pinne(V(kx, K.y + 30 * K.s, z), V(kx, TAK, z), 1.7, 'rorm', grupp, 12); for (let y = K.y + 60; y < TAK - 50; y += 60) lada(9, 3, 2.6, 'zink', kx, y, z); lada(20, 20, 9, 'bakelit', kx, TAK - 70, BAK + 5, grupp, 2); }
+  { const K = MATT.klocka; const kx = K.x; const z = BAK + 3; pinne(V(kx, K.y + 30 * K.s, z), V(kx, TAK, z), 1.7, 'rorm', grupp, 12); for (let y = K.y + 60; y < TAK - 50; y += 60) lada(9, 3, 2.6, 'zink', kx, y, z); lada(20, 20, 9, 'bakelit', kx, TAK - 70, BAK + 5, grupp, 2); }
 
   // ---------- fönstret ----------
   // (rutan täcks av public/rum-gym-fonster.js, med dem som går förbi)
@@ -121,7 +121,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     lada(24, 6, 10, 'svamp', T.w * 0.2, -T.h / 2 - 6.6, 13, g, 1.5); lada(24, 2, 10, 'ramv', T.w * 0.2, -T.h / 2 - 3, 13, g, 0.8);
   }
   { const K = MATT.klocka; const g = G(K.x, K.y, BAK + 12); g.scale.setScalar(K.s); lada(138, 60, 20, 'svart', 0, 0, 0, g, 5); lada(126, 48, 2, 'gummi', 0, 0, 9.6, g, 0.5); for (const s of [-1, 1]) for (const q of [-1, 1]) { const b = pinne(V(s * 63.5, q * 25, 9.8), V(s * 63.5, q * 25, 10.8), 1.5, 'zink', g, 12); b.castShadow = false; } }
-  if (!TEL) {
+  {
     { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g); }), { r: 0.6 }); }
     lapp(58, 43, MATT.lapp.x, MATT.lapp.y, 'krita', -0.05, 4).material = karta(duk(640, 480, (g, W, H) => { papper(g, W, H, '#f4efdd'); g.fillStyle = '#23201a'; g.textAlign = 'center'; g.font = '700 116px Caveat'; g.fillText('Torka av', W / 2, 216); g.fillText('bänken!', W / 2, 340); g.fillStyle = 'rgba(214,196,120,.6)'; g.fillRect(W / 2 - 70, 0, 140, 46); }), { r: 0.85 });
   }
@@ -138,7 +138,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
     for (const q of [-1, 1]) { const b = nat(svarv(THREE, [[0, 7], [11.6, 7], [14, 4.8], [14, -4.8], [11.6, -7], [3, -7]], 6), 'gummi', h); b.position.y = q * 20; b.rotation.y = Math.PI / 6; }
     const n = nat(new THREE.PlaneGeometry(15, 11), 'svart', h, false); n.material = karta(duk(240, 176, (c, W, H) => { c.fillStyle = '#d9d5c6'; c.textAlign = 'center'; c.font = '150px "Alfa Slab One"'; c.fillText(kg, W / 2, 142); }), { r: 0.7, klar: true }); n.position.y = 27.15; n.rotation.x = -Math.PI / 2; n.receiveShadow = true;
   };
-  if (!TEL) {
+  {
     // ribbstolen från skolans gymnastiksal (stolparna och ribborna är med i stomme): fästena i väggen
     const [rv, rz] = MATT.ribbstol; const rs = G(rv * SB, 0, rz); rs.rotation.y = -rv * Math.PI / 2;
     for (const y of [70, 320]) for (const q of [-62, 62]) lada(11, 4, 12, 'jarn', q, y, 6, rs);
@@ -205,50 +205,42 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
 
   // Strömbrytaren och uttaget på väggen, och sladden till bandspelaren
   {
-    const B = MATT.band; const ux = TEL ? B.x - 60 : B.x + 118; const uy = TEL ? 214 : 52;
+    const B = MATT.band; const ux = B.x + 118; const uy = 52;
     lada(13, 13, 4, 'krita', ux, uy, BAK + 2, grupp, 1.6); const h = sv([[0, 0.6], [4, 0.6], [4.6, 1.4], [5, 0.4]], 32, 'krita', grupp, ux, uy, BAK + 4, Math.PI / 2);
     h.castShadow = false; const v = lada(6, 6, 6, 'plast', ux, uy, BAK + 7, grupp, 2);
     v.castShadow = true;
-    const kurva = new THREE.CatmullRomCurve3(TEL ? [V(B.x - 70, B.y + 12, B.z - 14), V(B.x - 84, B.y - 20, BAK + 5), V(B.x - 80, B.y - 90, BAK + 3), V(ux - 4, uy + 10, BAK + 4), V(ux, uy, BAK + 9)] : [V(B.x + 70, B.y + 10, B.z - 14), V(B.x + 92, B.y - 8, BAK + 8), V(B.x + 100, B.y - 80, BAK + 4), V(B.x + 108, 24, BAK + 5), V(ux + 6, 34, BAK + 8), V(ux, uy, BAK + 9)]);
+    const kurva = new THREE.CatmullRomCurve3([V(B.x + 70, B.y + 10, B.z - 14), V(B.x + 92, B.y - 8, BAK + 8), V(B.x + 100, B.y - 80, BAK + 4), V(B.x + 108, 24, BAK + 5), V(ux + 6, 34, BAK + 8), V(ux, uy, BAK + 9)]);
     nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart');
   }
-  // Trappan upp till gatan (stegen, muren och trapphuset är med i stomme): järn i kanten på varje steg, räcket, och i datorn
+  // Trappan upp till gatan (stegen, muren och trapphuset är med i stomme): järn i kanten på varje steg, räcket, och
   // porten från insidan. gata: ljuset i trapphuset (p varifrån, m vart, s hur starkt, v hur brett; gym.html).
-  const T = MATT.trappa; const H = trapphuset(TEL, MATT); let gata;
+  const T = MATT.trappa; const H = trapphuset(MATT); let gata;
   {
     // ett rör med rundade ändar
     const stang = (a, b, r) => { pinne(a, b, r, 'jarn', grupp, 18); for (const q of [a, b]) { const k = nat(new THREE.SphereGeometry(r, 16, 12), 'jarn'); k.position.copy(q); } };
-    if (TEL) {
-      const zm = BAK + T.bred / 2; const zr = BAK + T.bred - 5; const P = (i, o) => { const [x, y] = H.nos(i); return V(x + T.djup / 2, y + o, zr); }; const n = H.n - 1;
-      for (let i = 0; i < H.n; i++) { const [x, y] = H.nos(i); lada(4, 1.6, T.bred - 3, 'stal', x + 1.6, y - 0.1, zm, grupp, 0.6); }
-      stang(P(0, 0), P(0, 96), 2.6); stang(P(0, 92), P(n, 92), 2.2); stang(P(0, 47), P(n, 47), 1.4); for (let i = 2; i < H.n; i += 2) pinne(P(i, 0), P(i, 92), 1.5, 'jarn', grupp, 12);
-      lada(6, 7, T.bred + 8, 'jarn', SB - 1, T.ut + 3, zm); lada(6, T.ut, 7, 'jarn', SB - 1, T.ut / 2, BAK + T.bred + 4);
-      gata = { p: [SB + 190, 640, zm + 4], m: [T.x + 60, 30, zm + 10], s: 1.5e6, v: 0.62 };
-    } else {
-      const xm = (T.x0 + T.x1) / 2; const w = T.x1 - T.x0;
-      for (let i = 0; i < H.n; i++) { const [d, y] = H.nos(i); lada(w - 3, 1.6, 4, 'stal', xm, y - 0.1, BAK + d - 1.6, grupp, 0.6); }
-      // räcket står på muren: vågrätt på vilplanet och sedan längs stegen, med en böj längst ner
-      const xr = H.X - 4.5; const fot = H.fot - 10; const y = (d) => (d <= T.plan ? T.topp : T.topp - ((d - T.plan) / T.djup) * H.h) + 2; const P = (d, o) => V(xr, y(d) + o, BAK + d);
-      for (const [o, r] of [[90, 2.3], [46, 1.4]]) { stang(P(7, o), P(T.plan, o), r); stang(P(T.plan, o), P(fot, o), r); }
-      stang(P(fot, 90), P(fot, 0), 2.3); for (const d of [7, T.plan]) pinne(P(d, 0), P(d, 90), 2, 'jarn', grupp, 14); for (let i = 1; i < 7; i++) { const d = T.plan + ((fot - T.plan) * i) / 7; pinne(P(d, 0), P(d, 90), 1.5, 'jarn', grupp, 12); }
-      // Porten: två dörrblad i brunt trä med frostade rutor, som ljuset från gatan lyser igenom, och det välvda fönstret över
-      const G0 = T.topp; const DW = 96; const DH = 210; const z = BAK;
-      const ruta = (bw, bh, x, yy, valv) => {
-        const g = valv ? new THREE.ShapeGeometry(new THREE.Shape().moveTo(-bw / 2, 0).lineTo(bw / 2, 0).lineTo(bw / 2, bh * 0.45).quadraticCurveTo(bw / 2, bh, 0, bh).quadraticCurveTo(-bw / 2, bh, -bw / 2, bh * 0.45).lineTo(-bw / 2, 0), 20) : new THREE.PlaneGeometry(bw, bh);
-        const m = new THREE.Mesh(g, valv ? lys('#e3b26c', 0.9) : karta(duk(192, 512, (c, W, HH) => { const l = c.createLinearGradient(0, 0, 0, HH); l.addColorStop(0, '#cf9e5c'); l.addColorStop(0.45, '#ecc384'); l.addColorStop(1, '#a98a5e'); c.fillStyle = l; c.fillRect(0, 0, W, HH); const q = c.createRadialGradient(W * 0.6, HH * 0.3, 0, W * 0.6, HH * 0.3, W * 0.9); q.addColorStop(0, 'rgba(255,240,205,.65)'); q.addColorStop(1, 'rgba(255,240,205,0)'); c.fillStyle = q; c.fillRect(0, 0, W, HH); for (let x = 0; x < W; x += 3) { c.fillStyle = `rgba(70,44,16,${0.03 + 0.05 * Math.abs(Math.sin(x * 12.9))})`; c.fillRect(x, 0, 1.5, HH); } }), { lyser: 1.1 })); m.position.set(x, yy, z + 9.4); grupp.add(m);
-      };
-      lada(DW + 13, 5, 14, 'betong', xm, G0 + 2, z + 6, grupp, 1); for (const s of [-1, 1]) lada(7, DH + 4, 11, 'ek', xm + s * (DW / 2 + 3.5), G0 + DH / 2, z + 5.5, grupp, 1.2); lada(DW + 14, 9, 12, 'ek', xm, G0 + DH + 4, z + 6, grupp, 1.2);
-      for (const s of [-1, 1]) {
-        const cx = xm + (s * DW) / 4; const bw = DW / 2 - 1.2; const kar = 7.5; const mb = bw - 2 * kar;
-        lada(bw, DH - 6, 3, 'ek', cx, G0 + DH / 2 + 2, z + 6, grupp, 0.6); for (const q of [-1, 1]) lada(kar, DH - 6, 3, 'ek', cx + q * (bw / 2 - kar / 2), G0 + DH / 2 + 2, z + 9, grupp, 0.8);
-        for (const [y0, hh] of [[9, 12], [82, 10], [DH - 6, 9]]) lada(mb + 1, hh, 3, 'ek', cx, G0 + y0, z + 9, grupp, 0.8); lada(mb - 5, 52, 2.4, 'ek', cx, G0 + 46, z + 8, grupp, 1.2);
-        ruta(mb, DH - 98, cx, G0 + 87 + (DH - 98) / 2, false); lada(mb, 2.6, 3, 'ek', cx, G0 + 146, z + 10, grupp, 0.6);
-      }
-      // (handtaget och låset, och sparkplåten nertill)
-      pinne(V(xm + 5, G0 + 98, z + 10), V(xm + 5, G0 + 98, z + 16), 1.3, 'krom', grupp, 14); pinne(V(xm + 5, G0 + 98, z + 15), V(xm + 17, G0 + 98, z + 15), 1.2, 'krom', grupp, 14); lada(5, 17, 1.2, 'krom', xm + 5, G0 + 94, z + 10.8, grupp, 0.5);
-      ruta(DW - 6, 58, xm, G0 + DH + 9, true); lada(3, 58, 4, 'ek', xm, G0 + DH + 37, z + 9, grupp, 0.6);
-      gata = { p: [xm + 8, 745, -125], m: [xm, 120, -110], s: 1e6, v: 0.85 };
+    const xm = (T.x0 + T.x1) / 2; const w = T.x1 - T.x0;
+    for (let i = 0; i < H.n; i++) { const [d, y] = H.nos(i); lada(w - 3, 1.6, 4, 'stal', xm, y - 0.1, BAK + d - 1.6, grupp, 0.6); }
+    // räcket står på muren: vågrätt på vilplanet och sedan längs stegen, med en böj längst ner
+    const xr = H.X - 4.5; const fot = H.fot - 10; const y = (d) => (d <= T.plan ? T.topp : T.topp - ((d - T.plan) / T.djup) * H.h) + 2; const P = (d, o) => V(xr, y(d) + o, BAK + d);
+    for (const [o, r] of [[90, 2.3], [46, 1.4]]) { stang(P(7, o), P(T.plan, o), r); stang(P(T.plan, o), P(fot, o), r); }
+    stang(P(fot, 90), P(fot, 0), 2.3); for (const d of [7, T.plan]) pinne(P(d, 0), P(d, 90), 2, 'jarn', grupp, 14); for (let i = 1; i < 7; i++) { const d = T.plan + ((fot - T.plan) * i) / 7; pinne(P(d, 0), P(d, 90), 1.5, 'jarn', grupp, 12); }
+    // Porten: två dörrblad i brunt trä med frostade rutor, som ljuset från gatan lyser igenom, och det välvda fönstret över
+    const G0 = T.topp; const DW = 96; const DH = 210; const z = BAK;
+    const ruta = (bw, bh, x, yy, valv) => {
+      const g = valv ? new THREE.ShapeGeometry(new THREE.Shape().moveTo(-bw / 2, 0).lineTo(bw / 2, 0).lineTo(bw / 2, bh * 0.45).quadraticCurveTo(bw / 2, bh, 0, bh).quadraticCurveTo(-bw / 2, bh, -bw / 2, bh * 0.45).lineTo(-bw / 2, 0), 20) : new THREE.PlaneGeometry(bw, bh);
+      const m = new THREE.Mesh(g, valv ? lys('#e3b26c', 0.9) : karta(duk(192, 512, (c, W, HH) => { const l = c.createLinearGradient(0, 0, 0, HH); l.addColorStop(0, '#cf9e5c'); l.addColorStop(0.45, '#ecc384'); l.addColorStop(1, '#a98a5e'); c.fillStyle = l; c.fillRect(0, 0, W, HH); const q = c.createRadialGradient(W * 0.6, HH * 0.3, 0, W * 0.6, HH * 0.3, W * 0.9); q.addColorStop(0, 'rgba(255,240,205,.65)'); q.addColorStop(1, 'rgba(255,240,205,0)'); c.fillStyle = q; c.fillRect(0, 0, W, HH); for (let x = 0; x < W; x += 3) { c.fillStyle = `rgba(70,44,16,${0.03 + 0.05 * Math.abs(Math.sin(x * 12.9))})`; c.fillRect(x, 0, 1.5, HH); } }), { lyser: 1.1 })); m.position.set(x, yy, z + 9.4); grupp.add(m);
+    };
+    lada(DW + 13, 5, 14, 'betong', xm, G0 + 2, z + 6, grupp, 1); for (const s of [-1, 1]) lada(7, DH + 4, 11, 'ek', xm + s * (DW / 2 + 3.5), G0 + DH / 2, z + 5.5, grupp, 1.2); lada(DW + 14, 9, 12, 'ek', xm, G0 + DH + 4, z + 6, grupp, 1.2);
+    for (const s of [-1, 1]) {
+      const cx = xm + (s * DW) / 4; const bw = DW / 2 - 1.2; const kar = 7.5; const mb = bw - 2 * kar;
+      lada(bw, DH - 6, 3, 'ek', cx, G0 + DH / 2 + 2, z + 6, grupp, 0.6); for (const q of [-1, 1]) lada(kar, DH - 6, 3, 'ek', cx + q * (bw / 2 - kar / 2), G0 + DH / 2 + 2, z + 9, grupp, 0.8);
+      for (const [y0, hh] of [[9, 12], [82, 10], [DH - 6, 9]]) lada(mb + 1, hh, 3, 'ek', cx, G0 + y0, z + 9, grupp, 0.8); lada(mb - 5, 52, 2.4, 'ek', cx, G0 + 46, z + 8, grupp, 1.2);
+      ruta(mb, DH - 98, cx, G0 + 87 + (DH - 98) / 2, false); lada(mb, 2.6, 3, 'ek', cx, G0 + 146, z + 10, grupp, 0.6);
     }
+    // (handtaget och låset, och sparkplåten nertill)
+    pinne(V(xm + 5, G0 + 98, z + 10), V(xm + 5, G0 + 98, z + 16), 1.3, 'krom', grupp, 14); pinne(V(xm + 5, G0 + 98, z + 15), V(xm + 17, G0 + 98, z + 15), 1.2, 'krom', grupp, 14); lada(5, 17, 1.2, 'krom', xm + 5, G0 + 94, z + 10.8, grupp, 0.5);
+    ruta(DW - 6, 58, xm, G0 + DH + 9, true); lada(3, 58, 4, 'ek', xm, G0 + DH + 37, z + 9, grupp, 0.6);
+    gata = { p: [xm + 8, 745, -125], m: [xm, 120, -110], s: 1e6, v: 0.85 };
   }
   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
   { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
@@ -263,18 +255,18 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { TEL
   return { ror, gata, RAND };
 }
 
-// Rummets främre del, bakom kameran: den syns bara i spegeln. En vägg till, och klädskåpen med bänken framför (i datorn
-// längs vänstra väggen, i telefonen mitt emot spegeln).
-export function framsidan(kit, { THREE }, { TEL, MATT }) {
+// Rummets främre del, bakom kameran: den syns bara i spegeln. En vägg till, och klädskåpen med bänken framför (längs
+// vänstra väggen).
+export function framsidan(kit, { THREE }, { MATT }) {
   const { nat, lada, pinne, plan, V, grupp } = kit; const { TAK, BAK, SB } = MATT; const fram = BAK + 1500;
   plan(2 * SB, TAK, 'vagg', 0, TAK / 2, fram).rotation.y = Math.PI;
-  const g = new THREE.Group(); grupp.add(g); if (TEL) { g.position.set(-470, 0, fram); g.rotation.y = Math.PI; g.scale.x = -1; } else { g.position.set(-SB, 0, 330); g.rotation.y = Math.PI / 2; g.scale.x = -1; }
-  const n = TEL ? 11 : 17; const B = 41; const H = 192; const D = 44;
+  const g = new THREE.Group(); grupp.add(g); g.position.set(-SB, 0, 330); g.rotation.y = Math.PI / 2; g.scale.x = -1;
+  const n = 17; const B = 41; const H = 192; const D = 44;
   lada(n * B, 12, D - 6, 'svart', (n * B) / 2, 6, D / 2, g);
   for (let i = 0; i < n; i++) {
     const x = (i + 0.5) * B; const s = nat(new THREE.BoxGeometry(B, H, D - 3), 'stal', g); s.position.set(x, 12 + H / 2, (D - 3) / 2);
     // (en dörr står på glänt)
-    const d = new THREE.Group(); d.position.set(x - B / 2 + 1.4, 12 + H / 2, D - 2); g.add(d); if (i === (TEL ? 7 : 4)) d.rotation.y = -0.5;
+    const d = new THREE.Group(); d.position.set(x - B / 2 + 1.4, 12 + H / 2, D - 2); g.add(d); if (i === 4) d.rotation.y = -0.5;
     lada(B - 2.8, H - 5, 2.4, i % 5 === 3 ? 'jarn' : 'stal', (B - 2.8) / 2, 0, 0, d, 0.8);
     for (let j = 0; j < 5; j++) { lada(19, 1.5, 1, 'svart', (B - 2.8) / 2, H / 2 - 16 - j * 4.2, 1.1, d, 0.2); lada(19, 1.5, 1, 'svart', (B - 2.8) / 2, -H / 2 + 16 + j * 4.2, 1.1, d, 0.2); }
     lada(2.6, 11, 3, 'krom', B - 7.5, 4, 2.2, d, 0.8); lada(9, 5, 0.8, 'emaljin', (B - 2.8) / 2, H / 2 - 44, 1.5, d, 0.3);
