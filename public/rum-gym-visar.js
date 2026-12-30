@@ -42,7 +42,7 @@ export function visar(G) {
     // höger, vänster, höger: en i taget, och kroppen med
     vaxlar: {
       tid: 0.7, lang: 0.75, titt: (s) => (s > 0.1 ? 1 : 0), sida: (u) => (vagen(u) > 0 ? 1 : 0),
-      arm(p, F, u) { const x = vagen(u); p.ax += 2 + 1.5 * u.k; p.lut -= 0.04 * u.k; p.sida -= 0.09 * x * u.k; p.vrid += 0.13 * x * u.k; p.hx -= 3.5 * x * u.k; return [0, 1].map((i) => { const s = sp(i); const k = u.k * hans(u, i); return arm(p, F, i, V(s, -0.12 + 0.42 * k + 0.012 * u.d, 0.18), V(s * (0.62 - 0.7 * k), 1, 0.2 - 0.06 * k), V(0, 0.1, s)); }); },
+      arm(p, F, u) { const x = vagen(u); p.ax += 2 + 1.5 * u.k; p.lut -= 0.04 * u.k; p.sida -= 0.09 * x * u.k; p.vrid += 0.13 * x * u.k; p.hx -= 3.5 * x * u.k; return [0, 1].map((i) => { const s = sp(i); const k = u.k * hans(u, i); return arm(p, F, i, V(s, -0.28 + 0.58 * k + 0.012 * u.d, 0.18), V(s * (0.62 - 0.7 * k), 1, 0.2 - 0.06 * k), V(0, 0.1, s)); }); },
       svall: (u, i) => hans(u, i),
     },
     // nävarna i midjan, och bröstmusklerna hoppar var för sig, fortare och fortare
