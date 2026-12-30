@@ -441,9 +441,11 @@ export function lokal(v, { TEL, MATT, frys = null, stilla = false }) {
   // (en egen duk framför den bakade rutan, bakom gallret: rum-gym-fonster.js)
   const gata = gatan({ W: FW, H: FH, px: LATT ? 2 : 3, frys, stilla });
   const gataT = new THREE.CanvasTexture(gata.duk); Object.assign(gataT, { colorSpace: THREE.SRGBColorSpace, generateMipmaps: false, minFilter: THREE.LinearFilter });
-  // (in under karmen på alla sidor, så att den bakade rutan inte skymtar i kanten)
-  const ruta = new THREE.Mesh(new THREE.PlaneGeometry(FW + 5, FH + 5), new THREE.MeshBasicMaterial({ map: gataT, toneMapped: false }));
+  const ruta = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH), new THREE.MeshBasicMaterial({ map: gataT, toneMapped: false }));
   ruta.position.set(fo.x, fo.y, BAK + 3 * fo.s); ruta.scale.setScalar(fo.s); ruta.visible = false; ror.add(ruta);
+  // (karmens överkant nertill: i den bakade bilden har den en rand av snön som låg där)
+  const list = new THREE.Mesh(new THREE.PlaneGeometry(FW + 4, 3), new THREE.MeshBasicMaterial({ color: '#0b0906', toneMapped: false }));
+  list.position.set(fo.x, fo.y - (FH / 2 - 0.6) * fo.s, BAK + 14.6 * fo.s); list.scale.setScalar(fo.s); ror.add(list);
 
   // ---------- stängerna och hantlarna ----------
 
