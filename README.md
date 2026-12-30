@@ -2750,6 +2750,15 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   på gymmet - som om vi vore proffs". Se *Proffsminerna* under [Gymmet](#gymmet). Halvbråken slutar med en nick i stället för
   skratt. Provat i headless Chrome i dator- och telefonstorlek: alla fem halvbråken och sjutton simulerade minuter. Inte provat i
   en riktig telefon.
+- **Helt slut i gymmet (2026-12-30, användarens önskemål):** "Kan du få någon som då och då är helt utmattad på gymmet som
+  bara sitter/ligger ner". Se *Den som är helt slut* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och
+  telefonstorlek, över två timmar simulerad tid: inga ryck, ingen går på den som ligger, inga händer eller huvuden genom
+  golvet, och den som kallas till mattan eller stången är på benen inom några sekunder. Inte provat i en riktig telefon.
+- **Den man väljer i gymmet spänner sig (2026-12-30, användarens önskemål):** "När man väljer någon i gymmet ska personen göra
+  olika spännrörelser - såsom att de hade mycket muskler (även om de kanske inte har det...)". Se *Uppvisningen* under
+  [Gymmet](#gymmet). Vid bordet i affären ger de tecken som förut. Samtidigt rättades att den som stod vid spegeln när man kom
+  in kunde flyttas ett steg i ett hopp. Provat i headless Chrome i dator- och telefonstorlek, med riktiga musklick och med
+  slumpade klick i fem simulerade minuter. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9007,6 +9016,16 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
   direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. Telefonen på höjden har ingen
   säck, för där finns ingen plats. I provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
+- **Den som är helt slut** (2026-12-30, [public/rum-gym-slut.js](public/rum-gym-slut.js)): då och då, efter ett tungt set, går
+  någon till mattan, står med händerna på knäna och sätter sig eller faller ihop. Där blir hen kvar ungefär en minut medan de
+  andra två fortsätter. Fem ställningar (`STALL`): sitter med huvudet hängande, sitter med händerna bakom sig och näsan i
+  vädret, på rygg med armarna utåt, på rygg med händerna på magen, och på mage med kinden i mattan. Var och en har sina sätt
+  (`SATT`), aldrig samma person två gånger i rad (`lust`), och en till tre minuter mellan gångerna. Ibland ligger någon redan
+  där när man kommer in. Hen lyfter huvudet någon gång för att se hur det går för de andra, och ibland kommer hen halvvägs upp
+  och faller tillbaka (`forsok`). Huvudet vilar mot golvet hur stort det än är (`vilar`). De andra går runt den som ligger
+  (`o1.ytor` i `staende`), gör inga situps där och börjar inget halvbråk, men medicinbollen kastar de gärna över hen. Kallas
+  någon till mattan eller stången reser hen sig direkt. Väljer man den som ligger försöker hen spänna ena armen, och tappar den
+  (`nere` i rum-gym-visar.js). I provläget: `__gym.UT.tvinga(person, ['bakat', 'rygg'])`.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
@@ -9046,16 +9065,24 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
 - **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
   knappt en fjärdedel mindre.
-- **Klicka på gänget** ([public/rum-gym-klick.js](public/rum-gym-klick.js)): som vid bordet i affären. Hen ger ett tecken
-  (samma som där, och biceps), och du blir den du klickade på om hen inte har lämnat in (`RumFolk.valj`): valet är detsamma
-  i båda rummen. Då dras ett kritstreck under namnet på tavlan, och figuren tittar på markören eller fingret. Ett klick där
-  inget går att klicka gör dig till ingen igen. Ingen släpper stången för att vinka: den som håller i något nickar och ger
-  tecknet när händerna är fria (`sen`), den som passar släpper med ena handen så länge stången går lätt, den som ligger på
-  mattan skakar på huvudet, och den som är slut ber en vänta. Tecknet ligger ovanpå det hen gör och ändrar aldrig `o1.P`.
+- **Klicka på gänget** ([public/rum-gym-klick.js](public/rum-gym-klick.js)): som vid bordet i affären blir du den du klickade
+  på, om hen inte har lämnat in (`RumFolk.valj`): valet är detsamma i båda rummen. Men i stället för ett tecken spänner hen
+  sig (se *Uppvisningen*). Då dras ett kritstreck under namnet på tavlan, och figuren tittar på markören eller fingret. Ett klick där
+  inget går att klicka gör dig till ingen igen. Ingen släpper stången för att visa upp sig: den som håller i något nickar
+  medan bröstmusklerna hoppar, och spänner sig när händerna är fria (`sen`, inom en halv minut), den som passar släpper med ena
+  handen så länge stången går lätt, och den som gör sina armhävningar skakar på huvudet.
   **Ett klick till på dig själv** och du går till mattan och gör tio, som ett tryck på din rad på tavlan (`sjalv` i
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
-  hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar ger ett tecken som
+  hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar spänner sig som
   vanligt. Ett klick på någon annan rör aldrig skulden.
+- **Uppvisningen** (2026-12-30, [public/rum-gym-visar.js](public/rum-gym-visar.js)): den man väljer vänder sig mot en och visar
+  två eller tre poser, som om det fanns hur mycket muskler som helst att visa. Där är spegelns sju, och fem som bara görs för
+  publik (`NYA`): armarna växelvis, bröstmusklerna som hoppar var för sig, bröstet från sidan, armen som vevas i gång och
+  smäller upp, och pekfingret på den egna muskeln. Var och en har en blandad lek, så att inget kommer om förrän alla har varit
+  med, och ett eget sätt (`SATT`): DL gör det grundligt och pustar efteråt, DT hinner med tre och är nöjd med allihop, DJ ser
+  sig om först. Den som är slut orkar inte riktigt (`orkar`), och den som ligger på mattan får bara upp ena armen (`nere`).
+  Ett klick till mitt i går vidare till nya poser. Allt räknas ur hur länge uppvisningen har pågått och ligger ovanpå det hen
+  gör: `o1.P` ändras aldrig. Mät och blanda handleden (`p + led·q`), inte `p`: den punkten hoppar när handen knyts.
 - **Fönstret** ([public/rum-gym-fonster.js](public/rum-gym-fonster.js)): utanför går samma människor som går förbi affären i
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden

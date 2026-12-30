@@ -91,6 +91,17 @@ export function visar(G) {
       arm(p, F, u) { const s = sp(u.i); const n = mjuk((u.s - 0.95) / 0.5); const k = u.k * (1 - n); const d = 0.045 * u.d * (1 - n); p.ax += 1.5 * k - 3 * n; p.lut += 0.05 + 0.08 * n; p.sida -= s * 0.05 * k; const a = [0, 1].map((i) => hoften(p, F, i)); a[u.i] = arm(p, F, u.i, V(s * (1 - 0.45 * n), -0.12 + 0.14 * k + d - 0.75 * n, 0.2), V(s * (0.5 - 0.3 * k) + d, 1 - 0.75 * n, 0.25 + 0.4 * n), V(0, 0.1, s)); return a; },
       svall: (u, i) => (i === u.i ? 0.45 * (1 - mjuk((u.s - 0.9) / 0.3)) : 0),
     },
+    // sitter eller ligger på mattan: samma försök med ena armen, åt taket. På rygg överarmen rakt upp, på mage armbågen i
+    // golvet och underarmen upp.
+    nere: {
+      tid: 0.9, lang: 0.5,
+      arm(p, F, u) {
+        const s = sp(u.i); const a = NYA.orkar.arm(p, F, u); const w = mjuk((Math.abs(u.fram) - 0.6) / 0.3); if (!w) return a;
+        const n = mjuk((u.s - 1) / 0.45); const d = 0.05 * u.d * (1 - n); const [ud, fd] = u.fram > 0 ? [V(s * (0.5 + 0.4 * n), -0.1, 1 - 0.7 * n), V(s * (0.15 + 0.5 * n) + d, 0.8 - 0.3 * n, 0.25 + 0.2 * u.k + d - 0.7 * n)] : [V(s, 0.25, 0), V(s * (-0.1 + 0.3 * n) + d, 0.2 - 1.1 * n + d, -1 + 0.9 * n)];
+        const b = arm(p, F, u.i, ud, fd, u.fram > 0 ? V(0, 0.1, s) : V(s, 0, 0)); a[u.i] = w < 1 ? { ...b, p: a[u.i].p.clone().lerp(b.p, w) } : b; return a;
+      },
+      svall: (u, i) => NYA.orkar.svall(u, i),
+    },
   };
   // vilken arm det är just nu: −1 (den vänstra) till 1
   function vagen(u) { return Math.max(-1, Math.min(1, 1.7 * Math.sin(u.s * 4.5 + 0.5) * sp(u.i))); }
@@ -98,7 +109,7 @@ export function visar(G) {
   // spegelns poser tittar på armen lika länge här
   const TITT = { arm: (s, tid) => (s > 0.15 && s < tid * 0.6 ? 1 : 0), puss: (s) => (s > 0.35 && s < 1.05 ? 1.2 : 0) };
   const POSE = Object.fromEntries([...Object.entries(PO.POSE), ...Object.entries(NYA)].map(([n, A]) => [n, { lang: n === 'puss' ? 0.4 : 0, ...A, titt: typeof A.titt === 'string' ? TITT[A.titt] : A.titt || null }]));
-  const ALLA = Object.keys(POSE).filter((n) => n !== 'orkar');
+  const ALLA = Object.keys(POSE).filter((n) => n !== 'orkar' && n !== 'nere');
 
   // ---------- raden ----------
 
@@ -112,7 +123,7 @@ export function visar(G) {
   }
   // Raden för ett klick. en: bara den armen är ledig. forra: posen hen redan står i.
   function rad(o1, h, forra = null) {
-    const Z = SATT[o1.k]; const slut = o1.slut > 0.42; const namn = h.en != null ? [slut ? 'orkar' : 'en'] : slut ? ['orkar'] : Array.from({ length: Z.antal }, () => nasta(o1));
+    const Z = SATT[o1.k]; const slut = o1.slut > 0.42; const namn = h.en != null ? [G.nere(o1) ? 'nere' : slut ? 'orkar' : 'en'] : slut ? ['orkar'] : Array.from({ length: Z.antal }, () => nasta(o1));
     h.prog = forra ? [forra] : []; let T = 0; let i = Math.random() < 0.5 ? 0 : 1; h.ner = 1e9;
     for (const n of namn) {
       i = 1 - i; const S = { namn: n, i: h.en != null ? h.en : i, fran: T, upp: POSE[n].tid * 1.1, tid: slump(...Z.tid) + POSE[n].lang, min: Z.min[Math.floor(slump(0, Z.min.length))], fas: slump(0, 9), takt: slump(5, 6.4) }; h.prog.push(S);
@@ -135,10 +146,12 @@ export function visar(G) {
 
   // ---------- läget ----------
 
+  const ax = V(0, 0, 0);
+  // (fram: hur mycket bröstet är vänt uppåt, 1 på rygg och −1 på mage)
   function ta(o1, h, n, T) {
     const S = h.prog[n]; const A = POSE[S.namn]; const Z = SATT[o1.k]; const s = Math.max(0, T - S.fran - S.upp * 0.8);
     const k = Z.kraft * (0.15 + 0.85 * mjuk(s / 0.3)) * (0.9 + 0.12 * Math.sin(s * S.takt) * mjuk(s - 0.3)) * (1 - 0.65 * slappt(h, n, T));
-    return { S, A, u: { namn: S.namn, i: S.i, k, s, d: darr(nu(), S.fas) * mjuk((s - 0.3) * 1.3) * (1 - slappt(h, n, T)) } };
+    return { S, A, u: { namn: S.namn, i: S.i, k, s, fram: ax.set(0, 0, 1).applyQuaternion(o1.P.q).y, d: darr(nu(), S.fas) * mjuk((s - 0.3) * 1.3) * (1 - slappt(h, n, T)) } };
   }
   // En pose i bålens axlar: { q, ax, hx, hy (kroppen), a (armarna), sv (musklerna), br (bröstmusklerna) }
   const PLATS = { x: 0, z: 0, vr: 0, y: 0 };
@@ -163,15 +176,15 @@ export function visar(G) {
   // står stilla när handen knyts)
   const w1 = V(0, 0, 0); const led = V(0, 0, 0);
   function runtom(o1, P, en) {
-    const R = o1.F.head; const c = V(0, o1.F.torso + o1.F.neck + 50, 0).applyQuaternion(P.q).add(P.h); const inv = P.q.clone().invert();
+    const R = o1.F.head; const ned = G.nere(o1); // (på golvet hänger eller vilar huvudet åt något håll)
+    const c = (ned ? o1.g.hc.position.clone().applyQuaternion(P.hu).add(o1.g.hg.position) : V(0, o1.F.torso + o1.F.neck + 50, 0)).applyQuaternion(P.q).add(P.h); const q = ned ? P.q.clone().multiply(P.hu) : P.q; const inv = q.clone().invert();
     for (const a of en == null ? P.a : [P.a[en]]) {
       led.copy(a.led).applyQuaternion(a.q); w1.copy(a.p).add(led).sub(c).applyQuaternion(inv); const r = (w1.x / (1.2 * (R.rx + 9))) ** 2 + (w1.y / (1.2 * (R.ry + 9))) ** 2; if (r >= 1) continue;
-      const m = (R.rz + 12) * 1.25 * (1 - r) ** 0.8 * (1 - (r ** 6)); const d = w1.z - m; w1.z = m + 0.5 * (d + Math.sqrt(d * d + 260 * (1 - r))); a.p.copy(w1.applyQuaternion(P.q).add(c)).sub(led);
+      const m = (R.rz + 12) * 1.25 * (1 - r) ** 0.8 * (1 - (r ** 6)); const d = w1.z - m; w1.z = lerp(w1.z, m + 0.5 * (d + Math.sqrt(d * d + 260 * (1 - r))), mjuk((1 - r) / 0.2)); /* (mjukt i kanten, också för en hand som är längre bak) */ a.p.copy(w1.applyQuaternion(q).add(c)).sub(led);
     }
   }
 
   // Ställningen att rita: o1.P med uppvisningen över sig. Kroppen vrids en bit mot en, och händerna går runt huvudet.
-  const ax = V(0, 0, 0);
   function over(o1, h, T, w) {
     const P = o1.P; const L = laget(o1, h, T); const F = o1.F; const en = h.en;
     ax.set(0, 0, 1).applyQuaternion(P.q); const vr = Math.atan2(ax.x, ax.z); const mot = Math.atan2(MOT_EN.x - P.h.x, MOT_EN.z - P.h.z) - vr; const m = Math.atan2(Math.sin(mot), Math.cos(mot)); const vrid = 0.8 * kl(m, -0.55, 0.55) * (1 - mjuk((Math.abs(m) - 1.5) / 1.3)); // (inte med ryggen mot en: då finns det inget håll att vrida sig åt)
@@ -224,7 +237,7 @@ export function visar(G) {
   }
   function minen(o1, h, T) {
     const n = vilken(h, T); const { S, u } = ta(o1, h, n, T);
-    if (S.namn === 'orkar') return u.s > 0.95 ? 'pust' : u.s > 0.1 ? 'kamp' : 'bas'; if (T > h.ner) return T < h.ner + 0.7 ? SATT[o1.k].sist : 'skratt';
+    if (S.namn === 'orkar' || S.namn === 'nere') return u.s > 0.95 ? 'pust' : u.s > 0.1 ? 'kamp' : 'bas'; if (T > h.ner) return T < h.ner + 0.7 ? SATT[o1.k].sist : 'skratt';
     if (S.namn === 'puss') return u.s > 0.35 && u.s < 1 ? 'bit' : 'skratt'; if (S.namn === 'brost' || S.namn === 'pekar') return 'skratt';
     return T - S.fran > S.upp * 0.9 ? S.min : n ? h.prog[n - 1].min : 'bas';
   }
