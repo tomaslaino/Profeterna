@@ -12593,14 +12593,23 @@ Helgarderat på pulten öppnar tidningen, som då handlar om omgången (se [Tidn
 vanligt. Sedan 2026-12-12 (användarens val D av fyra skisser) håller de upp dem redan medan matcherna pågår, från den första
 ställningen, med hur många rätt var och en har just nu: slutspelade matcher och det som gäller i ordinarie tid i dem som
 pågår (`nu` i `lappar` i rum-block.js). Siffran byts när ett mål ändrar den, och målen tar de emot med skylten i handen.
-Gängets kupong har en egen skylt, vikt som ett tält och ställd längst fram mitt på bordet i kupongens bläck (`bordLapp` i
-rum-3d.js, `gang` ur `Samtal.pult.gang().val`, två ritanrop). Den står så länge de andra gör det. Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
+Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
 (`lappar` i rum-block.js läser då den förra omgången, `forra` i GET /samtal), men inte sedan den har börjat. Så länge
 lägger ett klick på någon i gänget ner hens skylt på bordet, och ett klick till på hen eller skylten tar upp den igen
 (`lappKlick` i rum.js, `lappVand` och `PLATSER[].skylt` i rum-3d.js). Klicket gör inget annat: inget tecken, och man
 byter inte vem man är. Läget gäller på enheten för den omgången. Den som somnar eller går iväg lägger ner sin och tar
 upp den igen när hen är tillbaka. Modellens siffra står på
 videons blå ruta på håll.
+
+**Gängets skylt i fönstret** (2026-12-30, användarens önskemål: det gemensamma resultatet är det viktigaste men tog minst
+plats). Hur många rätt gängets gemensamma kupong har står på en röd skylt mitt i fönstret, *Kupong 6 · 4 · Rätt*, målad som
+bandet STRYKTIPSET ovanför och upphängd i samma kedjor som skivan med löpsedlarna (`rattSkylt`, `RATT` och `ratt` i
+rum-inredning.js; A av två skisser, B var en träskylt som skivan). Siffran står på en lös platta i skenor. Talet är `gang` ur
+`lappar` i rum-block.js och skickas av `lappa` i rum.js, med numret ur `couponNumber`. Skylten hänger så länge gänget håller
+upp sina skyltar och en gemensam kupong finns, målas bara om när siffran, numret eller nattljuset ändras, och byggs först när
+den behövs. Den ersatte den vikta lappen på bordet, och gängets egna skyltar blev samtidigt mindre (`LAPP_V` och `LAPP_H` i
+rum-3d.js: 0,72 av förut). Från gatan syns dess baksida (`pyntUtifran`). Pyntet i fönstret hänger vid sidan av den, också när
+den inte är uppe, så att inget flyttar sig: nytt pynt får inte hänga mellan x 565 och 681 ovanför y 240.
 
 **De fyra senaste på korktavlan** (2026-12-28, användarens önskemål). Tavlan visar säsongens fyra senaste färdigspelade
 omgångar (`korkTavla` i rum.js, ur `data/tippare.json`). Förut visade den bara omgångar där gänget hade sparat en
