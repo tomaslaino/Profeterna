@@ -2727,8 +2727,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   i ansiktet, ingen annan i vägen, och avbrott mitt i slag och sparkar. Den kostar inget extra att rita. Telefonen på höjden
   har ingen säck.
 - **En trappa upp från gymmet (2026-12-30, användarens önskemål):** "Kan du ordna så att det finns en trappa någonstans i
-  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Se *Trappan* under
-  [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+  periferin i gymmet där man kan klicka för att komma tillbaka", "Tillbaka till gatubilden alltså". Den första gick ut
+  genom väggen med fönstret: "Det är ju inte så logiskt att trappan går dit om det utanför är människor som går förbi
+  (fönstret)". Tre förslag visades i den riktiga scenen (A längs väggen, B upp till porten, C ett trapphus i rummet), och
+  användaren valde B. Se *Trappan* under [Gymmet](#gymmet). Provat med klick i headless Chrome i dator- och telefonstorlek,
+  och ingen i gänget går in i trappan under tolv minuters träning. Inte provat i en riktig telefon.
 - **Fler övningar i gymmet (2026-12-30, användarens önskemål):** "kan du komma på fler träningsmoment och få oss att se mer
   naturliga ut när vi tränar". Se *Övningarna* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och telefonstorlek
   med många olika slumpfrön, totalt över en timme simulerad tid: ingen går rakt igenom någon annan, och den som kallas till
@@ -9057,10 +9060,14 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   samma ögonblick (`RumFasad.framfor`), sedda inifrån och från skorna till bröstet, eftersom rutan ligger i trottoarens höjd.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
   och ritas om bara medan någon syns i den, trettio gånger i sekunden.
-- **Trappan** (2026-12-30, `trappa` i `MATTEN`): en öppning längst ut i bakväggen, till vänster i datorn och till höger i
-  telefonen, med en trappa upp mot gatan. Ett klick på den går ut på gatan, som Tillbaka (`upp` till `gymmet` i rum.js).
-  Trappan finns bara i bilden: i bakningen är öppningen ett hål i väggen (`hal` i `stomme`), och gatljuset faller längs
-  stegen och ut på golvet (`gata` i gym-saker.js, `GATLJUS` i gym.html). Ribbstolen står på vänstra sidoväggen.
+- **Trappan** (2026-12-30, `trappa` i `MATTEN`, `trapphuset` i rum-gym-lokal.js): fönstret visar trottoaren precis utanför
+  bakväggen, så trappan går upp inne i huset. I datorn går den längs vänstra väggen, genom ett hål i taket, till porten i
+  bakväggen. Porten ligger i höjd med trottoaren utanför fönstret och är samma port som man går in genom på fasaden. Telefonen
+  är för smal för det: där går trappan längs bakväggen och ut genom högra sidoväggen. Ett klick på trappan går ut på gatan,
+  som Tillbaka (`upp` till `gymmet` i rum.js), och knappen har trappans form (`form` i rum-gym.js). Trappan, muren och
+  trapphuset är riktiga former i `stomme`, så att de stämmer när kameran rör sig. Räcket, porten och ljuset i trapphuset
+  finns bara i bilden (`gata` i gym-saker.js, `TR` i gym.html). Ribbstolen står på högra sidoväggen (`ribbstol`), och rören
+  på trappans sida svänger upp genom taket där det öppnar sig.
 - **Spegeln och poserna** (2026-12-30, [public/rum-gym-spegel.js](public/rum-gym-spegel.js) och
   [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) mellan trappan och stenlyftet
   i datorn, under tavlan i telefonen, där den är vriden en aning så att man inte skymmer sin egen spegelbild. Mellan
@@ -12601,14 +12608,23 @@ Helgarderat på pulten öppnar tidningen, som då handlar om omgången (se [Tidn
 vanligt. Sedan 2026-12-12 (användarens val D av fyra skisser) håller de upp dem redan medan matcherna pågår, från den första
 ställningen, med hur många rätt var och en har just nu: slutspelade matcher och det som gäller i ordinarie tid i dem som
 pågår (`nu` i `lappar` i rum-block.js). Siffran byts när ett mål ändrar den, och målen tar de emot med skylten i handen.
-Gängets kupong har en egen skylt, vikt som ett tält och ställd längst fram mitt på bordet i kupongens bläck (`bordLapp` i
-rum-3d.js, `gang` ur `Samtal.pult.gang().val`, två ritanrop). Den står så länge de andra gör det. Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
+Skyltarna står kvar till måndagen efter omgången kl. 16, också om någon har valt matcher till en ny omgång för hand före det
 (`lappar` i rum-block.js läser då den förra omgången, `forra` i GET /samtal), men inte sedan den har börjat. Så länge
 lägger ett klick på någon i gänget ner hens skylt på bordet, och ett klick till på hen eller skylten tar upp den igen
 (`lappKlick` i rum.js, `lappVand` och `PLATSER[].skylt` i rum-3d.js). Klicket gör inget annat: inget tecken, och man
 byter inte vem man är. Läget gäller på enheten för den omgången. Den som somnar eller går iväg lägger ner sin och tar
 upp den igen när hen är tillbaka. Modellens siffra står på
 videons blå ruta på håll.
+
+**Gängets skylt i fönstret** (2026-12-30, användarens önskemål: det gemensamma resultatet är det viktigaste men tog minst
+plats). Hur många rätt gängets gemensamma kupong har står på en röd skylt mitt i fönstret, *Kupong 6 · 4 · Rätt*, målad som
+bandet STRYKTIPSET ovanför och upphängd i samma kedjor som skivan med löpsedlarna (`rattSkylt`, `RATT` och `ratt` i
+rum-inredning.js; A av två skisser, B var en träskylt som skivan). Siffran står på en lös platta i skenor. Talet är `gang` ur
+`lappar` i rum-block.js och skickas av `lappa` i rum.js, med numret ur `couponNumber`. Skylten hänger så länge gänget håller
+upp sina skyltar och en gemensam kupong finns, målas bara om när siffran, numret eller nattljuset ändras, och byggs först när
+den behövs. Den ersatte den vikta lappen på bordet, och gängets egna skyltar blev samtidigt mindre (`LAPP_V` och `LAPP_H` i
+rum-3d.js: 0,72 av förut). Från gatan syns dess baksida (`pyntUtifran`). Pyntet i fönstret hänger vid sidan av den, också när
+den inte är uppe, så att inget flyttar sig: nytt pynt får inte hänga mellan x 565 och 681 ovanför y 240.
 
 **De fyra senaste på korktavlan** (2026-12-28, användarens önskemål). Tavlan visar säsongens fyra senaste färdigspelade
 omgångar (`korkTavla` i rum.js, ur `data/tippare.json`). Förut visade den bara omgångar där gänget hade sparat en
