@@ -286,19 +286,25 @@ export function somn(G) {
   function ligger(o1, q) { const P = o1.P; const n = hc(o1, P, V(0, 0, 0)); o1.x = P.h.x; o1.z = P.h.z; o1.mal = [(P.f[0].p.x + P.f[1].p.x) / 2, (P.f[0].p.z + P.f[1].p.z) / 2]; o1.bokad = [n.x, n.z]; void q; }
 
   // De går och lägger sig en i taget, den först som har fritt dit hen ska.
-  const nere = new Set(); const redo = new Set(); let gar = null; let nast = 0; let fastT = null;
+  const nere = new Set(); const redo = new Set(); let gar = null; let nast = 0; let fastT = null; let forsok = 0; // (forsok: är det trångt får det bli allt närmare)
   const upptaget = (q) => (q.id === 'bank' && Boolean(G.Bk.pressar || G.Bk.passar)) || (q.id === 'sack' && Boolean(SA.vem));
   function fritt(o1) {
     const q = VAL.get(o1); if (upptaget(q) || (SORTER[q.sort].var === 'tredje' && TR.vem && TR.vem !== o1)) return false;
-    const P = ST[q.sort](o1, q); const S = stod(o1, q); const n = hc(o1, P, V(0, 0, 0)); const l = [[S.x, S.z], [P.h.x, P.h.z], [n.x, n.z]];
-    return folk.every((x) => x === o1 || nere.has(x) || l.every(([a, c]) => Math.hypot(x.x - a, x.z - c) > 96));
+    const P = ST[q.sort](o1, q); const S = stod(o1, q); const n = hc(o1, P, V(0, 0, 0)); const l = [[S.x, S.z], ...kroppen({ P, mal: [(P.f[0].p.x + P.f[1].p.x) / 2, (P.f[0].p.z + P.f[1].p.z) / 2], bokad: [n.x, n.z] })];
+    if (!folk.every((x) => x === o1 || nere.has(x) || l.every(([a, c]) => Math.hypot(x.x - a, x.z - c) > 108))) return false;
+    // (och vägen dit går inte genom någon som redan ligger)
+    let a = [o1.x, o1.z]; for (const b1 of [...IH.vag(o1, q.nod), [S.x, S.z]]) { for (const x of nere) if (kroppen(x).some((k) => bort(k, a, b1) < Math.min(66 - 9 * Math.min(4, forsok), Math.hypot(k[0] - o1.x, k[1] - o1.z) - 5))) return false; a = b1; }
+    return true;
   }
+  const bort = ([px, pz], [ax, az], [bx, bz]) => { const x = bx - ax; const z = bz - az; const u = kl(((px - ax) * x + (pz - az) * z) / (x * x + z * z || 1)); return Math.hypot(ax + x * u - px, az + z * u - pz); };
+  const kroppen = (x) => { const m = (a, b1) => [(a[0] + b1[0]) / 2, (a[1] + b1[1]) / 2]; const h = [x.P.h.x, x.P.h.z]; return [h, ...[x.mal, x.bokad].filter(Boolean).flatMap((p) => [p, m(h, p)])]; };
   function tur(o1) {
     if (!somn) return false;
     if (gar && nere.has(gar)) { gar = null; nast = nu() + slump(0.4, 2.4); }
     if (!gar && nu() > nast) {
-      const v = folk.filter((x) => redo.has(x) && !nere.has(x)); gar = v.find(fritt) || null;
-      if (gar) fastT = null; else if (v.length) { if (fastT == null) fastT = nu(); else if (nu() - fastT > 3.5) { fastT = null; fordela(folk.filter((x) => !nere.has(x))); } }
+      // (mitt på golvet sist: där är hen i vägen för de andra)
+      const uppe = folk.filter((x) => !nere.has(x)); gar = uppe.find((x) => redo.has(x) && (VAL.get(x).id !== 'mitt' || uppe.length === 1) && fritt(x)) || null;
+      if (gar) { fastT = null; forsok = 0; } else if (uppe.every((x) => redo.has(x))) { if (fastT == null) fastT = nu(); else if (nu() - fastT > 3.5) { fastT = null; forsok++; fordela(folk.filter((x) => !nere.has(x))); } }
     }
     return gar === o1;
   }
@@ -325,22 +331,23 @@ export function somn(G) {
     if (!q.nt) { q.nt = 1e-3; q.lang = slump(6, 10); q.l0 = q.l; q.djup = slump(0.8, 1.1); }
     q.nt += d; const u = q.nt / q.lang; q.ryck = Math.max(0, (q.ryck || 0) - d * 1.3);
     if (u < 1) q.l = lerp(q.l0, q.djup, mjuk(u) ** 1.35) + 0.03 * Math.sin(q.nt * 1.7) * kl(u * 4) * kl((1 - u) * 4);
-    else { const w = kl((q.nt - q.lang) / 0.34); if (q.l1 == null) { q.l1 = q.l; q.ryck = 1; } q.l = lerp(q.l1, 0.04, 1 - (1 - w) ** 3 * (1 - 0.6 * w)); if (q.nt - q.lang > 0.95) { q.nt = 0; q.l1 = null; } }
+    else { const w = kl((q.nt - q.lang) / 0.5); if (q.l1 == null) { q.l1 = q.l; q.ryck = 1; } q.l = lerp(q.l1, 0.04, mjuk(w ** 0.8)); if (q.nt - q.lang > 1.1) { q.nt = 0; q.l1 = null; } }
   }
   const trott = (o1) => { o1.minNu = 'tungt'; o1.blick = null; };
+  const lang1 = (o1) => kl(o1.hoft / 95, 0.92, 1.25); // (den långa har längre väg ner och upp)
   function* ner(o1, q) {
-    const via = SORTER[q.sort].via; o1.vak = 1; o1.sover = true; trott(o1); q.l = 0.05;
-    if (via) { yield* blanda(o1, () => ST[via](o1, q), 1.55, G.satterSig); yield* hall(o1, () => ST[via](o1, q), (s) => s > 0.25); yield* blanda(o1, () => ST[q.sort](o1, q), via === 'fyra' ? 1.5 : 1.7, via === 'fyra' ? null : G.laggerSig); }
-    else yield* blanda(o1, () => ST[q.sort](o1, q), q.sort === 'nick' ? 1.1 : 1.6, q.sort === 'stangen' || q.sort === 'sacken' ? null : G.satterSig);
+    const via = SORTER[q.sort].via; const T = lang1(o1); o1.vak = 1; o1.sover = true; trott(o1); q.l = 0.05;
+    if (via) { yield* blanda(o1, () => ST[via](o1, q), 1.6 * T, G.satterSig); yield* hall(o1, () => ST[via](o1, q), (s) => s > 0.25); yield* blanda(o1, () => ST[q.sort](o1, q), (via === 'fyra' ? 1.5 : 1.8) * T, via === 'fyra' ? null : G.laggerSig); }
+    else yield* blanda(o1, () => ST[q.sort](o1, q), (q.sort === 'nick' ? 1.15 : 1.7) * T, q.sort === 'stangen' || q.sort === 'sacken' ? null : G.satterSig);
     // (ögonen faller ihop, hen rycker till, och så sover hen)
     const fr = nu(); yield* hall(o1, () => { const s = nu() - fr; ovaken(o1, s < 1.1 ? 0.25 : s < 1.5 ? 0.7 : 0, G.dt(), s > 1.1 && s < 1.5 ? 2.4 : 0.75); o1.minNu = o1.vak > 0.42 ? 'tungt' : 'fokusblund'; return ST[q.sort](o1, q); }, (s) => s > 2.3);
   }
   function* upp(o1, q) {
-    const via = SORTER[q.sort].via; trott(o1); o1.vackt = -1; const l0 = q.l; const fr = nu();
+    const via = SORTER[q.sort].via; const T = lang1(o1); trott(o1); o1.vackt = -1; const l0 = q.l; const fr = nu();
     yield* hall(o1, () => { ovaken(o1, 1, G.dt(), 1.7); q.dr *= 0.9; q.l = lerp(l0, 0.05, mjuk((nu() - fr) / 0.6)); return ST[q.sort](o1, q); }, (s) => s > 0.75);
-    if (via) yield* blanda(o1, () => ST[via](o1, q), via === 'fyra' ? 1.2 : 1.3, via === 'fyra' ? null : G.kommerUpp);
+    if (via) yield* blanda(o1, () => ST[via](o1, q), (q.sort === 'sida' ? 1.65 : 1.3) * T, via === 'fyra' ? null : G.kommerUpp);
     const S = stod(o1, q); plats(o1, S); o1.fs = [[-o1.F.w * 0.42, 0, -0.2], [o1.F.w * 0.42, 4, 0.26]]; o1.framme = null; o1.mal = o1.bokad = null;
-    yield* blanda(o1, () => star(o1), 1.35, q.sort === 'stangen' || q.sort === 'sacken' || q.sort === 'lyftet' ? null : G.reserSig);
+    yield* blanda(o1, () => star(o1), 1.45 * T, q.sort === 'stangen' || q.sort === 'sacken' || q.sort === 'lyftet' ? null : G.reserSig);
     o1.sover = false; o1.vak = 0; o1.minNu = 'bas';
   }
   // Hela natten för en: väntar på sin tur, går dit, gäspar, lägger sig och sover tills något väcker dem.
@@ -364,7 +371,7 @@ export function somn(G) {
     }
     // (musiken eller morgonen väcker dem en efter en, tavlan och stången på en gång)
     if (!IH.bryt() && !SK.nu) { const v = slump(0, 1.6); yield* hall(o1, () => dromma(o1, q), (s) => s > v || SK.nu); }
-    yield* upp(o1, q); nere.delete(o1); slutar(o1); o1.var = efter(q);
+    nere.delete(o1); yield* upp(o1, q); slutar(o1); o1.var = efter(q);
   }
   const efter = (q) => (q.sort === 'nick' ? 'bank' : q.sort === 'stangen' ? 'pass' : q.sort === 'lyftet' ? 'tredje' : 'runda');
   function slutar(o1) { redo.delete(o1); if (gar === o1) gar = null; G.slapp(o1); o1.minNu = 'bas'; }
