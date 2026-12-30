@@ -1117,8 +1117,6 @@ export async function gym(o) {
   for (const o1 of folk) TU.ny(o1);
   // Småsakerna (rum-gym-sma.js)
   const SM = smasaker({ THREE, V, E, handQ, sp, slump, folk, nu: () => t });
-  let ljud = null; let brus = null; // (här uppe: den som boxar gör det redan medan rummet spolas fram i början)
-
   // Klicken på gänget (rum-gym-klick.js)
   const HEJ = klicken({
     THREE, V, E, v, kam, MOT_EN, handQ, huvudet, folk, sp, calm: o.calm, nu: () => t,
