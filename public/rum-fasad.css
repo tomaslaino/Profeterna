@@ -7,6 +7,15 @@
 .rf-scen { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 /* kameran: går fram till löpsedelsstället (nara i rum-fasad.js) */
 .rf-kam { position: absolute; inset: 0; transform-origin: 0 0; }
+/* Med mus går gatan att dra åt sidorna (dragning i rum-fasad.js): handen är öppen över den och pekar på affären, och
+   medan man drar ligger .rf-tag överst. (Aldrig en ny cursor på .rum-fasad medan man drar: den ärvs av alla SVG:er,
+   och då ritas de om. Därför har de också en egen, som inte ändras vid närbilden.) */
+.rum-fasad.dras { cursor: grab; -webkit-user-select: none; user-select: none; }
+.rf-affar { position: absolute; cursor: pointer; }
+.rum-fasad.nara, .rum-fasad.nara .rf-affar { cursor: pointer; }
+.rf-scen > svg, .rf-scen > canvas { cursor: auto; }
+.rf-tag { position: absolute; inset: 0; pointer-events: none; cursor: grabbing; }
+.rf-tag.drar { pointer-events: auto; }
 .rf-lager { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .rf-scen > svg { overflow: hidden; }
 
