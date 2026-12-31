@@ -235,7 +235,7 @@ export function sacken(G) {
     const r = V(0, 0, 0);
     o1.bx = {
       S, vS: [0, 0, 0], st, k, add: {}, w: 9, fi: Math.atan2(M.x - o1.x, M.z - o1.z), D: st.D, Dn: null, b: 0, studs: 0, studsM: 1,
-      fot: o1.P.f.map((x) => { r.set(0, 0, 1).applyQuaternion(x.q); return { x: x.p.x, z: x.p.z, vr: Math.atan2(r.x, r.z), v: 0, y: 0 }; }), steg: null, flykt: null, spark: null, vin: null, sank: 0, traff: 0,
+      fot: o1.P.f.map((x) => { r.set(0, 0, 1).applyQuaternion(x.q); return { x: x.p.x, z: x.p.z, vr: Math.atan2(r.x, r.z), v: 0, y: 0 }; }), steg: null, flykt: null, spark: null, vin: null, sank: 0, sankV: 0, efter: 0, hopp: 0, und: 0, undV: 0, traff: 0,
       arm: [0, 1].map(() => ({ nu: 'gard', fr: null, f: 1, tid: 0.2, T: nu(), wb: 0, wt: 0, typ: null, y: 0, nar: 9, djup: 0 })), blick: null, forra: [], par: 0, v: 1, vs: 1, val: st.val, tempo: 1,
     };
     return o1.bx;
@@ -275,16 +275,17 @@ export function sacken(G) {
   // Var fötterna ska stå: den vänstra fram, den högra bak och vänd utåt
   function platsen(o1, j) { const { bx: X, F } = o1; const b = X.st.bred * (X.par ? 1.05 : 1); const [x, z, y] = X.par ? [sp(j) * F.w * 0.44, 0, sp(j) * 0.2] : j === fram(X) ? [sp(j) * F.w * 0.3 * b, 21, sp(j) * 0.1] : [sp(j) * F.w * 0.44 * b, -23, sp(j) * 0.8]; const [a1, b1] = lokalt(X.S, x, z); return { x: a1, z: b1, vr: X.S.vr + y }; }
   // Fötterna: står där de sattes ner. Den som studsar flyttar dem i luften, annars ett steg i taget.
+  // (efter: hur långt benen har blivit efter, 0–1. Då går de fortare och tar längre kliv, och kroppen väntar in dem)
   function fotterna(o1, d) {
     const X = o1.bx; const F = o1.F; X.studs += ((X.spark || X.par ? 0 : X.st.studs * X.studsM) - X.studs) * (1 - Math.exp(-d * (X.spark ? 14 : 5)));
     X.vs += (X.v - X.vs) * (1 - Math.exp(-d * 6));
     if (X.snurr) return runt(o1, d);
-    let hopp = 0; const studsar = X.studs > 0.12;
+    let hopp = 0; if (X.gar && X.efter < 0.12 && !X.steg) { X.gar = false; X.b = Math.floor(X.b) + 0.999; } const studsar = X.studs > 0.12 && !X.gar;
     if (studsar || X.flykt) {
-      const b0 = X.b; X.b += d * (X.st.takt || 2) * (1 - 0.25 * o1.flas); const n = Math.floor(X.b) > Math.floor(b0); const u = X.b - Math.floor(X.b);
-      if (n && !X.steg) X.flykt = X.fot.map((x, j) => { const m = platsen(o1, j); const dx = m.x - x.x; const dz = m.z - x.z; const l = Math.hypot(dx, dz); const k = Math.min(1, 34 / Math.max(l, 1)); return { fr: { ...x }, till: { x: x.x + dx * k, z: x.z + dz * k, vr: x.vr + kl(vinkel(x.vr, m.vr), -0.5, 0.5) } }; });
+      const b0 = X.b; X.b += d * (X.st.takt || 2) * (1 - 0.25 * o1.flas) * (1 + 0.45 * X.efter); const n = Math.floor(X.b) > Math.floor(b0); if (n && X.efter > 0.5 && X.st.takt < 2.3) { X.gar = true; X.flykt = null; X.hopp = 0; return fotterna(o1, 0); } const u = X.b - Math.floor(X.b);
+      if (n && !X.steg) X.flykt = X.fot.map((x, j) => { const m = platsen(o1, j); const dx = m.x - x.x; const dz = m.z - x.z; const l = Math.hypot(dx, dz); const k = Math.min(1, (34 + 36 * X.efter) / Math.max(l, 1)); return { fr: { ...x }, till: { x: x.x + dx * k, z: x.z + dz * k, vr: x.vr + kl(vinkel(x.vr, m.vr), -0.5, 0.5) } }; });
       // (L1: så stor del av takten är hen i luften, lika länge som ett hopp så högt tar. Annars ser det ut som att hen svävar)
-      if (n || !X.L1) X.L1 = kl((X.st.takt || 2) * Math.sqrt((8 * STUDS * X.studs) / 981), 0.12, 0.44); const { L1 } = X; if (X.flykt) {
+      if (n || !X.L1) X.L1 = kl((X.st.takt || 2) * Math.sqrt((8 * STUDS * X.studs) / 981), 0.12, 0.44) + 0.16 * X.efter; const { L1 } = X; if (X.flykt) {
         const hf = STUDS * X.studs;
         X.fot.forEach((x, j) => { if (X.spark && X.spark.j === j) return; const w = kl((u - (j === fram(X) ? 0 : 0.03)) / L1); const q = X.flykt[j]; const e = mjuk(w); x.x = lerp(q.fr.x, q.till.x, e); x.z = lerp(q.fr.z, q.till.z, e); x.vr = lerp(q.fr.vr, q.till.vr, e); x.y = 4 * hf * w * (1 - w); });
         if (u > L1 + 0.04) X.flykt = null;
@@ -295,20 +296,20 @@ export function sacken(G) {
     if ((!studsar && !X.flykt) || X.steg) {
       if (!X.steg) {
         let val = null; for (const j of [0, 1]) { if (X.spark && X.spark.j === j) continue; if (X.spark) continue; const m = platsen(o1, j); const x = X.fot[j]; const l = Math.hypot(m.x - x.x, m.z - x.z) + 16 * Math.abs(vinkel(x.vr, m.vr)); if (l > 7 && (!val || l * (j === X.sistF ? 0.7 : 1) > val.l)) val = { j, l, m }; }
-        if (val) { const x = X.fot[val.j]; X.steg = { j: val.j, u: 0, fr: { ...x }, tid: (0.17 + 0.0018 * val.l) * (X.kvick || 1), hog: 2.2 + 0.09 * val.l }; X.sistF = val.j; }
+        if (val) { const x = X.fot[val.j]; X.steg = { j: val.j, u: 0, fr: { ...x }, tid: (0.17 + 0.0018 * val.l) * (X.kvick || 1 - 0.42 * X.efter), hog: 2.2 + 0.09 * val.l }; X.sistF = val.j; }
       }
       if (X.steg) {
-        const s = X.steg; s.u = Math.min(1, s.u + d / s.tid); const m = platsen(o1, s.j); const x = X.fot[s.j]; const e = mjuk(s.u); x.x = lerp(s.fr.x, m.x, e); x.z = lerp(s.fr.z, m.z, e); x.vr = s.fr.vr + vinkel(s.fr.vr, m.vr) * e; x.y = s.hog * Math.sin(Math.PI * s.u); if (s.u >= 1) { x.y = 0; X.steg = null; }
+        const s = X.steg; s.u = Math.min(1, s.u + d / s.tid); const m0 = platsen(o1, s.j); const m = s.m || (s.m = { ...m0 }); { const a1 = Math.min(1, Math.max(0, 40 / Math.max(1, Math.hypot(m0.x - m.x, m0.z - m.z)) / 4)); m.x += (m0.x - m.x) * a1; m.z += (m0.z - m.z) * a1; m.vr += vinkel(m.vr, m0.vr) * Math.min(1, d * 20); } const x = X.fot[s.j]; const e = mjuk(s.u); x.x = lerp(s.fr.x, m.x, e); x.z = lerp(s.fr.z, m.z, e); x.vr = s.fr.vr + vinkel(s.fr.vr, m.vr) * e; x.y = s.hog * Math.sin(Math.PI * s.u); if (s.u >= 1) { x.y = 0; X.steg = null; }
       }
     }
     // hälarna: den bakre är alltid lättad, och den som studsar står på tå
     X.fot.forEach((x, j) => { const m = X.par ? 0 : (j === fram(X) ? 0.1 : 0.3) + 0.2 * X.studs + (j === fram(X) ? 0 : X.tryck || 0); x.v += (m - x.v) * (1 - Math.exp(-d * 14)); });
-    return hopp;
+    X.hopp = hopp; return hopp;
   }
   // Ett varv runt: på tå på den främre foten, som står kvar och vrids med kroppen, medan den bakre går runt i en båge.
   function runt(o1, d) {
     const X = o1.bx; const q = X.snurr; const p1 = X.fot[fram(X)]; const j = bak(X); const x = X.fot[j]; if (!q.fr) Object.assign(q, { S0: X.S.vr, p0: p1.vr, fr: { ...x }, T: 0 }); q.T += d;
-    p1.vr = q.p0 + X.S.vr - q.S0; p1.v += (0.42 - p1.v) * (1 - Math.exp(-d * 16)); p1.y = 0; const m = platsen(o1, j); const e = mjuk(q.T / 0.16); x.x = lerp(q.fr.x, m.x, e); x.z = lerp(q.fr.z, m.z, e); x.vr = X.S.vr + lerp(q.fr.vr - q.S0, m.vr - X.S.vr, e); const v = Math.abs(X.S.vr - q.S0) / Math.PI; x.y = 7 * Math.abs(Math.sin(Math.PI * Math.min(v, 2))) ** 0.7; x.v += (0.3 - x.v) * (1 - Math.exp(-d * 14)); return 0;
+    p1.vr = q.p0 + X.S.vr - q.S0; p1.v += (0.42 - p1.v) * (1 - Math.exp(-d * 16)); p1.y *= Math.exp(-d * 16); const m = platsen(o1, j); const e = mjuk(q.T / 0.16); x.x = lerp(q.fr.x, m.x, e); x.z = lerp(q.fr.z, m.z, e); x.vr = X.S.vr + lerp(q.fr.vr - q.S0, m.vr - X.S.vr, e); const v = Math.abs(X.S.vr - q.S0) / Math.PI; x.y = 7 * Math.abs(Math.sin(Math.PI * Math.min(v, 2))) ** 0.7; x.v += (0.3 - x.v) * (1 - Math.exp(-d * 14)); X.hopp = (X.hopp || 0) * Math.exp(-d * 11); return X.hopp;
   }
   const fotP = (x) => { const [fa, up] = rull(x.v); return { p: V(x.x + fa * Math.sin(x.vr), 13 + golv(x.x, x.z) + up + x.y, x.z + fa * Math.cos(x.vr)), q: Q().setFromEuler(new THREE.Euler(x.v, x.vr, 0, 'YXZ')) }; };
 
@@ -317,7 +318,7 @@ export function sacken(G) {
     const X = o1.bx; const { F } = o1; const st = X.st; const t = nu(); const d = Math.min(dt(), 0.05); const an = andas(o1); const fl = o1.flas;
     // var hen står: framför säcken där den brukar hänga, och en aning efter den
     const [om] = mot(X.S); const D = X.Dn == null ? X.D : X.Dn; const mx = M.x + 0.2 * (C.x - M.x); const mz = M.z + 0.2 * (C.z - M.z);
-    const mal = [mx - Math.sin(X.fi) * D, mz - Math.cos(X.fi) * D]; const S = X.S; const n = Math.max(1, Math.ceil(d * 120)); const h = d / n; const wS = X.wS || (X.par ? 4 : 5.4); const wV = X.wV || 7;
+    const mal = [mx - Math.sin(X.fi) * D, mz - Math.cos(X.fi) * D]; const S = X.S; const n = Math.max(1, Math.ceil(d * 120)); const h = d / n; const borta = X.snurr ? 0 : Math.max(...X.fot.map((x, j) => (X.spark && X.spark.j === j ? 0 : Math.hypot(x.x - S.x, x.z - S.z)))); X.efter = mjuk((borta - 44) / 40); const wS = (X.wS || (X.par ? 4 : 5.4)) * (1 - 0.55 * X.efter); if (X.efter && !X.spark) for (const j of [0, 1]) X.vS[j] *= Math.exp(-d * 7 * X.efter); const wV = X.wV || 7;
     for (let i = 0; i < n; i++) {
       for (const [j, namn] of [[0, 'x'], [1, 'z']]) { X.vS[j] += ((mal[j] - S[namn]) * wS * wS - 2 * wS * X.vS[j]) * h; S[namn] += X.vS[j] * h; }
       const mv = Math.atan2(lerp(M.x, C.x, 0.35) - S.x, lerp(M.z, C.z, 0.35) - S.z) + (X.vand || 0); X.vS[2] += (vinkel(S.vr, mv) * wV * wV - 2 * wV * X.vS[2]) * h; S.vr += X.vS[2] * h;
@@ -338,7 +339,9 @@ export function sacken(G) {
     // (höften aldrig högre än att benen räcker)
     const ben = (o1.th + o1.sh) * 0.992; const sock = (j) => V(sp(j) * F.w * 0.4, 0, 0).applyQuaternion(P.qb).add(P.h);
     let sank = 0; for (const j of [0, 1]) { const fri = X.spark && X.spark.j === j ? 150 * X.spark.u : 0; if (fri > 140) continue; const q = sock(j); const A = P.f[j].p; const l2 = (q.x - A.x) ** 2 + (q.z - A.z) ** 2; const hog = A.y + Math.sqrt(Math.max(100, ben * ben - l2)); const over = q.y - hog - fri; if (over > -3) sank = Math.max(sank, over > 3 ? over : (over + 3) ** 2 / 12); }
-    X.sank += (sank - X.sank) * (1 - Math.exp(-d * 15)); P.h.y -= X.sank;
+    { const w = sank > X.sank ? 24 : 9.5; for (let i = 0; i < 3; i++) { X.sankV += ((sank - X.sank) * w * w - 2 * w * X.sankV) * (d / 3); X.sank += X.sankV * (d / 3); } } P.h.y -= Math.max(0, X.sank);
+    // (huvudet aldrig in i säcken: hen stannar mot den. Den som får den på sig hinner inte riktigt undan)
+    { const h = huvudet({ F, P }); const m = axeln(h.y); const x = h.x - m.x; const z = h.z - m.z; const l = Math.max(1, Math.hypot(x, z)); const over = R + Math.min(F.head.rx, F.head.rz) - l - (X.med ? 6 : 0); const b = over > 3 ? over : over > -3 ? (over + 3) ** 2 / 12 : 0; const w = b > X.und ? 34 : 12; for (let i = 0; i < 3; i++) { X.undV += ((b - X.und) * w * w - 2 * w * X.undV) * (d / 3); X.und += X.undV * (d / 3); } P.h.x += (x / l) * X.und; P.h.z += (z / l) * X.und; }
     P.kn = X.fot.map((x) => V(Math.sin(x.vr), 0.12, Math.cos(x.vr)));
     if (X.spark) sparkbenet(o1, P);
     armarna(o1, P, d);
@@ -500,8 +503,8 @@ export function sacken(G) {
   // Säcken kom tillbaka: på hälarna, garden upp för sent, ett par steg bakåt.
   function* knuffad(o1) {
     const X = o1.bx; const v1 = X.traff; X.traff = 0; noll(X);
-    const hart = kl((v1 - 26) / 60); X.w = 8; X.add = { lut: -0.12 - 0.12 * hart, hz: -12 - 8 * hart, ner: 5, nick: -0.16 * hart }; X.Dn = X.D + 14 + 20 * hart; o1.minNu = hart > 0.25 ? 'aj' : 'bit'; byt(o1, null, hart > 0.5 ? 'balans' : 'skydd', 0.2); if (hart > 0.5) X.vin = { t: nu(), a: 0.6 };
-    yield* under(o1, 0.42 + 0.2 * hart); byt(o1, null, 'gard', 0.42); lugn(o1); X.traff = 0;
+    const hart = kl((v1 - 26) / 60); X.w = 8; X.add = { lut: -0.12 - 0.12 * hart, hz: -12 - 8 * hart, ner: 5, nick: -0.16 * hart }; X.Dn = X.D + 14 + 20 * hart; X.kvick = 0.62; o1.minNu = hart > 0.25 ? 'aj' : 'bit'; byt(o1, null, hart > 0.5 ? 'balans' : 'skydd', 0.2); if (hart > 0.5) X.vin = { t: nu(), a: 0.6 };
+    yield* under(o1, 0.42 + 0.2 * hart); X.kvick = null; byt(o1, null, 'gard', 0.42); lugn(o1); X.traff = 0;
     yield* under(o1, 0.35); X.Dn = null; if (hart > 0.25) { const u = slump(); if (u < 0.5) yield* oberord(o1); else if (u < 0.68) yield* SAKER.pekar(o1); else if (u < 0.86) yield* SAKER.puttar(o1); } X.traff = 0;
   }
 

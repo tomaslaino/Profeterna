@@ -81,6 +81,8 @@ export function mer(I) {
     if (till < 1) return;
     yield* under(o1, 0.13); X.S.vr -= 2 * PI * hall; for (const x of X.fot) { while (x.vr - X.S.vr > PI) x.vr -= 2 * PI; while (x.vr - X.S.vr < -PI) x.vr += 2 * PI; } X.vand = 0; X.snurr = null; X.wV = null; X.studsM = 1;
   }
+  // Hur långt in i säcken huvudet är (cm). Det är bredare än axlarna, så det är det som tar i först.
+  const inne = (o1) => { const h = huvudet(o1); const m = I.axeln(h.y); return R + o1.F.head.rz - Math.hypot(h.x - m.x, h.z - m.z); };
   // Rör sig till ett avstånd (från säckens mitt), och väntar tills hen är där.
   function* intill(o1, D, max = 0.7) { const X = o1.bx; X.Dn = D; let s = 0; while (Math.abs(Math.hypot(X.S.x - M.x, X.S.z - M.z) - D) > 9 && s < max) { s += dt(); bild(o1); yield; } }
   // Båda handskarna i säcken, så att den hänger still. (slapp: släpper igen)
@@ -91,7 +93,7 @@ export function mer(I) {
   function* ettKna(o1, j, hart = 1) {
     const X = o1.bx; const s = sp(j); while (X.steg || X.flykt) { bild(o1); yield; } const K = X.spark = { j, typ: 'kna', u: 0, y: 0, djup: 0, nar: 9 };
     X.w = 13; X.add = { hz: -8, hx: -s * 9, lut: 0.1, ner: 1 }; o1.minNu = 'bit'; yield* under(o1, 0.17, (u) => { K.u = u; });
-    X.w = 20; X.add = { hz: 24, hx: -s * 8, lut: -0.2, ner: -5, hl: s * 0.16, hv: -s * 0.2, nick: 0.12 }; o1.minNu = 'vral'; yield* under(o1, 0.14, (u) => { K.u = 1 + u ** 1.5; });
+    X.w = 20; X.add = { hz: o1.k === 'dt' ? 15 : 24, hx: -s * 8, lut: -0.2, ner: o1.k === 'dt' ? -2 : -5, hl: s * 0.16, hv: -s * 0.2, nick: 0.12 }; o1.minNu = 'vral'; yield* under(o1, 0.14, (u) => { K.u = 1 + u ** 1.5; });
     if (K.nar < 1.5) { stot(K.m, K.n.clone().multiplyScalar(-1).add(V(0, 0.25, 0)).normalize(), 46 * hart); traffen(K.m, K.n, 6); smack(0.42 * hart); } o1.flas = Math.min(1, o1.flas + 0.05);
     yield* under(o1, 0.05); X.w = 11; X.add = { hz: 2, ner: 2 }; o1.minNu = 'bit'; yield* under(o1, 0.15, (u) => { K.u = 2 - mjuk(u); }); const p0 = I.platsen(o1, j); Object.assign(X.fot[j], { ...p0, y: 0 }); yield* under(o1, 0.18, (u) => { K.u = 1 - u; const q = I.platsen(o1, j); Object.assign(X.fot[j], { x: q.x, z: q.z, vr: q.vr }); }); X.spark = null; X.add = {};
   }
@@ -119,8 +121,8 @@ export function mer(I) {
     // ett varv, och handryggen i säcken på vägen
     *bakhand(o1) {
       const X = o1.bx; const i = bak(X); const hall = sp(i); X.w = 12; X.add = { vrid: -hall * 0.3, ner: 5 }; o1.minNu = 'bit'; yield* under(o1, 0.2); X.Dn = 150; X.add = { ner: 4, lut: -0.02 }; byt(o1, i, 'ut', 0.34);
-      const A = X.arm[i]; let tog = null; yield* snurr(o1, hall, 0.62, 0, 1, (u) => { const v = Math.abs(X.vand) / (2 * PI); if (v > 0.68 && !A.typ && tog == null) { A.typ = 'bakhand'; A.y = o1.P.h.y + o1.F.torso * SLAG.bakhand.hojd; A.wb = A.wt = 0; A.hem = false; o1.minNu = 'vral'; } if (A.typ && tog == null) { const w = kl((v - 0.68) / 0.16); A.wt = w; const q = ytan(X.S, A.y, 0); A.z = sida(X.S.vr, -hall * 0.4, 0.1, -1); if (w >= 1) { tog = A.nar < 1.06; if (tog) { const x = q.p.x - X.S.x; const z = q.p.z - X.S.z; const l = Math.hypot(x, z); stot(A.m, V((0.8 * hall * z + x) / l, 0, (-0.8 * hall * x + z) / l).normalize(), 96); traffen(A.m, A.r, 7); smack(0.85); } A.hem = true; A.fr = null; } } else if (A.typ) A.wt = Math.max(0, A.wt - dt() * 5); });
-      byt(o1, i, 'gard', 0.3); yield* under(o1, 0.24, (u) => { A.wt = Math.min(A.wt, 1 - mjuk(u)); }); A.typ = null; A.wt = 0; A.z = null; X.Dn = null; o1.flas = Math.min(1, o1.flas + 0.1); lugn(o1); X.vin = { t: nu(), a: tog ? 0.35 : 0.8 }; yield* under(o1, 0.35); if (!X.traff && slump() < 0.4) yield* (tog ? beundrar(o1) : oberord(o1));
+      const A = X.arm[i]; let tog = null; yield* snurr(o1, hall, 0.62, 0, 1, (u) => { const v = Math.abs(X.vand) / (2 * PI); if (v > 0.65 && !A.typ && tog == null) { A.typ = 'bakhand'; A.y = o1.P.h.y + o1.F.torso * SLAG.bakhand.hojd; A.wb = A.wt = 0; A.hem = false; o1.minNu = 'vral'; } if (A.typ && tog == null) { const w = kl((v - 0.65) / 0.19); A.wt = w ** 1.3; const q = ytan(X.S, A.y, 0); A.z = sida(X.S.vr, -hall * 0.4, 0.1, -1); if (w >= 1) { tog = A.nar < 1.06; if (tog) { const x = q.p.x - X.S.x; const z = q.p.z - X.S.z; const l = Math.hypot(x, z); stot(A.m, V((0.8 * hall * z + x) / l, 0, (-0.8 * hall * x + z) / l).normalize(), 96); traffen(A.m, A.r, 7); smack(0.85); } A.hem = true; A.fr = null; } } else if (A.typ) A.wt = Math.max(0, A.wt - dt() * 5); });
+      byt(o1, i, 'gard', 0.34); A.typ = null; A.wt = 0; A.z = null; yield* under(o1, 0.24); X.Dn = null; o1.flas = Math.min(1, o1.flas + 0.1); lugn(o1); X.vin = { t: nu(), a: tog ? 0.35 : 0.8 }; yield* under(o1, 0.35); if (!X.traff && slump() < 0.4) yield* (tog ? beundrar(o1) : oberord(o1));
     },
     // vänder ryggen till, sulan rakt bakåt, och runt
     *bakspark(o1) {
@@ -133,20 +135,20 @@ export function mer(I) {
       if (!X.traff) { if (tog && slump() < 0.5) yield* beundrar(o1); else if (slump() < 0.5) yield* oberord(o1); }
     },
     // tar säcken om nacken och kör upp knäna
-    *kna(o1) { const n = 1 + Math.floor(slump(1, 3.6)); yield* tag(o1, 98, 0.6); let j = bak(o1.bx); for (let k = 0; k < n; k++) { yield* ettKna(o1, j, 0.8 + 0.2 * k); if (slump() < 0.7) j = 1 - j; } yield* slapp(o1); lugn(o1); if (o1.flas > 0.4 && slump() < 0.4) { o1.minNu = 'pust'; yield* under(o1, 0.8); o1.minNu = 'allvar'; } },
+    *kna(o1) { const X = o1.bx; const n = 1 + Math.floor(slump(1, 3.6)); yield* tag(o1, o1.k === 'dt' ? 90 : 98, 0.6); let T = 0; while (X.efter > 0.02 && T < 0.5) { T += dt(); bild(o1); yield; } let j = bak(o1.bx); for (let k = 0; k < n; k++) { yield* ettKna(o1, j, 0.8 + 0.2 * k); if (slump() < 0.7) j = 1 - j; } yield* slapp(o1); lugn(o1); if (o1.flas > 0.4 && slump() < 0.4) { o1.minNu = 'pust'; yield* under(o1, 0.8); o1.minNu = 'allvar'; } },
     // nära: knän, krokar mot kroppen och en uppercut, utan att backa
     *narkamp(o1) { const X = o1.bx; X.studsM = 0; X.wS = 7; yield* intill(o1, 132); for (const c of enAv(['bBu', 'Bbk', 'bbU', 'uUK', 'BKb'])) { if (X.traff) break; X.Dn = 132; yield* tecken(o1, c, { fort: 0.85, kraft: 0.8, kvar: true }); } X.Dn = null; X.wS = null; X.studsM = 1; lugn(o1); },
     // med axeln före, som en dörr som har gått i baklås
     *axel(o1) {
       const X = o1.bx; const f = fram(X); const s = sp(f); X.studsM = 0; X.vand = -s * 0.75; X.Dn = X.D + 16; X.w = 9; X.add = { ner: 12, lut: 0.12 }; o1.minNu = 'bit'; byt(o1, null, 'skydd', 0.3); yield* under(o1, 0.6); X.med = false; X.wS = 6.6; X.kvick = 0.5; X.Dn = 56; X.w = 14; X.add = { ner: 7, lut: 0.2, hz: 3, sida: s * 0.12, vrid: -s * 0.35, nick: 0.1 }; o1.minNu = 'vral'; let T = 0;
-      while (T < 0.8 && Math.hypot(X.S.x - C.x, X.S.z - C.z) > R + o1.F.w * 0.92) { T += dt(); bild(o1); yield; }
+      while (T < 0.8 && Math.hypot(X.S.x - C.x, X.S.z - C.z) > R + o1.F.w * 0.92 && inne(o1) < 1) { T += dt(); bild(o1); yield; }
       const q = ytan(X.S, o1.P.h.y + o1.F.torso * 0.75, 0); stot(q.p, q.n.clone().multiplyScalar(-1), 150); traffen(q.p, q.n, 8); smack(1); o1.flas = Math.min(1, o1.flas + 0.1); X.Dn = Math.hypot(X.S.x - M.x, X.S.z - M.z) - 8; yield* under(o1, 0.16); X.med = true; X.wS = X.kvick = null; X.vand = 0; X.Dn = X.D - 20; X.w = 9; X.add = { lut: -0.08, ner: 5 }; yield* under(o1, 0.34); byt(o1, null, 'gard', 0.4); lugn(o1); X.Dn = null; X.studsM = 1; if (slump() < 0.6) yield* beundrar(o1); else yield* under(o1, 0.3);
     },
     // skallen. En gång räcker.
     *skalle(o1) {
       const X = o1.bx; const nara = R + o1.F.head.rz; X.studsM = 0; X.med = false; byt(o1, null, 'stolt', 0.4); yield* intill(o1, nara + 34); X.w = 9; X.add = { lut: -0.22, nick: -0.25, ner: 3 }; o1.minNu = 'bit'; yield* under(o1, 0.36); X.w = 19; X.wS = 8; X.Dn = nara + 6; X.add = { lut: 0.34, hz: 6, nick: 0.3, ner: 5 }; let T = 0; const H = () => huvudet(o1);
       while (T < 0.4) { T += dt(); bild(o1); yield; const h = H(); if (Math.hypot(h.x - C.x, h.z - C.z) < nara + 1) break; }
-      const h = H(); const q = ytan(h, h.y + 8, 0); stot(q.p, q.n.clone().multiplyScalar(-1), 92); traffen(q.p, q.n, 7); smack(0.8); X.wS = null; X.Dn = X.D - 24; X.w = 7; X.add = { lut: -0.14, ner: 6 }; X.vin = { t: nu(), a: 1.25 }; o1.minNu = 'aj'; byt(o1, null, 'balans', 0.24); yield* under(o1, 0.5); X.med = true; X.add = { ner: 5, sned: 0.22 }; yield* under(o1, 0.35); X.add = { ner: 4, sned: -0.18 }; yield* under(o1, 0.35); byt(o1, null, 'gard', 0.5); lugn(o1); X.Dn = null; X.studsM = 1; yield* under(o1, 0.3); if (!X.traff) yield* oberord(o1);
+      const h = H(); const q = ytan(h, h.y + 8, 0); stot(q.p, q.n.clone().multiplyScalar(-1), 92); traffen(q.p, q.n, 7); smack(0.8); X.wS = null; for (const j of [0, 1]) X.vS[j] *= 0.15; X.Dn = X.D - 24; X.w = 7; X.add = { lut: -0.14, ner: 6 }; X.vin = { t: nu(), a: 1.25 }; o1.minNu = 'aj'; byt(o1, null, 'balans', 0.24); yield* under(o1, 0.5); X.med = true; X.add = { ner: 5, sned: 0.22 }; yield* under(o1, 0.35); X.add = { ner: 4, sned: -0.18 }; yield* under(o1, 0.35); byt(o1, null, 'gard', 0.5); lugn(o1); X.Dn = null; X.studsM = 1; yield* under(o1, 0.3); if (!X.traff) yield* oberord(o1);
     },
     // knuffar bort den med båda händerna
     *puttar(o1) {
@@ -166,7 +168,7 @@ export function mer(I) {
     // runt säcken med garden uppe, ibland med en jabb på vägen
     *cirklar(o1) { const X = o1.bx; const mitt = M.fi + 0.12; const at = X.fi > mitt ? -1 : 1; const till = inom(X.fi + at * slump(0.3, 0.62)); const fr = X.fi; const tid = 0.7 + 2.2 * Math.abs(till - fr); let slog = slump() < 0.5; yield* under(o1, tid * 0.55, (u) => { X.fi = lerp(fr, till, 0.5 * mjuk(u) + 0.05 * u); }); const mi = X.fi; if (slog && !X.traff) yield* sla(o1, fram(X), 'jab', { fort: 0.9 }); yield* under(o1, tid * 0.55, (u) => { X.fi = lerp(mi, till, mjuk(u)); }); },
     // andra foten fram. Det kändes inte bättre, men det såg proffsigt ut
-    *byter(o1) { const X = o1.bx; X.v = -X.v; X.w = 9; X.add = { ner: 5 }; X.blick = 'ner'; yield* under(o1, 0.55); X.blick = null; X.add = {}; yield* under(o1, 0.25); if (!X.traff) yield* serie(o1, enAv(['j', 'jr', 'jj']), { fort: 1.12 }); lugn(o1); },
+    *byter(o1) { const X = o1.bx; while (X.steg || X.flykt) { bild(o1); yield; } X.v = -X.v; X.w = 9; X.add = { ner: 5 }; X.blick = 'ner'; yield* under(o1, 0.55); X.blick = null; X.add = {}; yield* under(o1, 0.25); if (!X.traff) yield* serie(o1, enAv(['j', 'jr', 'jj']), { fort: 1.12 }); lugn(o1); },
     // vänder ryggen till som om det var över, och så inte
     *ryggen(o1) { const X = o1.bx; const hall = sp(bak(X)); X.studsM = 0; byt(o1, null, 'stolt', 0.5); X.wV = 5; X.w = 7; X.add = { ner: -2, lut: -X.st.lut - 0.04 }; X.Dn = X.D + 6; yield* under(o1, 0.75, (u) => { X.vand = hall * 2.35 * mjuk(u); }); X.blick = MOT_EN; const lang = slump(0.6, 1.2); let T = 0; while (T < lang && !X.traff) { T += dt(); bild(o1); yield; } X.blick = null; if (X.traff) return; o1.minNu = 'bit'; X.wV = 13; byt(o1, null, 'gard', 0.26); X.w = 14; X.Dn = null; X.add = { ner: 6 }; X.vand = 0; yield* under(o1, 0.4); X.wV = null; X.studsM = 1; if (!X.traff) yield* tecken(o1, o1.k === 'dj' ? enAv(['F', 'r', 'o']) : enAv(['s', 'o', 'r', 'k']), { fort: 0.8 }); lugn(o1); },
     // snurrar den, och ser på
@@ -182,7 +184,7 @@ export function mer(I) {
     *kollar(o1) { const X = o1.bx; X.studsM = 0; byt(o1, null, 'kolla', 0.45); X.w = 7; X.add = { nick: 0.1, ner: -2, lut: -0.03 }; const f = fram(X); yield* under(o1, slump(1.3, 1.9), () => { const a = o1.P.a[f]; if (a) X.blick = a.p.clone().add(V(0, 20, 0)); }); if (slump() < 0.6) yield* nick(o1, 1, 0.14); X.blick = null; byt(o1, null, 'gard', 0.36); lugn(o1); X.studsM = 1; yield* under(o1, 0.25); },
     *skakar(o1) { const X = o1.bx; X.studsM = 0.7; byt(o1, null, 'los', 0.4); X.w = 7; yield* under(o1, slump(1.3, 2.1), (u, s) => { X.add = { ner: -2, lut: -X.st.lut, vrid: -0.6 * X.st.vrid * X.v, sned: 0.2 * Math.sin(3.1 * s), nick: 0.12 * Math.cos(3.1 * s), ax: 3 * Math.max(0, Math.sin(4.3 * s)) }; }); byt(o1, null, 'gard', 0.36); lugn(o1); X.studsM = 1; yield* under(o1, 0.2); },
     // händerna på knäna
-    *pustar(o1) { const X = o1.bx; X.studsM = 0; X.Dn = X.D + 14; X.w = 5; X.add = { lut: 0.62, hz: -13, ner: 8, vrid: -X.st.vrid * X.v * 0.8, nick: -0.1 }; o1.minNu = 'pust'; byt(o1, null, 'knan', 0.6); yield* under(o1, 0.6); const lang = slump(1.4, 2.6); let T = 0; while (T < lang && !X.traff) { T += dt(); X.add.ner = 8 + 1.5 * Math.sin(T * 4.4); o1.flas *= Math.exp(-dt() * 0.22); bild(o1); yield; } X.Dn = null; X.add = {}; byt(o1, null, 'gard', 0.55); yield* under(o1, 0.55); lugn(o1); X.studsM = 1; },
+    *pustar(o1) { const X = o1.bx; X.studsM = 0; X.Dn = X.D + 26; X.w = 5; X.add = { lut: 0.62, hz: -13, ner: 8, vrid: -X.st.vrid * X.v * 0.8, nick: -0.1 }; o1.minNu = 'pust'; byt(o1, null, 'knan', 0.6); yield* under(o1, 0.6); const lang = slump(1.4, 2.6); let T = 0; while (T < lang && !X.traff) { T += dt(); X.add.ner = 8 + 1.5 * Math.sin(T * 4.4); o1.flas *= Math.exp(-dt() * 0.22); bild(o1); yield; } X.Dn = null; X.add = {}; byt(o1, null, 'gard', 0.55); yield* under(o1, 0.55); lugn(o1); X.studsM = 1; },
     // torkar av den, där det tog
     *putsar(o1) { const X = o1.bx; X.studsM = 0; X.med = false; X.Dn = 112; yield* under(o1, 0.3); byt(o1, null, 'putsar', 0.4); X.w = 7; X.add = { lut: 0.1, ner: 3 }; yield* under(o1, 0.4, (u) => { X.haller = 0.8 * mjuk(u); }); const f = fram(X); yield* under(o1, slump(1, 1.6), () => { const a = o1.P.a[f]; if (a) X.blick = a.p.clone().add(V(0, 18, 0)); }); if (slump() < 0.5) { X.add = { lut: -0.08, sned: 0.16 }; yield* under(o1, 0.5); } X.blick = null; yield* slapp(o1); lugn(o1); },
   };
@@ -208,7 +210,7 @@ export function mer(I) {
       for (let k = 0; k < 2 && !slut(); k++) { X.w = 6; X.add = { ner: 4 }; X.Dn = X.D + 14; yield* under(o1, slump(0.6, 1.1)); X.Dn = null; X.add = {}; if (slump() < 0.24) { yield* sla(o1, fram(X), 'jab', { kraft: 0.5 }); if (!X.traff) yield* NYA.seger(o1); return; } yield* gor(lott(o1.k === 'dj' ? { hog: 2, bakspark: 3, bakhand: 1.5, sving: 0.8 } : o1.k === 'dt' ? { sving: 2, over: 1, bakhand: 1.4, front: 1 } : { sving: 4, over: 1.4, axel: 1.4, skalle: 0.7 }), 0.8); if (slump() < 0.45 || slut()) return; yield* gor(enAv(['kollar', 'raknar', 'putsar', 'pustar', 'mater']), 0.8); }
     },
     // samma serie om och om igen, först långsamt och sedan för fort
-    *serien(o1, gor, slut) { const X = o1.bx; const s = enAv(SERIER[o1.k].filter((x) => x.length > 1)); const n = 5 + Math.floor(slump(0, 2.99)); yield* gor(enAv(['mater', 'kollar', 'luft']), 0.4); for (let k = 0; k < n && !slut(); k++) { const u = k / (n - 1); if (X.traff) yield* gor('fangar', 0.2); yield* vantar(o1); yield* serie(o1, s, { fort: lerp(1.3, 0.66, u), kraft: lerp(0.7, 1.1, u) }); yield* garde(o1, lerp(0.6, 0.15, u)); if (k === 2 && slump() < 0.5) yield* gor(enAv(['fangar', 'kollar', 'nasa']), 0.4); } if (!slut()) yield* gor(slump() < 0.5 ? 'pustar' : 'sving', 0.6); },
+    *serien(o1, gor, slut) { const X = o1.bx; const s = enAv(SERIER[o1.k].filter((x) => x.length > 1)); const n = 5 + Math.floor(slump(0, 2.99)); yield* gor(enAv(['mater', 'kollar', 'luft']), 0.4); for (let k = 0; k < n && !slut(); k++) { const u = k / (n - 1); if (X.traff) yield* gor('fangar', 0.2); yield* vantar(o1); yield* serie(o1, s, { fort: lerp(1.3, 0.76, u), kraft: lerp(0.7, 1.1, u) }); yield* garde(o1, lerp(0.6, 0.15, u)); if (k === 2 && slump() < 0.5) yield* gor(enAv(['fangar', 'kollar', 'nasa']), 0.4); } if (!slut()) yield* gor(slump() < 0.5 ? 'pustar' : 'sving', 0.6); },
     // knän, krokar mot kroppen och axeln
     *nara(o1, gor, slut) { const X = o1.bx; X.tempo = 0.6; const o = { narkamp: 2.4, kna: 1.8, kropp: 1.6, upper: 1.6, axel: 1, puttar: 1, skalle: 0.4, fangar: 0.8, pustar: 0.6 }; let f1 = null; while (!slut()) { f1 = lott(o, [f1]); yield* gor(f1); } },
     // rör inte säcken förrän på slutet
@@ -242,7 +244,7 @@ export function mer(I) {
     *putsar(o1) { yield* NYA.putsar(o1); },
     *klapp(o1) { const X = o1.bx; X.studsM = 0; X.med = false; X.Dn = 112; yield* under(o1, 0.3); byt(o1, null, 'klapp', 0.36); yield* under(o1, 0.36, (u) => { X.haller = 0.8 * mjuk(u); }); let k0 = -1; yield* under(o1, 1.25, () => { const k = Math.floor(((nu() - X.arm[fram(X)].T) * 6.2) / PI); if (k > k0) { if (k0 >= 0) smack(0.07); k0 = k; } }); yield* slapp(o1); lugn(o1); },
     // pannan mot lädret en stund: tack för i dag
-    *kram(o1) { const X = o1.bx; yield* tag(o1); const s = slump() < 0.5 ? 1 : -1; X.w = 4.5; X.Dn = 97; X.add = { lut: 0.12, hx: 9 * s, sned: 0.16 * s, nick: 0.16, ner: 3 }; X.blick = 'ner'; o1.minNu = 'pust'; yield* under(o1, slump(1.2, 1.9)); X.blick = null; X.add = {}; X.w = 7; yield* slapp(o1, 0.45); lugn(o1); },
+    *kram(o1) { const X = o1.bx; yield* tag(o1); const s = slump() < 0.5 ? 1 : -1; X.w = 4.5; X.Dn = 108; X.add = { lut: 0.05, hx: 4 * s, sned: 0.12 * s, nick: 0.14, ner: 3 }; X.blick = 'ner'; o1.minNu = 'pust'; yield* under(o1, slump(1.2, 1.9)); X.blick = null; X.add = {}; X.w = 7; yield* slapp(o1, 0.45); lugn(o1); },
     // går. Nej, en till.
     *sista(o1) { yield* NYA.ryggen(o1); const X = o1.bx; if (!X.traff && slump() < 0.6) yield* nick(o1); X.traff = 0; noll(X); yield* tackar(o1, true); },
   };
