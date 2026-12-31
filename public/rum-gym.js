@@ -908,7 +908,7 @@ export async function gym(o) {
     yield* blanda(o1, () => sitter(o1), 1.05, satterSig);
     for (;;) { // (ett set, och ibland ett till)
     // (sitter kvar tills den som passar är på plats och kan ta undan stången)
-    yield* hall(o1, () => { if (Bk.redo) o1.blick = null; else tittaPa(o1); return sitter(o1); }, (s) => s > 0.7 && (Bk.redo || kallad() || (!o1.bad && s > (RK.pagar() ? 16 : 5) && !Bk.passar && !passare())));
+    yield* hall(o1, () => { if (Bk.redo) o1.blick = null; else tittaPa(o1); return sitter(o1); }, (s) => s > 0.7 && ((Bk.redo && !RK.vantar(s)) || kallad() || (!o1.bad && s > (RK.pagar() ? 16 : 5) && !Bk.passar && !passare())));
     if (Bk.redo && !kallad()) {
       o1.bryg = 0; o1.blick = null;
       const T = topp(o1); const N = botten(o1); const U = RK.upplagg(PA.upplagg(o1, 'bank')); const lugn = slump(0.9, 1.2);

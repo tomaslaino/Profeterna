@@ -76,7 +76,7 @@ export function rekordet(G) {
   function nar(o1) {
     if (G.stilla || pagar() || !MU.hors() || MU.sedan() < 25 || nu() < RE.nasta || o1.bad || MU.ogillar(o1) || !G.lugnt() || folk.some((x) => x.slut > 0.3 || x.vill || x.bad)) return false;
     if (!RE.prov && slump() > (MU.gillar(o1) ? 0.6 : 0.28)) { RE.nasta = nu() + slump(40, 90); return false; }
-    Object.assign(RE, { fas: 'lastar', vem: o1, gick: null, t: nu(), hejar: null }); return true;
+    Object.assign(RE, { fas: 'lastar', vem: o1, gick: null, t: nu(), hejar: null, framme: false }); return true;
   }
   const lastat = () => RE.skivor.every((x) => x.lage === 'pa');
   // hämtar skiva i och skjuter på den. Kommer skulden emellan innan hen har tagit den blir det inget
@@ -105,6 +105,8 @@ export function rekordet(G) {
   // få, långsamma och tunga (U: rum-gym-pass.js)
   function upplagg(U) { if (RE.fas !== 'lastar' || !lastat()) { if (RE.fas === 'lastar') RE.fas = RE.skivor.some((x) => x.lage !== 'vagg') ? 'plockar' : null; return U; } RE.fas = 'lyfter'; return { ...U, antal: 3, fast: true, korta: 0, ner: U.ner * 1.12, upp: U.upp * 1.3, botten: 0.05, topp: 0.5, tr: (n) => 0.5 + 0.17 * n }; }
   const lyfter1 = () => RE.fas === 'lyfter';
+  // (hen väntar med att lägga sig tills alla är på plats, men inte hur länge som helst)
+  const vantar = (s) => RE.fas === 'lastar' && lastat() && !RE.framme && s < 24;
   // Den sista: stången är nere vid bröstet. Den går upp till hälften, står nästan still, och går sedan hela vägen, så länge det låter
   function* sista(o1, { N, T, NICK, fas }) {
     Bk.fas = 'fast'; Bk.hjalp = 0; const nk = o1.nick || NICK; const lang = slump(6.2, 7.8); let u = 0; const kurva = (x) => 0.44 * mjuk(x / 0.2) + 0.1 * kl((x - 0.16) / 0.54) + 0.46 * mj((x - 0.64) / 0.36); const y0 = St.y; const z0 = St.z; o1.minNu = 'kamp'; RE.gick = null;
@@ -115,6 +117,7 @@ export function rekordet(G) {
     }
     RE.gick = u >= 1; if (RE.gick) { o1.nick = 0; o1.minNu = 'pust'; return; }
     // Tyst: armarna viker sig, och den som passar tar emot
+    if (!MU.hors()) MU.anklagar(0.9, 3.4);
     o1.minNu = 'flam'; let v1 = 0; const n1 = o1.nick; let s = 0; const botten = Math.max(N + 3, St.y - 17);
     while (St.y > botten + 0.3 && s < 1.6) { const d = G.dt(); s += d; const h = kl((s - 0.3) / 0.5); v1 += (lerp(26, 3, h) - v1) * (1 - Math.exp(-d * 5)); St.y = Math.max(botten, St.y - v1 * d + 0.5 * darr(nu(), fas) * d * 20 * (1 - h)); vag(d, 1); if (s > 0.28) Bk.hjalp = Math.min(1, Bk.hjalp + d / 0.3); Bk.ryck = Math.sin(Math.PI * kl((s - 0.3) / 0.6)) ** 2; o1.P = G.ligger(o1, { stang: true, nick: n1 }); yield; }
     const y1 = St.y; const z1 = St.z; const s1 = St.snett; for (let w = 0; w < 1;) { w = Math.min(1, w + G.dt() / 2.3); const e = mjuk(w ** 1.1); Bk.hjalp = 1; Bk.ryck = 0.5 * Math.sin(Math.PI * w); St.y = lerp(y1, T, e) + 0.7 * darr(nu(), fas) * (1 - w); St.z = lerp(z1, -38, e); St.snett = s1 * (1 - e); o1.bryg = 1 - e; o1.nick = lerp(n1, nk, e); o1.P = G.ligger(o1, { stang: true, nick: o1.nick }); yield; }
@@ -130,7 +133,7 @@ export function rekordet(G) {
 
   const hejas = (o1) => (RE.fas === 'lastar' || RE.fas === 'lyfter') && RE.vem !== o1 && Bk.passar != null && Bk.passar !== o1 && !G.avbryt(o1) && (RE.fas === 'lyfter' || RE.skivor[0].lage === 'pa') && !['hem', 'klar', 'ledig'].includes(Bk.fas);
   function* hejar(o1) {
-    G.slapp(o1); RE.hejar = o1; const n = 'v3'; const [x, z] = G.punkt(n); yield* G.ga(o1, [...G.vag(o1, n), [x - 6, z + 6]], 1.18, V(B.x, 90, B.z)); o1.var = 'runda'; const f = slump(0.9, 1.1); let ut = 0; let forra = null;
+    G.slapp(o1); RE.hejar = o1; yield* G.ga(o1, [...G.vag(o1, 'hejaH'), [156, 2]], 1.42, V(B.x, 90, B.z)); o1.var = 'runda'; RE.framme = true; const f = slump(0.9, 1.1); let ut = 0; let forra = null;
     const slut = () => !hejas(o1) && !(RE.vem === Bk.pressar && Bk.fas === 'hem'); const P = () => { const d = G.dt(); const mal = Bk.fas === 'fast' ? 1 : Bk.fas === 'pressar' ? 0.55 : 0; ut += (mal - ut) * (1 - Math.exp(-d * 3)); o1.blick = V(...G.huvudet(RE.vem).toArray()); o1.minNu = RE.gick === false ? 'bas' : ut > 0.75 ? 'fokus' : 'bas'; return null; };
     // (först med armarna i sidan, och när det börjar med nävarna i takt)
     yield* G.hall(o1, () => { P(); return G.star(o1, G.HOFT); }, () => ut > 0.12 || slut());
@@ -152,5 +155,5 @@ export function rekordet(G) {
   }
   function steg() { if (RE.fas === 'plockar' && RE.skivor.every((x) => x.lage === 'vagg')) RE.fas = null; if (RE.fas === 'lastar' && Bk.pressar !== RE.vem) RE.fas = RE.skivor.some((x) => x.lage !== 'vagg') ? 'plockar' : null; }
 
-  return { nar, lasta, upplagg, sista, klart, hejas, hejar, plockar, plocka, steg, stall, pagar, lyfter: lyfter1, RE };
+  return { nar, lasta, upplagg, sista, klart, hejas, hejar, plockar, plocka, steg, stall, pagar, lyfter: lyfter1, vantar, RE };
 }
