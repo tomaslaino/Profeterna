@@ -149,7 +149,8 @@ export function skivBild(g, kg, x0, y0, S) {
 // Det i rummet som gänget kan stå bakom, stå på eller kasta skugga på. mat(namn): ytan (bara i bakningen; här har allt
 // samma yta, bilden). Allt annat i lokalen (rören, hantelstället, affischen …) finns bara i bilden (gym-saker.js).
 // Trappan upp till gatan (MATT.trappa). Fönstret visar trottoaren precis utanför bakväggen, så trappan går upp inne i huset:
-// längs vänstra väggen, genom ett hål i taket, till porten i bakväggen. Den ligger i höjd med trottoaren.
+// längs vänstra väggen till porten i bakväggen, som ligger i höjd med trottoaren. Det är porten på fasaden (porten i
+// rum-fasad.js) sedd inifrån, och hela syns under taket.
 //   profil: trappan från sidan, [ut från väggen, upp]. nos(i): kanten på steg i.
 //   kant: hörnen runt det man trycker på
 export function trapphuset(MATT) {
@@ -157,7 +158,8 @@ export function trapphuset(MATT) {
   const h = T.topp / T.antal; const nos = (i) => [T.plan + i * T.djup, T.topp - i * h]; const p = [[0, 0], [0, T.topp], nos(0)];
   for (let i = 1; i < T.antal; i++) p.push([nos(i - 1)[0], nos(i)[1]], nos(i));
   const fot = nos(T.antal - 1)[0]; const X = T.x1 + 9; const vid = (d, y) => [X, y, BAK + d];
-  return { n: T.antal, h, nos, profil: [...p, [fot, 0]], X, fot, kant: [[T.x0, T.topp + 190, BAK], [X, T.topp + 190, BAK], vid(T.plan, T.topp + 94), vid(fot, h + 94), vid(fot + 8, 0), [T.x0, 0, BAK + fot + 8]] };
+  const upp = T.topp + T.port[1] + 13;
+  return { n: T.antal, h, nos, profil: [...p, [fot, 0]], X, fot, kant: [[T.x0, upp, BAK], [X, upp, BAK], vid(T.plan, T.topp + 94), vid(fot, h + 94), vid(fot + 8, 0), [T.x0, 0, BAK + fot + 8]] };
 }
 export function stomme(kit, { MATT }, mat) {
   const { THREE, RoundedBoxGeometry } = kit;
@@ -177,18 +179,16 @@ export function stomme(kit, { MATT }, mat) {
   const taket = (x0, x1, z0, z1) => { plan(x1 - x0, z1 - z0, 'tak', (x0 + x1) / 2, TAK, (z0 + z1) / 2).rotation.x = Math.PI / 2; };
   sida(-1, BAK, bort); sida(1, BAK, bort);
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
-  taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort);
+  taket(-SB, SB, BAK, bort);
 
-  // trappan, i ett stycke, och trapphusets väggar bakom öppningen
+  // trappan, i ett stycke
   const skiva = (punkter, tjock, m) => nat(new THREE.ExtrudeGeometry(new THREE.Shape(punkter.map(([a, b]) => new THREE.Vector2(a, b))), { depth: tjock, bevelEnabled: false }), m);
-  const lucka = (x0, x1, y0, y1, z0, z1, m = 'kalk') => { const b = nat(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return b; };
   {
     // (profilen är ritad ut från väggen: vriden så att den går längs z)
     const vand = (q, x) => { q.rotation.y = -Math.PI / 2; q.position.set(x, 0, BAK); };
     vand(skiva(H.profil, T.x1 - T.x0, 'betong'), T.x1);
     // muren under stegen, ut mot rummet, följer kanterna på dem
     const [fx, fy] = H.nos(T.antal - 1); vand(skiva([[0, 0], [0, T.topp + 2], [T.plan + 2, T.topp + 2], [fx + 2, fy + 2], [fx + 2, 0]], H.X - T.x1, 'mur'), H.X);
-    const y1 = T.tak; const z1 = T.hal; lucka(-SB - 14, H.X + 14, TAK, y1, BAK - 14, BAK); lucka(-SB - 14, -SB, TAK, y1, BAK, z1 + 14); lucka(H.X, H.X + 14, TAK + 0.4, y1, BAK, z1 + 14); lucka(-SB, H.X, TAK + 0.4, y1, z1, z1 + 14); lucka(-SB - 14, H.X + 14, y1, y1 + 14, BAK - 14, z1 + 14);
   }
 
   // ribbstolen på sidoväggen, nära affischen: stolparna och ribborna
@@ -204,6 +204,7 @@ export function stomme(kit, { MATT }, mat) {
     const [FW, FH] = FONSTER;
     for (const s of [-1, 1]) { lada(FW + 22, 11, 16, 'jarn', 0, s * (FH / 2 + 4), 6, g); lada(11, FH + 18, 16, 'jarn', s * (FW / 2 + 4), 0, 6, g); }
     for (let i = 1; i < 7; i++) pinne(V(-FW / 2 + (i * FW) / 7, -FH / 2, 9), V(-FW / 2 + (i * FW) / 7, FH / 2, 9), 2.2, 'jarn', g, 10);
+    pinne(V(-FW / 2, 0, 9), V(FW / 2, 0, 9), 2.2, 'jarn', g, 10); // (som gallret under skyltfönstret på fasaden)
   }
 
   // Bänken i rött galon, i bänkens egna axlar: fötterna åt +z, huvudet åt −z (B i rum-gym.js). Stolparna med krokar för
@@ -245,6 +246,9 @@ export function stomme(kit, { MATT }, mat) {
   return { grupp, nat, lada, pinne, plan, V, hantlar };
 }
 export const FONSTER = [190, 74];
+// Portens överljus: mitten i sidled, valvets fot, halva bredden och höjden (porten på fasaden är 210 × 504, med glaset mellan
+// 14 och 90 uppifrån).
+export const portensValv = (MATT) => { const T = MATT.trappa; const [w, h] = T.port; return [(T.x0 + T.x1) / 2, T.topp + (414 / 504) * h, (93 / 210) * w, (76 / 504) * h]; };
 
 // ---------- rummets yta ----------
 
@@ -337,8 +341,14 @@ vec4 rummet(sampler2D hel, sampler2D ljus, vec4 b) {
   return vec4(texture2D(hel, u, -0.6).rgb * exp(-dot(utanfor, vec2(1.0)) * 30.0), texture2D(ljus, u).r);
 }
 // Rummet med lamporna släckta (natt): det svala som är kvar, gatlyktan genom gallerfönstret som ligger över golvet och
-// bänken, ljuset genom portens rutor uppe vid trappan och skenet från klockans röda siffror.
-uniform float uNatt; uniform vec3 uLampan[3]; uniform vec3 uGatan; uniform vec3 uRutan; uniform vec3 uSiffror; uniform vec3 uPorten;
+// bänken, ljuset genom portens överljus, lyktan bredvid den och skenet från klockans röda siffror.
+uniform float uNatt; uniform vec3 uLampan[3]; uniform vec3 uGatan; uniform vec3 uRutan; uniform vec3 uSiffror; uniform vec4 uPorten; uniform vec3 uLyktan; uniform vec4 uDagen;
+// Glaset i portens valv (1), och springan mellan dörrbladen: uPorten är mitten, valvets fot, halva bredden och höjden
+float porten() {
+  if (abs(vW.z - uRutan.z) > 12.0) return 0.0;
+  float x = abs(vW.x - uPorten.x); float s = 1.0 - sqrt(max(0.0, 1.0 - x / uPorten.z)); float y = (vW.y - uPorten.y) / uPorten.w;
+  return max(step(x, uPorten.z) * step(0.0, y) * step(y, 1.0 - s * s), step(x, 1.3) * step(y, -1.0));
+}
 vec3 natten(vec3 c, float del, float fritt) {
   // (glödlamporna lyser i bilden, och diset runt dem ligger på väggen bakom, i synlinjen)
   float sk = 1.0; vec3 v = normalize(vW - cameraPosition);
@@ -355,8 +365,7 @@ vec3 natten(vec3 c, float del, float fritt) {
   float g = abs(fract((p.x + FONSTRET.x) / GALLER + 0.5) - 0.5) * GALLER;
   n += c * vec3(1.0, 0.7, 0.36) * 0.8 * k.x * k.y * mix(0.12, 1.0, smoothstep(1.5, 7.5, g)) * smoothstep(20.0, 110.0, vW.z - uRutan.z) * fritt;
   n += c * vec3(1.0, 0.09, 0.05) * 0.8 * exp(-distance(vW, uSiffror) / 62.0);
-  vec3 q = abs(vW - uPorten); float i = step(q.x, 46.0) * step(q.y, 128.0) * step(q.z, 9.0);
-  n += c * vec3(1.0, 0.72, 0.4) * (0.3 * i + 0.2 * exp(-distance(vW, uPorten) / 120.0));
+  n += c * vec3(1.0, 0.72, 0.4) * (0.35 * porten() + 0.6 * exp(-distance(vW, uLyktan) / 85.0));
   return n;
 }
 void main() {
@@ -371,6 +380,8 @@ void main() {
   c *= mix(vec3(1.0), vec3(0.2, 0.23, 0.26), (1.0 - sk.r) * min(0.94, del * 1.7));
   c *= mix(vec3(0.1), vec3(1.0), sk.g);
   c *= 1.0 - uBlink.w * exp(-distance(vW, uBlink.xyz) / 420.0);
+  // (på dagen är det himlen som lyser genom portens valv; i bilden är det lyktan ute)
+  if (uDagen.w > 0.0) { float i = porten() * uDagen.w; c = mix(c, uDagen.rgb * min(1.0, dot(c, vec3(0.5, 0.7, 0.4))), i); }
   if (uNatt > 0.0) c = mix(c, natten(h.rgb * mix(0.25, 1.0, sk.g), del, sk.g), uNatt);
   // mörkare ut mot kanterna, och upptill i telefonen så att namnet går att läsa
   float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
@@ -427,7 +438,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: NATTENS,
     uniforms: {
       uNatt: { value: 0 }, uLampan: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 16, z)) }, uRutan: { value: V(MATT.fonster.x, MATT.fonster.y, BAK) }, uGatan: { value: V(...GATLYKTAN) },
-      uSiffror: { value: V(MATT.klocka.x, MATT.klocka.y, BAK + 26) }, uPorten: { value: V((MATT.trappa.x0 + MATT.trappa.x1) / 2, MATT.trappa.topp + 150, BAK) },
+      uSiffror: { value: V(MATT.klocka.x, MATT.klocka.y, BAK + 26) }, uPorten: { value: new THREE.Vector4(...portensValv(MATT)) }, uLyktan: { value: V(...MATT.trappa.lykta, BAK + 24) }, uDagen: { value: new THREE.Vector4(1, 1, 1, 0) },
       uHel: { value: hel }, uLjus: { value: ljus }, uBak: { value: bakM(namn) }, uHel2: { value: null }, uLjus2: { value: null }, uBak2: { value: bakM(`${namn}-nere`) }, uMix: { value: 0 },
       uHel3: { value: null }, uLjus3: { value: null }, uBak3: { value: new THREE.Matrix4() }, uMix3: { value: 0 }, uNara: { value: 0 }, uFri: { value: 0 }, uTackning: { value: 1 },
       uSkugga: { value: skuggRut.texture }, uSkP: { value: new THREE.Vector2(1, 1) }, uBlink: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector2(1, 1) }, uTopp: { value: 0 },
@@ -779,6 +790,10 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   function ovan(p, syns = null, ton = null) { const m = p.material.clone(); m.transparent = true; const q = new THREE.Mesh(p.geometry, m); q.renderOrder = 12; q.visible = false; q.onBeforeRender = () => { m.color.copy(p.material.color); if (ton) m.color.multiply(ton); m.opacity = syns && !syns() ? 0 : p.material.opacity * over.uniforms.uTackning.value; }; p.add(q); ovanpa.push(q); }
   const stereo = stereo3d({ THREE, MATT, ror, ovan, LATT }); affischer.band.ruta = stereo.ruta();
 
+  // himlen genom portens valv, i samma ljus som i fönstret
+  let himlen = null; const hf = new THREE.Color();
+  function dagen() { const L = gata.ljus(); if (!L || L === himlen) return; himlen = L; const u = yta.uniforms.uDagen.value; hf.set(L.sky[2]).lerp(new THREE.Color('#ffffff'), 0.35); u.set(hf.r, hf.g, hf.b, L.dag); }
+
   // ---------- det som rör sig av sig självt ----------
 
   { const [x, z, y] = MATT.lampor[2]; yta.uniforms.uBlink.value.set(x, y, z, 0); }
@@ -792,6 +807,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     droppe.visible = droppe.position.y > 48;
     // de som går förbi ute
     if (gata.rita(performance.now())) { gataT.needsUpdate = true; ruta.visible = true; }
+    dagen();
     // den trötta glödlampan över bänken blinkar till då och då
     const b = t % 23; const sl = (b > 11 && b < 11.09) || (b > 11.2 && b < 11.26);
     yta.uniforms.uBlink.value.w = sl ? 0.4 * (1 - nattN) : 0;

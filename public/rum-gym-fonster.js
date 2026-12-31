@@ -7,6 +7,7 @@
 //
 //   gatan({ W, H, px, frys, stilla }) → { duk, rita(ms) }
 //     W, H: rutan i cm, px: bildpunkter per cm; frys: fast tid i sekunder (?rum-t), stilla: utan människor
+//     ljus() → ljuset ute (RumUte.light), eller null innan vädret är hämtat
 //     rita(ms) → true när duken har ändrats (ms: performance.now, samma tid som fasaden går efter)
 
 const SKALA = 0.6; // de går en bit ut på trottoaren: så stora är de mot rutan
@@ -98,5 +99,5 @@ export function gatan({ W, H, px, frys = null, stilla = false }) {
     return true;
   }
   ny(); koll = performance.now();
-  return { duk: ut, rita };
+  return { duk: ut, rita, ljus: () => (M ? M.L : null) };
 }

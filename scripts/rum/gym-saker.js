@@ -1,7 +1,7 @@
 // Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolens fästen, hantelstället, stereon
 // (gym-stereo.js), affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
-import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND, trapphuset } from '/rum-gym-lokal.js';
+import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND, trapphuset, portensValv } from '/rum-gym-lokal.js';
 import { spegelPlan } from '/rum-gym-spegel.js';
 import { sm94 } from './gym-sm94.js';
 import { stenlyftet } from './gym-stenlyftet.js';
@@ -16,7 +16,7 @@ export const YTOR = {
   gummi: { yta: 'slat', farg: '#1b1c1e', r: 0.8 }, plast: { yta: 'slat', farg: '#232528', r: 0.38 }, plastljus: { yta: 'slat', farg: '#5d6266', r: 0.35, m: 0.4 }, tangent: { yta: 'slat', farg: '#b7b4a8', r: 0.45 }, svart: { yta: 'slat', farg: '#0b0b0c', r: 0.5 },
   plywood: { yta: 'traliggande', farg: '#a77f49' }, trastaende: { yta: 'trastaende', farg: '#b98a4e' }, traliggande: { yta: 'traliggande', farg: '#c0925a' }, tralangs: { yta: 'tralangs', farg: '#c0925a' }, ramv: { yta: 'traliggande', farg: '#7c5630' }, rams: { yta: 'trastaende', farg: '#7c5630' },
   krita: { yta: 'slat', farg: '#f0eee4', r: 0.95 }, svamp: { yta: 'slat', farg: '#4a4038', r: 1 }, bakelit: { yta: 'slat', farg: '#3a332a', r: 0.3 }, vatten: { yta: 'slat', farg: '#1c2626', r: 0.04 },
-  kalk: { yta: 'slat', farg: '#a59c7e', r: 0.95 }, betong: { yta: 'slat', farg: '#8e897a', r: 0.85 }, mur: { yta: 'vagg' }, ek: { yta: 'trastaende', farg: '#5a4430' },
+  port: { yta: 'trastaende', farg: '#2c221b' }, puts: { yta: 'slat', farg: '#b9ad90', r: 0.9 }, massing: { yta: 'metall', farg: '#a8905a', r: 0.35, m: 0.8, skav: 0 }, betong: { yta: 'slat', farg: '#8e897a', r: 0.85 }, mur: { yta: 'vagg' },
 };
 
 const DAMM = 0.09; // hur mycket ljus som syns i dammet under en lampa
@@ -49,8 +49,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
   const krok = (a, h, b, rad, m) => { nat(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, h, b), 20, rad, 32), m); for (const e of [a, b]) pinne(e, e.clone().addScaledVector(e.clone().sub(h).normalize(), 5), rad + 1.6, m, grupp, 32); };
   const hi = MATT.hink; const hs = Math.sign(hi.x); const KR = 13;
   for (const q of [-1, 1]) for (const [y, ut, rad, m] of [[TAK - 26, 24, 14, 'lind'], [TAK - 58, 13, 6, 'rost']]) {
-    // (på trappans sida slutar rören där taket öppnar sig: de svänger upp genom det)
-    const x = q * (SB - ut); const lack = m === 'rost' && q === hs; const upp = q < 0; const kr = m === 'lind' ? 24 : KR; const zu = upp ? MATT.trappa.hal + 30 : 0; const z0 = lack ? hi.ror + KR : upp ? zu + kr : BAK; const ytan = m === 'lind' ? 'zink' : m;
+    // (på trappans sida slutar rören före porten: de svänger upp genom taket)
+    const x = q * (SB - ut); const lack = m === 'rost' && q === hs; const upp = q < 0; const kr = m === 'lind' ? 24 : KR; const zu = upp ? MATT.trappa.ror : 0; const z0 = lack ? hi.ror + KR : upp ? zu + kr : BAK; const ytan = m === 'lind' ? 'zink' : m;
     pinne(V(x, y, z0), V(x, y, BAK + 1490), rad, m, grupp, 32); if (upp) { krok(V(x, y, zu + kr), V(x, y, zu), V(x, y + kr, zu), rad, m); pinne(V(x, y + kr, zu), V(x, TAK, zu), rad, m, grupp, 32); flans(V(x, TAK, zu), V(0, -1, 0), rad, ytan); } else if (!lack) flans(V(x, y, BAK), V(0, 0, 1), rad, ytan);
     for (let z = BAK + 110; z < BAK + 1430; z += 210) if (z > z0 + 12) { pinne(V(x, y, z), V(x, y, z + 4), rad + 1.2, 'jarn', grupp, 30); lada(ut, 3, 4, 'jarn', q * (SB - ut / 2), y, z + 2); }
   }
@@ -162,8 +162,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
     const va = nat(new THREE.CircleGeometry(28, 48), 'vatten', h, false); va.rotation.x = -Math.PI / 2; va.position.y = 40;
   }
 
-  // Trappan upp till gatan (stegen, muren och trapphuset är med i stomme): järn i kanten på varje steg, räcket, och
-  // porten från insidan. gata: ljuset i trapphuset (p varifrån, m vart, s hur starkt, v hur brett; gym.html).
+  // Trappan upp till gatan (stegen och muren är med i stomme): järn i kanten på varje steg, räcket, och porten från
+  // insidan. gata: ljuset från porten ner för trappan (p varifrån, m vart, s hur starkt, v hur brett; gym.html).
   const T = MATT.trappa; const H = trapphuset(MATT); let gata;
   {
     // ett rör med rundade ändar
@@ -174,23 +174,40 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
     const xr = H.X - 4.5; const fot = H.fot - 10; const y = (d) => (d <= T.plan ? T.topp : T.topp - ((d - T.plan) / T.djup) * H.h) + 2; const P = (d, o) => V(xr, y(d) + o, BAK + d);
     for (const [o, r] of [[90, 2.3], [46, 1.4]]) { stang(P(7, o), P(T.plan, o), r); stang(P(T.plan, o), P(fot, o), r); }
     stang(P(fot, 90), P(fot, 0), 2.3); for (const d of [7, T.plan]) pinne(P(d, 0), P(d, 90), 2, 'jarn', grupp, 14); for (let i = 1; i < 7; i++) { const d = T.plan + ((fot - T.plan) * i) / 7; pinne(P(d, 0), P(d, 90), 1.5, 'jarn', grupp, 12); }
-    // Porten: två dörrblad i brunt trä med frostade rutor, som ljuset från gatan lyser igenom, och det välvda fönstret över
-    const G0 = T.topp; const DW = 96; const DH = 210; const z = BAK;
-    const ruta = (bw, bh, x, yy, valv) => {
-      const g = valv ? new THREE.ShapeGeometry(new THREE.Shape().moveTo(-bw / 2, 0).lineTo(bw / 2, 0).lineTo(bw / 2, bh * 0.45).quadraticCurveTo(bw / 2, bh, 0, bh).quadraticCurveTo(-bw / 2, bh, -bw / 2, bh * 0.45).lineTo(-bw / 2, 0), 20) : new THREE.PlaneGeometry(bw, bh);
-      const m = new THREE.Mesh(g, valv ? lys('#e3b26c', 0.9) : karta(duk(192, 512, (c, W, HH) => { const l = c.createLinearGradient(0, 0, 0, HH); l.addColorStop(0, '#cf9e5c'); l.addColorStop(0.45, '#ecc384'); l.addColorStop(1, '#a98a5e'); c.fillStyle = l; c.fillRect(0, 0, W, HH); const q = c.createRadialGradient(W * 0.6, HH * 0.3, 0, W * 0.6, HH * 0.3, W * 0.9); q.addColorStop(0, 'rgba(255,240,205,.65)'); q.addColorStop(1, 'rgba(255,240,205,0)'); c.fillStyle = q; c.fillRect(0, 0, W, HH); for (let x = 0; x < W; x += 3) { c.fillStyle = `rgba(70,44,16,${0.03 + 0.05 * Math.abs(Math.sin(x * 12.9))})`; c.fillRect(x, 0, 1.5, HH); } }), { lyser: 1.1 })); m.position.set(x, yy, z + 9.4); grupp.add(m);
-    };
-    lada(DW + 13, 5, 14, 'betong', xm, G0 + 2, z + 6, grupp, 1); for (const s of [-1, 1]) lada(7, DH + 4, 11, 'ek', xm + s * (DW / 2 + 3.5), G0 + DH / 2, z + 5.5, grupp, 1.2); lada(DW + 14, 9, 12, 'ek', xm, G0 + DH + 4, z + 6, grupp, 1.2);
-    for (const s of [-1, 1]) {
-      const cx = xm + (s * DW) / 4; const bw = DW / 2 - 1.2; const kar = 7.5; const mb = bw - 2 * kar;
-      lada(bw, DH - 6, 3, 'ek', cx, G0 + DH / 2 + 2, z + 6, grupp, 0.6); for (const q of [-1, 1]) lada(kar, DH - 6, 3, 'ek', cx + q * (bw / 2 - kar / 2), G0 + DH / 2 + 2, z + 9, grupp, 0.8);
-      for (const [y0, hh] of [[9, 12], [82, 10], [DH - 6, 9]]) lada(mb + 1, hh, 3, 'ek', cx, G0 + y0, z + 9, grupp, 0.8); lada(mb - 5, 52, 2.4, 'ek', cx, G0 + 46, z + 8, grupp, 1.2);
-      ruta(mb, DH - 98, cx, G0 + 87 + (DH - 98) / 2, false); lada(mb, 2.6, 3, 'ek', cx, G0 + 146, z + 10, grupp, 0.6);
+    // Porten: den på fasaden (porten i rum-fasad.js, 210 × 504) sedd inifrån, alltså spegelvänd: valvet i sten, två mörka
+    // dörrblad med nedsänkta fyllningar, överljuset, handtaget, titthålet och springan som ljuset ute lyser igenom.
+    // X, Y: från måtten på fasaden till rummet.
+    const [PW, PH] = T.port; const G0 = T.topp; const z = BAK; const X = (px) => xm + ((105 - px) * PW) / 210; const Y = (py) => G0 + ((504 - py) * PH) / 504;
+    const valv = (s, ut) => { const w = PW / 2 + ut; const t = Y(0) + ut; const m = Y(90); s.moveTo(xm - w, G0); s.lineTo(xm - w, m); s.quadraticCurveTo(xm - w, t, xm, t); s.quadraticCurveTo(xm + w, t, xm + w, m); s.lineTo(xm + w, G0); s.lineTo(xm - w, G0); return s; };
+    const skuren = (form, dj, m, z0) => { nat(new THREE.ExtrudeGeometry(form, { depth: dj, bevelEnabled: false, curveSegments: 40 }), m).position.z = z0; };
+    { const s = valv(new THREE.Shape(), 13); s.holes.push(valv(new THREE.Path(), 0)); skuren(s, 15, 'puts', z); }
+    skuren(valv(new THREE.Shape(), 0.5), 3, 'port', z + 1);
+    const bit = (x0, y0, x1, y1, d, rund = 0.8) => lada(Math.abs(X(x1) - X(x0)), Y(y0) - Y(y1), d, 'port', (X(x0) + X(x1)) / 2, (Y(y0) + Y(y1)) / 2, z + 4 + d / 2, grupp, rund);
+    for (const [v, i0, i1, h] of [[1, 16, 95, 104], [106, 115, 194, 209]]) {
+      bit(v, 99, i0, 502, 5); bit(i1, 99, h, 502, 5); for (const [p, q] of [[99, 116], [276, 300], [480, 502]]) bit(i0 - 1, p, i1 + 1, q, 4.7);
+      for (const [p, q] of [[124, 268], [308, 472]]) bit(i0 + 8, p, i1 - 8, q, 2.2, 1);
     }
-    // (handtaget och låset, och sparkplåten nertill)
-    pinne(V(xm + 5, G0 + 98, z + 10), V(xm + 5, G0 + 98, z + 16), 1.3, 'krom', grupp, 14); pinne(V(xm + 5, G0 + 98, z + 15), V(xm + 17, G0 + 98, z + 15), 1.2, 'krom', grupp, 14); lada(5, 17, 1.2, 'krom', xm + 5, G0 + 94, z + 10.8, grupp, 0.5);
-    ruta(DW - 6, 58, xm, G0 + DH + 9, true); lada(3, 58, 4, 'ek', xm, G0 + DH + 37, z + 9, grupp, 0.6);
-    gata = { p: [xm + 8, 745, -125], m: [xm, 120, -110], s: 1e6, v: 0.85 };
+    bit(0, 90, 210, 99, 8, 1);
+    const ljus = (g, x, y, farg, s) => { const m = new THREE.Mesh(g, lys(farg, s)); m.position.set(x, y, z + 9.5); grupp.add(m); };
+    ljus(new THREE.PlaneGeometry(0.9, Y(300) - Y(498)), xm, (Y(300) + Y(498)) / 2, '#ffc873', 0.9); ljus(new THREE.PlaneGeometry(PW * 0.8, 1), xm, G0 + 1.4, '#ffc873', 0.8); ljus(new THREE.CircleGeometry(1.5, 16), X(154), Y(178), '#e0a850', 1.2);
+    lada(6, 25, 1.4, 'massing', X(120), Y(287), z + 9.6, grupp, 0.6); pinne(V(X(120), Y(280), z + 9), V(X(120), Y(280), z + 15), 1.4, 'massing', grupp, 14); pinne(V(X(120), Y(280), z + 15), V(X(146), Y(280), z + 15), 1.4, 'massing', grupp, 14);
+    // (överljuset: smutsigt glas, ljusast mot lyktan på väggen där ute; på dagen himlen, dagen i rum-gym-lokal.js)
+    {
+      const [, b, w, h] = portensValv(MATT); const s = new THREE.Shape(); s.moveTo(xm - w, b); s.quadraticCurveTo(xm - w, b + h, xm, b + h); s.quadraticCurveTo(xm + w, b + h, xm + w, b); s.lineTo(xm - w, b);
+      const g = new THREE.ShapeGeometry(s, 40); const p = g.attributes.position; for (let i = 0; i < p.count; i++) g.attributes.uv.setXY(i, (p.getX(i) - xm + w) / (2 * w), (p.getY(i) - b) / h);
+      const m = new THREE.Mesh(g, karta(duk(512, 256, (c, W, HH) => {
+        c.fillStyle = '#6b4c24'; c.fillRect(0, 0, W, HH); const q = c.createRadialGradient(W * 0.2, HH * 0.35, 0, W * 0.2, HH * 0.35, W * 0.85); q.addColorStop(0, '#ffe6b0'); q.addColorStop(0.35, '#e6b465'); q.addColorStop(1, 'rgba(120,84,40,0)'); c.fillStyle = q; c.fillRect(0, 0, W, HH);
+        const l = c.createLinearGradient(0, HH * 0.6, 0, HH); l.addColorStop(0, 'rgba(30,20,8,0)'); l.addColorStop(1, 'rgba(30,20,8,.45)'); c.fillStyle = l; c.fillRect(0, 0, W, HH);
+      }), { lyser: 1.25 })); m.position.z = z + 4.6; grupp.add(m);
+      lada(3, h + 1, 5, 'port', xm, b + h / 2, z + 6, grupp, 0.6);
+    }
+    // lyktan bredvid porten, samma som ute
+    {
+      const [lx, ly] = T.lykta; const g = G(lx, ly, z + 24); g.scale.setScalar(1.15); lada(3, 3, 22, 'jarn', 0, 21, -12, g, 0.6); lada(9, 16, 2, 'jarn', 0, 18, -22.5, g, 0.6); pinne(V(0, 21, 0), V(0, 15, 0), 1.2, 'jarn', g, 10);
+      const fyrkant = (r0, r1, h, m, y) => { const q = m === 'jarn' ? nat(new THREE.CylinderGeometry(r0, r1, h, 4), m, g, false) : new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, 4), m); q.position.y = y; q.rotation.y = Math.PI / 4; g.add(q); };
+      fyrkant(6, 13, 6, 'jarn', 13); fyrkant(7.6, 7.6, 2.6, 'jarn', -15); fyrkant(10, 7, 24, lys('#ffcf7a', 2.6), -2); for (const [sx, sz] of [[-1, 1], [1, 1], [1, -1], [-1, -1]]) pinne(V(sx * 7.2, 10, sz * 7.2), V(sx * 5.1, -14, sz * 5.1), 0.7, 'jarn', g, 8);
+    }
+    gata = { p: [xm + 6, G0 + PH - 24, BAK + 46], m: [xm, 60, BAK + 330], s: 2.1e5, v: 1 };
   }
   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
   { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }

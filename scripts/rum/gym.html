@@ -80,8 +80,9 @@ window.baka = async (vy, o = {}) => {
   const S = Array.from({ length: KAST * STUDS }, () => { const l = new THREE.SpotLight('#fff', 1, 1, 84 * Math.PI / 180, 1, 2); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.003; l.shadow.normalBias = 2.5; l.shadow.camera.near = 6; l.shadow.camera.far = 2200; scen.add(l, l.target); return l; });
   // gatlyktan genom fönstret: en varm fläck med gallrets skugga på golvet
   const fo = MATT.fonster; const F = new THREE.SpotLight('#ffb765', 0, 0, 0.5, 0.4, 0); { F.castShadow = true; F.shadow.mapSize.set(2048, 2048); F.shadow.bias = -0.001; F.shadow.camera.near = 40; F.shadow.camera.far = 1600; scen.add(F, F.target); }
-  // ljuset i trapphuset, ner för trappan: trapphuset skymmer allt annat
+  // ljuset från porten, ner för trappan, och lyktan bredvid den
   const TR = new THREE.SpotLight('#ffcb8c', 0, 0, gata.v, 0.5, 2); { TR.castShadow = true; TR.shadow.mapSize.set(2048, 2048); TR.shadow.bias = -0.0012; TR.shadow.normalBias = 1; TR.shadow.camera.near = 20; TR.shadow.camera.far = 1800; scen.add(TR, TR.target); }
+  const ly = new THREE.PointLight('#ffbf6e', 30000, 0, 2); ly.position.set(MATT.trappa.lykta[0], MATT.trappa.lykta[1] - 2, MATT.BAK + 44); scen.add(ly);
   // klockans röda sken på väggen
   const kl = new THREE.PointLight('#ff3018', 2600, 0, 2); kl.position.set(MATT.klocka.x, MATT.klocka.y, MATT.BAK + 46); scen.add(kl);
 

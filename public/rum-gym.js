@@ -131,7 +131,7 @@ export function tjanst(adress) {
 
 // I cm, med golvet i y = 0 och z mot en. lampor: x, z, höjd, och hur mycket av ljuset som syns i dammet. hink: under röret som läcker (ror: rörets z). kamera, nere: vyn
 // över rummet och den vid mattan (minst: smalare fönster än så och kameran går bakåt), ljus, ljusnere: lampan på gänget där. lagstang: stången
-// ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. trappa: trappan upp till gatan (trapphuset i rum-gym-lokal.js), upp till porten: bredden x0 till x1, portens höjd topp, stegen, vilplanet, hålet i taket fram till hal. ribbstol: vilken vägg (-1 vänster) och var på den (z). bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
+// ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. trappa: trappan upp till gatan (trapphuset i rum-gym-lokal.js), upp till porten: bredden x0 till x1, höjden topp, stegen, vilplanet, portens bredd och höjd, lyktan bredvid den (x, y), och var rören svänger upp före den (ror: z). ribbstol: vilken vägg (-1 vänster) och var på den (z). bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
 // de går runt sakerna och inte genom varandra: ut från platsen, och vidare till nästa.
 // Rummet är detsamma på alla skärmar. hog: vyerna när fönstret är högre än det är brett (telefonen), där man ser en del i
 // taget. kant: så långt ut åt sidorna man ser när man drar rummet åt sidan (rum-gym-svep.js), som tangens av vinkeln: i
@@ -139,12 +139,12 @@ export function tjanst(adress) {
 // start: dit man tittar när man har kommit in, i radianer: bänken, för där är det nästan alltid någon (mitt i rummet är det tomt fyra gånger av fem).
 export const MATTEN = {
   dator: {
-    TAK: 610, BAK: -330, SB: 756, namn: { x: -424, y: 474, fs: 42 }, fonster: { x: 572, y: 452, s: 1 },
+    TAK: 610, BAK: -330, SB: 756, namn: { x: -398, y: 474, fs: 38 }, fonster: { x: 572, y: 418, s: 1 },
     bank: { x: 368, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
     platt: { x: -416, z: 60, w: 400, d: 230, h: 7 }, tredje: { x: -416, z: 82, vr: 0.24 },
     matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-384, 50, 500], [0, 50, 500, 0.45], [400, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8, kant: 0.572 },
-    trappa: { x0: -756, x1: -646, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[570, 10], [622, 15]], spegel: { x: -358, y: 220, w: 184, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -122, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
-    hink: { x: 656, z: -240, ror: -240 }, affisch: { x: 622, y: 295, w: 130 }, sten: { x: 272, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 526, y: 226 },
+    trappa: { x0: -756, x1: -646, topp: 350, antal: 19, djup: 19.4, plan: 66, port: [100, 236], lykta: [-596, 548], ror: -30 }, ribbstol: [1, -188], hylla: 0, lutade: [[570, 10], [622, 15]], spegel: { x: -358, y: 220, w: 184, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -122, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
+    hink: { x: 656, z: -240, ror: -240 }, affisch: { x: 622, y: 268, w: 130 }, sten: { x: 272, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 526, y: 206 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 272, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 23, p: [0, 272, 1650], m: [0, 250, 0], minst: 1.9, kant: 0.572 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8, kant: 0.7 },
     hog: {

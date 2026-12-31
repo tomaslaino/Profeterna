@@ -9246,7 +9246,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 - **Natten** (2026-12-31, `natten` i rum-gym-lokal.js): lamporna är släckta när lysröret i affären är det (`RumFolk.nattGrad`),
   och glider dit på två och en halv sekund. Bilderna är inte omräknade: mörkret är rummets bild med lampornas del av ljuset
   borttagen (`-ljus`), lite svalare. I stället lyser gatlyktan in genom gallerfönstret och lägger en fläck på golvet vid
-  bänken (`GATLYKTAN`), porten lyser upp trappan, och klockans siffror lyser rött på väggen. Glödlamporna och diset kring dem
+  bänken (`GATLYKTAN`), lyktan vid porten lyser upp trappan, och klockans siffror lyser rött på väggen. Glödlamporna och diset kring dem
   finns bara i bilden och dämpas för sig. Gänget och stängerna ritas mörkare (`exponering`), med gatlyktan som kant bakifrån.
   Kritan på tavlan går att läsa. Nära en affisch och stereon är mörkret borta, som nära sakerna i affären. Den man väcker
   mitt i natten tränar i mörkret, som i affären. Prov: `?rum-gym&rum-natt` (`=0.5` halvvägs).
@@ -9360,13 +9360,19 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   Ljuset, snön på marken och husen mitt emot följer klockan och vädret. Rutan är en liten egen duk framför den bakade bilden
   och ritas om bara medan någon syns i den, trettio gånger i sekunden.
 - **Trappan** (2026-12-30, `trappa` i `MATTEN`, `trapphuset` i rum-gym-lokal.js): fönstret visar trottoaren precis utanför
-  bakväggen, så trappan går upp inne i huset. I datorn går den längs vänstra väggen, genom ett hål i taket, till porten i
-  bakväggen. Porten ligger i höjd med trottoaren utanför fönstret och är samma port som man går in genom på fasaden. Telefonen
-  är för smal för det: där går trappan längs bakväggen och ut genom högra sidoväggen. Ett klick på trappan går ut på gatan,
-  som Tillbaka (`upp` till `gymmet` i rum.js), och knappen har trappans form (`form` i rum-gym.js). Trappan, muren och
-  trapphuset är riktiga former i `stomme`, så att de stämmer när kameran rör sig. Räcket, porten och ljuset i trapphuset
-  finns bara i bilden (`gata` i gym-saker.js, `TR` i gym.html). Ribbstolen står på högra sidoväggen (`ribbstol`), och rören
-  på trappans sida svänger upp genom taket där det öppnar sig.
+  bakväggen, så trappan går upp inne i huset, längs vänstra väggen till porten i bakväggen. Ett klick på trappan går ut på gatan,
+  som Tillbaka (`upp` till `gymmet` i rum.js), och knappen har trappans form (`form` i rum-gym.js). Trappan och
+  muren är riktiga former i `stomme`, så att de stämmer när kameran rör sig. Räcket, porten, lyktan och ljuset från dem
+  finns bara i bilden (`gata` i gym-saker.js, `TR` och `ly` i gym.html). Ribbstolen står på högra sidoväggen (`ribbstol`), och
+  rören på trappans sida svänger upp genom taket före porten.
+- **Porten inifrån är porten på fasaden** (2026-12-31, användarens önskemål: "att man går in i källargymlokalen i dörren och
+  att det är tydligare att den tillhör den byggnaden"): förut var den brun med rutor, med valvet gömt ovanför taket. Nu är
+  det samma mörka port med samma valv, fyllningar, handtag, titthål och springa, spegelvänd eftersom man ser den inifrån, och
+  samma lykta sitter bredvid. Trappan är 65 cm lägre, så att hela porten syns under taket, och fönstret och affischen under
+  det följde med ner. Fönstrets galler är det under skyltfönstret. Måtten kommer från `porten` i rum-fasad.js (210 × 504):
+  ändras porten där ska den ändras i gym-saker.js också. På dagen lyser himlen genom valvet (`dagen` i rum-gym-lokal.js,
+  samma ljus som i fönstret), på kvällen och natten lyktan ute. Två förslag valdes bort: bakväggen som husets grund i
+  granit och puts, och porten mitt i rummet (grenen gym-huset, `?sk=b` och `?sk=c`).
 - **Spegeln och poserna** (2026-12-30, [public/rum-gym-spegel.js](public/rum-gym-spegel.js) och
   [public/rum-gym-poser.js](public/rum-gym-poser.js)): en sliten väggspegel (`spegel` i `MATTEN`) på den fria
   väggen mellan plattformen och säcken. Den som lyfter syns bakifrån i den, och den som poserar står en bit till vänster om
