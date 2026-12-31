@@ -175,7 +175,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ol } from './rum-fika.js';
 import { festen, drakt, festklader } from './rum-fest.js';
 import { TECKEN, LOS, blanda, nasta as nastaTecken, KORS, KORS_MENY, korsChans, TUMROT, LAPP_HALL, LAPP_GOR, LAPP_MENY, LAPP_GREPP, LAPP_PLATT, lappBlanda, lappKropp } from './rum-tecken.js';
-import { uttryck, skaggUttryck, las as lasSvg, skriv as skrivSvg } from './rum-uttryck.js';
+import { uttryck, skaggUttryck, skaggTom, las as lasSvg, skriv as skrivSvg, drag, OGON } from './rum-uttryck.js';
+import { minMat, minspel } from './rum-min.js';
 import { DANSER, DANS_SLAG, DANS_IN, formen, dansLage, dansKropp, dansSjung, dansBlund, dansVarv, gung as dansGung, dansStil } from './rum-dans.js';
 import { vaxter } from './rum-vaxter.js';
 import { ljusbild } from './rum-ljusbild.js';
@@ -655,16 +656,14 @@ export async function figurer(canvas, opt = {}) {
   };
   function skaggGasp(svg) {
     const d = GASP_O(9.5, 26, 29);
-    return svg.replace('</svg>', `${MUN(d)}<g clip-path="url(#skr-m)"><path d="${GASP_TAND(9.5, 29)}" fill="#f1ebe0"/><ellipse cx="0" cy="52" rx="6" ry="3.2" fill="#9c4038"/></g></svg>`);
+    return skaggTom(svg).replace('</svg>', `${MUN(d)}<g clip-path="url(#skr-m)"><path d="${GASP_TAND(9.5, 29)}" fill="#f1ebe0"/><ellipse cx="0" cy="52" rx="6" ry="3.2" fill="#9c4038"/></g></svg>`);
   }
-  // DJ:s mun i skägget, som skrattar: mörk och öppen med tänderna överst
-  function skaggSkratt(svg) {
-    const d = 'M-16 31 Q0 35 16 31 Q13 47 0 50 Q-13 47 -16 31 Z';
-    return svg.replace('</svg>', `${MUN(d)}<g clip-path="url(#skr-m)"><path d="M-17 30 Q0 34 17 30 L17 37 Q0 41 -17 37 Z" fill="#f1ebe0"/><ellipse cx="0" cy="46" rx="7" ry="3.5" fill="#9c4038"/></g></svg>`);
-  }
+  // DJ:s mun i skägget, som skrattar: jublets, öppen med tänderna överst (förut låg den ovanpå den vanliga
+  // munnen, och läpparna stack ut under)
+  const skaggSkratt = (svg) => skaggUttryck(svg, 'jublar');
   // Ansiktsuttrycken (rum-uttryck.js) följer var och ens känsla (KANSLA, kanslaNu längre ner):
-  // bilderna för läget – ansiktet, dess blinkning och DJ:s mun i skägget – byggs när de behövs
-  // (kanAnsikte) och glider över i varandra (blandMat). ANS har ansiktenas text (svg), hur det går
+  // bilderna för läget – ansiktet och DJ:s mun i skägget – byggs när de behövs (kanAnsikte), och
+  // ansiktet rör sig från det ena till det andra (rum-min.js, kanRita). ANS har ansiktenas text (svg), hur det går
   // för kupongen som spelas (spel: läget eller ansiktet när allt är spelat) och hur den senaste
   // gick (senast), som stämningarna väger in, och om gänget är ute (ute).
   const ANS = { svg: {}, spel: opt.spel ? opt.spel.ansikte || opt.spel.lage : null, senast: opt.senast || null, ute: false };
@@ -824,27 +823,6 @@ export async function figurer(canvas, opt = {}) {
     if (!x.ok) throw new Error(`${f}: ${x.status}`);
     return x.text();
   }));
-  // Två bilder i samma material (ansiktet och DJ:s skägg): map och bland.map2, blandade med
-  // bland.f (0 = map, 1 = map2) – med färgerna gånger täckningen, så att kanterna inte mörknar
-  // mitt i övergången. kanRita sätter dem.
-  function blandMat(m) {
-    const U = { map2: { value: m.map }, blandF: { value: 0 } };
-    m.userData.bland = U;
-    m.onBeforeCompile = (sh) => {
-      sh.uniforms.map2 = U.map2;
-      sh.uniforms.blandF = U.blandF;
-      sh.fragmentShader = sh.fragmentShader
-        .replace('#include <map_pars_fragment>', '#include <map_pars_fragment>\nuniform sampler2D map2;\nuniform float blandF;')
-        .replace('#include <map_fragment>', `#ifdef USE_MAP
-          vec4 tA = texture2D( map, vMapUv );
-          vec4 tB = texture2D( map2, vMapUv );
-          vec4 tM = mix( vec4( tA.rgb * tA.a, tA.a ), vec4( tB.rgb * tB.a, tB.a ), blandF );
-          diffuseColor *= vec4( tM.rgb / max( tM.a, 0.0001 ), tM.a );
-        #endif`);
-    };
-    m.customProgramCacheKey = () => 'bland1';
-    return m;
-  }
   const imgTex = (src) => new Promise((res, rej) => {
     const img = new Image();
     img.onload = () => {
@@ -3457,13 +3435,13 @@ export async function figurer(canvas, opt = {}) {
     // dagen efter en bra omgång bär papperskronan (efterFig) i stället
     const kront = DE.lage === 'bra' && DE.krona.includes(F.key);
     const H = D.fest && !kront ? FEST.huvud(F, P, hc, D.fest, F.plats === PLATSER[1], opt.calm) : null;
-    // (ansiktet och DJ:s skägg glider över från en bild till nästa: blandMat, kanRita)
-    const fm = new THREE.Mesh(headGeo(P, true, 1.003), blandMat(mat('#ffffff', { map: tex[F.key], transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }, 'hud')));
+    // (ansiktet och DJ:s skägg rör sig från en min till nästa: rum-min.js, kanRita)
+    const fm = new THREE.Mesh(headGeo(P, true, 1.003), minMat(mat('#ffffff', { map: tex[F.key], transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }, 'hud'), OGON[F.key]));
     fm.receiveShadow = true;
     hc.add(fm);
     let skagg = null;
     if (F.beard) {
-      const bm = skagg = new THREE.Mesh(headGeo(P, true, F.beard[0], F.beard[1]), blandMat(mat('#ffffff', { map: tex.dj_skagg, transparent: true, alphaTest: 0.3, roughness: 0.85, bumpMap: tex.dj_skagg, bumpScale: 1.5 })));
+      const bm = skagg = new THREE.Mesh(headGeo(P, true, F.beard[0], F.beard[1]), minMat(mat('#ffffff', { map: tex.dj_skagg, transparent: true, alphaTest: 0.3, roughness: 0.85, bumpMap: tex.dj_skagg, bumpScale: 1.5 }), OGON[F.key]));
       bm.castShadow = bm.receiveShadow = true;
       hc.add(bm);
     }
@@ -4219,6 +4197,13 @@ export async function figurer(canvas, opt = {}) {
     o.torso.position.y = o.hipY + 3 + lift + 0.6 * an * breath + (up > 0 ? 2.4 * up * Math.abs(Math.sin((t - M[k].at) * 7.5)) : 0) + (jag > 0 ? 3 * bump(valdD(o, t), 0.02, 0.14, 0.24, 0.5) : 0);
     o.torso.rotation.x = lean;
     o.chest.scale.set(1 + 0.014 * an - 0.006, (1 + 0.024 * an - 0.01) * breath, 1);
+    // (och huvudet sjunker eller lyfts en aning med minen, rum-min.js: inte medan man dricker, sover eller går)
+    const mf = KAN.fig[k];
+    if (mf && !opt.calm) {
+      const w = (1 - sov) * (1 - Math.min(1, drink + drag)) * (1 - (st ? st.w : 0));
+      pitch += mf.S.hu[0] * w;
+      roll += mf.S.hu[1] * w * (o.F.x < BORD.x ? 1 : -1);
+    }
     o.hg.rotation.x = pitch;
     o.hg.rotation.y = yaw;
     // huvudena nickar efter musen (headA, draw)
@@ -9291,12 +9276,15 @@ export async function figurer(canvas, opt = {}) {
   // och sedan sur), valet, tecknet man klickade fram, sången (munnen öppen i takten: sjunger) och
   // skrattet – och efteråt klingar det av (efterklang): glad en stund, sedan nöjd, sedan tillbaka.
   // Den som är berusad är det också när hen gör något lugnt (mild), och gungar lite (berusadW).
-  // Bilderna glider över i varandra (kanRita, blandMat) på en tid som passar övergången (in): ett
-  // skratt bryter ut på en femtedels sekund, stämningarna glider över på några sekunder.
+  // Ansiktet rör sig till det nya (kanRita, rum-min.js) på en tid som passar övergången (in): ett skratt
+  // bryter ut på en femtedels sekund, stämningarna kommer på ett par sekunder. Ögonen först, sedan
+  // brynen och sist munnen, och huvudet sjunker eller lyfts en aning med (vila, body0).
   const KANSLA = {
     slot: { dl: 67, dt: 59, dj: 73 },
-    // (stämningarna glider över på så här lång tid)
+    // (stämningarna glider över på så här lång tid – och ansiktet lite fortare: en min som tar längre tid
+    // på sig ser ut som i ultrarapid)
     in: 3.2,
+    min: 2,
     // (en stämning sitter i ungefär två luckor: man stannar hellre kvar)
     vidare: {
       lugn: { lugn: 5, nojd: 2, uttrakad: 1.2, fundersam: 1, glad: 0.6 },
@@ -9485,10 +9473,10 @@ export async function figurer(canvas, opt = {}) {
     if (vd >= 0 && vd < VAL_SLUT) return med({ lage: 'fundersam', in: 0.6 });
     const e = efterklang(o, t, s);
     if (e) return med(e);
-    return med({ lage: s, in: KANSLA.in });
+    return med({ lage: s, in: KANSLA.min });
   }
 
-  // KAN: bilderna per person och läge (c: { id, k, lage, klar, bas, blund, skagg, agda, sist }),
+  // KAN: bilderna per person och läge (c: { id, k, lage, klar, bas, skagg, drag, vila, slutna, agda, sist }),
   // och jobben som väntar (ko: { c, gor }), ett i taget när det är lugnt (kanKor). sist är väggklockan
   // när bilden senast behövdes; efter KAN_SLAPP sekunder utan släpps den (kanStada). Skrattet,
   // gäspningen, sömnen och de ritade bilderna finns redan (fast, kanAnsikte).
@@ -9498,28 +9486,26 @@ export async function figurer(canvas, opt = {}) {
   const STILL = new URLSearchParams(location.search).has('rum-t');
   const KAN_SPEC = new Set([null, 'skratt', 'gasp', 'trott', 'sover']);
   const vagg = () => performance.now() / 1000;
-  function fast(id, bas, blund, skagg) {
+  function fast(k, lage, bas, skagg) {
     if (!bas) return null;
-    const nyckel = `${id}:${bas.uuid}:${blund ? blund.uuid : ''}:${skagg ? skagg.uuid : ''}`;
+    const nyckel = `${k}:${lage}:${bas.uuid}:${skagg ? skagg.uuid : ''}`;
     let F = KAN.fast.get(nyckel);
-    if (!F) KAN.fast.set(nyckel, (F = { id, bas, blund: blund || null, skagg: skagg || null }));
+    if (!F) KAN.fast.set(nyckel, (F = { id: `${k}:${lage}`, bas, skagg: skagg || null, ...drag(k, lage) }));
     F.sist = vagg();
     return F;
   }
-  // samma ansikte med ögonen stängda
-  const kanStangd = (F) => F.stangd || (F.stangd = { id: `${F.id}:stangd`, bas: F.blund, blund: null, skagg: F.skagg, c: F.c || F });
   // ansiktet för vem i läget, eller null tills det är byggt (då byggs det)
   function kanAnsikte(k, lage) {
     const sk = tex.dj_skagg;
-    if (lage == null) return fast(`${k}:bas`, tex[k], tex[`${k}_blund`], sk);
-    if (lage === 'skratt') return fast(`${k}:skratt`, tex[`${k}_skratt`] || tex[k], null, tex.dj_skagg_skratt || sk);
-    if (lage === 'gasp') return tex[`gasp_${k}`] ? fast(`${k}:gasp`, tex[`gasp_${k}`], null, tex.gasp_skagg || sk) : kanAnsikte(k, 'skratt');
-    if (lage === 'trott') return fast(`${k}:trott`, tex[`trott_${k}`], tex[`trott_${k}_blund`], tex.trott_skagg || sk);
-    if (lage === 'sover') return fast(`${k}:sover`, tex[`trott_${k}_blund`] || tex[`${k}_blund`] || tex[`trott_${k}`] || tex[k], null, tex.trott_skagg || sk);
+    if (lage == null) return fast(k, null, tex[k], sk);
+    if (lage === 'skratt') return fast(k, lage, tex[`${k}_skratt`] || tex[k], tex.dj_skagg_skratt || sk);
+    if (lage === 'gasp') return tex[`gasp_${k}`] ? fast(k, lage, tex[`gasp_${k}`], tex.gasp_skagg || sk) : kanAnsikte(k, 'skratt');
+    if (lage === 'trott') return fast(k, lage, tex[`trott_${k}`], tex.trott_skagg || sk);
+    if (lage === 'sover') return tex[`trott_${k}_blund`] ? fast(k, lage, tex[`trott_${k}_blund`], tex.trott_skagg || sk) : tex[`${k}_blund`] ? fast(k, 'slut', tex[`${k}_blund`], sk) : fast(k, null, tex[k], sk);
     const id = `${k}:${lage}`;
     let c = KAN.c.get(id);
     if (!c) {
-      c = { id, k, lage, klar: false, bas: null, blund: null, skagg: null, agda: [], vant: [] };
+      c = { id, k, lage, klar: false, bas: null, skagg: null, agda: [], vant: [], ...drag(k, lage) };
       c.c = c;
       KAN.c.set(id, c);
       kanJobb(c, () => kanBygg(c), KAN.brad);
@@ -9532,26 +9518,19 @@ export async function figurer(canvas, opt = {}) {
     else KAN.ko.push({ c, gor });
     kanKor();
   };
-  // Ansiktet och DJ:s mun först – då är det klart (klar) – och blinkningen sedan, som ett eget
-  // jobb, så att det man väntar på kommer fram fortare.
+  // Ansiktet och DJ:s mun. (Blinkningen behöver ingen egen bild: ögonlocken går ner i den här, rum-min.js.)
   async function kanBygg(c) {
     const { k, lage } = c;
     const s0 = ANS.svg[k];
     const s = s0 && uttryck(s0, k, lage);
     const egen = !s || s === s0;
     c.bas = egen ? tex[k] : await kanTex(c, s);
-    if (egen) c.blund = tex[`${k}_blund`] || null;
     c.skagg = tex.dj_skagg || null;
     if (k === 'dj' && ANS.svg.skagg) {
       const sk = skaggUttryck(ANS.svg.skagg, lage);
       if (sk !== ANS.svg.skagg) c.skagg = await kanTex(c, sk);
     }
     kanKlarNu(c);
-    // (blinkningen: inte utan rörelser, utom DJ:s, som sover med den)
-    if (!egen && (!opt.calm || k === 'dj')) kanJobb(c, async () => {
-      const b = blundar(s);
-      if (b) c.blund = await kanTex(c, b);
-    });
   }
   // en bild till c, uppe på grafikkortet nu och inte mitt i en bild – eller bort direkt om c redan
   // är släppt (kanStada)
@@ -9606,7 +9585,7 @@ export async function figurer(canvas, opt = {}) {
     if (nu - KAN.stada < 2) return;
     KAN.stada = nu;
     const syns = new Set();
-    for (const K of Object.values(KAN.fig)) for (const F of [K.a, K.b]) if (F) syns.add(F.c || F);
+    for (const K of Object.values(KAN.fig)) for (const F of [K.S.a, K.S.b, K.S.nasta, K.S.F]) if (F) syns.add(F.c || F);
     for (const [id, c] of KAN.c) {
       if (!c.klar || nu - c.sist < KAN_SLAPP || syns.has(c)) continue;
       for (const x of c.agda) x.dispose();
@@ -9633,52 +9612,35 @@ export async function figurer(canvas, opt = {}) {
     KAN.brad = false;
     return Promise.race([Promise.all(jobb), new Promise((ok) => setTimeout(ok, 5000))]);
   }
-  // Ansiktet i bilden: det förra (a) glider över i det nya (b) på dur sekunder från at. Kommer ett
-  // nytt medan det glider och det förra syns mest, fortsätter det från samma ställe mot det nya.
-  // Blinkningarna byter bild direkt, i båda om båda kan blinka. (Per person i KAN.fig, inte på
-  // figuren: den byggs om när kläderna byts, och ansiktet ska fortsätta som det var.)
+  // Ansiktet i bilden: minspelet (rum-min.js) rör det mot känslan just nu, på den tid den tar (in), och
+  // blinkar. (Per person i KAN.fig, inte på figuren: den byggs om när kläderna byts, och ansiktet ska
+  // fortsätta som det var.)
+  const kanFig = (k) => KAN.fig[k] || (KAN.fig[k] = Object.assign(minspel(k), { skrattSlut: -1e9 }));
   function kanRita(o, t) {
     const k = o.F.key;
-    const K = KAN.fig[k] || (KAN.fig[k] = { a: null, b: null, at: -1e9, dur: 0, skrattSlut: -1e9 });
-    // (tiden gick bakåt: bilder)
-    if (t < K.at) { K.a = null; K.at = t; K.skrattSlut = -1e9; }
+    const K = kanFig(k);
+    const bak = K.S.t != null && t < K.S.t;
+    if (bak) K.skrattSlut = -1e9;
     const mal = kanslaNu(o, t);
     if (mal.lage === 'skratt') K.skrattSlut = t;
     let F = kanAnsikte(k, mal.lage);
-    if (F && mal.stangd && F.blund) F = kanStangd(F);
     // (tills det nya är klart: det som syns, eller som de är ritade. Jublet väntar inte: skrattet finns redan)
     if (!F && mal.lage === 'jublar') F = kanAnsikte(k, 'skratt');
-    if (!F) F = K.b || kanAnsikte(k, null);
-    if (F !== K.b) {
-      const p = K.a && K.dur > 0 ? (t - K.at) / K.dur : 1;
-      if (!K.b || opt.calm || STILL) { K.a = null; K.at = t; }
-      else if (K.a && p < 0.5) K.at = t - p * mal.in;
-      else { K.a = K.b; K.at = t; }
-      K.b = F;
-      K.dur = mal.in;
+    if (!F) F = K.S.F || kanAnsikte(k, null);
+    const stangd = Boolean(mal.stangd && !F.slutna);
+    K.S.blundM = stangd ? 1 : 0;
+    if (opt.calm || STILL || bak) K.satt(F, t);
+    else {
+      K.till(F, mal.in, t);
+      if (mal.blink && !stangd && !F.slutna) {
+        const gr = mal.blink === 'trott' ? Math.max(groggW(o, t), 0.3) : 0;
+        if (gr ? trottBlink(o, t, gr) : blinkar(o, t)) K.blinka(t, 1 + 2.2 * gr);
+      }
+      K.steg(t);
     }
-    const p = K.a && K.dur > 0 ? Math.min(1, (t - K.at) / K.dur) : 1;
-    if (p >= 1) K.a = null;
-    let blink = !opt.calm && mal.blink ? (mal.blink === 'trott' ? trottBlink(o, t, groggW(o, t)) : blinkar(o, t)) : false;
-    if (blink && (!K.b.blund || (K.a && !K.a.blund))) blink = false;
-    const tb = blink ? K.b.blund : K.b.bas;
-    const ta = K.a ? (blink ? K.a.blund : K.a.bas) : tb;
-    const f = K.a ? p * p * (3 - 2 * p) : 1;
-    const m = o.face.material;
-    m.map = ta;
-    m.userData.bland.map2.value = tb;
-    m.userData.bland.blandF.value = f;
-    if (o.skagg) {
-      const sm2 = o.skagg.material;
-      const sb = K.b.skagg || tex.dj_skagg;
-      sm2.map = K.a ? K.a.skagg || tex.dj_skagg : sb;
-      sm2.userData.bland.map2.value = sb;
-      sm2.userData.bland.blandF.value = f;
-    }
+    K.lagg(t, o.face.material, o.skagg ? o.skagg.material : null, tex.dj_skagg);
     const nu = vagg();
-    K.b.sist = nu;
-    if (K.b.c) K.b.c.sist = nu;
-    if (K.a) { K.a.sist = nu; if (K.a.c) K.a.c.sist = nu; }
+    for (const x of [K.S.a, K.S.b, K.S.nasta, K.S.F]) if (x) { x.sist = nu; if (x.c) x.c.sist = nu; }
   }
   // Z:ana som stiger från den som sover, ett per utandning i hens takt (SOVTAKT): DT snarkar
   // (större och tätare), DJ andas djupt och DL lätt. De driver uppåt och utåt och bleknar, och

@@ -602,6 +602,7 @@ export async function gym(o) {
     g.torso.children[0].rotation.set(0, 0.4 * P.bx[0], 0.55 * P.bx[1]); // (mindre än benen: annars sticker de ut genom tröjan)
     g.hg.quaternion.copy(P.hu).slerp(E(o1.bp + 0.05 * o1.flasS, o1.by, 0.07 * Math.sin(o1.by) + o1.luta, 'YXZ'), mjuk(o1.bw)).premultiply(E(o1.trog.x, o1.trog.y, o1.trog.z)); const rak = HEJ.rak(o1); if (rak) g.hg.quaternion.premultiply(rak);
     const nick = HEJ.huvud(o1); if (nick) g.hg.quaternion.multiply(nick); const boxn = SA.huvud(o1); if (boxn) g.hg.quaternion.multiply(boxn); if (sma) g.hg.quaternion.multiply(sma.h); const fus = FU.huvud(o1, g.hg.quaternion); if (fus) g.hg.quaternion.multiply(fus);
+    const mh = o1.ans.S.hu; if (mh[0] || mh[1]) g.hg.quaternion.multiply(E(mh[0], 0, mh[1] * o1.sida)); // (huvudet följer med minen)
     g.torso.updateMatrix(); const armarnas = o1.Pa = SM.armar(o1, P.a);
     // (benen isär, och armarna utanför bålen och huvudet: rum-gym-isar.js)
     const fotled = P.f.map((f) => f.p.clone()); hogerut.set(1, 0, 0).applyQuaternion(P.qb).setY(0); IS.borja(o1, g.torso.matrix, t); IS.fotterna(fotled, hogerut.lengthSq() > 0.2 ? hogerut.normalize() : null, P.f.map((f) => Math.max(0, f.p.y - 13 - golv(f.p.x, f.p.z))));
@@ -638,8 +639,8 @@ export async function gym(o) {
     ansiktet(o1);
   }
   // Blicken: huvudet vrids mjukt mot det hen tittar på, så långt halsen räcker, och hen blinkar när blicken flyttas långt.
-  // När bålen vrids eller böjs är huvudet kvar ett ögonblick och hinner sedan ikapp (trog). Ansiktet glider över till
-  // nästa på en femtedels sekund.
+  // När bålen vrids eller böjs är huvudet kvar ett ögonblick och hinner sedan ikapp (trog). Ansiktet rör sig
+  // till nästa min (rum-min.js), fort när det tar i och långsamt när det slappnar av (mintid).
   function folj(o1) {
     const P = o1.P; let bw = 0;
     if (o1.qF) { const d = q1.copy(o1.qF).invert().multiply(P.q); const s = d.w < 0 ? -1.1 : 1.1; o1.trog.x -= d.x * s; o1.trog.y -= d.y * s; o1.trog.z -= d.z * s; } else o1.qF = Qn();
@@ -659,17 +660,13 @@ export async function gym(o) {
     if (t - o1.blinkT > 0.13 && o1.blinkN == null) o1.blinkN = t + slump(1.4, 5.6);
     if (o1.blinkN != null && t > o1.blinkN) { o1.blinkT = t; o1.blinkN = null; }
     o1.bw += (bw - o1.bw) * (1 - Math.exp(-dt * 5));
-    const a = o1.ans; const mal = o1.min[HEJ.min(o1, TU.minen(o1))] || o1.min.bas;
-    if (mal !== a.nu) { a.fran = a.f > 0.5 ? a.nu : a.fran; a.nu = mal; a.f = 0; }
-    a.f = Math.min(1, a.f + dt / 0.2);
+    const a = o1.ans; const namn = HEJ.min(o1, TU.minen(o1)); const mal = o1.min[namn] || o1.min.bas;
+    a.till(mal, TU.mintid(namn), t);
+    if (o1.blinkT === t && !mal.slutna) a.blinka(t);
+    a.steg(t);
   }
-  // och blinkar
   function ansiktet(o1) {
-    const a = o1.ans;
-    const blink = a.f >= 1 && a.nu.blund && t >= o1.blinkT && t - o1.blinkT < 0.13;
-    const m = o1.g.face.material; const till = blink ? a.nu.blund : a.nu.bas;
-    m.map = a.f >= 1 ? till : a.fran.bas; m.userData.bland.map2.value = till; m.userData.bland.blandF.value = mjuk(a.f);
-    if (o1.g.skagg && a.nu.skagg) { const s = o1.g.skagg.material; s.map = a.f >= 1 ? a.nu.skagg : a.fran.skagg; s.userData.bland.map2.value = a.nu.skagg; s.userData.bland.blandF.value = mjuk(a.f); }
+    o1.ans.lagg(t, o1.g.face.material, o1.g.skagg ? o1.g.skagg.material : null, tex.dj_skagg);
   }
 
   // ---------- det de gör ----------

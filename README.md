@@ -5691,9 +5691,26 @@ bilderna är ritade.
 Ansiktsbilderna (`rum/ansikte-*.svg` och DJ:s mun i `rum/skagg-dj.svg`) görs om i webbläsaren
 för läget (`uttryck` och `skaggUttryck`): munnen och vecken runt den ritas om, ögonbrynen vrids
 kring ytterändan, ett ögonlock i hudens färg läggs över ögat och rodnaden tonas ner eller upp.
-Ögonen har samma uppbyggnad som förut, så att blinkningen (`blundar`) görs av det nya ansiktet.
-Bilderna för läget byggs när det ändras (sju till som mest: ansiktena, deras blinkningar och
-skägget) och de förra släpps; skrattar de åt ett skämt är det de vanliga skrattbilderna.
+Bilderna för läget byggs när det ändras (ansiktena och skägget) och de förra släpps; skrattar de åt
+ett skämt är det de vanliga skrattbilderna.
+
+**Minerna rör sig** (2026-12-31, [public/rum-min.js](public/rum-min.js), användarens önskemål: "Kan du göra
+övergången mellan våra emotioner mer naturliga - både i källaren och baren"). Förut tonades den ena bilden över i den
+andra, så att man såg två munnar och dubbla ögonbryn mitt i bytet, och blinkningen bytte bild tvärt. Nu flyttar sig
+ögonen, brynen och munnen dit de ska. Affären och gymmet använder samma kod:
+
+- **Dragen:** varje min har tjugo tal som säger var ögonlocken, blicken, munnen och brynen sitter i bilden (`drag` i
+  rum-uttryck.js, `dragen` i rum-gym-tungt.js). Skuggaren (`minMat`) drar både den gamla och den nya bilden dit dragen är
+  just nu, så att de ligger på samma ställe medan den ena tonas över i den andra. Ett nytt läge eller en ny ritning måste få
+  egna drag, annars syns två munnar igen. Insidan av ögat och munnen tas ur den bild där de är öppna.
+- **Rörelsen** (`minspel`): dragen är fjädrar som räknas ut exakt, så att de går likadant i alla bildtakter, och en ny min
+  mitt i en annan fortsätter därifrån ansiktet är. Ögonen kommer först, sedan brynen och sist munnen, med ena sidan strax före
+  den andra. Ofta kommer en blinkning när minen byts, och blicken flyttas bakom ögonlocket. Huvudet följer med en aning
+  (`vila`), men inte när det redan rör sig av något annat.
+- **Farten:** ett skratt kommer fort och lägger sig långsamt, och stämningarna tar ett par sekunder (`KANSLA.min`). I
+  gymmet har varje min sin egen tid (`TID` i rum-gym-tungt.js).
+- **Blinkningen** drar ner ögonlocket i samma bild. De särskilda blinkningsbilderna behövs inte längre, så det är färre
+  bilder att rita och ha i minnet. När ansiktet är stilla ser det ut precis som förut.
 
 **Nerverna under matcherna** (2026-11-16, `nerverLage` i rum.js, `NERV` och `nervKropp` i rum-3d.js;
 användarens önskemål: "Kan du göra så att vi ibland ser nervösa ut när vi följer matcherna live … vissa resultat
@@ -8879,6 +8896,24 @@ arbete från ~300 till ~65–120 ms/s (headless Chrome, `?rum-kval=1`, regn på 
 ungefär som förut. Med `prefers-reduced-motion` står allt still och ingen går förbi. `?rum-fasad` öppnar den direkt
 (för bilder, med `?rum-t` står allt det som rör sig på den tiden).
 
+**Grannarna ovanför affären (2026-12-31, användarens önskemål: "kan du ordna så att det händer mer i de här
+fönstrena"):** bakom fönstren bor det folk ([public/rum-fasad-grannar.js](public/rum-fasad-grannar.js),
+`RumFasadGrannar`). Förut var det en siluett, en gardin eller en adventsljusstake som stod still. Samma människor bor
+kvar i samma fönster (`BOR`, `HEM`): tanten med katten till vänster, farbrorn med älghornet på balkongen, familjen till
+höger, och högre upp ett par, en som gympar, en med kikare, en fönsterputsare, en student och en som läser.
+
+- **Det som händer** (`STUND`, en funktion per sak): tanten vattnar, stickar, spanar bakom gardinen och lutar sig ut över en
+  kudde, katten knuffar på krukan; farbrorn röker (under paraply när det regnar), piskar mattan, dirigerar och fyller i
+  kupongen; barnet ritar i imman, gömmer sig bakom gardinen och vinkar, och på natten går pappan av och an med den minsta.
+  Ibland pratar tanten och farbrorn från var sitt fönster (`samtalT`, `samtalF`). På nyårsnatten står alla där med hatt
+  och glas (`nyar`).
+- **Efter klockan och vädret** (`nar`, `lagt`): lottat i block om tre minuter ur dygnets sekunder, så att alla som tittar
+  ser samma sak. Våningen närmast affären har korta pauser, de andra längre (`GLEST`), så att ungefär hälften är tomma. De
+  flesta släcker och sover på natten. Lampor och blickar glider (`mjukt`, `MINNE`), också när fasaden byggs om.
+- **Egen duk** (`rf-grannar`) ovanpå kvällens mörker men bakom regnet, klippt efter bågarna. Rummen, gardinerna och krukorna
+  är färdiga bilder tills något i dem ändras (`bilden`); bara den som rör sig ritas. I telefonstorlek med processorn ×4
+  går huvudtrådens arbete från 160 till 186 ms/s, i samma takt som förut. Med `prefers-reduced-motion` står de still.
+
 **Gänget i fönstret hackar inte (2026-11-16, användarens önskemål):** gänget utifrån ritades bara var 110:e ms i datorn
 och var 240:e i telefonen (9 och 4 bilder i sekunden, medan regnet och de som går förbi rörde sig 24–30 gånger), och
 varje gång hela gängets duk, två till tre gånger fler bildpunkter än det som kopierades. Nu:
@@ -9045,7 +9080,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
   droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
   dropparna ritas bara när någon svettas.
-- **Proffsminerna** (2026-12-30, `MINER` i rum-gym-tungt.js): i affären är ansiktena ritade glada, men här nere är de tre
+- **Proffsminerna** (2026-12-30, `MINER` i rum-gym-tungt.js; hur de går från den ena till den andra står under *Minerna rör sig*): i affären är ansiktena ritade glada, men här nere är de tre
   proffs. Vardagsminen (`bas`) är samlad: låga bryn, stadig blick och stängd, rak mun. Ingen skrattar i gymmet. Den som
   är nöjd (`skratt`, namnet är kvar från affären) höjer ena ögonbrynet och drar ena mungipan en aning uppåt. Var och en har
   sina egna bryn (`LYFT`). Ansträngningen, tröttheten och ilskan ser ut som förut. En min som inte finns blir `bas`.
