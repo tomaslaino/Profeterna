@@ -30,9 +30,9 @@ const NAT = {
     bank: [334, 63], r1: [502, 112], r2: [554, 10], r3: [580, -92], r4: [544, -204], pass: [448, -193], v1: [294, -232], v2: [218, -130], v3: [222, -10],
     h1: [80, -206], h2: [-60, -96], n1: [-165, -222], t0: [-286, -180], sack: [-338, -224], handskar: [-106, -250], tredje: [-416, 38], t1: [-296, -78], k0: [-206, -34], m0: [0, -56], hejaV: [-140, 22], hejaH: [146, 22],
     vilaH: [588, 172], vilaF: [224, 226], andan: [-180, 206], rep: [-350, 238], brakV: [-72, 150], brakH: [72, 150], matta: [0, 144], fa: [28, 288], fb: [-28, 288], lyft0: [-132, 356], lyft1: [0, 356], lyft2: [132, 356],
-    spegel: [-430, -95], horn: [-515, -190], sten: [142, -208],
+    spegel: [-430, -95], horn: [-515, -190], sten: [142, -208], hantlar: [414, 284],
   },
-  kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-bank v3-hejaH bank-hejaH bank-vilaF vilaF-hejaH vilaH-r1 vilaH-vilaF v1-h1 h1-h2 h2-m0 m0-v3 m0-hejaH m0-hejaV m0-matta h1-n1 n1-t0 t0-t1 tredje-t1 t1-k0 k0-hejaV k0-m0 h1-handskar h2-handskar handskar-n1 handskar-sack sack-n1 sack-t0 sack-t1 hejaV-matta hejaH-matta hejaV-andan andan-lyft0 hejaV-lyft0 vilaF-lyft2 vilaF-fa fa-lyft1 fa-fb fb-lyft1 fb-andan fa-lyft2 fb-lyft0 fa-matta fb-matta vilaF-matta hejaH-lyft2 r1-lyft2 lyft0-lyft1 lyft1-lyft2 andan-matta rep-andan rep-lyft0 tredje-spegel t0-spegel t1-spegel spegel-horn sten-h1 sten-v1 sten-v2 brakV-hejaV brakV-andan brakV-fb brakH-hejaH brakH-vilaF brakH-bank brakH-fa',
+  kanter: 'bank-r1 r1-r2 r2-r3 r3-r4 r4-pass pass-v1 v1-v2 v2-v3 v3-bank v3-hejaH bank-hejaH bank-vilaF vilaF-hejaH vilaH-r1 vilaH-vilaF v1-h1 h1-h2 h2-m0 m0-v3 m0-hejaH m0-hejaV m0-matta h1-n1 n1-t0 t0-t1 tredje-t1 t1-k0 k0-hejaV k0-m0 h1-handskar h2-handskar handskar-n1 handskar-sack sack-n1 sack-t0 sack-t1 hejaV-matta hejaH-matta hejaV-andan andan-lyft0 hejaV-lyft0 vilaF-lyft2 vilaF-fa fa-lyft1 fa-fb fb-lyft1 fb-andan fa-lyft2 fb-lyft0 fa-matta fb-matta vilaF-matta hejaH-lyft2 r1-lyft2 lyft0-lyft1 lyft1-lyft2 andan-matta rep-andan rep-lyft0 tredje-spegel t0-spegel t1-spegel spegel-horn sten-h1 sten-v1 sten-v2 brakV-hejaV brakV-andan brakV-fb brakH-hejaH brakH-vilaF brakH-bank brakH-fa hantlar-vilaF hantlar-vilaH hantlar-r1 hantlar-lyft2',
 };
 
 // Två nävar framför bröstet som pumpar (u 0–1), och armarna i vädret (u 1: som högst)
@@ -238,7 +238,7 @@ export function ihop(G) {
     if (!allaKlara()) LY.vill = false;
     else if (!stilla && !LY.vill && !G.sover()) { let l = null; try { l = localStorage.getItem(LYFT); } catch { /* utan */ } if (l !== SK.data.id) { LY.vill = true; LY.tidigast = nu() + 1.4; } }
   }
-  const ledigt = () => (!SK.nu || (SK.antal >= 10 && folk.indexOf(SK.nu) !== SKYMMER)) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && nu() > LY.tidigast;
+  const ledigt = () => (!SK.nu || (SK.antal >= 10 && folk.indexOf(SK.nu) !== SKYMMER)) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && !G.vidTavlan() && nu() > LY.tidigast;
   const lyfts = (o1) => Boolean(LY.fas && !LY.klara.has(o1));
   const plats = (o1) => ({ x: LS.x + (LY.ord.get(o1) - 1) * LS.isar, z: LS.z, vr: 0 });
   // Så håller hen i den: händerna där stången är just där, och kroppen så långt upp som den hinner.
@@ -325,7 +325,7 @@ export function ihop(G) {
   }
   const KA = { m: fjader(), l: fjader(), mal: 0, malL: 0, kvar: 0, vem: null };
   function nere() {
-    const m = SK.nu; if (stilla || SK.avbryt || (!m && !SK.ko.length)) return 0;
+    const m = SK.nu; if (stilla || SK.avbryt || G.vidTavlan() || (!m && !SK.ko.length)) return 0; // (står man vid tavlan görs tiorna utan en)
     if (m && m.var === 'matta' && SK.antal < 10) return L.nereKlar() ? 1 : 0;
     if (m && SK.antal >= 10) return SK.ko.length || nu() < KA.kvar ? KA.mal : 0;
     return KA.mal; // (nästa är på väg till mattan: kvar där nere)
@@ -360,7 +360,7 @@ export function ihop(G) {
     if (KA.mal && SK.nu && SK.nu.var === 'matta') KA.vem = SK.nu; else if (!SK.nu) KA.vem = null;
     const fore = [KA.m.x, KA.l.x]; dra(KA.m, mal, d, mal ? 3.4 : 3.1); dra(KA.l, malL, d, 2.6);
     if (fore[0] !== KA.m.x || fore[1] !== KA.l.x) G.kamera();
-    if (GL.p && KA.m.x < 0.22) { GL.p = Math.max(0, GL.p - d / 0.8); S0.glid(GL.p > 0.5 ? 1 - 2 * (1 - GL.p) ** 2 : 2 * GL.p ** 2); if (!GL.p) G.duns(0.4); }
+    if (GL.p && KA.m.x < 0.22 && !G.vidTavlan()) { GL.p = Math.max(0, GL.p - d / 0.8); S0.glid(GL.p > 0.5 ? 1 - 2 * (1 - GL.p) ** 2 : 2 * GL.p ** 2); if (!GL.p) G.duns(0.4); }
     tavlan(d);
   }
   // den tionde är gjord: 10 står kvar en stund, och kameran likaså

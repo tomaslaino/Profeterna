@@ -50,6 +50,32 @@ const UPP = {
     manga: { vikt: [0.5, 1.4, 0.4], antal: [6, 8], ner: [0.72, 0.84], upp: [0.74, 0.86], trott: [0.1, 0.95] },
     djupt: { vikt: [0.8, 0.4, 1.4], antal: [2, 4], ner: [1.2, 1.5], upp: [1, 1.15], botten: [0.7, 1.3], trott: [0.3, 1] },
   },
+  // hantlarna (rum-gym-hantlar.js). satt: på vilket sätt
+  curl: {
+    bada: { vikt: [1.3, 0.8, 1], antal: [6, 9], ner: [0.95, 1.2], upp: [0.92, 1.1], topp: [0, 0.3], trott: [0.1, 1] },
+    varannan: { vikt: [0.8, 1.4, 0.9], antal: [8, 12], ner: [0.9, 1.05], upp: [0.85, 1], satt: 'varannan', trott: [0.1, 0.9] },
+    tummen: { vikt: [1, 1, 1], antal: [6, 8], ner: [1, 1.2], upp: [0.9, 1.05], satt: 'tummen', trott: [0.1, 0.9] },
+    langsamt: { vikt: [0.5, 0.3, 1.4], antal: [4, 5], ner: [2, 2.6], upp: [1.2, 1.4], topp: [0.4, 0.8], trott: [0.2, 1] },
+  },
+  lyft: {
+    sida: { vikt: [1, 1, 1.2], antal: [7, 10], ner: [0.95, 1.1], upp: [0.92, 1.08], topp: [0, 0.2], trott: [0.1, 1] },
+    fram: { vikt: [0.9, 1, 0.8], antal: [6, 10], ner: [0.9, 1.05], upp: [0.9, 1.05], satt: 'fram', trott: [0.1, 0.9] },
+    haller: { vikt: [0.6, 0.5, 1.2], antal: [4, 6], ner: [1.2, 1.5], upp: [1, 1.15], topp: [0.9, 1.7], trott: [0.3, 1] },
+  },
+  press: {
+    bada: { vikt: [1.2, 0.8, 1], antal: [5, 8], ner: [0.95, 1.15], upp: [0.92, 1.1], topp: [0, 0.3], trott: [0.15, 1] },
+    varannan: { vikt: [0.7, 1.4, 1], antal: [8, 12], ner: [0.9, 1.05], upp: [0.88, 1], satt: 'varannan', trott: [0.1, 0.9] },
+    knan: { vikt: [1.1, 0.9, 0.5], antal: [4, 6], ner: [1, 1.2], upp: [0.95, 1.05], topp: [0.2, 0.5], satt: 'knan', trott: [0.4, 1] },
+  },
+  utfall: {
+    vanligt: { vikt: [1, 1, 1], antal: [6, 10], ner: [0.95, 1.1], upp: [0.95, 1.1], trott: [0.1, 1] },
+    djupt: { vikt: [0.6, 0.4, 1.3], antal: [4, 6], ner: [1.2, 1.45], upp: [1.05, 1.2], botten: [0.5, 1.1], trott: [0.3, 1] },
+  },
+  hantelboj: {
+    vanligt: { vikt: [1, 1, 1], antal: [6, 9], ner: [0.95, 1.1], upp: [0.95, 1.1], trott: [0.1, 1] },
+    snabbt: { vikt: [0.4, 1.5, 0.5], antal: [10, 13], ner: [0.7, 0.8], upp: [0.75, 0.86], trott: [0, 0.8] },
+    stilla: { vikt: [1, 0.4, 1.3], antal: [4, 6], ner: [1.2, 1.5], upp: [1, 1.15], botten: [0.8, 1.6], trott: [0.3, 1] },
+  },
   // (fart: mot den vanliga. tid: hur länge varje omgång håller på. omg: hur många. fotbyte: springer i det)
   rep: {
     jamnt: { vikt: [1, 1, 1], omg: [2, 3], tid: [5.5, 9], fart: [0.95, 1.05] },
@@ -88,16 +114,16 @@ export function passet(G) {
   function efter(o1, hjalp, kan = true) {
     const c = folk.find((x) => x !== o1 && x !== hjalp); const ledigt = !c.gor && !c.arende && !c.ytor && c.gest >= 0; T.rad = T.sist === o1 ? T.rad + 1 : 1; T.sist = o1;
     const vad = lott([
-      ['igen', kan && hjalp && T.rad < 3 && o1.slut < 0.3 ? 1 : 0],
-      ['byter', hjalp ? 1 : 0],
+      ['igen', kan && hjalp && T.rad < 3 && o1.slut < 0.3 ? 0.6 : 0],
+      ['byter', hjalp ? 0.7 : 0],
       ['ny', 0.2 + 0.6 * vantat(c)],
-      ['tomt', nu() - T.tomF > 80 && nu() > 45 ? 0.7 : 0],
+      ['tomt', nu() - T.tomF > 25 ? 2.6 : 0],
     ]);
     T.igen = vad === 'igen'; T.press = vad === 'igen' ? o1 : vad === 'byter' ? hjalp : vad === 'ny' ? c : null; T.pass = null;
     if (vad === 'igen') T.pass = !ledigt || slump() < 0.75 ? hjalp : c;
     else if (vad === 'byter') T.pass = !ledigt || slump() < 0.6 ? o1 : c;
     else if (vad === 'ny') T.pass = slump() < 0.5 ? o1 : hjalp || o1;
-    else { T.tomF = nu(); T.tomT = nu() + slump(22, 55); const l = folk.map((x) => [x, 0.15 + vantat(x)]); T.press = lott(l); T.pass = ur1(folk.filter((x) => x !== T.press)); }
+    else { T.tomF = nu(); T.tomT = nu() + slump(40, 130); const l = folk.map((x) => [x, 0.15 + vantat(x)]); T.press = lott(l); T.pass = ur1(folk.filter((x) => x !== T.press)); }
     return vad;
   }
   // l: de som kan (rum-gym.js), den som har väntat längst först
@@ -120,7 +146,7 @@ export function passet(G) {
     const u = UPP[ovn][namn]; const antal = mellan(u.antal, true); const [t0, t1] = u.trott || [0, 1];
     return {
       namn, antal, ner: mellan(u.ner), upp: mellan(u.upp), botten: mellan(u.botten), topp: mellan(u.topp), fast: slump() < (u.fast || 0), tr: (n) => lerp(t0, t1, n / Math.max(1, antal)),
-      korta: mellan(u.korta, true), lag: mellan(u.lag), axlar: mellan(u.axlar, true), haller: mellan(u.haller), slapper: Boolean(u.slapper), vrid: Boolean(u.vrid),
+      korta: mellan(u.korta, true), lag: mellan(u.lag), axlar: mellan(u.axlar, true), haller: mellan(u.haller), slapper: Boolean(u.slapper), vrid: Boolean(u.vrid), satt: u.satt,
       omg: mellan(u.omg, true), tid: u.tid || [6, 9], fart: mellan(u.fart) || 1, fotbyte: slump() < (u.fotbyte || 0),
     };
   }

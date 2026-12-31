@@ -2652,6 +2652,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   lyfter vikter om man klickar in sig i dörren till vänster om baren. Det ska vara nån unken 90-talskänsla." Tre förslag
   ritades i den riktiga scenen (A Träningskupongen, B Stången, C Skulden), och användaren valde C, "och vi vill ha en
   bänkpress också. Gubbarna ska ju självklart flytta lite på sig också. De ska passa åt varandra". Se [Gymmet](#gymmet).
+- **Stryka sina streck själv (2026-12-31, användarens önskemål):** "kan du ordna så att vi själva kan ordna så att vi har
+  gjort armhävningar osv. Det behöver inte göras visuellt i matchfixarna". Av tre förslag (A strecken på tavlan, B en
+  träningsbok där också situps, knäböj och löpning räknas, och C appens ikon) valde användaren A. Se *Stryka själv* under
+  [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek mot en låtsasskuld. Inte provat i en riktig telefon.
 - **Jobbigt för förlorarna (2026-12-28, användarens önskemål):** "Gör så att det ser jobbigt ut för förlorarna." Den som
   betalade sin skuld skrattade sig igenom hälften av armhävningarna och reste sig glad och utvilad. Nu blir det tyngre för
   varje, och hen är slut länge efteråt, se *Det ska kännas att förlora* under [Gymmet](#gymmet). Provat i headless Chrome i
@@ -2812,6 +2816,15 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   radiokanaler i stereon där i källaren och att man då kan lyssna på musik som passar källarträningen. Tänk på att det är
   90-tal - och att det inte får vara nyare musik än det". Se *Stereon* under [Gymmet](#gymmet). Provat i headless Chrome i
   dator- och telefonstorlek, stående och liggande, med uppmätt ljud. Inte provat i en riktig telefon.
+- **Mörkt i gymmet på natten (2026-12-31, användarens önskemål):** "Släck ner gymmet", så att det är som i affären när gänget
+  sover. Lamporna dämpas från elva till midnatt och tänds igen från sex till sju. Se *Natten* under [Gymmet](#gymmet). Provat i
+  headless Chrome i dator- och telefonstorlek, i det enklaste läget och utan rörelse. Inte provat i en riktig telefon.
+- **Mer varierat i gymmet (2026-12-31, användarens önskemål):** "kan du göra gymmet mer varierat". Uppmätt på 20 pass à
+  20 minuter: bänken och den som passar tog 47 procent av tiden, hantlarna på väggen användes aldrig, och kläderna och
+  vikterna var desamma vid varje besök. Nu finns hantlar att träna med, bänken tar 32 procent, varannan gång är den tom när
+  man kommer, och kläderna och vikterna lottas. Se *Hantlarna*, *Kläderna och vikterna* och *Passet* under
+  [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek, i lugnt läge och på natten, och med drygt
+  40 timmars träning utan att rita, jämfört med versionen före. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9081,10 +9094,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
 - **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
   omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
-  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
-  tryck på en rad och den personen går till mattan och gör tio på ungefär 35 sekunder, så att man kan göra dem samtidigt;
-  klockan räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
-  och ett tryck på de strukna strecken tar tillbaka ett. Trycker man på flera rader gör de sina i tur och ordning.
+  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald.
+- **Stryka själv** (2026-12-31, [public/rum-gym-tavla-nara.js](public/rum-gym-tavla-nara.js)): ett tryck på tavlan tar den
+  nära, och där stryker var och en det hen har gjort, utan att figuren går till mattan. Ett tryck på ett streck stryker det
+  och alla före det, ett tryck till på det sista strukna tar tillbaka det, och drar man längs raden följer kritan fingret.
+  Det sparas när man släpper, hos alla. Bara det som är gjort sedan den senaste omgången går att ta tillbaka, och högst fyrtio tior per
+  omgång sparas (`MEST`, samma tal i worker/skulden.mjs). Strecken står still när man stryker: platsen räknas ur alla
+  streck, de gjorda också (`radernas` i rum-gym-lokal.js). Den första sekunden, medan kameran är på väg, går inget att
+  stryka, så att ett dubbelklick på tavlan inte räknas. Medan man står där väntar kameran, skivorna som glider in på er stång
+  och det gemensamma lyftet (`vidTavlan`). Väggen runt tavlan har en egen bild (`gym-dator-tavla`), och kritan ritas finare (`skarp`).
+- **Till mattan:** den som vill ha sällskap trycker på sig själv två gånger, och figuren går till mattan och gör tio på
+  ungefär 35 sekunder, så att man kan göra dem samtidigt; klockan räknar med ett pip för varje. Efter den tionde stryks ett
+  streck, hos alla. Så länge tavlan räknar avbryter ett tryck på den. Är det flera på tur gör de sina i ordning.
 - **Det ska kännas att förlora** ([public/rum-gym-tungt.js](public/rum-gym-tungt.js)): motvilligt fram och en suck, och
   sedan tyngre för varje armhävning. Höften sjunker, ena armen kommer upp före den andra, det fastnar halvvägs, rumpan åker
   upp i en paus, och en gång viker sig armarna så att hen ligger på mattan mitt i alltihop. Var och en har sina svårigheter
@@ -9116,8 +9137,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   det förra. Slumpen är ny varje gång man kommer in (men densamma i stillbilden och i lugnt läge), och de har hållit på olika
   länge.
   - *Turen* (`efter`): efter varje set lottas vem som har bänken härnäst och vem som passar. Samma person kan ta ett set till,
-    de två kan byta, den tredje kan komma in, eller så står bänken tom en stund och alla gör sitt. Den som har väntat länge
-    kommer oftare in.
+    de två kan byta, den tredje kan komma in, eller så står bänken tom en stund (40–130 sekunder) och alla gör sitt. Den som
+    har väntat länge kommer oftare in. Vikterna i `efter` styr hur mycket av rummet bänken tar: sedan 2026-12-31 en tredjedel.
   - *Uppläggen* (`UPP`): tungt och få, lätt och många, med vila mot bröstet, långsamt ner, halva på slutet, raka marklyft,
     axelryck, vridna situps. Var och en har sina favoriter och sin dagsform, och aldrig samma två gånger i rad. Den sista
     fastnar inte varje gång. Ett nytt sätt är en rad i `UPP`.
@@ -9136,6 +9157,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   fångas och läggs ner, repet läggs ifrån sig.
   Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
   intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
+- **Hantlarna** (2026-12-31, [public/rum-gym-hantlar.js](public/rum-gym-hantlar.js)): ett par på golvet till höger om mattan.
+  Sex övningar: curl, lyft åt sidan eller framåt, press, utfall, knäböj och en runda genom rummet med dem i händerna. Flera av
+  dem har egna sätt (båda, varannan, med tummarna upp, med fart från knäna) i `UPP`. Armen räknas ur vinklarna i axeln och
+  armbågen (`arm`), så att den hänger rakt ner hur mycket kroppen än lutar, och hantlarna läggs i händerna sist av allt
+  (`visa`), där handen faktiskt hamnade. Platsen står på tre ställen som måste stämma: `MATTEN` i rum-gym.js, `NAT.noder` i
+  rum-gym-ihop.js och `S` i rum-gym-station.js. `X.tvinga` väljer övning i proven.
+- **Kläderna och vikterna** (2026-12-31, [public/rum-gym-klader.js](public/rum-gym-klader.js)): var och en har fyra
+  uppsättningar som går att skilja åt utan färg (linne eller t-tröja, ljust eller mörkt, ränder, shorts eller långa byxor).
+  Vilken det blir lottas när man kommer in, aldrig samma som förra gången. Ränderna räknas i tygets shader (`monstra`), och
+  den tröjan får inte slås ihop med fållen (`g.randig`), för då försvinner de. Skivorna på bänkens och plattformens stång
+  lottas ur två listor (`lastat`). Den största skivan är alltid lika stor, eftersom stången på plattformen vilar på den. I
+  lugnt läge och i stillbilden är allt som förut. `?rum-klader=0`–`3` visar en uppsättning.
 - **Tyngd i bollen och hopprepet** (2026-12-31, användaren: "det är frågetecken kring om det finns gravitation öht";
   [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)). Banorna i luften var redan riktiga kastparabler. Det var allt runt
   omkring som såg viktlöst ut:
@@ -9210,6 +9243,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   golvet sist. Ett klick och hen tittar upp och somnar om. Musiken, ett tryck på tavlan eller er stång väcker alla, och de
   lägger sig igen efter 75 lugna sekunder (`VAKEN`). Stången lyfts inte av sig själv på natten. Prov: `?rum-gym&rum-somn`.
   Ställningarna är provade för alla tre i dator- och telefonstorlek och med 350 nätter utan att rita, där ingen fastnade.
+- **Natten** (2026-12-31, `natten` i rum-gym-lokal.js): lamporna är släckta när lysröret i affären är det (`RumFolk.nattGrad`),
+  och glider dit på två och en halv sekund. Bilderna är inte omräknade: mörkret är rummets bild med lampornas del av ljuset
+  borttagen (`-ljus`), lite svalare. I stället lyser gatlyktan in genom gallerfönstret och lägger en fläck på golvet vid
+  bänken (`GATLYKTAN`), porten lyser upp trappan, och klockans siffror lyser rött på väggen. Glödlamporna och diset kring dem
+  finns bara i bilden och dämpas för sig. Gänget och stängerna ritas mörkare (`exponering`), med gatlyktan som kant bakifrån.
+  Kritan på tavlan går att läsa. Nära en affisch och stereon är mörkret borta, som nära sakerna i affären. Den man väcker
+  mitt i natten tränar i mörkret, som i affären. Prov: `?rum-gym&rum-natt` (`=0.5` halvvägs).
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
@@ -9290,7 +9330,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   inget går att klicka gör dig till ingen igen. Ingen släpper stången för att visa upp sig: den som håller i något nickar
   medan bröstmusklerna hoppar, och spänner sig när händerna är fria (`sen`, inom en halv minut), den som passar släpper med ena
   handen så länge stången går lätt, och den som gör sina armhävningar skakar på huvudet.
-  **Ett klick till på dig själv** och du går till mattan och gör tio, som ett tryck på din rad på tavlan (`sjalv` i
+  **Ett klick till på dig själv** och du går till mattan och gör tio, utan att man behöver räkna själv (`sjalv` i
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
   hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar spänner sig som
   vanligt. Ett klick på någon annan rör aldrig skulden.
@@ -9303,7 +9343,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   Ett klick till mitt i går vidare till nya poser. Allt räknas ur hur länge uppvisningen har pågått och ligger ovanpå det hen
   gör: `o1.P` ändras aldrig. Mät och blanda handleden (`p + led·q`), inte `p`: den punkten hoppar när handen knyts.
 - **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och ett tryck på
-  en station skickar dit hen: bänken, plattformen, hopprepet, säcken, spegeln eller mattan. I telefonen sveper man åt sidan
+  en station skickar dit hen: bänken, plattformen, hopprepet, säcken, spegeln, hantlarna eller mattan. I telefonen sveper man åt sidan
   till den station man vill ha. Hen nickar, lägger ifrån
   sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Inget ritas
   i rummet för valet: kritringarna på golvet togs bort 2026-12-31, och guldramen för tangentbordet blev samma svaga ljus som
