@@ -8940,7 +8940,7 @@ provat i en riktig telefon.
 
 ### Gymmet
 *AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
-[fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
+[fasaden](#fasaden): en liten plåtskylt över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
 går ut på gatan igen. Gänget, stängerna och allt som rör sig ritas i three.js, rummet är en bild som är ljussatt i
 förväg, och gänget lyfter i linnen, bälte och pannband.
 
@@ -9172,6 +9172,11 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
 - **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
   knappt en fjärdedel mindre.
+- **Porten är sliten och diskret** (2026-12-31, användarens önskemål: "en något slitnare dörr och skylt", "lite mer
+  inkognito in till källarlokalen"): `porten` och `gymSkylten` i rum-fasad.js. Den lysande skylten är borta. I stället
+  sitter en liten matt plåtskylt där det förr har suttit en större, porten har ett titthål, färgen är blekt och har släppt
+  på några få ställen, och på kvällen syns bara en strimma ljus i springan. Den första skissen, med lagade fyllningar,
+  spräckt glas och rost, var "liiite för slitet". Allt är stilla former i samma SVG som huset.
 - **Klicka på gänget** ([public/rum-gym-klick.js](public/rum-gym-klick.js)): som vid bordet i affären blir du den du klickade
   på, om hen inte har lämnat in (`RumFolk.valj`): valet är detsamma i båda rummen. Men i stället för ett tecken spänner hen
   sig (se *Uppvisningen*). Då dras ett kritstreck under namnet på tavlan, och figuren tittar på markören eller fingret. Ett klick där
