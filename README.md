@@ -2685,6 +2685,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   trovärdiga … att det var riktiga äkta planscher". Av tre par inskannade original (Eugen Sandow 1894, Jesse Ventura 1988 och
   Ernest Roeber 1898) valde användaren "bara ventura", i stället för Arnold. SM 1994 flyttade till Arnolds plats under
   klockan. De andra finns kvar på grenen `gym-akta`. Se *Jesse Ventura* under [Gymmet](#gymmet).
+- **SM-affischen i Trelleborg (2026-12-31, användarens önskemål):** "hur skulle du förbättra planschen 'SM i tyngdlyftning' i
+  gymmet? den känns lite generisk och ospecifik". Allt på den gamla var påhittat (*Sporthallen 12–13 mars*). Av tre förslag
+  med riktiga uppgifter (A *Palmerna*, B *Klubbens egen*, svart och rött på gult papper med program och annonser, och C
+  *Nittionian*, där 99 är viktskivor på en stång) valde användaren Palmerna. B och C finns kvar i 5ff3d96a. Se *SM 1994*
+  under [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
 - **Klicka på gänget i gymmet (2026-12-29, användarens önskemål):** "Kan du fixa så att man kan klicka på var och en av oss
   även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
   och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
@@ -9132,10 +9137,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   [National Library of Medicine](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101437736-img). Den ersatte den egna
   affischen med Arnold Schwarzenegger och stenlyftet i München 1967.
 - **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `sm94` i `MATTEN`): affischen
-  under klockan (till 2026-12-31 under fönstret), med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
+  under klockan (till 2026-12-31 under fönstret). Sedan 2026-12-31 är det *Palmerna*: lyftaren framför solen, havet, färjan
+  och palmerna i Trelleborg, i turkost, gult, rosa och lila. Orten och dagarna är de riktiga. SM 1994 avgjordes i Trelleborg
+  19–20 mars, enligt [förbundets statistik](https://tyngdlyftning.com/download/18.16be944c1906f0424b74463f/1720086287601/SM%20statistik%201894-2023.pdf),
+  och palmerna har stått där sedan 1984. Hallen står inte med, eftersom den inte är känd. Lyftaren har hockeyfrilla,
   mustasch och pannband och är ingen särskild person. Han är modellerad i formler
   ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
-  svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt.
+  svart kontur, så att han syns mot solen också i svartvitt.
 - **Nära affischerna** (2026-12-30, `NARA` och `naraVy` i [public/rum-gym-lokal.js](public/rum-gym-lokal.js), `NA` i
   rum-gym.js): ett tryck på en affisch och kameran går fram tills den fyller höjden (i telefonen bredden). Ett tryck var som
   helst, Tillbaka, Esc eller bakåt går tillbaka in i rummet. Bilden av rummet är för grov för det, så väggen är räknad en
