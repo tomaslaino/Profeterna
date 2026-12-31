@@ -1163,13 +1163,13 @@ export async function gym(o) {
   // Klicken på gänget (rum-gym-klick.js), och hur den man väljer visar upp sig (rum-gym-visar.js)
   const HEJ = klicken({
     THREE, V, E, v, kam, MOT_EN, huvudet, folk, sp, ur, varld, armarna, hoften, PO, calm: o.calm, nu: () => t,
-    pamattan: (o1) => SK.nu === o1 && o1.var === 'matta', nere: (o1) => Boolean(o1.nere), haller: (o1) => OV.haller(o1), upptagen: (o1) => BRAK.upptagen(o1), slapper: (o1) => Bk.passar === o1 && Bk.redo && Bk.fas === 'pressar',
+    pamattan: (o1) => SK.nu === o1 && o1.var === 'matta', nere: (o1) => Boolean(o1.nere), haller: (o1) => OV.haller(o1), upptagen: (o1) => BRAK.upptagen(o1) || Boolean(o1.lutar), slapper: (o1) => Bk.passar === o1 && Bk.redo && Bk.fas === 'pressar',
   });
   // Övningarna utöver bänken, marklyftet (rum-gym-ovningar.js)
   const OV = ovningar({
     THREE, V, E, ur, varld, sp, slump, nu: () => t, dt: () => dt, L, MATT, TR, MA, TH, folk, SK, blanda, hall, ga, star, plats, golv, under: (x, z, vr) => IS.under(x, z, vr, golv), lokalt, andas, andasTill, staende, boj, knabak, BAK, marklyft, lyftHojd, GOLV_Y, huvudet, handQ,
     bryt: (o1) => (o1 ? brytTredje(o1) : IH.bryt()), vag: IH.vag, fritt: IH.fritt, langt: IH.langt, HEJA: IH.NAT.heja, punkt: (n) => IH.NAT.noder[n], duns: (x) => duns(x), vilaBank: (s) => { Bk.vila = t + s; }, armar: { HANG, HOFT, KORS, EN, PEPP, APPLAD },
-    prova: () => prova, upplagg: (...x) => PA.upplagg(...x), boxar: () => Boolean(SA.vem), slutar: () => ST.parSlut(), vantad: (n, o1) => ST.vantad(n, o1), fusk: () => FU,
+    prova: () => prova, upplagg: (...x) => PA.upplagg(...x), boxar: () => Boolean(SA.vem) || UT.tar('sack') || UT.kudden(), slutar: () => ST.parSlut(), vantad: (n, o1) => ST.vantad(n, o1), fusk: () => FU,
   });
   let prova = null; // (?rum-gym-prov: den övning som ska göras)
   // Halvbråken (rum-gym-brak.js)
@@ -1183,7 +1183,7 @@ export async function gym(o) {
     vag: (...x) => vagen(...x), smack: (x) => smack(x), fusk: () => FU,
   });
   // Stationerna man kan skicka någon till (rum-gym-station.js)
-  const ST = stationer({ THREE, V, L, MATT, folk, nu: () => t, golv, lokalt, SK, Bk, IH, OV, PO, SA, BRAK, slut: () => UT.vem(), calm: o.calm, andrad: () => knapparna() });
+  const ST = stationer({ THREE, V, L, MATT, folk, nu: () => t, golv, lokalt, SK, Bk, IH, OV, PO, SA, BRAK, slut: () => UT.paMattan(), upptagen: (n) => UT.tar(n), calm: o.calm, andrad: () => knapparna() });
   // Dit hen blev skickad: två omgångar, och framför spegeln, vid säcken och i bänken en.
   function* trana(o1) {
     const n = o1.vill; o1.vill = null; o1.bad = n; o1.blick = null; if (o1.var !== { platt: 'tredje', rep: 'rep' }[n]) o1.var = 'runda'; // (den kortaste vägen i nätet)
@@ -1206,7 +1206,10 @@ export async function gym(o) {
   // Den som är helt slut (rum-gym-slut.js)
   const UT = utmattad({
     THREE, V, E, folk, SK, MATT, slump, nu: () => t, dt: () => dt, sp, varld, ur, lokalt, golv, andas, kopia, mix, armarna, hangande, blanda, hall, ga, star, huk, STAR_Z, kommerUpp, plats, IH, TU, OV, BRAK, natt: () => SO.somnig(),
-    vilar: (...x) => vilar(...x), flyttar: (o1) => flyttar(o1), vantad: (o1) => Boolean(o1.vill) || ST.vantad('matta', o1), stilla: o.calm || o.frys != null, slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
+    vilar: (...x) => vilar(...x), flyttar: (o1) => flyttar(o1), vantad: (o1, n) => Boolean(o1.vill) || (n ? ST.vantad(n, o1) : false), stilla: o.calm || o.frys != null, slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
+    handQ, QA: (a, v1) => new THREE.Quaternion().setFromAxisAngle(a, v1), SO, SA, TR, TH, Bk, BORTA, sitter, satterSig, reserSig,
+    // (den som är slut har bänken för sig själv: då är det ingens tur)
+    bankTom: (ja) => { Bk.vila = PA.T.tomT = ja ? Infinity : t + slump(1, 5); },
   });
   // Turordningen, uppläggen, ärendena och platserna där man vilar (rum-gym-pass.js)
   const PA = passet({
@@ -1267,9 +1270,9 @@ export async function gym(o) {
     if (tillTredje(o1)) {
       l.push(['tredje', 1]);
       if (!SA.vem && !ST.vantad('spegel', o1) && PO.lust(o1)) l.push(['spegel', 1.5]);
-      if (!PO.vem() && !OV.pagar() && !ST.vantad('sack', o1) && SA.lust(o1)) l.push(['sack', 1.4]);
+      if (!PO.vem() && !OV.pagar() && !ST.vantad('sack', o1) && !UT.tar('sack') && SA.lust(o1)) l.push(['sack', 1.4]);
     }
-    if (!o.calm && o.frys == null && ST.kan(o1, 'matta') && !SK.nu && !SK.ko.length && !UT.vem() && t > (situpsT.get(o1) ?? 20)) l.push(['situps', 0.3]);
+    if (!o.calm && o.frys == null && ST.kan(o1, 'matta') && !SK.nu && !SK.ko.length && !UT.paMattan() && t > (situpsT.get(o1) ?? 20)) l.push(['situps', 0.3]);
     if (PA.sugen(o1)) l.push(['arende', 1.8]);
     const vad = l.length ? PA.lott(l) : null;
     if (vad === 'tredje') yield* tredje(o1);

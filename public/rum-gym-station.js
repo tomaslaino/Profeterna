@@ -48,7 +48,7 @@ export function stationer(G) {
   const ledigt = (o1, n) => folk.every((x) => x === o1 || [...(x.ytor || []), ...(x.mal ? [x.mal] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])].every((q) => pa(n).every((p) => langt(p, q) > NARA - 4)));
   // Kan hen börja gå dit nu?
   function kan(o1, n = o1.vill) {
-    if (!n || BRAK.pagar() || !ledigt(o1, n)) return false;
+    if (!n || BRAK.pagar() || !ledigt(o1, n) || (G.upptagen(n) && o1.gor !== n)) return false; // (upptagen: någon är slut just där, rum-gym-slut.js)
     if (n === 'bank') return !Bk.pressar && !OV.pagar();
     if (n === 'rep') return !OV.R.hos;
     if (n === 'sack') return !SA.vem && !(OV.pagar() && OV.PR.vad === 'boll');

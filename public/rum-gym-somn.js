@@ -406,5 +406,5 @@ export function somn(G) {
       });
     }
   }
-  return { ST, stall, stod, PL, VAL, nere, klot, trangt, fordela, somnig: () => somn, sov, vack, steg, brostet, set till(x) { till = x; } };
+  return { ST, stall, stod, bygg, PL, VAL, nere, klot, trangt, fordela, somnig: () => somn, sov, vack, steg, brostet, set till(x) { till = x; } };
 }
