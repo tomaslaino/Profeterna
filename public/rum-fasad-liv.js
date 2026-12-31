@@ -86,7 +86,7 @@ window.RumFasadLiv = (() => {
       }
     }
     L0.set(key, l);
-    if (L0.size > 4 * S.lovP.length + 4) L0.delete(L0.keys().next().value);
+    if (L0.size > (S.lovBak + 2) * S.lovP.length + 4) L0.delete(L0.keys().next().value);
     return l;
   }
 
@@ -99,7 +99,7 @@ window.RumFasadLiv = (() => {
     for (let j = 0; j < S.lovP.length; j++) {
       const P = S.lovP[j];
       const m = Math.floor((t - S.lovOff[j]) / P);
-      for (let k = m - 2; k <= m; k++) {
+      for (let k = m - S.lovBak; k <= m; k++) {
         const l = lovVarv(S, j, k);
         if (!l || t < l.t0 || t > l.slut) continue;
         const q = t - l.t0;
@@ -515,7 +515,9 @@ window.RumFasadLiv = (() => {
     // löven: på hösten, fler i blåsten, färre i mörkret (där de ändå mest syns i ljuset) och i regnet
     if (G.lovet(v) === 'host' && !v.snotackt && v.fall !== 'sno') {
       const n = Math.max(2, Math.min(G.LATT ? 6 : 9, Math.round((3 + S.vind * 0.6) * (0.55 + 0.45 * L.dag) * (S.vat || v.fall ? 0.7 : 1))));
-      S.lovP = [...Array(n)].map(() => 9 + R() * 8);
+      // (fler när gatan går att dra, lika tätt; lovBak: så många varv tillbaka kan det långsammaste ha börjat)
+      S.lovP = [...Array(Math.round(n * Math.max(1, V.w / 1700)))].map(() => 9 + R() * 8);
+      S.lovBak = Math.max(2, Math.ceil((V.w + 120) / (0.4 * G.M * 9)));
       S.lovOff = S.lovP.map((P) => R() * P);
     }
     // andedräkten: kallt, mindre synlig när det är fuktigt och milt

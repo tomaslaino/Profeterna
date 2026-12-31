@@ -12,9 +12,9 @@
 //   halvbråk     ibland gör två av dem upp på mattan om den sista räknades (rum-gym-brak.js).
 //   slut         ibland orkar någon inte mer, och sitter eller ligger på mattan en stund (rum-gym-slut.js).
 //   affischerna  kameran går fram till den man trycker på (NA), och ett tryck till, Tillbaka eller Esc går tillbaka.
-//   gänget       som vid bordet i affären är du den du klickade på, och hen spänner sig för dig (rum-gym-klick.js). Då ritas
-//                det ringar på golvet, och den man trycker på är dit hen går och tränar (rum-gym-station.js). Ett klick till
-//                på dig själv är som ett tryck på din rad.
+//   gänget       som vid bordet i affären är du den du klickade på, och hen spänner sig för dig (rum-gym-klick.js). Ett
+//                tryck på en station sedan, och hen går dit och tränar (rum-gym-station.js). Ett klick till på dig själv är
+//                som ett tryck på din rad.
 //
 // Gänget tränar av sig självt och går mellan redskapen: en ligger i bänkpressen, en står på pallen bakom och passar
 // (tar undan stången medan den andra lägger sig eller sätter sig upp, håller i den hela vägen och tar i om den sista
@@ -1468,8 +1468,8 @@ export async function gym(o) {
   function paFolk(e) {
     if (mork(e) || !e.detail || NA.mal) return;
     const b = e.target.closest('.gym-knapp'); const o1 = HEJ.under(...plats1(e), typ === 'mouse' || b ? 0 : 9);
-    // (är någon vald går ringen på golvet före den som står i den)
-    const ring = ringVid(e); if (ring) { e.stopPropagation(); e.preventDefault(); skicka(ring); return; }
+    // (är någon vald hör golvet runt en station också dit)
+    const ring = !o1 && ringVid(e); if (ring) { e.stopPropagation(); e.preventDefault(); skicka(ring); return; }
     if (!o1) { if (!b) { const var1 = ST.slapp(); if (o.vem && jag()) { o.vem.ingen(); HEJ.spegla(null); tavlan(); } else if (!var1) return; if (o.calm) bild(); } return; }
     e.stopPropagation(); e.preventDefault();
     const redan = ST.vald() === o1; const fore = sjalvT;
@@ -1480,7 +1480,7 @@ export async function gym(o) {
     if (!IH.KA.mal && !IH.KA.malL) ST.valj(o1);
     if (o.calm) stillaTecken(o1);
   }
-  // Den man har valt går till stationen: en nick, och ringen dit ligger kvar tills hen är framme.
+  // Den man har valt nickar och går till stationen.
   function skicka(n) {
     const o1 = ST.vald(); if (!o1) return;
     pip(520, 0.05, 0.05); ST.skicka(o1, n); ST.slapp();
@@ -1502,10 +1502,10 @@ export async function gym(o) {
   function markor(e) {
     typ = e.pointerType; if (o.calm || mork(e)) return;
     const ms = performance.now(); if (e.type === 'pointermove' && ms - rorT < 60) return; rorT = ms;
-    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') { const n = NA.mal || !ST.vald() ? null : ringVid(e) || stationen(e); ST.peka(n); pekaPa(NA.mal || n ? null : HEJ.under(...p)); }
+    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') pekaPa(NA.mal ? null : HEJ.under(...p));
   }
   const pekaPa = (o1) => { HEJ.peka(o1); el.classList.toggle('pa-folk', Boolean(o1)); };
-  const borta = () => { pekaPa(null); ST.peka(null); };
+  const borta = () => pekaPa(null);
   const LYSSNA = [['click', paFolk], ['pointerdown', markor], ['pointermove', markor], ['pointerleave', borta]];
   for (const [n, f] of LYSSNA) el.addEventListener(n, f, true);
   // knapparna ligger över det de hör till i bilden
@@ -1513,14 +1513,13 @@ export async function gym(o) {
     const q = horn.map((p) => p.clone().project(kamK)); const x = q.map((p) => (p.x + 1) / 2 * W); const y = q.map((p) => (1 - p.y) / 2 * H);
     Object.assign(b.style, { left: `${Math.min(...x)}px`, top: `${Math.min(...y)}px`, width: `${Math.max(...x) - Math.min(...x)}px`, height: `${Math.max(...y) - Math.min(...y)}px` });
   }
-  // Ringen på golvet där man tryckte (minst 44 px hög, för fingret), och stationen som knappen under markören hör till
+  // Stationen vars golv man tryckte på (minst 44 px högt, för fingret)
   const ringarna = {};
   function ringVid(e) {
     if (!ST.vald()) return null; const b = el.getBoundingClientRect(); const x = e.clientX - b.left; const y = e.clientY - b.top;
     let nast = null; for (const n of ST.NAMN) { const q = ringarna[n]; if (!q || !ST.syns(n)) continue; const l = Math.hypot((x - q.x) / q.w, (y - q.y) / q.h); if (l <= 1 && (!nast || l < nast.l)) nast = { n, l }; }
     return nast && nast.n;
   }
-  const stationen = (e) => { const b = e.target.closest('.gym-knapp.station'); return b && ST.syns(b.dataset.gym) ? b.dataset.gym : null; };
   // (en knapp med samma form som det den hör till: hörnen i ordning, och bara det som är i fönstret)
   function form(b, horn) {
     const q = horn.map((p) => p.project(kamK)).map((p) => [Math.min(W, Math.max(0, ((p.x + 1) / 2) * W)), Math.min(H, Math.max(0, ((1 - p.y) / 2) * H))]);
