@@ -2782,6 +2782,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   stod i vägen är borta. Se *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome före och efter, över fem
   simulerade timmar var: ingen når längre in i trappräcket, och de går inte in i varandra oftare än förut. Inte provat i en
   riktig telefon.
+- **Dra gymmet åt sidorna med musen (2026-12-31, användarens önskemål):** "Jag lyckas inte dra skärmen fram och tillbaka åt
+  sidorna på källargymmet med musen - ordna det på olika sätt". Det var avstängt i datorn. Se *Dra rummet åt sidorna i
+  datorn* under [Gymmet](#gymmet).
 - **Aldrig samma pass i gymmet (2026-12-30, användarens önskemål):** "Kan du göra alla mer naturliga på gymmet - det ser ut
   som att vi går exakt samma rundor och tränar på exakt samma sätt hela tiden". Det stämde: slumpen började på samma tal vid
   varje besök, och turen vid bänken gick runt i samma ordning. Se *Passet* under [Gymmet](#gymmet). Mätt i headless Chrome i
@@ -8937,7 +8940,7 @@ provat i en riktig telefon.
 
 ### Gymmet
 *AK Tretton* (2026-12-28), en källarlokal för tyngdlyftning bakom porten till vänster om affären på
-[fasaden](#fasaden): ljusskylten över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
+[fasaden](#fasaden): en liten plåtskylt över porten, och ett klick på den går in medan det mörknar. Tillbaka, Esc och bakåt
 går ut på gatan igen. Gänget, stängerna och allt som rör sig ritas i three.js, rummet är en bild som är ljussatt i
 förväg, och gänget lyfter i linnen, bälte och pannband.
 
@@ -8966,6 +8969,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   stannar vid bänken (`start`): där syns nästan alltid någon, medan mitten av rummet är tom fyra gånger av fem. När någon
   gör sina tio, eller ni lyfter er stång, vrids kameran till mitten. Ett tryck medan det glider stannar det bara, och ett
   svep som börjar på en knapp trycker inte på den.
+- **Dra rummet åt sidorna i datorn** (2026-12-31, samma fil, `kant` i `MATTEN`): förut gick det bara i ett högt fönster. Nu
+  kommer man in mitt i rummet som vanligt, och på sidorna finns hela trappan och ribbstolen. Det går på tre sätt: hålla
+  ner musknappen och dra (markören är en hand när det går), två fingrar på styrplattan eller hjulet (`hjul`), och ←/→
+  (`titta`). Hjulet lämnas aldrig till webbläsaren, för två fingrar åt sidan betyder annars bakåt, ut på gatan. Bilden av
+  rummet är bredare än förut (`VY` i rum-gym-lokal.js), och `kant` får inte gå utanför den. Ju bredare fönster, desto
+  mindre finns det att dra fram. Vid en affisch ligger rummet kvar där man lämnade det.
 - **Nere på mattan** (2026-12-30, [public/rum-gym-ihop.js](public/rum-gym-ihop.js)): när någon gör sina tio åker kameran ner
   till mattan (`nere` i `MATTEN`). De andra två lägger undan det de har, ställer sig på varsin sida och hejar (`hejar`): de
   applåderar, pumpar med en näve eller med båda, eller böjer sig ner med händerna på knäna, aldrig samma sak
@@ -9061,6 +9070,20 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   fångas och läggs ner, repet läggs ifrån sig.
   Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
   intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
+- **Tyngd i bollen och hopprepet** (2026-12-31, användaren: "det är frågetecken kring om det finns gravitation öht";
+  [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)). Banorna i luften var redan riktiga kastparabler. Det var allt runt
+  omkring som såg viktlöst ut:
+  - *Tyngden* (`TY`, 1500 i stället för 981): med de stora huvudena är figurerna ungefär tre meter höga i rummets mått, och ögat
+    mäter med kroppen. Gäller den som hoppar, repet och bollen, inte skivstången.
+  - *Kastet* (`kasta`): bollen lämnade händerna med en fart uppåt som händerna aldrig hade haft. Nu räknas farten ut först, och
+    händerna driver bollen dit från magen (`bana`), med benen. `o1.bv` är bollens egen väg och `q.m` hur mycket händerna följer den.
+  - *Fångsten* (`fangar`): bollen stannade på en bild. Nu bromsas den på en kvarts sekund, drar med sig armarna och axlarna ner
+    (`tu`), knäna viker sig och kroppen gungar bakåt innan den lyfts upp igen.
+  - *Hoppet* (`hojden`, `hoppar`): benen är nästan raka när hen lättar och böjs när hen landar, höften bromsas av benen i stället
+    för att byta fart på en bild, hälarna går ner mot golvet, och axlarna, händerna och huvudet sitter löst (`dallrar`).
+  - *Repet*: går fortast under fötterna och trögast över huvudet (`vinkel`), dras av händerna i stället för att dra dem, och slår i
+    golvet. När det släpptes for det i väg i 30–40 m/s, eftersom farten räknades per bild och inte per steg och punkterna låg
+    ojämnt i bågen (`jamn`). Nu faller det, och fastnar mot smalbenen eller hälarna (`sparra`).
 - **Ingen går genom sig själv eller någon annan** (2026-12-30, användaren: "Ibland blir det vissa buggar på vissa rörelser i
   gymmet", med en bild på hopprepet; [public/rum-gym-isar.js](public/rum-gym-isar.js)): ställningarna vet inte hur tjock
   kroppen är, så det rättas sist av allt, i `visa`. En hand i magen flyttas ut, armbågen vrids tills armen går utanför
@@ -9149,6 +9172,11 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   kvar i telefonen (`rum-gym-kvar`) och skickas nästa gång, och samma ändring räknas aldrig två gånger.
 - **Fasaden i telefonen:** porten syntes inte på höjden, så vyn är bredare än förut (`PORT` i rum-fasad.js), och affären
   knappt en fjärdedel mindre.
+- **Porten är sliten och diskret** (2026-12-31, användarens önskemål: "en något slitnare dörr och skylt", "lite mer
+  inkognito in till källarlokalen"): `porten` och `gymSkylten` i rum-fasad.js. Den lysande skylten är borta. I stället
+  sitter en liten matt plåtskylt där det förr har suttit en större, porten har ett titthål, färgen är blekt och har släppt
+  på några få ställen, och på kvällen syns bara en strimma ljus i springan. Den första skissen, med lagade fyllningar,
+  spräckt glas och rost, var "liiite för slitet". Allt är stilla former i samma SVG som huset.
 - **Klicka på gänget** ([public/rum-gym-klick.js](public/rum-gym-klick.js)): som vid bordet i affären blir du den du klickade
   på, om hen inte har lämnat in (`RumFolk.valj`): valet är detsamma i båda rummen. Men i stället för ett tecken spänner hen
   sig (se *Uppvisningen*). Då dras ett kritstreck under namnet på tavlan, och figuren tittar på markören eller fingret. Ett klick där
@@ -9167,14 +9195,15 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   sig om först. Den som är slut orkar inte riktigt (`orkar`), och den som ligger på mattan får bara upp ena armen (`nere`).
   Ett klick till mitt i går vidare till nya poser. Allt räknas ur hur länge uppvisningen har pågått och ligger ovanpå det hen
   gör: `o1.P` ändras aldrig. Mät och blanda handleden (`p + led·q`), inte `p`: den punkten hoppar när handen knyts.
-- **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och då ritas
-  kritringar på golvet, en under hen och en vid varje station: bänken, plattformen, hopprepet, säcken, spegeln och mattan. I
-  telefonen sveper man åt sidan till den station man vill ha, och då ligger ringarna kvar. Ett tryck på ringen eller redskapet, och hen nickar, lägger ifrån
-  sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Ringen
-  ligger kvar tills hen är framme. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
+- **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och ett tryck på
+  en station skickar dit hen: bänken, plattformen, hopprepet, säcken, spegeln eller mattan. I telefonen sveper man åt sidan
+  till den station man vill ha. Hen nickar, lägger ifrån
+  sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Inget ritas
+  i rummet för valet: kritringarna på golvet togs bort 2026-12-31, och guldramen för tangentbordet blev samma svaga ljus som
+  när man pekar. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
   `ivagen`), och den som skickas till bänken får någon som passar. Skulden och den gemensamma stången går före, och
   sedan går hen dit hen var på väg. Ett klick på
-  tomt golv släpper valet, och efter femton sekunder försvinner ringarna av sig själva (`KVAR`). `o1.vill` är dit hen är
+  tomt golv släpper valet, och efter femton sekunder släpper det av sig självt (`KVAR`). `o1.vill` är dit hen är
   skickad men inte har börjat gå, `o1.bad` det hen gör för att någon bad om det. Ett klick till på dig själv räknas som tio
   på skulden bara när du redan är vald. Den som är helt slut reser sig när hen skickas någonstans, eller när någon annan
   ska till mattan. Sover de väcker ett val av station alla (`skickad` i rum-gym-somn.js). Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på

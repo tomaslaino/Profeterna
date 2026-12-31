@@ -12,9 +12,9 @@
 //   halvbråk     ibland gör två av dem upp på mattan om den sista räknades (rum-gym-brak.js).
 //   slut         ibland orkar någon inte mer, och sitter eller ligger på mattan en stund (rum-gym-slut.js).
 //   affischerna  kameran går fram till den man trycker på (NA), och ett tryck till, Tillbaka eller Esc går tillbaka.
-//   gänget       som vid bordet i affären är du den du klickade på, och hen spänner sig för dig (rum-gym-klick.js). Då ritas
-//                det ringar på golvet, och den man trycker på är dit hen går och tränar (rum-gym-station.js). Ett klick till
-//                på dig själv är som ett tryck på din rad.
+//   gänget       som vid bordet i affären är du den du klickade på, och hen spänner sig för dig (rum-gym-klick.js). Ett
+//                tryck på en station sedan, och hen går dit och tränar (rum-gym-station.js). Ett klick till på dig själv är
+//                som ett tryck på din rad.
 //
 // Gänget tränar av sig självt och går mellan redskapen: en ligger i bänkpressen, en står på pallen bakom och passar
 // (tar undan stången medan den andra lägger sig eller sätter sig upp, håller i den hela vägen och tar i om den sista
@@ -126,18 +126,19 @@ export function tjanst(adress) {
 // ni lastar tillsammans (isar: hur tätt ni står), och lyft: vyn när ni lyfter den. trappa: trappan upp till gatan (trapphuset i rum-gym-lokal.js), upp till porten: bredden x0 till x1, portens höjd topp, stegen, vilplanet, hålet i taket fram till hal. ribbstol: vilken vägg (-1 vänster) och var på den (z). bank: i sina egna axlar (fötterna åt +z). vag: vägarna mellan redskapen, så att
 // de går runt sakerna och inte genom varandra: ut från platsen, och vidare till nästa.
 // Rummet är detsamma på alla skärmar. hog: vyerna när fönstret är högre än det är brett (telefonen), där man ser en del i
-// taget och sveper åt sidorna (rum-gym-svep.js). kant: så långt ut åt sidorna man ser då, som tangens av vinkeln.
+// taget. kant: så långt ut åt sidorna man ser när man drar rummet åt sidan (rum-gym-svep.js), som tangens av vinkeln: i
+// datorn hela trappan och ribbstolen. Bilden av rummet måste räcka dit (VY i rum-gym-lokal.js).
 // start: dit man tittar när man har kommit in, i radianer: bänken, för där är det nästan alltid någon (mitt i rummet är det tomt fyra gånger av fem).
 export const MATTEN = {
   dator: {
     TAK: 610, BAK: -330, SB: 846, namn: { x: -462, y: 474, fs: 46 }, fonster: { x: 622, y: 452, s: 1 },
     bank: { x: 398, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
     platt: { x: -476, z: 60, w: 400, d: 230, h: 7 }, tredje: { x: -476, z: 82, vr: 0.32 },
-    matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-440, 50, 500], [0, 50, 500, 0.45], [432, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8 },
+    matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-440, 50, 500], [0, 50, 500, 0.45], [432, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8, kant: 0.64 },
     trappa: { x0: -846, x1: -736, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[660, 10], [712, 15]], spegel: { x: -374, y: 220, w: 196, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
     hink: { x: 746, z: -240, ror: -240 }, affisch: { x: 708, y: 295, w: 130 }, sten: { x: 290, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 574, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 290, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
-    kamera: { fov: 26, p: [0, 272, 1650], m: [0, 246, 0], minst: 1.8 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8 },
+    kamera: { fov: 26, p: [0, 272, 1650], m: [0, 246, 0], minst: 1.8, kant: 0.64 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8, kant: 0.7 },
     hog: {
       start: 0.19, kamera: { fov: 30, p: [0, 272, 1650], m: [0, 246, 0], minst: 0.54, kant: 0.465 }, lyft: { fov: 29.5, p: [0, 272, 1700], m: [0, 246, 0], minst: 0.56, kant: 0.46 },
       nere: { fov: 33, p: [0, 152, 950], m: [0, 196, -100], minst: 0.56, kant: 0.66 },
@@ -1354,11 +1355,13 @@ export async function gym(o) {
   const VYER = [MATT.kamera, MATT.lyft, MATT.nere]; const HOGA = [MATT.hog.kamera, MATT.hog.lyft, MATT.hog.nere]; const kamK = new THREE.PerspectiveCamera(30, 1, 10, 6000);
   // Och därifrån fram till affischen A (na: 0–1): lika många procent närmare hela vägen, annars rusar den fram på slutet.
   // v: åt vilket håll man har svept (SV), i radianer.
+  const mellan = (f, l, m) => { const Y = W < H ? HOGA : VYER; return lerp(lerp(f(Y[0]), f(Y[1]), l), f(Y[2]), m); };
+  // Halva höjden man ser, som tangens av vinkeln (det som ska synas är lika brett hur fönstret än ser ut: är det smalare
+  // vidgas bilden)
+  const halva = (l, m) => Math.tan((mellan((K) => K.fov, l, m) * DEG) / 2) * Math.max(1, (mellan((K) => K.minst, l, m) * H) / W);
   function vyn(k, l, m, A = null, na = 0, v = 0) {
-    const a = W / H; const Y = a < 1 ? HOGA : VYER; const b = (f) => lerp(lerp(f(Y[0]), f(Y[1]), l), f(Y[2]), m);
-    // (det som ska synas är lika brett hur fönstret än ser ut: är det smalare vidgas bilden)
-    const minst = b((K) => K.minst); const bak = a < minst ? minst / a : 1;
-    let tg = Math.tan((b((K) => K.fov) * DEG) / 2) * bak; let p = [0, 1, 2].map((i) => b((K) => K.p[i])); let mot = [0, 1, 2].map((i) => b((K) => K.m[i]));
+    const a = W / H; const b = (f) => mellan(f, l, m);
+    let tg = halva(l, m); let p = [0, 1, 2].map((i) => b((K) => K.p[i])); let mot = [0, 1, 2].map((i) => b((K) => K.m[i]));
     if (v) { const d = p[2] - mot[2]; mot = [p[0] + d * Math.sin(v), mot[1], p[2] - d * Math.cos(v)]; }
     if (A && na > 0) {
       const N = A.K; const tn = Math.tan((N.fov * DEG) / 2) * Math.max(1, N.minst / a); const d0 = p[2] - MATT.BAK; const d1 = N.p[2] - MATT.BAK;
@@ -1368,13 +1371,14 @@ export async function gym(o) {
     k.position.set(...p); k.lookAt(...mot); k.updateMatrixWorld();
   }
   function kameran() { vyn(kam, IH.KA.l.x, IH.KA.m.x, L.affischer[NA.id], NA.f.x, SV.v); MOT_EN.copy(kam.position); L.nere(IH.KA.m.x); }
-  // Svepet åt sidorna i ett högt fönster (rum-gym-svep.js). Så långt ut man ser är detsamma hur smalt fönstret än är.
-  const falt = () => Math.tan((kam.fov * DEG) / 2) * (W / H);
-  const SV = svepet(el, { stilla: still, falt, fritt: () => !NA.id, vrid: () => { ST.kvar(); kameran(); if (still) bild(); }, framme: () => knapparna(),
-    grans: () => { if (W >= H) return 0; const { l, m } = IH.KA; return Math.max(0, Math.atan(lerp(lerp(HOGA[0].kant, HOGA[1].kant, l.x), HOGA[2].kant, m.x)) - Math.atan(falt())); } });
+  // Rummet dras åt sidorna (rum-gym-svep.js). Så långt ut man ser är detsamma hur smalt fönstret än är.
+  // (räknat utan affischen man är framme vid, så att rummet är där man lämnade det när man går därifrån)
+  const falt = () => halva(IH.KA.l.x, IH.KA.m.x) * (W / H);
+  const SV = svepet(el, { stilla: still, falt, fritt: () => !NA.id, vrid: () => { ST.kvar(); kameran(); if (still) bild(); }, framme: () => knapparna(), tag: (ja) => el.classList.toggle('drar', ja),
+    grans: () => Math.max(0, Math.atan(mellan((K) => K.kant, IH.KA.l.x, IH.KA.m.x)) - Math.atan(falt())) });
   function storlek() {
     const tvar = W >= H; W = el.clientWidth || innerWidth; H = el.clientHeight || innerHeight;
-    if (tvar && W < H) SV.satt(MATT.hog.start); // (vriden till stående)
+    if (tvar !== W >= H) SV.satt(W < H ? MATT.hog.start : 0); // (vriden till stående, eller tillbaka)
     kameran(); SV.inom(); kameran();
     const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt((LATT ? 1.4e6 : 2.9e6) / (W * H))) * ORKAR[ork][1];
     r.setPixelRatio(pr); r.setSize(W, H, false);
@@ -1464,8 +1468,8 @@ export async function gym(o) {
   function paFolk(e) {
     if (mork(e) || !e.detail || NA.mal) return;
     const b = e.target.closest('.gym-knapp'); const o1 = HEJ.under(...plats1(e), typ === 'mouse' || b ? 0 : 9);
-    // (är någon vald går ringen på golvet före den som står i den)
-    const ring = ringVid(e); if (ring) { e.stopPropagation(); e.preventDefault(); skicka(ring); return; }
+    // (är någon vald hör golvet runt en station också dit)
+    const ring = !o1 && ringVid(e); if (ring) { e.stopPropagation(); e.preventDefault(); skicka(ring); return; }
     if (!o1) { if (!b) { const var1 = ST.slapp(); if (o.vem && jag()) { o.vem.ingen(); HEJ.spegla(null); tavlan(); } else if (!var1) return; if (o.calm) bild(); } return; }
     e.stopPropagation(); e.preventDefault();
     const redan = ST.vald() === o1; const fore = sjalvT;
@@ -1476,7 +1480,7 @@ export async function gym(o) {
     if (!IH.KA.mal && !IH.KA.malL) ST.valj(o1);
     if (o.calm) stillaTecken(o1);
   }
-  // Den man har valt går till stationen: en nick, och ringen dit ligger kvar tills hen är framme.
+  // Den man har valt nickar och går till stationen.
   function skicka(n) {
     const o1 = ST.vald(); if (!o1) return;
     pip(520, 0.05, 0.05); ST.skicka(o1, n); ST.slapp();
@@ -1498,9 +1502,10 @@ export async function gym(o) {
   function markor(e) {
     typ = e.pointerType; if (o.calm || mork(e)) return;
     const ms = performance.now(); if (e.type === 'pointermove' && ms - rorT < 60) return; rorT = ms;
-    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') { const n = NA.mal || !ST.vald() ? null : ringVid(e) || stationen(e); ST.peka(n); HEJ.peka(NA.mal || n ? null : HEJ.under(...p)); }
+    const p = plats1(e); HEJ.spegla(jag(), ...p); if (typ === 'mouse') pekaPa(NA.mal ? null : HEJ.under(...p));
   }
-  const borta = () => { HEJ.peka(null); ST.peka(null); };
+  const pekaPa = (o1) => { HEJ.peka(o1); el.classList.toggle('pa-folk', Boolean(o1)); };
+  const borta = () => pekaPa(null);
   const LYSSNA = [['click', paFolk], ['pointerdown', markor], ['pointermove', markor], ['pointerleave', borta]];
   for (const [n, f] of LYSSNA) el.addEventListener(n, f, true);
   // knapparna ligger över det de hör till i bilden
@@ -1508,14 +1513,13 @@ export async function gym(o) {
     const q = horn.map((p) => p.clone().project(kamK)); const x = q.map((p) => (p.x + 1) / 2 * W); const y = q.map((p) => (1 - p.y) / 2 * H);
     Object.assign(b.style, { left: `${Math.min(...x)}px`, top: `${Math.min(...y)}px`, width: `${Math.max(...x) - Math.min(...x)}px`, height: `${Math.max(...y) - Math.min(...y)}px` });
   }
-  // Ringen på golvet där man tryckte (minst 44 px hög, för fingret), och stationen som knappen under markören hör till
+  // Stationen vars golv man tryckte på (minst 44 px högt, för fingret)
   const ringarna = {};
   function ringVid(e) {
     if (!ST.vald()) return null; const b = el.getBoundingClientRect(); const x = e.clientX - b.left; const y = e.clientY - b.top;
     let nast = null; for (const n of ST.NAMN) { const q = ringarna[n]; if (!q || !ST.syns(n)) continue; const l = Math.hypot((x - q.x) / q.w, (y - q.y) / q.h); if (l <= 1 && (!nast || l < nast.l)) nast = { n, l }; }
     return nast && nast.n;
   }
-  const stationen = (e) => { const b = e.target.closest('.gym-knapp.station'); return b && ST.syns(b.dataset.gym) ? b.dataset.gym : null; };
   // (en knapp med samma form som det den hör till: hörnen i ordning, och bara det som är i fönstret)
   function form(b, horn) {
     const q = horn.map((p) => p.project(kamK)).map((p) => [Math.min(W, Math.max(0, ((p.x + 1) / 2) * W)), Math.min(H, Math.max(0, ((1 - p.y) / 2) * H))]);
@@ -1524,6 +1528,7 @@ export async function gym(o) {
   }
   function knapparna() {
     if (!W || !kn.bort) return;
+    el.classList.toggle('dras', !NA.mal && SV.grans() > 0); // (handen som visar att rummet går att dra)
     kn.bort.hidden = !NA.mal; for (const [k, b] of Object.entries(kn)) if (k !== 'bort') b.classList.toggle('undan', Boolean(NA.mal));
     // (där de hamnar när kameran är framme, så att de inte flyttas medan den rör sig)
     vyn(kamK, IH.KA.malL, IH.KA.mal, null, 0, SV.mal);
@@ -1671,9 +1676,11 @@ export async function gym(o) {
   const har = {
     // (i telefonen ser man sig om en gång när man kommer ner, från trappan bort till bänken: då syns det att rummet fortsätter åt sidorna.
     // Först ritas allt en gång i mörkret, så att inget behöver hämtas till grafikkortet mitt i ett svep)
-    start() { pa = true; storlek(); const G = SV.grans(); if (G) { for (const v of [G, 0]) { SV.satt(v); kameran(); rita(); } SV.satt(still ? MATT.hog.start : -0.75 * G); if (!still) SV.till(MATT.hog.start, 2.3); kameran(); knapparna(); } bild(); if (still) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); L.forNere(); },
+    start() { pa = true; storlek(); const G = W < H ? SV.grans() : 0; if (G) { for (const v of [G, 0]) { SV.satt(v); kameran(); rita(); } SV.satt(still ? MATT.hog.start : -0.75 * G); if (!still) SV.till(MATT.hog.start, 2.3); kameran(); knapparna(); } bild(); if (still) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); L.forNere(); },
     // (Esc: från affischen tillbaka in i rummet, och annars → false)
     bak: () => franAffisch(),
+    // (pilarna: -1 åt vänster, 1 åt höger)
+    titta: (n) => SV.titta(n),
     ut() {
       pa = false; cancelAnimationFrame(raf); clearTimeout(hamtT); clearTimeout(nyT); clearTimeout(stillaT);
       removeEventListener('resize', nyStorlek); document.removeEventListener('visibilitychange', synlig);
