@@ -38,6 +38,7 @@
 //
 // Duken och figurbyggaren är gängets egna (verkstad i rum-3d.js): en WebGL till hade tagit för mycket minne i telefonen.
 
+import { mobla } from './rum-gym-skiss.js';
 import { lokal, trapphuset } from './rum-gym-lokal.js';
 import { tungt } from './rum-gym-tungt.js';
 import { kropp } from './rum-gym-kropp.js';
@@ -155,6 +156,8 @@ export const MATTEN = {
     rep: { x: -415, z: 238, vr: 0.3 }, boll: { x: -246, z: 66, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
   },
 };
+
+mobla(MATTEN);
 
 // Kläderna: linnen med klubbens tretton, lyftbälte, pannband, svettband och DJ:s overallsbyxor.
 const KLADER = (OV) => ({

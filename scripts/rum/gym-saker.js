@@ -254,7 +254,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
 // Rummets främre del, bakom kameran: den syns bara i spegeln. En vägg till, och klädskåpen med bänken framför (längs
 // vänstra väggen).
 export function framsidan(kit, { THREE }, { MATT }) {
-  const { nat, lada, pinne, plan, V, grupp } = kit; const { TAK, BAK, SB } = MATT; const fram = BAK + 1500;
+  const { nat, lada, pinne, plan, V, grupp } = kit; const { TAK, BAK, SB } = MATT; const fram = BAK + 1690;
   plan(2 * SB, TAK, 'vagg', 0, TAK / 2, fram).rotation.y = Math.PI;
   const g = new THREE.Group(); grupp.add(g); g.position.set(-SB, 0, 330); g.rotation.y = Math.PI / 2; g.scale.x = -1;
   const n = 17; const B = 41; const H = 192; const D = 44;

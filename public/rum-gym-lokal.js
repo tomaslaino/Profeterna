@@ -35,6 +35,7 @@
 
 import { gatan } from './rum-gym-fonster.js';
 
+import { vyer } from './rum-gym-skiss.js';
 import { spegelPlan, spegeln } from './rum-gym-spegel.js';
 
 const DEG = Math.PI / 180;
@@ -44,6 +45,7 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare. W: bildens bredd.
 // -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
 export const VY = { dator: { tw: 0.56, th: 0.36, W: 2928 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
+vyer(VY);
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
 export const NARA = ['sten', 'affisch'];
@@ -163,11 +165,11 @@ export function stomme(kit, { MATT }, mat) {
 
   // väggarna, golvet och taket
   plan(2 * SB, TAK, 'vagg', 0, TAK / 2, BAK);
-  const T = MATT.trappa; const H = trapphuset(MATT); const bort = BAK + 1500;
+  const T = MATT.trappa; const H = trapphuset(MATT); const bort = BAK + 1690;
   const sida = (s, z0, z1) => { plan(z1 - z0, TAK, 'vagg', s * SB, TAK / 2, (z0 + z1) / 2).rotation.y = -s * Math.PI / 2; };
   const taket = (x0, x1, z0, z1) => { plan(x1 - x0, z1 - z0, 'tak', (x0 + x1) / 2, TAK, (z0 + z1) / 2).rotation.x = Math.PI / 2; };
   sida(-1, BAK, bort); sida(1, BAK, bort);
-  plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
+  plan(2 * SB, 1690, 'golv', 0, 0, BAK + 845).rotation.x = -Math.PI / 2;
   taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort);
 
   // trappan, i ett stycke, och trapphusets väggar bakom öppningen
@@ -410,7 +412,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     rum.frustumCulled = false; rum.matrixAutoUpdate = false;
     const sk = new THREE.Mesh(rum.geometry, skuggYta); sk.frustumCulled = false; sk.matrixAutoUpdate = false;
     scen.add(rum); skuggScen.add(sk); rummet = rum;
-    SP = spegeln(v, { MATT, scen, rum: rum.geometry, bild: ispegeln, bakM: bakM(`${namn}-spegel`), kast, fram: BAK + 1500, SB: MATT.SB });
+    SP = spegeln(v, { MATT, scen, rum: rum.geometry, bild: ispegeln, bakM: bakM(`${namn}-spegel`), kast, fram: BAK + 1690, SB: MATT.SB });
     // Rummet en gång till, ovanpå gänget: så tonas de som står mellan kameran och affischen bort (nara). Först rummets
     // eget djup, i ett tomt djup, så att bänken fortfarande är framför golvet (en aning längre bort, annars blir det ränder
     // där de två ritningarna inte räknar lika).
