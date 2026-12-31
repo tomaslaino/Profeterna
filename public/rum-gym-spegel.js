@@ -9,6 +9,7 @@
 //   spegelPlan(THREE, MATT) → { C, R, U, N, w, h, oga(p), kamera(k, p) }: var glaset sitter (MATT.spegel) och kameran bakom det
 //   spegeln(v, { MATT, scen, rum, bild, kast }) → { mala(kam, klot, dolj, glesa), fri(f), skiva, k }
 //     rum: rummets yta (geometrin i rum-gym-lokal.js); bild: bilden av rummet i spegeln
+//     natt(n): hur släckta lamporna är (0–1)
 //     mala: innan rummet ritas. klot: [x, y, z, radie], det som kan synas; dolj: det som inte ska med; glesa: varannan bild
 
 const DEG = Math.PI / 180;
@@ -34,23 +35,23 @@ const RUM_VERT = `
 uniform mat4 uBak; varying vec4 vB;
 void main() { vec4 w = modelMatrix * vec4(position, 1.0); vB = uBak * w; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const RUM_FRAG = `
-uniform sampler2D uHel; varying vec4 vB;
+uniform sampler2D uHel; uniform float uNatt; varying vec4 vB;
 void main() {
   vec2 u = vB.xy / vB.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y; u = 1.0 - abs(1.0 - abs(u));
-  gl_FragColor = vec4(texture2D(uHel, u).rgb * exp(-dot(utanfor, vec2(1.0)) * 12.0), 1.0);
+  gl_FragColor = vec4(texture2D(uHel, u).rgb * exp(-dot(utanfor, vec2(1.0)) * 12.0) * mix(vec3(1.0), vec3(0.07, 0.088, 0.12), uNatt), 1.0);
   #include <colorspace_fragment>
 }`;
 const GLAS_VERT = 'varying vec2 u; void main() { u = uv; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position, 1.0); }';
 // Glaset: spegelbilden en aning grön och mattare, silvret som har släppt längs kanterna, och en spricka i ett hörn där
 // bilden hoppar till.
 const GLAS_FRAG = `
-uniform sampler2D uBild; uniform sampler2D uSmuts; uniform vec2 uRes; uniform float uTackning; varying vec2 u;
+uniform sampler2D uBild; uniform sampler2D uSmuts; uniform vec2 uRes; uniform float uTackning; uniform float uNatt; varying vec2 u;
 void main() {
   vec4 s = texture2D(uSmuts, u);
   float bit = step(0.0, dot(u - vec2(0.80, 0.0), vec2(0.72, -0.62))) * 1.0;
   vec2 q = vec2(1.0 - u.x, u.y) + bit * vec2(0.022, -0.007);
   vec3 c = texture2D(uBild, clamp(q, 0.0, 1.0)).rgb * vec3(0.90, 0.95, 0.91) + vec3(0.010, 0.014, 0.011);
-  c = mix(c, s.rgb, s.a);
+  c = mix(c, s.rgb * mix(vec3(1.0), vec3(0.09, 0.11, 0.15), uNatt), s.a);
   vec2 p = gl_FragCoord.xy / uRes; c *= mix(1.0, 0.6, smoothstep(0.5, 1.05, length((p - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72));
   gl_FragColor = vec4(c, uTackning);
 }`;
@@ -79,12 +80,12 @@ export function spegeln(v, { MATT, scen, rum, bild, bakM, kast, fram, SB }) {
   const rut = new THREE.WebGLRenderTarget(8, 8, { samples: LATT ? 2 : 4, generateMipmaps: false, colorSpace: THREE.SRGBColorSpace }); rut.isXRRenderTarget = true; rut.texture.internalFormat = 'RGBA8'; kast.push(rut); // (samma format i bilden som i det som ritas, annars går den inte att kopiera dit)
   const k = new THREE.PerspectiveCamera(); k.matrixAutoUpdate = true;
   // rummet som det ser ut därinne
-  const m = new THREE.ShaderMaterial({ vertexShader: RUM_VERT, fragmentShader: RUM_FRAG, toneMapped: false, uniforms: { uHel: { value: bild }, uBak: { value: bakM } } });
+  const m = new THREE.ShaderMaterial({ vertexShader: RUM_VERT, fragmentShader: RUM_FRAG, toneMapped: false, uniforms: { uHel: { value: bild }, uBak: { value: bakM }, uNatt: { value: 0 } } });
   const inne = new THREE.Group(); inne.visible = false; scen.add(inne);
   const r1 = new THREE.Mesh(rum, m); const r2 = new THREE.Mesh(new THREE.PlaneGeometry(2 * SB, MATT.TAK), m); r2.position.set(0, MATT.TAK / 2, fram); r2.rotation.y = Math.PI; for (const x of [r1, r2]) { x.frustumCulled = false; inne.add(x); } inne.updateMatrixWorld(true);
   // glaset
   const sm = v.canvasTex(LATT ? 256 : 400, LATT ? 490 : 768, smutsen); sm.colorSpace = THREE.NoColorSpace; kast.push(sm);
-  const glas = new THREE.ShaderMaterial({ vertexShader: GLAS_VERT, fragmentShader: GLAS_FRAG, toneMapped: false, uniforms: { uBild: { value: rut.texture }, uSmuts: { value: sm }, uRes: { value: new THREE.Vector2(1, 1) }, uTackning: { value: 1 } } });
+  const glas = new THREE.ShaderMaterial({ vertexShader: GLAS_VERT, fragmentShader: GLAS_FRAG, toneMapped: false, uniforms: { uBild: { value: rut.texture }, uSmuts: { value: sm }, uRes: { value: new THREE.Vector2(1, 1) }, uTackning: { value: 1 }, uNatt: m.uniforms.uNatt } });
   const skiva = new THREE.Mesh(new THREE.PlaneGeometry(P.w, P.h), glas); skiva.position.copy(P.C); skiva.quaternion.copy(P.q); scen.add(skiva); skiva.updateMatrixWorld(true);
   // (glaset en gång till, ovanpå gänget, när de tonas bort framför affischerna: nara i rum-gym-lokal.js)
   const over = new THREE.Mesh(skiva.geometry, new THREE.ShaderMaterial({ vertexShader: GLAS_VERT, fragmentShader: GLAS_FRAG, toneMapped: false, transparent: true, depthWrite: false, uniforms: { ...glas.uniforms, uTackning: { value: 0 } } })); over.position.copy(P.C); over.quaternion.copy(P.q); over.renderOrder = 12; over.visible = false; scen.add(over);
@@ -92,6 +93,7 @@ export function spegeln(v, { MATT, scen, rum, bild, bakM, kast, fram, SB }) {
 
   const fr = new THREE.Frustum(); const m4 = new THREE.Matrix4(); const kula = new THREE.Sphere(); const sist = V(1e9, 0, 0); let folkSist = true; let nr = 0;
   const glaset = new THREE.Sphere(P.C, Math.hypot(P.w, P.h) / 2);
+  const natt = (n) => { m.uniforms.uNatt.value = n; sist.set(1e9, 0, 0); };
   // glesa: varannan bild räcker (en svag enhet)
   function mala(kam, klot, dolj, glesa = false) {
     // (telefonen ser bara en del av rummet i taget)
@@ -109,5 +111,5 @@ export function spegeln(v, { MATT, scen, rum, bild, bakM, kast, fram, SB }) {
     inne.visible = false; skiva.visible = true; dolj.forEach((x, i) => { x.visible = fore[i]; });
     return true;
   }
-  return { P, k, skiva, rut, mala, fri };
+  return { natt, P, k, skiva, rut, mala, fri };
 }

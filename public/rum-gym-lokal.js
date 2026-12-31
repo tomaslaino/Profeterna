@@ -31,6 +31,7 @@
 //     stereo                     det som rör sig på stereon (rum-gym-stereo.js)
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
 //     sula(i, p, lut, vr)        en skosula, för den smala skuggan precis där den möter golvet
+//     natt(n), exponering()      hur släckta lamporna är (0–1, RumFolk.nattGrad), och hur ljust det tredimensionella ritas då
 //     tick(t)                    droppen, de som går förbi fönstret och den trötta glödlampan
 
 import { gatan } from './rum-gym-fonster.js';
@@ -244,6 +245,7 @@ export const FONSTER = [190, 74];
 // ---------- rummets yta ----------
 
 const KLOT = 31; const SULOR = 6;
+const GATLYKTAN = [820, 1010, -820]; // lyktan ute på gatan, som lyser in genom fönstret på natten
 const SKUGG_DEL = 0.4; // skuggornas bild, som del av skärmens
 const VERT = `
 uniform mat4 uBak; uniform mat4 uBak2; uniform mat4 uBak3;
@@ -330,6 +332,29 @@ vec4 rummet(sampler2D hel, sampler2D ljus, vec4 b) {
   vec2 u = b.xy / b.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y; u = 1.0 - abs(1.0 - abs(u));
   return vec4(texture2D(hel, u, -0.6).rgb * exp(-dot(utanfor, vec2(1.0)) * 30.0), texture2D(ljus, u).r);
 }
+// Rummet med lamporna släckta (natt): det svala som är kvar, gatlyktan genom gallerfönstret som ligger över golvet och
+// bänken, ljuset genom portens rutor uppe vid trappan och skenet från klockans röda siffror.
+uniform float uNatt; uniform vec3 uLampan[3]; uniform vec3 uGatan; uniform vec3 uRutan; uniform vec3 uSiffror; uniform vec3 uPorten;
+vec3 natten(vec3 c, float del, float fritt) {
+  // (glödlamporna lyser i bilden, och diset runt dem ligger på väggen bakom, i synlinjen)
+  float sk = 1.0; vec3 v = normalize(vW - cameraPosition);
+  for (int i = 0; i < 3; i++) {
+    // (insidan av skärmen syns genom öppningen, och finns bara i bilden på väggen bakom)
+    vec3 q = uLampan[i] - cameraPosition; vec2 o = v.xz * (q.y - 17.0) / max(v.y, 1e-4) - q.xz;
+    float p = max(1.0 - smoothstep(48.0, 60.0, distance(vW, uLampan[i])), 1.0 - smoothstep(43.0, 48.0, length(o))); c = mix(c, min(c, vec3(0.3, 0.27, 0.22)) * 0.26, p);
+    sk = min(sk, mix(mix(0.3, 1.0, smoothstep(38.0, 125.0, length(cross(v, q)))), 1.0, p));
+  }
+  c *= sk;
+  vec3 n = c * mix(vec3(0.15, 0.185, 0.25), vec3(0.055, 0.07, 0.1), min(1.0, del * 1.5));
+  float s = (uRutan.z - vW.z) / (uGatan.z - vW.z); vec2 p = vW.xy + (uGatan.xy - vW.xy) * s - uRutan.xy; float m = 3.0 + 9.0 * s;
+  vec2 k = 1.0 - smoothstep(vec2(FONSTRET) - m, vec2(FONSTRET) + m, abs(p));
+  float g = abs(fract((p.x + FONSTRET.x) / GALLER + 0.5) - 0.5) * GALLER;
+  n += c * vec3(1.0, 0.7, 0.36) * 0.8 * k.x * k.y * mix(0.12, 1.0, smoothstep(1.5, 7.5, g)) * smoothstep(20.0, 110.0, vW.z - uRutan.z) * fritt;
+  n += c * vec3(1.0, 0.09, 0.05) * 0.8 * exp(-distance(vW, uSiffror) / 62.0);
+  vec3 q = abs(vW - uPorten); float i = step(q.x, 46.0) * step(q.y, 128.0) * step(q.z, 9.0);
+  n += c * vec3(1.0, 0.72, 0.4) * (0.3 * i + 0.2 * exp(-distance(vW, uPorten) / 120.0));
+  return n;
+}
 void main() {
   vec2 s = gl_FragCoord.xy / uRes;
   vec4 h = uMix < 1.0 ? rummet(uHel, uLjus, vB) : vec4(0.0); if (uMix > 0.0) h = mix(h, rummet(uHel2, uLjus2, vB2), uMix);
@@ -342,6 +367,7 @@ void main() {
   c *= mix(vec3(1.0), vec3(0.2, 0.23, 0.26), (1.0 - sk.r) * min(0.94, del * 1.7));
   c *= mix(vec3(0.1), vec3(1.0), sk.g);
   c *= 1.0 - uBlink.w * exp(-distance(vW, uBlink.xyz) / 420.0);
+  if (uNatt > 0.0) c = mix(c, natten(h.rgb * mix(0.25, 1.0, sk.g), del, sk.g), uNatt);
   // mörkare ut mot kanterna, och upptill i telefonen så att namnet går att läsa
   float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
   c *= mix(1.0, 0.36, smoothstep(0.5, 1.05, kant) * (1.0 - 0.45 * uNara));
@@ -389,13 +415,15 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   };
   const hel = bilden(`gym-${namn}`, { colorSpace: THREE.SRGBColorSpace }); const ljus = bilden(`gym-${namn}-ljus`, {}); const ispegeln = bilden(`gym-${namn}-spegel`, { colorSpace: THREE.SRGBColorSpace }, VY[`${namn}-spegel`]);
   const bakM = (n) => { const k = bakKamera(THREE, MATT, n); return new THREE.Matrix4().multiplyMatrices(k.projectionMatrix, k.matrixWorldInverse); };
-  const LJ = MATT.ljus;
+  const LJ = MATT.ljus; const NATTENS = { FONSTRET: `vec2(${(FONSTER[0] / 2).toFixed(1)}, ${(FONSTER[1] / 2).toFixed(1)})`, GALLER: (FONSTER[0] / 7).toFixed(3) };
   const klotet = Array.from({ length: KLOT }, () => new THREE.Vector4());
   const sulorna = Array.from({ length: SULOR }, () => new THREE.Vector4(0, -999, 0, 0)); const sulornas = Array.from({ length: SULOR }, () => new THREE.Vector2(0, 1));
   const skuggRut = new THREE.WebGLRenderTarget(4, 4, { generateMipmaps: false }); kast.push(skuggRut);
   const yta = new THREE.ShaderMaterial({
-    vertexShader: VERT, fragmentShader: FRAG, toneMapped: false,
+    vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: NATTENS,
     uniforms: {
+      uNatt: { value: 0 }, uLampan: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 16, z)) }, uRutan: { value: V(MATT.fonster.x, MATT.fonster.y, BAK) }, uGatan: { value: V(...GATLYKTAN) },
+      uSiffror: { value: V(MATT.klocka.x, MATT.klocka.y, BAK + 26) }, uPorten: { value: V((MATT.trappa.x0 + MATT.trappa.x1) / 2, MATT.trappa.topp + 150, BAK) },
       uHel: { value: hel }, uLjus: { value: ljus }, uBak: { value: bakM(namn) }, uHel2: { value: null }, uLjus2: { value: null }, uBak2: { value: bakM(`${namn}-nere`) }, uMix: { value: 0 },
       uHel3: { value: null }, uLjus3: { value: null }, uBak3: { value: new THREE.Matrix4() }, uMix3: { value: 0 }, uNara: { value: 0 }, uFri: { value: 0 }, uTackning: { value: 1 },
       uSkugga: { value: skuggRut.texture }, uSkP: { value: new THREE.Vector2(1, 1) }, uBlink: { value: new THREE.Vector4() }, uRes: { value: new THREE.Vector2(1, 1) }, uTopp: { value: 0 },
@@ -422,7 +450,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     // där de två ritningarna inte räknar lika).
     const djupet = new THREE.Mesh(rum.geometry, new THREE.ShaderMaterial({ vertexShader: 'void main() { vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: 'void main() { gl_FragColor = vec4(0.0); }', colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 8 }));
     djupet.onBeforeRender = () => { r.state.buffers.depth.setMask(true); r.clearDepth(); };
-    over = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, transparent: true, depthWrite: false, uniforms: { ...yta.uniforms, uTackning: { value: 0 } } });
+    over = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: NATTENS, transparent: true, depthWrite: false, uniforms: { ...yta.uniforms, uTackning: { value: 0 } } });
     ovanpa.push(djupet, new THREE.Mesh(rum.geometry, over));
     ovanpa.forEach((x, i) => { x.renderOrder = 10 + i; x.visible = x.frustumCulled = x.matrixAutoUpdate = false; scen.add(x); });
   }
@@ -488,10 +516,24 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     if (m === nereM) return; nereM = m;
     const x = Math.max(0, Math.min(1, (m - 0.12) / 0.7)); yta.uniforms.uMix.value = nereKlar ? x * x * (3 - 2 * x) : 0;
     L1.position.set(...LJ.p.map((a, i) => bl(a, LN.p[i], m))); L1.target.position.set(...LJ.m.map((a, i) => bl(a, LN.m[i], m)));
-    L1.intensity = bl(LJ.styrka, LN.styrka, m); if (!enkel) hemi.intensity = bl(0.14, 0.175, m); framf.intensity = bl(0.26, 0.384, m); kant.intensity = bl(2.55, 2.21, m);
+    ljuset();
     skuggYta.uniforms.uL.value.copy(L1.position);
     L1.updateMatrixWorld(true); L1.target.updateMatrixWorld(true); if (karta) L1.shadow.updateMatrices(L1);
   }
+
+  // ---------- natten ----------
+
+  // n: hur släckta lamporna är. Nära en affisch och stereon är mörkret borta, som nära sakerna i affären. Allt som har ljus
+  // på sig ritas mörkare (exponering), och kanten bakifrån är gatlyktan.
+  let nattN = 0; let naraM = 0; const NAT = { hemi: new THREE.Color('#9fb2d8'), kant: new THREE.Color('#ffb566') }; const DAG = { hemi: hemi.color.clone(), kant: kant.color.clone() };
+  const morkt = () => { const x = Math.max(0, 1 - naraM * 1.25); return nattN * x * x * (3 - 2 * x); };
+  function ljuset() {
+    const m = nereM; const n = morkt();
+    L1.intensity = bl(LJ.styrka, LN.styrka, m) * (1 - 0.86 * n); hemi.intensity = enkel ? 1.5 : bl(bl(0.14, 0.175, m), 0.95, n); framf.intensity = bl(0.26, 0.384, m) * (1 - 0.3 * n); kant.intensity = bl(2.55, 2.21, m) * (1 + 0.15 * n);
+    hemi.color.lerpColors(DAG.hemi, NAT.hemi, n); kant.color.lerpColors(DAG.kant, NAT.kant, n);
+  }
+  function natten() { const n = morkt(); if (n === yta.uniforms.uNatt.value) return; yta.uniforms.uNatt.value = n; ljuset(); SP.natt(n); krita.color.setRGB(1 - 0.62 * n, 1 - 0.58 * n, 1 - 0.5 * n); stereo.natt(n); }
+  function natt(n) { nattN = n; natten(); }
 
   // ---------- nära affischerna ----------
 
@@ -514,7 +556,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   }
   // m: 0 där man var, 1 framme; syns: hur mycket av bilden som har hunnit tona fram sedan den kom
   function nara(m, syns = 1) {
-    const x = Math.max(0, Math.min(1, (m - 0.1) / 0.6)); yta.uniforms.uMix3.value = nu3 && nu3.klar ? x * x * (3 - 2 * x) * syns : 0; yta.uniforms.uNara.value = m;
+    const x = Math.max(0, Math.min(1, (m - 0.1) / 0.6)); yta.uniforms.uMix3.value = nu3 && nu3.klar ? x * x * (3 - 2 * x) * syns : 0; yta.uniforms.uNara.value = naraM = m; natten();
     // gänget tonas bort innan kameran är framme vid någon av dem
     const b = Math.max(0, Math.min(1, (m - 0.08) / 0.32)); const f = b * b * (3 - 2 * b); over.uniforms.uTackning.value = yta.uniforms.uFri.value = f; for (const q of ovanpa) q.visible = f > 0; SP.fri(f);
   }
@@ -746,7 +788,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     if (gata.rita(performance.now())) { gataT.needsUpdate = true; ruta.visible = true; }
     // den trötta glödlampan över bänken blinkar till då och då
     const b = t % 23; const sl = (b > 11 && b < 11.09) || (b > 11.2 && b < 11.26);
-    yta.uniforms.uBlink.value.w = sl ? 0.4 : 0;
+    yta.uniforms.uBlink.value.w = sl ? 0.4 * (1 - nattN) : 0;
   }
   const klot = (i, x, y, z, rad) => { klotet[i].set(x, y, z, rad); };
   // (p: mitt under sulan, lut: hur mycket hälen är uppe, vr: åt vilket håll tån pekar)
@@ -763,5 +805,5 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   };
 
   return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+    affischer, nara, hamtaNara, slappNara, natt, exponering: () => 1.02 * (1 - 0.66 * morkt()), naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

@@ -2812,6 +2812,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   radiokanaler i stereon där i källaren och att man då kan lyssna på musik som passar källarträningen. Tänk på att det är
   90-tal - och att det inte får vara nyare musik än det". Se *Stereon* under [Gymmet](#gymmet). Provat i headless Chrome i
   dator- och telefonstorlek, stående och liggande, med uppmätt ljud. Inte provat i en riktig telefon.
+- **Mörkt i gymmet på natten (2026-12-31, användarens önskemål):** "Släck ner gymmet", så att det är som i affären när gänget
+  sover. Lamporna dämpas från elva till midnatt och tänds igen från sex till sju. Se *Natten* under [Gymmet](#gymmet). Provat i
+  headless Chrome i dator- och telefonstorlek, i det enklaste läget och utan rörelse. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9202,6 +9205,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   golvet sist. Ett klick och hen tittar upp och somnar om. Musiken, ett tryck på tavlan eller er stång väcker alla, och de
   lägger sig igen efter 75 lugna sekunder (`VAKEN`). Stången lyfts inte av sig själv på natten. Prov: `?rum-gym&rum-somn`.
   Ställningarna är provade för alla tre i dator- och telefonstorlek och med 350 nätter utan att rita, där ingen fastnade.
+- **Natten** (2026-12-31, `natten` i rum-gym-lokal.js): lamporna är släckta när lysröret i affären är det (`RumFolk.nattGrad`),
+  och glider dit på två och en halv sekund. Bilderna är inte omräknade: mörkret är rummets bild med lampornas del av ljuset
+  borttagen (`-ljus`), lite svalare. I stället lyser gatlyktan in genom gallerfönstret och lägger en fläck på golvet vid
+  bänken (`GATLYKTAN`), porten lyser upp trappan, och klockans siffror lyser rött på väggen. Glödlamporna och diset kring dem
+  finns bara i bilden och dämpas för sig. Gänget och stängerna ritas mörkare (`exponering`), med gatlyktan som kant bakifrån.
+  Kritan på tavlan går att läsa. Nära en affisch och stereon är mörkret borta, som nära sakerna i affären. Den man väcker
+  mitt i natten tränar i mörkret, som i affären. Prov: `?rum-gym&rum-natt` (`=0.5` halvvägs).
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
