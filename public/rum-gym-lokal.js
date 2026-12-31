@@ -46,13 +46,17 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare och när man ser sig om åt sidorna
 // (rum-gym-svep.js, kant i MATTEN). W: bildens bredd (högst 4096, mer tar inte alla grafikkort).
 // -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
-export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
+export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-tavla': { tw: 1.25, th: 1.03, W: 2600, exp: 1.1 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
 // (band: stereon, där vyn sedan flyttas efter det man gör: rum-gym-stereo-nara.js)
-export const NARA = ['sten', 'affisch', 'band'];
+// (tavla: krittavlan, där man stryker sina streck: rum-gym-tavla-nara.js. w, h: så mycket som ska rymmas, i cm, ner: så
+// långt under tavlans mitt man tittar, för hyllan med kritorna, D: så långt från väggen)
+export const NARA = ['sten', 'affisch', 'band', 'tavla'];
+export const TAVLAN = { w: 392, h: 376, ner: 4, D: 320 };
 export function naraVy(MATT, id) {
   if (id === 'band') return naraVyn(MATT);
+  if (id === 'tavla') { const y = MATT.tavla.y - TAVLAN.ner; return { fov: (2 * Math.atan(TAVLAN.h / 2 / TAVLAN.D)) / DEG, p: [MATT.tavla.x, y, MATT.BAK + TAVLAN.D], m: [MATT.tavla.x, y, MATT.BAK], minst: TAVLAN.w / TAVLAN.h }; }
   const A = MATT[id]; const D = 320; const h = (A.w / 0.7) * 0.625; const y = A.y - A.w * 0.03;
   return { fov: (2 * Math.atan(h / D)) / DEG, p: [A.x, y, MATT.BAK + D], m: [A.x, y, MATT.BAK], minst: (A.w * 0.55) / h };
 }
@@ -540,7 +544,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   // Bilden av väggen från nära håll hämtas när man går fram, och en i taget ligger på grafikkortet.
   const affischer = Object.fromEntries(NARA.filter((id) => MATT[id]).map((id) => {
     if (id === 'band') return [id, { K: naraVy(MATT, id), ruta: [] }]; // (rum-gym-stereo-nara.js)
-    const A = MATT[id]; const w = A.w / 2; const h = A.w / 1.4;
+    const A = MATT[id]; const w = A.w / 2; const h = A.h ? A.h / 2 : A.w / 1.4;
     return [id, { K: naraVy(MATT, id), ruta: [[-w, h], [w, h], [-w, -h], [w, -h]].map(([x, y]) => V(A.x + x, A.y + y, BAK + 2)) }];
   }));
   let nu3 = null; // { id, loft, h, l, klar }
@@ -678,19 +682,19 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   // inget flyttar sig när den ritas om.
   const T = MATT.tavla;
   const tw = 1100; const th = 900;
-  const tk = LATT ? 0.62 : 0.9;
+  const TK = LATT ? 0.62 : 0.9; let tk = TK;
   const tc = document.createElement('canvas'); tc.width = Math.round(tw * tk); tc.height = Math.round(th * tk);
   const tT = new THREE.CanvasTexture(tc); tT.colorSpace = THREE.SRGBColorSpace; tT.anisotropy = 4;
   const slit = Array.from({ length: 5200 }, () => [R() * tw, R() * th, 1 + R() * 2.6, 0.8 + R() * 1.4]);
   const darr = (n) => { const x = Math.sin(n * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x) - 0.5; };
-  // var raderna och strecken står på tavlan (0–1 från vänster och uppifrån), för knapparna i rum-gym.js
-  const RAD = { DL: 330, DT: 530, DJ: 730 };
-  // Strecken får plats mellan namnet och siffran: tätare ju fler de är, och är de för många syns bara några av de gjorda.
+  // var raderna och strecken står på tavlan
+  const RAD = { DL: 330, DT: 530, DJ: 730 }; const X0 = 300;
+  // Strecken får plats mellan namnet och siffran: tätare ju fler de är, och är de för många syns inte alla. Platsen räknas ur
+  // alla streck, de gjorda också, så att inget flyttar sig när man stryker.
   function radernas(d) {
-    const rum = 680 - 72 * String(d.kvar * 10).length; const ryms = Math.floor(rum / 26);
-    const gjort = Math.max(Math.min(d.gjort, 4), d.gjort - Math.max(0, d.kvar + d.gjort - ryms));
-    const n = Math.max(1, Math.min(ryms, d.kvar + gjort));
-    return { n: d.kvar + gjort ? n : 0, gjort: Math.min(gjort, n), steg: Math.min(74, rum / n) };
+    const tot = d.kvar + d.gjort; const rum = 680 - 72 * String(tot * 10).length; const ryms = Math.floor(rum / 26);
+    const n = Math.min(ryms, tot);
+    return { n, gjort: tot <= ryms ? d.gjort : d.kvar ? Math.min(d.gjort, n - 1) : n, steg: Math.min(74, rum / Math.max(1, n)) };
   }
   const KR = '#eef0e6';
   const ren = () => { const g = tc.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, tc.width, tc.height); g.setTransform(tk, 0, 0, tk, 0, 0); return g; };
@@ -715,7 +719,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
       if (!d) continue;
       const { n, gjort, steg } = radernas(d);
       const dras = streck && streck.vem === k ? streck.p : 0;
-      const x0 = 300;
+      const x0 = X0;
       for (let j = 0; j < n; j++) {
         const x = x0 + j * steg; const gjord = j < gjort;
         g.globalAlpha = gjord ? 0.32 : j === gjort ? 1 - 0.68 * dras : 1;
@@ -741,8 +745,10 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     kvar(x) { krita.opacity = 0.93 * x; },
     // de fyra hörnen av en ruta på tavlan, i världen
     ruta: (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => V(T.x + (x / tw - 0.5) * T.w, T.y + (0.5 - y / th) * T.h, BAK + 10)),
-    rad: (k) => [60, RAD[k] - 96, tw - 50, RAD[k] + 88],
-    gjorda: (k, d) => { const { gjort, steg } = radernas(d); return [270, RAD[k] - 96, 300 + (gjort - 0.5) * steg, RAD[k] + 88]; },
+    // var strecken står, i tavlans egna mått (matt)
+    matt: [tw, th], strecken: (k, d) => ({ ...radernas(d), x0: X0, y0: RAD[k] - 96, y1: RAD[k] + 88 }),
+    // finare krita när man är framme vid den (rita om efteråt)
+    skarp(ja) { const n = ja ? (LATT ? 1 : 1.5) : TK; if (n === tk) return false; tk = n; tc.width = Math.round(tw * tk); tc.height = Math.round(th * tk); tT.dispose(); return true; },
   };
 
   // Klockans röda siffror (lådan och skenet på väggen är med i bilden)
