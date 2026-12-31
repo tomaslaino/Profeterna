@@ -19,7 +19,7 @@
 //
 // Scenen ritas i meter-skala på fasaden (M enheter per meter) och den del som syns (vy) väljs efter
 // fönstrets form: skyltfönstret, dörren och skylten syns alltid, och i ett brett fönster bron och himlen,
-// i ett högt fler våningar och mer trottoar. Det som står still är en SVG per lager som ritas om bara när
+// i ett högt fler våningar och mer trottoar. Med mus går resten av gatan att dra fram (vida, drag). Det som står still är en SVG per lager som ritas om bara när
 // ljuset eller vädret ändras (sig); det som rör sig (de som går, speglingarna, regnet och snön, molnen och
 // barberarens stång) ritas i tre dukar i en takt (TAKT), och står still med prefers-reduced-motion.
 //
@@ -106,6 +106,17 @@ window.RumFasad = (() => {
     x = Math.max(PORT.x1 - w, Math.min(PORT.x0, x));
     x = Math.max(VARLD.x0, Math.min(VARLD.x1 - w, x));
     return { x: r1(x), y: r1(y), w: r1(w), h: r1(h) };
+  }
+  // Med mus går det att ta tag i gatan och dra den åt sidorna (dragning i bygg): från husväggen till vänster om
+  // barberarens stång till lyftkranarna bortom bron, och MJUK till på var sida, där den tar emot. vida: den del av
+  // världen som då ritas, för fönstret V (utan mus, som i telefonen, bara V, så att den inte tar mer minne).
+  const DRA = { x0: -460, x1: 2560, MJUK: 50 };
+  const MUS = matchMedia('(any-hover: hover) and (any-pointer: fine)').matches;
+  function vida(V) {
+    if (!MUS) return V;
+    const x0 = Math.max(VARLD.x0, Math.min(V.x, DRA.x0) - DRA.MJUK);
+    const x1 = Math.min(VARLD.x1, Math.max(V.x + V.w, DRA.x1) + DRA.MJUK);
+    return { x: r1(x0), y: V.y, w: r1(x1 - x0), h: V.h };
   }
 
   // ---------- ljuset ----------
@@ -1239,7 +1250,7 @@ window.RumFasad = (() => {
     if (lovet(v) === 'host' && !sno) {
       const RL = rng(29);
       const cols = ['#c7682a', '#d99a2b', '#a8452a', '#8a5a2a', '#c9a23a'];
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < Math.round(60 * Math.max(1, V.w / 1600)); i++) {
         const x = r1(V.x + RL() * V.w);
         const dm = RL() * 2;
         const y = r1(markY(dm));
@@ -5107,6 +5118,8 @@ window.RumFasad = (() => {
   // (lopp), medan det ännu är utanför bilden. takt: hur fort de går mot förut (den som springer, åker inlines eller
   // cyklar som förut); stegen är lika långa, så att gången är densamma. 2026-11-19 ("alla måste inte gå så fort"):
   // takt 0,93 → 0,86, och fler som flanerar.
+  // (LANGSAM: den som går långsammast, enheter i sekunden)
+  const LANGSAM = 60;
   const LUGN = { andel: LATT ? 0.6 : 0.75, max: LATT ? 5 : 6, tom: 0.15, takt: 0.86 };
   function folket(V, v, L) {
     const T = U().trafik.nu(v);
@@ -5122,6 +5135,8 @@ window.RumFasad = (() => {
     const P = T.natt ? 70 : Math.max(14, Math.min(40, (n0 * 7.6) / (0.75 + 0.18 * T.gaende)));
     const off = [...Array(n)].map((_, i) => ((i + 0.6 * R()) * P) / n);
     const minne = new Map();
+    // (så många varv tillbaka kan den ha börjat som ännu syns: den långsammaste över hela gatan)
+    const BAK = Math.max(2, Math.ceil((V.w + 700) / (LANGSAM * P)));
     const fron = (i, m) => rng(fro + 977 * (i + 1) + 7919 * m);
     // Sällskapet i varvet m på platsen i, åt vilket håll det går och när (null: ingen kommer), det första ur följden RK
     function vilka(RK, i, m) {
@@ -5151,9 +5166,10 @@ window.RumFasad = (() => {
       const vi = vilka(RK, i, m);
       if (vi) {
         const { sk, dm, dir, k0, fart, kant, tc, start } = vi;
+        // (figurerna byggs när sällskapet syns första gången)
         lap = {
-          start, slut: start + tc, fart, dir, dm, fran: dir > 0 ? V.x - kant : V.x + V.w + kant,
-          folk: sk.vem.map((x) => {
+          start, slut: start + tc, fart, dir, dm, fran: dir > 0 ? V.x - kant : V.x + V.w + kant, folk: null,
+          bygg: () => sk.vem.map((x) => {
             const dmm = Math.min(0.82, Math.max(0.12, dm + (x.ddm || 0)));
             const k = skala(dmm) * M / 100 * (x.k || x.o.h || 1);
             return { D: figurDelar(x.o, L), k, dir, stil: x.st, gfas: RK(), dm: dmm, y: markY(dmm), dx: (x.dx || 0) * k0, o: x.o, and: RK() * 4, liv: x.liv };
@@ -5161,7 +5177,7 @@ window.RumFasad = (() => {
         };
       }
       minne.set(key, lap);
-      if (minne.size > 4 * n + 4) minne.delete(minne.keys().next().value);
+      if (minne.size > (BAK + 2) * n + 4) minne.delete(minne.keys().next().value);
       return lap;
     }
     return {
@@ -5173,9 +5189,10 @@ window.RumFasad = (() => {
         const ut = [];
         for (let i = 0; i < n; i++) {
           const m = Math.floor((t - off[i]) / P);
-          for (let j = m - 2; j <= m; j++) {
+          for (let j = m - BAK; j <= m; j++) {
             const lap = lopp(i, j);
             if (!lap || t < lap.start || t > lap.slut) continue;
+            if (!lap.folk) lap.folk = lap.bygg();
             const x0 = lap.fran + lap.dir * lap.fart * (t - lap.start);
             for (const f of lap.folk) {
               const x = x0 + f.dir * f.dx;
@@ -5191,7 +5208,7 @@ window.RumFasad = (() => {
       kommer(ta, tb) {
         const ut = [];
         for (let i = 0; i < n; i++) {
-          for (let m = Math.floor((ta - off[i]) / P) - 2; m <= Math.floor((tb - off[i]) / P); m++) {
+          for (let m = Math.floor((ta - off[i]) / P) - BAK; m <= Math.floor((tb - off[i]) / P); m++) {
             const key = m * 16 + i;
             let g = titt.get(key);
             if (g === undefined) {
@@ -5343,7 +5360,10 @@ window.RumFasad = (() => {
     const slant = Math.min(0.55, 0.08 + v.vind * 0.035);
     const k = v.mangd;
     const yta = (W * H) / (1600 * 1000);
-    const N = { H, W, slant, lager: [] };
+    // (x0: strecken och flingorna är lottade för fönstret där, och följer med gatan när man drar den: ritaNederbord)
+    const N = { H, W, x0: V.x, slant, lager: [] };
+    const G = vida(V);
+    const bred = (G.w + 400) / (V.w + 400);
     const streck = (n, o, l0, l1, wd, dur) => {
       const s = new Float32Array(n * 5);
       for (let i = 0; i < n; i++) s.set([R() * (W + 400), R() * H, l0 + R() * (l1 - l0), o + R() * 0.14, wd + R() * 1.2], i * 5);
@@ -5365,10 +5385,10 @@ window.RumFasad = (() => {
         const RS = rng(7);
         const yMax = V.y + V.h;
         const ut = [];
-        const nSten = Math.round((LATT ? 70 : 130) * (0.4 + 0.6 * k) * (dugg ? 0.35 : 1));
+        const nSten = Math.round((LATT ? 70 : 130) * bred * (0.4 + 0.6 * k) * (dugg ? 0.35 : 1));
         for (let i = 0; i < nSten; i++) {
           const d = 0.03 + Math.pow(RS(), 1.25) * 4;
-          const xw = V.x - 200 + RS() * (V.w + 400);
+          const xw = G.x - 200 + RS() * (G.w + 400);
           if (markY(d) < yMax + 10) ut.push(xw, d, 1.2 + RS(), RS());
         }
         const nKant = Math.round((LATT ? 14 : 22) * (0.4 + 0.6 * k) * (dugg ? 0.35 : 1));
@@ -5450,7 +5470,7 @@ window.RumFasad = (() => {
   // Stänken där regnet slår ned (en ring som vidgas och en liten krona i början) och dropparna som hänger
   // under skyltens kant, lampskärmarna och lyktan och faller: i ljuset på kvällen, svagt på dagen.
   const DROPPAR = [414, 486, 566, 652, 731, 812, 893, 968, 1046, 1121];
-  function ritaStank(c, N, K, t, dag) {
+  function ritaStank(c, N, K, t, dag, V) {
     if (!N || !N.stank) return;
     const S = N.stank;
     const bin = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
@@ -5459,6 +5479,7 @@ window.RumFasad = (() => {
       const fas = (t * S[i + 2] + S[i + 3] * 7) % 1;
       let x; let y; let k;
       if (S[i + 1] >= 0) { const d = S[i + 1]; x = OGA_X + (S[i] - OGA_X) * skala(d); y = markY(d); k = skala(d) * 1.1; } else { x = S[i]; y = -S[i + 1]; k = 0.8; }
+      if (x < V.x - 30 || x > V.x + V.w + 30) continue;
       const p = bin[dag > 0.5 ? 1 : syn(x, y - 6)];
       const r = (2.5 + 8 * fas) * k;
       p.moveTo(x + r, y);
@@ -5514,6 +5535,9 @@ window.RumFasad = (() => {
     const { H } = N;
     // (på kvällen fyra steg i ljuset, ljusKarta; på dagen ett)
     const NS = K && dag < 0.95 ? 4 : 1;
+    // (var droppen s är i sidled när gatan är dragen: samma plats i världen, och runt igen vid kanten)
+    const dragen = V.x - N.x0;
+    const isid = (s, P) => V.x - 200 + (dragen ? (((s - dragen) % P) + P) % P : s);
     for (const l of N.lager) {
       const dy = ((((t / l.dur) % 1) + 1) % 1) * H;
       if (l.typ === 'regn') {
@@ -5524,7 +5548,7 @@ window.RumFasad = (() => {
         const antal = [0, 0, 0];
         const n = l.s.length / 5;
         for (let i = 0; i < n; i++) {
-          const x = l.s[i * 5] + V.x - 200;
+          const x = isid(l.s[i * 5], N.W + 400);
           let y = l.s[i * 5 + 1] + dy;
           if (y >= H) y -= H;
           const len = l.s[i * 5 + 2];
@@ -5551,7 +5575,7 @@ window.RumFasad = (() => {
         const grupp = [new Path2D(), new Path2D()];
         const n = l.s.length / 4;
         for (let i = 0; i < n; i++) {
-          const x = l.s[i * 4] + V.x - 200 + sx;
+          const x = isid(l.s[i * 4], N.W + 300) + sx;
           let y = l.s[i * 4 + 1] + dy;
           if (y >= H) y -= H;
           const r = l.s[i * 4 + 2];
@@ -5830,9 +5854,10 @@ window.RumFasad = (() => {
   // de som går och den som har stannat, bilarna och bussarna på gatan (rum-fasad-gatan.js), regnet, snön och
   // blixten. Syns inget som rör sig töms duken en gång.
   function ritaFram(R, t) {
-    const { V, L } = R;
+    const { syn: V, L } = R;
     const c = R.fram;
     const lista = deSomGar(R, t);
+    const iBild = (x) => x > V.x - 260 && x < V.x + V.w + 260;
     const bilar = R.bilar.some((b) => { const x = glidX(b.g, t); return x < DORR.x + DORR.w + 100 && x + b.w > FON.x - 100; });
     // (bilarna och bussarna på gatan framför, rum-fasad-gatan.js)
     const gata = R.gata ? GATA().syns(R.gata, t, V) : null;
@@ -5846,7 +5871,7 @@ window.RumFasad = (() => {
     if (R.tom) return;
     c.setTransform(R.px, 0, 0, R.px, -V.x * R.px, -V.y * R.px);
     if (R.vat && lista.length) {
-      for (const [f, D, x, y] of lista) ritaFigur(c, f, D, x, y, t, L, { spegel: R.spegelA, liv: true });
+      for (const [f, D, x, y] of lista) if (iBild(x)) ritaFigur(c, f, D, x, y, t, L, { spegel: R.spegelA, liv: true });
       c.save();
       c.globalCompositeOperation = 'destination-out';
       const g = c.createLinearGradient(0, MARK, 0, MARK + 260);
@@ -5862,7 +5887,7 @@ window.RumFasad = (() => {
     if (R.liv) LIV().lov(c, R.liv, t, 0);
     const duvMark = R.liv ? LIV().MARK : 0;
     let i = 0;
-    const figur = (g) => ritaGaende(c, R, g, t);
+    const figur = (g) => { if (iBild(g[2])) ritaGaende(c, R, g, t); };
     for (; i < lista.length && R.liv && lista[i][0].dm < duvMark; i++) figur(lista[i]);
     if (R.liv) LIV().duvor(c, R.liv, t, lista.map(([f, , x]) => [x, f.dm, f.sta ? 0 : f.dir]), false);
     for (; i < lista.length; i++) figur(lista[i]);
@@ -5873,13 +5898,13 @@ window.RumFasad = (() => {
     }
     // (stänken på stenen bakom dem som kör förbi, och fordonen framför dem som går)
     if (gata) {
-      ritaStank(c, R.N, R.K, t, L.dag);
+      ritaStank(c, R.N, R.K, t, L.dag, V);
       GATA().rita(c, R.gata, gata, t);
     }
     if (R.liv) LIV().lov(c, R.liv, t, 2);
     dis(c, R, V);
     ritaNederbord(c, R.N, V, t, R.K, L.dag);
-    if (!gata) ritaStank(c, R.N, R.K, t, L.dag);
+    if (!gata) ritaStank(c, R.N, R.K, t, L.dag, V);
   }
 
   // ---------- att bygga och rita ----------
@@ -5910,11 +5935,12 @@ window.RumFasad = (() => {
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', 'Matchfixarna utifrån: affären vid S:t Eriksbron, med gänget i fönstret');
     // (kameran, .rf-kam, går fram till löpsedelsstället: nara)
-    el.innerHTML = '<div class="rf-kam"><div class="rf-scen"></div></div>';
+    // (.rf-tag: handen som håller i gatan medan man drar den)
+    el.innerHTML = '<div class="rf-kam"><div class="rf-scen"></div></div><i class="rf-tag"></i>';
     rum.append(el);
     const kam = el.firstChild;
     const scen = kam.firstChild;
-    const F = { V: null, sig: '', gl: null, glasR: null, glasPx: null, raf: 0, sist: 0, tider: [], vantar: false, neon: null, klar: false, ro: null, stall: null, nara: false, framme: false };
+    const F = { V: null, W: null, p: 0, sig: '', gl: null, glasR: null, glasPx: null, raf: 0, sist: 0, tider: [], vantar: false, neon: null, klar: false, ro: null, stall: null, nara: false, framme: false };
     const calm = () => Boolean(o.calm && o.calm());
     // (dukarnas bildpunkter per enhet i världen: skärmens, högst två miljoner bildpunkter på hela fönstret)
     const tathet = (V) => {
@@ -5930,7 +5956,7 @@ window.RumFasad = (() => {
     const dukarna = (R) => (R ? [R.fram && R.fram.canvas, R.nara && R.nara.c.canvas, R.nara && R.nara.skiss.canvas, R.bak && R.bak.canvas, R.barber && R.barber.canvas,
       ...(R.bilar || []).map((b) => b.bild), ...((R.himlen && R.himlen.moln) || []).map((m) => m.bild)] : []);
     // (scenen i fönstrets punkter: F.k punkter per enhet i världen, passa)
-    const duk = (cls, r, px) => `<canvas class="${cls}" width="${Math.max(1, Math.round(r.w * px))}" height="${Math.max(1, Math.round(r.h * px))}" style="left:${r1((r.x - F.V.x) * F.k)}px; top:${r1((r.y - F.V.y) * F.k)}px; width:${r1(r.w * F.k)}px; height:${r1(r.h * F.k)}px"></canvas>`;
+    const duk = (cls, r, px) => `<canvas class="${cls}" width="${Math.max(1, Math.round(r.w * px))}" height="${Math.max(1, Math.round(r.h * px))}" style="left:${r1((r.x - F.W.x) * F.k)}px; top:${r1((r.y - F.W.y) * F.k)}px; width:${r1(r.w * F.k)}px; height:${r1(r.h * F.k)}px"></canvas>`;
 
     function rita() {
       const a = (el.clientWidth || innerWidth) / (el.clientHeight || innerHeight);
@@ -5943,12 +5969,17 @@ window.RumFasad = (() => {
       const s = `${sig(V, v, L, o)},${Math.round(px * 8)}`;
       if (s === F.sig) return;
       F.sig = s;
+      // (V fönstret som det står från början, W hela gatan som ritas: scenen är så bred, och kameran flyttas i den)
+      const varX = F.V ? synX() - F.V.x : 0;
+      const W = vida(V);
       F.V = V;
+      F.W = W;
       F.k = Math.max((el.clientWidth || innerWidth) / V.w, (el.clientHeight || innerHeight) / V.h);
+      drag.till(V.x + varX);
       const defs = `<defs><filter id="rf-mjuk" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.4"/></filter><filter id="rf-neon-b" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
         <clipPath id="rf-glas-k"><rect x="${FON.x}" y="${FON.y}" width="${FON.w}" height="${FON.h}"/><rect x="${DORR.x}" y="${DORR.y}" width="${DORR.w}" height="${DORR.h}"/></clipPath>
         <clipPath id="rf-hal"><path clip-rule="evenodd" d="M${VARLD.x0} ${VARLD.y0} H${VARLD.x1} V${VARLD.y1} H${VARLD.x0} Z M${FON.x} ${FON.y} h${FON.w} v${FON.h} h${-FON.w} Z M${DORR.x} ${DORR.y} h${DORR.w} v${DORR.h} h${-DORR.w} Z"/></clipPath></defs>`;
-      const glasX = FON.x - V.x;
+      const glasX = FON.x - W.x;
       const glasY = FON.y - V.y;
       // (gängets bildpunkter: fönstrets storlek på skärmen, högst 1400 på bredden; i telefonen GANG_LATT per px)
       const k = Math.min(innerWidth / V.w, innerHeight / V.h);
@@ -5958,23 +5989,27 @@ window.RumFasad = (() => {
       const gamla = dukarna(F.ro);
       // det som rör sig: vad, var och hur (inget med prefers-reduced-motion, utom stången som står still)
       const lugn = calm();
-      const bakX = Math.max(V.x, HORN - 520);
-      const bakR = { x: bakX, y: V.y, w: V.x + V.w - bakX, h: HOR + 60 - V.y };
-      const himlen = !lugn && bakR.w > 0 ? himmelsliv(V, v, L, px) : null;
-      const barberR = BARBER.x + BARBER.w > V.x && BARBER.x < V.x + V.w ? BARBER : null;
+      // (går gatan att dra är himlens duk så bred som fönstret, och ställs där man ser, som den framför: rorelse)
+      const bred = W.w > V.w;
+      const bakX = bred ? W.x : Math.max(V.x, HORN - 520);
+      const bakR = { x: bakX, y: V.y, w: bred ? V.w : V.x + V.w - bakX, h: HOR + 60 - V.y };
+      const himlen = !lugn && bakR.w > 0 ? himmelsliv(W, v, L, px) : null;
+      const barberR = BARBER.x + BARBER.w > W.x && BARBER.x < W.x + W.w ? BARBER : null;
       // (pyntets dukar: som de andra, men högst 1400 bildpunkter på fönstrets bredd)
       const pyntPx = Math.min(px, 1400 / FON.w);
       const pyntBild = pyntBilder(L, pyntPx);
       const R = {
-        px, V, L, bakR, himlen,
-        folk: lugn ? null : folket(V, v, L),
-        stanna: lugn ? null : stannar(V, v, L),
+        px, V, L, bakR, himlen, bred,
+        // (den del som syns just nu: rorelse)
+        syn: { x: V.x, y: V.y, w: V.w, h: V.h },
+        folk: lugn ? null : folket(W, v, L),
+        stanna: lugn ? null : stannar(W, v, L),
         bilar: lugn ? [] : bilarna(v, L, px),
         gata: lugn || !GATA() ? null : GATA().trafik(v, L, gataMatt()),
-        liv: lugn || !LIV() ? null : LIV().liv(V, v, L, livMatt()),
+        liv: lugn || !LIV() ? null : LIV().liv(W, v, L, livMatt()),
         N: lugn ? null : nederbord(V, v),
         // (ljuset där regnet faller, på kvällen: ljusKarta)
-        K: !lugn && (v.fall === 'regn' || v.fall === 'blandat') && L.dag < 0.95 ? ljusKarta(V, L, inne(o, L)) : null,
+        K: !lugn && (v.fall === 'regn' || v.fall === 'blandat') && L.dag < 0.95 ? ljusKarta(W, L, inne(o, L)) : null,
         vat: (L.wet || v.blott) && !v.snotackt,
         A: 1,
         dimma: L.dimma > 0.05 ? { c: mix('#2a2622', '#aeb3b6', L.dag), a: 0.32 * L.dimma } : null,
@@ -5987,25 +6022,26 @@ window.RumFasad = (() => {
       // syns (ungefär 50 MB i stället för 10 i en iPhone).
       const sk = F.k;
       const pyntDukar = pyntBild.map((b, i) => (b ? duk('rf-pynt', i ? DORR : FON, pyntPx) : '')).join('');
-      const framfor = `<g clip-path="url(#rf-hal)">${huset(V, v, L, o)}</g>${bron(V, v, L)}${marken(V, v, L)}${GATA() ? GATA().mark(V, v, L, gataMatt()) : ''}${texten(v, L)}` +
+      const framfor = `<g clip-path="url(#rf-hal)">${huset(W, v, L, o)}</g>${bron(W, v, L)}${marken(W, v, L)}${GATA() ? GATA().mark(W, v, L, gataMatt()) : ''}${texten(v, L)}` +
         (julUte(o) ? girlangen(v, L) + granen(v, L) : '');
       scen.style.transform = '';
-      scen.style.width = `${r1(V.w * sk)}px`;
+      scen.style.width = `${r1(W.w * sk)}px`;
       scen.style.height = `${r1(V.h * sk)}px`;
       scen.innerHTML =
-        svg(V, defs + himmel(V, v, L)) +
+        svg(W, defs + himmel(W, v, L)) +
         (himlen ? duk('rf-bak', bakR, px) : '') +
-        svg(V, defs + bortom(V, v, L) + rummet(v, L, o)) +
+        svg(W, defs + bortom(W, v, L) + rummet(v, L, o)) +
         // (här står gängets duk, glas; högtidspyntet mellan neonen och glaset, bara när det finns: annars ett lager mindre)
         (pyntDukar
-          ? svg(V, `${defs}${iFonstret(v, L, o)}${neonSkylt()}`, 'rf-fonster') + pyntDukar + svg(V, `${defs}${glaset(v, L, o)}${framfor}`)
-          : svg(V, `${defs}${iFonstret(v, L, o)}${neonSkylt()}${glaset(v, L, o)}${framfor}`, 'rf-fonster')) +
+          ? svg(W, `${defs}${iFonstret(v, L, o)}${neonSkylt()}`, 'rf-fonster') + pyntDukar + svg(W, `${defs}${glaset(v, L, o)}${framfor}`)
+          : svg(W, `${defs}${iFonstret(v, L, o)}${neonSkylt()}${glaset(v, L, o)}${framfor}`, 'rf-fonster')) +
         (barberR ? duk('rf-barber', barberR, px) : '') +
+        (bred ? affarHtml() : '') +
         stallHtml(stallet(v, L, o)) +
         portHtml() +
-        svg(V, kvallsljus(V, v, L, o)) +
+        svg(W, kvallsljus(W, v, L, o)) +
         (L.dimma > 0.05 ? `<div class="rf-lager rf-dimma" style="background:${mix('#2a2622', '#aeb3b6', L.dag)}; opacity:${r1(0.32 * L.dimma)}"></div>` : '') +
-        duk('rf-fram', V, px);
+        duk('rf-fram', { x: W.x, y: V.y, w: V.w, h: V.h }, px);
       F.glasR = { x: r1(glasX * sk), y: r1(glasY * sk), w: r1(FON.w * sk), h: r1(FON.h * sk) };
       placera();
       // (och kameran vid stället igen, om den står där: stället kan ha flyttat sig i en ny vy)
@@ -6025,6 +6061,7 @@ window.RumFasad = (() => {
       if (o.still != null) for (const an of el.getAnimations({ subtree: true })) { an.pause(); an.currentTime = o.still * 1000; }
       for (const c of gamla) slapp(c);
       F.neon = null;
+      el.classList.toggle('dras', bred);
       passa();
       gang();
       rorelse(true);
@@ -6033,7 +6070,13 @@ window.RumFasad = (() => {
     function portHtml() {
       const q = PORT.knapp;
       const k = F.k;
-      return `<i class="rf-port-knapp" role="button" tabindex="0" aria-label="AK Tretton" style="left:${r1((q.x - F.V.x) * k)}px; top:${r1((q.y - F.V.y) * k)}px; width:${r1(q.w * k)}px; height:${r1(q.h * k)}px"></i>`;
+      return `<i class="rf-port-knapp" role="button" tabindex="0" aria-label="AK Tretton" style="left:${r1((q.x - F.W.x) * k)}px; top:${r1((q.y - F.W.y) * k)}px; width:${r1(q.w * k)}px; height:${r1(q.h * k)}px"></i>`;
+    }
+    // Affären: handen pekar där (.rf-affar i rum-fasad.css), och tar tag över resten av gatan.
+    function affarHtml() {
+      const k = F.k;
+      const [x0, x1] = [SKYLT.x, DORR.x + DORR.w + KARM + 8];
+      return `<i class="rf-affar" style="left:${r1((x0 - F.W.x) * k)}px; top:${r1((SKYLT.y - F.W.y) * k)}px; width:${r1((x1 - x0) * k)}px; height:${r1((MARK - SKYLT.y) * k)}px"></i>`;
     }
     // Löpsedelsstället (stallet): ramen och benen i två SVG i ställets egen ruta, och sedeln emellan, i scenens
     // punkter. Sedeln läggs i av sedeln, när den finns.
@@ -6044,12 +6087,118 @@ window.RumFasad = (() => {
       const k = F.k;
       const box = S.box;
       const lag = (inner, cls) => `<svg class="${cls}" viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true">${inner}</svg>`;
-      return `<div class="rf-stall tom" aria-hidden="true" style="left:${r1((box.x - F.V.x) * k)}px; top:${r1((box.y - F.V.y) * k)}px; width:${r1(box.w * k)}px; height:${r1(box.h * k)}px; --ljus:${st.ljus}">` +
+      return `<div class="rf-stall tom" aria-hidden="true" style="left:${r1((box.x - F.W.x) * k)}px; top:${r1((box.y - F.W.y) * k)}px; width:${r1(box.w * k)}px; height:${r1(box.h * k)}px; --ljus:${st.ljus}">` +
         lag(bak, 'rf-stall-bak') +
         `<span class="rf-stall-sedel" style="left:${r1((S.rx + S.b - box.x) * k)}px; top:${r1((S.ry + S.b - box.y) * k)}px; transform:scale(${(S.pw * k / 100).toFixed(4)})"></span>` +
         lag(fram, 'rf-stall-fram') +
         `<i class="rf-stall-knapp" style="left:${r1((S.rx - box.x) * k)}px; top:${r1((S.ry - box.y) * k)}px; width:${r1(S.rw * k)}px; height:${r1((S.y0 - S.ry) * k)}px"></i></div>`;
     }
+    // ---------- att dra gatan åt sidorna ----------
+    //
+    // Fönstret visar bara en bit av gatan, och med musen tar man tag i den och drar fram resten (2026-12-31, användarens
+    // önskemål: "att man kan dra skärmen åt sidorna med musen"). Gatan följer handen, glider vidare om man släpper i
+    // farten och tar mjukt emot där den tar slut (DRA). Det som står still ligger färdigt i scenen, som är så bred som
+    // det går att dra (vida), och kameran flyttas i hela bildpunkter; det som rör sig ritas i dukar som bara är så
+    // breda som fönstret och ställs där man ser (rorelse). Ett tryck utan att dra är ett klick som förut.
+    //   px() hur långt in i scenen fönstrets vänsterkant står, i px; till(x) ställer den i x i världen; steg(ms) en
+    //   bildruta av glidningen; ut() slutar lyssna
+    const TRO = 5; // så många px innan det är ett drag och inte ett klick
+    const TAU = 0.325; // så fort farten avtar, i sekunder
+    const drag = (() => {
+      let x = 0; // fönstrets vänsterkant i världen
+      let g = 0; // farten, enheter i sekunden
+      let ned = null;
+      let drog = false;
+      let sist = 0;
+      const tag = el.lastChild;
+      const inom = (q) => Math.min(Math.max(F.V.x + F.V.w, DRA.x1) - F.V.w, Math.max(Math.min(F.V.x, DRA.x0), q));
+      const gar = () => Boolean(F.W && F.W.w > F.V.w && !F.nara && !F.kamA && !F.vila);
+      // (förbi slutet följer den med allt trögare)
+      const mot = (q) => { const i = inom(q); const ut = q - i; return i + Math.sign(ut) * DRA.MJUK * (1 - Math.exp(-Math.abs(ut) / (3 * DRA.MJUK))); };
+      const tatt = () => Math.max(1, devicePixelRatio || 1);
+      const px = () => (F.W ? Math.round((x - F.W.x) * F.k * tatt()) / tatt() : 0);
+      let satt = null;
+      const visa = () => {
+        if (F.nara || satt === px()) return;
+        satt = px();
+        kam.style.transform = hemT();
+      };
+      // (utan glidning ritas inget av sig självt: då följer allt handen direkt)
+      const genast = () => { if (calm() || o.still != null) { visa(); rorelse(); dorren(); } };
+      function ner(e) {
+        drog = false;
+        if (!e.isPrimary || e.button || !gar()) return;
+        // (ett tryck medan den glider stannar den)
+        if (g) { g = 0; drog = true; }
+        ned = { id: e.pointerId, x0: e.clientX, y0: e.clientY, fran: x, drar: false, spar: [] };
+      }
+      function flytta(e) {
+        if (!ned || e.pointerId !== ned.id) return;
+        // (knappen släpptes utanför fönstret)
+        if (e.pointerType === 'mouse' && !(e.buttons & 1)) { upp(e); return; }
+        const dx = e.clientX - ned.x0;
+        if (!ned.drar) {
+          if (Math.abs(dx) < TRO || Math.abs(dx) < Math.abs(e.clientY - ned.y0)) return;
+          ned.drar = true;
+          drog = true;
+          tag.classList.add('drar');
+          try { el.setPointerCapture(ned.id); } catch (err) { /* den hann släppas */ }
+        }
+        x = mot(ned.fran - dx / F.k);
+        ned.spar.push([e.timeStamp, x]);
+        while (ned.spar.length > 2 && e.timeStamp - ned.spar[0][0] > 90) ned.spar.shift();
+        genast();
+      }
+      function upp(e) {
+        if (!ned || e.pointerId !== ned.id) return;
+        const { drar, spar } = ned;
+        ned = null;
+        if (!drar) return;
+        tag.classList.remove('drar');
+        const [a, b] = [spar[0], spar[spar.length - 1]];
+        if (calm() || o.still != null) x = inom(x);
+        else if (e.type === 'pointerup' && a && b[0] - a[0] > 8 && e.timeStamp - b[0] < 60) g = Math.max(-4000, Math.min(4000, ((b[1] - a[1]) / (b[0] - a[0])) * 1000));
+        genast();
+      }
+      // (klicket efter ett drag är inget klick på det som råkar vara under handen)
+      const klick = (e) => { if (drog && e.detail) { drog = false; e.stopImmediatePropagation(); e.preventDefault(); } };
+      if (MUS) for (const [n, f] of [['pointerdown', ner], ['pointermove', flytta], ['pointerup', upp], ['pointercancel', upp], ['click', klick]]) el.addEventListener(n, f, true);
+      return {
+        px,
+        x: () => x,
+        till(q) { ned = null; g = 0; tag.classList.remove('drar'); x = inom(q); visa(); },
+        stanna() { ned = null; g = 0; tag.classList.remove('drar'); if (F.V) x = inom(x); },
+        steg(ms) {
+          const dt = Math.min(0.05, Math.max(0, (ms - sist) / 1000));
+          sist = ms;
+          if (!gar()) return;
+          if (!ned || !ned.drar) {
+            const i = inom(x);
+            if (x !== i) {
+              // (tillbaka till slutet av gatan, utan att gunga)
+              const w = 12;
+              const e = x - i;
+              const a = g + w * e;
+              const k = Math.exp(-w * dt);
+              x = i + (e + a * dt) * k;
+              g = (g - w * a * dt) * k;
+              if (Math.abs(x - i) < 0.3 && Math.abs(g) < 4) { x = i; g = 0; dorren(); }
+            } else if (g) {
+              const k = Math.exp(-dt / TAU);
+              x += g * TAU * (1 - k);
+              g *= k;
+              if (Math.abs(g) < 4) { g = 0; dorren(); }
+            }
+          }
+          visa();
+        },
+      };
+    })();
+    // var fönstret står i världen just nu, i hela bildpunkter
+    function synX() { return F.W.x + drag.px() / F.k; }
+    // (translate3d: ett eget lager, så att det som står still inte ritas om när det flyttas)
+    function hemT() { return F.W && F.W.w > F.V.w ? `translate3d(${-drag.px()}px, 0, 0)` : ''; }
+
     // ---------- närbilden av löpsedeln ----------
     //
     // Ett klick på löpsedelsstället och kameran går fram till det, som till affischerna inne (sak i rum.js): samma
@@ -6068,8 +6217,8 @@ window.RumFasad = (() => {
       const W = el.clientWidth || innerWidth;
       const H = el.clientHeight || innerHeight;
       const k = Math.max(W / F.V.w, H / F.V.h) || F.k;
-      const x = (S.rx - F.V.x) * k;
-      const y = (S.ry - F.V.y) * k;
+      const x = (S.rx - F.W.x) * k;
+      const y = (S.ry - F.W.y) * k;
       const w = S.rw * k;
       const h = S.rh * k;
       const hojd = H - NARA.topp - NARA.fot;
@@ -6102,9 +6251,10 @@ window.RumFasad = (() => {
       const fran = glid ? kamNu() : null;
       if (F.kamA) F.kamA.cancel();
       F.kamA = null;
-      kam.style.transform = mal ? kamT(mal) : '';
+      const hem = { dx: -drag.px(), dy: 0, z: 1 };
+      kam.style.transform = mal ? kamT(mal) : hemT();
       if (!glid) return;
-      const a = (F.kamA = kam.animate(kamVag(fran, mal || { dx: 0, dy: 0, z: 1 }), { duration: NARA.ms, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }));
+      const a = (F.kamA = kam.animate(kamVag(fran, mal || hem), { duration: NARA.ms, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' }));
       a.finished.then(() => { if (F.kamA === a) F.kamA = null; }, () => {});
     }
     // Duken för dem som går förbi medan kameran står vid sedeln (ritaNara): den del av fasaden som syns därifrån. Den
@@ -6133,7 +6283,7 @@ window.RumFasad = (() => {
       const e = m.z * m.k;
       // (lite utanför bilden: där duken slutar blir oskärpan genomskinlig)
       const u = 5;
-      const r = { x: F.V.x - m.dx / e - u, y: F.V.y - m.dy / e - u, w: m.W / e + 2 * u, h: m.H / e + 2 * u };
+      const r = { x: F.W.x - m.dx / e - u, y: F.W.y - m.dy / e - u, w: m.W / e + 2 * u, h: m.H / e + 2 * u };
       const px = e * NARA.tat;
       scen.insertAdjacentHTML('beforeend', duk('rf-nara', r, px));
       const c = scen.lastElementChild.getContext('2d');
@@ -6149,6 +6299,7 @@ window.RumFasad = (() => {
       if (pa === undefined) return F.nara;
       pa = Boolean(pa);
       if (pa === F.nara || (pa && !kamMal())) return F.nara;
+      drag.stanna();
       F.nara = pa;
       clearTimeout(F.naraT);
       el.classList.toggle('nara', pa);
@@ -6238,7 +6389,14 @@ window.RumFasad = (() => {
       const k = Math.max(el.clientWidth / F.V.w, el.clientHeight / F.V.h) || F.k;
       const sk = k / F.k;
       scen.style.transform = Math.abs(sk - 1) < 1e-3 ? '' : `scale(${sk})`;
-      el.style.setProperty('--dorr-x', `${r1((DORR.x + DORR.w / 2 - F.V.x) * k)}px`);
+      if (!F.nara && F.W.w > F.V.w) kam.style.transform = Math.abs(sk - 1) < 1e-3 ? hemT() : `translate3d(${r1(-drag.px() * sk)}px, 0, 0)`;
+      dorren(k);
+    }
+    // Dörrens mitt i fönstret, dit man går in och ut: är den dragen ur bild, kanten åt det hållet.
+    const iFonster = (x) => r1(Math.min(el.clientWidth || innerWidth, Math.max(0, x)));
+    function dorren(k = F.k) {
+      if (!F.V) return;
+      el.style.setProperty('--dorr-x', `${iFonster((DORR.x + DORR.w / 2 - synX()) * k)}px`);
       el.style.setProperty('--dorr-y', `${r1((DORR.y + DORR.h * 0.45 - F.V.y) * k)}px`);
     }
     // Gänget i fönstret och neonen: lika ofta som gänget ritas inne (o.takt, efter vad enheten hinner med),
@@ -6279,8 +6437,14 @@ window.RumFasad = (() => {
       const t = o.still != null ? o.still : ms / 1000;
       // (vid löpsedelsstället, nara: inget av det syns)
       const dags = (sist, fps) => !F.framme && (nu || ms - (sist || 0) >= 1000 / fps - 4);
-      if (R.fram && dags(R.sFram, R.fortGata ? TAKT_GATA : TAKT)) {
+      // (dras gatan ritas det som är så brett som fönstret i varje bildruta, och ställs där man ser: stall)
+      const p = R.bred ? drag.px() : 0;
+      if (R.bred) R.syn.x = F.W.x + p / F.k;
+      const stall = (c) => { if (R.bred) c.canvas.style.transform = `translate3d(${p}px, 0, 0)`; };
+      if (R.fram && dags(R.sFram, R.pFram !== p ? 60 : R.fortGata ? TAKT_GATA : TAKT)) {
         R.sFram = ms;
+        R.pFram = p;
+        stall(R.fram);
         ritaFram(R, t);
       }
       // (de som går förbi löpsedeln: nära går de fort över bilden)
@@ -6288,13 +6452,16 @@ window.RumFasad = (() => {
         R.nara.sist = ms;
         ritaNara(R, t);
       }
-      if (R.bak && dags(R.sBak, R.fort ? TAKT : 8)) {
+      // (himlen syns bara bortom husets hörn)
+      if (R.bak && (!R.bred || R.syn.x + R.syn.w > HORN - 60) && dags(R.sBak, R.pBak !== p ? 60 : R.fort ? TAKT : 8)) {
         R.sBak = ms;
+        R.pBak = p;
         const c = R.bak;
+        stall(c);
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.clearRect(0, 0, c.canvas.width, c.canvas.height);
-        c.setTransform(R.px, 0, 0, R.px, -R.bakR.x * R.px, -R.bakR.y * R.px);
-        R.fort = ritaHimmel(c, R.himlen, R.V, t);
+        c.setTransform(R.px, 0, 0, R.px, -(R.bred ? R.syn.x : R.bakR.x) * R.px, -R.bakR.y * R.px);
+        R.fort = ritaHimmel(c, R.himlen, R.syn, t);
       }
       if (R.barber && dags(R.sBarber, 15)) {
         R.sBarber = ms;
@@ -6316,6 +6483,7 @@ window.RumFasad = (() => {
           F.vantar = true;
           efter.port2.postMessage(0);
         }
+        drag.steg(ms);
         rorelse();
       };
       F.raf = requestAnimationFrame(tick);
@@ -6372,7 +6540,7 @@ window.RumFasad = (() => {
         }
       },
       // portens mitt i fönstret, dit man går in
-      port: () => ({ x: (PORT.knapp.x + PORT.knapp.w / 2 - F.V.x) * F.k, y: (PORT.knapp.y + PORT.knapp.h * 0.62 - F.V.y) * F.k }),
+      port: () => ({ x: iFonster((PORT.knapp.x + PORT.knapp.w / 2 - synX()) * F.k), y: (PORT.knapp.y + PORT.knapp.h * 0.62 - F.V.y) * F.k }),
       ut() {
         cancelAnimationFrame(F.raf);
         clearInterval(T);
@@ -6417,7 +6585,7 @@ window.RumFasad = (() => {
   // fordonen räknas i (RumFasadGatan.trafik). Allt räknas ur tiden som här, så att det inifrån är samma människor och
   // samma bilar i samma ögonblick.
   function framfor(v, L, a) {
-    const V = vy(a);
+    const V = vida(vy(a));
     return { V, folk: folket(V, v, L), stanna: stannar(V, v, L), G: gataMatt() };
   }
   const framDelar = (o, L) => bakDelar(o, L, true);
