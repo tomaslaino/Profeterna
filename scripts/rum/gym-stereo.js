@@ -55,9 +55,9 @@ export function stereon(kit, { THREE, G, duk, karta, papper, flackar, lapp, R },
   for (const [x, y] of [[-73.5, 5.5], [73.5, 5.5]]) { const q = G(x, y, Z, g); q.rotation.x = Math.PI / 2; nat(svarv(THREE, [[0, 0.8], [1.1, 0.7], [1.4, 0]], 12), 'zink', q); }
 
   // Sladden, ner bakom hantelstället, och uttaget under kassetterna
-  { const ux = B.x + 118; const uy = 36;
+  { const ux = B.x + 118; const uy = 27;
     lada(13, 13, 4, 'krita', ux, uy, BAK + 2, grupp, 1.6); const h = nat(svarv(THREE, [[0, 0.6], [4, 0.6], [4.6, 1.4], [5, 0.4]], 32), 'krita'); h.position.set(ux, uy, BAK + 4); h.rotation.x = Math.PI / 2; h.castShadow = false; lada(6, 6, 6, 'plast', ux, uy, BAK + 7, grupp, 2);
-    const kurva = new THREE.CatmullRomCurve3([V(B.x + 66, B.y + 8, B.z - 15), V(B.x + 72, B.y - 6, BAK + 8), V(B.x + 74, 60, BAK + 4), V(B.x + 86, 16, BAK + 4), V(ux - 8, 16, BAK + 7), V(ux, uy, BAK + 9)]); nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart'); }
+    const kurva = new THREE.CatmullRomCurve3([V(B.x + 66, B.y + 8, B.z - 15), V(B.x + 72, B.y - 6, BAK + 8), V(B.x + 74, 60, BAK + 4), V(B.x + 86, 9, BAK + 4), V(ux - 8, 9, BAK + 7), V(ux, uy, BAK + 9)]); nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart'); }
 
   // Banden i stället: ryggen med det som står skrivet (själva banden och stället är med i stommen)
   { const s = G(B.x + STALL.x, STALL.y, BAK, grupp); const px = 26;

@@ -2820,6 +2820,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   radiokanaler i stereon där i källaren och att man då kan lyssna på musik som passar källarträningen. Tänk på att det är
   90-tal - och att det inte får vara nyare musik än det". Se *Stereon* under [Gymmet](#gymmet). Provat i headless Chrome i
   dator- och telefonstorlek, stående och liggande, med uppmätt ljud. Inte provat i en riktig telefon.
+- **Äldre träningsmusik på stereon (2026-12-31, användarens önskemål):** "Det finns ju annan musik än 90-tals musik som skulle
+  kunna vara aktuell på stereon. Det ska självklart vara något som man ska träna till". Fyra kanaler och fyra kassetter från
+  sjuttio- och åttiotalet till, och inget är borttaget. Tiden sätter fortfarande gränsen: inget nyare än 1999. Se *Stereon*
+  under [Gymmet](#gymmet). Kanalernas låtlistor är genomgångna (två dagar, och sexton dagar för de nya), med uppslaget år och
+  tempo. De nya kanalerna och kassetterna är provade i headless Chrome i dator- och telefonstorlek, stående och liggande, med
+  uppmätt ljud. Internet Archive var stundtals så segt att kassetterna inte kom i gång. Inte provat i en riktig telefon.
 - **Mörkt i gymmet på natten (2026-12-31, användarens önskemål):** "Släck ner gymmet", så att det är som i affären när gänget
   sover. Lamporna dämpas från elva till midnatt och tänds igen från sex till sju. Se *Natten* under [Gymmet](#gymmet). Provat i
   headless Chrome i dator- och telefonstorlek, i det enklaste läget och utan rörelse. Inte provat i en riktig telefon.
@@ -9286,8 +9292,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   shortsen har hela ben. Armen får sträckas upp till en tredjedel (`TANJ`) hellre än att handen släpper det den håller i.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
   (Wake Lock).
-- **Stereon** (2026-12-31, användarens önskemål): ett klick på den går fram till den. Till vänster hänger en lapp med åtta
-  radiokanaler, till höger ett ställ med åtta kassetter, och på apparaten finns på/av, skalan, volymen och fyra tangenter.
+- **Stereon** (2026-12-31, användarens önskemål): ett klick på den går fram till den. Till vänster hänger en lapp med tolv
+  radiokanaler, till höger ett ställ med tolv kassetter, och på apparaten finns på/av, skalan, volymen och fyra tangenter.
   Väljer man en kanal åker visaren dit, och den ringas in på lappen. Väljer man en kassett matas den gamla ut och flyger
   tillbaka till sitt fack. I telefonen är raderna för små att träffa från stereon, så där går kameran vidare till lappen
   eller stället, med ett tryck eller ett svep, och tillbaka när man har valt. Lysdioderna och högtalarna följer ljudet.
@@ -9296,12 +9302,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
     rör sig), [rum-gym-stereo-nara.js](public/rum-gym-stereo-nara.js) (knapparna och kameran) och
     [scripts/rum/gym-stereo.js](scripts/rum/gym-stereo.js) (det som bakas in i bilden). Ändras lappens eller kassetternas
     text måste `dator`, `dator-band` och de andra vyerna räknas om.
-  - **Aldrig nyare än nittiotalet.** Kassetterna är konserter från 1989 till 1999 ur Internet Archives konsertsamling, där
-    banden själva har sagt ja till att de sprids. Kanalerna är nittiotalskanaler, men de smyger in enstaka nyare låtar,
-    hårdrockskanalen nästan var tionde. Därför läses kanalens egen låtlista var femtonde sekund (`vakta`), och är låten från
+  - **Träningsmusik från sjuttiotalet till nittiotalet, aldrig nyare.** Kassetterna är konserter från 1977 till 1999 ur
+    Internet Archives konsertsamling, där banden själva har sagt ja till att de sprids. De lugna låtarna är bortvalda på de
+    fyra äldsta (Pappas band, Fishbone, Minutemen och Tom Tom Club). Kanalerna är nittiotalets, och dessutom AC/DC,
+    Breakdance, Disco och Åttiotal, men de smyger in enstaka nyare låtar, hårdrockskanalen nästan var tionde och AC/DC nästan
+    var fjärde. Därför läses kanalens egen låtlista var femtonde sekund (`vakta`), och är låten från
     2000 eller senare (`NYA`) hörs en åttiotalskanal tills den är slut. Reservernas listor läses likadant. `NYA` kommer ur
     sexton dagars låtlistor, där varje låts år är uppslaget. En kanal utan låtlista går inte att vakta, och därför är
     ingen sådan med. Lägger en kanal in en ny låt som inte står i `NYA` hörs den ändå.
+  - **Sorten:** varje kanal och kassett har en `stil` (rock, hardrock, hiphop, dans, techno eller disko), så att gänget kan
+    röra sig efter musiken.
+  - **Måtten:** överkanten på lappen och stället går precis fri från boxhandskarna, som hänger framför. En trettonde rad får
+    inte plats utan att något flyttas.
   - **Ljudet** går genom Web Audio: kassetterna är jämnade i styrka (`NIVA`), en låt som inte går att hämta hoppas över, och
     svarar inte kanalen tar reserven över. Affärens radio tystnar när man går ner och sätts på igen när man går upp. Det som
     var på och volymen finns kvar till nästa besök (`localStorage`, `rum-gym-stereo`).
