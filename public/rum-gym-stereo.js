@@ -14,9 +14,9 @@ export const STEREO = {
 };
 // Kassettstället och lappen med kanalerna, lika stora och på var sin sida om stereon (x från stereons mitt, y från golvet).
 // Stället sticker ut från väggen, och sitter därför lite närmare: så är de lika långt bort när man står framför.
-const RADER = 8;
-export const STALL = { x: 126, y: 100, w: 53, d: 31, n: RADER, steg: 9 };
-export const LAPP = { x: -136, y: 100, w: 58, h: 79, vrid: 0.01, topp: 4.6, marg: 5.7 };
+const RADER = 12;
+export const STALL = { x: 126, y: 106, w: 53, d: 31, n: RADER, steg: 9 };
+export const LAPP = { x: -136, y: 106, w: 58, h: 115, vrid: 0.01, topp: 4.6, marg: 5.7 };
 export const KASSETT = { w: 47, h: 29.5, t: 6.2 };
 export const MHZ = [87.5, 108.5];
 export const fack = (i) => ((STALL.n - 1) / 2 - i) * STALL.steg;
@@ -28,15 +28,15 @@ export const naraVyn = (MATT) => ({ fov: 27, p: [MATT.band.x, FRAMME.y, MATT.BAK
 
 // ---------- det som är skrivet för hand ----------
 
-const PAPPER = ['#ece4cb', '#e6e6dc', '#e9dfae', '#ece4cb', '#dfe3e0', '#e8dcc0', '#e9dfae', '#e6e6dc'];
-const PENNA = ['#1b1a18', '#1c2a55', '#1b1a18', '#5b1a16', '#1b1a18', '#1c2a55', '#1b1a18', '#1c2a55'];
+const PAPPER = ['#ece4cb', '#e6e6dc', '#e9dfae', '#ece4cb', '#dfe3e0', '#e8dcc0', '#e9dfae', '#e6e6dc', '#e8dcc0', '#dfe3e0', '#ece4cb', '#e9dfae'];
+const PENNA = ['#1b1a18', '#1c2a55', '#1b1a18', '#5b1a16', '#1b1a18', '#1c2a55', '#1b1a18', '#1c2a55', '#5b1a16', '#1b1a18', '#1c2a55', '#1b1a18'];
 function skrivet(g, txt, x, y, vidd, storlek) { g.font = `700 ${storlek}px Caveat`; const w = g.measureText(txt).width; g.save(); g.translate(x, y); if (w > vidd) g.scale(vidd / w, 1); g.fillText(txt, 0, 0); g.restore(); }
 // Ryggen på ett band, som den syns i stället (W × H bildpunkter)
 export function ryggBild(g, W, H, i) {
   const s = W / KASSETT.w; g.fillStyle = '#1a1b1d'; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, 0, W, 0.35 * s);
-  g.save(); g.translate(W / 2, H / 2); g.rotate([0.004, -0.006, 0.003, 0.007, -0.004, 0.005, -0.003, 0.006][i % 8]); const w = 43 * s; const h = 5 * s;
-  g.fillStyle = PAPPER[i % 8]; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = 'rgba(90,60,20,.12)'; g.fillRect(-w / 2, h / 2 - 0.5 * s, w, 0.5 * s);
-  g.fillStyle = PENNA[i % 8]; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; skrivet(g, BAND[i].namn, -w / 2 + 1.6 * s, 1.55 * s, w - 3.2 * s, 5.5 * s); g.restore();
+  g.save(); g.translate(W / 2, H / 2); g.rotate([0.004, -0.006, 0.003, 0.007, -0.004, 0.005, -0.003, 0.006, -0.005, 0.004, -0.007, 0.003][i % 12]); const w = 43 * s; const h = 5 * s;
+  g.fillStyle = PAPPER[i % 12]; g.fillRect(-w / 2, -h / 2, w, h); g.fillStyle = 'rgba(90,60,20,.12)'; g.fillRect(-w / 2, h / 2 - 0.5 * s, w, 0.5 * s);
+  g.fillStyle = PENNA[i % 12]; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; skrivet(g, BAND[i].namn, -w / 2 + 1.6 * s, 1.55 * s, w - 3.2 * s, 5.5 * s); g.restore();
 }
 // Bandets framsida (sida: 0 är A och 1 är B). kvar: hur mycket som är kvar på den vänstra rullen, 0–1
 export function kassettBild(g, W, H, i, sida = 0, kvar = 1) {
@@ -44,9 +44,9 @@ export function kassettBild(g, W, H, i, sida = 0, kvar = 1) {
   g.fillStyle = '#232427'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 0.3; g.strokeRect(0.5, 0.5, w - 1, h - 1);
   for (const [a, b] of [[1.7, 1.7], [w - 1.7, 1.7], [1.7, h - 1.7], [w - 1.7, h - 1.7]]) { g.fillStyle = '#0d0d0f'; g.beginPath(); g.arc(a, b, 0.75, 0, 7); g.fill(); g.fillStyle = '#76787a'; g.beginPath(); g.arc(a, b, 0.5, 0, 7); g.fill(); }
   // etiketten, med linjer, sidan och namnet
-  g.fillStyle = PAPPER[i % 8]; g.fillRect(3.2, 2.2, w - 6.4, 20.4); g.fillStyle = 'rgba(60,70,110,.3)'; g.fillRect(3.2, 9.2, w - 6.4, 0.22);
+  g.fillStyle = PAPPER[i % 12]; g.fillRect(3.2, 2.2, w - 6.4, 20.4); g.fillStyle = 'rgba(60,70,110,.3)'; g.fillRect(3.2, 9.2, w - 6.4, 0.22);
   g.fillStyle = '#a5231c'; g.fillRect(3.2, 10.4, w - 6.4, 1.1);
-  g.fillStyle = PENNA[i % 8]; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; skrivet(g, BAND[i].namn, 9.4, 8.2, w - 14.4, 7);
+  g.fillStyle = PENNA[i % 12]; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; skrivet(g, BAND[i].namn, 9.4, 8.2, w - 14.4, 7);
   g.fillStyle = '#17181a'; g.font = '5.6px Anton'; g.fillText(sida ? 'B' : 'A', 4.8, 8.4);
   // fönstret, med rullarna: det spelade går över från den ena till den andra
   g.fillStyle = '#131416'; g.beginPath(); g.roundRect(8.6, 12.6, w - 17.2, 9, 4.5); g.fill();
@@ -98,7 +98,7 @@ export function stereoStomme({ THREE, nat, lada, svarv, V, pinne, grupp }, MATT)
   return { hantlar };
 }
 // (ingen har ställt in dem precis rakt)
-export const bandX = (i) => [0.8, -1.4, 1.9, -0.6, 1.2, -1.9, 0.2, -1][i % 8];
+export const bandX = (i) => [0.8, -1.4, 1.9, -0.6, 1.2, -1.9, 0.2, -1, 1.5, -0.4, 1.7, -1.6][i % 12];
 
 // ---------- det som rör sig ----------
 
