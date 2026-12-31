@@ -53,6 +53,7 @@ import { hantlarna } from './rum-gym-hantlar.js';
 import { sacken } from './rum-gym-sack.js';
 import { isar } from './rum-gym-isar.js';
 import { stationer } from './rum-gym-station.js';
+import { garderoben, monstra } from './rum-gym-klader.js';
 import { somn } from './rum-gym-somn.js';
 import { svepet } from './rum-gym-svep.js';
 import { stereoljud } from './rum-gym-ljud.js';
@@ -160,12 +161,6 @@ export const MATTEN = {
   },
 };
 
-// Kläderna: linnen med klubbens tretton, lyftbälte, pannband, svettband och DJ:s overallsbyxor.
-const KLADER = (OV) => ({
-  dl: { D: {}, linne: true, troja: '#8f2430', tryck: ['13', '#f0e6cc', 170], balte: true, svett: '#f0ece0', shorts: '#23262c', strumpa: 22 },
-  dt: { D: {}, troja: '#c9c4b2', tryck: ['AKT', '#26324f', 120], band: '#c8313a', svett: '#c8313a', shorts: '#2b3448', strumpa: 24 },
-  dj: { D: { ben: 'lang', prassel: true, byxa: [OV.dj[0].c[0], OV.dj[0].c[3]] }, linne: true, troja: '#e9e4d6', tryck: ['13', '#1a5cab', 160], svett: '#1a5cab' },
-});
 const ARMAR = 1.2; // (de når runt huvudet i bänken; annars är de kortare: al i figur)
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
@@ -194,7 +189,7 @@ export async function gym(o) {
   // ---------- vi tre ----------
 
   const nat = (g, m, p) => { const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; p.add(x); return x; };
-  const KL = KLADER(v.OVERALLER);
+  const KL = garderoben(v.OVERALLER, !o.calm && o.frys == null);
   const KR = kropp(v);
   function figur(i) {
     const F0 = v.sitt(v.FIGS[i], v.PLATSER[i]);
@@ -212,7 +207,13 @@ export async function gym(o) {
     if (kla.linne) for (const A of g.arms) { A.sleeve.visible = false; A.cuff.visible = false; }
     // (överarmen smalnar av mot armbågen, och i linne är axeln rund)
     for (const A of g.arms) { A.up.geometry.dispose(); A.up.geometry = KR.lem(F.a, F.arm * (kla.linne ? 1.24 : 1), F.arm * 0.92); A.lo.geometry.dispose(); A.lo.geometry = KR.lem(F.b, F.arm * 0.92, F.arm * 0.92, null); }
-    if (kla.troja) { const m = g.chest.children[0].material = v.mat(kla.troja, { bumpMap: knit, bumpScale: 0.6 }, 'tyg'); if (!kla.linne) for (const A of g.arms) A.sleeve.material = m; }
+    if (kla.troja) {
+      const tyg = (c) => v.mat(c, { bumpMap: knit, bumpScale: 0.6 }, 'tyg'); g.chest.children[0].material = monstra(THREE, tyg(kla.troja), kla, F.torso, F.w);
+      if (kla.rand) g.randig = g.chest.children[0]; // (slås inte ihop med fållen och halsen, v.klar: då försvann ränderna)
+      if (!kla.linne) { const m = tyg(kla.rand && kla.rand[0] === 'ok' ? kla.rand[1] : kla.troja); for (const A of g.arms) A.sleeve.material = m; }
+      // (fållen, halsen och ärmsluten)
+      if (kla.kant) { const m = tyg(kla.kant); g.chest.children[1].material = g.chest.children[2].material = m; for (const A of g.arms) A.cuff.material = m; }
+    }
     KR.sommen(g);
     if (kla.tryck) {
       const T = F.torso;
@@ -224,7 +225,7 @@ export async function gym(o) {
     // benen att gå och lyfta med
     const lang = kla.D.ben === 'lang';
     p.th = F.legs * 0.58; p.sh = F.legs * (BENEN - 0.58);
-    const tyg = lang ? v.mat(kla.D.byxa[0], { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 }, 'tyg') : v.mat(kla.shorts, { bumpMap: c.pants === 'jeans' ? denim : knit, bumpScale: 0.7 }, 'tyg');
+    const tyg = lang ? v.mat(kla.D.byxa[0], kla.mjuka ? { bumpMap: knit, bumpScale: 0.7 } : { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 }, 'tyg') : v.mat(kla.shorts, { bumpMap: c.pants === 'jeans' ? denim : knit, bumpScale: 0.7 }, 'tyg');
     g.torso.children[0].material = tyg;
     p.ben = [-1, 1].map((s, j) => {
       const B = { s, lar: nat(KR.lem(p.th, F.leg * 1.28, F.leg * (lang ? 1.25 : 1.02), lang ? 0 : 0.45), lang ? tyg : g.hud, g.fig), vad: nat(KR.lem(p.sh, F.leg * (lang ? 1.25 : 1.02), F.leg * (lang ? 1.25 : 1.02), null), lang ? tyg : g.hud, g.fig), fot: g.feet[j] };
@@ -1025,7 +1026,9 @@ export async function gym(o) {
   }
 
   // Den tredje: marklyft på plattformen
-  const stangT = L.stang([25, 20, 10], 176, 96, 36 / 44);
+  // (vikterna är inte desamma varje gång man kommer. Den största är alltid lika stor: stången ligger på den, GOLV_Y)
+  const lastat = (l) => (o.calm || o.frys != null ? l[0] : l[Math.floor(slump(0, l.length - 0.001))]);
+  const stangT = L.stang(lastat([[25, 20, 10], [25, 25, 15, 5], [20, 20], [25, 10], [20, 15, 5], [20, 20, 20, 10], [25, 15, 10]]), 176, 96, 36 / 44);
   const TH = { y: GOLV_Y, z: 0, v: 0, lost: false }; // (stången på plattformen; lost: ingen håller i den, och den faller)
   // (skickad någon annanstans, eller så är någon annan skickad hit)
   const flyttar = (o1) => Boolean(o1.vill) || ST.undan(o1) || ST.ivagen(o1);
@@ -1326,7 +1329,7 @@ export async function gym(o) {
 
   // ---------- början: de är redan i gång ----------
 
-  const stangB = L.stang([20, 10], 170, 98);
+  const stangB = L.stang(lastat([[20, 10], [25, 5], [15, 15, 5], [20, 20], [25, 10, 5], [15, 10], [20, 15, 10], [25, 20]]), 170, 98);
   function stangarna() {
     const [x, z] = lokalt(B, 0, St.z); stangB.position.set(x, St.y, z); stangB.rotation.set(0, B.vr, St.snett, 'YXZ');
     IH.stall(); SA.stall();
