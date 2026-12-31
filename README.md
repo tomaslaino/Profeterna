@@ -2824,7 +2824,8 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   kunna vara aktuell på stereon. Det ska självklart vara något som man ska träna till". Fyra kanaler och fyra kassetter från
   sjuttio- och åttiotalet till, och inget är borttaget. Tiden sätter fortfarande gränsen: inget nyare än 1999. Se *Stereon*
   under [Gymmet](#gymmet). Kanalernas låtlistor är genomgångna (två dagar, och sexton dagar för de nya), med uppslaget år och
-  tempo. PROVAT
+  tempo. De nya kanalerna och kassetterna är provade i headless Chrome i dator- och telefonstorlek, stående och liggande, med
+  uppmätt ljud. Internet Archive var stundtals så segt att kassetterna inte kom i gång. Inte provat i en riktig telefon.
 - **Mörkt i gymmet på natten (2026-12-31, användarens önskemål):** "Släck ner gymmet", så att det är som i affären när gänget
   sover. Lamporna dämpas från elva till midnatt och tänds igen från sex till sju. Se *Natten* under [Gymmet](#gymmet). Provat i
   headless Chrome i dator- och telefonstorlek, i det enklaste läget och utan rörelse. Inte provat i en riktig telefon.
