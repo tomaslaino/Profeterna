@@ -8,7 +8,7 @@
 //                tavlan, hos alla (worker/skulden.mjs). Ett tryck till medan det pågår avbryter, och ett tryck
 //                på de strukna strecken tar tillbaka ett.
 //   klockan      vilan mellan seten: 1:30 räknas ner efter ett tryck, och piper.
-//   bandspelaren samma radio som i affären (rum-radio.js).
+//   stereon      kameran går fram till den, och där väljer man kassett eller radiokanal (rum-gym-stereo-nara.js).
 //   halvbråk     ibland gör två av dem upp på mattan om den sista räknades (rum-gym-brak.js).
 //   slut         ibland orkar någon inte mer, och sitter eller ligger på mattan en stund (rum-gym-slut.js).
 //   affischerna  kameran går fram till den man trycker på (NA), och ett tryck till, Tillbaka eller Esc går tillbaka.
@@ -54,6 +54,8 @@ import { isar } from './rum-gym-isar.js';
 import { stationer } from './rum-gym-station.js';
 import { somn } from './rum-gym-somn.js';
 import { svepet } from './rum-gym-svep.js';
+import { stereoljud } from './rum-gym-ljud.js';
+import { stereonara } from './rum-gym-stereo-nara.js';
 import { utmattad } from './rum-gym-slut.js';
 import { andetag, avtryckVid, bar, darr, fotLutar, gung, hoftvag, iLuften, mj, PER, rull, sattet, stegplan, svingen, vinkel } from './rum-gym-gang.js';
 
@@ -182,6 +184,7 @@ export async function gym(o) {
   const typsnitt = Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px VT323'].map((f) => document.fonts.load(f).catch(() => {})));
   await typsnitt;
   const L = lokal(v, { MATT, frys: o.frys, stilla: o.calm && o.frys == null });
+  const LJUD = stereoljud();
   const { scen, ror, kast } = L;
   const kam = new THREE.PerspectiveCamera(MATT.kamera.fov, 1, 10, 6000);
   const byggs = L.bygg(kam);
@@ -1201,7 +1204,7 @@ export async function gym(o) {
   // Sömnen (rum-gym-somn.js)
   const SO = somn({
     THREE, V, E, MATT, folk, SK, Bk, TR, St, sp, handQ, slump, golv, lokalt, blanda, hall, ga, star, andas, marklyft, plats, TU, SA, IH, BORTA, scen, kast, satterSig, reserSig, laggerSig, kommerUpp, stilla: o.calm || o.frys != null, MOT_EN, nu: () => t, dt: () => dt,
-    natt: () => Boolean(o.somn && o.somn()), skickad: () => ST.nagon(), musik: () => o.radio.pa(), vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
+    natt: () => Boolean(o.somn && o.somn()), skickad: () => ST.nagon(), musik: () => LJUD.hors(), vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
   });
   // Den som är helt slut (rum-gym-slut.js)
   const UT = utmattad({
@@ -1352,6 +1355,7 @@ export async function gym(o) {
   let W = 0; let H = 0;
   // Vyn: över rummet, mot den för lyftet (l) och ner till mattan (m).
   const still = o.calm || o.frys != null; const NA = { id: null, mal: 0, f: IH.fjader(), syns: 0, sen: null }; // (affischen man går fram till)
+  const STN = stereonara({ el, MATT, D3: L.stereo, LJ: LJUD, still, bild: () => { if (!pa) return; kameran(); bild(); } }); L.affischer.band.K = STN.K;
   const VYER = [MATT.kamera, MATT.lyft, MATT.nere]; const HOGA = [MATT.hog.kamera, MATT.hog.lyft, MATT.hog.nere]; const kamK = new THREE.PerspectiveCamera(30, 1, 10, 6000);
   // Och därifrån fram till affischen A (na: 0–1): lika många procent närmare hela vägen, annars rusar den fram på slutet.
   // v: åt vilket håll man har svept (SV), i radianer.
@@ -1364,10 +1368,12 @@ export async function gym(o) {
     let tg = halva(l, m); let p = [0, 1, 2].map((i) => b((K) => K.p[i])); let mot = [0, 1, 2].map((i) => b((K) => K.m[i]));
     if (v) { const d = p[2] - mot[2]; mot = [p[0] + d * Math.sin(v), mot[1], p[2] - d * Math.cos(v)]; }
     if (A && na > 0) {
-      const N = A.K; const tn = Math.tan((N.fov * DEG) / 2) * Math.max(1, N.minst / a); const d0 = p[2] - MATT.BAK; const d1 = N.p[2] - MATT.BAK;
+      const N = A.K; const tn = N.tg ? N.tg() : Math.tan((N.fov * DEG) / 2) * Math.max(1, N.minst / a); const d0 = p[2] - MATT.BAK; const d1 = N.p[2] - MATT.BAK;
       const u = na >= 1 ? 1 : (d0 - d0 * (d1 / d0) ** na) / (d0 - d1); tg *= (tn / tg) ** na; p = p.map((x, i) => lerp(x, N.p[i], u)); mot = mot.map((x, i) => lerp(x, N.m[i], u));
     }
     k.fov = (2 * Math.atan(tg)) / DEG; k.aspect = a; k.updateProjectionMatrix();
+    // (framme vid stereon flyttas bilden åt sidan i stället för kameran, så att den stämmer överallt)
+    if (A && A.K.mitt && na > 0) { const [x, y] = A.K.mitt(); const q = k.projectionMatrix.elements; q[8] += (na * q[0] * x) / A.K.D; q[9] += (na * q[5] * y) / A.K.D; k.projectionMatrixInverse.copy(k.projectionMatrix).invert(); }
     k.position.set(...p); k.lookAt(...mot); k.updateMatrixWorld();
   }
   function kameran() { vyn(kam, IH.KA.l.x, IH.KA.m.x, L.affischer[NA.id], NA.f.x, SV.v); MOT_EN.copy(kam.position); L.nere(IH.KA.m.x); }
@@ -1379,7 +1385,7 @@ export async function gym(o) {
   function storlek() {
     const tvar = W >= H; W = el.clientWidth || innerWidth; H = el.clientHeight || innerHeight;
     if (tvar !== W >= H) SV.satt(W < H ? MATT.hog.start : 0); // (vriden till stående, eller tillbaka)
-    kameran(); SV.inom(); kameran();
+    STN.storlek(W, H); kameran(); SV.inom(); kameran();
     const pr = Math.min(2, devicePixelRatio || 1, Math.sqrt((LATT ? 1.4e6 : 2.9e6) / (W * H))) * ORKAR[ork][1];
     r.setPixelRatio(pr); r.setSize(W, H, false);
     L.storlek(r.domElement.width, r.domElement.height, W < H ? 104 * pr : 0);
@@ -1421,23 +1427,22 @@ export async function gym(o) {
   // (de strukna strecken ligger över raden)
   for (const k of KEYS) { knapp(`rad-${k}`, () => tryckRad(k)); knapp(`gjort-${k}`, () => angra(k)); }
   knapp('klocka', () => tryckKlocka()).setAttribute('aria-label', 'Vilan mellan seten');
-  knapp('band', () => tryckBand()).setAttribute('aria-label', 'Bandspelaren');
   knapp('stang', () => { pip(520, 0.05, 0.05); IH.tryck(); knapparna(); }).setAttribute('aria-label', 'Lyft stången tillsammans');
   // (trappan upp till gatan)
   if (o.upp) knapp('trappa', () => o.upp()).setAttribute('aria-label', 'Upp på gatan');
   // (stationerna: bara när någon är vald)
   for (const n of ST.NAMN) { const b = knapp(n, () => skicka(n)); b.classList.add('station'); b.hidden = true; b.setAttribute('aria-label', ST.etikett(n)); }
-  const AFFISCH = { sten: 'Affischen från stenlyftet i München 1967', affisch: 'Affischen från SM i tyngdlyftning 1994' };
+  const AFFISCH = { sten: 'Affischen från stenlyftet i München 1967', affisch: 'Affischen från SM i tyngdlyftning 1994', band: 'Stereon' };
   for (const id of Object.keys(L.affischer)) { const b = knapp(id, () => tillAffisch(id)); b.classList.add('fram'); b.setAttribute('aria-label', AFFISCH[id]); b.addEventListener('pointerenter', () => L.forNara(id)); }
   // (framme vid en affisch är hela fönstret en knapp: tillbaka)
-  const bort = knapp('bort', () => franAffisch()); bort.classList.add('bort'); bort.hidden = true; bort.setAttribute('aria-label', 'Tillbaka');
+  const bort = knapp('bort', () => STN.bak() || franAffisch()); bort.classList.add('bort'); bort.hidden = true; bort.setAttribute('aria-label', 'Tillbaka');
 
   // Affischen man är framme vid (NA.id), eller på väg till eller ifrån (f, 0–1). syns: bilden från nära håll tonar fram när
   // den har kommit.
   function tillAffisch(id) {
     if (NA.mal) return;
     if (NA.f.x && NA.id !== id) { NA.sen = id; return; } // (på väg från en annan: när kameran är hemma)
-    SV.stanna(); if (NA.id !== id) NA.syns = 0; NA.id = id; NA.mal = 1; NA.sen = null; HEJ.peka(null); ST.slapp(); knapparna(); if (o.lager) o.lager(franAffisch);
+    SV.stanna(); if (NA.id !== id) NA.syns = 0; NA.id = id; NA.mal = 1; NA.sen = null; HEJ.peka(null); ST.slapp(); knapparna(); if (o.lager) o.lager(franAffisch); if (id === 'band') STN.in();
     if (document.activeElement === kn[id] || document.activeElement === document.body) bort.focus({ preventScroll: true });
     const l = L.hamtaNara(id); l.catch(() => {}); if (still) l.catch(() => {}).then(() => { if (NA.mal && NA.id === id) naraSteg(0, true); });
   }
@@ -1445,15 +1450,15 @@ export async function gym(o) {
   function franAffisch(nu = false) {
     if (!NA.mal) return false;
     const fokus = document.activeElement === bort;
-    NA.mal = 0; NA.sen = null; if (o.lager) o.lager(null); knapparna(); if (fokus) kn[NA.id].focus({ preventScroll: true });
+    NA.mal = 0; NA.sen = null; if (o.lager) o.lager(null); if (NA.id === 'band') STN.ut(); knapparna(); if (fokus) kn[NA.id].focus({ preventScroll: true });
     if (nu || still) { NA.f.x = NA.f.g = NA.f.v = 0; naraSteg(0, true); }
     return true;
   }
   function naraSteg(d, rita1 = false) {
-    if (!NA.id) return;
+    if (!NA.id) { if (!still) STN.steg(d, 0); return; }
     const x0 = NA.f.x; const s0 = NA.syns;
     if (still) { NA.f.x = NA.f.g = NA.mal; NA.syns = 1; } else { IH.dra(NA.f, NA.mal, d, NA.mal ? 5.2 : 5.6); if (L.naraKlar()) NA.syns = Math.min(1, NA.syns + d / 0.3); }
-    if (x0 === NA.f.x && s0 === NA.syns && !rita1) return;
+    const vands = !still && STN.steg(d, NA.id === 'band' ? NA.f.x : 0); if (x0 === NA.f.x && s0 === NA.syns && !rita1 && !vands) return;
     kameran(); L.nara(NA.f.x, NA.syns);
     if (!NA.mal && !NA.f.x) { NA.id = null; L.slappNara(); if (NA.sen) tillAffisch(NA.sen); }
     if (still) bild();
@@ -1541,7 +1546,7 @@ export async function gym(o) {
       const q = ST.ring(n).map((p) => p.project(kamK)); const x = q.map((p) => ((p.x + 1) / 2) * W); const y = q.map((p) => ((1 - p.y) / 2) * H); const [x0, x1, y0, y1] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)];
       ringarna[n] = { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: (x1 - x0) / 2 + 6, h: Math.max(22, (y1 - y0) / 2 + 4) };
     }
-    lagg(kn.klocka, L.klocka.ruta()); lagg(kn.band, L.bandspelare.ruta());
+    lagg(kn.klocka, L.klocka.ruta());
     for (const k of KEYS) {
       // (medan någon gör sina tio är hela tavlan hens rad)
       const hens = IH.nere() && SK.nu && SK.nu.vem === k; const rad = kn[`rad-${k}`]; rad.hidden = !IH.skuld() && !hens;
@@ -1622,7 +1627,6 @@ export async function gym(o) {
     }
     L.klocka.satt('1:30');
   }
-  function tryckBand() { o.radio.tryck(); L.bandspelare.pa(o.radio.pa()); if (o.calm) bild(); }
 
   // ---------- slingan ----------
 
@@ -1650,7 +1654,6 @@ export async function gym(o) {
     if (sist && ms - sist < 400) kanna(ms - sist, Math.max(mal, 16.7));
     sist = ms;
     steg(d); vidare(d);
-    if (o.radio.pa() !== L.bandspelare.spelar) L.bandspelare.pa(o.radio.pa());
     bild();
   }
   // Skärmen slocknar inte medan man ligger på golvet och vilar mellan seten.
@@ -1666,25 +1669,25 @@ export async function gym(o) {
     if (pa && o.frys == null) hamtT = setTimeout(hamta, 20000);
   }
 
-  L.klocka.satt('1:30'); L.bandspelare.pa(o.radio.pa());
+  L.klocka.satt('1:30'); STN.rita();
   addEventListener('resize', nyStorlek);
   let nyT = 0;
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
 
   const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { NA, SV, tillAffisch, franAffisch, naraSteg, OV, prova: (x) => { prova = x; }, fro: (x) => { fro = x; }, TH, visa1: visa, visa, tavlan, HEJ, SM, IH, PO, SA, TU, FU, ST, skicka, brytTredje, vidare, slump, rita, stanna: () => { pa = false; }, jag, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
-  if (prov) window.__gym = Object.assign(prov, { BRAK, UT, SO, PA });
+  if (prov) window.__gym = Object.assign(prov, { BRAK, UT, SO, PA, STN, LJUD });
 
   const har = {
     // (i telefonen ser man sig om en gång när man kommer ner, från trappan bort till bänken: då syns det att rummet fortsätter åt sidorna.
     // Först ritas allt en gång i mörkret, så att inget behöver hämtas till grafikkortet mitt i ett svep)
-    start() { pa = true; storlek(); const G = W < H ? SV.grans() : 0; if (G) { for (const v of [G, 0]) { SV.satt(v); kameran(); rita(); } SV.satt(still ? MATT.hog.start : -0.75 * G); if (!still) SV.till(MATT.hog.start, 2.3); kameran(); knapparna(); } bild(); if (still) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); L.forNere(); },
+    start() { pa = true; LJUD.tyst(false); storlek(); const G = W < H ? SV.grans() : 0; if (G) { for (const v of [G, 0]) { SV.satt(v); kameran(); rita(); } SV.satt(still ? MATT.hog.start : -0.75 * G); if (!still) SV.till(MATT.hog.start, 2.3); kameran(); knapparna(); } bild(); if (still) return; halls(); document.addEventListener('visibilitychange', synlig); raf = requestAnimationFrame(slinga); hamtT = setTimeout(hamta, 20000); L.forNere(); },
     // (Esc: från affischen tillbaka in i rummet, och annars → false)
-    bak: () => franAffisch(),
+    bak: () => STN.bak() || franAffisch(),
     // (pilarna: -1 åt vänster, 1 åt höger)
     titta: (n) => SV.titta(n),
     ut() {
       pa = false; cancelAnimationFrame(raf); clearTimeout(hamtT); clearTimeout(nyT); clearTimeout(stillaT);
-      removeEventListener('resize', nyStorlek); document.removeEventListener('visibilitychange', synlig);
+      LJUD.tyst(true); STN.lamna(); removeEventListener('resize', nyStorlek); document.removeEventListener('visibilitychange', synlig);
       if (vaken) vaken.release().catch(() => {});
       if (ljud) ljud.close().catch(() => {});
       clearTimeout(stillT); for (const [n, f] of LYSSNA) el.removeEventListener(n, f, true); SV.ut();

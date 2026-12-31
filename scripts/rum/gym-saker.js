@@ -1,10 +1,11 @@
-// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolens fästen, hantelstället, bandspelarens
-// låda, affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
+// Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolens fästen, hantelstället, stereon
+// (gym-stereo.js), affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND, trapphuset } from '/rum-gym-lokal.js';
 import { spegelPlan } from '/rum-gym-spegel.js';
 import { sm94 } from './gym-sm94.js';
 import { stenlyftet } from './gym-stenlyftet.js';
+import { stereon } from './gym-stereo.js';
 
 export const YTOR = {
   vagg: { yta: 'vagg' }, golv: { yta: 'golv', env: 0.55 }, tak: { yta: 'tak' }, plattform: { yta: 'plattform' }, matta: { yta: 'matta' },
@@ -12,7 +13,7 @@ export const YTOR = {
   krom: { yta: 'metall', farg: '#cfd2d0', r: 0.2, m: 1, skav: -0.1 }, zink: { yta: 'metall', farg: '#9aa1a2', r: 0.42, m: 0.85, skav: 0, dubbel: true },
   rorm: { yta: 'metall', farg: '#8f8a74', r: 0.45, m: 0.1, skav: 0.05 }, rost: { yta: 'metall', farg: '#6b4128', r: 0.85, m: 0.1, skav: 0.16 }, emaljut: { yta: 'metall', farg: '#26372e', r: 0.3, m: 0, skav: 0.03 }, emaljin: { yta: 'slat', farg: '#e8e2cf', r: 0.4, dubbel: true },
   lind: { yta: 'lind', farg: '#c6bd9f' }, galon: { yta: 'galon', farg: '#7d211d' }, tejp: { yta: 'tejp', farg: '#a4a8aa' },
-  gummi: { yta: 'slat', farg: '#1b1c1e', r: 0.8 }, plast: { yta: 'slat', farg: '#232528', r: 0.38 }, plastljus: { yta: 'slat', farg: '#5d6266', r: 0.35, m: 0.4 }, svart: { yta: 'slat', farg: '#0b0b0c', r: 0.5 },
+  gummi: { yta: 'slat', farg: '#1b1c1e', r: 0.8 }, plast: { yta: 'slat', farg: '#232528', r: 0.38 }, plastljus: { yta: 'slat', farg: '#5d6266', r: 0.35, m: 0.4 }, tangent: { yta: 'slat', farg: '#b7b4a8', r: 0.45 }, svart: { yta: 'slat', farg: '#0b0b0c', r: 0.5 },
   plywood: { yta: 'traliggande', farg: '#a77f49' }, trastaende: { yta: 'trastaende', farg: '#b98a4e' }, traliggande: { yta: 'traliggande', farg: '#c0925a' }, tralangs: { yta: 'tralangs', farg: '#c0925a' }, ramv: { yta: 'traliggande', farg: '#7c5630' }, rams: { yta: 'trastaende', farg: '#7c5630' },
   krita: { yta: 'slat', farg: '#f0eee4', r: 0.95 }, svamp: { yta: 'slat', farg: '#4a4038', r: 1 }, bakelit: { yta: 'slat', farg: '#3a332a', r: 0.3 }, vatten: { yta: 'slat', farg: '#1c2626', r: 0.04 },
   kalk: { yta: 'slat', farg: '#a59c7e', r: 0.95 }, betong: { yta: 'slat', farg: '#8e897a', r: 0.85 }, mur: { yta: 'vagg' }, ek: { yta: 'trastaende', farg: '#5a4430' },
@@ -132,10 +133,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
   const skivMat = (kg) => { if (!skivkartor.has(kg)) skivkartor.set(kg, karta(duk(1024, 1024, (g) => skivBild(g, kg, 0, 0, 1024)), { r: 0.55, damm: 1 })); return skivkartor.get(kg); };
   const lutad = (x, kg, z = BAK + 24, a = 0.28, vrid = 0.2) => { const [, , rad] = SKIVOR[kg]; const h = G(x, rad * Math.cos(a) + 1, z); h.rotation.x = Math.PI / 2 - a; const q = nat(skivForm(THREE, kg, 96), 'gummi', h); q.material = skivMat(kg); q.rotation.y = vrid; };
   for (const [i, [x, kg]] of MATT.lutade.entries()) lutad(x, kg, BAK + 24, 0.28, [0.25, -0.5, 0.35][i % 3]);
-  const hex = (g, x, y, z, s, kg) => {
-    const h = G(x, y, z, g); h.scale.setScalar(s); h.rotation.x = Math.PI / 2;
+  const hex = (h, kg) => {
     pinne(V(0, -15, 0), V(0, 15, 0), 3, 'krom', h, 20);
-    for (const q of [-1, 1]) { const b = nat(svarv(THREE, [[0, 7], [11.6, 7], [14, 4.8], [14, -4.8], [11.6, -7], [3, -7]], 6), 'gummi', h); b.position.y = q * 20; b.rotation.y = Math.PI / 6; }
     const n = nat(new THREE.PlaneGeometry(15, 11), 'svart', h, false); n.material = karta(duk(240, 176, (c, W, H) => { c.fillStyle = '#d9d5c6'; c.textAlign = 'center'; c.font = '150px "Alfa Slab One"'; c.fillText(kg, W / 2, 142); }), { r: 0.7, klar: true }); n.position.y = 27.15; n.rotation.x = -Math.PI / 2; n.receiveShadow = true;
   };
   {
@@ -149,14 +148,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
       for (let i = 0; i < q.count; i++) { const x = q.getX(i); const s = 75 - q.getY(i); const fram = 96; const v = (x * 0.24) + 0.6 * Math.sin(s * 0.03); let y; let z; if (s < fram) { const d = fram - s; y = y0 - d; z = z0 + 8.4 + (2.6 * Math.sin(v * 1.3) + 1.2 * Math.sin(v * 2.7 + 1)) * Math.min(1, d / 40); } else { const d = s - fram; const b = Math.min(1, d / 9); y = y0 + 1.2 * Math.sin(b * Math.PI) - Math.max(0, d - 9); z = z0 + 8.4 - 15 * b; } q.setXYZ(i, 24 + x * (1 - 0.05 * Math.sin(Math.max(0, y0 - y) * 0.03)), y, z); }
       g.computeVertexNormals(); nat(g, 'krita', rs).material = m;
     }
-    // hantelstället
-    const hx = MATT.hylla; const g = G(hx, 0, BAK + 34);
-    for (const s of [-1, 1]) { lada(7, 116, 7, 'stal', s * 80, 58, 13, g, 1.4); lada(7, 116, 7, 'stal', s * 80, 58, -13, g, 1.4); lada(9, 4, 40, 'stal', s * 80, 2, 0, g); lada(6, 5, 26, 'stal', s * 80, 113, 0, g); }
-    for (const [i, y] of [33, 84].entries()) {
-      for (const z of [-11, 13]) lada(158, 5, 4, 'stal', 0, y, z, g, 1); const b = lada(158, 1.6, 30, 'stal', 0, y - 1.5, 1, g, 0.5); b.rotation.x = 0.12;
-      for (let j = 0; j < 5; j++) hex(g, -62 + j * 31, y + 15.5, 5, i ? 0.8 : 0.97, i ? 5 + j : 12 + j * 2);
-    }
-    lada(170, 3, 42, 'plywood', 0, 116.4, 0, g, 0.6);
+    // hantlarna på hantelstället (det och huvudena är med i stomme, stereoStomme)
+    for (const [h, kg] of kit.hantlar) hex(h, kg);
   }
 
   // ---------- hinken under röret som droppar ----------
@@ -169,45 +162,6 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
     const va = nat(new THREE.CircleGeometry(28, 48), 'vatten', h, false); va.rotation.x = -Math.PI / 2; va.position.y = 40;
   }
 
-  // ---------- bandspelaren ----------
-
-  {
-    const B = MATT.band; const g = G(B.x, B.y, B.z); g.rotation.y = B.vr || 0;
-    lada(150, 74, 34, 'plast', 0, 37, 0, g, 5); lada(146, 13, 2.4, 'plastljus', 0, 64, 16.8, g, 1); lada(48, 44, 2, 'plastljus', 0, 30, 17, g, 1);
-    for (const s of [-1, 1]) {
-      const h = G(s * 48, 40, 17, g); h.rotation.x = Math.PI / 2;
-      nat(svarv(THREE, [[19.5, 1.5], [21.6, 3.2], [24.4, 3.2], [25.6, 1.6], [25.6, -1]], 72), 'krom', h);
-      nat(svarv(THREE, [[9.5, 1.6], [17.4, 3], [19.6, 1.6]], 72), 'svart', h); nat(new THREE.CircleGeometry(19.6, 60), 'svart', h, false).rotation.x = -Math.PI / 2;
-      for (const r of [12, 14, 16]) { const q = nat(new THREE.TorusGeometry(r, 0.35, 6, 60), 'gummi', h); q.rotation.x = Math.PI / 2; q.position.y = 1.6 + (r - 9.5) * 0.18; }
-      const d = G(s * 48 + s * 17, 13.5, 17, g); d.rotation.x = Math.PI / 2; nat(svarv(THREE, [[0, 1], [4.4, 1], [6, 1.8], [7, 0.4]], 36), 'svart', d);
-      for (const [x, y] of [[-22, 12], [22, 12], [-22, 67], [22, 67]]) { const q = G(s * 48 + x * 0.98, y, 17, g); q.rotation.x = Math.PI / 2; nat(svarv(THREE, [[0, 0.8], [1.1, 0.7], [1.4, 0]], 12), 'zink', q); }
-      lada(5, 20, 6, 'plast', s * 58, 82, -3, g, 1.6);
-    }
-    lada(122, 7, 9, 'plast', 0, 94, -3, g, 3); for (const s of [-1, 1]) pinne(V(s * 58, 88, -6.6), V(s * 58, 88, 0.6), 3, 'krom', g, 20);
-    // kassettluckan, med ett band i
-    lada(39, 25, 1.6, 'svart', 0, 34, 18, g, 1);
-    const k = nat(new THREE.PlaneGeometry(35, 21), 'svart', g, false); k.position.set(0, 34, 18.95);
-    k.material = karta(duk(700, 420, (c, W, H) => { c.fillStyle = '#1b1c1f'; c.fillRect(0, 0, W, H); c.fillStyle = '#c9c1a6'; c.beginPath(); c.roundRect(50, 50, W - 100, H - 120, 16); c.fill(); c.fillStyle = '#8f2a22'; c.fillRect(50, 190, W - 100, 44); c.fillStyle = '#26221b'; c.font = '700 92px Caveat'; c.textAlign = 'center'; c.fillText('Bänkblandning', W / 2, 142); c.fillStyle = '#101012'; c.beginPath(); c.roundRect(170, 214, W - 340, 104, 30); c.fill(); for (const x of [250, W - 250]) { c.fillStyle = '#e4dfd0'; c.beginPath(); c.arc(x, 266, 36, 0, 7); c.fill(); c.fillStyle = '#101012'; c.beginPath(); c.arc(x, 266, 20, 0, 7); c.fill(); for (let i = 0; i < 6; i++) { c.fillStyle = '#e4dfd0'; c.save(); c.translate(x, 266); c.rotate(i * 1.047); c.fillRect(-4, -20, 8, 9); c.restore(); } } const gl = c.createLinearGradient(0, 0, W, H); gl.addColorStop(0.2, 'rgba(255,255,255,0)'); gl.addColorStop(0.32, 'rgba(255,255,255,.16)'); gl.addColorStop(0.42, 'rgba(255,255,255,0)'); c.fillStyle = gl; c.fillRect(0, 0, W, H); }), { r: 0.15 });
-    for (let i = 0; i < 6; i++) lada(6.6, 5, 5, i === 0 ? 'svamp' : 'krom', -19 + i * 7.6, 14.5, 18.4, g, 0.8);
-    // skalan och rattarna
-    const s = nat(new THREE.PlaneGeometry(70, 8.4), 'svart', g, false); s.position.set(-9, 64, 18.1);
-    s.material = karta(duk(1400, 168, (c, W, H) => { c.fillStyle = '#e2dcc2'; c.fillRect(0, 0, W, H); c.fillStyle = '#2a2822'; c.font = '46px Anton'; c.textAlign = 'center'; c.fillText('FM', 70, 66); c.fillText('AM', 70, 146); for (let i = 0; i < 7; i++) { c.fillText([88, 92, 96, 100, 104, 106, 108][i], 220 + i * 180, 62); c.fillText([53, 60, 70, 90, 110, 140, 160][i], 220 + i * 180, 146); } for (let i = 0; i < 80; i++) c.fillRect(200 + i * 14.4, 74, 3, i % 5 ? 12 : 22); c.fillStyle = '#c22c1c'; c.fillRect(676, 0, 8, H); }), { r: 0.3 });
-    for (const x of [38, 52]) { const q = G(x, 64, 18, g); q.rotation.x = Math.PI / 2; nat(svarv(THREE, [[0, 4.4], [4, 4.4], [4.8, 3.6], [5, 0]], 40), 'krom', q); }
-    for (let i = 0; i < 3; i++) lada(3, 6, 2, 'krom', -64 + i * 5.4, 64, 18.4, g, 0.5);
-    // (antennen är nedfälld, så att den inte korsar tavlan)
-    pinne(V(70, 76, -12), V(-22, 79, -12), 0.8, 'krom', g, 10); pinne(V(70, 76, -12), V(20, 77.6, -12), 1.2, 'krom', g, 10); pinne(V(70, 72, -12), V(70, 78, -12), 2, 'krom', g, 14);
-    if (B.hylla) { lada(172, 4.4, 44, 'plywood', B.x, B.y - 2.5, B.z); for (const q of [-1, 1]) { lada(4, 30, 4, 'stal', B.x + q * 62, B.y - 19, BAK + 3); const a = pinne(V(B.x + q * 62, B.y - 32, BAK + 4), V(B.x + q * 62, B.y - 6, B.z + 12), 1.6, 'stal'); a.castShadow = true; } }
-  }
-
-  // Strömbrytaren och uttaget på väggen, och sladden till bandspelaren
-  {
-    const B = MATT.band; const ux = B.x + 118; const uy = 52;
-    lada(13, 13, 4, 'krita', ux, uy, BAK + 2, grupp, 1.6); const h = sv([[0, 0.6], [4, 0.6], [4.6, 1.4], [5, 0.4]], 32, 'krita', grupp, ux, uy, BAK + 4, Math.PI / 2);
-    h.castShadow = false; const v = lada(6, 6, 6, 'plast', ux, uy, BAK + 7, grupp, 2);
-    v.castShadow = true;
-    const kurva = new THREE.CatmullRomCurve3([V(B.x + 70, B.y + 10, B.z - 14), V(B.x + 92, B.y - 8, BAK + 8), V(B.x + 100, B.y - 80, BAK + 4), V(B.x + 108, 24, BAK + 5), V(ux + 6, 34, BAK + 8), V(ux, uy, BAK + 9)]);
-    nat(new THREE.TubeGeometry(kurva, 90, 0.8, 8), 'svart');
-  }
   // Trappan upp till gatan (stegen, muren och trapphuset är med i stomme): järn i kanten på varje steg, räcket, och
   // porten från insidan. gata: ljuset i trapphuset (p varifrån, m vart, s hur starkt, v hur brett; gym.html).
   const T = MATT.trappa; const H = trapphuset(MATT); let gata;
@@ -240,6 +194,9 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
   }
   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
   { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
+
+  // stereon, kassettstället och lappen med kanalerna
+  stereon(kit, { THREE, RoundedBoxGeometry, G, duk, karta, papper, flackar, lapp, R }, { MATT });
 
   // spegelns ram (glaset med spegelbilden ligger i rum-gym-spegel.js; det mörka här bakom syns bara i skuggorna)
   {

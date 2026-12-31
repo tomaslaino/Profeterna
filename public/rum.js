@@ -5163,6 +5163,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
           f.el.classList.remove('till-porten');
           glas(f, true);
         }
+        if (G.radio && R.on && window.RumRadio && RumRadio.lage().band === 'av') RumRadio.kraft();
         G.morker.classList.remove('pa');
         G.el.style.background = 'none';
         if (glid) setTimeout(() => G.el.remove(), 420);
@@ -5184,6 +5185,9 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     for (const n of ['pointerdown', 'pointerup', 'pointermove', 'mouseover', 'wheel', 'touchstart', 'touchmove', 'click']) el.addEventListener(n, (e) => e.stopPropagation());
     R.el.append(el);
     const G = R.gym = { el, morker: el.firstChild };
+    // (radion i affären är tyst så länge: gymmet har sin egen stereo)
+    G.radio = Boolean(window.RumRadio && RumRadio.lage().band !== 'av');
+    if (G.radio) RumRadio.av();
     lager('gymmet', (nu) => gymmet(false, !nu));
     const p = f.port();
     f.el.style.setProperty('--port-x', `${Math.round(p.x)}px`);
@@ -5197,7 +5201,6 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       return m.gym({ v: R.fig.verkstad(), el, duk: document.getElementById('rum-3d'), calm: calm(), frys: still() ? R.frozen : null,
         ...m.tjanst(R.q.get('rum-gym-skuld') || (s && s.rummet ? String(s.rummet).replace(/^ws/, 'http').replace(/\/rum$/, '/skuld') : null)),
         upp: () => gymmet(false),
-        radio: { pa: () => Boolean(window.RumRadio && RumRadio.lage().band !== 'av'), tryck: () => window.RumRadio && RumRadio.kraft() },
         somn: () => Boolean(window.RumFolk && RumFolk.somn && RumFolk.somn()),
         // (den du är: samma val som i affären, och det följer med mellan rummen)
         vem: { jag: duNu, valj: (k) => Boolean(window.RumFolk && RumFolk.valj && RumFolk.valj(k.toLowerCase()) != null), ingen: glomDu },
