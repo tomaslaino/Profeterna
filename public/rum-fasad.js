@@ -5919,7 +5919,7 @@ window.RumFasad = (() => {
   function ritaFram(R, t) {
     const { syn: V, L } = R;
     const c = R.fram;
-    const lista = deSomGar(R, t);
+    const lista = (R.gar = deSomGar(R, t));
     const iBild = (x) => x > V.x - 260 && x < V.x + V.w + 260;
     const bilar = R.bilar.some((b) => { const x = glidX(b.g, t); return x < DORR.x + DORR.w + 100 && x + b.w > FON.x - 100; });
     // (bilarna och bussarna på gatan framför, rum-fasad-gatan.js)
@@ -6022,6 +6022,7 @@ window.RumFasad = (() => {
     // molnens (dukarna).
     const slapp = (c) => { if (c && c.width) { c.width = 0; c.height = 0; } };
     const dukarna = (R) => (R ? [R.fram && R.fram.canvas, R.nara && R.nara.c.canvas, R.nara && R.nara.skiss.canvas, R.bak && R.bak.canvas, R.barber && R.barber.canvas, R.grannar && R.grannar.c && R.grannar.c.canvas,
+      ...(R.grannar ? GRANN().dukar() : []),
       ...(R.bilar || []).map((b) => b.bild), ...((R.himlen && R.himlen.moln) || []).map((m) => m.bild)] : []);
     // (scenen i fönstrets punkter: F.k punkter per enhet i världen, passa)
     const duk = (cls, r, px) => `<canvas class="${cls}" width="${Math.max(1, Math.round(r.w * px))}" height="${Math.max(1, Math.round(r.h * px))}" style="left:${r1((r.x - F.W.x) * F.k)}px; top:${r1((r.y - F.W.y) * F.k)}px; width:${r1(r.w * F.k)}px; height:${r1(r.h * F.k)}px"></canvas>`;
@@ -6555,7 +6556,7 @@ window.RumFasad = (() => {
         const g = R.grannar;
         const still = o.still != null || calm();
         g.c.setTransform(g.px, 0, 0, g.px, -g.r.x * g.px, -g.r.y * g.px);
-        GRANN().rita(g.c, g.S, t, o.still != null ? t : t + DYGN0, (t) => deSomGar(R, t).map(([f, , x]) => [x, f.dir]), { still, nu, syn: R.bred ? R.syn : null });
+        GRANN().rita(g.c, g.S, t, o.still != null ? t : t + DYGN0, (t) => (R.gar || deSomGar(R, t)).map(([f, , x]) => [x, f.dir]), { still, nu, syn: R.bred ? R.syn : null });
       }
     }
     function loop() {

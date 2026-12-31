@@ -27,8 +27,9 @@
 // fönster där något rör sig ritas om. Rummen ses nedifrån gatan: den som går längre in sjunker bakom fönsterbrädan (sk, py).
 //
 //   RumFasadGrannar.bygg(V, v, L, G, fonster) → S (null när inget fönster syns): fonster [{ cx, yb, balkong }]
-//   .rita(c, S, t, T, folk, still) ritar det som har rört sig: t tiden på gatan, T klockan (s), folk(t) → [[x, dir]] de som
-//     går förbi; still: en fast bild
+//   .rita(c, S, t, T, folk, { still, nu, syn }) ritar det som har rört sig: t tiden på gatan, T klockan (s), folk(t) →
+//     [[x, dir]] de som går förbi; still: en fast bild, nu: allt, syn: rutan som syns när gatan går att dra
+//   .dukar() de färdiga bilderna av rummen (bilden), så att deras minne kan lämnas tillbaka
 //   S.R duken i världen { x, y, w, h }
 
 window.RumFasadGrannar = (() => {
@@ -520,14 +521,14 @@ window.RumFasadGrannar = (() => {
     penna: () => (c, F) => { c.rotate(0.6); fyll(c, F('#2b5fae'), (c) => c.rect(-0.5, -8, 1.1, 11)); },
   };
 
-  // en kruka på brädan (x i enheter): vagg bladens svaj, lut krukans lutning
-  function krukan(c, K, F0, t) {
+  // en kruka på brädan (x i enheter): vagg bladens svaj, lut krukans lutning, drag när fönstret är öppet
+  function krukan(c, K, F0, t, drag) {
     const F = (f, m) => F0(f, 12, m);
     c.save();
     c.translate(K.x + (K.dx || 0), 3);
     c.scale(CM * (K.s || 1), CM * (K.s || 1));
     c.rotate(K.lut || 0);
-    const g = (K.vagg || 0) + 0.02 * vaj(t, 0.7, K.x);
+    const g = (K.vagg || 0) + 0.07 * drag * vaj(t, 1.1, K.x);
     c.lineCap = 'round';
     c.save();
     c.translate(0, -12);
@@ -1839,6 +1840,8 @@ window.RumFasadGrannar = (() => {
   // block talar tanten och farbrorn med varandra på slutet, när vädret är till det (samtalar): båda räknar samma block.
   const BLOCK = 180;
   const PAUS = [3, 8];
+  // (högre upp, där många fönster syns på en gång, i telefonen: längre pauser, så att det är tomt i ungefär hälften)
+  const GLEST = [18, 60];
   const NATTPAUS = [45, 110];
 
   function blandat(w, b) {
@@ -1862,8 +1865,9 @@ window.RumFasadGrannar = (() => {
     if (ut[0] === forra && ut.length > 1) [ut[0], ut[1]] = [ut[1], ut[0]];
     const par = w.hem.par && w.S.samtal && (((b % 2) + 2) % 2) === 0;
     const slut = BLOCK - (par ? SAMTAL + 3 : 0);
-    const P = w.S.natt ? NATTPAUS : PAUS;
-    let t = w.S.natt ? R() * 60 : R() * 4;
+    const glest = w.yb < 0 || w.cx < 200;
+    const P = w.S.natt ? NATTPAUS : glest ? GLEST : PAUS;
+    let t = w.S.natt ? R() * 60 : R() * (glest ? 50 : 4);
     for (let i = 0; i < 12; i++) {
       const n = ut[i % ut.length];
       const d = STUND[n].dur;
@@ -1982,6 +1986,36 @@ window.RumFasadGrannar = (() => {
     return k;
   }
 
+  // Det som står still i ett fönster – rummet med lampan, och gardinerna, adventsljusen och krukorna – ritas en gång och
+  // läggs på som en bild, tills något i det ändras (nyckel): ett par bilder i stället för alla böcker, prickar och blad
+  // för varje bildruta. DUK: dukens bildpunkter per enhet och var den börjar, så att bilden hamnar mitt på bildpunkterna.
+  let DUK = { px: 1, e: 0, f: 0 };
+  function bilden(c, w, namn, nyckel, rita) {
+    const { px, e, f } = DUK;
+    const b = w.minne[namn] || (w.minne[namn] = { duk: document.createElement('canvas'), k: '' });
+    const x = Math.floor((w.cx - B / 2) * px + e);
+    const y = Math.floor((w.yb - H) * px + f);
+    const bw = Math.ceil(B * px) + 2;
+    const bh = Math.ceil((H + 10) * px) + 2;
+    const k = `${nyckel}|${px}|${e}|${f}`;
+    if (b.k !== k || b.duk.width !== bw) {
+      if (b.duk.width !== bw || b.duk.height !== bh) { b.duk.width = bw; b.duk.height = bh; }
+      const q = b.duk.getContext('2d');
+      if (!q) { rita(c); return; }
+      q.setTransform(1, 0, 0, 1, 0, 0);
+      q.clearRect(0, 0, bw, bh);
+      q.setTransform(px, 0, 0, px, w.cx * px + e - x, w.yb * px + f - y);
+      rita(q);
+      b.k = k;
+    }
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.drawImage(b.duk, x, y);
+    c.restore();
+  }
+  // (de dukarna, så att fasaden kan lämna tillbaka deras minne: slapp i rum-fasad.js)
+  const dukar = () => [...MINNE.values()].flatMap((m) => [m.rum, m.fram]).filter(Boolean).map((b) => b.duk);
+
   function ritaFonstret(c, w, t, T, folk) {
     const { S, hem } = w;
     const { L, v } = S;
@@ -2029,10 +2063,14 @@ window.RumFasadGrannar = (() => {
     c.clip(op > 0.004 ? oppet() : rutor());
     // rummet: taket, väggen och det som hänger på den
     const R = RUM[hem.rum];
-    fyll(c, F(R.tak, 300, 0.06), (c) => c.rect(-B / 2, -H, B, H + VAGG));
-    fyll(c, F(R.vagg, 320), (c) => c.rect(-B / 2, VAGG, B, 10 - VAGG));
-    fyll(c, F(R.tak, 320, 0.22), (c) => c.rect(-B / 2, VAGG - 3, B, 7));
-    R.rita(c, (f, m = 0) => F(f, 330, m), w);
+    const nyckel = `${Math.round(lnZ * 80)}|${Math.round(L.dag * 400)}|${v.timme}|${v.minut}|${v.advent}|${w.natt}`;
+    bilden(c, w, 'rum', nyckel, (c) => {
+      fyll(c, F(R.tak, 300, 0.06), (c) => c.rect(-B / 2, -H, B, H + VAGG));
+      fyll(c, F(R.vagg, 320), (c) => c.rect(-B / 2, VAGG, B, 10 - VAGG));
+      fyll(c, F(R.tak, 320, 0.22), (c) => c.rect(-B / 2, VAGG - 3, B, 7));
+      R.rita(c, (f, m = 0) => F(f, 330, m), w);
+      lampan(c, w, (f, m = 0) => F(f, LAMPD, m), lnZ);
+    });
     if (w.tv) {
       // tv:ns sken i taket och på väggen: i mjuka steg, som när bilden växlar
       const n = T * 1.7;
@@ -2042,21 +2080,27 @@ window.RumFasadGrannar = (() => {
       c.fillStyle = `rgba(${120 + 50 * r(i + 7) | 0},${160 + 30 * r(i + 3) | 0},255,${(0.07 + 0.2 * a).toFixed(3)})`;
       c.fillRect(-B / 2, -H, B, H + 6);
     }
-    const lager = [[LAMPD, (c) => lampan(c, w, (f, m = 0) => F(f, LAMPD, m), lnZ)], ...inne.map((P) => [P.d, (c) => person(c, P, F)]), ...(Z.inne || [])];
+    const lager = [...inne.map((P) => [P.d, (c) => person(c, P, F)]), ...(Z.inne || [])];
     lager.sort((a, b) => b[0] - a[0]);
     for (const [d, r] of lager) if (d >= 9) r(c);
     const drag = op * (0.35 + 0.1 * Math.min(6, v.vind || 0)) + (Z.svaj || 0);
-    gardinen(c, w, F, T, Z.gd ? Z.gd[0] : 0, Z.gd ? Z.gd[1] : 0, drag);
-    if (Z.handen) { const [p, Bn] = Z.handen; c.save(); c.translate(p[0], p[1]); c.scale(1.7, 1.7); handen(c, Bn, (f, m) => F(f, 40, m), 0, 0, Math.PI, 1); c.restore(); }
-    // det som står på fönsterbrädan
-    fyll(c, F('#d8d0c0', 10, 0.2), (c) => c.rect(-B / 2, -5, B, 9));
     const undan = (Z.undan || 0) * 120;
-    if (v.advent) {
-      const on = w.natt ? 0.75 : 1 - 0.35 * L.dag;
-      if (hem.stjarna) { c.save(); const { x, y, s: k } = hem.stjarna; c.translate(x, y); c.scale(k, k); c.translate(-x, -y); stjarnan(c, x, y, F, on); c.restore(); }
-      if (hem.staken) { c.save(); c.translate(hem.staken.x, undan); c.scale(hem.staken.s, hem.staken.s); staken(c, 0, F, on); c.restore(); }
-    }
-    w.kruk.forEach((k, i) => krukan(c, { ...k, ...((Z.kruka && Z.kruka[i]) || {}) }, F, T));
+    const [gd0, gd1] = Z.gd || [0, 0];
+    const prydnad = (c) => {
+      // det som står på fönsterbrädan
+      fyll(c, F('#d8d0c0', 10, 0.2), (c) => c.rect(-B / 2, -5, B, 9));
+      if (v.advent) {
+        const on = w.natt ? 0.75 : 1 - 0.35 * L.dag;
+        if (hem.stjarna) { c.save(); const { x, y, s: k } = hem.stjarna; c.translate(x, y); c.scale(k, k); c.translate(-x, -y); stjarnan(c, x, y, F, on); c.restore(); }
+        if (hem.staken) { c.save(); c.translate(hem.staken.x, undan); c.scale(hem.staken.s, hem.staken.s); staken(c, 0, F, on); c.restore(); }
+      }
+      w.kruk.forEach((k, i) => krukan(c, { ...k, ...((Z.kruka && Z.kruka[i]) || {}) }, F, T, drag));
+    };
+    const stilla = drag < 1e-3 && gd0 < 1e-3 && gd1 < 1e-3 && !undan && !Z.kruka && !Z.handen;
+    if (stilla) bilden(c, w, 'fram', nyckel, (c) => { gardinen(c, w, F, T, 0, 0, 0); prydnad(c); });
+    else gardinen(c, w, F, T, gd0, gd1, drag);
+    if (Z.handen) { const [p, Bn] = Z.handen; c.save(); c.translate(p[0], p[1]); c.scale(1.7, 1.7); handen(c, Bn, (f, m) => F(f, 40, m), 0, 0, Math.PI, 1); c.restore(); }
+    if (!stilla) prydnad(c);
     if (Z.nystan && Z.nystan.a > 0.02) {
       const { x, r, till, a } = Z.nystan;
       c.globalAlpha = a;
@@ -2095,6 +2139,8 @@ window.RumFasadGrannar = (() => {
   // dra. Den som inte har ritats på ett tag börjar om i det läge som gäller då (sett).
   function rita(c, S, t, T, folkVid, { still = false, nu = false, syn = null } = {}) {
     const ms = performance.now();
+    const Tr = c.getTransform();
+    DUK = { px: Tr.a, e: Tr.e, f: Tr.f };
     let folk = null;
     for (const w of S.W) {
       if (syn && (w.cx + 158 < syn.x || w.cx - 158 > syn.x + syn.w)) continue;
@@ -2112,5 +2158,5 @@ window.RumFasadGrannar = (() => {
     }
   }
 
-  return { bygg, rita };
+  return { bygg, rita, dukar };
 })();
