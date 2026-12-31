@@ -129,10 +129,10 @@ export function spegelposer(G) {
   }
   const d1 = V(0, 0, 0); const ut = V(0, 0, 0);
   function benet(o1, j, H, K, A) {
-    const B = o1.ben[j]; const L = o1.benS; const l = L ? L[j] : 0; const v = L ? L[2 + j] : 0; const r = o1.F.leg; if (o1.kla.D.ben === 'lang') return; // (i overallsbyxor syns det inte)
+    const B = o1.ben[j]; const L = o1.benS; const l = L ? L[j] : 0; const v = L ? L[2 + j] : 0; const r = o1.F.leg; if (o1.kla.lang) return; // (i långbyxor syns det inte)
     // (vaden: baktill, och högst upp på underbenet; låret: fram till, en bit ovanför knät)
     for (const [n, s, fr, till, vid, bred, hojd, langs] of [['lark', l, H, K, 0.7, 1.02, 0.42, 0.24], ['vadk', v, K, A, 0.34, 0.95, 0.42, 0.33]]) {
-      if (s < 0.02) { if (B[n]) B[n].visible = false; continue; }
+      if (s < 0.02 || (n === 'lark' && o1.kla.tajt)) { if (B[n]) B[n].visible = false; continue; }
       const x = kulan(o1, B, n); x.visible = true; d1.copy(till).sub(fr); const len = d1.length(); d1.divideScalar(len);
       if (n === 'vadk') ut.copy(BAKAT).applyQuaternion(o1.P.f[j].q); else ut.set(0, 0, 1).applyQuaternion(o1.P.f[j].q); ut.addScaledVector(d1, -ut.dot(d1)).normalize();
       x.position.copy(fr).addScaledVector(d1, len * vid).addScaledVector(ut, r * (0.1 + hojd * s)); x.quaternion.setFromUnitVectors(UPP, d1); x.scale.set(r * (bred), len * langs, r * (bred - 0.1 + 0.14 * s));
@@ -143,7 +143,7 @@ export function spegelposer(G) {
     const NX = 30; const NY = 20; const bas = []; const fram = []; const ix = []; const rad = (h) => (h < 0.1 ? 0.86 : h < 0.45 ? lerp(0.86, 0.9, (h - 0.1) / 0.35) : lerp(0.9, 0.97, (h - 0.45) / 0.3));
     for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) {
       const a = (x / NX) * 2 - 1; const b = (y / NY) * 2 - 1; const th = 1.25 * a; const h = 0.31 + 0.31 * b; const g = (1 - Math.min(1, a * a + b * b)) ** 1.35 * (1 - 0.16 * b);
-      const p = (d) => [Math.sin(th) * (rad(h) * F.w + d * 0.5), h * F.torso - 0.12 * Math.max(0, d), Math.cos(th) * (rad(h) * F.w + d) * (F.depth / F.w)]; bas.push(...p(-2)); fram.push(...p(-2 + 33 * g));
+      const p = (d) => [Math.sin(th) * (rad(h) * F.w + d * 0.5), h * F.torso - 0.12 * Math.max(0, d), Math.cos(th) * (rad(h) * F.w + d)]; bas.push(...p(-2)); fram.push(...p(-2 + 33 * g));
     }
     for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const q = y * (NX + 1) + x; const n = q + NX + 1; ix.push(q, q + 1, n, q + 1, n + 1, n); }
     const geo = (p) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; };
@@ -151,7 +151,7 @@ export function spegelposer(G) {
   }
   function magen(o1) {
     const k = o1.mageS || 0; if (!o1.magen && k < 0.01) return;
-    if (!o1.magen) { const m = o1.magen = new THREE.Mesh(lappen(o1.F), o1.g.chest.children[0].material); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; o1.g.chest.add(m); }
+    if (!o1.magen) { const m = o1.magen = new THREE.Mesh(lappen(o1.F), o1.g.chest.children[0].material); m.scale.z = o1.F.depth / o1.F.w; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; o1.g.chest.add(m); }
     o1.magen.visible = k > 0.01; o1.magen.morphTargetInfluences[0] = k;
   }
   // Det som sväller följer efter det hen gör, också när hen släpper mitt i
