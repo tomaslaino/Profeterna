@@ -22,8 +22,9 @@ const TVA = 2 * Math.PI;
 const slaget = (b, n = 1.4) => (0.5 + 0.5 * Math.cos(TVA * b)) ** n;
 
 // Vad kanalerna och banden är för musik, och hur fort den brukar gå: [lägst, högst, vanligast] slag i minuten
-const SLAG = { rock: ['rock', 84, 156, 120], grunge: ['grunge', 78, 150, 112], hardrock: ['hardrock', 84, 156, 120], hiphop: ['hiphop', 76, 112, 93], eurodance: ['euro', 120, 152, 136], techno: ['dans', 118, 152, 134], rave: ['dans', 124, 172, 144], house: ['dans', 112, 134, 123] };
-const BANDEN = { pumpkins: 'grunge', localh: 'grunge', candlebox: 'grunge', mudhoney: 'grunge', soundtrack: 'grunge', 311: 'hiphop' };
+const SLAG = { rock: ['rock', 84, 156, 120], grunge: ['grunge', 78, 150, 112], hardrock: ['hardrock', 84, 156, 120], hiphop: ['hiphop', 76, 112, 93], eurodance: ['euro', 120, 152, 136], techno: ['dans', 118, 152, 134], rave: ['dans', 124, 172, 144], house: ['dans', 112, 134, 123], breakdance: ['hiphop', 96, 134, 114], disco: ['disko', 102, 136, 119], attiotal: ['euro', 98, 152, 122] };
+const BANDEN = { pumpkins: 'grunge', localh: 'grunge', candlebox: 'grunge', mudhoney: 'grunge', soundtrack: 'grunge', 311: 'hiphop', tomtom: 'disco' };
+const SOM = { acdc: 'hardrock' }; // (kanalen är samma sak som en annan)
 
 // Hur man rör sig till det. nick: huvudet ner på slaget (radianer), ner: höften (cm), sida: från sida till sida (cm), lut:
 // bålen, tar: tårna slår takten, hal: upp på tå mellan slagen, per: så många slag tar det (två: varannat).
@@ -33,16 +34,17 @@ const STIL = {
   hardrock: { nick: 0.17, ner: 1.5, sida: 0, lut: 0.05, tar: 0.26, hal: 0, per: 1 },
   hiphop: { nick: 0.15, ner: 2.8, sida: 2.4, lut: -0.025, tar: 0, hal: 0, per: 1 },
   euro: { nick: 0.06, ner: 2.1, sida: 3.2, lut: 0, tar: 0, hal: 0.2, per: 1 },
+  disko: { nick: 0.07, ner: 1.9, sida: 3.6, lut: 0, tar: 0, hal: 0.1, per: 1 },
   dans: { nick: 0.085, ner: 1.7, sida: 1.2, lut: 0.02, tar: 0, hal: 0.26, per: 1 },
 };
 // Det man tar i med när man är riktigt inne i det (GESTER)
-const UTBROTT = { rock: ['luftgitarr', 'lufttrumma'], grunge: ['luftgitarr', 'lufttrumma'], hardrock: ['horn', 'horn', 'luftgitarr'], hiphop: ['vagga'], euro: ['pump', 'vagga'], dans: ['pump'] };
+const UTBROTT = { rock: ['luftgitarr', 'lufttrumma'], grunge: ['luftgitarr', 'lufttrumma'], hardrock: ['horn', 'horn', 'luftgitarr'], hiphop: ['vagga'], euro: ['pump', 'vagga'], disko: ['vagga', 'pump'], dans: ['pump'] };
 
 // Smaken: musiken var och en älskar, och den hen inte står ut med.
 export const SMAK = {
   dl: { gillar: ['hardrock', 'grunge'], ogillar: ['techno', 'rave'] },
   dt: { gillar: ['eurodance', 'house'], ogillar: ['grunge'] },
-  dj: { gillar: ['hiphop', 'rock'], ogillar: ['eurodance'] },
+  dj: { gillar: ['hiphop', 'breakdance', 'rock'], ogillar: ['eurodance'] },
 };
 const EGEN = { dl: { stor: 1, sen: 0.06 }, dt: { stor: 1.12, sen: -0.01 }, dj: { stor: 0.86, sen: 0.03 } };
 
@@ -52,7 +54,7 @@ export function musiken(G) {
   const M = new Map(folk.map((x) => [x, { w: 0, w1: 0, mal: 0, med: false, bytT: 0, amp: 0.8, ampM: 0.8, ampT: 0, fot: 0, foten: 1, stil: STIL.rock, vad: 'rock', vilar: 0 }]));
   // vad som spelas: kanalens id, eller vilken sorts musik bandet är
   const spelas = () => { if (stilla || !LJ.hors()) return null; const k = LJ.nu(); return k || `band:${LJ.S.i}`; };
-  const sort = (id) => { const s = id.startsWith('band:') ? BANDEN[id.slice(5)] || 'rock' : id; return SLAG[s] ? s : 'rock'; };
+  const sort = (id) => { const s = id.startsWith('band:') ? BANDEN[id.slice(5)] || 'rock' : SOM[id] || id; return SLAG[s] ? s : 'rock'; };
   const hors = () => S.vad != null;
   const sedan = () => (S.vad == null ? 0 : nu() - S.fran); // så länge har det här spelats
   const gillar = (o1) => hors() && SMAK[o1.k].gillar.includes(S.slag); const ogillar = (o1) => hors() && SMAK[o1.k].ogillar.includes(S.slag);
