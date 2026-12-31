@@ -7,7 +7,7 @@
 // Var och en har sina vanor (VANOR), och gör aldrig samma sak som någon annan just då, eller samma sak två gånger i rad.
 //
 //   smasaker(G) → { steg(o1, dt), vill(o1, namn, om), armar(o1, a), kropp(o1), vrids(o1), av(o1), SAKER }
-//     (musiken lägger till sina i SAKER: rum-gym-musik.js)
+//     (musiken lägger till sina i SAKER: rum-gym-musik.js, och de som hela kroppen är med i: rum-gym-sma-mer.js)
 //
 // Ett läge är i bålens axlar (samma som g.torso): x åt sidan, y uppåt från höften, z framåt. s: armens sida (−1, 1).
 
@@ -27,7 +27,7 @@ const VANOR = {
 
 // G: det ur gymmet som behövs. nu(): tiden; slump; handQ; sp; folk; huvudet(o1)
 export function smasaker(G) {
-  const { THREE, V, E, handQ, sp, nu, slump, folk } = G;
+  const { THREE, V, E, handQ, sp, nu, slump, folk } = G; const PIGG = new Set(['svinga']); // (inte när hen är trött)
 
   // En punkt på huvudets yta (a: åt sidan i radianer, h: −1 hakan till 1 hjässan), och riktningarna där: ut, åt sidan, upp
   function pa(o1, a, h) {
@@ -149,7 +149,7 @@ export function smasaker(G) {
     const V1 = VANOR[o1.k]; const tr = Math.max(o1.flas, o1.slut) > 0.35; const l = [];
     for (const [namn, v] of Object.entries(V1)) {
       if ((o1.smaF || []).includes(namn) || folk.some((x) => x !== o1 && x.sma && x.sma.namn === namn)) continue;
-      if (namn === 'haka' && o1.hander !== 'kors') continue; if (namn === 'svinga' && tr) continue;
+      if (namn === 'haka' && o1.hander !== 'kors') continue; if (tr && PIGG.has(namn)) continue;
       if (namn === 'prat' && !lyssnare(o1)) continue; if (!gar(o1, namn, o1.hander === 'kors' ? 1 : 0)) continue;
       l.push([namn, v * (tr ? SAKER[namn].trott || 0.7 : 1) * (namn === 'haka' ? 3 : 1)]);
     }
@@ -185,11 +185,11 @@ export function smasaker(G) {
     const namn = valj(o1); if (!namn || !borja(o1, namn, namn === 'prat' ? lyssnare(o1) : null)) o1.smaT = t + 0.5;
   }
 
-  // Det bålen och huvudet gör till: { q (bålen), h (huvudet), ax } eller null
+  // Det bålen och huvudet gör till: { q (bålen), h (huvudet), ax, axz (axlarna), hoft, ta (rum-gym-sma-mer.js) } eller null
   function kropp(o1) {
     const m = o1.sma; if (!m || m.w < 0.002) return null; const S = SAKER[m.namn]; if (!S.kropp) return null;
     const k = S.kropp(nu() - m.at, sp(m.i), m.langd, o1); const h = k.huvud || [0, 0, 0]; const w = m.w;
-    return { q: E((k.lut || 0) * w, (k.vrid || 0) * w, (k.sida || 0) * w), h: E(h[0] * w, h[1] * w, h[2] * w, 'YXZ'), ax: (k.ax || 0) * w };
+    return { q: E((k.lut || 0) * w, (k.vrid || 0) * w, (k.sida || 0) * w), h: E(h[0] * w, h[1] * w, h[2] * w, 'YXZ'), ax: (k.ax || 0) * w, axz: (k.axz || 0) * w, hoft: k.hoft ? V(...k.hoft).multiplyScalar(w) : null, ta: (k.ta || 0) * w };
   }
 
   // Armarna att rita: a är ställningens, och g.torso och huvudet står redan rätt. En hand går runt kroppen, aldrig genom.
@@ -221,5 +221,5 @@ export function smasaker(G) {
   // Så långt huvudet kan vridas: med handen i ansiktet tittar man nästan rakt fram, annars hamnar handen bakom axeln.
   const vrids = (o1) => (o1.sma && o1.sma.ner == null && SAKER[o1.sma.namn].ansikte ? 0.4 : 1.05);
 
-  return { steg, vill, av, kropp, armar, vrids, SAKER, borja, pa, mot };
+  return { steg, vill, av, kropp, armar, vrids, SAKER, VANOR, PIGG, borja, pa, mot };
 }

@@ -13,7 +13,8 @@
 //                                  d: från axeln till handen i bålens axlar, n: armens längd. → [x, y, z]
 //     slap(M, i, t, p, y, fri)     fingrarna släpar efter handleden p, och svänger förbi när den stannar. y: åt vilket håll
 //                                  de pekar (ändras), fri: 0–1, noll när handen håller i något som står
-//     svar(M, t, armar, n)         bålens svar på armarna ([{ s, d }], som axel): { twist, side, lean }
+//     svar(M, t, armar, n)         bålens svar på armarna ([{ s, d, f }], som axel, f: 0–1 hur mycket armen räknas):
+//                                  { twist, side, lean }
 //   }
 // Kommer det för lång tid mellan två bilder, eller går klockan bakåt, börjar fjädern om där den ska vara.
 
@@ -104,8 +105,9 @@ export function mjukt({ THREE }) {
   function svar(M, t, armar, n) {
     let tw = 0; let si = 0; let le = 0; const s = M.svar; const dt = s ? t - s.t : -1; const fore = s && s.d;
     armar.forEach((a, i) => {
-      const f = kl(a.d.z / n, -0.5, 1); const h = kl(a.d.y / n + 0.2, 0, 1); tw -= a.s * SVAR.twist * f; si += a.s * SVAR.side * h; le += SVAR.lean * (f - 0.4) * 0.5 - 0.02 * h;
-      if (fore && dt > 0.001 && dt < GLAPP) { const vz = kl((a.d.z - fore[i].z) / dt, -160, 160); const vx = kl((a.d.x - fore[i].x) / dt, -160, 160); tw += a.s * SVAR.stot * vz; si += SVAR.stot * 0.5 * vx; }
+      const k = a.f == null ? 1 : a.f; if (!k) return;
+      const f = kl(a.d.z / n, -0.5, 1); const h = kl(a.d.y / n + 0.2, 0, 1); tw -= k * a.s * SVAR.twist * f; si += k * a.s * SVAR.side * h; le += k * (SVAR.lean * (f - 0.4) * 0.5 - 0.02 * h);
+      if (fore && dt > 0.001 && dt < GLAPP) { const vz = kl((a.d.z - fore[i].z) / dt, -160, 160); const vx = kl((a.d.x - fore[i].x) / dt, -160, 160); tw += k * a.s * SVAR.stot * vz; si += k * SVAR.stot * 0.5 * vx; }
     });
     const [twist, side, lean] = folj(M, 'svarK', t, [tw, si, le], SVAR.w);
     M.svar = { t, d: armar.map((a) => ({ x: a.d.x, y: a.d.y, z: a.d.z })) };

@@ -45,6 +45,8 @@ import { kropp } from './rum-gym-kropp.js';
 import { klicken } from './rum-gym-klick.js';
 import { poser } from './rum-gym-poser.js';
 import { smasaker } from './rum-gym-sma.js';
+import { fler } from './rum-gym-sma-mer.js';
+import { mjukt } from './rum-mjukt.js';
 import { ihop } from './rum-gym-ihop.js';
 import { brak } from './rum-gym-brak.js';
 import { fusk } from './rum-gym-fusk.js';
@@ -610,15 +612,29 @@ export async function gym(o) {
   // Benen i mönstrat tyg vrids inte runt sig själva när de svänger: framsidan pekar dit knät pekar, så att randen stannar på utsidan
   const bx = V(0, 0, 0); const by = V(0, 0, 0); const bz = V(0, 0, 0);
   function framat(x, fr, till, kna, fot) { by.copy(till).sub(fr).normalize(); bz.set(0, 0, 0.4).applyQuaternion(fot).add(kna); bz.addScaledVector(by, -bz.dot(by)); if (bz.lengthSq() < 0.01) return; bx.crossVectors(by, bz.normalize()); x.quaternion.setFromRotationMatrix(m1.makeBasis(bx, by, bz)); }
+  // Kroppen hänger ihop (rum-mjukt.js, samma som i affären): bålen och huvudet vänder mjukt, axlarna följer med armarna,
+  // de lediga händerna släpar efter handleden och bålen svarar på det armarna gör.
+  const MJ = mjukt({ THREE }); const qT = Qn(); const q2 = Qn(); const wl = V(0, 0, 0); const yl = V(0, 0, 0); const y0 = V(0, 0, 0);
+  // höften flyttad och hälarna lyfta av en av småsakerna (sma), med fötterna kvar på golvet: → en ny ställning
+  function flyttad(P, sma) {
+    if (!sma || (!sma.hoft && !sma.ta)) return P; const [fa, upp] = sma.ta ? rull(sma.ta) : [0, 0]; const [f0] = rull(0); const [, u0] = rull(0);
+    const d = (sma.hoft ? sma.hoft.clone() : V(0, 0, 0)).add(V(0, sma.ta ? upp - u0 : 0, sma.ta ? 0.7 * (fa - f0) : 0)).applyQuaternion(E(0, vrid(P.qb), 0));
+    return { ...P, h: P.h.clone().add(d), a: P.a.map((a) => ({ ...a, p: a.p.clone().add(d) })), f: sma.ta ? P.f.map((f) => { const y = vrid(f.q); return { p: f.p.clone().add(V((fa - f0) * Math.sin(y), upp - u0, (fa - f0) * Math.cos(y))), q: f.q.clone().multiply(E(sma.ta, 0, 0)) }; }) : P.f };
+  }
   function visa(o1) {
-    const P = MU.over(o1, HEJ.over(o1)); const F = o1.F; const g = o1.g; // (o1.P, med uppvisningen över sig)
+    const sma = SM.kropp(o1); const P = flyttad(MU.over(o1, HEJ.over(o1)), sma); const F = o1.F; const g = o1.g; // (o1.P, med uppvisningen över sig)
+    // (ställd någon annanstans: börjar om) box: slagen ska vara snabba
+    if (!o1.mjM || o1.mjM.p.distanceToSquared(P.h) > 3600) o1.mjM = { p: V(0, 0, 0) }; const M0 = o1.mjM; M0.p.copy(P.h); o1.mjReach = o1.mjReach || [0, 1].map(() => ({ s: 1, d: V(0, 0, 0), f: 0 })); const box = o1.var === 'sack';
+    const sv = o1.mjSvar; const svW = sv && !box && !o.calm ? mjuk((v1.set(0, 1, 0).applyQuaternion(P.q).y - 0.6) / 0.3) : 0;
     TU.brostet(o1); PO.brostet(o1); PO.magen(o1); UT.brostet(o1, dt); SO.brostet(o1);
     g.torso.position.copy(P.h); g.torso.position.y += 3; g.torso.quaternion.copy(P.q);
-    const sma = SM.kropp(o1); if (sma) g.torso.quaternion.multiply(sma.q);
+    if (sma) g.torso.quaternion.multiply(sma.q); if (svW) g.torso.quaternion.multiply(E(sv.lean * svW, sv.twist * svW, sv.side * svW));
+    MJ.vrid(M0, 'bal', t, g.torso.quaternion, box ? 60 : 36); qT.copy(g.torso.quaternion);
     g.torso.children[0].rotation.set(0, 0.4 * P.bx[0], 0.55 * P.bx[1]); // (mindre än benen: annars sticker de ut genom tröjan)
     g.hg.quaternion.copy(P.hu).slerp(E(o1.bp + 0.05 * o1.flasS, o1.by, 0.07 * Math.sin(o1.by) + o1.luta, 'YXZ'), mjuk(o1.bw)).premultiply(E(o1.trog.x, o1.trog.y, o1.trog.z)); const rak = HEJ.rak(o1); if (rak) g.hg.quaternion.premultiply(rak);
     const nick = HEJ.huvud(o1); if (nick) g.hg.quaternion.multiply(nick); const boxn = SA.huvud(o1); if (boxn) g.hg.quaternion.multiply(boxn); if (sma) g.hg.quaternion.multiply(sma.h); const gung1 = MU.huvud(o1); if (gung1) g.hg.quaternion.multiply(gung1); const fus = FU.huvud(o1, g.hg.quaternion); if (fus) g.hg.quaternion.multiply(fus);
     const mh = o1.ans.S.hu; if (mh[0] || mh[1]) g.hg.quaternion.multiply(E(mh[0], 0, mh[1] * o1.sida)); // (huvudet följer med minen)
+    if (svW) g.hg.quaternion.premultiply(E(-sv.lean * svW, -sv.twist * svW, -0.7 * sv.side * svW)); MJ.vrid(M0, 'huvud', t, g.hg.quaternion, box ? 60 : 32);
     g.torso.updateMatrix(); const armarnas = o1.Pa = SM.armar(o1, P.a);
     // (benen isär, och armarna utanför bålen och huvudet: rum-gym-isar.js)
     const fotled = P.f.map((f) => f.p.clone()); hogerut.set(1, 0, 0).applyQuaternion(P.qb).setY(0); IS.borja(o1, g.torso.matrix, t); IS.fotterna(fotled, hogerut.lengthSq() > 0.2 ? hogerut.normalize() : null, P.f.map((f) => Math.max(0, f.p.y - 13 - golv(f.p.x, f.p.z))));
@@ -639,10 +655,14 @@ export async function gym(o) {
     o1.arm.forEach((x, i) => {
       const a = armarnas[i]; const A = x.A; const hand = o1.handskar && a.t === 'vila' ? 'handske' : a.t; const H = x.H[hand];
       for (const [namn, h] of Object.entries(x.H)) h.visible = namn === hand;
-      const S = A.S.clone(); S.y += P.bx[2] + (sma ? sma.ax : 0); S.applyMatrix4(g.torso.matrix);
       H.position.copy(a.p); H.quaternion.copy(a.q);
       if (hand !== 'grepp') { inuti.copy(HANDM).applyQuaternion(a.q).add(a.p); v1.copy(inuti); IS.handen(i, inuti, hand === 'handske' ? 8 : 5); H.position.add(inuti.sub(v1)); } else IS.haller(i);
       const W = H.userData.wrist.clone().applyQuaternion(a.q).add(H.position);
+      // (axeln följer med armen, och en ledig hand släpar efter handleden)
+      wl.copy(W).sub(g.torso.position).applyQuaternion(q2.copy(qT).invert()); const reach = o1.mjReach[i]; reach.s = sp(i); reach.d.copy(wl).sub(A.S); reach.f = a.t !== 'grepp' && o1.lag ? 1 : 0;
+      const ax1 = MJ.axel(M0, i, t, sp(i), reach.d, F.a + F.b); const S = A.S.clone(); S.x += ax1[0]; S.y += P.bx[2] + (sma ? sma.ax : 0) + ax1[1]; S.z += (sma ? sma.axz : 0) + ax1[2]; S.applyMatrix4(g.torso.matrix);
+      y0.set(0, 1, 0).applyQuaternion(a.q).applyQuaternion(q2); yl.copy(y0); MJ.slap(M0, i, t, wl, yl, hand === 'vila' ? reach.f * (o1.sma && SM.SAKER[o1.sma.namn].ansikte ? 0.4 : 1) : 0);
+      if (yl.distanceToSquared(y0) > 1e-6) { H.quaternion.premultiply(q2.premultiply(q1.setFromUnitVectors(y0, yl)).premultiply(qT)); H.position.copy(W).sub(v1.copy(H.userData.wrist).applyQuaternion(H.quaternion)); }
       // (räcker armen inte till sträcks den, upp till en tredjedel: det syns inte, men en hand bredvid stången gör det)
       const hel = F.a + F.b - 0.4; const d = S.distanceTo(W); const lang = kl(IS.rakt(d / hel, IS.langd(i, a.l || 1), 0.04), 0, Bk.passar === o1 ? 1.5 : TANJ); const [fa, fb] = [F.a * lang, F.b * lang];
       if (d > hel * lang) { const f = W.clone(); langst(S, W, hel * lang); H.position.add(W.clone().sub(f)); o1.kort = Math.max(o1.kort || 0, d - hel * lang); }
@@ -652,6 +672,7 @@ export async function gym(o) {
       if (!o1.kla.linne) { const s = S.clone().addScaledVector(du, F.a * 0.48); if (A.sleeveKind === 'kort') { v.place(A.sleeve, S, s); A.cuff.position.copy(s); } else { v.place(A.sleeve, S, K); A.cuff.position.copy(K); } A.cuff.quaternion.setFromUnitVectors(V(0, 0, 1), du); }
       const dl = W.clone().sub(K).normalize(); x.svett.position.copy(W).addScaledVector(dl, -10); x.svett.quaternion.setFromUnitVectors(UPP, dl);
     });
+    o1.mjSvar = MJ.svar(M0, t, o1.mjReach, F.a + F.b);
     ansiktet(o1);
   }
   // Blicken: huvudet vrids mjukt mot det hen tittar på, så långt halsen räcker, och hen blinkar när blicken flyttas långt.
@@ -1173,7 +1194,7 @@ export async function gym(o) {
   // Fusket (rum-gym-fusk.js)
   const FU = fusk({ THREE, V, E, folk, nu: () => t, dt: () => dt, slump, stilla: o.calm || o.frys != null, huvudet, hall, blanda, TU });
   // Småsakerna (rum-gym-sma.js)
-  const SM = smasaker({ THREE, V, E, handQ, sp, slump, folk, nu: () => t });
+  const SM = smasaker({ THREE, V, E, handQ, sp, slump, folk, nu: () => t }); fler(SM, { V, sp });
   // Det de gör ihop: hejar runt mattan och lyfter er stång (rum-gym-ihop.js)
   const IH = ihop({
     jympa: () => JY.pagar(), V, E, ur, folk, SK, L, MATT, slump, nu: () => t, stilla: o.calm || o.frys != null, blanda, hall, ga, vandra, rang, star, hamtar, huvudet, MOT_EN, marklyft, lyftHojd, laddar, plats, BORTA, armar: { HANG, HOFT, KORS, EN, PEPP, APPLAD },

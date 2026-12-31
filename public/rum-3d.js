@@ -8294,7 +8294,7 @@ export async function figurer(canvas, opt = {}) {
   const MJ = mjukt({ THREE });
   const FLYT = { bal: 24, huvud: 26, hojd: 30, ben: 30, hand: 30, hart: 58, dans: 44 };
   const flyter = () => !(DA || opt.calm || STILL_BLICK);
-  const mj = (o) => o.mj || (o.mj = {});
+  const mj = (o) => o.mjM || (o.mjM = {});
   function flytKropp(o, t) {
     const { rotation: b, position: p } = o.torso;
     const h = o.hg.rotation;
@@ -8311,7 +8311,7 @@ export async function figurer(canvas, opt = {}) {
       for (let i = 0; i < 2; i++) { o.knees[i].rotation.x = x[i]; o.feet[i].rotation.x = x[i + 2]; }
     }
     // (ställs figuren som den var då, för en rökpuff, är svaret detsamma som i bilden)
-    const sv = o.svar;
+    const sv = o.mjSvar;
     if (!sv) return;
     const w = (1 - sovW(o, t)) * (o.st ? 1 - o.st.w : 1);
     b.x += sv.lean * w;
@@ -8474,7 +8474,7 @@ export async function figurer(canvas, opt = {}) {
       const { E } = armbageFri(KA, A, S, Wr, o.F.a, o.F.b, hp.pole);
       if (flyter()) {
         MJ.armbage(mj(o), `arm${o.arms.indexOf(A)}`, t, S, Wr, E);
-        A.reach = { s: A.s, d: Wr.clone().sub(A.S).sub(axD.set(0, o.hipY + 3, 0)) };
+        A.mjReach = { s: A.s, d: Wr.clone().sub(A.S).sub(axD.set(0, o.hipY + 3, 0)) };
       }
       const du = E.clone().sub(S).normalize();
       const sl = S.clone().add(du.clone().multiplyScalar(o.F.a * 0.48));
@@ -8518,7 +8518,7 @@ export async function figurer(canvas, opt = {}) {
         A.cig.userData.halo.scale.setScalar(8 + 7 * g);
       }
     }
-    if (flyter()) o.svar = MJ.svar(mj(o), t, o.arms.map((A) => A.reach), o.F.a + o.F.b);
+    if (flyter()) o.mjSvar = MJ.svar(mj(o), t, o.arms.map((A) => A.mjReach), o.F.a + o.F.b);
     mjukLapp(o, t);
   }
 
