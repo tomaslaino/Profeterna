@@ -16,7 +16,7 @@ export const STEREO = {
 // Stället sticker ut från väggen, och sitter därför lite närmare: så är de lika långt bort när man står framför.
 const RADER = 8;
 export const STALL = { x: 126, y: 100, w: 53, d: 31, n: RADER, steg: 9 };
-export const LAPP = { x: -136, y: 100, w: 58, h: 79, vrid: 0.01, topp: 4.6, marg: 4.8 };
+export const LAPP = { x: -136, y: 100, w: 58, h: 79, vrid: 0.01, topp: 4.6, marg: 5.7 };
 export const KASSETT = { w: 47, h: 29.5, t: 6.2 };
 export const MHZ = [87.5, 108.5];
 export const fack = (i) => ((STALL.n - 1) / 2 - i) * STALL.steg;
@@ -60,7 +60,7 @@ export function kassettBild(g, W, H, i, sida = 0, kvar = 1) {
 // Kanalerna på lappen (g är i cm, från lappens övre vänstra hörn)
 export function lappBild(g) {
   g.textBaseline = 'alphabetic';
-  KANALER.forEach((k, i) => { const y = LAPP.topp + (i + 1) * STALL.steg - 2; g.fillStyle = '#1c2a55'; g.textAlign = 'right'; skrivet(g, k.f.toFixed(1).replace('.', ','), 18.6, y, 13, 6.4); g.textAlign = 'left'; g.fillStyle = '#1b1a18'; skrivet(g, k.namn, 22, y, LAPP.w - 26, 7.6); });
+  KANALER.forEach((k, i) => { const y = LAPP.topp + (i + 1) * STALL.steg - 2; g.fillStyle = '#1c2a55'; g.textAlign = 'right'; skrivet(g, k.f.toFixed(1).replace('.', ','), 19.6, y, 13, 6.4); g.textAlign = 'left'; g.fillStyle = '#1b1a18'; skrivet(g, k.namn, 23, y, LAPP.w - 26, 7.6); });
 }
 
 // ---------- stommen ----------

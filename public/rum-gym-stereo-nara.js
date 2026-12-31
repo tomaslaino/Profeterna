@@ -56,7 +56,9 @@ export function stereonara({ el, MATT, D3, LJ, still, bild }) {
 
   // Visaren följer handen, och släpper man nära en kanal glider den in i den
   let glid = 0; const till = (p) => { cancelAnimationFrame(glid); if (still) { LJ.visare(p); return; } let t0 = 0; const s = (ms) => { const dt = t0 ? Math.min(0.05, (ms - t0) / 1000) : 0.016; t0 = ms; const x = LJ.S.p + (p - LJ.S.p) * (1 - Math.exp(-dt * 11)); const slut = Math.abs(x - p) < 0.0006; LJ.visare(slut ? p : x); if (!slut) glid = requestAnimationFrame(s); else LJ.drar(false); }; LJ.drar(true); glid = requestAnimationFrame(s); };
-  const valj = (id) => { till(LJ.pAv(id)); LJ.kanal(id); };
+  const valj = (id) => { valj.p = LJ.pAv(id); clearTimeout(valj.t); valj.t = setTimeout(() => { valj.p = null; }, 900); till(valj.p); LJ.kanal(id); };
+  // (piltangenterna: nästa kanal åt det hållet, räknat från den man är på väg till)
+  const hoppa = (n) => { LJ.start(); const p = valj.p ?? LJ.S.p; const k = KANALER.filter((x) => (LJ.pAv(x.id) - p) * n > 0.002).sort((a, b) => (a.f - b.f) * n)[0]; if (k) valj(k.id); };
   const dra = (b, ner, flytta, upp) => {
     b.addEventListener('pointerdown', (e) => { if (e.button) return; e.preventDefault(); e.stopPropagation(); b.setPointerCapture(e.pointerId); b.focus({ preventScroll: true }); LJ.start(); ner(e); });
     b.addEventListener('pointermove', (e) => { if (b.hasPointerCapture(e.pointerId)) flytta(e); }); const slut = (e) => { if (!b.hasPointerCapture(e.pointerId)) return; b.releasePointerCapture(e.pointerId); upp(); }; b.addEventListener('pointerup', slut); b.addEventListener('pointercancel', slut); b.addEventListener('click', (e) => e.stopPropagation());
@@ -68,7 +70,7 @@ export function stereonara({ el, MATT, D3, LJ, still, bild }) {
     dra(vol, (e) => { v0 = LJ.S.vol; a0 = vinkel(e); x0 = e.clientX; y0 = e.clientY; }, (e) => { if (e.pointerType === 'mouse') { const a = vinkel(e); let q = a - a0; if (q > Math.PI) q -= 2 * Math.PI; if (q < -Math.PI) q += 2 * Math.PI; a0 = a; v0 = kl(v0 + q / (1.5 * Math.PI)); LJ.volym(v0); } else LJ.volym(v0 + (e.clientX - x0 - e.clientY + y0) / 170); }, () => {}); }
   const stega = (n) => { LJ.start(); LJ.radioPa(); const p = kl(LJ.S.p + n * 0.1 / 21); LJ.visare(p); clearTimeout(stega.t); stega.t = setTimeout(() => { if (inne) till(LJ.fanga()); }, 600); }; const hoj = (n) => LJ.volym(LJ.S.vol + n * 0.05);
   const hjul = (e) => { e.preventDefault(); const n = Math.sign(e.deltaY || e.deltaX); if (e.target === vol) hoj(-n); else if (e.target === skala) stega(n); }; d.addEventListener('wheel', hjul, { passive: false });
-  const tangent = (e) => { if (!inne || e.metaKey || e.ctrlKey || e.altKey) return; const f = { ArrowLeft: () => stega(-1), ArrowRight: () => stega(1), ArrowUp: () => hoj(1), ArrowDown: () => hoj(-1) }[e.key]; if (!f) return; e.preventDefault(); f(); };
+  const tangent = (e) => { if (!inne || e.metaKey || e.ctrlKey || e.altKey) return; const f = { ArrowLeft: () => hoppa(-1), ArrowRight: () => hoppa(1), ArrowUp: () => hoj(1), ArrowDown: () => hoj(-1) }[e.key]; if (!f) return; e.preventDefault(); f(); };
   document.addEventListener('keydown', tangent);
   // Svepet mellan lappen, stereon och stället, i telefonen
   let ned = null; let svept = false; const ORDNING = ['lapp', 'allt', 'stall'];

@@ -726,8 +726,9 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   }
 
   // Stereon: visaren, bandet i luckan, lysdioderna … (lådan är med i bilden). ovan: som igen, men den nya följer med den
-  // gamla (syns: när den ska vara med)
-  function ovan(p, syns = null) { const m = p.material.clone(); const q = new THREE.Mesh(p.geometry, m); q.renderOrder = 12; q.visible = false; q.onBeforeRender = () => { m.color.copy(p.material.color); m.opacity = syns && !syns() ? 0 : p.material.opacity * over.uniforms.uTackning.value; }; p.add(q); ovanpa.push(q); }
+  // gamla (syns: när den ska vara med). Genomskinlig, för annars ritas den före bilden från nära håll och hamnar under.
+  // ton: lampornas ljus där, för det som inte är målat efter bilden.
+  function ovan(p, syns = null, ton = null) { const m = p.material.clone(); m.transparent = true; const q = new THREE.Mesh(p.geometry, m); q.renderOrder = 12; q.visible = false; q.onBeforeRender = () => { m.color.copy(p.material.color); if (ton) m.color.multiply(ton); m.opacity = syns && !syns() ? 0 : p.material.opacity * over.uniforms.uTackning.value; }; p.add(q); ovanpa.push(q); }
   const stereo = stereo3d({ THREE, MATT, ror, ovan, LATT }); affischer.band.ruta = stereo.ruta();
 
   // ---------- det som rör sig av sig självt ----------

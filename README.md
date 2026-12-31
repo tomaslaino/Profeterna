@@ -9229,11 +9229,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
     [scripts/rum/gym-stereo.js](scripts/rum/gym-stereo.js) (det som bakas in i bilden). Ändras lappens eller kassetternas
     text måste `dator`, `dator-band` och de andra vyerna räknas om.
   - **Aldrig nyare än nittiotalet.** Kassetterna är konserter från 1989 till 1999 ur Internet Archives konsertsamling, där
-    banden själva har sagt ja till att de sprids. Kanalerna är nittiotalskanaler, men de smyger in enstaka nyare låtar.
-    Därför läses kanalens egen låtlista var tjugonde sekund (`vakta`), och är låten från 2000 eller senare (`NYA`) hörs en
-    reservkanal tills den är slut. `NYA` kommer ur sexton dagars låtlistor, där varje låts år är uppslaget.
+    banden själva har sagt ja till att de sprids. Kanalerna är nittiotalskanaler, men de smyger in enstaka nyare låtar,
+    hårdrockskanalen nästan var tionde. Därför läses kanalens egen låtlista var femtonde sekund (`vakta`), och är låten från
+    2000 eller senare (`NYA`) hörs en åttiotalskanal tills den är slut. Reservernas listor läses likadant. `NYA` kommer ur
+    sexton dagars låtlistor, där varje låts år är uppslaget. En kanal utan låtlista går inte att vakta, och därför är
+    ingen sådan med. Lägger en kanal in en ny låt som inte står i `NYA` hörs den ändå.
   - **Ljudet** går genom Web Audio: kassetterna är jämnade i styrka (`NIVA`), en låt som inte går att hämta hoppas över, och
-    svarar inte kanalen spelas reserven. Affärens radio tystnar när man går ner och sätts på igen när man går upp. Det som
+    svarar inte kanalen tar reserven över. Affärens radio tystnar när man går ner och sätts på igen när man går upp. Det som
     var på och volymen finns kvar till nästa besök (`localStorage`, `rum-gym-stereo`).
   - **Kameran** står still och bilden flyttas i stället i sidled, så att den bakade bilden stämmer hela vägen (`tg` och
     `mitt`). I provläget: `__gym.LJUD` och `__gym.STN`.
