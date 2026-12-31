@@ -15,6 +15,7 @@ import { STEREO, STALL, LAPP, FRAMME, fack, lappRad, skalaX, naraVyn } from './r
 
 const TRAFF = 26; // så höga måste raderna vara för att gå att träffa, i bildpunkter
 const FINGER = 40; // och så stora görs knapparna, om det finns plats
+const KANT = 225; // så långt ut åt sidorna räcker bilden från nära håll, i cm (VY i rum-gym-lokal.js)
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 export function stereonara({ el, MATT, D3, LJ, still, bild }) {
@@ -28,7 +29,8 @@ export function stereonara({ el, MATT, D3, LJ, still, bild }) {
   // Vyerna: allt på en gång, och är det för litet en i taget
   function vyer() {
     const a = W / H; const ta = (x, y, hw, hh) => ({ x, y, t: Math.max(hh, hw / a) / D }); const allt = ta(0, 0, 178, 101); if ((STALL.steg * H) / (2 * allt.t * D) >= TRAFF) return { allt };
-    const [lx, ly] = lapp(0, 0); const [sx, sy] = stall(0, 0); return { allt: ta(0, a < 1 ? -4 : 0, 119, 101), lapp: ta(lx, ly, 37, 47), stall: ta(sx, sy, 37, 47) };
+    const [lx, ly] = lapp(0, 0); const [sx, sy] = stall(0, 0); const t = Math.max(47, 37 / a); const vid = (x) => Math.sign(x) * Math.min(Math.abs(x), Math.max(0, KANT - t * a)); // (inte utanför närbilden)
+    return { allt: ta(0, a < 1 ? -4 : 0, 119, 101), lapp: ta(vid(lx), ly, 37, 47), stall: ta(vid(sx), sy, 37, 47) };
   }
   let V = vyer();
   function ga(n, nu = false) { har = V[n] ? n : 'allt'; Object.assign(mal, V[har]); klar = false; if (nu || still) Object.assign(vy, mal); lagg(); if (still && inne) bild(); }

@@ -59,4 +59,4 @@ export const KANALER = [
 const rent = (s) => String(s || '').toLowerCase().replace(/\s*[([].*$/, '').replace(/\s+(feat|ft|featuring|vs|pres|with)\b.*$/, '').replace(/[^\p{L}\p{N}]+/gu, '');
 export const latnyckel = (artist, lat) => `${rent(artist)}|${rent(lat)}`;
 // Låtarna som kanalerna spelar fast de är från 2000 eller senare (ur kanalernas listor för en vecka, 2026-12-31)
-export const NYA = new Set([]);
+export const NYA = new Set(['3doorsdown|kryptonite']);

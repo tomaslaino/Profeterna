@@ -210,12 +210,14 @@ export function sacken(G) {
   {
     const x = []; const topp = V(KROK.x, KROK.y + 30, MATT.BAK + 5);
     for (const i of [0, 1]) { const q = spiken(i).p; const b = V(q.x, q.y + 9, q.z - 4); for (const d of [-2, 2]) { const u = b.clone().add(V(d, 0, 0)); const g = new THREE.CylinderGeometry(0.55, 0.55, u.distanceTo(topp), 5); g.applyQuaternion(Q().setFromUnitVectors(UPP, topp.clone().sub(u).normalize())); const c = u.add(topp).multiplyScalar(0.5); x.push(farga(g.translate(c.x, c.y, c.z), '#d9cfb4')); } }
-    ihop(x, lader, snoren); const sp1 = new THREE.Group(); L.ror.add(sp1); ihop([farga(new THREE.CylinderGeometry(1.3, 1.3, 12, 10).rotateX(Math.PI / 2).translate(topp.x, topp.y, topp.z), '#8d9190'), farga(new THREE.CylinderGeometry(3, 3, 1.4, 12).rotateX(Math.PI / 2).translate(topp.x, topp.y, topp.z + 6), '#a4a9a8')], stal, sp1);
+    ihop(x, lader, snoren); const sp1 = new THREE.Group(); L.ror.add(sp1); L.ovan(ihop([farga(new THREE.CylinderGeometry(1.3, 1.3, 12, 10).rotateX(Math.PI / 2).translate(topp.x, topp.y, topp.z), '#8d9190'), farga(new THREE.CylinderGeometry(3, 3, 1.4, 12).rotateX(Math.PI / 2).translate(topp.x, topp.y, topp.z + 6), '#a4a9a8')], stal, sp1));
   }
   function hanger() { hsk.forEach((g, i) => { const k = spiken(i); L.ror.add(g); g.position.copy(k.p); g.quaternion.copy(handQ(k.y, k.z)); g.visible = true; }); snoren.visible = true; }
   function tar(o1) { o1.handskar = true; hsk.forEach((g, i) => { o1.g.fig.add(g); o1.arm[i].H.handske = g; }); snoren.visible = false; }
   function slapper(o1) { o1.handskar = false; for (const x of o1.arm) delete x.H.handske; hanger(); }
   hanger();
+  // (de hänger kvar när kameran går fram till stereon bredvid)
+  for (const x of [...hsk, snoren]) for (const m of [...x.children]) L.ovan(m, () => snoren.visible);
 
   // ---------- boxaren ----------
 
