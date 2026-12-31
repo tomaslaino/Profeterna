@@ -18,6 +18,9 @@
 .rf-tag.drar { pointer-events: auto; }
 .rf-lager { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .rf-scen > svg { overflow: hidden; }
+/* (det gamla huset tonas bort när det nya är hopsatt, bara om det inte hann bli klart i förväg: rita i rum-fasad.js) */
+.rf-over { pointer-events: none; animation: rf-over 0.42s ease both; }
+@keyframes rf-over { to { opacity: 0; } }
 
 /* in och ut genom dörren: fasaden tonar fram och man tar ett steg bakåt från dörren, och in igen mot
    den (--dorr-x och --dorr-y: dörrens mitt i fönstret, satt i rum-fasad.js) */

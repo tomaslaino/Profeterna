@@ -1713,7 +1713,9 @@ export function pyntSaker(mat = (c, o = {}) => new THREE.MeshPhysicalMaterial(Ob
     return g;
   }
 
-  return { stjarna, ljusstake, girlang, snoflingor, konstsno, agg, paskris, vimplar, blommor, lyktor, pumpa, vav, krans, halmstjarna, julbock, serpentiner, ballonger, kycklingar, bjorkris, stang, kraftfat, fladdermoss };
+  // (riset och rosetten för sig: granen på trottoaren, rum-fasad-hus.js)
+  const rosetten = (k) => mesh(rosett('#8c0c16', k), m('#ffffff', { vertexColors: true, roughness: 0.8, sheen: 0.6, sheenColor: '#d42a2a', sheenRoughness: 0.5, side: THREE.DoubleSide }));
+  return { riset: granris, rosetten, stjarna, ljusstake, girlang, snoflingor, konstsno, agg, paskris, vimplar, blommor, lyktor, pumpa, vav, krans, halmstjarna, julbock, serpentiner, ballonger, kycklingar, bjorkris, stang, kraftfat, fladdermoss };
 }
 
 // Mörkret (0–1, lysröret släckt) på pyntet: det som inte lyser mörknar som väggen, och skenet kring det

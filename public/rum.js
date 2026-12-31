@@ -5053,6 +5053,18 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     });
   }
 
+  // Det huset utifrån beror på av rummet: om affären är stängd för natten, och vilken högtid det är (julgranen och
+  // girlangen ute till jul). forberedFasad: huset läggs ihop medan man är inne (forbered i rum-fasad.js), när rummet är
+  // färdigt och när handen kommer till dörren.
+  const fasadLage = () => ({
+    natt: () => (window.RumFolk && RumFolk.nattGrad ? RumFolk.nattGrad() : 0),
+    hogtid: () => (R.inr && R.inr.pyntNamn ? R.inr.pyntNamn() : null),
+  });
+  function forberedFasad() {
+    if (!R.on || R.fasad || !window.RumFasad || !RumFasad.forbered) return;
+    RumFasad.forbered(R.el.clientWidth || innerWidth, R.el.clientHeight || innerHeight, fasadLage());
+  }
+
   // ---------- fasaden ----------
   //
   // Ett klick på namnet på dörren och man står ute på trottoaren och ser affären utifrån (rum-fasad.js): huset vid
@@ -5089,16 +5101,14 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (R.zoom) zoomTv(false);
     if (R.vnara) zoomVideo(false);
     const f = RumFasad.bygg(R.el, {
+      ...fasadLage(),
       // (i gängets egen duk, när den står i skyltfönstret: glas)
       gang: (ut) => R.fig && R.fig.utifran ? R.fig.utifran(ut, now(), neonOn(now())) : false,
       // (lika ofta som gänget ritas inne, KVAL)
       takt: () => (KVAL[R.kval] || KVAL[0]).takt,
       neon: () => neonOn(now()),
-      natt: () => (window.RumFolk && RumFolk.nattGrad ? RumFolk.nattGrad() : 0),
       // högtidspyntet i fönstret och på dörren, utifrån (rum-inredning.js)
       pynt: (namn, x) => (R.inr && R.inr.pyntUtifran ? R.inr.pyntUtifran(namn, x) : null),
-      // (och vilken högtid det är: julgranen och girlangen ute till jul)
-      hogtid: () => (R.inr && R.inr.pyntNamn ? R.inr.pyntNamn() : null),
       // veckans löpsedel i stället på trottoaren (rum-affischer.js; samma som hänger hos Hasse Backe)
       sedel: () => (R.saker && R.saker.sedel ? R.saker.sedel() : null),
       calm: () => RORELSE_AV.matches,
@@ -8897,10 +8907,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       const a = !R.kup && sakVid(e.target, '.rum-sak, .rum-tag');
       hot(a ? a.dataset.nav : null);
       if (a && a.id === 'rum-helgarderat') forberedTidning();
+      if (a && a.id === 'rum-dorrnamn') forberedFasad();
     });
     // tidningen hämtar notiserna och analyserna redan när fingret sätts på den
     el.addEventListener('pointerdown', (e) => {
       if (e.target.closest('#rum-helgarderat')) forberedTidning();
+      if (e.target.closest('#rum-dorrnamn')) forberedFasad();
     }, { passive: true });
     el.addEventListener('click', (e) => {
       // Namnet leder till rummet, där man redan är. Som länk blev det en rad i historiken som nästa
@@ -9235,7 +9247,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     // Farten bedöms (kanna) först när också datorn på disken har startat, eller efter tjugo sekunder. I datorn
     // räknades förut hacket medan delarna startade, och en dator som hade mycket annat att göra gick ner till
     // det enklaste i onödan, för tre dagar.
-    Promise.race([ready.catch(() => {}).then(turTom), new Promise((r) => setTimeout(r, 20000))]).then(() => { R.framme = true; });
+    Promise.race([ready.catch(() => {}).then(turTom), new Promise((r) => setTimeout(r, 20000))]).then(() => {
+      R.framme = true;
+      // (när allt i rummet har kommit på plats läggs huset utifrån ihop, så att det är färdigt när man går ut)
+      setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(forberedFasad, { timeout: 4000 }) : forberedFasad()), 2500);
+    });
     if (still()) {
       // en fast bild: allt på samma tid, och klar när datan och gänget är
       // ritade (och i telefonen resten av 3D-delarna, tur)
