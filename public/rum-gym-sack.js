@@ -235,7 +235,7 @@ export function sacken(G) {
     const r = V(0, 0, 0);
     o1.bx = {
       S, vS: [0, 0, 0], st, k, add: {}, w: 9, fi: Math.atan2(M.x - o1.x, M.z - o1.z), D: st.D, Dn: null, b: 0, studs: 0, studsM: 1,
-      fot: o1.P.f.map((x) => { r.set(0, 0, 1).applyQuaternion(x.q); return { x: x.p.x, z: x.p.z, vr: Math.atan2(r.x, r.z), v: 0, y: 0 }; }), steg: null, flykt: null, spark: null, vin: null, sank: 0, sankV: 0, efter: 0, hopp: 0, und: 0, undV: 0, traff: 0,
+      fot: o1.P.f.map((x) => { r.set(0, 0, 1).applyQuaternion(x.q); return { x: x.p.x, z: x.p.z, vr: Math.atan2(r.x, r.z), v: 0, y: 0 }; }), steg: null, flykt: null, spark: null, vin: null, sank: 0, sankV: 0, tak: M.fi + 0.52, efter: 0, hopp: 0, und: 0, undV: 0, traff: 0,
       arm: [0, 1].map(() => ({ nu: 'gard', fr: null, f: 1, tid: 0.2, T: nu(), wb: 0, wt: 0, typ: null, y: 0, nar: 9, djup: 0 })), blick: null, forra: [], par: 0, v: 1, vs: 1, val: st.val, tempo: 1,
     };
     return o1.bx;
@@ -318,7 +318,8 @@ export function sacken(G) {
     const X = o1.bx; const { F } = o1; const st = X.st; const t = nu(); const d = Math.min(dt(), 0.05); const an = andas(o1); const fl = o1.flas;
     // var hen står: framför säcken där den brukar hänga, och en aning efter den
     const [om] = mot(X.S); const D = X.Dn == null ? X.D : X.Dn; const mx = M.x + 0.2 * (C.x - M.x); const mz = M.z + 0.2 * (C.z - M.z);
-    const mal = [mx - Math.sin(X.fi) * D, mz - Math.cos(X.fi) * D]; const S = X.S; const n = Math.max(1, Math.ceil(d * 120)); const h = d / n; const borta = X.snurr ? 0 : Math.max(...X.fot.map((x, j) => (X.spark && X.spark.j === j ? 0 : Math.hypot(x.x - S.x, x.z - S.z)))); X.efter = mjuk((borta - 44) / 40); const wS = (X.wS || (X.par ? 4 : 5.4)) * (1 - 0.55 * X.efter); if (X.efter && !X.spark) for (const j of [0, 1]) X.vS[j] *= Math.exp(-d * 7 * X.efter); const wV = X.wV || 7;
+    { const g = inom(M.fi + 9); X.tak += (g - X.tak) * (1 - Math.exp(-d * 2.6)); } const fi = Math.min(X.fi, X.tak); // (och går undan för den som ska förbi)
+    const mal = [mx - Math.sin(fi) * D, mz - Math.cos(fi) * D]; const S = X.S; const n = Math.max(1, Math.ceil(d * 120)); const h = d / n; const borta = X.snurr ? 0 : Math.max(...X.fot.map((x, j) => (X.spark && X.spark.j === j ? 0 : Math.hypot(x.x - S.x, x.z - S.z)))); X.efter = mjuk((borta - 44) / 40); const wS = (X.wS || (X.par ? 4 : 5.4)) * (1 - 0.55 * X.efter); if (X.efter && !X.spark) for (const j of [0, 1]) X.vS[j] *= Math.exp(-d * 7 * X.efter); const wV = X.wV || 7;
     for (let i = 0; i < n; i++) {
       for (const [j, namn] of [[0, 'x'], [1, 'z']]) { X.vS[j] += ((mal[j] - S[namn]) * wS * wS - 2 * wS * X.vS[j]) * h; S[namn] += X.vS[j] * h; }
       const mv = Math.atan2(lerp(M.x, C.x, 0.35) - S.x, lerp(M.z, C.z, 0.35) - S.z) + (X.vand || 0); X.vS[2] += (vinkel(S.vr, mv) * wV * wV - 2 * wV * X.vS[2]) * h; S.vr += X.vS[2] * h;
@@ -586,7 +587,7 @@ export function sacken(G) {
 
   // Hur långt runt säcken hen kan gå: från väggen till rakt från sidan. Dit bara när ingen är på väg till plattformen, för
   // då står hen i vägen.
-  const inom = (fi) => kl(fi, M.fi - 0.22, folk.some((x) => x.bx !== o1bx() && (x.x < -190 || (x.mal && x.mal[0] < -190))) ? M.fi + 0.3 : M.fi + 0.52);
+  const inom = (fi) => kl(fi, M.fi - 0.22, folk.some((x) => x.bx !== o1bx() && (x.x < -190 || (x.mal && x.mal[0] < -190))) ? M.fi + 0.2 : M.fi + 0.52);
   const o1bx = () => (vem ? vem.bx : null);
   // Står i gard och flyttar sig runt säcken. (Kommer den tillbaka duckar den som såg det.)
   function* garde(o1, tid) {
