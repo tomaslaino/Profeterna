@@ -23,7 +23,7 @@ const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
 
 // Dit man går för att titta på något: nod i nätet (rum-gym-ihop.js), hur man står, och vad man tittar på.
 const TITTAR = {
-  sten: { nod: 'sten', pa: [290, 305, -330] }, gatan: { nod: 'r3', pa: [622, 452, -330] },
+  sten: { nod: 'sten', pa: [272, 305, -330] }, gatan: { nod: 'r3', pa: [572, 452, -330] },
 };
 // Var och ens sätt: poserna hen har för sig, hur många det blir per besök, hur länge var och en hålls, hur hårt, och minen.
 // Alla görs en gång innan någon kommer igen. DL gör det grundligt, DT byter hela tiden och är nöjd från början, DJ kollar

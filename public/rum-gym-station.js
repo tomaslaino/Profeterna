@@ -26,11 +26,11 @@ const KVAR = 15; // så länge ringarna ligger kvar om man inte väljer, i sekun
 // nod: platserna i nätet (rum-gym-ihop.js) som ska vara fria. ring: mitten och halva bredden och djupet, i cm. sak: det som
 // står där (x, y och z från och till), så att det också går att trycka på.
 const STATIONER = {
-  bank: { etikett: 'Bänkpressen', nod: ['bank'], ring: [354, 84, 78, 62], sak: [258, 538, 0, 150, -80, 50] },
-  platt: { etikett: 'Skivstången', nod: ['tredje'], ring: [-476, 124, 116, 44], sak: [-656, -296, 0, 92, -20, 160] },
-  rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-415, 273, 60, 46], sak: [-455, -375, 0, 12, 238, 313] },
-  sack: { etikett: 'Boxningssäcken', nod: ['sack', 'handskar'], ring: [-190, -100, 66, 58], sak: [-231, -149, 50, 320, -110, -110] },
-  spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-416, -200, 78, 62], sak: [-472, -276, 48, 392, -322, -322] },
+  bank: { etikett: 'Bänkpressen', nod: ['bank'], ring: [324, 84, 78, 62], sak: [228, 508, 0, 150, -80, 50] },
+  platt: { etikett: 'Skivstången', nod: ['tredje'], ring: [-416, 124, 116, 44], sak: [-596, -236, 0, 92, -20, 160] },
+  rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-350, 273, 60, 46], sak: [-390, -310, 0, 12, 238, 313] },
+  sack: { etikett: 'Boxningssäcken', nod: ['sack', 'handskar'], ring: [-190, -112, 66, 58], sak: [-231, -149, 50, 320, -122, -122] },
+  spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-400, -200, 78, 62], sak: [-450, -266, 48, 392, -322, -322] },
   matta: { etikett: 'Situps på mattan', nod: [], ring: [0, 128, 62, 84], sak: [-85, 85, 0, 8, 2, 250] },
 };
 

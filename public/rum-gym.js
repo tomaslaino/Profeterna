@@ -131,16 +131,16 @@ export function tjanst(adress) {
 // start: dit man tittar när man har kommit in, i radianer: bänken, för där är det nästan alltid någon (mitt i rummet är det tomt fyra gånger av fem).
 export const MATTEN = {
   dator: {
-    TAK: 610, BAK: -330, SB: 846, namn: { x: -462, y: 474, fs: 46 }, fonster: { x: 622, y: 452, s: 1 },
-    bank: { x: 398, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
-    platt: { x: -476, z: 60, w: 400, d: 230, h: 7 }, tredje: { x: -476, z: 82, vr: 0.32 },
-    matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-440, 50, 500], [0, 50, 500, 0.45], [432, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8, kant: 0.64 },
-    trappa: { x0: -846, x1: -736, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[660, 10], [712, 15]], spegel: { x: -374, y: 220, w: 196, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -110, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
-    hink: { x: 746, z: -240, ror: -240 }, affisch: { x: 708, y: 295, w: 130 }, sten: { x: 290, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 574, y: 226 },
-    tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 290, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
-    kamera: { fov: 26, p: [0, 272, 1650], m: [0, 246, 0], minst: 1.8, kant: 0.64 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8, kant: 0.7 },
+    TAK: 610, BAK: -330, SB: 756, namn: { x: -424, y: 474, fs: 42 }, fonster: { x: 572, y: 452, s: 1 },
+    bank: { x: 368, z: -14, vr: -0.42, y: 44, fram: 62, bak: -58, stolpe: 84, krok: { y: 142, z: -66 }, pall: 16, pass: -196 },
+    platt: { x: -416, z: 60, w: 400, d: 230, h: 7 }, tredje: { x: -416, z: 82, vr: 0.24 },
+    matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-384, 50, 500], [0, 50, 500, 0.45], [400, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8, kant: 0.572 },
+    trappa: { x0: -756, x1: -646, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[570, 10], [622, 15]], spegel: { x: -358, y: 220, w: 184, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -122, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
+    hink: { x: 656, z: -240, ror: -240 }, affisch: { x: 622, y: 295, w: 130 }, sten: { x: 272, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 526, y: 226 },
+    tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 272, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
+    kamera: { fov: 23, p: [0, 272, 1650], m: [0, 250, 0], minst: 1.9, kant: 0.572 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8, kant: 0.7 },
     hog: {
-      start: 0.19, kamera: { fov: 30, p: [0, 272, 1650], m: [0, 246, 0], minst: 0.54, kant: 0.465 }, lyft: { fov: 29.5, p: [0, 272, 1700], m: [0, 246, 0], minst: 0.56, kant: 0.46 },
+      start: 0.18, kamera: { fov: 38, p: [0, 272, 1650], m: [0, 250, 0], minst: 0.5, kant: 0.385 }, lyft: { fov: 29.5, p: [0, 272, 1700], m: [0, 246, 0], minst: 0.56, kant: 0.4 },
       nere: { fov: 33, p: [0, 152, 950], m: [0, 196, -100], minst: 0.56, kant: 0.66 },
     },
     ljus: { p: [40, 900, 380], m: [0, 0, -30], styrka: 5.5, vinkel: 47 }, ljusnere: { p: [20, 760, 330], m: [0, 0, 90], styrka: 4.2, vinkel: 47 },
@@ -148,12 +148,12 @@ export const MATTEN = {
     // och bakom allt till den tredje platsen (fran), och fram därifrån; från mattan till bänken, och bredvid mattan.
     // vila: där man väntar. andan: bredvid mattan, där den som har gjort sina tio hämtar andan.
     vag: {
-      runt: [[532, 112], [584, 10], [610, -92], [574, -204]], vanster: [[324, -232], [248, -130], [252, 0]], hit: [[324, -240], [80, -206], [-24, -60]], fran: [[324, -240], [90, -222], [-165, -222], [-286, -180], [-296, -66]],
-      fram: [[-296, -66], [-185, 28], [-70, -22], [190, 40]], framfor: [[190, 84]], bredvid: [[-296, -66], [-180, 10]],
+      runt: [[502, 112], [554, 10], [580, -92], [544, -204]], vanster: [[294, -232], [218, -130], [222, 0]], hit: [[294, -240], [80, -206], [-24, -60]], fran: [[294, -240], [90, -222], [-165, -222], [-286, -180], [-296, -78]],
+      fram: [[-296, -78], [-206, -34], [-142, 14], [-70, -22], [160, 40]], framfor: [[164, 84]], bredvid: [[-296, -78], [-206, -34], [-142, 6]],
     },
-    vila: [{ x: 618, z: 172, vr: -0.75 }, { x: 230, z: 226, vr: 0.3 }], andan: { x: -196, z: 206, vr: 0.4 },
+    vila: [{ x: 588, z: 172, vr: -0.75 }, { x: 224, z: 226, vr: 0.3 }], andan: { x: -180, z: 206, vr: 0.4 },
     // rep: där man hoppar hopprep, boll: medicinbollen på golvet (vr: hur man står när man tar upp den), situps: höften och åt vilket håll fötterna är
-    rep: { x: -415, z: 238, vr: 0.3 }, boll: { x: -246, z: 66, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
+    rep: { x: -350, z: 238, vr: 0.3 }, boll: { x: -196, z: 96, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
   },
 };
 
