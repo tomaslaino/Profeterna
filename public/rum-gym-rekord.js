@@ -46,9 +46,12 @@ export function rekordet(G) {
     });
     return P;
   }
+  // (lastar: står böjd över en skiva, och ingen går för nära)
   const gor = function* (tid, f) { for (let u = 0; u < 1;) { u = Math.min(1, u + G.dt() / tid); f(u); yield; } };
   // Upp från väggen, och ner igen
-  function* lyfter(o1, pl, upp) {
+  function* lyfter(...x) { x[0].lastar = true; try { yield* lyfter1(...x); } finally { x[0].lastar = false; } }
+  function* skjuter(...x) { x[0].lastar = true; try { yield* skjuter1(...x); } finally { x[0].lastar = false; } }
+  function* lyfter1(o1, pl, upp) {
     const fr = pl.C0; const q0 = pl.q0;
     if (upp) { yield* gor(0.95, (u) => { o1.P = tar(o1, fr, mj(u), mj((u - 0.15) / 0.85)); }); pl.lage = 'hand'; pl.hos = o1; }
     const q1 = narmast(yaw(o1.vr), q0);
@@ -59,7 +62,7 @@ export function rekordet(G) {
   const pa = (x) => { const [a, b] = G.lokalt(B, x, St.z); return V(a, St.y, b); };
   const plats = (s) => { const [x, z] = G.lokalt(B, s * (X1 + 46), B.krok.z); return { x, z, vr: B.vr - (s * Math.PI) / 2 }; };
   // På stången, och av den igen
-  function* skjuter(o1, pl, dit) {
+  function* skjuter1(o1, pl, dit) {
     const s = pl.w.sida; const q1 = narmast(Q(0, B.vr, 0), yaw(o1.vr)); const q0 = yaw(o1.vr); const ute = pa(s * X1); const inne = pa(s * X0);
     const hand = (w) => tar(o1, (P) => { const c = barpunkt(o1, P).lerp(ute, w); pl.C.copy(c); return c; }, 0, 1, 0.1 * w); const pastang = (w) => { o1.P = tar(o1, pl.C.copy(ute).lerp(inne, w).clone(), 0, 1, 0.1 + 0.2 * w); };
     if (!dit) { yield* gor(0.8, (u) => { o1.P = tar(o1, inne, 0, mj(u), 0.3 * mj(u)); }); av(pl, o1); yield* gor(0.75, (u) => pastang(1 - mj(u))); }
@@ -80,31 +83,38 @@ export function rekordet(G) {
   }
   const lastat = () => RE.skivor.every((x) => x.lage === 'pa');
   // hämtar skiva i och skjuter på den. Kommer skulden emellan innan hen har tagit den blir det inget
-  function* lasta(o1, i) {
+  function* lasta(o1, i) { try { yield* lastar(o1, i); } finally { o1.upptar = null; } }
+  // (upptar: där hen ska stå, vid väggen och vid stången, ställer sig ingen annan så länge)
+  const tarPlats = (o1, pl) => { const S = plats(pl.w.sida); o1.upptar = [pl.w.st, [S.x, S.z]]; };
+  function* lastar(o1, i) {
     const pl = RE.skivor[i]; const stopp = () => G.avbryt(o1) || !MU.hors() && pl.lage === 'vagg'; if (pl.lage !== 'vagg' || stopp()) return; const [x, z] = pl.w.st;
     // (den andra väntar tills det är fritt framför skivorna)
     if (i) yield* G.hall(o1, () => { o1.blick = G.huvudet(RE.vem); return G.star(o1); }, () => stopp() || RE.skivor[0].lage === 'pa' || (RE.skivor[0].lage === 'hand' && Math.hypot(RE.vem.x - x, RE.vem.z - z) > 170));
-    o1.blick = null; if (stopp()) return; yield* G.ga(o1, [...G.vag(o1, 'r4'), [x, z]], 2.75, pl.C0); o1.var = 'runda'; if (stopp()) return;
+    o1.blick = null; if (stopp()) return; tarPlats(o1, pl); yield* G.ga(o1, [...G.vag(o1, 'r4'), [x, z]], 2.75, pl.C0); o1.var = 'runda'; if (stopp()) return;
     yield* lyfter(o1, pl, true); const S = plats(pl.w.sida); yield* G.ga(o1, [...G.vag(o1, pl.w.sida > 0 ? 'r2' : 'v2'), [S.x, S.z]], S.vr, V(...pa(pl.w.sida * X0).toArray()), barande); o1.var = 'runda';
     yield* skjuter(o1, pl, true); o1.blick = null;
   }
   // De som ska tillbaka till väggen: de två som är lediga, en i taget
   const kvar = () => RE.skivor.find((x) => x.lage === 'pa' && !x.tas);
-  const plockar = (o1) => RE.fas === 'plockar' && Boolean(kvar()) && o1.slut < 0.5 && !o1.vill && !folk.some((x) => x !== o1 && x.plockar) && !Bk.pressar;
+  const plockar = (o1) => RE.fas === 'plockar' && Boolean(kvar()) && o1.slut < 0.5 && !o1.vill && !folk.some((x) => x !== o1 && x.plockar) && !Bk.pressar && !G.utslagen();
   function* plocka(o1) {
-    const pl = kvar(); pl.tas = true; o1.plockar = true; G.slapp(o1); const S = plats(pl.w.sida);
+    const pl = kvar(); pl.tas = true; o1.plockar = true; tarPlats(o1, pl); G.slapp(o1); const S = plats(pl.w.sida);
     try {
       yield* G.ga(o1, [...G.vag(o1, pl.w.sida > 0 ? 'r2' : 'v2'), [S.x, S.z]], S.vr, V(...pa(pl.w.sida * X0).toArray())); o1.var = 'runda'; if (G.avbryt(o1)) return;
       yield* skjuter(o1, pl, false); const [x, z] = pl.w.st; yield* G.ga(o1, [...G.vag(o1, 'r4'), [x, z]], 2.75, pl.C0, barande); o1.var = 'runda'; yield* lyfter(o1, pl, false);
-    } finally { pl.tas = false; o1.plockar = false; }
+    } finally { pl.tas = false; o1.plockar = false; o1.upptar = null; }
     if (!G.avbryt(o1)) yield* G.bort(o1);
   }
+
+  // Står o1 där den som bär ska fram? Då flyttar hen på sig (rum-gym.js), annars väntar de på varandra.
+  const intill = (o1, v) => v.some((b, i) => { const a = i ? v[i - 1] : b; const [dx, dz] = [b[0] - a[0], b[1] - a[1]]; const u = kl(((o1.x - a[0]) * dx + (o1.z - a[1]) * dz) / Math.max(1, dx * dx + dz * dz)); return Math.hypot(a[0] + dx * u - o1.x, a[1] + dz * u - o1.z) < 84; });
+  const iGangen = (o1) => pagar() && !o1.vill && folk.some((x) => x !== o1 && (x.plockar || (RE.fas === 'lastar' && (x === RE.vem || x === Bk.passar))) && (x.vantar || (x.star && x.vart)) && intill(o1, x.vantar || x.kvar()));
 
   // ---------- setet ----------
 
   // få, långsamma och tunga (U: rum-gym-pass.js)
   function upplagg(U) { if (RE.fas !== 'lastar' || !lastat()) { if (RE.fas === 'lastar') RE.fas = RE.skivor.some((x) => x.lage !== 'vagg') ? 'plockar' : null; return U; } RE.fas = 'lyfter'; return { ...U, antal: 3, fast: true, korta: 0, ner: U.ner * 1.12, upp: U.upp * 1.3, botten: 0.05, topp: 0.5, tr: (n) => 0.5 + 0.17 * n }; }
-  const lyfter1 = () => RE.fas === 'lyfter';
+  const iGang = () => RE.fas === 'lyfter';
   // (hen väntar med att lägga sig tills alla är på plats, men inte hur länge som helst)
   const vantar = (s) => RE.fas === 'lastar' && lastat() && !RE.framme && s < 24;
   // Den sista: stången är nere vid bröstet. Den går upp till hälften, står nästan still, och går sedan hela vägen, så länge det låter
@@ -155,5 +165,5 @@ export function rekordet(G) {
   }
   function steg() { if (RE.fas === 'plockar' && RE.skivor.every((x) => x.lage === 'vagg')) RE.fas = null; if (RE.fas === 'lastar' && Bk.pressar !== RE.vem) RE.fas = RE.skivor.some((x) => x.lage !== 'vagg') ? 'plockar' : null; }
 
-  return { nar, lasta, upplagg, sista, klart, hejas, hejar, plockar, plocka, steg, stall, pagar, lyfter: lyfter1, vantar, RE };
+  return { nar, lasta, upplagg, sista, klart, hejas, hejar, plockar, plocka, iGangen, steg, stall, pagar, lyfter: iGang, vantar, RE };
 }

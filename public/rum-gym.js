@@ -798,7 +798,7 @@ export async function gym(o) {
     let vantat = 0; let mote = null; let motT = 0; let stopp = false; o1.brom = 1;
     // (någon har ställt sig på vägen sedan hen gick: stannar och tar en annan väg. Så också när två släpper förbi varandra
     // och ingen av dem har någonstans att kliva åt sidan)
-    const imur = () => (o1.klev || !o1.vart ? null : andra(o1).find((x) => !x.vart && Math.hypot(ex - x.x, ez - x.z) > 110 && Math.hypot(o1.x - x.x, o1.z - x.z) > 74 && [0.5, 0.8, 1.1, 1.4].some((u) => { const p = o1.vart(u); return Math.hypot(p.x - x.x, p.z - x.z) < 58; })) || null);
+    const imur = () => (o1.klev || !o1.vart ? null : andra(o1).find((x) => !x.vart && Math.hypot(ex - x.x, ez - x.z) > (x.lastar ? 60 : 110) && Math.hypot(o1.x - x.x, o1.z - x.z) > 74 && [0.5, 0.8, 1.1, 1.4].some((u) => { const p = o1.vart(u); return Math.hypot(p.x - x.x, p.z - x.z) < 58; })) || null);
     while (b < M + 0.96) {
       // (släpper förbi: stannar när båda fötterna är i golvet, och går vidare när det är fritt)
       const b1 = b; o1.vart = kort ? null : (u) => pos(pl.s(kl(b1 + u * T.takt * fart1 * (1 - 0.27 * tung), 0, M)));
@@ -809,7 +809,7 @@ export async function gym(o) {
         const s = IH.stegAt(o1, mote); if (s) { const kvar = o1.kvar(); const l = ([x, z]) => Math.hypot(x - s.n[0], z - s.n[1]); let i = 0; kvar.forEach((p, j) => { if (l(p) < l(kvar[i])) i = j; }); o1.vart = null; return { n: s.n, x: mote, kvar: kvar.slice(i) }; }
       }
       if (mote) vantat += dt; o1.brom += ((mote ? 0 : 1) - o1.brom) * (1 - Math.exp(-dt * 7));
-      const isar = b < 0 ? 0 : b - Math.floor(b); const fri1 = b < 0 || isar >= 0.8; if (!mote) stopp = false; else if (!fri1) stopp = true; const gas = o1.brom > 0.97 ? 1 : fri1 ? (mote && stopp ? o1.brom * kl(((b < 0 ? 0 : 1) - (b < 0 ? b : isar)) / 0.16) : o1.brom) : Math.max(0.6, o1.brom);
+      const isar = b < 0 ? 0 : b - Math.floor(b); const fri1 = b < 0 || isar >= 0.8; if (!mote) stopp = false; else if (!fri1 || o1.brom < 0.04) stopp = true; /* (stod hen redan med båda fötterna i golvet har hen också stannat) */ const gas = o1.brom > 0.97 ? 1 : fri1 ? (mote && stopp ? o1.brom * kl(((b < 0 ? 0 : 1) - (b < 0 ? b : isar)) / 0.16) : o1.brom) : Math.max(0.6, o1.brom);
       b = Math.min(M + 0.96, b + dt * T.takt * fart1 * gas * (1 - Math.max(0.17 * o1.flas, 0.27 * tung)) * (b < 0 ? 0.95 : 1 + 0.14 * (1 - kl(pl.am(b) * 1.4))));
       o1.forsta = b < 1.2; const bk = kl(b, 0, M); const K = kroppen(b); const { am, L } = K; const s = pl.s(bk); const y = pl.vr(bk); const q = pos(s);
       o1.x = q.x; o1.z = q.z; o1.vr = y;
@@ -1256,7 +1256,7 @@ export async function gym(o) {
   const BANKENS = lastat([[20, 10], [25, 5], [15, 15, 5], [20, 20], [25, 10, 5], [15, 10], [20, 15, 10], [25, 20]]); const stangB = L.stang(BANKENS, 170, 98);
   const RK = rekordet({
     THREE, V, folk, sp, slump, nu: () => t, dt: () => dt, MU, SM, Bk, St, B, L: { ror: L.ror, los: { ...L.losa(15), ut: 98 + 5 + BANKENS.reduce((s, kg) => s + L.SKIVOR[kg][3] + 0.8, 0) + 5.5 } }, stilla: o.calm || o.frys != null, ur, kopia, handQ, staende, star, HANG, HOFT, PEPP, hall, blanda, ga, huvudet, lokalt, ligger,
-    vag: IH.vag, punkt: (n) => IH.NAT.noder[n], slapp: (o1) => { if (TR.vem === o1) TR.vem = null; }, avbryt: (o1) => SK.nu === o1 || IH.bryt() || SO.somnig(), klang: () => duns(0.35),
+    vag: IH.vag, slapp: (o1) => { if (TR.vem === o1) TR.vem = null; }, avbryt: (o1) => SK.nu === o1 || IH.bryt() || SO.somnig(), utslagen: () => Boolean(UT.vem()), klang: () => duns(0.35),
     lugnt: () => !IH.bryt() && !BRAK.pagar() && !SO.somnig() && !UT.vem() && !ST.nagon() && !MU.vem(),
     *bort(o1) { const S = PA.viloplats(o1); if (S) yield* PA.gar(o1, S.n, S); },
   });
@@ -1329,7 +1329,8 @@ export async function gym(o) {
     else if (vad === 'arende') yield* PA.arende(o1, () => brytTredje(o1));
   }
   // (står kvar intill bänken, som efter hejandet, när någon annan är på tur: då flyttar hen på sig)
-  const ivagen = (o1) => { const n = IH.NAT.noder.bank; return ledig() && !IH.bryt() && !o1.vill && naste() !== o1 && Math.hypot(o1.x - n[0], o1.z - n[1]) < 104; };
+  // (eller i gången för den som bär en skiva)
+  const ivagen = (o1) => { const n = IH.NAT.noder.bank; return RK.iGangen(o1) || ledig() && !IH.bryt() && !o1.vill && naste() !== o1 && Math.hypot(o1.x - n[0], o1.z - n[1]) < 104; };
   function* liv(o1) {
     for (;;) {
       if (SK.nu === o1) yield* betala(o1);
