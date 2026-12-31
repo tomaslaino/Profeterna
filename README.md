@@ -2791,12 +2791,18 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   dator- och telefonstorlek, besök för besök mot den gamla versionen: det rycker inte oftare än förut, och på nästan sju
   simulerade timmar trängde sig någon förbi en annan en gång (närmare än 60 cm), mot fyra gånger på drygt tre timmar före. Den
   som hade väntat i sex sekunder gick då rakt genom den som stod i vägen. Inte provat i en riktig telefon.
+- **Fler sätt att boxas (2026-12-31, användarens önskemål):** "Kan du ge fler varianter på boxningssäcken - just nu är det
+  begränsat". Förut hade var och en åtta, nio saker att göra och började, stod och slutade alltid likadant. Se
+  *Boxningssäcken* under [Gymmet](#gymmet). Mätt i headless Chrome på iMacen: över 800 rundor
+  för sig, en del avbrutna mitt i, och hela gymmet i flera simulerade timmar i dator- och telefonstorlek. Alla blev klara med
+  handskarna tillbaka på spiken. På köpet försvann ett fel: den som knuffades bakåt kunde sjunka ihop, för att fötterna inte
+  hann med. Inte provat i en riktig telefon.
 - **Lite tätare gym (2026-12-31, användarens önskemål):** "går det att trycka ihop träningsanläggningen i källaren något mer.
   Det är svårt att få en bra överblick nu". Av två förslag (lite tätare, eller allt på en skärm i telefonen) valde användaren
   det första. I telefonen är rummet två skärmar i stället för tre, och i datorn är allt omkring 14 procent större. Se
-  *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome i sexton simulerade timmar: övningarna görs lika
-  ofta, och ungefär en gång på fem timmar tränger sig någon rakt förbi en annan (i den större lokalen aldrig på tretton
-  timmar). Inte provat i en riktig telefon.
+  *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome i 24
+  simulerade timmar, mot 21 i den större lokalen: övningarna görs lika ofta, men någon tränger sig rakt förbi en annan ungefär
+  var fjärde timme (förut var tjugonde), och två gånger blev någon stående i över två minuter. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9112,6 +9118,17 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   den som står i vägen. Den som är på tur vid bänken boxas klart först, men den som kallas till mattan eller stången går
   direkt. Säcken och handskarna är riktiga saker, så bilden av rummet behöver inte bakas om. I
   provläget: `__gym.SA.tvinga(person)`, och `bx.tur = ['sving', 'hog']` väljer slagen.
+  *Ingen runda är den andra lik* (2026-12-31, användarens önskemål: "fler varianter på boxningssäcken – just nu är det
+  begränsat", [public/rum-gym-sack-mer.js](public/rum-gym-sack-mer.js)). Varje gång lottas ett upplägg (`UPP`: som det faller
+  sig, ronder med vila, allt i en enda smäll, samma serie om och om igen, nära, i luften, bara benen, runt säcken, ett slag
+  av varje), hur hen börjar (`BORJAN`) och slutar (`SLUT`), vilken fot som är främst, takten, och vad hen har fastnat för just
+  i dag (`favoriter`). Börjandet, upplägget och slutet är aldrig desamma som förra gången. Till de gamla slagen kommer
+  drygt trettio serier (`SERIER`), slag mot kroppen, uppercut, slag över garden, handryggen efter ett varv, bakåtspark, knän,
+  axeln, skallen och en knuff med båda händerna. Däremellan (`NYA`) vevar de med armen, mäter upp avståndet, fintar, boxas i
+  luften, rullar under, går runt, byter fot, vänder ryggen till, snurrar säcken, fångar den, räknar ut den, sträcker armarna
+  i vädret, pekar, drar åt handsken med tänderna, pustar och torkar av den. Fötterna skyndar sig när kroppen drar ifrån
+  (`efter`), huvudet stannar mot säcken (`und`), och den som boxas går undan för den som ska förbi (`tak`). I provläget:
+  `SA.MER.tv = { b1, u1, s1 }` tvingar fram början, upplägget och slutet (sätt fälten, byt inte ut objektet).
 - **Den som är helt slut** (2026-12-30, [public/rum-gym-slut.js](public/rum-gym-slut.js)): då och då, efter ett tungt set, går
   någon till mattan, står med händerna på knäna och sätter sig eller faller ihop. Där blir hen kvar ungefär en minut medan de
   andra två fortsätter. Fem ställningar (`STALL`): sitter med huvudet hängande, sitter med händerna bakom sig och näsan i
