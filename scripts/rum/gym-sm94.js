@@ -3,7 +3,9 @@
 // ingen särskild person. Han trycks i tre toner per färg med svart kontur, så att han syns mot den ljusa cirkeln också i
 // svartvitt. Tävlingens plats och datum är påhittade. g är 560 × 800 och har redan fått sitt papper av gym-saker.js.
 import { lyftare } from './gym-sm94-lyftare.js';
+import * as FORSLAG from './gym-sm94-forslag.js';
 export function sm94(g) {
+  if (globalThis.SM94) { FORSLAG[globalThis.SM94](g); return; }
   const W = 560; const H = 800;
   let fro = 1994; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
   const MX = W / 2; const duk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };

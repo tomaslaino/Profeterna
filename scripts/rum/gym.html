@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/typsnitt.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<body style="margin:0;background:#111"><script>window.GYM_BAKAR = true;</script><script type="module">
+<body style="margin:0;background:#111"><script>window.GYM_BAKAR = true; window.SM94 = new URLSearchParams(location.search).get('sm94');</script><script type="module">
 // Bilden av gymmet AK Tretton (public/rum/gym-dator.webp och dess -ljus), räknad i förväg med
 // node scripts/rum/gym.mjs. Samma rum många gånger om, och medelvärdet av alla: varje gång sitter ljuset på ett nytt
 // ställe i lamporna (så att skuggorna blir mjuka), och några strålar följs till första och andra stället de träffar,
@@ -15,7 +15,7 @@ import { VENTURA } from '/skiss/rum/gym-ventura.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const bilder = { ventura: new Image() }; bilder.ventura.src = VENTURA.fil; await bilder.ventura.decode();
-await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin'].map((f) => document.fonts.load(f)));
+await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin', '40px "Mr Dafoe"'].map((f) => document.fonts.load(f)));
 const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NoToneMapping; r.info.autoReset = true;
 document.body.append(r.domElement);
