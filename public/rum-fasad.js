@@ -667,15 +667,13 @@ window.RumFasad = (() => {
       }
       return `${d}Z`;
     };
-    let s = `<defs><clipPath id="rf-port-g"><path d="M${mx} ${pt + 14} Q${px + pw - 12} ${pt + 14} ${px + pw - 12} ${pt + 92} H${mx} Z"/></clipPath><clipPath id="rf-port-k"><path d="M${px} ${MARK} V${pt + 90} Q${px} ${pt} ${mx} ${pt} Q${px + pw} ${pt} ${px + pw} ${pt + 90} V${MARK} Z"/></clipPath></defs>`;
+    let s = `<defs><clipPath id="rf-port-g"><path d="M${px + 12} ${pt + 92} Q${px + 12} ${pt + 14} ${mx} ${pt + 14} Q${px + pw - 12} ${pt + 14} ${px + pw - 12} ${pt + 92} Z"/></clipPath><clipPath id="rf-port-k"><path d="M${px} ${MARK} V${pt + 90} Q${px} ${pt} ${mx} ${pt} Q${px + pw} ${pt} ${px + pw} ${pt + 90} V${MARK} Z"/></clipPath></defs>`;
 
     // ---- omfattningen i sten: sot upptill, smuts nertill, en spricka från valvet och ett hörn som är borta
     s += `<rect x="${px - 26}" y="${pt - 30}" width="${pw + 52}" height="${MARK - pt + 30}" fill="${mix(list, '#6b6455', 0.3 * L.dag)}"/>`;
-    s += `<rect x="${px - 26}" y="${MARK - 190}" width="${pw + 52}" height="190" fill="url(#rf-fukt)" opacity=".42"/>`;
-    s += `<ellipse cx="${mx}" cy="${pt + 6}" rx="150" ry="56" fill="url(#rf-flack)" opacity=".34"/><ellipse cx="${px - 12}" cy="610" rx="22" ry="130" fill="url(#rf-flack)" opacity=".3"/><ellipse cx="${px + pw + 14}" cy="700" rx="20" ry="120" fill="url(#rf-flack)" opacity=".34"/>`;
-    s += `<path d="M${px + pw - 22} ${pt + 34} l9 -13 l-3 -11 l12 -14 l4 -14 l9 -7 M${px + pw - 4} ${pt - 6} l12 4 l11 -5" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.8"/>`;
-    s += `<path d="M${px - 26} ${MARK - 96} l9 6 l3 14 l-5 10 l7 13 l-3 17 l-11 4 Z" fill="${dn('#120b08', '#8a5b45')}"/><path d="M${px - 26} ${MARK - 75} h9 M${px - 26} ${MARK - 56} h12" stroke="${dn('#080605', '#c0ab93')}" stroke-width="2.4"/>`;
-    s += `<path d="${flaga(px + pw + 13, 560, 10, 17)}${flaga(px + pw + 17, 590, 7, 9)}${flaga(px - 15, 470, 8, 14)}" fill="${dn('#0c0b09', '#9d937f')}"/>`;
+    s += `<rect x="${px - 26}" y="${MARK - 190}" width="${pw + 52}" height="190" fill="url(#rf-fukt)" opacity=".3"/>`;
+    s += `<ellipse cx="${mx}" cy="${pt + 6}" rx="150" ry="56" fill="url(#rf-flack)" opacity=".2"/><ellipse cx="${px - 12}" cy="610" rx="22" ry="130" fill="url(#rf-flack)" opacity=".16"/><ellipse cx="${px + pw + 14}" cy="700" rx="20" ry="120" fill="url(#rf-flack)" opacity=".18"/>`;
+    s += `<path d="M${px + pw - 22} ${pt + 34} l9 -13 l-3 -11 l12 -14 l4 -14 l9 -7" fill="none" stroke="#000" stroke-opacity=".32" stroke-width="1.4"/>`;
 
     // ---- portbladen
     s += `<g clip-path="url(#rf-port-k)"><rect x="${px}" y="${pt}" width="${pw}" height="${MARK - pt}" fill="${farg}"/>`;
@@ -689,8 +687,8 @@ window.RumFasad = (() => {
     }
     // torrsprickor längs ådringen
     let spr = '';
-    for (let i = 0; i < 34; i++) spr += `M${r1(px + 4 + R() * (pw - 8))} ${r1(pt + 100 + R() * 360)} v${r1(16 + R() * 74)}`;
-    s += `<path d="${spr}" stroke="${mork}" stroke-width="1" opacity=".6"/>`;
+    for (let i = 0; i < 20; i++) spr += `M${r1(px + 4 + R() * (pw - 8))} ${r1(pt + 100 + R() * 360)} v${r1(16 + R() * 74)}`;
+    s += `<path d="${spr}" stroke="${mork}" stroke-width="1" opacity=".45"/>`;
     // färgen som har släppt: den gröna färgen under, och träet där också den är borta
     let g1 = '';
     let g2 = '';
@@ -704,31 +702,13 @@ window.RumFasad = (() => {
         if (R() < 0.75) g2 += flaga(x + (R() - 0.5) * rx * 0.4, y + ry * 0.12, rx * 0.66, ry * 0.7);
       }
     };
-    slapp(9, px + 2, px + pw - 2, MARK - 26, MARK - 3, 8, 10);
-    slapp(4, px + 14, px + 96, pt + 274, pt + 288, 8, 5);
-    slapp(4, mx + 24, px + pw - 14, pt + 274, pt + 288, 7, 5);
-    slapp(6, px + 18, px + 94, MARK - 56, MARK - 36, 7, 9);
-    slapp(5, mx - 8, mx - 2, pt + 180, MARK - 40, 3, 15);
-    slapp(4, px + 1, px + 7, pt + 220, MARK - 60, 3, 18);
-    slapp(4, px + pw - 7, px + pw - 1, pt + 200, MARK - 60, 3, 18);
-    slapp(2, px + 30, px + 84, pt + 236, pt + 268, 5, 9);
-    slapp(2, mx + 18, px + pw - 20, pt + 220, pt + 266, 5, 9);
-    slapp(3, px + 24, px + 88, pt + 380, pt + 450, 5, 11);
+    slapp(5, px + 6, px + pw - 6, MARK - 14, MARK - 3, 6, 6);
+    slapp(3, px + 20, px + 90, pt + 280, pt + 288, 6, 3);
+    slapp(3, mx - 7, mx - 2, pt + 330, MARK - 60, 2, 9);
+    slapp(2, px + pw - 5, px + pw - 1, pt + 320, MARK - 80, 2, 11);
+    slapp(2, px + 24, px + 88, MARK - 52, MARK - 44, 5, 5);
     s += `<path d="${g1}" fill="#000" opacity=".45" transform="translate(-1 -1.6)"/><path d="${g1}" fill="${gron}"/><path d="${g2}" fill="${tra}"/>`;
-    // den nedre högra fyllningen är lagad med en skiva
-    s += `<g transform="rotate(-1.1 ${mx + 50} ${pt + 390})"><rect x="${mx + 7}" y="${pt + 298}" width="88" height="178" fill="#000" opacity=".4"/><rect x="${mx + 5}" y="${pt + 294}" width="88" height="178" fill="${dn('#13100c', '#5e5043')}"/>`;
-    let ad = '';
-    for (let i = 0; i < 9; i++) ad += `M${r1(mx + 9 + i * 9.6)} ${pt + 295} q${r1((R() - 0.5) * 12)} ${r1(50 + R() * 60)} ${r1((R() - 0.5) * 5)} 176`;
-    s += `<path d="${ad}" fill="none" stroke="${dn('#0a0806', '#483b30')}" stroke-width="1.2" opacity=".6"/><rect x="${mx + 5}" y="${pt + 390}" width="88" height="82" fill="url(#rf-fukt)" opacity=".5"/>`;
-    s += `<path d="M${mx + 5} ${pt + 294} h88" stroke="${dn('#1c1711', '#83725f')}" stroke-width="1.4"/>`;
-    for (const [x, y] of [[13, 303], [85, 303], [13, 463], [84, 461], [12, 384], [86, 380]]) s += `<circle cx="${mx + x}" cy="${pt + y}" r="2.3" fill="${rost}"/><path d="M${mx + x - 1} ${pt + y} l.4 13 l1.4 0 l.4 -13 Z" fill="${rost}" opacity=".45"/>`;
-    if (PORTF === 'c') s += `<text x="${mx + 49}" y="${pt + 408}" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="58" fill="${dn('#2c2820', '#a89d86')}" opacity=".62">13</text><path d="M${mx + 30} ${pt + 362} v48 M${mx + 63} ${pt + 362} v48" stroke="${dn('#13100c', '#5e5043')}" stroke-width="3"/>`;
-    s += '</g>';
-    // sparkplåten till vänster, bucklig och rostig; till höger är den borta och bara hålen kvar
-    s += `<path d="M${px + 4} ${MARK - 32} l46 1.4 l47 -2 l1 28 l-94 1 Z" fill="${dn('#101011', '#6b6a66')}"/><path d="M${px + 4} ${MARK - 32} l46 1.4 l47 -2" fill="none" stroke="${dn('#202022', '#a5a39c')}" stroke-width="1.6"/><path d="${flaga(px + 14, MARK - 12, 12, 9)}${flaga(px + 80, MARK - 9, 16, 7)}${flaga(px + 92, MARK - 26, 7, 6)}" fill="${rost}" opacity=".85"/><path d="M${px + 26} ${MARK - 24} q10 8 22 2 M${px + 56} ${MARK - 18} l14 6" stroke="#000" stroke-opacity=".4" stroke-width="2" fill="none"/>`;
-    // rester av affischer: hörnen sitter kvar under tejpen
-    const papp = dn('#1c1b18', '#9a937f');
-    s += `<g opacity=".92"><path d="M${px + 26} ${pt + 134} l27 -1 l-3 7 l-9 2 l-4 9 l-7 3 l-3 10 Z M${px + 86} ${pt + 132} l0 22 l-5 -4 l-3 -9 l-8 -3 l-3 -6 Z M${px + 27} ${pt + 238} l0 -26 l5 6 l1 9 l8 3 l3 8 Z" fill="${papp}" opacity=".8"/><path d="M${px + 22} ${pt + 140} l10 -11 M${px + 90} ${pt + 140} l-10 -12 M${px + 23} ${pt + 232} l10 10" stroke="${dn('#23211a', '#aea27e')}" stroke-width="5" opacity=".8"/></g>`;
+    if (PORTF === 'c') s += `<text x="${mx + 49.5}" y="${pt + 408}" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="50" fill="${dn('#2c2820', '#a89d86')}" opacity=".5">13</text><path d="M${mx + 33} ${pt + 366} v44 M${mx + 62} ${pt + 366} v44" stroke="${dn('#0d0b09', '#41332a')}" stroke-width="2.6"/>`;
     // springan mellan bladen
     s += `<path d="M${mx} ${pt + 92} V${MARK}" stroke="#000" stroke-opacity=".6" stroke-width="3.4"/>`;
     if (L.lampor) s += `<path d="M${mx} ${pt + 300} V${MARK - 6} M${px + 20} ${MARK - 1.5} H${px + pw - 30}" stroke="#ffc873" stroke-width="1.6" opacity="${r1(0.75 * (1 - L.dag))}"/>`;
@@ -741,9 +721,8 @@ window.RumFasad = (() => {
     // ---- överljuset: till vänster igensatt inifrån med en skiva, till höger smutsigt glas med en spricka
     const glas = `M${px + 12} ${pt + 92} Q${px + 12} ${pt + 14} ${mx} ${pt + 14} Q${px + pw - 12} ${pt + 14} ${px + pw - 12} ${pt + 92} Z`;
     s += `<path d="${glas}" fill="${L.lampor ? dn('#4a3518', '#5a4a30') : dn('#0c0d10', mix('#262a2e', L.sky[1], 0.25))}"/>`;
-    s += `<path d="M${px + 12} ${pt + 92} Q${px + 12} ${pt + 14} ${mx} ${pt + 14} V${pt + 92} Z" fill="${dn('#0d0a07', '#5b4d3b')}"/><path d="M${px + 14} ${pt + 66} H${mx} M${px + 30} ${pt + 40} H${mx}" stroke="${dn('#050403', '#33291e')}" stroke-width="2.4"/><path d="M${mx - 40} ${pt + 50} h.1 M${mx - 14} ${pt + 53} h.1 M${mx - 60} ${pt + 78} h.1 M${mx - 12} ${pt + 79} h.1" stroke="${mork}" stroke-width="3.4" stroke-linecap="round"/>`;
-    s += `<path d="M${mx + 34} ${pt + 14} l6 22 l-9 17 l15 14 l-4 25 M${mx + 40} ${pt + 36} l24 -4 M${mx + 46} ${pt + 67} l30 -10" fill="none" stroke="${dn('#30302e', '#aab0b0')}" stroke-width="1.1" opacity=".75"/><g clip-path="url(#rf-port-g)"><rect x="${mx}" y="${pt + 34}" width="${pw / 2}" height="58" fill="url(#rf-fukt)" opacity=".5"/><ellipse cx="${mx + 70}" cy="${pt + 92}" rx="80" ry="44" fill="url(#rf-flack-l)" opacity="${r1(0.05 + 0.15 * L.dag)}"/></g>`;
-    s += `<path d="M${mx} ${pt + 14} V${pt + 92}" stroke="${farg}" stroke-width="6"/><path d="M${px} ${pt + 95} H${px + pw}" stroke="${farg}" stroke-width="9"/><path d="M${px} ${pt + 99.5} H${px + pw}" stroke="#000" stroke-opacity=".5" stroke-width="2"/><path d="${flaga(px + 40, pt + 95, 14, 3.6)}${flaga(px + 150, pt + 96, 18, 3.6)}${flaga(mx, pt + 60, 2.6, 13)}" fill="${gron}"/>`;
+    s += `<g clip-path="url(#rf-port-g)"><rect x="${px}" y="${pt + 30}" width="${pw}" height="62" fill="url(#rf-fukt)" opacity=".5"/><ellipse cx="${mx - 40}" cy="${pt + 94}" rx="90" ry="40" fill="url(#rf-flack-l)" opacity="${r1(0.05 + 0.15 * L.dag)}"/><ellipse cx="${mx + 64}" cy="${pt + 94}" rx="80" ry="46" fill="url(#rf-flack-l)" opacity="${r1(0.05 + 0.2 * L.dag)}"/></g>`;
+    s += `<path d="M${mx} ${pt + 14} V${pt + 92}" stroke="${farg}" stroke-width="6"/><path d="M${px} ${pt + 95} H${px + pw}" stroke="${farg}" stroke-width="9"/><path d="M${px} ${pt + 99.5} H${px + pw}" stroke="#000" stroke-opacity=".5" stroke-width="2"/><path d="${flaga(px + 150, pt + 96, 12, 2.6)}" fill="${gron}"/>`;
     s += '</g>';
     return s;
   }
@@ -759,23 +738,23 @@ window.RumFasad = (() => {
     if (PORTF === 'a') {
       // ljuslådan: gulnad plast, sprucken, och röret till höger är slut
       s += '<defs><radialGradient id="rf-gymsken"><stop offset="0" stop-color="#ffe29a" stop-opacity=".4"/><stop offset="1" stop-color="#ffe29a" stop-opacity="0"/></radialGradient>' +
-        `<linearGradient id="rf-gymror" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${L.lampor ? '#f6e3a4' : '#b9ad84'}"/><stop offset=".48" stop-color="${L.lampor ? '#e2c67c' : '#b3a57a'}"/><stop offset=".66" stop-color="${L.lampor ? '#7d6a3c' : '#a3956c'}"/><stop offset="1" stop-color="${L.lampor ? '#4b4027' : '#94875f'}"/></linearGradient></defs>`;
+        `<linearGradient id="rf-gymror" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${L.lampor ? '#f6e3a4' : '#b9ad84'}"/><stop offset=".48" stop-color="${L.lampor ? '#e2c67c' : '#b3a57a'}"/><stop offset=".66" stop-color="${L.lampor ? '#a88f55' : '#ab9e74'}"/><stop offset="1" stop-color="${L.lampor ? '#7b6a42' : '#a19469'}"/></linearGradient></defs>`;
       if (L.lampor) s += `<ellipse cx="${cx - 50}" cy="${q.y + 40}" rx="120" ry="80" fill="url(#rf-gymsken)"/>`;
       s += `<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="3" fill="${dn('#0d0d0c', '#2a2825')}"/><rect x="${q.x + 6}" y="${q.y + 6}" width="${q.w - 12}" height="${q.h - 12}" fill="url(#rf-gymror)"/>`;
-      s += `<text y="${q.y + 39}" font-family="Alfa Slab One, Georgia, serif" font-size="25" letter-spacing="1" fill="#6b2a1e" opacity=".82"><tspan x="${q.x + 13}">AK TRETTO</tspan></text><text transform="translate(${q.x + q.w - 36} ${q.y + 42}) rotate(9)" font-family="Alfa Slab One, Georgia, serif" font-size="25" fill="#6b2a1e" opacity=".7">N</text>`;
-      s += `<path d="M${q.x + q.w - 6} ${q.y + 6} l-20 0 l5 8 l-4 5 l9 4 l3 9 l7 3 Z" fill="#0b0a08"/><path d="M${q.x + q.w - 22} ${q.y + 18} l-24 6 l-10 14 l-14 4 M${q.x + q.w - 46} ${q.y + 24} l-14 -10 M${q.x + 40} ${q.y + 6} l6 14 l-5 10" fill="none" stroke="#2c2414" stroke-width="1.4" opacity=".75"/>`;
-      s += `<rect x="${q.x + 6}" y="${q.y + q.h - 16}" width="${q.w - 12}" height="10" fill="#1a1408" opacity=".3"/><path d="M${q.x} ${q.y + q.h - 14} l5 14 h-5 Z M${q.x + 60} ${q.y + q.h - 6} h38 l-8 6 h-26 Z M${q.x + q.w - 40} ${q.y} h26 l-6 5 h-16 Z" fill="${rost}"/>`;
-      s += rinn(q.x + 22, q.y + q.h, 9, 44) + rinn(q.x + q.w - 26, q.y + q.h, 9, 60);
+      s += `<text y="${q.y + 39}" font-family="Alfa Slab One, Georgia, serif" font-size="25" letter-spacing="1" fill="#6b2a1e" opacity=".82"><tspan x="${cx}" text-anchor="middle">AK TRETTON</tspan></text>`;
+      s += `<path d="M${q.x + q.w - 30} ${q.y + 6} l-7 13 l5 9 l-9 20" fill="none" stroke="#2c2414" stroke-width="1.2" opacity=".6"/>`;
+      s += `<rect x="${q.x + 6}" y="${q.y + q.h - 14}" width="${q.w - 12}" height="8" fill="#1a1408" opacity=".22"/><path d="M${q.x} ${q.y + q.h - 9} l4 9 h-4 Z M${q.x + 70} ${q.y + q.h - 5} h22 l-5 5 h-14 Z" fill="${rost}"/>`;
+      s += rinn(q.x + 22, q.y + q.h, 7, 34) + rinn(q.x + q.w - 26, q.y + q.h, 7, 42);
       if (sno) s += `<path d="M${q.x - 2} ${q.y + 1} q${q.w / 2} -10 ${q.w + 4} 0 Z" fill="${sno}"/>`;
     } else if (PORTF === 'b') {
       // en liten emaljskylt, snett upphängd, där det förr har suttit en större (det ljusa fältet och hålen)
-      s += `<rect x="${q.x + 4}" y="${q.y + 6}" width="${q.w - 8}" height="${q.h - 12}" fill="${dn('#1d1a15', '#e6ddc6')}" opacity=".4"/><rect x="${q.x + 4}" y="${q.y + 6}" width="${q.w - 8}" height="${q.h - 12}" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2"/>`;
-      for (const [x, y] of [[14, 14], [q.w - 14, 14], [14, q.h - 15], [q.w - 14, q.h - 15]]) s += `<circle cx="${q.x + x}" cy="${q.y + y}" r="2.8" fill="#0c0a08"/><path d="M${q.x + x - 2} ${q.y + y + 2} l1.4 26 l1.4 0 l1.4 -26 Z" fill="${rost}" opacity=".5"/>`;
+      s += `<rect x="${q.x + 4}" y="${q.y + 6}" width="${q.w - 8}" height="${q.h - 12}" fill="${dn('#1d1a15', '#e6ddc6')}" opacity=".22"/><rect x="${q.x + 4}" y="${q.y + 6}" width="${q.w - 8}" height="${q.h - 12}" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="1.6"/>`;
+      for (const [x, y] of [[14, 14], [q.w - 14, 14], [14, q.h - 15], [q.w - 14, q.h - 15]]) s += `<circle cx="${q.x + x}" cy="${q.y + y}" r="2.2" fill="#0c0a08" opacity=".8"/>`;
       const w = 134;
       const h = 29;
-      s += `<g transform="translate(${cx} ${q.y + q.h / 2}) rotate(-3.2)"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" rx="2" fill="#000" opacity=".45"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="2" fill="${dn('#4a463a', '#c4bda6')}"/><rect x="${-w / 2 + 3}" y="${-h / 2 + 3}" width="${w - 6}" height="${h - 6}" fill="none" stroke="${dn('#0c0b0a', '#3b3630')}" stroke-width="1.3" opacity=".8"/>` +
+      s += `<g transform="translate(${cx} ${q.y + q.h / 2}) rotate(-1.4)"><rect x="${-w / 2 + 2}" y="${-h / 2 + 3}" width="${w}" height="${h}" rx="2" fill="#000" opacity=".45"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="2" fill="${dn('#4a463a', '#c4bda6')}"/><rect x="${-w / 2 + 3}" y="${-h / 2 + 3}" width="${w - 6}" height="${h - 6}" fill="none" stroke="${dn('#0c0b0a', '#3b3630')}" stroke-width="1.3" opacity=".8"/>` +
         `<text y="5.4" text-anchor="middle" font-family="Alfa Slab One, Georgia, serif" font-size="14.5" letter-spacing="1" fill="${dn('#0b0908', '#38302a')}" opacity=".88">AK TRETTON</text>` +
-        `<path d="M${-w / 2} ${-h / 2} h15 l-4 5 l-5 2 l-2 6 l-4 2 Z M${w / 2} ${h / 2} h-21 l4 -5 l7 -1 l3 -7 l7 -4 Z M${-w / 2} ${h / 2} v-7 l5 2 l2 5 Z M4 ${h / 2} l4 -5 l7 1 l4 4 Z M${w / 2 - 28} ${-h / 2} l5 5 l6 -2 l2 -3 Z" fill="${rost}"/><path d="M${-w / 2 + 2} ${-h / 2 + 2} l7 0 l-5 6 Z M${w / 2 - 2} ${h / 2 - 2} l-11 0 l8 -6 Z" fill="${dn('#0a0604', '#3a2114')}"/>` +
+        `<path d="M${-w / 2} ${-h / 2} h9 l-4 3 l-1 4 l-4 1 Z M${w / 2} ${h / 2} h-13 l4 -4 l4 -1 l2 -5 l3 -1 Z" fill="${rost}"/>` +
         `<circle cx="${w / 2 - 6}" cy="${-h / 2 + 6}" r="1.9" fill="#1a120c"/><circle cx="${-w / 2 + 6}" cy="${-h / 2 + 7}" r="1.9" fill="#1a120c"/>${sno ? `<path d="M${-w / 2} ${-h / 2} q${w / 2} -7 ${w} 0 Z" fill="${sno}"/>` : ''}</g>`;
       s += rinn(cx + w / 2 - 12, q.y + q.h / 2 + 10, 7, 46);
     } else {
@@ -784,10 +763,10 @@ window.RumFasad = (() => {
       s += `<text x="${cx}" y="${q.y + 37}" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="25" letter-spacing="3" fill="${dn('#4c4838', '#aaa388')}" opacity=".72">KOL &amp; KOKS</text>`;
       const R = rng(12);
       let f1 = '';
-      for (let i = 0; i < 26; i++) {
+      for (let i = 0; i < 11; i++) {
         const x = q.x + 6 + R() * (q.w - 12);
         const y = q.y + 7 + R() * (q.h - 16);
-        const rx = 3 + R() * 9;
+        const rx = 3 + R() * 6;
         const ry = 1.5 + R() * 3.4;
         for (let j = 0; j < 8; j++) { const a = j / 8 * Math.PI * 2; const k = 0.5 + R() * 0.7; f1 += `${j ? 'L' : 'M'}${r1(x + Math.cos(a) * rx * k)} ${r1(y + Math.sin(a) * ry * k)}`; }
         f1 += 'Z';
