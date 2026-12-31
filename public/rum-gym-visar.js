@@ -106,6 +106,8 @@ export function visar(G) {
   // vilken arm det är just nu: −1 (den vänstra) till 1
   function vagen(u) { return Math.max(-1, Math.min(1, 1.7 * Math.sin(u.s * 4.5 + 0.5) * sp(u.i))); }
   function hans(u, i) { return mjuk(0.5 + 0.5 * vagen(u) * sp(i)); }
+  // (och de här fyra framför spegeln)
+  const { vaxlar, brost, sida, vev } = NYA; PO.lana({ vaxlar, brost, sida, vev });
   // spegelns poser tittar på armen lika länge här
   const TITT = { arm: (s, tid) => (s > 0.15 && s < tid * 0.6 ? 1 : 0), puss: (s) => (s > 0.35 && s < 1.05 ? 1.2 : 0) };
   const POSE = Object.fromEntries([...Object.entries(PO.POSE), ...Object.entries(NYA)].map(([n, A]) => [n, { lang: n === 'puss' ? 0.4 : 0, ...A, titt: typeof A.titt === 'string' ? TITT[A.titt] : A.titt || null }]));

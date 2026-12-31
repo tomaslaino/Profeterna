@@ -91,7 +91,7 @@ export function klicken(G) {
 
   // Ställningen att rita: o1.P, med uppvisningen över sig
   function over(o1) {
-    const h = visarUpp(o1); const t = nu(); o1.svall = o1.brost = o1.rakt = null;
+    const h = visarUpp(o1); const t = nu(); o1.svall = o1.brost = o1.rakt = null; if (o1.brS && Math.max(...o1.brS) > 0.01) o1.brost = [...o1.brS]; // (bröstet: framför spegeln)
     // (den som håller i något: bröstmusklerna hoppar, och armarna spänns där de är)
     if (!h) { const n = o1.klickt; if (n && n.gor === 'nick') { const T = t - n.at; const p = (a) => VI.puls(T, a, 0.3); o1.brost = [p(0.3) + p(0.86), p(0.58) + p(1.14)]; o1.svall = [0, 1].map(() => 0.8 * sm(0.1, 0.35, T) * (1 - sm(1.1, 1.45, T))); } }
     // (tar hen i något går armarna dit, på en halv sekund)
