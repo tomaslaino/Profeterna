@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2026-12-29T16:44:06.888Z",
+ "uppdaterad": "2026-12-31T00:42:16.519Z",
  "omgangar": [
   {
    "id": "2026-12-26-st4985",
@@ -1470,6 +1470,1488 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2026-12-29-et2637",
+   "namn": "Pochettino fick drömjobbet till slut",
+   "datum": "2026-12-29",
+   "skriven": "2026-12-31T00:42:16.517Z",
+   "model": "claude-opus-5-5",
+   "version": "2026-12-28.1",
+   "tecken": {
+    "ok": 9,
+    "n": 13,
+    "vantat": 9.2
+   },
+   "rubrik": "Liverpool vände från 0–2 på Villa Park",
+   "slutsats": "Villa och Newcastle ledde hemma med två mål men tappade ledningen mot lag som hade gjort långt färre mål än chanserna var värda. Vilan talade för Everton mot City och pekade rätt för Chelsea och Swansea. Samma två saker, vilan och turen, gick vi förbi på annandagen. Vi hade tur när Bournemouth vann trots formen, och otur med det röda kortet på Villa Park.",
+   "traffar": [
+    {
+     "id": "401879189",
+     "nr": 6,
+     "text": "Chelsea hade inte förlorat någon match med högst fyra dagars vila, och nu hade laget vilat tre. Ipswich hade inte gjort mål på tre matcher och förlorade med 0–4."
+    },
+    {
+     "id": "401879669",
+     "nr": 13,
+     "text": "Swansea hade bara vunnit tre av elva matcher efter kort vila, och nu hade laget vilat tre dagar. Det blev 2–2."
+    },
+    {
+     "id": "401879193",
+     "nr": 10,
+     "text": "Formen talade emot Bournemouth, som hade ett kryss och fem förluster på de sex senaste. Oddsen trodde ändå på laget, och Bournemouth vann med 2–0."
+    }
+   ],
+   "forlopp": {
+    "start": "2026-12-29T19:30:00.000Z",
+    "steg": [
+     [
+      0,
+      1,
+      "401879186",
+      1,
+      0
+     ],
+     [
+      0,
+      2,
+      "401879190",
+      1,
+      0
+     ],
+     [
+      4,
+      1,
+      "401879186",
+      -1,
+      4
+     ],
+     [
+      15,
+      2,
+      "401879674",
+      1,
+      0
+     ],
+     [
+      15,
+      3,
+      "401879669",
+      1,
+      0
+     ],
+     [
+      32,
+      4,
+      "401879186",
+      1,
+      32
+     ],
+     [
+      39,
+      3,
+      "401879669",
+      -1,
+      24
+     ],
+     [
+      45,
+      3,
+      "401879192",
+      0,
+      0
+     ],
+     [
+      45,
+      4,
+      "401879670",
+      1,
+      0
+     ],
+     [
+      53,
+      5,
+      "401879669",
+      1,
+      38
+     ],
+     [
+      58,
+      4,
+      "401879674",
+      -1,
+      43
+     ],
+     [
+      109,
+      5,
+      "401879674",
+      1,
+      79
+     ],
+     [
+      118,
+      4,
+      "401879670",
+      -1,
+      58
+     ],
+     [
+      1440,
+      5,
+      "401879191",
+      1,
+      0
+     ],
+     [
+      1440,
+      5,
+      "401879187",
+      0,
+      0
+     ],
+     [
+      1440,
+      6,
+      "401879188",
+      1,
+      0
+     ],
+     [
+      1440,
+      6,
+      "401878730",
+      0,
+      0
+     ],
+     [
+      1440,
+      6,
+      "401879193",
+      0,
+      0
+     ],
+     [
+      1444,
+      7,
+      "401878730",
+      1,
+      4
+     ],
+     [
+      1450,
+      8,
+      "401879187",
+      1,
+      10
+     ],
+     [
+      1452,
+      7,
+      "401879191",
+      -1,
+      12
+     ],
+     [
+      1459,
+      8,
+      "401879191",
+      1,
+      19
+     ],
+     [
+      1467,
+      7,
+      "401878730",
+      -1,
+      27
+     ],
+     [
+      1484,
+      8,
+      "401878730",
+      1,
+      44
+     ],
+     [
+      1485,
+      9,
+      "401879194",
+      1,
+      0
+     ],
+     [
+      1485,
+      9,
+      "401879189",
+      0,
+      0
+     ],
+     [
+      1517,
+      8,
+      "401879187",
+      -1,
+      62
+     ],
+     [
+      1521,
+      9,
+      "401879189",
+      1,
+      36
+     ],
+     [
+      1526,
+      10,
+      "401879193",
+      1,
+      71
+     ],
+     [
+      1570,
+      9,
+      "401879194",
+      -1,
+      70
+     ]
+    ]
+   },
+   "missar": [
+    {
+     "id": "401879192",
+     "nr": 1,
+     "match": "Everton – Manchester City",
+     "gang": "2",
+     "tips": {
+      "DL": "2",
+      "DT": "2",
+      "DJ": "2"
+     },
+     "analys": "X2",
+     "utfall": "X",
+     "resultat": "0–0",
+     "chans": 58,
+     "chansen": [
+      19,
+      23,
+      58
+     ],
+     "dom": "rimligt",
+     "rubrik": "Ett skott på mål för City",
+     "forklaring": "City sköt nio gånger men fick bara ett skott på mål. Det enda var ett distansskott från inhopparen Ndiaye i den 65:e minuten. Runt paus spelade Everton sitt bästa på flera veckor mot ett segt City. Rulli tappade ett skott från George men räddade returen, och Dewsbury-Hall träffade vinkeln. Tarkowski nickade Haalands skott mot öppet mål över ribban.",
+     "tecken": [
+      {
+       "slag": "spelschemat",
+       "text": "Everton hade vunnit sex av tio matcher med högst fyra dagars vila men bara två av elva annars. Analysen nämnde det. Med tre dagars vila pressade Everton City en timme."
+      },
+      {
+       "slag": "trotthet",
+       "text": "City hade förlorat fem av arton matcher med kort vila men bara en av nio med längre. Efter tre dagars vila såg laget segt ut och fick bara ett skott på mål."
+      },
+      {
+       "slag": "fasta",
+       "text": "James Garner, som slår de flesta av Evertons inlägg, var tillbaka efter sin avstängning. Hans hörna gick via Johnson och stoppades av O'Reilly, och Tarkowski och Branthwaite nickade utanför."
+      }
+     ],
+     "emot": "City hade inte förlorat mot Everton på 19 möten, och Haaland hade gjort mål i sju raka matcher.",
+     "kallor": [],
+     "vag": [
+      [
+       "malskytten",
+       "b",
+       3.5
+      ],
+      [
+       "motena",
+       "b",
+       2.3
+      ],
+      [
+       "lagena",
+       "b",
+       2.1
+      ],
+      [
+       "trotthet",
+       "h",
+       2
+      ],
+      [
+       "folket",
+       "h",
+       1.6
+      ],
+      [
+       "form",
+       "b",
+       1.5
+      ],
+      [
+       "uppstallning",
+       "h",
+       1.4
+      ],
+      [
+       "trotthet",
+       "h",
+       1.3
+      ],
+      [
+       "kontring",
+       "b",
+       1.2
+      ],
+      [
+       "kontring",
+       "h",
+       1.2
+      ],
+      [
+       "elvan",
+       "b",
+       1.1
+      ],
+      [
+       "malvakten",
+       "b",
+       1.1
+      ],
+      [
+       "slutet",
+       "b",
+       1.1
+      ],
+      [
+       "backlinjen",
+       "h",
+       1
+      ],
+      [
+       "forst",
+       "b",
+       1
+      ],
+      [
+       "halvlekarna",
+       "b",
+       1
+      ],
+      [
+       "nasta",
+       "b",
+       0.9
+      ],
+      [
+       "luften",
+       "h",
+       0.9
+      ]
+     ],
+     "skott": [
+      [
+       6,
+       "b",
+       0,
+       0
+      ],
+      [
+       17,
+       "h",
+       0,
+       0
+      ],
+      [
+       22,
+       "b",
+       0,
+       1
+      ],
+      [
+       24,
+       "h",
+       0,
+       1
+      ],
+      [
+       28,
+       "h",
+       0,
+       0
+      ],
+      [
+       28,
+       "h",
+       0,
+       1
+      ],
+      [
+       42,
+       "h",
+       0,
+       1
+      ],
+      [
+       42,
+       "h",
+       0,
+       1
+      ],
+      [
+       48,
+       "b",
+       0,
+       1
+      ],
+      [
+       53,
+       "b",
+       0,
+       0
+      ],
+      [
+       54,
+       "h",
+       0,
+       1
+      ],
+      [
+       63,
+       "h",
+       0,
+       0
+      ],
+      [
+       65,
+       "b",
+       0,
+       0
+      ],
+      [
+       67,
+       "b",
+       0,
+       1
+      ],
+      [
+       70,
+       "b",
+       0,
+       1
+      ],
+      [
+       72,
+       "h",
+       0,
+       0
+      ],
+      [
+       77,
+       "b",
+       0,
+       0
+      ],
+      [
+       84,
+       "h",
+       0,
+       1
+      ],
+      [
+       86,
+       "h",
+       0,
+       1
+      ],
+      [
+       87,
+       "b",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "401879194",
+     "nr": 4,
+     "match": "Aston Villa – Liverpool",
+     "gang": "1X",
+     "tips": {
+      "DL": "12",
+      "DT": "1X",
+      "DJ": "1X"
+     },
+     "analys": "1X",
+     "utfall": "2",
+     "resultat": "2–5",
+     "chans": 61,
+     "chansen": [
+      37,
+      24,
+      39
+     ],
+     "dom": "otur",
+     "rubrik": "Rött kort, sedan fem raka mål",
+     "forklaring": "Villa ledde med 2–0 efter 26 minuter, på en hörna och en straff, och skapade fler lägen. I den 40:e minuten visades Tyrone Mings ut efter VAR. I matchen sköt Liverpool 22 gånger. Alisson räddade Ibrahim Mbayes friläge i den 60:e minuten. Två minuter senare stod det 2–2. Federico Chiesa gjorde 2–3 på sin första bollkontakt.",
+     "tecken": [
+      {
+       "slag": "forst",
+       "text": "Nio gånger den här säsongen hade Liverpool släppt in första målet, men ändå tagit tre vinster och tre kryss i de matcherna. Här låg laget under med två mål och vann."
+      },
+      {
+       "slag": "korten",
+       "text": "Villa hade fått 61 gula och två röda kort den här säsongen. Mings fick lagets tredje röda i den 40:e minuten, och efter det gjorde Villa inga fler mål."
+      },
+      {
+       "slag": "tur",
+       "text": "Villa hade gjort fyra mål fler än chanserna var värda och Liverpool åtta färre. Analysen tog upp det men trodde ändå på Villa. Fem av Liverpools tio skott på mål gick in."
+      }
+     ],
+     "emot": "Villa hade inte förlorat på tolv ligamatcher och hade hållit nollan i tre raka vinster. Liverpool saknade van Dijk och Kerkez.",
+     "kallor": [],
+     "vag": [
+      [
+       "forst",
+       "b",
+       2.1
+      ],
+      [
+       "spelet",
+       "h",
+       2
+      ],
+      [
+       "backlinjen",
+       "h",
+       2
+      ],
+      [
+       "backlinjen",
+       "b",
+       1.5
+      ],
+      [
+       "kontring",
+       "b",
+       1.5
+      ],
+      [
+       "motena",
+       "b",
+       1.5
+      ],
+      [
+       "form",
+       "h",
+       1.4
+      ],
+      [
+       "sviten",
+       "h",
+       1.4
+      ],
+      [
+       "kontring",
+       "h",
+       1.2
+      ],
+      [
+       "malskytten",
+       "h",
+       1.2
+      ],
+      [
+       "nivan",
+       "h",
+       1
+      ],
+      [
+       "korten",
+       "b",
+       1
+      ],
+      [
+       "form",
+       "h",
+       1
+      ],
+      [
+       "nivan",
+       "h",
+       1
+      ],
+      [
+       "bank",
+       "h",
+       0.9
+      ],
+      [
+       "tur",
+       "b",
+       0.8
+      ],
+      [
+       "forst",
+       "h",
+       0.8
+      ],
+      [
+       "straffarna",
+       "h",
+       0.8
+      ]
+     ],
+     "skott": [
+      [
+       10,
+       "h",
+       0,
+       1
+      ],
+      [
+       11,
+       "h",
+       0,
+       1
+      ],
+      [
+       12,
+       "b",
+       0,
+       1
+      ],
+      [
+       13,
+       "b",
+       0,
+       0
+      ],
+      [
+       14,
+       "h",
+       0,
+       0
+      ],
+      [
+       16,
+       "h",
+       0,
+       1
+      ],
+      [
+       16,
+       "b",
+       0,
+       1
+      ],
+      [
+       20,
+       "h",
+       1,
+       1
+      ],
+      [
+       22,
+       "h",
+       0,
+       1
+      ],
+      [
+       25,
+       "h",
+       1,
+       1
+      ],
+      [
+       29,
+       "h",
+       0,
+       0
+      ],
+      [
+       30,
+       "h",
+       0,
+       1
+      ],
+      [
+       31,
+       "h",
+       0,
+       1
+      ],
+      [
+       32,
+       "h",
+       0,
+       0
+      ],
+      [
+       32,
+       "b",
+       0,
+       0
+      ],
+      [
+       33,
+       "b",
+       0,
+       1
+      ],
+      [
+       34,
+       "h",
+       0,
+       1
+      ],
+      [
+       35,
+       "h",
+       0,
+       0
+      ],
+      [
+       45,
+       "b",
+       0,
+       0
+      ],
+      [
+       45,
+       "b",
+       1,
+       1
+      ],
+      [
+       46,
+       "b",
+       0,
+       1
+      ],
+      [
+       46,
+       "b",
+       0,
+       1
+      ],
+      [
+       48,
+       "b",
+       0,
+       0
+      ],
+      [
+       51,
+       "h",
+       0,
+       1
+      ],
+      [
+       51,
+       "b",
+       0,
+       1
+      ],
+      [
+       53,
+       "b",
+       1,
+       1
+      ],
+      [
+       55,
+       "h",
+       0,
+       0
+      ],
+      [
+       57,
+       "b",
+       0,
+       0
+      ],
+      [
+       58,
+       "b",
+       0,
+       1
+      ],
+      [
+       59,
+       "h",
+       0,
+       1
+      ],
+      [
+       59,
+       "b",
+       0,
+       1
+      ],
+      [
+       61,
+       "b",
+       1,
+       1
+      ],
+      [
+       65,
+       "b",
+       0,
+       1
+      ],
+      [
+       69,
+       "h",
+       0,
+       1
+      ],
+      [
+       70,
+       "b",
+       0,
+       0
+      ],
+      [
+       70,
+       "b",
+       1,
+       1
+      ],
+      [
+       73,
+       "h",
+       0,
+       1
+      ],
+      [
+       87,
+       "b",
+       1,
+       1
+      ],
+      [
+       89,
+       "b",
+       1,
+       1
+      ],
+      [
+       90,
+       "b",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "401879187",
+     "nr": 7,
+     "match": "Newcastle United – Nottingham Forest",
+     "gang": "12",
+     "tips": {
+      "DL": "1X",
+      "DT": "1",
+      "DJ": "12"
+     },
+     "analys": "12",
+     "utfall": "X",
+     "resultat": "2–2",
+     "chans": 76,
+     "chansen": [
+      53,
+      24,
+      23
+     ],
+     "dom": "otur",
+     "rubrik": "Ledde med två, slutade 2–2",
+     "forklaring": "Harvey Barnes gjorde två mål på tjugo minuter, det andra en nick på Halls frispark, som Thiaw hade skarvat. Efter paus tog Forest över. Delap sköt in en lös boll i den 49:e minuten. I den 62:a rullade Gibbs-White in kvitteringen efter en misslyckad nickrensning av Burn. Forest sköt 22 gånger mot 12. Hornícek räddade åtta skott.",
+     "tecken": [
+      {
+       "slag": "planen",
+       "text": "Newcastle hade vunnit sex av tio bortamatcher men bara tre av tio hemma. Det stod i analysen. Hemma på St James' Park ledde laget med två mål men fick bara ett kryss."
+      },
+      {
+       "slag": "tur",
+       "text": "Forest hade skapat lägen värda elva mål fler än laget hade gjort, och det hade analysen sett. Efter paus gick två av lägena in."
+      }
+     ],
+     "emot": "Forest hade släppt in första målet åtta gånger och bara fått ett kryss i de matcherna. Newcastle hade vunnit sex av de åtta senaste mötena.",
+     "kallor": [],
+     "vag": [
+      [
+       "kontring",
+       "b",
+       2
+      ],
+      [
+       "motena",
+       "h",
+       2
+      ],
+      [
+       "planen",
+       "b",
+       1.7
+      ],
+      [
+       "korten",
+       "b",
+       1.7
+      ],
+      [
+       "forst",
+       "h",
+       1.7
+      ],
+      [
+       "backlinjen",
+       "b",
+       1.6
+      ],
+      [
+       "tur",
+       "b",
+       1.6
+      ],
+      [
+       "bank",
+       "h",
+       1.6
+      ],
+      [
+       "oddsen",
+       "b",
+       1.6
+      ],
+      [
+       "borta",
+       "h",
+       1.5
+      ],
+      [
+       "nivan",
+       "b",
+       1.5
+      ],
+      [
+       "uppstallning",
+       "b",
+       1.3
+      ],
+      [
+       "malvakten",
+       "h",
+       1.2
+      ],
+      [
+       "tur",
+       "b",
+       1.2
+      ],
+      [
+       "uppstallning",
+       "h",
+       1
+      ],
+      [
+       "form",
+       "b",
+       1
+      ],
+      [
+       "form",
+       "h",
+       0.9
+      ],
+      [
+       "halvlekarna",
+       "h",
+       0.9
+      ],
+      [
+       "straffarna",
+       "b",
+       0.8
+      ]
+     ],
+     "skott": [
+      [
+       2,
+       "h",
+       0,
+       1
+      ],
+      [
+       4,
+       "b",
+       0,
+       1
+      ],
+      [
+       5,
+       "b",
+       0,
+       0
+      ],
+      [
+       7,
+       "b",
+       0,
+       1
+      ],
+      [
+       7,
+       "b",
+       0,
+       0
+      ],
+      [
+       10,
+       "h",
+       0,
+       1
+      ],
+      [
+       10,
+       "h",
+       1,
+       1
+      ],
+      [
+       13,
+       "b",
+       0,
+       1
+      ],
+      [
+       14,
+       "b",
+       0,
+       1
+      ],
+      [
+       20,
+       "h",
+       1,
+       1
+      ],
+      [
+       24,
+       "h",
+       0,
+       0
+      ],
+      [
+       25,
+       "h",
+       0,
+       1
+      ],
+      [
+       28,
+       "h",
+       0,
+       1
+      ],
+      [
+       35,
+       "h",
+       0,
+       0
+      ],
+      [
+       37,
+       "h",
+       0,
+       0
+      ],
+      [
+       39,
+       "b",
+       0,
+       0
+      ],
+      [
+       46,
+       "b",
+       0,
+       1
+      ],
+      [
+       48,
+       "b",
+       0,
+       1
+      ],
+      [
+       48,
+       "b",
+       0,
+       1
+      ],
+      [
+       49,
+       "b",
+       1,
+       1
+      ],
+      [
+       56,
+       "b",
+       0,
+       1
+      ],
+      [
+       58,
+       "b",
+       0,
+       0
+      ],
+      [
+       60,
+       "h",
+       0,
+       1
+      ],
+      [
+       62,
+       "b",
+       1,
+       1
+      ],
+      [
+       65,
+       "b",
+       0,
+       1
+      ],
+      [
+       66,
+       "b",
+       0,
+       1
+      ],
+      [
+       69,
+       "b",
+       0,
+       1
+      ],
+      [
+       71,
+       "b",
+       0,
+       1
+      ],
+      [
+       71,
+       "b",
+       0,
+       1
+      ],
+      [
+       73,
+       "h",
+       0,
+       0
+      ],
+      [
+       78,
+       "b",
+       0,
+       1
+      ],
+      [
+       78,
+       "b",
+       0,
+       1
+      ],
+      [
+       83,
+       "h",
+       0,
+       1
+      ],
+      [
+       89,
+       "b",
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "401879670",
+     "nr": 12,
+     "match": "Southampton – West Ham United",
+     "gang": "1X",
+     "tips": {
+      "DL": "1X",
+      "DT": "12",
+      "DJ": "1X"
+     },
+     "analys": "1X",
+     "utfall": "2",
+     "resultat": "0–3",
+     "chans": 62,
+     "chansen": [
+      38,
+      24,
+      38
+     ],
+     "dom": "otur",
+     "rubrik": "West Ham avgjorde efter paus",
+     "forklaring": "Före paus nickade West Ham tre gånger mot mål på inlägg, men ingen av nickarna gick in. Daniel Peretz höll Southampton kvar länge med fem räddningar. I den 57:e minuten fällde Tom Fellows Ollie Scarles i straffområdet, och Tomás Soucek satte straffen. Southampton sköt bara sex gånger, och det enda skottet på mål var en nick från Schlotterbeck.",
+     "tecken": [
+      {
+       "slag": "slutet",
+       "text": "West Ham hade gjort tolv mål och släppt in tre den sista kvarten den här säsongen. Castellanos gjorde 2–0 i den 81:a minuten. Sju minuter senare stod det 3–0."
+      },
+      {
+       "slag": "inlagg",
+       "text": "West Ham hade skjutit fem gånger per match på inlägg, dubbelt så ofta som ett vanligt lag. Här nickade laget fyra gånger på inlägg, och Soucek nickade in Scarles inlägg till 3–0."
+      },
+      {
+       "slag": "halvlekarna",
+       "text": "West Ham hade vunnit sina andra halvlekar med 34–10 i mål, men före paus hade laget släppt in fler än det hade gjort. Här kom alla tre målen i andra halvlek."
+      }
+     ],
+     "emot": "Southampton hade inte förlorat hemma i ligan den här säsongen. Laget hade nio vinster och två kryss där. Målskillnaden var 28–8.",
+     "kallor": [],
+     "vag": [
+      [
+       "slutet",
+       "b",
+       2.3
+      ],
+      [
+       "kanten",
+       "b",
+       2.2
+      ],
+      [
+       "bank",
+       "b",
+       2
+      ],
+      [
+       "planen",
+       "h",
+       1.8
+      ],
+      [
+       "inlagg",
+       "b",
+       1.8
+      ],
+      [
+       "halvlekarna",
+       "b",
+       1.8
+      ],
+      [
+       "malvakten",
+       "h",
+       1.6
+      ],
+      [
+       "spelet",
+       "b",
+       1.5
+      ],
+      [
+       "nivan",
+       "h",
+       1.5
+      ],
+      [
+       "luften",
+       "b",
+       1.4
+      ],
+      [
+       "forst",
+       "h",
+       1.2
+      ],
+      [
+       "trotthet",
+       "b",
+       1.2
+      ],
+      [
+       "nivan",
+       "b",
+       1.2
+      ],
+      [
+       "form",
+       "b",
+       1
+      ],
+      [
+       "planen",
+       "b",
+       1
+      ],
+      [
+       "tranare",
+       "h",
+       1
+      ],
+      [
+       "borta",
+       "h",
+       1
+      ],
+      [
+       "laget",
+       "b",
+       1
+      ],
+      [
+       "slutet",
+       "h",
+       0.9
+      ],
+      [
+       "malvakten",
+       "b",
+       0.8
+      ]
+     ],
+     "skott": [
+      [
+       1,
+       "b",
+       0,
+       0
+      ],
+      [
+       9,
+       "b",
+       0,
+       1
+      ],
+      [
+       19,
+       "h",
+       0,
+       0
+      ],
+      [
+       21,
+       "b",
+       0,
+       1
+      ],
+      [
+       30,
+       "b",
+       0,
+       1
+      ],
+      [
+       44,
+       "b",
+       0,
+       1
+      ],
+      [
+       47,
+       "b",
+       0,
+       1
+      ],
+      [
+       51,
+       "b",
+       0,
+       1
+      ],
+      [
+       58,
+       "b",
+       1,
+       1
+      ],
+      [
+       60,
+       "b",
+       0,
+       1
+      ],
+      [
+       62,
+       "b",
+       0,
+       0
+      ],
+      [
+       62,
+       "b",
+       0,
+       0
+      ],
+      [
+       63,
+       "h",
+       0,
+       1
+      ],
+      [
+       66,
+       "b",
+       0,
+       1
+      ],
+      [
+       70,
+       "h",
+       0,
+       1
+      ],
+      [
+       78,
+       "h",
+       0,
+       1
+      ],
+      [
+       80,
+       "b",
+       0,
+       1
+      ],
+      [
+       80,
+       "b",
+       1,
+       0
+      ],
+      [
+       87,
+       "b",
+       1,
+       1
+      ],
+      [
+       90,
+       "h",
+       0,
+       1
+      ],
+      [
+       90,
+       "h",
+       0,
+       1
+      ]
+     ]
+    }
+   ]
   }
  ],
  "lardomar": [
@@ -1556,7 +3038,8 @@
     "2026-11-28-st4981",
     "2026-12-05-st4982",
     "2026-12-12-st4983",
-    "2026-12-19-st4984"
+    "2026-12-19-st4984",
+    "2026-12-29-et2637"
    ],
    "fodd": {
     "omgang": "2026-12-26-st4985",
@@ -1654,6 +3137,30 @@
      "tecken": "2",
      "chans": 29,
      "ratt": true
+    },
+    {
+     "omgang": "2026-12-29-et2637",
+     "id": "401879186",
+     "match": "Tottenham Hotspur – Brighton & Hove Albion",
+     "tecken": "1",
+     "chans": 28,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-29-et2637",
+     "id": "401879187",
+     "match": "Newcastle United – Nottingham Forest",
+     "tecken": "2",
+     "chans": 23,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-29-et2637",
+     "id": "401878730",
+     "match": "Coventry City – Brentford",
+     "tecken": "1",
+     "chans": 23,
+     "ratt": false
     }
    ],
    "sedd": [
@@ -1665,7 +3172,8 @@
     "2026-11-28-st4981",
     "2026-12-05-st4982",
     "2026-12-12-st4983",
-    "2026-12-19-st4984"
+    "2026-12-19-st4984",
+    "2026-12-29-et2637"
    ],
    "fodd": {
     "omgang": "2026-12-26-st4985",
@@ -1674,6 +3182,340 @@
      "401879680",
      "401879196",
      "401878734"
+    ]
+   }
+  },
+  {
+   "id": "L10",
+   "nar": "Favoriten har tagit minst 0,7 poäng mindre per match med högst fyra dagars vila än med längre vila, och har nu vilat högst fyra dagar.",
+   "da": "Det blir oavgjort, eftersom favoriten tappar poäng när matcherna kommer tätt och är sämre då än chanserna räknar med.",
+   "slag": "trotthet",
+   "mening": "Vissa favoriter orkar inte när matcherna kommer tätt. Har de bara fått några dagars vila blir det oavgjort oftare än man tror.",
+   "facit": "Det blev oavgjort i {N} sådana matcher.",
+   "lage": "prövas",
+   "prov": [
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401880132",
+     "match": "Millwall – Burnley",
+     "tecken": "X",
+     "chans": 27,
+     "ratt": false
+    }
+   ],
+   "sedd": [
+    "2026-12-29-et2637",
+    "2026-11-14-st4979",
+    "2026-11-15-v65ft4",
+    "2026-11-21-st4980",
+    "2026-11-28-st4981",
+    "2026-12-05-st4982",
+    "2026-12-12-st4983",
+    "2026-12-19-st4984",
+    "2026-12-26-st4985"
+   ],
+   "fodd": {
+    "omgang": "2026-12-29-et2637",
+    "matcher": [
+     "401879192",
+     "401879669"
+    ]
+   }
+  },
+  {
+   "id": "L11",
+   "nar": "Laget har den här säsongen gjort minst sju mål fler än det har släppt in under matchernas sista kvart och har högst 55 procents chans.",
+   "da": "Laget vinner, eftersom det brukar avgöra sent när motståndaren tröttnar, och det räknar chanserna inte fullt ut med.",
+   "slag": "slutet",
+   "mening": "Vissa lag blir starkare ju längre matchen går och avgör ofta på slutet. Är de inte storfavoriter vinner de oftare än man tror.",
+   "facit": "Laget vann {N} sådana matcher.",
+   "lage": "struken",
+   "prov": [
+    {
+     "omgang": "2026-11-14-st4979",
+     "id": "401880747",
+     "match": "Sheffield Wednesday – Plymouth Argyle",
+     "tecken": "2",
+     "chans": 38,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-14-st4979",
+     "id": "401880745",
+     "match": "Stockport County – Reading",
+     "tecken": "1",
+     "chans": 49,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401878754",
+     "match": "Tottenham Hotspur – Ipswich Town",
+     "tecken": "2",
+     "chans": 20,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401880726",
+     "match": "Luton Town – Oxford United",
+     "tecken": "2",
+     "chans": 30,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401880719",
+     "match": "Wycombe Wanderers – Bradford City",
+     "tecken": "2",
+     "chans": 33,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401878752",
+     "match": "Ipswich Town – Aston Villa",
+     "tecken": "1",
+     "chans": 26,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401880748",
+     "match": "Peterborough United – Oxford United",
+     "tecken": "2",
+     "chans": 47,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401879214",
+     "match": "Brentford – Manchester City",
+     "tecken": "2",
+     "chans": 50,
+     "ratt": false
+    }
+   ],
+   "sedd": [
+    "2026-12-29-et2637",
+    "2026-11-14-st4979",
+    "2026-11-15-v65ft4",
+    "2026-11-21-st4980",
+    "2026-11-28-st4981",
+    "2026-12-05-st4982",
+    "2026-12-12-st4983",
+    "2026-12-19-st4984",
+    "2026-12-26-st4985"
+   ],
+   "fodd": {
+    "omgang": "2026-12-29-et2637",
+    "matcher": [
+     "401879670",
+     "401878730"
+    ]
+   },
+   "struken": {
+    "omgang": "2026-12-29-et2637",
+    "varfor": "höll inte"
+   }
+  },
+  {
+   "id": "L12",
+   "nar": "Laget har minst 2,7 avslut per match på inlägg, och motståndaren släpper till minst 2,7 avslut per match på inlägg.",
+   "da": "Laget vinner, eftersom dess inlägg träffar motståndarens svaghet mot höga bollar och ger fler bra lägen än chanserna räknar med.",
+   "slag": "inlagg",
+   "mening": "Lag som lever på inlägg får det lätt mot försvar som har svårt med höga bollar. Då vinner de oftare än man tror.",
+   "facit": "Laget vann {N} sådana matcher.",
+   "lage": "struken",
+   "prov": [
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401879235",
+     "match": "Coventry City – Crystal Palace",
+     "tecken": "1",
+     "chans": 38,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401880158",
+     "match": "Lincoln City – Wrexham",
+     "tecken": "2",
+     "chans": 35,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401880154",
+     "match": "Sheffield United – Watford",
+     "tecken": "1",
+     "chans": 58,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-28-st4981",
+     "id": "401880136",
+     "match": "Birmingham City – Bolton Wanderers",
+     "tecken": "1",
+     "chans": 64,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401879215",
+     "match": "Aston Villa – Crystal Palace",
+     "tecken": "1",
+     "chans": 57,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880085",
+     "match": "Derby County – Lincoln City",
+     "tecken": "2",
+     "chans": 30,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880077",
+     "match": "Wrexham – Queens Park Rangers",
+     "tecken": "2",
+     "chans": 27,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-26-st4985",
+     "id": "401879196",
+     "match": "Ipswich Town – Brentford",
+     "tecken": "2",
+     "chans": 58,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-26-st4985",
+     "id": "401880072",
+     "match": "Lincoln City – West Bromwich Albion",
+     "tecken": "2",
+     "chans": 42,
+     "ratt": false
+    }
+   ],
+   "sedd": [
+    "2026-12-29-et2637",
+    "2026-11-14-st4979",
+    "2026-11-15-v65ft4",
+    "2026-11-21-st4980",
+    "2026-11-28-st4981",
+    "2026-12-05-st4982",
+    "2026-12-12-st4983",
+    "2026-12-19-st4984",
+    "2026-12-26-st4985"
+   ],
+   "fodd": {
+    "omgang": "2026-12-29-et2637",
+    "matcher": [
+     "401879670",
+     "401879188",
+     "401879189"
+    ]
+   },
+   "struken": {
+    "omgang": "2026-12-29-et2637",
+    "varfor": "höll inte"
+   }
+  },
+  {
+   "id": "L13",
+   "nar": "Laget har den här säsongen gjort minst sju mål färre än chanserna som det har skapat var värda.",
+   "da": "Laget vinner, eftersom det skapar mer än resultaten visar och målen brukar komma ikapp.",
+   "slag": "tur",
+   "mening": "Se upp med lag som har haft otur framför mål. De skapar mer än tabellen visar och vinner oftare än man tror.",
+   "facit": "Laget vann {N} sådana matcher.",
+   "lage": "prövas",
+   "prov": [
+    {
+     "omgang": "2026-11-14-st4979",
+     "id": "401880744",
+     "match": "Wigan Athletic – Barnsley",
+     "tecken": "1",
+     "chans": 40,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-11-21-st4980",
+     "id": "401878756",
+     "match": "Aston Villa – Sunderland",
+     "tecken": "2",
+     "chans": 17,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401880748",
+     "match": "Peterborough United – Oxford United",
+     "tecken": "1",
+     "chans": 28,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-05-st4982",
+     "id": "401878747",
+     "match": "Nottingham Forest – Brighton & Hove Albion",
+     "tecken": "1",
+     "chans": 29,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-19-st4984",
+     "id": "401880051",
+     "match": "Wigan Athletic – Peterborough United",
+     "tecken": "2",
+     "chans": 27,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-26-st4985",
+     "id": "401879197",
+     "match": "Everton – Sunderland",
+     "tecken": "2",
+     "chans": 20,
+     "ratt": true
+    },
+    {
+     "omgang": "2026-12-26-st4985",
+     "id": "401878731",
+     "match": "Tottenham Hotspur – AFC Bournemouth",
+     "tecken": "2",
+     "chans": 37,
+     "ratt": false
+    },
+    {
+     "omgang": "2026-12-26-st4985",
+     "id": "401880074",
+     "match": "Cardiff City – Millwall",
+     "tecken": "2",
+     "chans": 34,
+     "ratt": true
+    }
+   ],
+   "sedd": [
+    "2026-12-29-et2637",
+    "2026-11-14-st4979",
+    "2026-11-15-v65ft4",
+    "2026-11-21-st4980",
+    "2026-11-28-st4981",
+    "2026-12-05-st4982",
+    "2026-12-12-st4983",
+    "2026-12-19-st4984",
+    "2026-12-26-st4985"
+   ],
+   "fodd": {
+    "omgang": "2026-12-29-et2637",
+    "matcher": [
+     "401879194",
+     "401879193",
+     "401879188"
     ]
    }
   }
@@ -1751,6 +3593,14 @@
     "vantat": 9.56,
     "var": 2.48,
     "med": 0
+   },
+   {
+    "id": "2026-12-29-et2637",
+    "n": 13,
+    "ok": 10,
+    "vantat": 9.44,
+    "var": 2.44,
+    "med": 13
    }
   ],
   "fore": {
@@ -1760,10 +3610,10 @@
    "var": 20.18
   },
   "efter": {
-   "n": 0,
-   "ok": 0,
-   "vantat": 0,
-   "var": 0
+   "n": 13,
+   "ok": 10,
+   "vantat": 9.44,
+   "var": 2.44
   },
   "svar": "for tidigt"
  }
