@@ -87,7 +87,7 @@ export function musiken(G) {
       if (t > m.ampT) { m.ampT = t + slump(4, 9); m.ampM = slump(0.62, 1.05) * (gillar(o1) ? 1.25 : 1); }
       m.amp += (m.ampM - m.amp) * (1 - Math.exp(-d / 1.4));
       // (in på ett par sekunder, och ut fort när händerna eller fötterna behövs till annat)
-      const tid = m.mal > m.w1 ? 0.75 : m.mal < 0.01 && !o1.lag ? 0.14 : 0.32; m.w1 += (m.mal - m.w1) * (1 - Math.exp(-d / tid)); m.w += (m.w1 - m.w) * (1 - Math.exp(-d / (tid * 0.5)));
+      const tid = m.mal > m.w1 ? 0.75 : m.mal < 0.01 && !o1.lag ? 0.14 : 0.32; m.w1 += (m.mal - m.w1) * (1 - Math.exp(-d / tid)); m.tr = (m.tr || 0) + ((G.vantarVid(o1) ? 1 : 0) - (m.tr || 0)) * (1 - Math.exp(-d * 3.5)); m.w += (m.w1 - m.w) * (1 - Math.exp(-d / (tid * 0.5)));
       // foten slår bara takten när hen står still på båda
       const j = o1.tv > 0 ? 0 : 1; const still = o1.lag === 'star' && !o1.tramp || o1.lag === 'sitter'; if (m.fot < 0.02) m.foten = j; m.fot += ((still && m.foten === j ? 1 : 0) - m.fot) * (1 - Math.exp(-d / 0.16));
     }
@@ -102,8 +102,13 @@ export function musiken(G) {
   const borjar = (o1, namn) => { if (namn === 'horn') hornen(o1); return SM.borja(o1, namn); };
 
   // Ställningen med takten i sig: höften ner på slaget, och bålen, foten och armarna med. (P rörs inte.)
+  // Den som passar och väntar vid stången trummar på den: en hand i taget vrider sig runt den, på vartannat slag, och släpper aldrig
+  function trummar(o1, P, m) {
+    const k = (m.tr || 0) * m.w; if (k < 0.01) return P;
+    return { ...P, a: P.a.map((a, i) => ({ ...a, q: a.q.clone().multiply(E(-0.62 * k * slaget((fas(o1) + i) / 2, 3), 0, 0)) })) };
+  }
   function over(o1, P) {
-    const m = M.get(o1); if (m.w < 0.004) return P;
+    const m = M.get(o1); if (m.w < 0.004) return P; if (G.haller(o1)) return trummar(o1, P, m);
     const { stil } = m; const w = m.w * m.amp * EGEN[o1.k].stor; const b = fas(o1) / stil.per; const star = o1.lag === 'star' || o1.lag === 'sitter'; const kr = o1.lag === 'star' ? 1 : o1.lag === 'sitter' ? 0.35 : 0; m.kr = lerp(m.kr || 0, kr, 0.12); const k = w * m.kr;
     if (k < 0.004) return P;
     const Q = { ...P, h: P.h.clone(), q: P.q.clone(), bx: [...P.bx], f: P.f.map((f) => ({ p: f.p.clone(), q: f.q.clone() })), a: P.a.map((a) => ({ ...a, p: a.p.clone(), q: a.q.clone() })) };

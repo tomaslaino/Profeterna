@@ -1231,7 +1231,7 @@ export async function gym(o) {
   // Turordningen, uppläggen, ärendena och platserna där man vilar (rum-gym-pass.js)
   const PA = passet({
     V, folk, nu: () => t, slump, SK, Bk, MATT, IH, blanda, hall, ga, star, staende, huvudet, ur, andas, andasTill, MOT_EN, tittaPa, stilla: o.calm || o.frys != null, armar: { HANG, HOFT, KORS, EN },
-    SM: () => SM, tredje: () => TR.vem, boxar: () => Boolean(SA.vem), bollen: () => OV.PR.vad === 'boll', vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
+    SM: () => SM, extra: (o1) => (MU.gillar(o1) ? (slump() < 0.5 ? 1 : 2) : 0), tredje: () => TR.vem, boxar: () => Boolean(SA.vem), bollen: () => OV.PR.vad === 'boll', vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
   });
   // Hantlarna (rum-gym-hantlar.js)
   const HA = hantlarna({
@@ -1242,7 +1242,7 @@ export async function gym(o) {
   const MU = musiken({
     THREE, V, E, v, folk, sp, slump, nu: () => t, dt: () => dt, LJ: LJUD, SM, TU, MATT, MOT_EN, HANG, kopia, handQ, staende, star, hall, blanda, ga, huvudet, stilla: o.calm || o.frys != null, vag: IH.vag,
     // (håller i stången bakom bänken medan den andra lägger sig till rätta eller pressar)
-    haller: (o1) => Bk.passar === o1 && Bk.redo && ['pa vag', 'ligger', 'av', 'pressar'].includes(Bk.fas),
+    haller: (o1) => Bk.passar === o1 && Bk.redo && ['pa vag', 'ligger', 'av', 'pressar'].includes(Bk.fas), vantarVid: (o1) => Bk.passar === o1 && Bk.redo && ['pa vag', 'ligger'].includes(Bk.fas),
     brattom: () => IH.bryt() || BRAK.pagar() || SO.somnig() || ST.nagon(), sacken: () => Boolean(SA.vem) || UT.tar('sack'), fritt: IH.fritt, avbryt: (o1) => SK.nu === o1 || IH.bryt() || SO.somnig() || flyttar(o1),
     *bort(o1) { const S = PA.viloplats(o1); if (S) yield* PA.gar(o1, S.n, S); },
   });

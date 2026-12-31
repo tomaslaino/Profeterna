@@ -143,7 +143,7 @@ export function passet(G) {
   function upplagg(o1, ovn) {
     const i = folk.indexOf(o1); const nyckel = o1.k + ovn; const l = Object.keys(UPP[ovn]).filter((n) => n !== forra.get(nyckel));
     const namn = o1.uppV && UPP[ovn][o1.uppV] ? o1.uppV : lott(l.map((n) => [n, UPP[ovn][n].vikt[i] * form(o1, ovn + n)])); forra.set(nyckel, namn);
-    const u = UPP[ovn][namn]; const antal = mellan(u.antal, true); const [t0, t1] = u.trott || [0, 1];
+    const u = UPP[ovn][namn]; const antal = mellan(u.antal, true) + (u.antal ? G.extra(o1) : 0); const [t0, t1] = u.trott || [0, 1];
     return {
       namn, antal, ner: mellan(u.ner), upp: mellan(u.upp), botten: mellan(u.botten), topp: mellan(u.topp), fast: slump() < (u.fast || 0), tr: (n) => lerp(t0, t1, n / Math.max(1, antal)),
       korta: mellan(u.korta, true), lag: mellan(u.lag), axlar: mellan(u.axlar, true), haller: mellan(u.haller), slapper: Boolean(u.slapper), vrid: Boolean(u.vrid), satt: u.satt,

@@ -653,7 +653,8 @@ export function sacken(G) {
         const n = namn || valj(o1); X.forra = [n, ...X.forra].slice(0, 4); if (MER.SIKTAR.has(n)) yield* vantar(o1);
         if (!X.traff) yield* SAKER[n](o1);
         if (X.traff) yield* knuffad(o1);
-        if (paus) yield* garde(o1, slump(...X.st.paus) * trog(o1) * paus * X.tempo);
+        // (spelar stereon väntar hen in nästa slag i musiken, om det är nära)
+        if (paus) { const tid = slump(...X.st.paus) * trog(o1) * paus * X.tempo; const k = G.musik().kvar(tid + 0.16); yield* garde(o1, k && k - tid < 0.75 ? k - 0.16 : tid); }
       };
       yield* MER.runda(o1, gor, bryt);
       if (X.traff) yield* knuffad(o1); X.bryt = null; noll(X);
