@@ -135,7 +135,7 @@ export function hantlarna(G) {
       yield* setet(o1, U, st, function* (i, tr, v) {
         tr0 = tr; if (U.satt === 'varannan') { yield* varannan(o1, q, ['u0', 'u1'], U, st, i, tr, v, 0.72 + 0.4 * tr * tr, 0.7); return; }
         const fart = U.satt === 'knan'; if (fart) yield* dra(o1, q, { kn: 11 }, 0.3 * v, st);
-        yield* dra(o1, q, { u0: 1, u1: 1, kn: 0, lu: -0.05 * tr }, (fart ? 0.5 : 0.85 + 0.6 * tr * tr) * v * U.upp, st, fart ? (u) => 1 - (1 - u) ** 2.2 : trog(tr)); yield* hall(o1, st, (s) => s > 0.12 + U.topp); yield* dra(o1, q, { u0: 0, u1: 0, lu: 0 }, 0.95 * v * U.ner, st);
+        yield* dra(o1, q, { u0: 1, u1: 1, kn: 0, lu: -0.05 * tr }, (fart ? 0.5 : 0.85 + 0.6 * tr * tr) * v * U.upp, st, fart ? (u) => 1 - (1 - u ** 1.4) ** 2.2 : trog(tr)); yield* hall(o1, st, (s) => s > 0.12 + U.topp); yield* dra(o1, q, { u0: 0, u1: 0, lu: 0 }, 0.95 * v * U.ner, st);
       });
     },
     // f: foten framåt, h: hur mycket den är lyft, d: ner. s: vilken fot

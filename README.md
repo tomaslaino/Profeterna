@@ -2815,6 +2815,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
 - **Mörkt i gymmet på natten (2026-12-31, användarens önskemål):** "Släck ner gymmet", så att det är som i affären när gänget
   sover. Lamporna dämpas från elva till midnatt och tänds igen från sex till sju. Se *Natten* under [Gymmet](#gymmet). Provat i
   headless Chrome i dator- och telefonstorlek, i det enklaste läget och utan rörelse. Inte provat i en riktig telefon.
+- **Mer varierat i gymmet (2026-12-31, användarens önskemål):** "kan du göra gymmet mer varierat". Uppmätt på 20 pass à
+  20 minuter: bänken och den som passar tog 47 procent av tiden, hantlarna på väggen användes aldrig, och kläderna och
+  vikterna var desamma vid varje besök. Nu finns hantlar att träna med, bänken tar 32 procent, varannan gång är den tom när
+  man kommer, och kläderna och vikterna lottas. Se *Hantlarna*, *Kläderna och vikterna* och *Passet* under
+  [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek, i lugnt läge och på natten, och med drygt
+  40 timmars träning utan att rita, jämfört med versionen före. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9111,8 +9117,8 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   det förra. Slumpen är ny varje gång man kommer in (men densamma i stillbilden och i lugnt läge), och de har hållit på olika
   länge.
   - *Turen* (`efter`): efter varje set lottas vem som har bänken härnäst och vem som passar. Samma person kan ta ett set till,
-    de två kan byta, den tredje kan komma in, eller så står bänken tom en stund och alla gör sitt. Den som har väntat länge
-    kommer oftare in.
+    de två kan byta, den tredje kan komma in, eller så står bänken tom en stund (40–130 sekunder) och alla gör sitt. Den som
+    har väntat länge kommer oftare in. Vikterna i `efter` styr hur mycket av rummet bänken tar: sedan 2026-12-31 en tredjedel.
   - *Uppläggen* (`UPP`): tungt och få, lätt och många, med vila mot bröstet, långsamt ner, halva på slutet, raka marklyft,
     axelryck, vridna situps. Var och en har sina favoriter och sin dagsform, och aldrig samma två gånger i rad. Den sista
     fastnar inte varje gång. Ett nytt sätt är en rad i `UPP`.
@@ -9131,6 +9137,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   fångas och läggs ner, repet läggs ifrån sig.
   Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
   intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
+- **Hantlarna** (2026-12-31, [public/rum-gym-hantlar.js](public/rum-gym-hantlar.js)): ett par på golvet till höger om mattan.
+  Sex övningar: curl, lyft åt sidan eller framåt, press, utfall, knäböj och en runda genom rummet med dem i händerna. Flera av
+  dem har egna sätt (båda, varannan, med tummarna upp, med fart från knäna) i `UPP`. Armen räknas ur vinklarna i axeln och
+  armbågen (`arm`), så att den hänger rakt ner hur mycket kroppen än lutar, och hantlarna läggs i händerna sist av allt
+  (`visa`), där handen faktiskt hamnade. Platsen står på tre ställen som måste stämma: `MATTEN` i rum-gym.js, `NAT.noder` i
+  rum-gym-ihop.js och `S` i rum-gym-station.js. `X.tvinga` väljer övning i proven.
+- **Kläderna och vikterna** (2026-12-31, [public/rum-gym-klader.js](public/rum-gym-klader.js)): var och en har fyra
+  uppsättningar som går att skilja åt utan färg (linne eller t-tröja, ljust eller mörkt, ränder, shorts eller långa byxor).
+  Vilken det blir lottas när man kommer in, aldrig samma som förra gången. Ränderna räknas i tygets shader (`monstra`), och
+  den tröjan får inte slås ihop med fållen (`g.randig`), för då försvinner de. Skivorna på bänkens och plattformens stång
+  lottas ur två listor (`lastat`). Den största skivan är alltid lika stor, eftersom stången på plattformen vilar på den. I
+  lugnt läge och i stillbilden är allt som förut. `?rum-klader=0`–`3` visar en uppsättning.
 - **Tyngd i bollen och hopprepet** (2026-12-31, användaren: "det är frågetecken kring om det finns gravitation öht";
   [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)). Banorna i luften var redan riktiga kastparabler. Det var allt runt
   omkring som såg viktlöst ut:
@@ -9305,7 +9323,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   Ett klick till mitt i går vidare till nya poser. Allt räknas ur hur länge uppvisningen har pågått och ligger ovanpå det hen
   gör: `o1.P` ändras aldrig. Mät och blanda handleden (`p + led·q`), inte `p`: den punkten hoppar när handen knyts.
 - **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och ett tryck på
-  en station skickar dit hen: bänken, plattformen, hopprepet, säcken, spegeln eller mattan. I telefonen sveper man åt sidan
+  en station skickar dit hen: bänken, plattformen, hopprepet, säcken, spegeln, hantlarna eller mattan. I telefonen sveper man åt sidan
   till den station man vill ha. Hen nickar, lägger ifrån
   sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Inget ritas
   i rummet för valet: kritringarna på golvet togs bort 2026-12-31, och guldramen för tangentbordet blev samma svaga ljus som
