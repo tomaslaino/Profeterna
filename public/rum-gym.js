@@ -592,7 +592,7 @@ export async function gym(o) {
   const langst = (S, P, max) => { const d = v1.copy(P).sub(S); const l = d.length(); return l > max ? P.sub(d.multiplyScalar(1 - max / l)) : P; };
   function visa(o1) {
     const P = HEJ.over(o1); const F = o1.F; const g = o1.g; // (o1.P, med uppvisningen över sig)
-    TU.brostet(o1); PO.brostet(o1); UT.brostet(o1, dt); SO.brostet(o1);
+    TU.brostet(o1); PO.brostet(o1); PO.magen(o1); UT.brostet(o1, dt); SO.brostet(o1);
     g.torso.position.copy(P.h); g.torso.position.y += 3; g.torso.quaternion.copy(P.q);
     const sma = SM.kropp(o1); if (sma) g.torso.quaternion.multiply(sma.q);
     g.torso.children[0].rotation.set(0, 0.4 * P.bx[0], 0.55 * P.bx[1]); // (mindre än benen: annars sticker de ut genom tröjan)
@@ -608,7 +608,7 @@ export async function gym(o) {
       // (räcker benet inte till sträcks det en aning, det syns inte: annars hade foten lyft från golvet)
       const lang0 = o1.th + o1.sh; if (H.distanceTo(A) > lang0 * 1.035) langst(H, A, lang0 * 1.035);
       const lang = IS.rakt(H.distanceTo(A) / lang0, 1, 0.02); const K = v.ik(H, A, o1.th * lang, o1.sh * lang, P.kn[j]);
-      v.place(b.lar, H, K); v.place(b.vad, K, A);
+      v.place(b.lar, H, K); v.place(b.vad, K, A); PO.benet(o1, j, H, K, A);
       if (b.kort) {
         b.kort.position.copy(H); b.kort.quaternion.setFromUnitVectors(UPP, K.clone().sub(H).normalize());
         const e = A.clone().sub(K).normalize(); b.str.position.copy(A).addScaledVector(e, -o1.kla.strumpa / 2 - 1); b.str.quaternion.setFromUnitVectors(UPP, e);
@@ -1157,7 +1157,7 @@ export async function gym(o) {
     vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; }, sover: () => SO.somnig(), kamera: () => kameran(), tavlan: () => tavlan(), knapparna: () => knapparna(), duns: (x) => duns(x), fusk: () => FU,
   });
   // Rundorna, spegeln och poserna (rum-gym-poser.js)
-  const PO = poser({ THREE, V, E, ur, handQ, sp, slump, folk, nu: () => t, MATT, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, andasTill, MOT_EN, armar: { HANG, HOFT, KORS }, vilar: (...x) => vilar(...x), stilla: o.calm || o.frys != null, pagar: () => OV.pagar() || BRAK.pagar(), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; } });
+  const PO = poser({ THREE, V, E, ur, handQ, sp, slump, folk, nu: () => t, MATT, IH, SM, blanda, hall, ga, star, huvudet, hoften, hangande, andasTill, MOT_EN, armar: { HANG, HOFT, KORS, SKAK, AXLAR }, vilar: (...x) => vilar(...x), stilla: o.calm || o.frys != null, pagar: () => OV.pagar() || BRAK.pagar(), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; } });
   for (const o1 of folk) PO.ny(o1);
   // Klicken på gänget (rum-gym-klick.js), och hur den man väljer visar upp sig (rum-gym-visar.js)
   const HEJ = klicken({
@@ -1265,7 +1265,7 @@ export async function gym(o) {
     const l = [];
     if (tillTredje(o1)) {
       l.push(['tredje', 1]);
-      if (!SA.vem && !ST.vantad('spegel', o1) && PO.lust(o1)) l.push(['spegel', 0.7]);
+      if (!SA.vem && !ST.vantad('spegel', o1) && PO.lust(o1)) l.push(['spegel', 1.5]);
       if (!PO.vem() && !OV.pagar() && !ST.vantad('sack', o1) && SA.lust(o1)) l.push(['sack', 1.4]);
     }
     if (!o.calm && o.frys == null && ST.kan(o1, 'matta') && !SK.nu && !SK.ko.length && !UT.vem() && t > (situpsT.get(o1) ?? 20)) l.push(['situps', 0.3]);

@@ -9210,7 +9210,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   väggen mellan plattformen och säcken. Den som lyfter syns bakifrån i den, och den som poserar står en bit till vänster om
   den, så att man inte skymmer sin egen spegelbild. Mellan
   övningarna går den tredje ibland en runda (`runda`): oftast till spegeln, ibland till affischen eller fönstret, och ibland
-  spänner hen sig mitt på golvet. Sju poser, två eller tre i taget. DL är grundlig, DT byter fort och är nöjd med det mesta,
+  spänner hen sig mitt på golvet. Tjugoen poser (sedan 2026-12-31), en till fyra i taget, och var och en gör alla sina innan någon
+  kommer igen (`lek` i `SATT`). Tio görs bara här, med hela kroppen
+  ([public/rum-gym-spegelposer.js](public/rum-gym-spegelposer.js)): ryggen mot spegeln med en blick över axeln, upp på tå för
+  vaderna, låret, baksidan av armen, handflatorna mot varandra, nävarna i taket och sakta ner, underarmarna, ett knä i
+  golvet, på nära håll, och magen från sidan, som hen håller in så länge det går. Fyra är lånade från uppvisningen
+  (`lana`). Till några vänder hen sig först med små steg (`vand`), högst en gång per besök. DL är grundlig, DT byter fort och är nöjd med det mesta,
   och DJ kollar först att ingen ser. Blir hen påkommen kliar hen sig i huvudet. De andra tittar på med ett ögonbryn upp. Efteråt andas
   hen ut, nickar eller skakar på huvudet åt det hen såg och går därifrån lite bredare än nyss. Bänken får vänta en stund på
   den som poserar, men inte skulden. Ingen går till spegeln medan någon boxas eller två tränar ihop, och ingen boxas medan
