@@ -147,7 +147,7 @@ export const MATTEN = {
     platt: { x: -416, z: 60, w: 400, d: 230, h: 7 }, tredje: { x: -416, z: 82, vr: 0.24 },
     matta: { x: 0, z: 196, w: 170, d: 250 }, lampor: [[-384, 50, 500], [0, 50, 500, 0.45], [400, 50, 500]], lagstang: { x: 0, z: 400, halv: 205, isar: 132 }, lyft: { fov: 26.6, p: [0, 258, 1540], m: [0, 238, 0], minst: 1.8, kant: 0.572 },
     trappa: { x0: -756, x1: -646, topp: 415, antal: 20, djup: 18.5, plan: 66, hal: -60, tak: 780 }, ribbstol: [1, -188], hylla: 0, lutade: [[570, 10], [622, 15]], spegel: { x: -358, y: 220, w: 184, h: 344, ut: 8, vr: 0, lut: 0 }, sack: { x: -190, z: -122, y0: 58, y1: 318, fi: 0.963 }, handskar: { x: -112, y: 186 },
-    hink: { x: 656, z: -240, ror: -240 }, affisch: { x: 622, y: 295, w: 130 }, sten: { x: 272, y: 290, w: 138, vrid: 0.014 }, lapp: { x: 526, y: 226 },
+    hink: { x: 656, z: -240, ror: -240 }, sm94: { x: 272, y: 295, w: 130 }, ventura: { x: 622, y: 295, w: 130, vrid: -0.012 }, lapp: { x: 526, y: 226 },
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 272, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 23, p: [0, 272, 1650], m: [0, 250, 0], minst: 1.9, kant: 0.572 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8, kant: 0.7 },
     hog: {
@@ -1497,7 +1497,7 @@ export async function gym(o) {
   if (o.upp) knapp('trappa', () => o.upp()).setAttribute('aria-label', 'Upp på gatan');
   // (stationerna: bara när någon är vald)
   for (const n of ST.NAMN) { const b = knapp(n, () => skicka(n)); b.classList.add('station'); b.hidden = true; b.setAttribute('aria-label', ST.etikett(n)); }
-  const AFFISCH = { sten: 'Affischen från stenlyftet i München 1967', affisch: 'Affischen från SM i tyngdlyftning 1994', band: 'Stereon', tavla: 'Krittavlan' };
+  const AFFISCH = { sm94: 'Affischen från SM i tyngdlyftning 1994', ventura: 'Affischen mot steroider med Jesse Ventura från 1988', band: 'Stereon', tavla: 'Krittavlan' };
   for (const id of Object.keys(L.affischer)) { const b = knapp(id, () => tillAffisch(id)); b.classList.add('fram'); b.setAttribute('aria-label', AFFISCH[id]); b.addEventListener('pointerenter', () => L.forNara(id)); }
   // (framme vid en affisch är hela fönstret en knapp: tillbaka)
   const bort = knapp('bort', () => STN.bak() || franAffisch()); bort.classList.add('bort'); bort.hidden = true; bort.setAttribute('aria-label', 'Tillbaka');
