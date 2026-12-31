@@ -170,6 +170,7 @@ const ARMAR = 1.2; // (de når runt huvudet i bänken; annars är de kortare: al
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 
 // o: { v: verkstaden, el, duk, calm, frys: tid eller null, data(): Promise<{ rounds, gjort }>, spara(vem, steg),
+//      somn(), natt(): sover gänget, och hur släckta lamporna är (0–1),
 //      upp(): ut på gatan, radio: { pa(), tryck() }, vem: { jag(), valj(vem), ingen() },
 //      lager(ut): något är framme (ut lägger bort det), eller inte längre (null) }
 export async function gym(o) {
@@ -1402,8 +1403,11 @@ export async function gym(o) {
     L.storlek(r.domElement.width, r.domElement.height, W < H ? 104 * pr : 0);
     knapparna();
   }
+  // Lamporna är släckta på natten, som lysröret i affären: ner från elva till midnatt och upp från sex till sju.
+  let nattX = null;
+  function natten() { const mal = o.natt ? kl(o.natt()) : 0; nattX = nattX == null || o.calm || o.frys != null ? mal : nattX + kl(mal - nattX, -dt / 2.5, dt / 2.5); L.natt(nattX); }
   function rita() {
-    r.toneMappingExposure = 1.02;
+    natten(); r.toneMappingExposure = L.exponering();
     stangarna(); L.tick(t);
     for (const o1 of folk) visa(o1);
     HA.visa(); skugga();

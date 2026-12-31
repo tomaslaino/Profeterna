@@ -125,7 +125,7 @@ export function stereo3d({ THREE, MATT, ror, ovan, LATT }) {
   const visare = klar(plan(0.9, S.skala.h - 0.6, M({ color: '#b3210f' }), 0, S.skala.y, Z + 1.7));
   // Lampan i strömbrytaren, och strecket på volymen
   const lampa = klar(plan(11, 11, M({ map: duk(11, 11, 14, (c) => { const r = c.createRadialGradient(5.5, 5.5, 0, 5.5, 5.5, 5.5); r.addColorStop(0, 'rgba(255,150,40,.42)'); r.addColorStop(1, 'rgba(255,150,40,0)'); c.fillStyle = r; c.fillRect(0, 0, 11, 11); c.strokeStyle = '#ffd27a'; c.lineWidth = 0.7; c.lineCap = 'round'; c.beginPath(); c.arc(5.5, 5.7, 2.2, -Math.PI / 2 + 0.6, 1.5 * Math.PI - 0.6); c.moveTo(5.5, 2.8); c.lineTo(5.5, 5.5); c.stroke(); }) }), S.kraft.x, S.kraft.y, Z + 2.95));
-  const ratt = new THREE.Group(); ratt.position.set(S.vol.x, S.vol.y, Z + 5.95); g.add(ratt); klar(plan(0.9, 3, M({ color: '#e8e1cb' }), 0, 4, 0, ratt));
+  const ratt = new THREE.Group(); ratt.position.set(S.vol.x, S.vol.y, Z + 5.95); g.add(ratt); const streck = klar(plan(0.9, 3, M({ color: '#e8e1cb' }), 0, 4, 0, ratt));
   // Lysdioderna, från mitten och ut: de släckta, och så många som lyser
   const dioder = (farg) => { const p = []; const ix = []; const n = S.vu.n / 2; const st = S.vu.w / S.vu.n; for (let i = 0; i < n; i++) for (const s of [-1, 1]) { const x = s * (i + 0.5) * st; const b = p.length / 3; p.push(x - st * 0.36, -0.7, 0, x + st * 0.36, -0.7, 0, x + st * 0.36, 0.7, 0, x - st * 0.36, 0.7, 0); ix.push(b, b + 1, b + 2, b, b + 2, b + 3); } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G.setIndex(ix); const q = new THREE.Mesh(G, M({ color: farg })); q.position.set(S.vu.x, S.vu.y, Z + 1); g.add(q); return klar(q); };
   dioder('#3a1a12'); const lyser = dioder('#ffb04a'); lyser.position.z += 0.1; lyser.geometry.setDrawRange(0, 0);
@@ -190,10 +190,11 @@ export function stereo3d({ THREE, MATT, ror, ovan, LATT }) {
     const nu = iLucka(); if (nu && nu.i === i) return; if (nu) { nu.mal = 0; if (nu.p >= NER) beskt(nu.i, false); }
     if (i < 0) return; let x = tva.find((y) => y.i === i); if (!x) { x = tva.find((y) => y.i < 0) || tva.filter((y) => y !== nu)[0]; x.satt(i); x.p = 0; } x.mal = 1;
   }
-  let tot = 0; let snurr = 0;
+  let tot = 0; let snurr = 0; let mork = 1; // (mork: 1 med lamporna tända, och mörkare på natten. Det som lyser i stereon gör det ändå)
+  const natt = (n) => { mork = 1 - 0.88 * n; };
   function steg(d, x) {
-    flytta(d); const ljus = bl(0.72, 1, kl(x.nara || 0)); for (const q of [...tva.flatMap((y) => [y.m, y.tomt, ...y.hjul]), glas, ...koner]) q.material.color.setRGB(0.8 * ljus, 0.68 * ljus, 0.46 * ljus); // (lampornas varma ljus)
-    sken.visible = x.pa; sken.material.opacity = x.radio ? 0.62 : 0.26; lampa.visible = x.pa; visare.position.x = skalaX(x.p); visare.material.color.set(x.pa && x.radio ? '#d42a12' : '#7c1b0f');
+    flytta(d); const ljus = bl(0.72, 1, kl(x.nara || 0)) * mork; streck.material.color.set('#e8e1cb').multiplyScalar(mork); ring.material.color.setScalar(mork); for (const q of [...tva.flatMap((y) => [y.m, y.tomt, ...y.hjul]), glas, ...koner]) q.material.color.setRGB(0.8 * ljus, 0.68 * ljus, 0.46 * ljus); // (lampornas varma ljus)
+    sken.visible = x.pa; sken.material.opacity = x.radio ? 0.62 : 0.26; lampa.visible = x.pa; visare.position.x = skalaX(x.p); visare.material.color.set(x.pa && x.radio ? '#d42a12' : '#7c1b0f').multiplyScalar(x.pa ? 1 : mork);
     ratt.rotation.z = (135 - 270 * x.vol) * Math.PI / 180;
     tot += (x.tot - tot) * (x.tot > tot ? 0.6 : 1 - Math.exp(-d * 7)); lyser.geometry.setDrawRange(0, 12 * Math.round(tot * (S.vu.n / 2)));
     nere.forEach((q, i) => { q.visible = (i === 1 && x.gar) || (i === 0 && x.spol < 0) || (i === 2 && x.spol > 0) || x.nere === i; });
@@ -203,5 +204,5 @@ export function stereo3d({ THREE, MATT, ror, ovan, LATT }) {
   }
   // hörnen av det man trycker på för att gå fram
   const ruta = () => [[LAPP.x - LAPP.w / 2, STALL.y - LAPP.h / 2], [STALL.x + STALL.w / 2 + 3, B.y + S.h + 14]].flatMap(([x, y], i, l) => [V(B.x + x, y, BAK + 20), V(B.x + x, l[1 - i][1], BAK + 20)]);
-  return { steg, satt, byt, bytt: (f) => { beskt = f; }, flyger: () => tva.some((x) => x.i >= 0 && (x.mal ? x.p < 1 : true)), ruta, iLucka: () => { const x = iLucka(); return x ? x.i : -1; }, delar: { tva, lucka, visare, klara } };
+  return { steg, natt, satt, byt, bytt: (f) => { beskt = f; }, flyger: () => tva.some((x) => x.i >= 0 && (x.mal ? x.p < 1 : true)), ruta, iLucka: () => { const x = iLucka(); return x ? x.i : -1; }, delar: { tva, lucka, visare, klara } };
 }
