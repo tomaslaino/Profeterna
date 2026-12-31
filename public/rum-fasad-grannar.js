@@ -1628,22 +1628,485 @@ window.RumFasadGrannar = (() => {
       }]] };
     } },
 
-    // ---- nyårsnatten: alla ser på raketerna
+    // ---- det stillsamma (2026-12-31, användarens önskemål: fler saker, men inte mer intensivt)
+    //
+    // tyst: det händer nästan ingenting på en lång stund (ett ljus brinner, nallen sitter kvar), så att något annat får börja
+    // i ett annat fönster under tiden.
+    titta: { dur: 56, fart: 1, nar: (S) => (S.h >= 6 && S.h < 24 ? 1.5 : 0), rita(q, S) {
+      const r = S.fr(3) < 0.5 ? -1 : 1;
+      const X = r * (6 + 22 * S.fr(4));
+      const P = gar(S.B, q, [[0, r * 90, 170], [4, X, 46], [51, X, 46], [56, r * 92, 180]], S);
+      const st = puls(q, 3.4, 5, 49.6, 51);
+      const b = S.folj(P, 0.8);
+      P.v = lerp(P.v, b.v, st);
+      P.n = lerp(0, b.n * 0.8, st);
+      const hur = (S.fr(5) * 4) | 0;
+      if (hur === 0) { P.h1 = mot(ned1(P), pt(P, 8, -119), st); P.h2 = mot(ned2(P), pt(P, -9, -113), st); }
+      else if (hur === 1) { P.bak1 = st > 0.05; P.bak2 = P.bak1; P.h1 = mot(ned1(P), pt(P, -7, -88), st); P.h2 = mot(ned2(P), pt(P, 7, -88), st); }
+      else if (hur === 2) { P.ned = 7 * st; P.h1 = mot(ned1(P), [px(X, 46) - 32, -7], st); P.h2 = mot(ned2(P), [px(X, 46) + 32, -7], st); }
+      else { P.h1 = mot(ned1(P), pt(P, -5, -112), st); P.h2 = mot(ned2(P), pt(P, 5 + 3 * (P.v || 0), -151), st); P.n += 0.12 * st; P.tl = 3 * st; }
+      P.axlar = 1.8 * puls(q, 27, 28.6, 29.4, 31.4);
+      P.le = 0.15;
+      P.oga = blink(S.t, 2);
+      return { folk: [P] };
+    } },
+    // någon går förbi längre in i rummet
+    forbi: { dur: 10, fart: 1, nar: (S) => (S.natt ? 0.6 : 1), rita(q, S) {
+      const r = S.fr(3) < 0.5 ? -1 : 1;
+      const P = gar(S.B, q, [[0, -98 * r, 210], [10, 98 * r, 236]], S);
+      if (S.fr(4) < 0.4) { P.h2 = pt(P, 12, -116); P.saker = [[2, ITEM.kopp(0)]]; }
+      return { folk: [P], ln: S.natt ? 0.4 : null };
+    } },
+    // en fågel på blecket eller på räcket
+    fagel: { dur: 30, fart: 1, nar: (S) => (S.L.dag > 0.45 && !S.regn ? 1.2 : 0), rita(q, S) {
+      const kallt = S.temp < 6;
+      const u = S.fr(1);
+      const typ = kallt ? (u < 0.45 ? 'talgoxe' : u < 0.75 ? 'domherre' : 'duva') : u < 0.45 ? 'sparv' : u < 0.7 ? 'talgoxe' : 'duva';
+      const y = S.w.balkong ? RACK - 3 : 4;
+      const x0 = -58 + 50 * S.fr(2);
+      const h = [9, 14.2, 19.6];
+      const x = x0 + 13 * sm(9, 9.3, q) + 15 * sm(14.2, 14.5, q) - 12 * sm(19.6, 19.9, q);
+      const hopp = h.reduce((a, s) => a + 5 * Math.sin(Math.PI * kl((q - s) / 0.3)), 0);
+      const pick = puls(q, 6.4, 6.6, 6.7, 7) + puls(q, 11.4, 11.6, 11.7, 12) + puls(q, 12.4, 12.6, 12.7, 13) + puls(q, 17, 17.2, 17.3, 17.6);
+      const bort = 24.4;
+      const smyg = puls(q, 18, 21.5, 26, 29);
+      return { folk: [], katt: { x: KATTX - 10 * smyg, hy: lerp(9, 12, smyg), sy: lerp(25, 14, smyg), v: kl((x - 40) / 50, -1, 1), n: 0.7, oga: 1, sving: 0.4 + 0.5 * smyg, tass: null },
+        ute: [(c) => flygfa(c, S, q, 3.6, bort, [x, y - hopp], typ, q > 14.2 && q < 19.6 ? -1 : 1, pick)] };
+    } },
+    // katten sträcker på sig, går över till mitten och sover där en stund
+    kattbyter: { dur: 62, fart: 1, tyst: true, nar: () => 1, rita(q) {
+      const x = K(q, [6.4, KATTX, 11.4, 2, 51, 2, 56.4, KATTX]);
+      const gar0 = q > 6.4 && q < 11.4 ? (KATTX - x) / 40 : q > 51 && q < 56.4 ? (x - 2) / 40 : null;
+      const upp = puls(q, 1, 1.8, 11.8, 14) + puls(q, 48.4, 49.6, 56.6, 57.6);
+      const str = puls(q, 2.2, 3.2, 4.8, 5.8);
+      const ligg = puls(q, 12, 14.4, 48, 49.4);
+      return { folk: [], katt: { x, r: q > 50.4 && q < 57.4 ? 1 : -1, gang: gar0, len: 15 + 4 * str, hy: lerp(lerp(9, 21, upp), 8, ligg), sy: lerp(lerp(lerp(24, 22, upp), 10, str), 9, ligg), oga: ligg > 0.9 && q > 17 && q < 46 ? 0 : str > 0.4 ? 0.1 : 1, v: -0.3 * ligg, n: 0.3 + 0.4 * ligg, hdy: 0.4 * ligg * Math.sin(q * 1.3), sving: 0, tass: null } };
+    } },
+    // fönstret på glänt: gardinen rör sig, och ingen är där
+    vadrar: { dur: 62, fart: 1, tyst: true, nar: (S) => (S.h >= 7 && S.h < 22 && !S.vat && S.temp > -7 ? 0.8 : 0), rita(q, S) {
+      const op = 0.36 * puls(q, 3.8, 5.6, 54.6, 56.4);
+      const hx = Math.max(5, B / 2 - 3 - (B / 2 - 3) * Math.cos(op * 1.42));
+      const P = q < 30 ? gar(S.B, q, [[0, 88, 170], [3.2, 0, 50], [7.6, 0, 50], [11.6, -92, 180]], S) : gar(S.B, q, [[50, -90, 170], [53.6, 0, 50], [57, 0, 50], [62, 90, 180]], S);
+      const n = puls(q, 3, 3.8, 5.6, 6.6) + puls(q, 53.6, 54.5, 56.4, 57.2);
+      P.h1 = mot(ned1(P), [-hx, VRED], n);
+      P.h2 = mot(ned2(P), [hx, VRED], n);
+      P.axlar = 2.2 * puls(q, 5.8, 6.6, 7, 8);
+      P.oga = puls(q, 5.8, 6.4, 7.2, 7.8) > 0.4 ? 0 : blink(S.t, 1);
+      return { folk: q < 11.6 || q > 50 ? [P] : [], op, undan: puls(q, 1.6, 2.6, 57, 58) };
+    } },
+    // gardinerna dras för en stund
+    fordraget: { dur: 54, fart: 1, tyst: true, nar: (S) => (S.h >= 20.5 || S.h < 8.5 ? 0.8 : 0), rita(q, S) {
+      const g = puls(q, 3.6, 6.6, 45, 48);
+      const rull = S.w.hem.gardin.typ === 'rull';
+      const P = q < 30 ? gar(S.B, q, [[0, 88, 170], [3.2, 0, 46], [8, 0, 46], [12, 90, 180]], S) : gar(S.B, q, [[40, 88, 170], [43.6, 0, 46], [49, 0, 46], [54, -92, 180]], S);
+      const n = puls(q, 2.8, 3.6, 6.6, 7.4) + puls(q, 44.2, 45, 48, 48.8);
+      const kant = 67 - 62 * g;
+      if (rull) P.h2 = mot(ned2(P), [3, -H + 20 + H * 0.36 * (1 + g)], n);
+      else { P.h1 = mot(ned1(P), [-kant, -112], n); P.h2 = mot(ned2(P), [kant, -112], n); }
+      return { folk: q < 12 || q > 40 ? [P] : [], gd: rull ? [g, 0] : [g, g], svaj: 0.25 * (puls(q, 3.6, 4.4, 7, 9) + puls(q, 45, 46, 48.4, 50.4)) };
+    } },
+    // ett ljus i fönstret, som tänds, brinner och blåses ut
+    ljuset: { dur: 78, fart: 1, tyst: true, nar: (S) => (S.L.dag < 0.3 && (S.h >= 15 || (S.h > 6 && S.h < 9)) ? 1.3 : 0), rita(q, S) {
+      const x = S.w.hem.ljus == null ? 26 : S.w.hem.ljus;
+      const X = (x - 34) / sk(44);
+      const P = q < 40 ? gar(S.B, q, [[0, -88, 170], [3.6, X, 44], [15, X, 44], [19.4, -90, 180]], S) : gar(S.B, q, [[62, -88, 170], [65.6, X, 44], [72, X, 44], [77.6, -92, 180]], S);
+      const st = q < 40 ? puls(q, 3.4, 4.2, 14.4, 15.4) : puls(q, 65.4, 66.2, 71.4, 72.4);
+      const mitt = [x, -1];
+      const bar = pt(P, 13, -108);
+      const ned0 = q < 40 ? sm(3.8, 5, q) : 1 - sm(70.6, 71.8, q);
+      const var0 = mot(bar, mitt, ned0);
+      const tand = puls(q, 6.6, 7.6, 9, 10);
+      P.h2 = mot(q < 5.6 || q > 70 ? [var0[0] + 2, var0[1] - 8] : ned2(P), [x + 7, -40], tand);
+      if (q >= 5 && q < 6.6) P.h2 = mot([x + 2, -9], pt(P, 12, -112), sm(5, 6.4, q));
+      else if (q >= 6.6 && q < 10.4) P.h2 = mot(pt(P, 12, -112), [x + 7, -40], tand);
+      else if (q >= 10.4 && q < 40) P.h2 = mot(pt(P, 12, -112), ned2(P), sm(10.4, 12, q));
+      else if (q > 62 && q < 70) P.h2 = mot(ned2(P), [x + 2, -9], sm(69, 70, q));
+      const blas = puls(q, 67.2, 68, 68.6, 69.2);
+      P.ned = 9 * blas;
+      P.v = lerp(P.v, 0.5, st);
+      P.n = lerp(0, 0.6, st);
+      P.trut = blas > 0.3;
+      P.gap = 0.35 * blas;
+      P.le = 0.35 * (1 - blas);
+      P.oga = blink(S.t, 1);
+      const brinner = sm(8.8, 9.6, q) * (1 - sm(68.4, 68.6, q));
+      const sticka = q > 7 && q < 10 ? puls(q, 7, 7.3, 9.5, 9.9) : 0;
+      return { folk: q < 19.4 || q > 62 ? [P] : [], inne: [[ned0 > 0.98 ? 8 : P.d - 2, (c) => {
+        if (q > 0.2 && q < 77) ljuslagan(c, S, ned0 > 0.98 ? mitt : var0, brinner);
+        if (sticka > 0.02) { c.fillStyle = `rgba(255,200,110,${(0.9 * sticka).toFixed(2)})`; c.beginPath(); el(c, P.h2[0] - 5, P.h2[1] - 7, 1.8, 3.4); c.fill(); }
+        if (q > 68.4 && q < 74) rok(c, var0[0], var0[1] - 40, S.t, 0.8 * (1 - sm(69, 73.4, q)), 0.1, S.L, 4, 0.5);
+      }]] };
+    } },
+    blommor: { dur: 40, nar: dagtid(8, 21), rita(q, S) {
+      const P = gar(S.B, q, [[0, 88, 170], [3, -8, 46], [35, -8, 46], [40, 92, 180]], S);
+      const T0 = [6, 12.6, 19.4];
+      const nyp = T0.reduce((a, s) => a + puls(q, s - 1.2, s, s + 0.5, s + 1.6), 0);
+      const st = puls(q, 3, 4, 34, 35);
+      const mal = [[-42, -46], [-54, -34], [-37, -58]][q < 9.4 ? 0 : q < 16 ? 1 : 2];
+      P.h1 = mot(mot(ned1(P), pt(P, -5, -112), st), mal, Math.min(1, nyp));
+      P.h2 = mot(ned2(P), pt(P, 7, -108), st);
+      const vrid = puls(q, 25, 26, 30, 31);
+      P.h1 = mot(P.h1, [-60, -16], vrid);
+      P.h2 = mot(P.h2, [-33, -16], vrid);
+      P.v = lerp(P.v, -0.5, st);
+      P.n = 0.6 * st;
+      P.le = 0.35;
+      P.gap = 0.5 * prat(q * 0.8, 3) * puls(q, 8.6, 9.2, 11.6, 12.2);
+      P.oga = blink(S.t, 1);
+      return { folk: [P], kruka: [{ vagg: 0.03 * nyp * Math.sin(q * 6) + 0.03 * vrid * Math.sin(q * 2) }] };
+    } },
+    korsord: { dur: 64, fart: 1, nar: (S) => (S.h >= 9 && S.h < 22.5 ? 1.1 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, -86, 170], [3.6, 0, 52], [59, 0, 52], [64, 92, 180]], S);
+      const st = puls(q, 3.6, 5, 58, 59.4);
+      const skriv = puls(q, 9, 9.8, 13, 13.8) + puls(q, 25, 25.8, 29, 29.8) + puls(q, 46, 46.8, 51, 51.8);
+      const tank = puls(q, 15, 16.4, 23, 24.2) + puls(q, 32, 33.4, 43.6, 45);
+      P.ned = 9 * st;
+      P.h1 = mot(pt(P, -9, -108), pt(P, -9, -119), st);
+      P.h2 = mot(mot(pt(P, 13, -110), pt(P, -1 + 2.4 * Math.sin(q * 1.7) + 0.8 * Math.sin(q * 7), -121 + 0.8 * Math.sin(q * 9)), skriv), pt(P, 6 + 4 * (P.v || 0), -153), tank);
+      const b = S.folj(P, 0.5);
+      P.n = st * lerp(0.75, -0.25, tank);
+      P.v = lerp(P.v, lerp(-0.05, 0.2 + b.v * 0.6, tank), st);
+      P.bryn = 0.6 * tank;
+      P.arg = 0.25 * st * (1 - tank);
+      P.le = 0.5 * puls(q, 44.6, 45.4, 48, 50);
+      P.oga = blink(S.t, 1);
+      const bladet = (c, F) => { c.rotate(0.05); fyll(c, F('#e8e2d2'), (c) => c.rect(-5, -15, 21, 25)); fyll(c, F('#6a7f8c'), (c) => c.rect(-3.5, -13.5, 18, 4)); streck(c, F('#4a4640'), 0.45, (c) => { for (let i = 0; i <= 5; i++) { c.moveTo(-3, -8 + i * 3); c.lineTo(14, -8 + i * 3); c.moveTo(-3 + i * 3.4, -8); c.lineTo(-3 + i * 3.4, 7); } }); };
+      return { folk: [{ ...P, saker: [[1, bladet, true], [2, ITEM.penna()]] }] };
+    } },
+    // termometern sitter utanför fönstret (termo)
+    termometer: { dur: 21, nar: (S) => (S.h >= 6 && S.h < 22 ? 0.9 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, -88, 170], [3.4, 24, 26], [16, 24, 26], [21, -90, 180]], S);
+      const st = puls(q, 3.2, 4.4, 15, 16);
+      const knack = puls(q, 6.8, 7.4, 8.6, 9.2);
+      P.v = lerp(P.v, 0.75, st);
+      P.n = lerp(0, -0.1, st);
+      P.oga = st > 0.5 && q < 10.6 ? 0.5 : blink(S.t, 1);
+      P.h2 = mot(ned2(P), [62, -122 + 1.6 * Math.sin(q * 12)], knack);
+      const kallt = S.temp < 3;
+      const e = puls(q, 10.8, 11.6, 14.6, 15.6);
+      if (kallt) { P.h1 = mot(ned1(P), pt(P, 10, -122), e); P.h2 = mot(P.h2, pt(P, -10, -118), e); P.vagg += 0.35 * e * Math.sin(q * 26); P.axlar = 2 * e; P.le = -0.4 * e; } else { P.n += 0.3 * e * Math.max(0, Math.sin(q * 4)); P.le = 0.5 * e; }
+      P.bryn = 0.5 * e;
+      return { folk: [P] };
+    } },
+    dammar: { dur: 36, nar: dagtid(8, 20), rita(q, S) {
+      const Bn = S.w.hem === HEM.familjen ? PAPPA : S.B;
+      const P = gar(Bn, q, [[0, 88, 170], [3, 30, 42], [9, 30, 42], [20, -14, 42], [31, -14, 42], [36, -92, 180]], S);
+      const st = puls(q, 3, 4.2, 30, 31);
+      const x = px(P.x, 42);
+      P.ned = 14 * st;
+      P.h2 = mot(ned2(P), [x + 20 + 13 * Math.sin(q * 1.9), -15], st);
+      P.h1 = mot(ned1(P), [x - 30, -13], st);
+      P.v = lerp(P.v, 0.2 + 0.15 * Math.sin(q * 1.9), st);
+      P.n = 0.7 * st;
+      P.oga = blink(S.t, 1);
+      return { folk: [P], undan: puls(q, 1.8, 2.8, 32, 33), inne: [[8, (c) => { if (st > 0.3) fyll(c, S.F('#e2c25a', 10), (c) => { const [a, b] = P.h2; c.moveTo(a - 10, b + 5); c.quadraticCurveTo(a - 8, b - 2, a, b); c.quadraticCurveTo(a + 9, b - 2, a + 11, b + 5); c.closePath(); }); }]] };
+    } },
+    // tvätten viks, plagg för plagg
+    viker: { dur: 50, nar: dagtid(8, 22), rita(q, S) {
+      const P = gar(S.B, q, [[0, -88, 170], [3.4, 11, 60], [45, 11, 60], [50, 90, 180]], S);
+      const st = puls(q, 3.2, 4.2, 44, 45);
+      const i = kl(Math.floor((q - 4) / 13.4), 0, 2);
+      const f = kl((q - 4 - i * 13.4) / 13.4);
+      const upp = puls(f, 0.02, 0.16, 0.82, 0.95);
+      const v1 = sm(0.34, 0.48, f);
+      const v2 = sm(0.56, 0.68, f);
+      const a = pt(P, lerp(-29, -12, v1), lerp(-84, -119, upp));
+      const b = pt(P, lerp(29, 12, v1), lerp(-84, -119, upp));
+      P.h1 = mot(ned1(P), a, st);
+      P.h2 = mot(ned2(P), b, st);
+      P.n = st * lerp(0.35, 0.65, Math.max(v2, 1 - upp));
+      P.v = lerp(P.v, 0.12 * Math.sin(q * 0.5), st);
+      P.oga = blink(S.t, 1);
+      P.le = 0.1;
+      const farg = ['#c9d6dc', '#b8564a', '#e6dcc4', '#5a7a8c', '#d8b04a', '#8a9a78'][((S.fr(2) * 6) | 0) + i - 6 * Math.floor((((S.fr(2) * 6) | 0) + i) / 6)];
+      const h = lerp(80, 38, v2);
+      return { folk: [P], inne: [[P.d - 1, (c) => { if (st < 0.5 || upp < 0.03) return; const [x0, y0] = P.h1; const [x1, y1] = P.h2; const F = (f, m) => S.F(f, P.d, m); fyll(c, F(farg), (c) => { c.moveTo(x0 - 3, y0 - 2); c.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 5 * (1 - v1), x1 + 3, y1 - 2); c.lineTo(x1 + 2, y1 + h); c.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + h + 2, x0 - 2, y0 + h); c.closePath(); }); streck(c, F(farg, 0.2), 1.3, (c) => { c.moveTo(lerp(x0, x1, 0.3), y0 + 8); c.lineTo(lerp(x0, x1, 0.28), y0 + h - 4); c.moveTo(lerp(x0, x1, 0.72), y0 + 8); c.lineTo(lerp(x0, x1, 0.74), y0 + h - 4); }); fingrar(c, P.h1, P, S, -1); fingrar(c, P.h2, P, S, 1); }]] };
+    } },
+    // en apelsin skalas och äts, klyfta för klyfta
+    apelsin: { dur: 52, fart: 1, nar: (S) => (S.h >= 9 && S.h < 22 && S.temp < 12 ? 1 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, -86, 170], [3.4, 15, 50], [47, 15, 50], [52, 92, 180]], S);
+      const st = puls(q, 3.4, 4.4, 46, 47);
+      const skal = puls(q, 4.6, 5.6, 17, 18);
+      const A0 = [21.4, 26.8, 32.4, 38, 43];
+      const at = A0.reduce((a, s) => a + puls(q, s - 1.2, s, s + 0.4, s + 1.6), 0);
+      const tugg = A0.reduce((a, s) => a + puls(q, s + 0.4, s + 0.8, s + 3, s + 3.6), 0);
+      P.h1 = mot(pt(P, -12, -108), pt(P, -5, -124), st);
+      P.h2 = mot(mot(pt(P, 12, -108), pt(P, 5 + 1.4 * skal * Math.sin(q * 2.2), -124 - 1.2 * skal * Math.sin(q * 2.2)), st), pt(P, 3 + 5 * (P.v || 0), -156), at);
+      const b = S.folj(P, 0.6);
+      P.v = lerp(P.v, b.v * (1 - skal), st);
+      P.n = lerp(0, lerp(b.n * 0.7, 0.75, skal), st);
+      P.gap = 0.4 * puls(at, 0.6, 0.9, 2, 3) + 0.14 * tugg * (0.5 + 0.5 * Math.sin(q * 6.5));
+      P.le = 0.25;
+      P.oga = blink(S.t, 1);
+      const kvar = 1 - A0.reduce((a, s) => a + (q > s - 1.1 ? 0.17 : 0), 0);
+      const sk0 = sm(5, 17, q);
+      P.saker = [[1, (c, F) => { const r = 3.9 * Math.sqrt(kvar); fyll(c, F(sk0 > 0.95 ? '#f0b05a' : '#e8862a'), (c) => el(c, 3.4, -1.6, r)); if (sk0 > 0.05 && sk0 <= 0.95) fyll(c, F('#f3c98a'), (c) => c.ellipse(3.4, -1.6, r, r * 0.95, 0, -Math.PI / 2, -Math.PI / 2 + TAU * sk0)); if (sk0 > 0.1 && q < 19) streck(c, F('#e8862a'), 1.5, (c) => { c.moveTo(3.4, 2); c.quadraticCurveTo(5 + Math.sin(q), 5 + 5 * sk0, 2.6, 5 + 10 * sk0); }); }],
+        ...(at > 0.3 ? [[2, (c, F) => fyll(c, F('#f0a040'), (c) => el(c, -1, -3.4, 1.9, 1.1, 0.5))]] : [])];
+      return { folk: [P] };
+    } },
+
+    // ---- farbrorn
+    rakar: { dur: 48, fart: 1, nar: (S) => (S.h >= 6 && S.h < 10.5 ? 1.8 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, 86, 170], [3.4, 17, 40], [43, 17, 40], [48, 90, 180]], S);
+      const st = puls(q, 3.2, 4.4, 41.6, 43);
+      const D0 = [[8, -7.6], [14.4, -4], [21, 0], [27.6, 4], [34, 7.6]];
+      let dra = 0;
+      let mal = pt(P, 8, -150);
+      const kvar = D0.map(([s, x]) => { const n = puls(q, s - 1, s, s + 2.2, s + 3.2); if (n > 0) { dra = n; mal = pt(P, x + 3 * (P.v || 0) + 2, lerp(-163, -153, sm(s, s + 2.2, q))); } return 1 - sm(s, s + 2.2, q); });
+      P.v = lerp(P.v, K(q, [6, 0, 8, 0.5, 13, 0.5, 15, 0.2, 20, 0, 26, 0, 28, -0.2, 32, -0.2, 34, -0.5, 37, -0.5, 39, 0]), st);
+      P.n = -0.25 * st * (1 - puls(q, 38, 39, 41, 42));
+      P.h2 = mot(mot(ned2(P), pt(P, 15, -122), st), mal, dra);
+      P.h1 = mot(ned1(P), pt(P, -15, -106), st);
+      const kanner = puls(q, 38, 38.8, 40.6, 41.4);
+      P.h1 = mot(P.h1, pt(P, -8, -154), kanner);
+      P.le = 0.5 * kanner;
+      P.trut = q > 20 && q < 24;
+      P.oga = blink(S.t, 2);
+      P.saker = [[2, (c, F) => { c.rotate(0.5); fyll(c, F('#c9ccd0'), (c) => { c.rect(-0.6, -9, 1.2, 10); c.rect(-2.6, -10, 5.2, 1.8); }); }]];
+      return { folk: [P], inne: [[P.d - 1, (c) => fyll(c, S.F('#f6f4ee', P.d), (c) => { [[-7.6, -162.4, 3.4, 6], [-5, -157.6, 4.8, 4.4], [0, -156.2, 5, 3.6], [5, -157.6, 4.8, 4.4], [7.6, -162.4, 3.4, 6]].forEach(([x, y, rx, ry], i) => { if (kvar[i] < 0.03) return; const [a, b] = pt(P, x + 2.8 * P.v, y + 2.6 * (P.n || 0)); const s = sk(P.d); el(c, a, b + ry * s * (1 - kvar[i]), rx * s, ry * s * kvar[i]); }); })], [P.d - 2, (c) => person(c, { ...P, bara: 'armar' }, S.F)]] };
+    } },
+    radion: { dur: 46, fart: 1, nar: (S) => (S.h >= 7 && S.h < 23 ? 1.1 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, 90, 200], [4, 12, 250], [15, 12, 250], [19, 2, 62], [41, 2, 62], [46, 92, 180]], S);
+      const rattar = puls(q, 4.4, 5.4, 13, 14);
+      P.rygg = q > 3.4 && q < 15.6;
+      if (P.rygg) { P.v = 0; P.h1 = mot(ned1(P), [-24 + 0.8 * Math.sin(q * 2.4), -27], rattar); P.tl = 5 * rattar; return { folk: [P] }; }
+      const lyss = puls(q, 19, 21, 38, 40);
+      P.h1 = mot(ned1(P), pt(P, 8, -117), lyss);
+      P.h2 = mot(ned2(P), pt(P, -8 + 0.6 * Math.max(0, Math.sin(q * 3.1)), -112), lyss);
+      P.oga = lyss > 0.6 ? 0 : blink(S.t, 1);
+      P.n = lyss * (0.1 + 0.14 * Math.max(0, Math.sin(q * 3.1)));
+      P.tl = 4 * lyss * Math.sin(q * 0.5);
+      P.v = lerp(P.v, 0.12 * Math.sin(q * 0.4), lyss);
+      P.le = 0.5 * lyss;
+      return { folk: [P] };
+    } },
+    // frön på räcket, och efter en stund kommer fåglarna
+    fagelmat: { dur: 74, fart: 1, tyst: true, nar: (S) => (S.temp < 8 && !S.vat && S.h >= 8 && S.L.dag > 0.5 ? 1.6 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, 80, 170], [2.8, 4, 46], [5.2, 4, 42], [7, 0, -13], [17.6, 0, -13], [19.2, 4, 42], [21.6, 4, 44], [26, -96, 190]], S);
+      const o = oppnas(q, 3.1, 19.6);
+      const stod = puls(q, 7.2, 8.6, 15.8, 17.2);
+      P.ned = 9 * stod;
+      if (S.temp < 6) P.hatt = 'mossa';
+      P.h1 = mot(ned1(P), pt(P, -10, -112), Math.min(1, stod + puls(q, 0, 0.3, 6, 7)));
+      const x = K(q, [8.4, -46, 11, -14, 13.4, 14, 15.6, 40]);
+      P.h2 = mot(ned2(P), [x, RACK - 20 - 1.6 * Math.sin(q * 9)], stod);
+      tarI(P, o);
+      P.v = lerp(P.v, kl(x / 90, -0.5, 0.5), stod);
+      P.n = 0.6 * stod;
+      P.oga = blink(S.t, 2);
+      P.saker = q < 17.4 ? [[1, (c, F) => { fyll(c, F('#b89a6a'), (c) => rund(c, -5, -9, 10, 13, 1.5)); fyll(c, F('#7a5a34'), (c) => c.rect(-3, -5, 6, 4)); }]] : [];
+      const fron = (c) => fyll(c, S.Fu('#6a5034'), (c) => { const n = 18; for (let i = 0; i < n; i++) { const X = -48 + i * 5.2; const u = (q - (8.6 + (i / n) * 6.8)) / 0.35; if (u <= 0) continue; const bort = q > 38 + ((i * 7) % n) * 1.4; if (!bort) c.rect(X + (i % 3), RACK - 5 - 16 * (1 - Math.min(1, u)), 1.8, 1.5); } });
+      const pick = (t0) => { const u = (q - t0) % 3.4; return puls(u, 0.6, 0.75, 0.8, 1) + puls(u, 1.3, 1.45, 1.5, 1.7); };
+      const f1 = [-34 + 12 * sm(47, 47.3, q), RACK - 3 - 5 * Math.sin(Math.PI * kl((q - 47) / 0.3))];
+      return { folk: q < 26 ? [{ ...P, ut: q > 6 && q < 18.6 }] : [], op: o.op, framme: stod > 0.02,
+        ute: [fron, (c) => { flygfa(c, S, q, 35, 66, f1, 'talgoxe', 1, q > 36 ? pick(36) : 0); flygfa(c, S, q, 43, 60, [22, RACK - 3], S.fr(1) < 0.5 ? 'domherre' : 'talgoxe', -1, q > 44.4 ? pick(44.4) : 0); }] };
+    } },
+
+    // ---- familjen
+    teckningen: { dur: 66, fart: 1, nar: (S) => (S.h >= 8 && S.h < 20 ? 1.8 : 0), rita(q, S) {
+      const P = gar(BARN, q, [[0, 80, 120], [3.2, 13, 22], [59, 13, 22], [64.6, 88, 130]], S);
+      const sit = puls(q, 3.2, 4.6, 57.6, 59);
+      const visar = puls(q, 46, 47.4, 56, 57.2);
+      const rit = puls(q, 4.8, 6, 44.6, 45.8);
+      const tank = puls(q, 16, 17.2, 21, 22) + puls(q, 32, 33.2, 37.4, 38.4);
+      const x = px(P.x, P.d);
+      P.ned = 11 * sit;
+      P.h1 = mot(mot(ned1(P), pt(P, -4, -150), rit), [x - 25, -31], visar);
+      P.h2 = mot(mot(ned2(P), [x + 22 + 6 * Math.sin(q * 1.6) + 2 * Math.sin(q * 5.3), -8 + 1.6 * Math.sin(q * 4.1)], rit), [x + 25, -31], visar);
+      const b = S.folj(P, 0.7);
+      P.v = lerp(lerp(P.v, lerp(0.25, b.v, tank), rit), 0, visar);
+      P.n = lerp(rit * lerp(0.8, 0.1, tank), 0.05, visar);
+      P.tl = -7 * rit * (1 - visar);
+      P.tunga = 0.3 * rit * (1 - tank);
+      P.le = 0.2 + 0.7 * visar;
+      P.oga = blink(S.t, 1);
+      P.saker = q > 2 && q < 46 ? [[2, ITEM.penna()]] : [];
+      const m = (S.fr(1) * 4) | 0;
+      return { folk: [P], inne: [[P.d - 2, (c) => { if (visar < 0.04) return; const F = (f, k) => S.F(f, 12, k); c.save(); c.translate(x, lerp(20, -31, visar)); c.rotate(0.03 * Math.sin(q * 1.3)); fyll(c, F('#f4f0e6'), (c) => c.rect(-26, -19, 52, 38)); teckning(c, F, m); c.restore(); fingrar(c, P.h1, P, S, -1); fingrar(c, P.h2, P, S, 1); }]] };
+    } },
+    // nallen får se ut en stund, och hämtas sedan
+    nallen: { dur: 72, fart: 1, tyst: true, nar: (S) => (S.h >= 7.5 && S.h < 20 ? 1.4 : 0), rita(q, S) {
+      const X = 14;
+      const P = q < 40 ? gar(BARN, q, [[0, 88, 120], [3.4, X, 20], [11, X, 20], [15.4, 90, 130]], S) : gar(BARN, q, [[56, 90, 130], [59.4, X, 20], [65, X, 20], [70, 92, 130]], S);
+      const plats = [52, -2];
+      const famn = pt(P, 3, -104);
+      const satt = q < 40 ? sm(3.8, 5.4, q) : 1 - sm(60.4, 62, q);
+      const n = mot(famn, plats, satt);
+      const haller = q < 40 ? 1 - sm(5.4, 6.4, q) : sm(59.6, 60.4, q);
+      const klapp = puls(q, 7, 7.8, 9.4, 10.2);
+      P.h1 = mot(ned1(P), [n[0] - 13, n[1] - 16], haller);
+      P.h2 = mot(mot(ned2(P), [n[0] + 11, n[1] - 14], haller), [plats[0] - 2, -50 + 2 * Math.sin(q * 5)], klapp);
+      const st = q < 40 ? puls(q, 3.6, 4.4, 10.4, 11.2) : puls(q, 59.4, 60, 61.4, 62.4);
+      P.v = lerp(P.v, 0.6, st);
+      P.n = 0.45 * st;
+      P.le = 0.6;
+      P.tl = q > 62 ? 8 * puls(q, 62, 63, 64.4, 65.4) : 0;
+      P.oga = P.tl > 4 ? 0 : blink(S.t, 1);
+      return { folk: q < 15.4 || q > 56 ? [P] : [], inne: [[satt > 0.98 ? 8 : P.d - 2, (c) => { if (q < 0.3 || q > 69.8) return; nallebjorn(c, (f, m) => S.F(f, 14, m), n[0], n[1], 0.1 * sm(24, 30, q) * satt); }]] };
+    } },
+    // en bil längs fönsterbrädan
+    bilen: { dur: 40, fart: 1, nar: (S) => (S.h >= 7.5 && S.h < 20 ? 1.3 : 0), rita(q, S) {
+      const X = K(q, [4.6, 14, 10.4, 76, 13, 76, 19, 22, 22, 22, 28.6, 78, 31, 78, 34.6, 44]);
+      const fram = puls(q, 3, 4.4, 35.4, 36.6);
+      const P = gar(BARN, q, [[0, 84, 120], [3.4, 0, 15], [35.8, 12, 15], [40, 88, 130]], S);
+      P.x = lerp(P.x, (X - 24) / sk(15), fram);
+      P.ned = 24 * fram;
+      P.h2 = mot(pt(P, 10, -106), [X, -15], fram);
+      P.h1 = mot(ned1(P), [X - 52, -5], fram);
+      P.v = lerp(P.v, 0.35, fram);
+      P.n = 0.2 * fram;
+      const kor = Math.abs(K(q + 0.1, [4.6, 14, 10.4, 76, 13, 76, 19, 22, 22, 22, 28.6, 78, 31, 78, 34.6, 44]) - X) > 0.3;
+      P.trut = kor;
+      P.gap = kor ? 0.25 : 0;
+      P.le = kor ? 0 : 0.5;
+      P.oga = blink(S.t, 1);
+      const r = q > 13 && q < 20.4 || q > 31 ? -1 : 1;
+      return { folk: [P], inne: [[8, (c) => { if (q < 0.4 || q > 39.4) return; const [x, y] = mot(P.h2, [X, -2], fram); const F = (f, m) => S.F(f, 12, m); c.save(); c.translate(x, y); c.scale(r * 1.9, 1.9); fyll(c, F('#c9342e'), (c) => { rund(c, -8, -5.4, 16, 4.2, 1.4); c.moveTo(-5, -5); c.lineTo(-3.4, -8.6); c.lineTo(2.4, -8.6); c.lineTo(4.6, -5); c.closePath(); }); fyll(c, F('#cfe0ea'), (c) => { poly(c, [-3.6, -5.4, -2.8, -7.8, -0.6, -7.8, -0.6, -5.4]); poly(c, [0.2, -5.4, 0.2, -7.8, 2, -7.8, 3.4, -5.4]); }); fyll(c, F('#1c1c20'), (c) => { el(c, -4.4, -1.5, 1.9); el(c, 4.4, -1.5, 1.9); }); c.restore(); }]] };
+    } },
+    // godnattsagan
+    saga: { dur: 80, fart: 1, nar: (S) => (S.h >= 17.5 && S.h < 20.7 ? 2 : S.h >= 9 && S.h < 17.5 ? 0.5 : 0), rita(q, S) {
+      const Bn = S.fr(1) < 0.5 ? MAMMA : PAPPA;
+      const A = gar(Bn, q, [[0, 88, 170], [4, -18, 64], [73, -18, 64], [79, 90, 180]], S);
+      const C = gar(BARN, q, [[0.6, 92, 150], [5, 20, 54], [72.6, 20, 54], [77.6, 94, 150]], S);
+      const st = puls(q, 4.2, 6, 71, 73);
+      A.ned = 12 * st;
+      C.ned = -8 * st;
+      A.h1 = mot(pt(A, -9, -114), pt(A, -11, -127), st);
+      A.h2 = mot(pt(A, 9, -114), pt(A, 13, -127), st);
+      const ser = puls(q, 27, 28, 30.4, 31.4) + puls(q, 58, 59, 63, 64);
+      A.v = lerp(A.v, lerp(0.05, 0.6, ser), st);
+      A.n = st * lerp(0.65, 0.35, ser);
+      A.gap = 0.75 * prat(q * 0.62, 2) * st * (1 - ser);
+      A.le = 0.25 + 0.3 * ser;
+      A.bryn = 0.4 * st * vaj(q, 0.8);
+      A.oga = blink(S.t, 2);
+      const gasp = puls(q, 40, 41, 43, 44);
+      const trott = sm(46, 60, q) * (1 - sm(70, 72, q));
+      C.v = lerp(C.v, -0.5, st);
+      C.n = st * (0.45 + 0.2 * trott - 0.6 * gasp);
+      C.tl = -13 * st * (0.4 + 0.6 * trott);
+      C.gap = 0.85 * gasp;
+      C.le = 0.35 * (1 - trott);
+      C.oga = gasp > 0.4 ? 0 : Math.min(blink(S.t, 1), 1 - 0.7 * trott);
+      C.h1 = pt(C, -9, -104);
+      C.h2 = pt(C, 8, -100);
+      const bl = [17, 34, 51].reduce((a, s) => (q > s && q < s + 1.4 ? (q - s) / 1.4 : a), 0);
+      return { folk: [A, C], inne: [[53, (c) => boken(c, A, S, bl, '#a8443a')]] };
+    } },
+
+    // ---- högre upp
+    gitarr: { dur: 62, fart: 1, nar: (S) => (S.h >= 11 && S.h < 23.5 ? 1.6 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, 88, 170], [3.6, 2, 58], [57, 2, 58], [62, 92, 180]], S);
+      const st = puls(q, 3.4, 5, 55.6, 57);
+      const g = [0, 5, 2, 7][(Math.floor(q / 4.2)) % 4];
+      const g0 = [0, 5, 2, 7][(Math.floor(q / 4.2) + 3) % 4];
+      const grepp = lerp(g0, g, sm(0, 0.35, q % 4.2));
+      P.h1 = pt(P, -30 + grepp, -128 + grepp * 0.35);
+      P.h2 = mot(pt(P, 10, -108), pt(P, 8, -108 + 3.6 * Math.sin(q * 3)), st);
+      P.v = lerp(P.v, -0.35 + 0.25 * Math.sin(q * 0.35), st);
+      P.n = st * (0.5 + 0.08 * Math.sin(q * 1.5));
+      P.tl = 4 * st * Math.sin(q * 0.75);
+      P.oga = Math.sin(q * 0.3) > 0.2 ? 0 : blink(S.t, 1);
+      P.gap = 0.3 * prat(q * 0.6, 1) * puls(q, 20, 21, 46, 47);
+      return { folk: [{ ...P, bara: 'kropp' }], inne: [[P.d - 1, (c) => gitarren(c, P, S)], [P.d - 2, (c) => person(c, { ...P, bara: 'armar' }, S.F)]] };
+    } },
+    // de två vid fönstret
+    tva: { dur: 68, fart: 1, nar: (S) => (S.h >= 8 && S.h < 24 ? 1.6 : 0), rita(q, S) {
+      const A = gar(HAN, q, [[0, -90, 170], [4.4, -13, 52], [62, -13, 52], [67, -94, 180]], S);
+      const C = gar(HON, q, [[2.4, 90, 170], [6.8, 12, 45], [62.6, 12, 45], [68, 94, 180]], S);
+      const nara = puls(q, 12, 15, 56, 58.6);
+      const st = puls(q, 7, 8.4, 60, 61.6);
+      A.h2 = mot(ned2(A), pt(C, 13, -132), nara);
+      A.h1 = mot(ned1(A), pt(A, -9, -92), st);
+      C.h1 = mot(ned1(C), pt(C, -4, -120), Math.min(1, st + puls(q, 2, 2.6, 7, 8)));
+      C.h2 = mot(ned2(C), pt(C, 5, -121), Math.min(1, st + puls(q, 2, 2.6, 7, 8)));
+      C.saker = [[2, ITEM.kopp(0)]];
+      C.x -= 2.5 * nara;
+      C.tl = -11 * nara;
+      A.tl = 4 * nara;
+      const b = S.folj(A, 0.55);
+      const ser = puls(q, 26, 27, 32, 33);
+      A.v = lerp(A.v, lerp(b.v, 0.5, ser), st);
+      A.n = lerp(0, lerp(b.n * 0.6, 0.4, ser), st);
+      C.v = lerp(C.v, lerp(b.v, -0.35, ser), st);
+      C.n = lerp(0, b.n * 0.6 - 0.15 * ser, st);
+      A.gap = 0.6 * prat(q * 0.7, 2) * puls(q, 27, 27.4, 29, 29.4);
+      C.gap = 0.6 * prat(q * 0.7, 4) * puls(q, 29.6, 30, 31.6, 32);
+      A.le = 0.35;
+      C.le = 0.45;
+      A.oga = blink(S.t, 2);
+      C.oga = nara > 0.9 && q > 40 && q < 50 ? 0 : blink(S.t, 1);
+      return { folk: [A, C] };
+    } },
+    yoga: { dur: 58, fart: 1, nar: (S) => (S.h >= 6.5 && S.h < 22 ? 2.2 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, 88, 160], [3.4, 0, 64], [53, 0, 64], [58, -92, 170]], S);
+      const u1 = 0.97 * puls(q, 5, 10, 14, 19) + 0.97 * puls(q, 21, 24.6, 29.6, 33);
+      const u2 = 0.97 * puls(q, 5, 10, 14, 19) + 0.97 * puls(q, 33, 36.6, 41.6, 45);
+      const h = (r, u) => { const v = u * Math.PI; return pt(P, r * (P.B.ax - 1 + 46 * Math.sin(v) + 2), -145 + 50 * Math.cos(v)); };
+      const na = puls(q, 45.4, 47, 51, 52.6);
+      P.lut = 13 * puls(q, 23, 26, 28.6, 31.4) - 13 * puls(q, 35, 38, 40.6, 43.4);
+      P.h1 = mot(h(-1, u1), pt(P, -1.6, -127), na);
+      P.h2 = mot(h(1, u2), pt(P, 1.6, -127), na);
+      P.oga = q > 5 && q < 51 ? 0 : blink(S.t, 1);
+      P.n = 0.5 * na - 0.2 * puls(q, 8, 10, 14, 16);
+      P.axlar = 1.2 * Math.sin(q * 0.9);
+      P.le = 0.2;
+      return { folk: [P] };
+    } },
+    stryker: { dur: 54, fart: 1, nar: (S) => (S.h >= 8 && S.h < 22 ? 1.4 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, -88, 170], [3.4, 0, 62], [49, 0, 62], [54, 90, 180]], S);
+      const st = puls(q, 5, 6.2, 46, 47.2);
+      const brada = puls(q, 3.6, 5, 47, 48.4);
+      const u = q * 0.95;
+      const X = 24 + 26 * Math.sin(u);
+      const Y = -48;
+      P.h2 = mot(ned2(P), [X + 2, Y - 13], st);
+      P.h1 = mot(ned1(P), [-42, Y - 1], st);
+      if (brada > 0.02 && st < 0.1) { const n = puls(brada, 0.05, 0.5, 2, 3); P.h1 = mot(ned1(P), [-34, Y + 60 * (1 - brada)], n); P.h2 = mot(ned2(P), [34, Y + 60 * (1 - brada)], n); }
+      P.v = lerp(P.v, 0.3 + 0.12 * Math.sin(u), st);
+      P.n = 0.65 * st;
+      P.ned = 3 * st;
+      P.oga = blink(S.t, 1);
+      const tyg = ['#dfe6ea', '#b86a5a', '#7f9a86', '#d8c08a'][(S.fr(1) * 4) | 0];
+      return { folk: [P], inne: [[P.d - 6, (c) => {
+        if (brada < 0.02) return;
+        const F = (f, m) => S.F(f, 48, m);
+        const y = Y + 60 * (1 - brada);
+        fyll(c, F('#a9b2b8'), (c) => { c.moveTo(-88, y); c.lineTo(66, y); c.quadraticCurveTo(84, y + 1, 88, y + 5); c.lineTo(88, y + 7); c.lineTo(-88, y + 7); c.closePath(); });
+        if (st > 0.02) fyll(c, F(tyg), (c) => { c.moveTo(-46, y - 1.5); c.lineTo(52, y - 1.5); c.lineTo(56, y + 24 * st); c.quadraticCurveTo(6, y + 27 * st, -50, y + 23 * st); c.closePath(); });
+        if (st > 0.3) { c.save(); c.translate(X, y - 2); fyll(c, F('#d9dde0'), (c) => { c.moveTo(-14, 0); c.lineTo(15, 0); c.quadraticCurveTo(13, -6, 3, -8); c.lineTo(-12, -8); c.closePath(); }); streck(c, F('#2f5a7a'), 2.6, (c) => { c.moveTo(-10, -8); c.quadraticCurveTo(-9, -16, 0, -15); c.lineTo(6, -9); }); c.restore(); }
+      }], [P.d - 7, (c) => { if (st > 0.5) { fingrar(c, [X, Y - 16], P, S, 1); rok(c, X - 8, Y - 14, S.t, 0.55 * st * sm(0.1, 0.8, Math.sin(u + 0.6)), 0.1, S.L, 4, 0.6); } }]] };
+    } },
+
+    // ---- natten: någon är uppe och dricker ett glas vatten
+    vatten: { dur: 27, fart: 1, nar: (S) => (S.natt ? 1 : 0), rita(q, S) {
+      const P = gar(S.B, q, [[0, 88, 190], [3.8, -8, 84], [21.6, -8, 84], [27, 92, 200]], S);
+      const dr = puls(q, 6.4, 7.6, 9.4, 10.6) + puls(q, 15, 16.2, 17.6, 18.8);
+      P.h2 = mot(pt(P, 11, -118), pt(P, 2 + 5 * (P.v || 0), -153), dr);
+      P.n = 0.1 - 0.4 * dr;
+      P.oga = dr > 0.5 ? 0 : 0.6 * blink(S.t, 1);
+      const b = S.folj(P, 0.4);
+      P.v = lerp(P.v, b.v, puls(q, 4, 5, 20.6, 21.6) * (1 - dr));
+      P.saker = [[2, (c, F) => { c.rotate(-0.7 * dr); c.globalAlpha *= 0.75; fyll(c, F('#cfe0ea'), (c) => poly(c, [-2.6, -8, 2.6, -8, 2.1, 2, -2.1, 2])); c.globalAlpha /= 0.75; }]];
+      return { folk: [P], ln: 0.45 };
+    } },
+
+    // ---- nyårsnatten: de ser på raketerna
     // (hela timmen, det ena varvet efter det andra: de kommer när den börjar och går när den är slut)
-    nyar: { dur: 45, nar: (S) => (S.v.nyar ? 1 : 0), rita(q, S) {
-      const m = S.w.minne;
-      if (m.nyar == null) m.nyar = S.w.sett && !S.w.still ? S.t : -1e9;
-      const bort = S.v.nyar ? 0 : 1;
+    nyar: { dur: 1e9, fart: 1, nar: () => 0, rita(q, S) {
+      const slut = S.dur;
       const folk = S.w.hem.nyar.map(([Bn, x, d, ned], i) => {
-        const P = { B: Bn, t: S.t, x: x + 1.5 * vaj(S.t, 0.5, i) + (x < 0 ? -1 : 1) * (100 * (1 - sm(0.5 * i, 3.4 + 0.5 * i, S.t - m.nyar)) + 100 * bort * sm(38 + i, 42 + i, q)), d, ned: ned || 0, hatt: 'strut', n: -0.75 + 0.1 * vaj(S.t, 0.8, i), v: 0.45 * vaj(S.t, 0.35, i * 2 + 1), le: 0.7, tl: 4 * vaj(S.t, 0.6, i), oga: blink(S.t, i + 1) };
-        const sk0 = puls(q, 7 + i, 7.8 + i, 12 + i, 13 + i) + puls(q, 27 - i, 27.8 - i, 32, 33);
-        const oj = puls(q, 16 + i * 0.4, 16.3 + i * 0.4, 18, 18.6) + puls(q, 35, 35.3, 37, 37.6);
-        P.gap = Math.max(0.7 * oj, 0.6 * prat(q, i * 3) * puls(q, 20, 20.4, 25, 25.6));
-        P.bryn = 0.9 * oj;
-        if (Bn === BARN) { P.h2 = mot(pt(P, 14, -108), pt(P, 20, -176 + 3 * Math.sin(q * 7)), sk0); P.h1 = mot(pt(P, -14, -108), pt(P, -20, -176 - 3 * Math.sin(q * 7)), sk0); } else { const r = x < 0 ? -1 : 1; P[x < 0 ? 'h1' : 'h2'] = mot(pt(P, 13 * r, -124), pt(P, 24 * r, -176), sk0); P.saker = [[x < 0 ? 1 : 2, ITEM.glaset(0.08 * vaj(S.t, 1.3, i))]]; }
+        const bort = 1 - sm(0.8 * i, 4.4 + 0.8 * i, q) + sm(slut - 6 + i, slut - 1.6 + i, q);
+        const P = { B: Bn, t: S.t, x: x + 1.2 * vaj(S.t, 0.3, i) + (x < 0 ? -1 : 1) * 100 * bort, d, ned: ned || 0, hatt: 'strut', n: -0.7 + 0.08 * vaj(S.t, 0.5, i), v: 0.35 * vaj(S.t, 0.2, i * 2 + 1), le: 0.6, tl: 3 * vaj(S.t, 0.3, i), oga: blink(S.t, i + 1) };
+        const u = (q + 13 * S.fr(i + 1)) % 64;
+        const skal = puls(u, 20 + i, 21 + i, 25 + i, 26.4 + i);
+        const oj = puls(u, 42 + i * 0.5, 42.5 + i * 0.5, 44, 45);
+        P.gap = Math.max(0.6 * oj, 0.5 * prat(q * 0.7, i * 3) * puls(u, 27, 27.4, 30, 30.6));
+        P.bryn = 0.8 * oj;
+        if (Bn === BARN) { P.h1 = mot(pt(P, -14, -108), pt(P, -9, -112), 0.5); P.h2 = mot(pt(P, 14, -108), pt(P, 21, -168), oj); } else { const r = x < 0 ? -1 : 1; P[x < 0 ? 'h1' : 'h2'] = mot(pt(P, 13 * r, -122), pt(P, 21 * r, -166), skal); P.saker = [[x < 0 ? 1 : 2, ITEM.glaset(0.06 * vaj(S.t, 0.8, i))]]; }
         return P;
       });
-      return { folk };
+      return { folk, ln: S.v.nyar ? null : 0.8 };
     } },
   };
 
@@ -1758,6 +2221,134 @@ window.RumFasadGrannar = (() => {
     c.restore();
   }
 
+  // ---- det som de stillsamma stunderna behöver
+
+  // Fåglarna från sidan, i cm med fötterna i 0, vända åt höger (r = −1: åt vänster). pick: näbben mot fröna, flyg: i luften.
+  const FAGEL = {
+    talgoxe: { s: 1, rygg: '#6f7d55', brost: '#dcc450', hatta: '#17181a', kind: '#f2efe6', vinge: '#5c7286', stjart: '#3a4450', band: '#17181a' },
+    domherre: { s: 1.12, rygg: '#7f858c', brost: '#cf5a4e', hatta: '#17181a', vinge: '#2a2c30', stjart: '#17181a' },
+    sparv: { s: 1, rygg: '#8a6a48', brost: '#b9b0a0', hatta: '#6a5a4a', kind: '#d8d2c4', vinge: '#6e5236', stjart: '#5a4634' },
+    duva: { s: 1.9, rygg: '#8a929c', brost: '#98a0ac', hatta: '#5f6b78', vinge: '#a9b0b8', stjart: '#4e565f' },
+  };
+  function fageln(c, F, x, y, r, typ, pick, flyg, t) {
+    const f = FAGEL[typ];
+    c.save();
+    c.translate(x, y);
+    c.scale(CM * f.s * r, CM * f.s);
+    if (flyg < 0.5) streck(c, F('#3a2e28'), 0.5, (c) => { c.moveTo(-0.6, -2.6); c.lineTo(-0.9, 0); c.moveTo(0.9, -2.6); c.lineTo(0.8, 0); });
+    c.translate(0, -2.4);
+    c.rotate(0.62 * pick - 0.3 * flyg);
+    c.translate(0, 2.4);
+    fyll(c, F(f.stjart), (c) => poly(c, [-3.8, -5.9, -11.4, -4.6, -11.2, -3, -3.6, -3.7]));
+    fyll(c, F(f.rygg), (c) => el(c, -0.6, -5.4, 5, 3.4, -0.35));
+    fyll(c, F(f.brost), (c) => el(c, 0.9, -4.9, 3.9, 2.8, -0.55));
+    if (f.band) streck(c, F(f.band), 1, (c) => { c.moveTo(3.8, -7); c.quadraticCurveTo(2.6, -4.4, 0.4, -2.8); });
+    const v = 0.4 * Math.sin(t * 1.3);
+    fyll(c, F(f.hatta), (c) => { el(c, 3.9, -8.7, 2.7, 2.5); });
+    if (f.kind) fyll(c, F(f.kind), (c) => el(c, 4 + v * 0.5, -7.9, 1.4, 1.05));
+    fyll(c, F(typ === 'duva' ? '#d8a8a0' : '#2a2422'), (c) => poly(c, [6.1, -9.3, 8.2 + v * 0.3, -8.5, 6, -8]));
+    fyll(c, F('#f4f0e6'), (c) => el(c, 4.9, -9.2, 0.42));
+    if (flyg > 0.5) { const s = Math.sin(t * 46); fyll(c, F(f.vinge), (c) => { c.moveTo(1.6, -6.6); c.quadraticCurveTo(-1, -8 - 9 * s, -5.6, -8.4 - 10 * s); c.quadraticCurveTo(-5, -5, -2.6, -4.6); c.closePath(); }); } else { fyll(c, F(f.vinge), (c) => { c.moveTo(1.8, -6.7); c.bezierCurveTo(-1, -8.2, -5, -7, -7.6, -4.6); c.bezierCurveTo(-4.4, -3.4, 0, -3.4, 1.8, -6.7); }); if (typ === 'duva') streck(c, F('#3e444c'), 0.8, (c) => { c.moveTo(-2, -6.9); c.lineTo(-3.4, -4.1); c.moveTo(-3.8, -6.5); c.lineTo(-5, -4.3); }); }
+    c.restore();
+  }
+  // Fågeln kommer flygande till h vid a och ger sig av vid b
+  function flygfa(c, S, q, a, b, h, typ, r, pick) {
+    if (q < a - 0.9 || q > b + 0.9) return;
+    const u = sm(a - 0.9, a, q);
+    const ut = kl((q - b) / 0.9);
+    const fran = [h[0] - 74, h[1] - 96];
+    const till = [Math.min(146, h[0] + 116), h[1] - 118];
+    const p = q < a ? mot(fran, h, u) : mot(h, till, ut * ut);
+    c.globalAlpha = Math.min(kl((q - a + 0.9) / 0.25), kl((b + 0.9 - q) / 0.25));
+    fageln(c, S.Fu, p[0], p[1] - (q < a ? 14 * Math.sin(Math.PI * u) : 0), q < a || q > b ? 1 : r, typ, pick || 0, q < a || q > b ? 1 : 0, S.t);
+    c.globalAlpha = 1;
+  }
+
+  // ett stearinljus i en stake av mässing: på nedtill i mitten, on hur mycket det brinner
+  function ljuslagan(c, S, p, on) {
+    const F = (f, m) => S.F(f, 12, m);
+    const [x, y] = p;
+    if (on > 0.02) {
+      const f = 1 + 0.05 * vaj(S.t, 5.3);
+      const g = c.createRadialGradient(x, y - 44, 2, x, y - 44, 84 * f);
+      g.addColorStop(0, `rgba(255,206,130,${(0.5 * on).toFixed(3)})`);
+      g.addColorStop(0.3, `rgba(255,190,110,${(0.2 * on).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255,180,90,0)');
+      c.fillStyle = g;
+      c.fillRect(x - 90, y - 130, 180, 134);
+    }
+    fyll(c, on > 0.3 ? G.mix(F('#f3ecdc'), '#ffe6b8', 0.45) : F('#f3ecdc'), (c) => rund(c, x - 3.4, y - 36, 6.8, 31, 1.5));
+    fyll(c, F('#b8923f'), (c) => { el(c, x, y - 2, 12, 2.6); c.rect(x - 4.6, y - 9, 9.2, 6); });
+    streck(c, F('#2a2420'), 0.9, (c) => { c.moveTo(x, y - 36); c.lineTo(x, y - 39.4); });
+    if (on > 0.02) {
+      const s = 0.9 * vaj(S.t, 3.1, 2);
+      fyll(c, `rgba(255,224,150,${on.toFixed(2)})`, (c) => { c.moveTo(x + s, y - 52 - 1.2 * vaj(S.t, 4.1)); c.quadraticCurveTo(x + 4.6, y - 42, x, y - 37); c.quadraticCurveTo(x - 4.6, y - 42, x + s, y - 52 - 1.2 * vaj(S.t, 4.1)); });
+      fyll(c, `rgba(255,250,232,${on.toFixed(2)})`, (c) => el(c, x + s * 0.3, y - 42, 1.5, 3.2));
+    }
+  }
+
+  // Boken, uppslagen mellan händerna: bl sidan som vänds (0…1), f pärmens färg
+  function boken(c, P, S, bl, f) {
+    const F = (f, m) => S.F(f, P.d, m);
+    const [x0, y0] = P.h1;
+    const [x1] = P.h2;
+    const y = y0 - 22;
+    const m = (x0 + x1) / 2;
+    fyll(c, F(f), (c) => { c.moveTo(m, y + 4); c.lineTo(x0 - 5, y); c.lineTo(x0 - 4, y + 36); c.lineTo(m, y + 40); c.lineTo(x1 + 4, y + 36); c.lineTo(x1 + 5, y); c.closePath(); });
+    fyll(c, F('#e8d27a'), (c) => { el(c, m + (x1 - m) * 0.55, y + 15, 7, 7); });
+    fyll(c, F(f), (c) => { el(c, m + (x1 - m) * 0.55 + 3.4, y + 12.6, 6, 6); });
+    if (bl > 0.02 && bl < 0.98) { const z = Math.cos(bl * Math.PI); fyll(c, F('#efe8d8'), (c) => { c.moveTo(m, y + 4); c.quadraticCurveTo(m + z * 14, y - 7, m + z * 25, y - 3); c.lineTo(m + z * 25, y + 1); c.quadraticCurveTo(m + z * 14, y - 2, m, y + 6); c.closePath(); }); }
+    fingrar(c, P.h1, P, S, -1);
+    fingrar(c, P.h2, P, S, 1);
+  }
+
+  // Det barnet har ritat på pappret (52 × 38): huset, katten, bollen eller tomten
+  function teckning(c, F, i) {
+    c.lineCap = 'round';
+    if (i === 0) { streck(c, F('#b8342e'), 2.2, (c) => { c.rect(-14, -3, 20, 15); c.moveTo(-17, -3); c.lineTo(-4, -14); c.lineTo(9, -3); }); streck(c, F('#3f7a48'), 1.8, (c) => { c.moveTo(-23, 13); c.lineTo(23, 13); }); fyll(c, F('#e0a82a'), (c) => el(c, 17, -10, 4.4)); } else if (i === 1) { streck(c, F('#c9742e'), 2.2, (c) => { el(c, -9, 4, 9, 7); el(c, 6, -4, 5.4); c.moveTo(2, -8); c.lineTo(2.4, -14); c.lineTo(6, -9.4); c.moveTo(7, -9.4); c.lineTo(10.6, -14); c.lineTo(10.4, -7); c.moveTo(-18, 4); c.quadraticCurveTo(-24, -2, -20, -9); }); } else if (i === 2) { streck(c, F('#23262a'), 2, (c) => { el(c, 9, 5, 7); c.moveTo(-12, -8); c.lineTo(-12, 3); c.lineTo(-17, 13); c.moveTo(-12, 3); c.lineTo(-5, 11); c.moveTo(-18, -3); c.lineTo(-6, -3); el(c, -12, -11.6, 3.6); }); } else { streck(c, F('#2b5fae'), 2.1, (c) => { el(c, 0, 6, 7.4); el(c, 0, -5, 5); }); fyll(c, F('#c9342e'), (c) => poly(c, [-5, -8.6, 5, -8.6, 1, -17])); streck(c, F('#8a5a30'), 1.7, (c) => { c.moveTo(-7, 3); c.lineTo(-16, -3); c.moveTo(7, 3); c.lineTo(16, -3); }); }
+  }
+
+  function nallebjorn(c, F, x, y, lut) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(lut);
+    c.scale(1.9, 1.9);
+    const f = '#a8743e';
+    fyll(c, F(f, 0.12), (c) => { el(c, -4.6, -20.6, 2.6); el(c, 4.6, -20.6, 2.6); el(c, -7, -9.4, 2.4, 4.6, 0.5); el(c, 7, -9.4, 2.4, 4.6, -0.5); });
+    fyll(c, F(f), (c) => { el(c, 0, -7, 6.4, 6.8); el(c, 0, -16.4, 6.2, 5.6); });
+    fyll(c, F('#d8b080'), (c) => { el(c, 0, -14.8, 2.8, 2.2); el(c, -5, -2.2, 3.1, 2.6); el(c, 5, -2.2, 3.1, 2.6); });
+    fyll(c, F('#1c1410'), (c) => { el(c, -2.4, -17.6, 0.75); el(c, 2.4, -17.6, 0.75); el(c, 0, -15.6, 1, 0.75); });
+    fyll(c, F('#2b5fae'), (c) => { poly(c, [0, -11, -4, -13, -4, -9]); poly(c, [0, -11, 4, -13, 4, -9]); });
+    c.restore();
+  }
+
+  function gitarren(c, P, S) {
+    const F = (f, m) => S.F(f, P.d, m);
+    const s = sk(P.d) * P.B.k;
+    const [x, y] = pt(P, 6, -104);
+    c.save();
+    c.translate(x, y);
+    c.scale(s, s);
+    c.rotate(0.5);
+    fyll(c, F('#5a3420'), (c) => c.rect(-62, -2, 56, 4));
+    fyll(c, F('#3a2214'), (c) => rund(c, -72, -3.4, 12, 6.8, 1.5));
+    fyll(c, F('#c98f4a'), (c) => { el(c, 12, 0, 15, 16.5); el(c, -7, 0, 11, 12.4); });
+    fyll(c, F('#2a1a10'), (c) => el(c, -3, 0, 4.6));
+    fyll(c, F('#5a3420'), (c) => c.rect(12, -4.5, 3, 9));
+    streck(c, F('#f0e6d0'), 0.35, (c) => { for (const q of [-1.2, 0, 1.2]) { c.moveTo(-60, q); c.lineTo(13, q); } });
+    c.restore();
+  }
+
+  // termometern på karmen utanför, som visar hur kallt det är
+  function termometern(c, w) {
+    const F = w.S.Fu;
+    const x = B / 2 + 1;
+    fyll(c, F('#e9e6dc'), (c) => rund(c, x - 4.4, -158, 8.8, 46, 4));
+    streck(c, F('#8a8d92'), 0.7, (c) => { for (let y = -150; y < -122; y += 5) { c.moveTo(x + 1.6, y); c.lineTo(x + 3.6, y); } });
+    const h = kl((w.S.temp + 25) / 55) * 30 + 2;
+    fyll(c, F('#c9342e'), (c) => { el(c, x, -118, 2.6); c.rect(x - 0.9, -118 - h, 1.8, h); });
+  }
+
   // Det barnet ritar i imman (streckade linjer i en ruta från −1 till 1; null lyfter fingret)
   const IMMA = [
     ['hjarta', [0, 0.85, -0.55, 0.25, -0.82, -0.25, -0.6, -0.66, -0.25, -0.62, 0, -0.25, 0.25, -0.62, 0.6, -0.66, 0.82, -0.25, 0.55, 0.25, 0, 0.85]],
@@ -1808,27 +2399,27 @@ window.RumFasadGrannar = (() => {
 
   const GRANNE = { k: 0.99, ax: 19, hud: '#b57d58', har: '#2a1c14', fris: 'kort', mustasch: '#2a1c14', fas: 3.2, strut: ['#3f7a48', '#e8c65a'], kl: { typ: 'troja', f: '#8a7a4a', f2: '#5e5230' } };
   const HEM = {
-    tanten: { klad: () => TANT, rum: 'tant', lampa: 'skarm', gardin: { typ: 'lang', f: '#e9e2d2', kappa: true }, katt: true, stjarna: { x: -58, y: -186, s: 0.66 },
+    tanten: { klad: () => TANT, rum: 'tant', lampa: 'skarm', gardin: { typ: 'lang', f: '#e9e2d2', kappa: true }, katt: true, termo: true, ljus: 14, stjarna: { x: -58, y: -186, s: 0.66 },
       kruk: (S) => [{ typ: S.v.advent ? 'amaryllis' : 'pelargon', x: -46 }, { typ: 'pelargon', x: -76, f: '#a85a34', s: 0.94 }], vaken: [6.5, 22.7],
-      stunder: ['vattna', 'kudden', 'spana', 'stickar', 'duken', 'krukan', 'klappar', 'tvatten', 'flugan'], natt: ['krukan', 'tvatten', 'flugan'], par: 'samtalT', nyar: [[TANT, 0, 34]] },
+      stunder: ['vattna', 'kudden', 'spana', 'stickar', 'duken', 'krukan', 'klappar', 'tvatten', 'flugan', 'titta', 'forbi', 'fagel', 'kattbyter', 'vadrar', 'fordraget', 'ljuset', 'blommor', 'korsord', 'termometer', 'viker', 'dammar', 'apelsin'], natt: ['krukan', 'tvatten', 'kattbyter', 'vatten'], par: 'samtalT', nyar: [[TANT, 0, 34]] },
     farbrorn: { klad: (S) => (S.h < 10.5 || S.h >= 21 ? FARB : FARBL), rum: 'farbror', lampa: 'plat', gardin: { typ: 'lang', f: '#6f7f86' }, kruk: (S) => [{ typ: 'kaktus', x: 76, f: '#8a8478', tomte: S.v.advent }], vaken: [6, 24], tv: true,
-      stunder: ['roker', 'kaffe', 'telefon', 'tidning', 'kupong', 'dirigerar', 'mattan', 'tander', 'stracker'], natt: ['roker'], par: 'samtalF', nyar: [[FARB, 0, 32]] },
+      stunder: ['roker', 'kaffe', 'telefon', 'tidning', 'kupong', 'dirigerar', 'mattan', 'tander', 'stracker', 'titta', 'forbi', 'fagel', 'fagelmat', 'vadrar', 'fordraget', 'ljuset', 'rakar', 'radion', 'korsord', 'apelsin'], natt: ['roker', 'vatten'], par: 'samtalF', nyar: [[FARB, 0, 32]] },
     familjen: { klad: () => MAMMA, rum: 'familj', lampa: 'klot', gardin: { typ: 'lang', f: '#d8e2e4', prick: '#5a8aa8' }, staken: { x: -34, s: 0.72 }, kruk: () => [], vaken: [6, 22.4],
-      stunder: ['imma', 'studsar', 'kurragomma', 'grimas', 'ballong', 'vinkar', 'bebis', 'bubblor'], natt: ['bebis'], nyar: [[PAPPA, -20, 66], [MAMMA, 21, 70], [BARN, 2, 26]] },
-    grannen: { klad: () => GRANNE, rum: 'tom', lampa: 'kula', gardin: { typ: 'lang', f: '#a8674a' }, kruk: () => [{ typ: 'blad', x: -70 }], vaken: [6.5, 23.3], tv: true,
-      stunder: ['kaffe', 'telefon', 'tidning', 'tander', 'stracker', 'kupong'], natt: [], nyar: [[GRANNE, 0, 34]] },
-    kikaren: { klad: () => KIK, rum: 'kikare', lampa: 'plat', gardin: { typ: 'lang', f: '#7a6a4a' }, kruk: () => [{ typ: 'blad', x: 72, f: '#4a5a6a' }], vaken: [5.5, 22.5],
-      stunder: ['kikar', 'kaffe', 'telefon', 'tidning'], natt: [], nyar: [[KIK, 0, 34]] },
+      stunder: ['imma', 'studsar', 'kurragomma', 'grimas', 'ballong', 'vinkar', 'bebis', 'bubblor', 'titta', 'forbi', 'fagel', 'vadrar', 'fordraget', 'ljuset', 'teckningen', 'nallen', 'bilen', 'viker', 'saga', 'dammar', 'kaffe'], natt: ['bebis', 'vatten'], nyar: [[PAPPA, -20, 66], [MAMMA, 21, 70], [BARN, 2, 26]] },
+    grannen: { vikt: 0.5, klad: () => GRANNE, rum: 'tom', lampa: 'kula', gardin: { typ: 'lang', f: '#a8674a' }, kruk: () => [{ typ: 'blad', x: -70 }], vaken: [6.5, 23.3], tv: true,
+      stunder: ['kaffe', 'telefon', 'tidning', 'tander', 'stracker', 'kupong', 'titta', 'forbi', 'vadrar', 'fordraget', 'rakar', 'apelsin'], natt: ['vatten'], nyar: [[GRANNE, 0, 34]] },
+    kikaren: { termo: true, klad: () => KIK, rum: 'kikare', lampa: 'plat', gardin: { typ: 'lang', f: '#7a6a4a' }, kruk: () => [{ typ: 'blad', x: 72, f: '#4a5a6a' }], vaken: [5.5, 22.5],
+      stunder: ['kikar', 'kaffe', 'telefon', 'tidning', 'titta', 'forbi', 'fagel', 'fagelmat', 'vadrar', 'fordraget', 'ljuset', 'termometer'], natt: ['vatten'], nyar: [[KIK, 0, 34]] },
     paret: { klad: (S) => (S.dagnr % 2 ? HAN : HON), rum: 'par', lampa: 'kula', gardin: { typ: 'lang', f: '#5a3a4a' }, kruk: () => [{ typ: 'blad', x: -74 }], stjarna: { x: 62, y: -150, s: 0.7 }, vaken: [7.5, 24],
-      stunder: ['dansar', 'tavlan', 'kaffe', 'telefon', 'tander'], natt: [], nyar: [[HAN, -17, 48], [HON, 17, 44]] },
+      stunder: ['dansar', 'tavlan', 'kaffe', 'telefon', 'tander', 'tva', 'titta', 'forbi', 'vadrar', 'fordraget', 'ljuset', 'viker', 'apelsin'], natt: ['vatten'], nyar: [[HAN, -17, 48], [HON, 17, 44]] },
     gympan: { klad: () => GYMP, rum: 'gympa', lampa: 'klot', gardin: { typ: 'rull', f: '#e6d8c8' }, kruk: () => [{ typ: 'blad', x: 74, f: '#b8683f' }], staken: { x: -20, s: 0.7 }, vaken: [6, 22.8], tv: true,
-      stunder: ['gympar', 'telefon', 'kaffe', 'tander'], natt: [], nyar: [[GYMP, 0, 36]] },
+      stunder: ['gympar', 'telefon', 'kaffe', 'tander', 'yoga', 'titta', 'forbi', 'vadrar', 'fordraget', 'ljuset'], natt: ['vatten'], nyar: [[GYMP, 0, 36]] },
     laseren: { klad: () => LAS, rum: 'laser', lampa: 'skarm', gardin: { typ: 'lang', f: '#6a4a34' }, kruk: () => [{ typ: 'pelargon', x: 74 }], stjarna: { x: -56, y: -150, s: 0.7 }, vaken: [7, 24.9],
-      stunder: ['laser', 'kaffe', 'tidning'], natt: [], nyar: [[LAS, 0, 36]] },
+      stunder: ['laser', 'kaffe', 'tidning', 'titta', 'forbi', 'fagel', 'vadrar', 'ljuset', 'korsord'], natt: ['vatten'], nyar: [[LAS, 0, 36]] },
     putsaren: { klad: () => PUTS, rum: 'putsar', lampa: 'kula', gardin: { typ: 'rull', f: '#c8564a' }, kruk: () => [], staken: { x: 0, s: 0.72 }, vaken: [6, 22.2],
-      stunder: ['putsar', 'telefon', 'kaffe'], natt: [], nyar: [[PUTS, 0, 36]] },
+      stunder: ['putsar', 'telefon', 'kaffe', 'stryker', 'viker', 'titta', 'forbi', 'fordraget', 'vadrar'], natt: ['vatten'], nyar: [[PUTS, 0, 36]] },
     studenten: { klad: () => STUD, rum: 'student', lampa: null, gardin: { typ: 'lang', f: '#46566a' }, kruk: () => [{ typ: 'kaktus', x: -72, f: '#d9a03c' }], vaken: [8.5, 25.4],
-      stunder: ['danslur', 'telefon', 'kaffe', 'tander'], natt: [], nyar: [[STUD, -16, 44], [GRANNE, 18, 54]] },
+      stunder: ['danslur', 'telefon', 'kaffe', 'tander', 'gitarr', 'titta', 'forbi', 'vadrar', 'fordraget'], natt: ['vatten'], nyar: [[STUD, -16, 44], [GRANNE, 18, 54]] },
     tomt: { klad: () => GRANNE, rum: 'tom', lampa: 'kula', gardin: { typ: 'lang', f: '#b8ae9a' }, kruk: () => [], stjarna: { x: 0, y: -170, s: 0.9 }, vaken: [16, 22], stunder: [], natt: [], nyar: [] },
   };
   // vilka som bor var (mitten och underkanten i rum-fasad.js)
@@ -1836,56 +2427,102 @@ window.RumFasadGrannar = (() => {
 
   // ---------- vad som händer när ----------
   //
-  // I block om BLOCK sekunder: några av stunderna som passar just nu (nar), i lottad ordning med pauser emellan. I vartannat
-  // block talar tanten och farbrorn med varandra på slutet, när vädret är till det (samtalar): båda räknar samma block.
-  const BLOCK = 180;
-  const PAUS = [3, 8];
-  // (högre upp, där många fönster syns på en gång, i telefonen: längre pauser, så att det är tomt i ungefär hälften)
-  const GLEST = [18, 60];
-  const NATTPAUS = [45, 110];
+  // Fler saker men aldrig mer på en gång (2026-12-31, användarens önskemål: "det ska vara fler grejor – men inte mer
+  // intensivt"): fönstren på en våning turas om. Våningen har en gemensam följd i block om BLOCK sekunder, där allt som
+  // passar timmen, vädret och ljuset (nar) lottas in en gång var, sedan en paus, så att det för det mesta händer något i ett
+  // fönster i taget och ibland i inget. Aldrig samma fönster två gånger i rad, aldrig samma sak igen på ett tag (ALDER), och
+  // det yviga (YVIGT) högst en gång på YGLES stunder. När de flesta har lagt sig blir pauserna långa.
+  // Under det som är tyst (ett ljus som brinner, nallen på brädan) får nästa börja i ett annat fönster.
+  // Alla går och rör sig i lugn takt: LUGN gånger den tid stunderna är skrivna i (fart för de stunder som har en egen).
+  const BLOCK = 2400;
+  const FAS = 900;            // (blocken börjar inte på hel timme: inget ska brytas vid tolvslaget)
+  const LUGN = 0.8;
+  const PAUS = [6, 34];
+  const PAUSUPP = [20, 80];   // (högre upp, där flera våningar syns på en gång: i telefonen)
+  const NATTPAUS = [110, 300];
+  const ALDER = 9;
+  const YGLES = 11;
+  const YVIGT = new Set(['studsar', 'kurragomma', 'ballong', 'grimas', 'dirigerar', 'mattan', 'gympar', 'danslur', 'duken']);
+  const takt = (n) => STUND[n].fart || (YVIGT.has(n) ? 0.92 : LUGN);
+  const tiden = (n) => STUND[n].dur / takt(n);
 
-  function blandat(w, b) {
-    const R = G.rng(b * 7919 + w.fro);
-    const kvar = w.stunder.map((n) => [n, STUND[n].nar(w.S)]).filter(([, v]) => v > 0);
-    const ut = [];
-    while (kvar.length) {
-      let r = R() * kvar.reduce((a, [, v]) => a + v, 0);
-      let i = 0;
-      while (i < kvar.length - 1 && (r -= kvar[i][1]) > 0) i++;
-      ut.push(kvar.splice(i, 1)[0][0]);
-    }
-    return { ut, R };
+  function hash(s) {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    return h >>> 0;
   }
-  function lagt(w, b, forra) {
-    const { ut, R } = blandat(w, b);
+  // Våningen V: { yb, dagnr, hus: [{ id, hem, S }] } → stunderna i blocket b: [{ id, n, a, d, fro }]
+  function lagt(V, b, forra) {
+    const R = G.rng(hash(`${b}|${V.yb}|${V.dagnr}`));
     const L = [];
-    if (!ut.length) return L;
-    if (ut[0] === 'nyar') { for (let t = 0; t < BLOCK; t += STUND.nyar.dur) L.push({ n: 'nyar', a: t, d: STUND.nyar.dur, fro: b * 131 + t }); return L; }
-    // (inte samma som blocket före slutade med)
-    if (ut[0] === forra && ut.length > 1) [ut[0], ut[1]] = [ut[1], ut[0]];
-    const par = w.hem.par && w.S.samtal && (((b % 2) + 2) % 2) === 0;
-    const slut = BLOCK - (par ? SAMTAL + 3 : 0);
-    const glest = w.yb < 0 || w.cx < 200;
-    const P = w.S.natt ? NATTPAUS : glest ? GLEST : PAUS;
-    let t = w.S.natt ? R() * 60 : R() * (glest ? 50 : 4);
-    for (let i = 0; i < 12; i++) {
-      const n = ut[i % ut.length];
-      const d = STUND[n].dur;
-      if (t + d > slut) { if (i >= ut.length) break; continue; }
-      L.push({ n, a: t, d, fro: b * 131 + i });
-      t += d + P[0] + R() * (P[1] - P[0]);
-      if (ut.length === 1 && !w.S.natt) t += 14;
+    const nyar = V.hus.length && V.hus[0].S.v.nyar;
+    if (nyar) {
+      // nyårsnatten: några i taget kommer fram och ser på raketerna en stund, och vid tolvslaget nästan alla
+      for (const { id, hem } of V.hus) {
+        if (!hem.nyar.length) continue;
+        const r = G.rng(hash(`nyar${id}|${b}`));
+        const dygn = 86400;
+        for (let t = r() * 160; t < BLOCK - 100;) {
+          const kl0 = (((b * BLOCK - FAS + t) % dygn) + dygn) % dygn;
+          const tolv = kl0 > dygn - 330 && kl0 < dygn - 30;
+          const d = Math.min(BLOCK - t, tolv ? 420 + 300 * r() : 100 + 130 * r());
+          if (tolv || r() < 0.62) L.push({ id, n: 'nyar', a: t, d, fro: (hash(id) % 997) + t | 0 });
+          t += d + 60 + 170 * r();
+        }
+      }
+      return L;
     }
-    if (par) L.push({ n: w.hem.par, a: BLOCK - SAMTAL - 1, d: SAMTAL, fro: b });
+    const alla = [];
+    let sover = 0;
+    for (const h of V.hus) {
+      if (h.S.natt) sover++;
+      for (const n of h.S.natt ? h.hem.natt : h.hem.stunder) {
+        const v = STUND[n].nar(h.S) * (h.hem.vikt || 1);
+        if (v > 0) alla.push({ h, n, k: -Math.log(1 - 0.999 * G.rng(hash(`${b}|${h.id}|${n}|${V.dagnr}`))()) / v });
+      }
+      // (tanten och farbrorn talar med varandra)
+      if (h.hem.par === 'samtalT' && h.S.samtal && V.hus.some((x) => x.hem.par === 'samtalF' && !x.S.natt) && !h.S.natt) alla.push({ h, n: 'samtalT', med: V.hus.find((x) => x.hem.par === 'samtalF'), k: -Math.log(1 - 0.999 * G.rng(hash(`${b}|samtal|${V.dagnr}`))()) / 2.4 });
+    }
+    if (!alla.length) return L;
+    alla.sort((x, y) => x.k - y.k);
+    const s = V.hus.length ? sover / V.hus.length : 0;
+    const P0 = V.yb < 0 ? PAUSUPP : PAUS;
+    const vila = [lerp(P0[0], NATTPAUS[0], s * s), lerp(P0[1], NATTPAUS[1], s * s)];
+    const forr = forra ? forra.slice(-ALDER).map((x) => ({ id: x.id, n: x.n })) : [];
+    let sedan = forra ? forr.length - 1 - forr.map((x) => YVIGT.has(x.n)).lastIndexOf(true) : 4;
+    const ledig = {};
+    let kvar = alla.slice();
+    let t = R() * vila[1] * 0.7;
+    while (t < BLOCK - 20) {
+      if (!kvar.length) kvar = alla.slice();
+      const sist = forr[forr.length - 1];
+      const ryms = (x) => t + tiden(x.n) < BLOCK && !((ledig[x.h.id] || 0) > t) && !(x.med && (ledig[x.med.id] || 0) > t);
+      const yvig = (x) => YVIGT.has(x.n) && sedan < YGLES;
+      let i = kvar.findIndex((x) => ryms(x) && !yvig(x) && !(sist && sist.id === x.h.id) && !forr.some((y) => y.n === x.n));
+      if (i < 0) i = kvar.findIndex((x) => ryms(x) && !yvig(x) && !(sist && sist.n === x.n) && (s > 0.5 || !(sist && sist.id === x.h.id)));
+      if (i < 0) { if (kvar.length < alla.length) kvar = alla.slice(); t += 12; continue; }
+      const x = kvar.splice(i, 1)[0];
+      const d = tiden(x.n);
+      const fro = (hash(`${b}|${x.h.id}|${x.n}`) % 9973) + (t | 0);
+      L.push({ id: x.h.id, n: x.n, a: t, d, fro });
+      ledig[x.h.id] = t + d + 8;
+      if (x.med) { L.push({ id: x.med.id, n: 'samtalF', a: t, d, fro }); ledig[x.med.id] = t + d + 8; }
+      forr.push({ id: x.h.id, n: x.n });
+      if (forr.length > ALDER) forr.shift();
+      sedan = YVIGT.has(x.n) ? 0 : sedan + 1;
+      const r = R();
+      t += (STUND[x.n].tyst ? Math.min(d, 22 + 10 * R()) : d) + lerp(vila[0], vila[1], r * r);
+    }
     return L;
   }
-  function blocket(w, b) {
-    let L = w.block.get(b);
+  function blocket(V, b) {
+    let L = V.block.get(b);
     if (!L) {
-      const f = lagt(w, b - 1, null);
-      L = lagt(w, b, f.length ? f[f.length - 1].n : null);
-      if (w.block.size > 4) w.block.clear();
-      w.block.set(b, L);
+      L = lagt(V, b, lagt(V, b - 1, null));
+      L.av = {};
+      for (const x of L) (L.av[x.id] || (L.av[x.id] = [])).push(x);
+      if (V.block.size > 3) V.block.clear();
+      V.block.set(b, L);
     }
     return L;
   }
@@ -1902,17 +2539,18 @@ window.RumFasadGrannar = (() => {
   }
 
   function stunden(w, T) {
-    const tt = T + w.skift;
-    const b = Math.floor(tt / BLOCK);
-    const u = tt - b * BLOCK;
+    const b = Math.floor((T + FAS) / BLOCK);
+    const t0 = b * BLOCK - FAS;
+    const u = T - t0;
     const m = w.minne;
-    const s = blocket(w, b).find((x) => u >= x.a && u < x.a + x.d);
-    if (w.still) return s ? { n: s.n, q: u - s.a, fro: s.fro } : null;
-    if (m.nu && tt >= m.nu.a && tt < m.nu.a + m.nu.d) return { n: m.nu.n, q: tt - m.nu.a, fro: m.nu.fro };
-    if (m.nu && m.nu.n === 'nyar' && !w.S.v.nyar) m.nyar = null;
+    const L = blocket(w.van, b).av[w.id];
+    const s = L && L.find((x) => u >= x.a && u < x.a + x.d);
+    const ger = (x, a) => ({ n: x.n, q: (T - a) * takt(x.n), fro: x.fro, dur: x.d * takt(x.n) });
+    if (w.still) return s ? ger(s, t0 + s.a) : null;
+    if (m.nu && T >= m.nu.a && T < m.nu.a + m.nu.d) return ger(m.nu, m.nu.a);
     m.nu = null;
     // (en stund börjar från början, utom när man kommer ut på gatan: då pågår den redan)
-    if (s && (!w.sett || u - s.a < 0.6)) { m.nu = { n: s.n, a: b * BLOCK + s.a, d: s.d, fro: s.fro }; return { n: s.n, q: u - s.a, fro: s.fro }; }
+    if (s && (!w.sett || u - s.a < 0.6)) { m.nu = { n: s.n, a: t0 + s.a, d: s.d, fro: s.fro }; return ger(s, m.nu.a); }
     return null;
   }
 
@@ -1927,17 +2565,27 @@ window.RumFasadGrannar = (() => {
     const sno = v.fall === 'sno';
     const mork = 1 - L.dag;
     const bas = { v, L, h, regn, sno, vat: regn || sno, temp: v.temp, dagnr: v.ar * 372 + v.manad * 31 + v.dag, dr: -kl((v.vind || 0) / 8, 0.05, 1.2), samtal: h >= 8.5 && h < 21 && !regn && !sno && v.temp > -5 };
+    // (nyårsafton är alla uppe längre)
+    const sent = v.nyar || (v.manad === 12 && v.dag === 31 && h >= 20);
+    const hemma = (id) => {
+      const hem = HEM[BOR[id] || 'tomt'];
+      const uppe = (a) => a >= hem.vaken[0] && a < hem.vaken[1];
+      const S = { ...bas, natt: !sent && !uppe(h) && !uppe(h + 24), w: null };
+      S.B = hem.klad(S);
+      return { id, hem, S };
+    };
+    // våningarna, med alla som bor där, också de som inte syns just nu
+    const VAN = new Map();
+    for (const { yb } of syns) if (!VAN.has(yb)) VAN.set(yb, { yb, dagnr: bas.dagnr, block: new Map(), hus: Object.keys(BOR).filter((id) => id.endsWith(`,${yb}`)).map(hemma) });
     const W = syns.map((f) => {
       const id = `${f.cx},${f.yb}`;
-      const hem = HEM[BOR[id] || 'tomt'];
+      const van = VAN.get(f.yb);
+      const { hem, S } = van.hus.find((x) => x.id === id) || hemma(id);
+      const { natt } = S;
       const fro = Math.round(f.cx * 7 - f.yb * 3) + bas.dagnr * 131;
-      const uppe = (a) => a >= hem.vaken[0] && a < hem.vaken[1];
-      const natt = !v.nyar && !uppe(h) && !uppe(h + 24);
-      const S = { ...bas, natt, w: null };
-      S.B = hem.klad(S);
       // hur mörkt det är högt upp på fasaden på kvällen (rf-upp i rum-fasad.js), för det som är utanför fönstret
       const upp = 1 - 0.75 * mork * kl((250 - (f.yb - 60)) / (250 - V.y));
-      const w = { ...f, id, hem, S, fro, natt, stunder: v.nyar ? (hem.nyar.length ? ['nyar'] : []) : natt ? hem.natt : hem.stunder, skift: hem.par ? 0 : (fro % 7) * 23, block: new Map(), kvall: 1 - sm(0.42, 0.74, L.dag), tv: hem.tv && h >= 18.5 && h < 23.6 && (bas.dagnr + f.cx) % 3 !== 0, minne: null, dt: 0, still: false, sett: false, upp };
+      const w = { ...f, id, hem, S, fro, natt, van, kvall: 1 - sm(0.42, 0.74, L.dag), tv: hem.tv && h >= 18.5 && h < 23.6 && (bas.dagnr + f.cx) % 3 !== 0, minne: null, dt: 0, still: false, sett: false, upp };
       w.minne = minnet(w);
       S.w = w;
       const M2 = (c) => G.mix('#05060a', c, upp);
@@ -2025,16 +2673,17 @@ window.RumFasadGrannar = (() => {
     S.folj = (P, a = 1, namn = 'blick') => {
       const x = w.cx + px(P.x, P.d);
       let nar = null;
-      for (const f of folk) if (Math.abs(f[0] - x) < 620 && (nar == null || Math.abs(f[0] - x) < Math.abs(nar - x))) nar = f[0];
-      const mv = nar == null ? 0.42 * vaj(T, 0.31, w.fro) : kl((nar - x) / 260, -0.85, 0.85);
-      return { v: a * mjukt(w, `${namn}-v`, mv, 3.4), n: a * mjukt(w, `${namn}-n`, nar == null ? 0.3 : 0.72, 3) };
+      for (const f of folk) if (Math.abs(f[0] - x) < 460 && (nar == null || Math.abs(f[0] - x) < Math.abs(nar - x))) nar = f[0];
+      const mv = nar == null ? 0.34 * vaj(T, 0.2, w.fro) : kl((nar - x) / 340, -0.7, 0.7);
+      return { v: a * mjukt(w, `${namn}-v`, mv, 1.7), n: a * mjukt(w, `${namn}-n`, nar == null ? 0.3 : 0.6, 1.5) };
     };
+    S.dur = s ? s.dur : 0;
     S.fr = (i) => G.rng(w.fro * 3 + (s ? s.fro : 0) * 17 + i * 101)();
     const ln = mjukt(w, 'ln', w.lampmal, 1.4);
     S.F = ljusI(w, ln);
     S.Fu = (f, m = 0) => S.F(f, -20, m);
     let Z = s ? STUND[s.n].rita(s.q, S) : null;
-    const lnZ = Z && Z.ln != null ? Math.max(ln, Z.ln * puls(s.q, 0, 1.4, STUND[s.n].dur - 1.4, STUND[s.n].dur)) : ln;
+    const lnZ = Z && Z.ln != null ? Math.max(ln, Z.ln * puls(s.q, 0, 1.4, s.dur - 1.4, s.dur)) : ln;
     if (lnZ !== ln) { S.F = ljusI(w, lnZ); Z = STUND[s.n].rita(s.q, S); }
     w.ln = lnZ;
     w.sysslar = Boolean(Z);
@@ -2073,11 +2722,11 @@ window.RumFasadGrannar = (() => {
     });
     if (w.tv) {
       // tv:ns sken i taket och på väggen: i mjuka steg, som när bilden växlar
-      const n = T * 1.7;
+      const n = T * 0.55;
       const i = Math.floor(n);
       const r = (k) => G.rng(k * 31 + w.fro)();
       const a = lerp(r(i), r(i + 1), sm(0, 0.35, n - i));
-      c.fillStyle = `rgba(${120 + 50 * r(i + 7) | 0},${160 + 30 * r(i + 3) | 0},255,${(0.07 + 0.2 * a).toFixed(3)})`;
+      c.fillStyle = `rgba(${120 + 50 * r(i + 7) | 0},${160 + 30 * r(i + 3) | 0},255,${(0.09 + 0.1 * a).toFixed(3)})`;
       c.fillRect(-B / 2, -H, B, H + 6);
     }
     const lager = [...inne.map((P) => [P.d, (c) => person(c, P, F)]), ...(Z.inne || [])];
@@ -2124,6 +2773,7 @@ window.RumFasadGrannar = (() => {
     c.restore();
     if (op > 0.004) bagarna(c, w, op);
     // utanför: den som lutar sig ut eller står på balkongen (det under fönsterbrädan syns inte)
+    if (hem.termo) termometern(c, w);
     const utom = (rita) => { c.save(); c.beginPath(); c.rect(-150, -H - 48, 300, H + 48 - (Z.kudde ? 9 : 0)); c.clip(); rita(); c.restore(); };
     if (Z.kudde) Z.kudde(c);
     for (const P of ute) utom(() => person(c, Z.framme && w.balkong ? { ...P, bara: 'kropp' } : P, F));
