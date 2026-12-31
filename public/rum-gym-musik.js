@@ -203,11 +203,13 @@ export function musiken(G) {
   // ---------- den som inte står ut ----------
 
   // vem: på väg till stereon eller där; stirrar: de andra har sett det; nasta: tidigast då
-  const SU = { vem: null, stirrar: false, nasta: 0, lidT: 0, svar: null }; // Stereons strömknapp, var man står när man sträcker sig efter den, och med vilken hand
-  const KNAPP = { p: [-62, 188, -277], star: { x: -112, z: -228, vr: 2.05 }, hand: 0 }; const X = KNAPP.star;
+  const SU = { vem: null, stirrar: false, nasta: 0, lidT: 0, svar: null }; // Stereons strömknapp och volymratten: var man står när man sträcker sig efter dem, med vilken hand, och vägen dit i nätet
+  const KNAPPAR = [{ p: V(-62, 188, -277), star: { x: -116, z: -234, vr: 1.86 }, hand: 0, n: 'handskar', sack: true }, { p: V(62, 188, -277), star: { x: 118, z: -234, vr: -1.86 }, hand: 1, n: 'h1' }];
+  // (säcken hänger intill knappen: boxar någon går hen till ratten)
+  const vilken = (o1) => KNAPPAR.filter((k) => !(k.sack && G.sacken()) && G.fritt(o1, k.n));
   const andra = (o1) => folk.filter((x) => x !== o1); const fria = (x) => x.lag === 'star' || x.lag === 'sitter';
   // kan man gå fram till stereon nu? Säcken hänger bredvid, och minst en av de andra ska kunna se det
-  const gar = (o1) => ogillar(o1) && !G.brattom() && G.framme(o1) && andra(o1).some(fria) && o1.slut < 0.4;
+  const gar = (o1) => ogillar(o1) && !G.brattom() && vilken(o1).length > 0 && andra(o1).some(fria) && o1.slut < 0.4;
   const vill = (o1) => SU.vem === null && hors() && nu() > SU.nasta && ogillar(o1) && gar(o1);
   // den som lider: suckar, skakar på huvudet och håller för öronen, mellan varven
   function steget() {
@@ -217,31 +219,34 @@ export function musiken(G) {
       if (x && sedan() > 4) { const l = ['suckar', 'skakar', ...(x.lag === 'star' && x.hander === 'fria' ? ['oron', 'oron'] : [])].filter((n) => n !== SU.forra); const n = l[Math.floor(slump(0, l.length - 0.001))]; if (SM.borja(x, n)) SU.forra = n; else SU.lidT = t + 1.5; }
     }
   }
+  // (de andra börjar inte på något nytt så länge: de undrar vart hen är på väg)
+  const vantar = (o1) => Boolean(SU.vem) && SU.vem !== o1;
   // de andra ser vad som är på väg att hända: → den de stirrar på
   const stirrar = (o1) => (SU.vem && SU.stirrar && SU.vem !== o1 ? SU.vem : null);
   // handen mot knappen, u 0–1: nära, men aldrig ända fram
-  const N = V(...KNAPP.p); const RIKT = V(0, 0, 0);
-  function stracker(o1, u, i) {
+  const RIKT = V(0, 0, 0);
+  function stracker(o1, u, i, N) {
     const p = G.staende(o1); const w = mjuk(u); p.lut += 0.1 * w; p.vrid = (p.vrid || 0) - sp(i) * 0.12 * w; p.huvud[0] += 0.05 * w; const P = G.star(o1, G.HANG, 0, o1, p); const a = P.a[i]; const d = RIKT.set(Math.sin(o1.vr), 0, Math.cos(o1.vr));
     const mal = N.clone().addScaledVector(d, -(9 + 26 * (1 - u))); mal.y -= 16 * (1 - u); mal.y += 1.1 * Math.sin(nu() * 3.1) * w; const q = G.handQ(d.clone().add(V(0, 0.25, 0)), V(0, 1, 0)); const s1 = G.kopia(P); const x = s1.a[i];
     const b = mj(u * 1.5); x.p = a.p.clone().lerp(mal.addScaledVector(d, -8), b); x.p.addScaledVector(V(Math.cos(o1.vr) * sp(i), 0, -Math.sin(o1.vr) * sp(i)), 9 * Math.sin(Math.PI * b)); x.q = a.q.clone().slerp(q, b); x.pole = a.pole.clone().lerp(V(Math.cos(o1.vr) * sp(i), -0.9, -Math.sin(o1.vr) * sp(i)), b).normalize(); x.l = lerp(a.l, 1, b); o1.lag = u > 0.02 ? null : o1.lag; return s1;
   }
   function* tillStereon(o1) {
-    SU.vem = o1; SU.stirrar = false; const vad = S.vad; const t0 = nu(); const slutar = () => G.avbryt(o1); const kvar = () => S.vad === vad;
+    SU.vem = o1; SU.stirrar = false; const vad = S.vad; const t0 = nu(); const slutar = () => G.avbryt(o1); const kvar = () => S.vad === vad; const l = vilken(o1); const { p: N, star: X, hand: i, n } = l[Math.floor(slump(0, l.length - 0.001))];
     try {
       SM.borja(o1, 'suckar'); yield* G.hall(o1, () => G.star(o1), (s) => s > 1.2 || slutar());
       if (slutar() || !kvar()) return;
-      yield* G.ga(o1, [...G.vag(o1, 'handskar'), [X.x, X.z]], X.vr, N); o1.var = 'handskar'; o1.blick = N;
-      yield* G.hall(o1, () => G.star(o1), (s) => s > 0.8 || slutar() || !kvar());
-      const i = KNAPP.hand; let u = 0; let sag = null; let still = 0; const lang = slump(1.5, 2.2);
+      yield* G.ga(o1, [...G.vag(o1, n), [X.x, X.z]], X.vr, N); o1.var = 'runda'; o1.blick = N;
+      // (tvekar tills någon tittar åt det hållet)
+      yield* G.hall(o1, () => G.star(o1), (s) => (s > 0.8 && andra(o1).some(fria)) || s > 9 || slutar() || !kvar());
+      let u = 0; let sag = null; let still = 0; const lang = slump(1.5, 2.2);
       // fram med handen, långsamt. De andra har sett det när den är halvvägs
       while (!slutar()) {
         u = Math.min(0.94, u + G.dt() / (u > 0.55 ? 3.4 : 1.9)); if (u > 0.42 && !SU.stirrar && kvar()) { SU.stirrar = true; for (const x of andra(o1)) { SM.av(x); x.valT = 0; } }
         if (!kvar()) break; if (SU.stirrar && u > 0.72 && sag == null) sag = nu();
-        o1.P = stracker(o1, mj(u), i); if (sag != null) { still += G.dt(); u = Math.min(u, 0.8); if (still > 0.5) { const x = andra(o1).filter(fria)[0] || andra(o1)[0]; o1.blick = G.huvudet(x); } if (still > lang + 0.5) break; } else o1.blick = N; yield;
+        o1.P = stracker(o1, mj(u), i, N); if (sag != null) { still += G.dt(); u = Math.min(u, 0.8); if (still > 0.5) { const x = andra(o1).filter(fria)[0] || andra(o1)[0]; o1.blick = G.huvudet(x); } if (still > lang + 0.5) break; } else o1.blick = N; yield;
       }
       const tyst = !kvar(); const u0 = u;
-      for (let w = 0; w < 1;) { w = Math.min(1, w + G.dt() / (slutar() ? 0.5 : 1)); o1.P = stracker(o1, mj(u0) * (1 - mj(w)), i); yield; }
+      for (let w = 0; w < 1;) { w = Math.min(1, w + G.dt() / (slutar() ? 0.5 : 1)); o1.P = stracker(o1, mj(u0) * (1 - mj(w)), i, N); yield; }
       if (slutar()) return;
       // Stängde du av just då ser det ut som om det var hen
       if (tyst) { SU.stirrar = true; const x = andra(o1).filter(fria)[0] || andra(o1)[0]; o1.blick = G.huvudet(x); yield* G.hall(o1, () => G.star(o1), (s) => s > 0.4); SM.borja(o1, 'oskyldig'); yield* G.hall(o1, () => G.star(o1), (s) => s > 2.2 || slutar()); return; }
@@ -260,5 +265,5 @@ export function musiken(G) {
   const blick = (o1) => { const x = !o1.klickt && fria(o1) && stirrar(o1); return x ? G.huvudet(x) : null; };
   function min(o1, namn) { if (stirrar(o1) && fria(o1)) return 'stirrar'; if (ogillar(o1) && (namn === 'bas' || !namn) && sedan() > 3 && (o1 === SU.vem || (o1.sma && ['oron', 'suckar', 'skakar'].includes(o1.sma.namn)))) return 'plagad'; return namn; }
 
-  return { steg, over, huvud, takt, kvar, gillar, ogillar, hors, sedan, vill, tillStereon, stirrar, min, blick, S, T, SU, M, vem: () => SU.vem, fas, hornen };
+  return { steg, over, huvud, takt, kvar, gillar, ogillar, hors, sedan, vantar, vill, tillStereon, stirrar, min, blick, S, T, SU, M, vem: () => SU.vem, fas, hornen };
 }
