@@ -8981,6 +8981,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if (R.gym) {
         // (från en affisch: tillbaka in i gymmet)
         if (k === 'escape' && !(R.gym.g && R.gym.g.bak())) gymmet(false);
+        // (pilarna vrider blicken åt sidorna)
+        else if ((k === 'arrowleft' || k === 'arrowright') && R.gym.g && R.gym.g.titta) {
+          e.preventDefault();
+          R.gym.g.titta(k === 'arrowleft' ? -1 : 1);
+        }
         return;
       }
       if (R.fasad) {
