@@ -2791,6 +2791,12 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   dator- och telefonstorlek, besök för besök mot den gamla versionen: det rycker inte oftare än förut, och på nästan sju
   simulerade timmar trängde sig någon förbi en annan en gång (närmare än 60 cm), mot fyra gånger på drygt tre timmar före. Den
   som hade väntat i sex sekunder gick då rakt genom den som stod i vägen. Inte provat i en riktig telefon.
+- **Lite tätare gym (2026-12-31, användarens önskemål):** "går det att trycka ihop träningsanläggningen i källaren något mer.
+  Det är svårt att få en bra överblick nu". Av två förslag (lite tätare, eller allt på en skärm i telefonen) valde användaren
+  det första. I telefonen är rummet två skärmar i stället för tre, och i datorn är allt omkring 14 procent större. Se
+  *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome i sexton simulerade timmar: övningarna görs lika
+  ofta, och ungefär en gång på fem timmar tränger sig någon rakt förbi en annan (i den större lokalen aldrig på tretton
+  timmar). Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -8958,7 +8964,9 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   runt omkring, så att blicken hamnar på gänget och inte på väggarna.
 - **Möbleringen** (2026-12-30, `MATTEN`): var sak har luft runt sig, och inget hänger bakom något annat. Från vänster:
   trappan, plattformen, spegeln, säcken, tavlan över mattan, stenlyftet under klockan, bänken under fönstret och SM 1994.
-  Lokalen är 17 meter bred, det mesta som ryms i telefonen på tre skärmar. Flyttas något står platsen också i `NAT`
+  Lokalen är 15 meter bred, två skärmar i telefonen. (Först var den 17 och tre skärmar, men det var svårt att få överblick.)
+  Trängst är det mellan plattformen, säcken och mattan: vägen dit går i en båge (`k0` i `NAT`), och de som hejar står tätt
+  intill mattan. Den som måste förbi någon som står still väntar i upp till trettio sekunder. Flyttas något står platsen också i `NAT`
   (rum-gym-ihop.js), `STATIONER` (rum-gym-station.js), `PLATSER` (rum-gym-somn.js) och `TITTAR` (rum-gym-poser.js), och
   bilderna av rummet måste räknas om.
 - **Svepa i telefonen** (2026-12-30, [public/rum-gym-svep.js](public/rum-gym-svep.js), `hog` i `MATTEN`): rummet är detsamma

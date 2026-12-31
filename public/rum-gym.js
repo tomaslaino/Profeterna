@@ -140,7 +140,7 @@ export const MATTEN = {
     tavla: { x: 0, y: 370, w: 352, h: 288 }, klocka: { x: 272, y: 466, s: 1 }, band: { x: 0, y: 118, z: -296 },
     kamera: { fov: 23, p: [0, 272, 1650], m: [0, 250, 0], minst: 1.9, kant: 0.572 }, nere: { fov: 33, p: [0, 152, 790], m: [0, 196, -100], minst: 1.8, kant: 0.7 },
     hog: {
-      start: 0.18, kamera: { fov: 38, p: [0, 272, 1650], m: [0, 250, 0], minst: 0.5, kant: 0.385 }, lyft: { fov: 29.5, p: [0, 272, 1700], m: [0, 246, 0], minst: 0.56, kant: 0.4 },
+      start: 0.18, kamera: { fov: 38, p: [0, 272, 1650], m: [0, 250, 0], minst: 0.5, kant: 0.405 }, lyft: { fov: 29.5, p: [0, 272, 1700], m: [0, 246, 0], minst: 0.56, kant: 0.4 },
       nere: { fov: 33, p: [0, 152, 950], m: [0, 196, -100], minst: 0.56, kant: 0.66 },
     },
     ljus: { p: [40, 900, 380], m: [0, 0, -30], styrka: 5.5, vinkel: 47 }, ljusnere: { p: [20, 760, 330], m: [0, 0, 90], styrka: 4.2, vinkel: 47 },
