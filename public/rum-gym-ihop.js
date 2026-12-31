@@ -372,7 +372,8 @@ export function ihop(G) {
     LY, KA, TV, GL, NAT: N, fjader, dra, steg, vidare, nyData, tionde, hejas, hejar, lyfts, lyfter, vantar, allaKlara,
     vag: vagTill, vingla, runt, passeras, fritt, vanta, stegAt, langt,
     // något de ska göra ihop pågår: alla lägger undan det de har
-    bryt: () => Boolean(den() || samling()), samling, lyfter1: () => Boolean(LY.fas),
+    // (kallad: skulden eller stången, som går före jympapasset)
+    bryt: () => Boolean(den() || samling() || G.jympa()), kallad: () => Boolean(den() || samling()), samling, lyfter1: () => Boolean(LY.fas),
     skuld: () => TV.lage === 'skuld', nere: () => KA.mal === 1, sedd: (o1) => KA.vem === o1,
     kanLyfta: () => !stilla && allaKlara() && !LY.fas && !LY.vill,
     // (ett tryck på stången)
