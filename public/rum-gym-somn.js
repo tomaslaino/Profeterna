@@ -66,15 +66,14 @@ export function somn(G) {
     return P;
   }
   // Huvudet: hjässan åt hj och ansiktet åt an (i rummet), lyft tills det ligger på underlaget. → hur det sitter på bålen
-  const X = V(0, 0, 0); const HJ = V(0, 0, 0); const AN = V(0, 0, 0);
+  const X = V(0, 0, 0); const HJ = V(0, 0, 0); const AN = V(0, 0, 0); const HF = V(0, 0, 0); const HE = V(0, 0, 0);
   function huvudet(o1, P, hj, an, under) {
     const { g, F } = o1; const H = F.head; const m = g.hc.position.y; const ny = V(0, g.hg.position.y, 0).applyQuaternion(P.q).y + P.h.y + 3;
     HJ.copy(hj).normalize();
-    for (let i = 0; i < 90; i++) {
-      AN.copy(an).addScaledVector(HJ, -an.dot(HJ)).normalize(); X.crossVectors(HJ, AN);
-      if (under == null || ny + m * HJ.y - Math.hypot(H.rx * X.y, H.ry * HJ.y, H.rz * AN.y) >= under) break;
-      HJ.y += 0.025; HJ.normalize();
-    }
+    const over = () => { AN.copy(an).addScaledVector(HJ, -an.dot(HJ)).normalize(); X.crossVectors(HJ, AN); return under == null || ny + m * HJ.y - Math.hypot(H.rx * X.y, H.ry * HJ.y, H.rz * AN.y) >= under; };
+    let i = 0; for (; i < 90 && !over(); i++) { HF.copy(HJ); HJ.y += 0.025; HJ.normalize(); }
+    // (och så precis dit, så att huvudet inte rör sig i små steg när hen andas)
+    if (i && i < 90) { const H1 = HE.copy(HJ); let a = 0; let b = 1; for (let n = 0; n < 7; n++) { const u = (a + b) / 2; HJ.lerpVectors(HF, H1, u).normalize(); if (over()) b = u; else a = u; } HJ.lerpVectors(HF, H1, b).normalize(); over(); }
     const q = bas(HJ, AN);
     // (vak: lyfter på huvudet och tittar på en)
     const vak = mjuk(o1.vak || 0);

@@ -69,9 +69,9 @@ export function mer(G, H) {
 
   // Kryper: sträcker fram den ena armen, drar sig efter, en gång till, och så räcker det.
   function* kryp(o1, S) {
-    const F = o1.F; const n = (F.a + F.b) * F.al; const j = -kam(S) > 0 ? 1 : 0; const b = 1 - j; const fr = V(Math.sin(S.vr), 0, Math.cos(S.vr)); const ut = V(fr.z, 0, -fr.x).multiplyScalar(sp(b)); const g = { r: 0, h: 0, k: 0, u: 0 };
+    const F = o1.F; const n = (F.a + F.b) * F.al; const j = (S.byt ? 1 : -1) * kam(S) > 0 ? 1 : 0; const b = 1 - j; const fr = V(Math.sin(S.vr), 0, Math.cos(S.vr)); const ut = V(fr.z, 0, -fr.x).multiplyScalar(sp(b)); const g = { r: 0, h: 0, k: 0, u: 0 };
     const st = () => { const P = STALL.mage(o1, S, { upp: g.u }); P.a[j].p.addScaledVector(fr, g.r).y += g.h; P.f[b].p.addScaledVector(fr, 40 * g.k).addScaledVector(ut, 26 * g.k); P.kn[b].lerp(ut.clone().multiplyScalar(1).add(V(0, 0.1, 0)), g.k).normalize(); P.h.y += 1.5 * g.k; return P; };
-    const till = function* (mal, tid, kurva = mjuk, var1 = null) { const f = { ...g }; const s0 = { x: S.x, z: S.z }; for (let u = 0; u < 1 && !(o1.brytS() && u > 0.9);) { u = Math.min(1, u + dt() / tid); const e = kurva(u); for (const k of Object.keys(mal)) g[k] = lerp(f[k], mal[k], e); if (var1) { S.x = s0.x + fr.x * var1 * e; S.z = s0.z + fr.z * var1 * e; } o1.P = st(); o1.P.a[j].p.y += (mal.r != null && !var1 ? 11 : 0) * Math.sin(PI * u); yield; } };
+    const till = function* (mal, tid, kurva = mjuk, var1 = null) { const f = { ...g }; const s0 = { x: S.x, z: S.z }; for (let u = 0; u < 1 && !(o1.brytS() && u > 0.9);) { u = Math.min(1, u + dt() / tid); const e = kurva(u); for (const k of Object.keys(mal)) g[k] = lerp(f[k], mal[k], e); if (var1) { S.x = s0.x + fr.x * var1 * e; S.z = s0.z + fr.z * var1 * e; } o1.P = st(); o1.P.a[j].p.y += (mal.r != null && !var1 ? 11 : 0) * Math.sin(PI * u) ** 2; yield; } };
     const ggr = slump() < 0.6 ? 2 : 3; min(o1, 'kamp'); yield* till({ u: 0.8 }, 0.7);
     for (let i = 0; i < ggr && !o1.brytS(); i++) { const d = [19, 14, 9][i]; min(o1, 'kamp'); yield* till({ r: 0.27 * n, k: 1 }, 0.85 + 0.2 * i); yield* till({ r: 0.27 * n + 1 }, 0.18); yield* till({ r: 0.27 * n - d, k: 0.1, u: 0.8 - 0.15 * i }, 1.25 + 0.35 * i, (u) => mjuk(u) * 0.8 + 0.2 * u, d); min(o1, 'bas'); yield* till({ u: 0.55 - 0.15 * i }, 0.5 + 0.2 * i); }
     min(o1, 'slut'); yield* till({ u: 0 }, 0.34, (u) => u * u); yield* blanda(o1, () => STALL.mage(o1, S), 0.6);
@@ -205,7 +205,7 @@ export function mer(G, H) {
     },
     platt: {
       vikt: 1, nod: 'tredje', tar: 'platt', kan: (o1) => (!TR.vem || TR.vem === o1) && !TH.lost,
-      plan(o1) { const T = v1(o1, TR, G.BORTA); const S = { ...lokal(T, -bort(o1.F)), y: MATT.platt.h }; return { S, T, rad: [['sitter'], ['bakat'], ['bakat', 'sitter'], ['sitter', 'bakat']][Math.floor(lott(0, 3.999))], yta: [[S.x, S.z], [T.x, T.z]] }; },
+      plan(o1) { const T = v1(o1, TR, G.BORTA); const S = { ...lokal(T, -bort(o1.F)), y: MATT.platt.h }; return { S, T, rad: [['sitter'], ['bakat'], ['bakat', 'sitter'], ['sitter', 'bakat']][Math.floor(lott(0, 3.999))], yta: [[lokal(S, -60).x, lokal(S, -60).z], [S.x, S.z], [T.x, T.z]] }; },
       *gor(o1, pl, direkt) { TR.vem = o1; yield* stunden(o1, pl.S, pl.T, pl.rad, direkt); },
     },
     hink: {
@@ -235,7 +235,9 @@ export function mer(G, H) {
           for (const [mal, tid, k] of [[0.74, 0.9, mjuk], [0.46, 0.8, mjuk], [0, 0.62, fall]]) { if (o1.brytS()) break; yield* glid(o1, st, q, mal, tid, k); const l = slump(0.5, 1.4); yield* hall(o1, st, (s) => s > l || o1.brytS()); }
         }
         if (!q.u) yield* kvar(o1, S, 'sack', direkt ? lott(14, 28) : slump(12, 24));
-        o1.nere = false; min(o1, 'kamp'); yield* glid(o1, st, q, 1, 1.5 * (1 - q.u) + 0.2, mjuk); yield* rest(o1, T, 0.9); o1.lutar = false;
+        o1.nere = false; min(o1, 'kamp'); yield* glid(o1, st, q, 1, 1.5 * (1 - q.u) + 0.2, mjuk); { const l = slump(0.8, 2); yield* hall(o1, st, (s) => s > l || o1.brytS()); }
+        // (rakt upp: dubbelvikt skulle hen slå huvudet i den)
+        plats(o1, T); o1.fs = [[-o1.F.w * 0.42, 0, -0.2], [o1.F.w * 0.42, 5, 0.22]]; o1.tramp = null; o1.trampT = 0; o1.framme = null; min(o1, 'bas'); yield* blanda(o1, () => star(o1), 1.1); o1.lutar = false;
       },
     },
   };

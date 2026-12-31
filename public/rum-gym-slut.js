@@ -46,18 +46,20 @@ export function utmattad(G) {
   // ---------- huvudet mot golvet ----------
 
   const qa = new THREE.Quaternion(); const NER = V(0, 0, 0);
+  // (den som kryper glider över mattans kant: då är den en backe och inget steg)
+  const kant = (x, z) => { let s = 0; for (let i = -7; i < 8; i += 2) s += golv(x + 1.8 * i, z) / 8; return s; };
   // hur högt över golvet huvudets lägsta punkt är
-  function under(o1, P, hu) {
+  function under(o1, P, hu, g0 = golv) {
     const g = o1.g; const R = o1.F.head; const q = qa.copy(P.q).multiply(hu); const c = g.hc.position.clone().applyQuaternion(hu).add(g.hg.position).applyQuaternion(P.q).add(P.h);
-    NER.set(0, -1, 0).applyQuaternion(q.clone().invert()); return c.y + 3 - Math.hypot(NER.x * (R.rx + 3), NER.y * R.ry, NER.z * (R.rz + 5)) - golv(c.x, c.z);
+    NER.set(0, -1, 0).applyQuaternion(q.clone().invert()); return c.y + 3 - Math.hypot(NER.x * (R.rx + 3), NER.y * R.ry, NER.z * (R.rz + 5)) - g0(c.x, c.z);
   }
   // vinkeln där huvudet precis vilar mot golvet. hu(a): huvudet, högre upp ju större a är
-  function vilar(o1, P, hu, kudde = 0) { let a = -0.3; let b = 1.25; for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (under(o1, P, hu(m)) > kudde) b = m; else a = m; } return b; }
+  function vilar(o1, P, hu, kudde = 0, g0 = golv) { let a = -0.3; let b = 1.25; for (let i = 0; i < 12; i++) { const m = (a + b) / 2; if (under(o1, P, hu(m), g0) > kudde) b = m; else a = m; } return b; }
 
   // ---------- ställningarna ----------
 
   const bort = (F) => F.legs * 0.6; // fötterna från höften när knäna är uppdragna
-  const hojd = (S) => (S.y == null ? MY : S.y); const mark = (S, x, z) => golv(...lokalt(S, x, z)) - hojd(S); // (mattan är smalare än hen är lång)
+  const hojd = (S) => (S.y == null ? MY : S.y); const mark = (S, x, z) => (S.byt ? kant : golv)(...lokalt(S, x, z)) - hojd(S); // (mattan är smalare än hen är lång)
   const kam = (S) => -Math.sign(Math.sin(S.vr)) || 1; // den sida som är vänd mot en
   const klar = (p, S, F) => varld(p, { x: S.x, z: S.z, vr: S.vr, y: hojd(S) }, F);
   // benen: rakt ut (0) eller med knät uppdraget (1), och hur långt isär
@@ -88,13 +90,13 @@ export function utmattad(G) {
       const F = o1.F; const T = F.torso - 10; const k = kam(S); const rakt = (o1.th + o1.sh) * 0.98; const n = (F.a + F.b) * F.al;
       const p = { hoft: [F.depth * 0.8, 0], lut: Math.PI / 2 - 0.02, rygg: 1, huvud: [0, 0, 0], ax: 0, kna: [V(-0.3, -1, 0), V(0.3, -1, 0)] };
       p.fot = [0, 1].map((i) => { const x = sp(i) * F.w * 0.58; return [x, -rakt, -sp(i) * 0.5, -2 + mark(S, x, -rakt), 2.72]; });
-      // den ena armen ligger efter kroppen med handflatan upp (på den sida som syns), den andra uppe vid huvudet
+      // den ena armen ligger efter kroppen med handflatan upp (på den sida som syns), den andra uppe vid huvudet (byt: tvärtom)
       p.armar = [0, 1].map((i) => {
         const s = sp(i);
-        if (s === k) { const x = s * (F.w * 0.88 + 19); const z = T - n * 0.94; return { hand: 'vila', p: V(x, 6 + mark(S, x, z), z), y: V(s * 0.15, -0.05, -1), z: V(0, -1, 0), pole: V(s, 0.25, 0) }; }
+        if (s === (S.byt ? -k : k)) { const x = s * (F.w * 0.88 + 19); const z = T - n * 0.94; return { hand: 'vila', p: V(x, 6 + mark(S, x, z), z), y: V(s * 0.15, -0.05, -1), z: V(0, -1, 0), pole: V(s, 0.25, 0) }; }
         const x = s * (F.w * 0.88 + n * 0.6); const z = T + n * 0.7; return { hand: 'vila', p: V(x, 6 + mark(S, x, z), z), y: V(-s * 0.1, 0, 1), z: V(0, 1, 0), pole: V(s, 0.1, -0.4) };
       });
-      const P = klar(p, S, F); const hu = (a) => E(0, k * 1.38, -k * a, 'YXZ'); P.hu.copy(hu(vilar(o1, P, hu) + 0.3 * (q.upp || 0))); return P;
+      const P = klar(p, S, F); const hu = (a) => E(0, k * 1.38, -k * a, 'YXZ'); P.hu.copy(hu(vilar(o1, P, hu, 0, S.byt ? kant : golv) + 0.3 * (q.upp || 0))); return P;
     },
   };
   // upp: hur långt upp hen är på väg (1: halvvägs till sittande), titt: hur mycket ansiktet är vänt mot en
@@ -152,7 +154,7 @@ export function utmattad(G) {
   function planera(o1, rad) {
     const ner = rad.some((x) => LIGG.has(x) || FYRA.has(x)); const s = lott() < 0.5 ? -1 : 1; const sista = rad[rad.length - 1]; const pa = (S, l, d) => [-1, -0.5, 0, 0.5, 1].map((k) => [S.x + Math.sin(S.vr) * (l + k * d), S.z + Math.cos(S.vr) * (l + k * d)]);
     if (rad[0] === 'bollen') { const S = M1.vidBollen(o1); const [a, b] = langd(o1, S, 'bollen'); const m = (a + b) / 2; const h = (b - a) / 2; return { o1, id: rad.join(' '), rad, S, mitt: S, ytor: pa(S, m, h - 45), hela: pa(S, m, h - 25) }; }
-    const sida = sista === 'sida'; const vr = s * (sida ? 0.62 : ner ? 1.36 : rad[0] === 'bakat' ? 1.05 : 0.62); const S = { ...M0, vr };
+    const sida = sista === 'sida'; const vr = s * (sida ? 0.62 : ner ? 1.36 : rad[0] === 'bakat' ? 1.05 : 0.62); const S = { ...M0, vr, byt: rad.includes('kryp') };
     if (!ner) return { o1, id: rad.join(' '), rad, S, mitt: M0, ytor: [[S.x, S.z]], hela: [[S.x, S.z]] };
     // (golvet hen tar upp, och hela: ända ut i hjässan och fötterna, så att ingen står precis intill när hen lägger sig)
     const L = { ...S, vr: sida ? s * (Math.PI / 2) : vr }; const [a, b] = sida ? [-o1.g.hg.position.y - 105, 62] : langd(o1, S, sista === 'kryp' ? 'mage' : sista); const m = (a + b) / 2 + (sista === 'kryp' ? 18 : 0); const h = (b - a) / 2;
@@ -265,7 +267,7 @@ export function utmattad(G) {
   // behovs: någon väntar på hen när hen är uppe igen
   function* besok(o1, behovs) {
     if (!plan || plan.o1 !== o1) plan = lotta(o1); if (!plan) return; const pl = plan; const { rad, S, plats: dit } = pl; plan = null; vem = sist = o1; tvungen = null; const bryt = o1.brytS = () => SK.nu === o1 || IH.bryt() || G.natt() || G.flyttar(o1);
-    { const m = minne.get(o1); m.push(pl.id); if (m.length > 5) m.shift(); }
+    o1.slutId = pl.id; { const m = minne.get(o1); m.push(pl.id); if (m.length > 5) m.shift(); }
     const X = dit && M1.PLATSER[dit]; const bank = X && X.tar === 'bank'; const T = dit ? pl.T : innan(o1, S, rad[0]); const direkt = o1.direkt;
     try {
       // (det hen har är hens tills hen är uppe igen: bänken, stången på golvet eller säcken)
@@ -278,7 +280,7 @@ export function utmattad(G) {
       } else { plats(o1, T); yield* blanda(o1, () => star(o1), 0.8); }
     } finally {
       o1.nere = o1.lutar = o1.kudde = false; o1.ytor = o1.upptar = null; if (dit) o1.gor = null; if (bank) G.bankTom(false); if (dit && G.TR.vem === o1) G.TR.vem = null;
-      vem = null; o1.minNu = 'bas'; nasta = nu() + lott(70, 170);
+      vem = o1.slutId = null; o1.minNu = 'bas'; nasta = nu() + lott(70, 170);
     }
     const hem = !behovs() && !bryt() && ['andan', 'vilaF', 'vilaH'].find((n) => IH.fritt(o1, n)); if (hem) { yield* ga(o1, [...IH.vag(o1, hem), IH.NAT.noder[hem]], hem === 'andan' ? 0.4 : -0.3, null); o1.var = 'runda'; if (!behovs()) yield* G.vilar(o1, slump(4, 8), behovs); }
   }

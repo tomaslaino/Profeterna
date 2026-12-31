@@ -43,9 +43,10 @@ export function stationer(G) {
   const pa = (n) => (n === 'matta' ? [[MATT.situps.x, MATT.situps.z], lokalt(MATT.situps, 0, 60)] : S[n].nod.map((k) => IH.NAT.noder[k]));
   const hos = (o1) => (Bk.pressar === o1 ? 'bank' : SA.vem === o1 ? 'sack' : PO.vem() === o1 ? 'spegel' : OV.iPar(o1) ? 'matta' : o1.gor);
   const langt = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  const star = (o1, n) => pa(n).some((p) => [[o1.x, o1.z], ...(o1.ytor || [])].some((q) => langt(q, p) < NARA)); // (ytor: den som ligger, rum-gym-slut.js)
+  const tar = (x) => x.ytor || (x === G.slutar() && x.upptar) || [];
+  const star = (o1, n) => pa(n).some((p) => [[o1.x, o1.z], ...tar(o1)].some((q) => langt(q, p) < NARA)); // (ytor: den som ligger, rum-gym-slut.js)
   // där de andra står, eller är på väg att ställa sig
-  const ledigt = (o1, n) => folk.every((x) => x === o1 || [...(x.ytor || []), ...(x.mal ? [x.mal] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])].every((q) => pa(n).every((p) => langt(p, q) > NARA - 4)));
+  const ledigt = (o1, n) => folk.every((x) => x === o1 || [...tar(x), ...(x.mal ? [x.mal] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])].every((q) => pa(n).every((p) => langt(p, q) > NARA - 4)));
   // Kan hen börja gå dit nu?
   function kan(o1, n = o1.vill) {
     if (!n || BRAK.pagar() || !ledigt(o1, n) || (G.upptagen(n) && o1.gor !== n)) return false; // (upptagen: någon är slut just där, rum-gym-slut.js)

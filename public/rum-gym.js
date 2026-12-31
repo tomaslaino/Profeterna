@@ -1183,7 +1183,7 @@ export async function gym(o) {
     vag: (...x) => vagen(...x), smack: (x) => smack(x), fusk: () => FU,
   });
   // Stationerna man kan skicka någon till (rum-gym-station.js)
-  const ST = stationer({ THREE, V, L, MATT, folk, nu: () => t, golv, lokalt, SK, Bk, IH, OV, PO, SA, BRAK, slut: () => UT.paMattan(), upptagen: (n) => UT.tar(n), calm: o.calm, andrad: () => knapparna() });
+  const ST = stationer({ THREE, V, L, MATT, folk, nu: () => t, golv, lokalt, SK, Bk, IH, OV, PO, SA, BRAK, slut: () => UT.paMattan(), slutar: () => UT.vem(), upptagen: (n) => UT.tar(n), calm: o.calm, andrad: () => knapparna() });
   // Dit hen blev skickad: två omgångar, och framför spegeln, vid säcken och i bänken en.
   function* trana(o1) {
     const n = o1.vill; o1.vill = null; o1.bad = n; o1.blick = null; if (o1.var !== { platt: 'tredje', rep: 'rep' }[n]) o1.var = 'runda'; // (den kortaste vägen i nätet)

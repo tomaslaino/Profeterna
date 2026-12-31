@@ -411,7 +411,7 @@ export function brak(G) {
     }
     o1.minNu = avbryt() ? 'bas' : 'skratt'; yield* blanda(o1, () => star(o1), 0.6);
     o1.minNu = 'bas'; o1.mal = null; o1.blick = null; BR.klara.add(o1);
-    if (BR.klara.size === 2 && BR.fas) { BR.fas = null; BR.manus = null; BR.nasta = nu() + slump(80, 190); }
+    if (BR.klara.size === 2 && BR.fas) { BR.fas = null; BR.manus = null; BR.nasta = nu() + slump(80, 190); tredje().bokad = null; } // (också när det aldrig blev något: annars är bänken bokad för alltid)
   }
 
   return { BR, RI, steg, med, brakar, borja, MANUS, upptagen: (o1) => med(o1) && BR.fas !== 'samlas', pagar: () => Boolean(BR.fas), par: () => BR.par };
