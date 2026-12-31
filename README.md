@@ -2754,6 +2754,11 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   bara sitter/ligger ner". Se *Den som är helt slut* under [Gymmet](#gymmet). Mätt i headless Chrome i dator- och
   telefonstorlek, över två timmar simulerad tid: inga ryck, ingen går på den som ligger, inga händer eller huvuden genom
   golvet, och den som kallas till mattan eller stången är på benen inom några sekunder. Inte provat i en riktig telefon.
+- **Fler sätt att bli utmattad i gymmet (2026-12-31, användarens önskemål):** "kan du ordna fler sätt att bli utmattad på på
+  gymmet". Fem ställningar på mattan har blivit femton besök på mattan och sju andra ställen, se *Den som är helt slut* under
+  [Gymmet](#gymmet). Mätt i headless Chrome över 75 simulerade timmar, med och utan kallelser och skickade: ingen fastnar, och
+  det rycker bara när någon faller i golvet. Provet hittade också att bänken kunde bli bokad för alltid när ett halvbråk aldrig
+  blev av (rum-gym-brak.js): då stod alla tre stilla tills man laddade om. Det är rättat. Inte provat i en riktig telefon.
 - **Svepa i gymmet i telefonen (2026-12-30, användarens önskemål):** "kan du ordna så att man kan swipea runt i gymmet även på
   mobilen - just nu ser det ut som att man har försökt att trycka in allting på ett ställe". Telefonen har nu samma rum som
   datorn, och man sveper åt sidorna, se *Svepa i telefonen* under [Gymmet](#gymmet). Provat med pekhändelser i headless Chrome
@@ -9168,16 +9173,25 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   i vädret, pekar, drar åt handsken med tänderna, pustar och torkar av den. Fötterna skyndar sig när kroppen drar ifrån
   (`efter`), huvudet stannar mot säcken (`und`), och den som boxas går undan för den som ska förbi (`tak`). I provläget:
   `SA.MER.tv = { b1, u1, s1 }` tvingar fram början, upplägget och slutet (sätt fälten, byt inte ut objektet).
-- **Den som är helt slut** (2026-12-30, [public/rum-gym-slut.js](public/rum-gym-slut.js)): då och då, efter ett tungt set, går
-  någon till mattan, står med händerna på knäna och sätter sig eller faller ihop. Där blir hen kvar ungefär en minut medan de
-  andra två fortsätter. Fem ställningar (`STALL`): sitter med huvudet hängande, sitter med händerna bakom sig och näsan i
-  vädret, på rygg med armarna utåt, på rygg med händerna på magen, och på mage med kinden i mattan. Var och en har sina sätt
-  (`SATT`), aldrig samma person två gånger i rad (`lust`), och en till tre minuter mellan gångerna. Ibland ligger någon redan
-  där när man kommer in. Hen lyfter huvudet någon gång för att se hur det går för de andra, och ibland kommer hen halvvägs upp
-  och faller tillbaka (`forsok`). Huvudet vilar mot golvet hur stort det än är (`vilar`). De andra går runt den som ligger
-  (`o1.ytor` i `staende`), gör inga situps där och börjar inget halvbråk, men medicinbollen kastar de gärna över hen. Kallas
-  någon till mattan eller stången reser hen sig direkt. Väljer man den som ligger försöker hen spänna ena armen, och tappar den
-  (`nere` i rum-gym-visar.js). I provläget: `__gym.UT.tvinga(person, ['bakat', 'rygg'])`.
+- **Den som är helt slut** (2026-12-30, fler sätt 2026-12-31, [public/rum-gym-slut.js](public/rum-gym-slut.js) och
+  [public/rum-gym-slut-mer.js](public/rum-gym-slut-mer.js)): då och då, efter ett tungt set, tar det slut för någon. Hen blir
+  kvar en halv till en och en halv minut medan de andra två fortsätter. På mattan (`RADER`, en rad är ett besök): sitter med
+  huvudet hängande, sitter med händerna bakom sig och näsan i vädret, på rygg, på mage, på alla fyra tills armarna viker sig
+  (`viker`), på knä med pannan i mattan, på rygg med händerna för ansiktet, sittande och sakta åt sidan tills hen ramlar
+  (`sjunker`), med medicinbollen som kudde, och på mage med ett försök att krypa därifrån (`kryp`). På andra ställen
+  (`PLATSER`): glider ner längs väggen vid tavlan (`vagg`), står med pannan mot den (`panna`), sitter på bänken, glider av den
+  och blir sittande på golvet (`bank`), hänger över bänken som en blöt handduk (`over`), sitter på plattformen med fötterna
+  under stången (`platt`), står på knä med ansiktet i hinken (`hink`) eller håller sig i boxningssäcken och sjunker längs den
+  (`sack`). Vad det blir lottas bland det som går just då (`lotta`), oftare det som är nära, och aldrig något av de fem
+  senaste för den personen. Aldrig samma person två gånger i rad, och en till tre minuter mellan gångerna. Ibland är någon
+  redan där när man kommer in. Hen lyfter huvudet någon gång för att se hur det går för de andra, viftar bort dem med en slapp
+  hand (`vift`), och ibland kommer hen halvvägs upp och faller tillbaka (`forsok`). Huvudet vilar mot golvet hur stort det än
+  är (`vilar`). Den som är vid bänken, stången eller säcken har den för sig själv så länge (`gor`, `bankTom`). De andra går
+  runt (`o1.ytor` på mattan, `o1.upptar` annars, i `staende`) och börjar inget halvbråk, men medicinbollen kastar de gärna
+  över den som ligger på mattan. Kallas någon till mattan eller stången, eller skickas någon till det hen har, reser hen sig
+  direkt. Väljer man den som sitter eller ligger försöker hen spänna ena armen, och tappar den (`nere` i rum-gym-visar.js); den
+  som hänger över något nickar bara (`o1.lutar`). I provläget: `__gym.UT.tvinga(person, 'bakat rygg')` eller
+  `tvinga(person, 'hink')`.
 - **Sömnen** (2026-12-30, [public/rum-gym-somn.js](public/rum-gym-somn.js), användarens önskemål: olika varianter på hur de ser
   ut när de sover på gymmet): mellan 22.30 och sju sover gänget här som i affären (`RumFolk.somn()`), var och en på sitt sätt.
   Elva sätt (`SORTER`): på rygg med öppen mun, hopkrupen på sidan, på mage, på knä med rumpan i vädret, med armarna om knäna,
