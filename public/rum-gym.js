@@ -1332,9 +1332,9 @@ export async function gym(o) {
     IH.stall(); SA.stall();
     if (stangT) { const [x1, z1] = lokalt(TR, 0, TH.z); stangT.position.set(x1, golv(TR.x, TR.z) + TH.y, z1); stangT.rotation.set(0, TR.vr, 0); }
   }
-  // (vem som ligger i bänken när man kommer in, och hur länge de har hållit på, är olika varje gång. Ibland är den tom)
+  // (vem som ligger i bänken när man kommer in, och hur länge de har hållit på, är olika varje gång. Varannan gång är den tom, och då är de i gång med annat)
   const lever = !o.calm && o.frys == null; const forst = lever ? folk.map((x) => [slump(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]) : [DL, DT, DJ]; forst.forEach((x, i) => { x.senast = -3 + i; });
-  if (lever && slump() < 0.12) PA.T.tomT = Bk.vila = slump(12, 40);
+  if (lever && slump() < 0.5) PA.T.tomT = Bk.vila = slump(20, 90);
   for (const o1 of folk) { plats(o1, { ...MATT.vila[0], vr: 0 }); o1.direkt = true; o1.liv = liv(o1); o1.var = 'vila'; }
   // (är bänken tom står de var för sig någonstans)
   if (PA.tomt()) for (const o1 of folk) { const S = PA.viloplats(o1); if (S) { plats(o1, S); o1.var = 'runda'; } }

@@ -114,16 +114,16 @@ export function passet(G) {
   function efter(o1, hjalp, kan = true) {
     const c = folk.find((x) => x !== o1 && x !== hjalp); const ledigt = !c.gor && !c.arende && !c.ytor && c.gest >= 0; T.rad = T.sist === o1 ? T.rad + 1 : 1; T.sist = o1;
     const vad = lott([
-      ['igen', kan && hjalp && T.rad < 3 && o1.slut < 0.3 ? 1 : 0],
-      ['byter', hjalp ? 1 : 0],
+      ['igen', kan && hjalp && T.rad < 3 && o1.slut < 0.3 ? 0.6 : 0],
+      ['byter', hjalp ? 0.7 : 0],
       ['ny', 0.2 + 0.6 * vantat(c)],
-      ['tomt', nu() - T.tomF > 80 && nu() > 45 ? 0.7 : 0],
+      ['tomt', nu() - T.tomF > 25 ? 2.6 : 0],
     ]);
     T.igen = vad === 'igen'; T.press = vad === 'igen' ? o1 : vad === 'byter' ? hjalp : vad === 'ny' ? c : null; T.pass = null;
     if (vad === 'igen') T.pass = !ledigt || slump() < 0.75 ? hjalp : c;
     else if (vad === 'byter') T.pass = !ledigt || slump() < 0.6 ? o1 : c;
     else if (vad === 'ny') T.pass = slump() < 0.5 ? o1 : hjalp || o1;
-    else { T.tomF = nu(); T.tomT = nu() + slump(22, 55); const l = folk.map((x) => [x, 0.15 + vantat(x)]); T.press = lott(l); T.pass = ur1(folk.filter((x) => x !== T.press)); }
+    else { T.tomF = nu(); T.tomT = nu() + slump(40, 130); const l = folk.map((x) => [x, 0.15 + vantat(x)]); T.press = lott(l); T.pass = ur1(folk.filter((x) => x !== T.press)); }
     return vad;
   }
   // l: de som kan (rum-gym.js), den som har väntat längst först
