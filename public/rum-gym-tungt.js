@@ -174,8 +174,9 @@ export function tungt(G) {
   // Var dragen sitter i minen (rum-min.js), efter ritningarna ovanför: ögonlocken och blicken, munnen och brynen
   const OGA = { skarp: [-7.55, 0.9], oppna: [-7.7, 2.1], halv: [-4.55, 2.1, 0, 3.2], blanga: [-6.9, 3.5, 1, 1], knip: [-4.5, 0.2], slut: [1.2, 2.3, 0, 3] };
   const BRYNEN = { fast: [-14.5, -19, -18.5], oro: [-23.5, -18.5, -11.5], ilska: [-11, -18, -21] };
-  // (vila: hur huvudet hålls, nicken och lutningen. Bara i de miner man har när man inte lyfter)
-  const VILA = { skratt: [-0.03, 0.035], tungt: [0.045, 0.02], smyg: [0.02, 0.03], visslar: [-0.03, 0.03], aj: [0.05, 0] };
+  // (vila: hur huvudet hålls, nicken och lutningen. Bara i de miner man har när man inte lyfter, och inte i 'aj': då är
+  // huvudet redan intill boxningssäcken)
+  const VILA = { skratt: [-0.03, 0.035], tungt: [0.045, 0.02], smyg: [0.02, 0.03], visslar: [-0.03, 0.03] };
   function dragen(k, namn, [b, o, m]) {
     const d = new Float32Array(20); const [t0, b0, x, y] = OGA[o]; const X = MUN[k]; const { w, h } = X;
     d[T1] = d[T2] = t0; d[B1] = d[B2] = b0; d[X1] = x || 0; d[X2] = -(x || 0); d[Y1] = d[Y2] = y || 0;
