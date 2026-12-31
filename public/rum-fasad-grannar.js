@@ -1628,14 +1628,18 @@ window.RumFasadGrannar = (() => {
     } },
 
     // ---- nyårsnatten: alla ser på raketerna
-    nyar: { dur: 40, nar: (S) => (S.v.nyar ? 1 : 0), rita(q, S) {
+    // (hela timmen, det ena varvet efter det andra: de kommer när den börjar och går när den är slut)
+    nyar: { dur: 45, nar: (S) => (S.v.nyar ? 1 : 0), rita(q, S) {
+      const m = S.w.minne;
+      if (m.nyar == null) m.nyar = S.w.sett && !S.w.still ? S.t : -1e9;
+      const bort = S.v.nyar ? 0 : 1;
       const folk = S.w.hem.nyar.map(([Bn, x, d, ned], i) => {
-        const P = { B: Bn, t: S.t, x: x + 1.5 * vaj(q, 0.5, i), d, ned: ned || 0, hatt: 'strut', n: -0.75 + 0.1 * vaj(q, 0.8, i), v: 0.45 * vaj(q, 0.35, i * 2 + 1), le: 0.7, tl: 4 * vaj(q, 0.6, i), oga: blink(S.t, i + 1) };
+        const P = { B: Bn, t: S.t, x: x + 1.5 * vaj(S.t, 0.5, i) + (x < 0 ? -1 : 1) * (100 * (1 - sm(0.5 * i, 3.4 + 0.5 * i, S.t - m.nyar)) + 100 * bort * sm(38 + i, 42 + i, q)), d, ned: ned || 0, hatt: 'strut', n: -0.75 + 0.1 * vaj(S.t, 0.8, i), v: 0.45 * vaj(S.t, 0.35, i * 2 + 1), le: 0.7, tl: 4 * vaj(S.t, 0.6, i), oga: blink(S.t, i + 1) };
         const sk0 = puls(q, 7 + i, 7.8 + i, 12 + i, 13 + i) + puls(q, 27 - i, 27.8 - i, 32, 33);
         const oj = puls(q, 16 + i * 0.4, 16.3 + i * 0.4, 18, 18.6) + puls(q, 35, 35.3, 37, 37.6);
         P.gap = Math.max(0.7 * oj, 0.6 * prat(q, i * 3) * puls(q, 20, 20.4, 25, 25.6));
         P.bryn = 0.9 * oj;
-        if (Bn === BARN) { P.h2 = mot(pt(P, 14, -108), pt(P, 20, -176 + 3 * Math.sin(q * 7)), sk0); P.h1 = mot(pt(P, -14, -108), pt(P, -20, -176 - 3 * Math.sin(q * 7)), sk0); } else { P.h2 = mot(pt(P, 13, -124), pt(P, 24, -176), sk0); P.saker = [[2, ITEM.glaset(0.08 * vaj(q, 1.3, i))]]; }
+        if (Bn === BARN) { P.h2 = mot(pt(P, 14, -108), pt(P, 20, -176 + 3 * Math.sin(q * 7)), sk0); P.h1 = mot(pt(P, -14, -108), pt(P, -20, -176 - 3 * Math.sin(q * 7)), sk0); } else { const r = x < 0 ? -1 : 1; P[x < 0 ? 'h1' : 'h2'] = mot(pt(P, 13 * r, -124), pt(P, 24 * r, -176), sk0); P.saker = [[x < 0 ? 1 : 2, ITEM.glaset(0.08 * vaj(S.t, 1.3, i))]]; }
         return P;
       });
       return { folk };
@@ -1853,6 +1857,7 @@ window.RumFasadGrannar = (() => {
     const { ut, R } = blandat(w, b);
     const L = [];
     if (!ut.length) return L;
+    if (ut[0] === 'nyar') { for (let t = 0; t < BLOCK; t += STUND.nyar.dur) L.push({ n: 'nyar', a: t, d: STUND.nyar.dur, fro: b * 131 + t }); return L; }
     // (inte samma som blocket före slutade med)
     if (ut[0] === forra && ut.length > 1) [ut[0], ut[1]] = [ut[1], ut[0]];
     const par = w.hem.par && w.S.samtal && (((b % 2) + 2) % 2) === 0;
@@ -1884,7 +1889,7 @@ window.RumFasadGrannar = (() => {
   // Det som minns från bild till bild, också när fasaden byggs om: stunden som pågår (den spelas färdigt fast timmen eller
   // vädret ändras), blicken, lampan och katten.
   const MINNE = new Map();
-  const minnet = (w) => { let m = MINNE.get(w.id); if (!m) MINNE.set(w.id, (m = { v: {}, nu: null, sett: false })); return m; };
+  const minnet = (w) => { let m = MINNE.get(w.id); if (!m) MINNE.set(w.id, (m = { v: {}, nu: null, sist: -1e9 })); return m; };
   function mjukt(w, namn, mal, takt) {
     const m = w.minne.v;
     if (w.still || m[namn] == null || !w.sett) { m[namn] = mal; return mal; }
@@ -1900,6 +1905,7 @@ window.RumFasadGrannar = (() => {
     const s = blocket(w, b).find((x) => u >= x.a && u < x.a + x.d);
     if (w.still) return s ? { n: s.n, q: u - s.a, fro: s.fro } : null;
     if (m.nu && tt >= m.nu.a && tt < m.nu.a + m.nu.d) return { n: m.nu.n, q: tt - m.nu.a, fro: m.nu.fro };
+    if (m.nu && m.nu.n === 'nyar' && !w.S.v.nyar) m.nyar = null;
     m.nu = null;
     // (en stund börjar från början, utom när man kommer ut på gatan: då pågår den redan)
     if (s && (!w.sett || u - s.a < 0.6)) { m.nu = { n: s.n, a: b * BLOCK + s.a, d: s.d, fro: s.fro }; return { n: s.n, q: u - s.a, fro: s.fro }; }
@@ -1927,7 +1933,7 @@ window.RumFasadGrannar = (() => {
       S.B = hem.klad(S);
       // hur mörkt det är högt upp på fasaden på kvällen (rf-upp i rum-fasad.js), för det som är utanför fönstret
       const upp = 1 - 0.75 * mork * kl((250 - (f.yb - 60)) / (250 - V.y));
-      const w = { ...f, id, hem, S, fro, natt, stunder: v.nyar ? (hem.nyar.length ? ['nyar'] : []) : natt ? hem.natt : hem.stunder, skift: hem.par ? 0 : (fro % 7) * 23, block: new Map(), kvall: 1 - sm(0.42, 0.74, L.dag), tv: hem.tv && h >= 18.5 && h < 23.6 && (bas.dagnr + f.cx) % 3 !== 0, minne: null, dt: 0, still: false, sett: false, upp, sist: 0 };
+      const w = { ...f, id, hem, S, fro, natt, stunder: v.nyar ? (hem.nyar.length ? ['nyar'] : []) : natt ? hem.natt : hem.stunder, skift: hem.par ? 0 : (fro % 7) * 23, block: new Map(), kvall: 1 - sm(0.42, 0.74, L.dag), tv: hem.tv && h >= 18.5 && h < 23.6 && (bas.dagnr + f.cx) % 3 !== 0, minne: null, dt: 0, still: false, sett: false, upp };
       w.minne = minnet(w);
       S.w = w;
       const M2 = (c) => G.mix('#05060a', c, upp);
@@ -2085,23 +2091,24 @@ window.RumFasadGrannar = (() => {
   }
 
   // Bara de fönster där något rör sig: var bild när någon är framme, glesare när bara katten eller tv:n rör sig, och
-  // annars någon gång då och då (lampan, klockan). nu: alla (fasaden är nybyggd).
-  function rita(c, S, t, T, folkVid, { still = false, nu = false } = {}) {
+  // annars någon gång då och då (lampan, klockan). nu: alla (fasaden är nybyggd); syn: rutan som syns när gatan går att
+  // dra. Den som inte har ritats på ett tag börjar om i det läge som gäller då (sett).
+  function rita(c, S, t, T, folkVid, { still = false, nu = false, syn = null } = {}) {
     const ms = performance.now();
     let folk = null;
     for (const w of S.W) {
+      if (syn && (w.cx + 158 < syn.x || w.cx - 158 > syn.x + syn.w)) continue;
+      const m = w.minne;
+      const sedan = ms - m.sist;
       const paus = w.sysslar ? 0 : w.hem.katt ? 60 : w.tv ? 90 : 700;
-      const lampa = Math.abs((w.minne.v.ln || 0) - w.lampmal) > 0.01;
-      if (!nu && !still && ms - w.sist < paus && !lampa) {
-        // (någon kan vara på väg in: då ritas det genast)
-        if (!stunden(w, T)) continue;
-      }
+      w.sett = sedan < 2500;
+      // (någon kan vara på väg in, eller lampan på väg att tändas: då ritas det genast)
+      if (!nu && !still && sedan < paus && Math.abs((m.v.ln || 0) - w.lampmal) < 0.01 && !stunden(w, T)) continue;
       if (!folk) folk = folkVid ? folkVid(t) : [];
-      w.dt = Math.min(0.12, (ms - w.sist) / 1000);
+      w.dt = Math.min(0.12, sedan / 1000);
       w.still = still;
       ritaFonstret(c, w, t, T, folk);
-      w.sett = true;
-      w.sist = ms;
+      m.sist = ms;
     }
   }
 
