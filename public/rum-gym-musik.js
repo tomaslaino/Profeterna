@@ -147,7 +147,7 @@ export function musiken(G) {
   Object.assign(SM.SAKER, {
     // djävulshornen i luften bredvid huvudet, upp på varje slag
     horn: {
-      langd: [3.4, 5.6], armar: 1, via: true, var: ['star'],
+      langd: [3.4, 5.6], armar: 1, via: true, var: ['star', 'sitter'],
       arm(o1, i, x, s) { const F = o1.F; const u = upp(o1); return { t: 'horn', p: V(s * (F.head.rx + 12), F.torso + 6 + 9 * u, F.depth * 0.5 + 12), y: V(s * 0.16, 1, 0.1), z: V(s * 0.1, 0.1, -1), pole: V(s, -0.8, -0.1) }; },
       kropp: (x, s, L, o1) => { const k = RING(L, x, 0.6); return { lut: 0.07 * k * upp(o1), sida: -s * 0.04 * k, ax: 1.5 * k }; },
     },
@@ -172,7 +172,7 @@ export function musiken(G) {
     },
     // knytnäven i luften på varje slag
     pump: {
-      langd: [3.2, 5.4], armar: 1, var: ['star'],
+      langd: [3.2, 5.4], armar: 1, var: ['star', 'sitter'],
       arm(o1, i, x, s) { const F = o1.F; const u = upp(o1, 1.1); return { t: 'grepp', p: V(s * (F.head.rx + 13), F.torso - 10 + 27 * u, F.depth * 0.5 + 10), y: V(-s, 0.1, 0.1), z: V(s * 0.12, -1, 0.05), pole: V(s, -0.7, 0.1) }; },
       kropp: (x, s, L, o1) => { const k = RING(L, x, 0.5); return { sida: -s * 0.04 * k * upp(o1), ax: 2 * k * upp(o1), huvud: [-0.05 * k, 0, 0] }; },
     },
@@ -262,8 +262,11 @@ export function musiken(G) {
   }
   // minen: den som lider ser ut att göra det, och de som stirrar gör det
   for (const x of folk) if (!stilla) { G.TU.mina(x, 'stirrar', ['fast', 'halv', 'pressad', 0, 0]); G.TU.mina(x, 'plagad', ['oro', 'halv', 'pressad', 0, 0]); }
-  const blick = (o1) => { const x = !o1.klickt && fria(o1) && stirrar(o1); return x ? G.huvudet(x) : null; };
-  function min(o1, namn) { if (stirrar(o1) && fria(o1)) return 'stirrar'; if (ogillar(o1) && (namn === 'bas' || !namn) && sedan() > 3 && (o1 === SU.vem || (o1.sma && ['oron', 'suckar', 'skakar'].includes(o1.sma.namn)))) return 'plagad'; return namn; }
+  // Alla ser på en, från och med om (sekunder) och så länge: det var du som stängde av
+  const AN = { fran: 0, till: -1 }; const anklagar = (om, lang) => { AN.fran = nu() + om; AN.till = nu() + om + lang; }; const anklagad = (o1) => nu() > AN.fran && nu() < AN.till && fria(o1) && !o1.klickt;
+  const visar = (o1, namn, om) => { if (namn === 'horn') hornen(o1); SM.vill(o1, namn, om); };
+  const blick = (o1) => { if (anklagad(o1)) return G.MOT_EN; const x = !o1.klickt && fria(o1) && stirrar(o1); return x ? G.huvudet(x) : null; };
+  function min(o1, namn) { if (anklagad(o1) && (namn === 'bas' || namn === 'skratt')) return 'stirrar'; if (stirrar(o1) && fria(o1)) return 'stirrar'; if (ogillar(o1) && (namn === 'bas' || !namn) && sedan() > 3 && (o1 === SU.vem || (o1.sma && ['oron', 'suckar', 'skakar'].includes(o1.sma.namn)))) return 'plagad'; return namn; }
 
-  return { steg, over, huvud, takt, kvar, gillar, ogillar, hors, sedan, vantar, vill, tillStereon, stirrar, min, blick, S, T, SU, M, vem: () => SU.vem, fas, hornen };
+  return { steg, over, huvud, takt, kvar, gillar, ogillar, hors, sedan, vantar, vill, visar, anklagar, tillStereon, stirrar, min, blick, S, T, SU, M, vem: () => SU.vem, fas, hornen };
 }

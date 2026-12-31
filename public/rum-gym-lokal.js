@@ -664,6 +664,8 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     };
     return T;
   }
+  // De lösa skivorna (rum-gym-rekord.js), med hålet i mitten och axeln längs x
+  const losa = (kg) => ({ rad: SKIVOR[kg][2], tjock: SKIVOR[kg][3], ny: () => ihop([skiva(kg, -SKIVOR[kg][3] / 2, 1)], skivYta(), ror) });
   // droppen under röret, som faller i hinken
   const hi = MATT.hink;
   const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
@@ -811,5 +813,5 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   };
 
   return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, natt, exponering: () => 1.02 * (1 - 0.66 * morkt()), naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+    affischer, nara, hamtaNara, slappNara, natt, exponering: () => 1.02 * (1 - 0.66 * morkt()), naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, losa, SKIVOR, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }
