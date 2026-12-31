@@ -9307,6 +9307,25 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
     var på och volymen finns kvar till nästa besök (`localStorage`, `rum-gym-stereo`).
   - **Kameran** står still och bilden flyttas i stället i sidled, så att den bakade bilden stämmer hela vägen (`tg` och
     `mitt`). I provläget: `__gym.LJUD` och `__gym.STN`.
+- **Musiken i gymmet** (2026-12-31, användaren valde alla fyra förslagen A–D): det som händer när stereon är på. Är den av, eller i
+  stilla läge, är allt som förut. Fyra filer:
+  - `rum-gym-takt.js` hittar takten i det som hörs: en egen analysator i `rum-gym-ljud.js` (`slag()`, `sen()`), rad med pendlar
+    72–176 slag i minuten och en egen pendel `b` som aldrig hoppar. Säker i eurodance, house, techno, rock och hiphop, vandrar
+    ibland i hårdrock och grunge men går ändå jämnt.
+  - `rum-gym-musik.js`: takten i kroppen (`over`, `huvud`, läggs på i `visa`, aldrig i `o1.P`), en börjar och de andra hakar på när de
+    har händerna fria. `STIL` och `UTBROTT` per sorts musik (djävulshorn, luftgitarr, vagga, pump). Den som passar trummar på
+    stången. Hopprepet, studsen och pausen mellan slagen mot säcken följer takten. **Smaken är påhittad** och står i `SMAK`: den
+    som gillar låten gör 1–2 repetitioner till, den som lider suckar, går till stereon och sträcker sig mot knappen tills de
+    andra två stirrar. Musiken byts aldrig på riktigt.
+  - `rum-gym-jympa.js`: jympapasset till eurodance, med 8–15 minuter mellan. En leder, en är ett halvt slag efter och en går åt fel
+    håll. Tystnar det fryser de mitt i steget.
+  - `rum-gym-rekord.js`: låten som bär. De två vid bänken hämtar varsin lös skiva vid väggen (`L.losa(15)`), den tredje hejar, och den
+    sista repetitionen fastnar i 6–8 sekunder men går upp så länge musiken hörs. Stänger man av sjunker stången, den som
+    passar får rycka in, och alla tre ser på en. Skivorna bärs tillbaka efteråt.
+  - Lärdomar: väntar två på varandra stannar hela gymmet, så `MU.vantar` har en tidsgräns, den som står i gången för en skiva flyttar
+    sig (`RK.iGangen`) och platserna vid skivorna är `upptar` så länge. Den som går och stannar med båda fötterna i golvet tar nu
+    också en annan väg runt (`stopp` i `vandra`); förut stod hen kvar tills den andra flyttade sig. Prova alltid i många simulerade
+    timmar: låsningarna kom först efter 5–10. `RE.prov = true` ger ett rekordförsök varje gång.
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (håller i
   stången hela vägen, nickar för varje repetition och tar i om den sista fastnar), och den tredje med marklyft på plattformen.
   Efter setet applåderar passaren, och sedan lottas vem som har bänken härnäst, se *Passet*. Går någon till mattan lägger hen tillbaka stången först, och
