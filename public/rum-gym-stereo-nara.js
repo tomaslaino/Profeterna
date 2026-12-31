@@ -30,7 +30,7 @@ export function stereonara({ el, MATT, D3, LJ, still, bild }) {
   function vyer() {
     const a = W / H; const ta = (x, y, hw, hh) => ({ x, y, t: Math.max(hh, hw / a) / D }); const allt = ta(0, 0, 178, 101); if ((STALL.steg * H) / (2 * allt.t * D) >= TRAFF) return { allt };
     const [lx, ly] = lapp(0, 0); const [sx, sy] = stall(0, 0); const t = Math.max(47, 37 / a); const vid = (x) => Math.sign(x) * Math.min(Math.abs(x), Math.max(0, KANT - t * a)); // (inte utanför närbilden)
-    return { allt: ta(0, a < 1 ? -4 : 0, 119, 101), lapp: ta(vid(lx), ly, 37, 65), stall: ta(vid(sx), sy, 37, 65) };
+    return { allt: ta(0, a < 1 ? -4 : 0, 119, 101), lapp: ta(vid(lx), ly, 37, 59), stall: ta(vid(sx), sy, 37, 59) };
   }
   let V = vyer();
   function ga(n, nu = false) { har = V[n] ? n : 'allt'; Object.assign(mal, V[har]); klar = false; if (nu || still) Object.assign(vy, mal); lagg(); if (still && inne) bild(); }

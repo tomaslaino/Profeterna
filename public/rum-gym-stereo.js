@@ -15,8 +15,8 @@ export const STEREO = {
 // Kassettstället och lappen med kanalerna, lika stora och på var sin sida om stereon (x från stereons mitt, y från golvet).
 // Stället sticker ut från väggen, och sitter därför lite närmare: så är de lika långt bort när man står framför.
 const RADER = 12;
-export const STALL = { x: 126, y: 106, w: 53, d: 31, n: RADER, steg: 9 };
-export const LAPP = { x: -136, y: 106, w: 58, h: 115, vrid: 0.01, topp: 4.6, marg: 5.7 };
+export const STALL = { x: 126, y: 102, w: 53, d: 31, n: RADER, steg: 8 }; // (överkanten går fri från boxhandskarna, som hänger framför)
+export const LAPP = { x: -136, y: 102, w: 58, h: 103, vrid: 0.01, topp: 4.6, marg: 5.7 };
 export const KASSETT = { w: 47, h: 29.5, t: 6.2 };
 export const MHZ = [87.5, 108.5];
 export const fack = (i) => ((STALL.n - 1) / 2 - i) * STALL.steg;
