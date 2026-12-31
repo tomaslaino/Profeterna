@@ -7487,6 +7487,29 @@ handen och den på bordet görs efter ljusbilden och fick inte dess ljus, så de
 (`LB.pa`), och det måste allt göra som byggs senare med ett material som lyses upp. Steget sparas under ett nytt namn
 (`rum-kval6`), så att den som hade gått ner ett steg för att steg 0 var tungt får börja om.
 
+### Mjukare rörelser och fler små (2026-12-31)
+
+Användarens önskemål: "Ge oss allmänt fler rörelser och smoothness så att det ser snyggt ut när vi rör oss". Gäller båda rummen.
+
+- **Fjädrar i stället för tvära byten** ([public/rum-mjukt.js](public/rum-mjukt.js), delad av affären och gymmet): bålen, huvudet,
+  handleden och armbågen följer sitt mål på en fjäder som aldrig går förbi (`folj`, `vrid`, `armbage`), axeln följer med när armen
+  lyfts (`axel`), en ledig hand släpar en aning efter armen (`slap`) och kroppen svarar när armarna far iväg (`svar`). Handen som
+  slog runt på en enda bild när den bytte grepp vänds nu runt. Det som ska vara hårt är det fortfarande: slagen i bordet och på
+  trumman (`hart`), säcken, hopprepet och hälarna i golvet. I lugnt läge och i stillbilden (`?rum-t`) rör sig ingen fjäder.
+  Läget sparas per figur i `o.mjM`, som inte får blandas ihop med `o1.svar` (rum-gym-klick.js).
+- **Fler små rörelser i affären** (`SMATT` i [public/rum-3d.js](public/rum-3d.js)): femton saker man gör utan att tänka på det, mellan de stora
+  påhitten (`AKTER`). De drar i kragen, borstar av tröjan, slår ut med handen, tar sig i örat, tittar på etiketten, tänjer nacken,
+  rullar axlarna, flyttar sig på stolen. Var och en har sina vanor (`vikt`) och gör något ungefär var tionde sekund, aldrig
+  samma två gånger i rad och aldrig medan hen dricker, röker, sover eller gör ett påhitt. DJ har cigaretten i den lediga handen
+  och gör därför bara det som håller den borta från ansiktet, kläderna och pennstället. DL gnuggar inte armen, för halsduken är i vägen.
+- **Tolv till i gymmet** ([public/rum-gym-sma-mer.js](public/rum-gym-sma-mer.js), ovanpå dem i rum-gym-sma.js): torkar av händerna, händerna i
+  sidan, tar i golvet, skakar loss armarna, värmer handlederna, sträcker på sig. Den som är trött gör inte de pigga (`PIGG`).
+
+Mätt med låst slump, gammal och ny kod: plötsliga ryck på 100 sekunder blev 29–30 i stället för 466–512 i affären och 70 i stället för
+151 i gymmet. De som är kvar är nästan bara trumslagen, hostningarna och det i gymmet som ska vara hårt. Det kostar ungefär en
+tiondels millisekund per bild på huvudtråden och ingenting på grafikkortet. **Fälla i proven:** stänger man av `r.render` mellan
+bilderna ritas ljusbilden svart om den görs just då, så släpp igenom allt som inte ritas med rummets kamera.
+
 ### Gängets ljus ur en färdig bild (2026-12-29)
 
 Användarens önskemål: "Kan du förbättra grafiken på sidan matchfixarna och samtidigt göra så att det flyter bättre på sämre
