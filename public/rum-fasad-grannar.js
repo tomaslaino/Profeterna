@@ -16,10 +16,14 @@
 //     en som putsar fönstret, en student och en som läser.
 //
 // Tanten och katten följer dem som går på trottoaren med blicken, och tanten och farbrorn pratar ibland med varandra från
-// var sitt fönster. På nyårsnatten står alla i fönstren med hatt och glas och ser på raketerna.
+// var sitt fönster. På nyårsnatten kommer de fram med hatt och glas och ser på raketerna, nästan alla vid tolvslaget.
 //
-// Vad som händer räknas ur klockan (schema): i block om BLOCK sekunder lottas några stunder ur dem som passar timmen,
-// vädret och ljuset (nar), med pauser emellan, aldrig samma två gånger i rad. Var och en är en funktion av sin egen tid (q)
+// Mycket att upptäcka men lugnt (samma dag: "det ska vara fler grejor – men inte mer intensivt"): fönstren på en våning
+// turas om, så att det för det mesta händer något i ett fönster i taget och ibland bara i kattens. Det mesta är stillsamt:
+// någon står och ser ut, ett ljus brinner, en fågel sätter sig på blecket, nallen får sitta på brädan.
+//
+// Vad som händer räknas ur klockan (lagt): i block om BLOCK sekunder lottas våningens stunder ur dem som passar timmen,
+// vädret och ljuset (nar), en gång var, med pauser emellan. Var och en är en funktion av sin egen tid (q)
 // som säger var alla är och vad de gör, så att en stillbild (?rum-t) visar dem som de är då. Bara det som följer
 // folket på gatan och lampornas ljus minns något från bild till bild (mjukt).
 //
@@ -803,6 +807,9 @@ window.RumFasadGrannar = (() => {
     const y0 = TV + 4;
     const yy = (y, u) => lerp(y, (y - 210) * p + 210, u);
     const f = w.bage;
+    // (bågarna är lika smala som i det stängda fönstret när de börjar röra sig, så att inget hoppar)
+    const n = sm(0, 0.3, op);
+    const r = lerp(0.043, 0.08, n);
     for (const q of [-1, 1]) {
       const X = (u) => q * (B / 2 - 3 - l * u);
       const s = (u0, v0, u1, v1) => { c.moveTo(X(u0), yy(v0, u0)); c.lineTo(X(u1), yy(v0, u1)); c.lineTo(X(u1), yy(v1, u1)); c.lineTo(X(u0), yy(v1, u0)); c.closePath(); };
@@ -810,7 +817,7 @@ window.RumFasadGrannar = (() => {
       c.beginPath();
       s(0, y0, 1, 0);
       c.fill();
-      fyll(c, f, (c) => { s(0, y0, 0.08, 0); s(0.92, y0, 1, 0); s(0, y0, 1, y0 + 8); s(0, -8, 1, 0); s(0, y0 / 2 - 2, 1, y0 / 2 + 2); });
+      fyll(c, f, (c) => { s(0, y0, r, 0); s(1 - r, y0, 1, 0); s(0, y0, 1, y0 + 8 * n); s(0, -8, 1, 0); s(0, y0 / 2 - 2, 1, y0 / 2 + 2); });
     }
   }
   function racket(c, w) {
@@ -1557,6 +1564,7 @@ window.RumFasadGrannar = (() => {
       let h = pt(P, 14, -112);
       const klar = [];
       if (q < 10.4) h = mot(h, [70 * Math.sin(q * 2.3), -112 + 64 * Math.sin(q * 1.34)], tva);
+      else if (q < 11) h = mot(h, [0, -206], sm(10.4, 11, q));
       else if (skr) {
         const u = (q - 11) / 2.6;
         const i = Math.min(n - 1, Math.floor(u));
@@ -1567,17 +1575,18 @@ window.RumFasadGrannar = (() => {
         for (let j = 0; j < n; j++) klar.push([-72 + j * 36, j < i ? 1 : j === i ? (u - i > 0.86 ? 1 : f) : 0]);
       }
       P.h2 = q >= 24.4 ? mot([72, -206], pt(P, 14, -112), sm(24.4, 25.4, q)) : h;
-      if (skr || tva > 0.1) P.h2 = h;
+      const hall = puls(q, 3, 3.8, 24.4, 25.8);
+      const hx = q >= 24.4 ? 72 : h[0];
       P.h1 = mot(ned1(P), pt(P, -18, -101), puls(q, 3, 4, 28, 29));
-      P.x = 4 + (P.x - 4) + kl(h[0] / 5, -9, 9) * (skr || tva > 0.1 ? 1 : 0);
-      P.v = lerp(P.v, kl((h[0] - px(P.x, P.d)) / 90, -0.5, 0.5), skr || tva > 0.5 ? 1 : 0);
-      P.n = skr ? kl((h[1] + 170) / 170, -0.4, 0.5) : 0;
+      P.x += kl(hx / 5, -9, 9) * hall;
+      P.v = lerp(P.v, kl((hx - px(P.x, P.d)) / 90, -0.5, 0.5), hall);
+      P.n = kl(((q >= 24.4 ? -206 : h[1]) + 170) / 170, -0.4, 0.5) * hall * sm(10.4, 11, q);
       const nojd = puls(q, 25.4, 26, 29, 30);
       P.le = 0.8 * nojd;
       P.lut = 3 * Math.sin(q * 2.3) * tva;
       P.oga = blink(S.t, 1);
       P.saker = [[2, skr || q > 10.3 ? ITEM.skrapa() : (c, F) => fyll(c, F('#e8c84a'), (c) => rund(c, -6, -5, 12, 9, 2))]];
-      const lodd = 0.62 * sm(3.4, 9, q) * (1 - sm(24, 25, q));
+      const lodd = q < 24.3 ? 0.62 * sm(3.4, 9, q) : 0;
       return { folk: [P], glas: (c) => { if (lodd < 0.02) return; c.fillStyle = `rgba(225,232,238,${(lodd * (0.35 + 0.65 * Math.max(S.L.dag, 0.6))).toFixed(3)})`; c.beginPath(); for (let j = 0; j < n; j++) { const u = klar[j] ? klar[j][1] : 0; const y0 = lerp(-218, 0, u > 0 ? (h[1] + 218) / 218 * (u < 1 ? 1 : 0) + (u >= 1 ? 1 : 0) : 0); if (y0 < -3) c.rect(-90 + j * 36, y0, 36.4, -y0); } c.fill(); fyll(c, `rgba(255,255,255,${(lodd * 0.5).toFixed(3)})`, (c) => { const R = G.rng(3); for (let i = 0; i < 26; i++) { const x = -86 + R() * 172; const y = -212 + R() * 205; const j = kl(Math.floor((x + 90) / 36), 0, n - 1); if (!klar[j] || y > h[1] + 4 && klar[j][1] < 1 || klar[j][1] === 0) el(c, x, y, 1.6 + R() * 3); else R(); } }); } };
     } },
     danslur: { dur: 30, nar: (S) => (S.h >= 9 && S.h < 24 ? 1.6 : 0), rita(q, S) {
@@ -1808,7 +1817,7 @@ window.RumFasadGrannar = (() => {
       const i = kl(Math.floor((q - 4) / 13.4), 0, 2);
       const f = kl((q - 4 - i * 13.4) / 13.4);
       const upp = puls(f, 0.02, 0.16, 0.82, 0.95);
-      const v1 = sm(0.34, 0.48, f);
+      const v1 = sm(0.34, 0.48, f) * (1 - sm(0.94, 1, f));
       const v2 = sm(0.56, 0.68, f);
       const a = pt(P, lerp(-29, -12, v1), lerp(-84, -119, upp));
       const b = pt(P, lerp(29, 12, v1), lerp(-84, -119, upp));
@@ -2465,7 +2474,7 @@ window.RumFasadGrannar = (() => {
         for (let t = r() * 160; t < BLOCK - 100;) {
           const kl0 = (((b * BLOCK - FAS + t) % dygn) + dygn) % dygn;
           const tolv = kl0 > dygn - 330 && kl0 < dygn - 30;
-          const d = Math.min(BLOCK - t, tolv ? 420 + 300 * r() : 100 + 130 * r());
+          const d = Math.min(BLOCK - t - 90 * r(), tolv ? 420 + 300 * r() : 100 + 130 * r());
           if (tolv || r() < 0.62) L.push({ id, n: 'nyar', a: t, d, fro: (hash(id) % 997) + t | 0 });
           t += d + 60 + 170 * r();
         }

@@ -8910,11 +8910,19 @@ höger, och högre upp ett par, en som gympar, en med kikare, en fönsterputsare
 - **Det som händer** (`STUND`, en funktion per sak): tanten vattnar, stickar, spanar bakom gardinen och lutar sig ut över en
   kudde, katten knuffar på krukan; farbrorn röker (under paraply när det regnar), piskar mattan, dirigerar och fyller i
   kupongen; barnet ritar i imman, gömmer sig bakom gardinen och vinkar, och på natten går pappan av och an med den minsta.
-  Ibland pratar tanten och farbrorn från var sitt fönster (`samtalT`, `samtalF`). På nyårsnatten står alla där med hatt
-  och glas (`nyar`).
-- **Efter klockan och vädret** (`nar`, `lagt`): lottat i block om tre minuter ur dygnets sekunder, så att alla som tittar
-  ser samma sak. Våningen närmast affären har korta pauser, de andra längre (`GLEST`), så att ungefär hälften är tomma. De
-  flesta släcker och sover på natten. Lampor och blickar glider (`mjukt`, `MINNE`), också när fasaden byggs om.
+  Ibland pratar tanten och farbrorn från var sitt fönster (`samtalT`, `samtalF`). På nyårsnatten kommer de fram med hatt
+  och glas, några i taget och nästan alla vid tolvslaget (`nyar`).
+- **Fler saker men lugnare (samma dag, användarens önskemål: "det ska vara fler grejor – men inte mer intensivt"):** de tre
+  fönstren närmast affären hade var sitt schema och var igång två eller tre på en gång 87 % av tiden. Nu turas fönstren på
+  en våning om (`lagt`): en sak i taget, sedan en paus (`PAUS`, `PAUSUPP`, `NATTPAUS`), aldrig samma fönster två gånger i
+  rad, och det yviga (`YVIGT`) högst en gång på elva. Två på en gång blir det 1–5 % av tiden, tre aldrig, och bilden rör
+  sig en sjundedel så mycket. Allt går i `LUGN` takt, blicken följer folket långsammare och tv:n flimrar mindre. De
+  25 nya sakerna är stillsamma: någon står och ser ut, går förbi längre in, vädrar, drar för, tänder ett ljus,
+  löser korsord, skalar en apelsin, stryker eller viker tvätt; en fågel på blecket, frön på räcket, katten som sover mitt i
+  fönstret, rakningen, radion, teckningen, nallen på brädan, bilen, sagan, gitarren, yogan och ett glas vatten på natten.
+  Det som är `tyst` (ett ljus brinner, nallen sitter kvar) låter nästa sak börja i ett annat fönster.
+- **Efter klockan och vädret** (`nar`): lottat i block om 40 minuter ur dygnets sekunder, så att alla som tittar ser samma
+  sak. De flesta släcker och sover på natten. Lampor och blickar glider (`mjukt`, `MINNE`), också när fasaden byggs om.
 - **Egen duk** (`rf-grannar`) ovanpå kvällens mörker men bakom regnet, klippt efter bågarna. Rummen, gardinerna och krukorna
   är färdiga bilder tills något i dem ändras (`bilden`); bara den som rör sig ritas. I telefonstorlek med processorn ×4
   går huvudtrådens arbete från 160 till 186 ms/s, i samma takt som förut. Med `prefers-reduced-motion` står de still.
