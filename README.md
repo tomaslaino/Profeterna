@@ -2782,6 +2782,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   stod i vägen är borta. Se *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome före och efter, över fem
   simulerade timmar var: ingen når längre in i trappräcket, och de går inte in i varandra oftare än förut. Inte provat i en
   riktig telefon.
+- **Dra gymmet åt sidorna med musen (2026-12-31, användarens önskemål):** "Jag lyckas inte dra skärmen fram och tillbaka åt
+  sidorna på källargymmet med musen - ordna det på olika sätt". Det var avstängt i datorn. Se *Dra rummet åt sidorna i
+  datorn* under [Gymmet](#gymmet).
 - **Aldrig samma pass i gymmet (2026-12-30, användarens önskemål):** "Kan du göra alla mer naturliga på gymmet - det ser ut
   som att vi går exakt samma rundor och tränar på exakt samma sätt hela tiden". Det stämde: slumpen började på samma tal vid
   varje besök, och turen vid bänken gick runt i samma ordning. Se *Passet* under [Gymmet](#gymmet). Mätt i headless Chrome i
@@ -8966,6 +8969,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   stannar vid bänken (`start`): där syns nästan alltid någon, medan mitten av rummet är tom fyra gånger av fem. När någon
   gör sina tio, eller ni lyfter er stång, vrids kameran till mitten. Ett tryck medan det glider stannar det bara, och ett
   svep som börjar på en knapp trycker inte på den.
+- **Dra rummet åt sidorna i datorn** (2026-12-31, samma fil, `kant` i `MATTEN`): förut gick det bara i ett högt fönster. Nu
+  kommer man in mitt i rummet som vanligt, och på sidorna finns hela trappan och ribbstolen. Det går på tre sätt: hålla
+  ner musknappen och dra (markören är en hand när det går), två fingrar på styrplattan eller hjulet (`hjul`), och ←/→
+  (`titta`). Hjulet lämnas aldrig till webbläsaren, för två fingrar åt sidan betyder annars bakåt, ut på gatan. Bilden av
+  rummet är bredare än förut (`VY` i rum-gym-lokal.js), och `kant` får inte gå utanför den. Ju bredare fönster, desto
+  mindre finns det att dra fram. Vid en affisch ligger rummet kvar där man lämnade det.
 - **Nere på mattan** (2026-12-30, [public/rum-gym-ihop.js](public/rum-gym-ihop.js)): när någon gör sina tio åker kameran ner
   till mattan (`nere` i `MATTEN`). De andra två lägger undan det de har, ställer sig på varsin sida och hejar (`hejar`): de
   applåderar, pumpar med en näve eller med båda, eller böjer sig ner med händerna på knäna, aldrig samma sak
