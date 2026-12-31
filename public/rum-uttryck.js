@@ -29,10 +29,14 @@
 //   sjunger   munnen öppen och rund, ögonbrynen uppe och ögonen öppna
 //
 // Ögonen behåller samma uppbyggnad (ögonvitan, klippet, ögat i klippet och
-// ögonlocket efter), så att blundar i rum-3d.js gör en blinkning av dem.
+// ögonlocket efter), så att blundar i rum-3d.js gör slutna ögon av dem.
+// drag(vem, lage) säger var dragen sitter i bilden (rum-min.js): ansiktet rör
+// sig därifrån till nästa läge, i stället för att bilderna tonas i varandra.
 // uttryck(svg, 'dl', 'glad') och skaggUttryck(svg, 'glad') – och alla utan
 // läge (null) – ger tillbaka samma text, så att den redan laddade bilden kan
 // användas.
+
+import { T1, B1, X1, Y1, T2, B2, X2, Y2, MX, MW, MV, MH, MT, MB, BMV, BMH, BIV, BYV, BIH, BYH } from './rum-min.js';
 
 // Hur en kupong gick (rum-folk.js: ansiktet när allt är spelat och den
 // senaste): rum-3d.js väger in det i stämningarna (KANSLA.senast) – i stället
@@ -333,8 +337,99 @@ export function uttryck(svg, vem, lage) {
   return skriv(doc);
 }
 
+// ---------- dragen ----------
+
+// Var dragen sitter i bilden, som den är ritad: lock (ögonlocket mitt i ögat och undre kanten), hojd (hur långt locket kan gå
+// ner: lock 1), oppna (samma, när bilden är ritad med slutna ögon), mun [mitten, halva bredden, vänster och höger mungipa,
+// överläppen och underläppen] och bryn [inre, mitten, yttre] för vänster och höger, med ytteränden de vrids kring (x).
+const DRAG = {
+  dl: { lock: [-8.15, -1.4], hojd: 6, slut: -2.5, bage: -6.75, mun: [1, 20, 40, 34, 41, 46], bryn: [[-22, -22.75, -19], [-23, -24.5, -21]], x: [10, 22, 35] },
+  dt: { lock: [-6, -4.9], oppna: [-7.6, -0.9], hojd: 6, slut: -1.9, bage: -6, mun: [0, 26, 32, 32, 34.5, 59], bryn: [[-24, -24.7, -21], [-24, -24.7, -21]], x: [9, 22, 34] },
+  dj: { lock: [-6.95, 0.9], hojd: 7.75, slut: -0.4, bage: -6.25, mun: [0, 19, 41, 41, 44, 49.5], bryn: [[-18, -20, -17], [-18, -20, -17]], x: [6, 20, 35] },
+};
+// (ögonen till minMat: mitten, halva bredden och ögonvrån)
+export const OGON = { dl: [[-23, 11, -3.25], [23, 11, -3.25]], dt: [[-22, 11, -2.75], [22, 11, -2.75]], dj: [[-21, 11, -2.75], [21, 11, -2.75]] };
+// Skrattet och gäspningen (skrattar, GASP_MUN och skaggSkratt i rum-3d.js)
+const VIDOPPEN = {
+  skratt: { dl: [0, 20, 33, 33, 35.5, 55], dt: null, dj: [0, 18, 38, 38, 40, 57] },
+  gasp: { dl: [0, 11, 40.8, 40.8, 30, 60], dt: [0, 13, 41.9, 41.9, 30, 63], dj: [0, 9.5, 38.4, 38.4, 29, 55] },
+};
+// Och hur huvudet hålls i läget: nicken (plus = ner) och lutningen åt sidan, i radianer. Lite: det är minen som ska synas.
+const VILA = { jublar: [-0.035, 0], glad: [-0.015, 0.01], nojd: [0, 0.02], sur: [0.05, 0], deppig: [0.075, 0.02], orolig: [0.02, 0], nervos: [-0.01, 0], trott: [0.05, 0.03], uttrakad: [0.03, 0.055], berusad: [0.01, -0.05], fundersam: [-0.025, 0.055], sjunger: [-0.03, 0], skratt: [-0.02, 0], sover: [0, 0] };
+
+function munDrag(vem, p) {
+  const c = p.mun;
+  const x = p.sida || 0;
+  const sn = p.snett || 0;
+  const tight = p.tight || 0;
+  if (vem === 'dj') {
+    if (c === 'skratt') return [0, 18, 38, 38, 40, 57];
+    if (c === 'sjung') return [0, 11, 38.8, 38.8, 40.5, 56];
+    const [yl, yr] = [46 - 6 * c + 0.35 * sn, 46 - 6 * c - sn];
+    const y = (yl + yr) / 4 + (46 + 6 * c) / 2;
+    return [x, 16 * (1 - 0.2 * tight), yl, yr, y, y];
+  }
+  const m = ANS[vem].mun;
+  const oppen1 = { skratt: [10, m.w / 2 + 2, 22], tander: [7, m.w / 2 + 3, 15], sjung: [6, m.w * 0.31, 17] }[c];
+  if (oppen1) {
+    const y = m.y - oppen1[0];
+    return [m.x + x, oppen1[1], y, y, y + 2.5, y + oppen1[2]];
+  }
+  const s1 = (c > 0 ? (m.snett || 0) * c : 0) + sn;
+  const [yl, yr] = [m.y - 6.5 * c + 0.35 * sn, m.y - 6.5 * c - s1];
+  const y = (yl + yr) / 4 + (m.y + 6.5 * c) / 2;
+  return [m.x + x, (m.w / 2) * (1 - 0.22 * tight) * (1 + 0.08 * c), yl, yr, y, y];
+}
+// Dragen i läget (LAGEN, stämningarna, skratt, gasp, trott och sover; null = som bilden är ritad), som rum-min.js läser dem
+// → { drag, vila, slutna }
+const DRAGEN = new Map();
+export function drag(vem, lage) {
+  const id = `${vem}:${lage}`;
+  if (DRAGEN.has(id)) return DRAGEN.get(id);
+  const a = ANS[vem];
+  const D = DRAG[vem];
+  const ut = new Float32Array(20);
+  // (slut: som bilden är ritad men med slutna ögon, tills de trötta bilderna finns)
+  const sover = lage === 'sover' || lage === 'slut';
+  const vid = lage === 'skratt' || lage === 'gasp';
+  const l = lage === 'sover' ? 'trott' : lage === 'slut' ? null : lage;
+  const p = (vid ? null : a.egen && l in a.egen ? a.egen[l] : LAGE[l]) || {};
+  const ritad = !Object.keys(p).length;
+  // ögonlocken och blicken
+  const [t0, b0] = ritad || !D.oppna ? D.lock : D.oppna;
+  let t = t0 + D.hojd * (p.lock || 0);
+  let b = b0 - 2.25 * (p.glada || 0);
+  if (sover) t = D.slut;
+  if (vid) t = D.bage;
+  const slutna = sover || vid || (ritad && Boolean(D.oppna));
+  if (slutna) b = t + 1.1;
+  const [bx, by] = p.blick || [0, 0];
+  const kors = p.kors || 0;
+  ut[T1] = ut[T2] = t; ut[B1] = ut[B2] = Math.max(b, t + 1.1);
+  ut[X1] = bx + kors; ut[X2] = bx - kors; ut[Y1] = ut[Y2] = by;
+  // munnen (DJ:s i skägget, skaggUttryck)
+  const mp = vem === 'dj' ? LAGE[l] : p;
+  const m = (vid && VIDOPPEN[lage][vem]) || (!vid && mp && mp.mun != null ? munDrag(vem, mp) : D.mun);
+  [ut[MX], ut[MW], ut[MV], ut[MH], ut[MT], ut[MB]] = m;
+  // brynen, vridna kring ytteränden (brynen)
+  [[-1, D.bryn[0], [BIV, BMV, BYV]], [1, D.bryn[1], [BIH, BMH, BYH]]].forEach(([sx, y, i]) => {
+    const v = (sx * (p.bryn || 0) * Math.PI) / 180;
+    const ly = (p.lyft || 0) + (sx < 0 ? p.skev || 0 : 0);
+    for (let j = 0; j < 3; j++) ut[i[j]] = y[2] + sx * (D.x[j] - D.x[2]) * Math.sin(v) + (y[j] - y[2]) * Math.cos(v) + ly;
+  });
+  const r = { drag: ut, vila: VILA[lage] || [0, 0], slutna };
+  DRAGEN.set(id, r);
+  return r;
+}
+
 // DJ:s mun i skägget (rum/skagg-dj.svg) efter läget: läpparna under mustaschen.
 const SKAGG = { lapp: '#a8584a', mork: '#3e1512', tand: '#efe8dc', mustasch: 'M-24 42' };
+// (skägget utan mun: till gäspningen, som ritar sin egen)
+export function skaggTom(svg) {
+  const doc = las(svg);
+  rensa(doc, { fill: [SKAGG.lapp, SKAGG.mork], klipp: ['mdj'] });
+  return skriv(doc);
+}
 export function skaggUttryck(svg, lage) {
   const p = LAGE[lage];
   if (!p) return svg;

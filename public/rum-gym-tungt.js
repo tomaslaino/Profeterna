@@ -18,6 +18,8 @@ const MANUS = {
   DJ: ['trog', 'trog hang', 'trog', 'svank', 'svank hang', 'fast', 'vek svank', 'sned paus', 'svank hang', 'fast'],
 };
 
+import { minspel, T1, B1, X1, Y1, T2, B2, X2, Y2, MX, MW, MV, MH, MT, MB, BMV, BMH, BIV, BYV, BIH, BYH } from './rum-min.js';
+
 // Allt på mattan går så här mycket fortare än det är skrivet: tio stycken ska gå att hänga med i.
 const TAKT = 0.82;
 
@@ -157,7 +159,6 @@ export function tungt(G) {
   // [bryn, ögon, mun, rodnad, svett]
   const MINER = {
     bas: ['samlad', 'skarp', 'stram', 0, 0],
-    basblund: ['samlad', 'slut', 'stram', 0, 0],
     // (det som är ett skratt i affären)
     skratt: ['gillar', 'skarp', 'gillar', 0, 0],
     fokus: ['fast', 'oppna', 'rak', 0, 0],
@@ -170,8 +171,27 @@ export function tungt(G) {
     pust: ['oro', 'halv', 'pust', 0.8, 7],
     slut: ['oro', 'slut', 'flam', 0.85, 9],
   };
+  // Var dragen sitter i minen (rum-min.js), efter ritningarna ovanför: ögonlocken och blicken, munnen och brynen
+  const OGA = { skarp: [-7.55, 0.9], oppna: [-7.7, 2.1], halv: [-4.55, 2.1, 0, 3.2], blanga: [-6.9, 3.5, 1, 1], knip: [-4.5, 0.2], slut: [1.2, 2.3, 0, 3] };
+  const BRYNEN = { fast: [-14.5, -19, -18.5], oro: [-23.5, -18.5, -11.5], ilska: [-11, -18, -21] };
+  // (vila: hur huvudet hålls, nicken och lutningen. Bara i de miner man har när man inte lyfter, och inte i 'aj': då är
+  // huvudet redan intill boxningssäcken)
+  const VILA = { skratt: [-0.03, 0.035], tungt: [0.045, 0.02], smyg: [0.02, 0.03], visslar: [-0.03, 0.03] };
+  function dragen(k, namn, [b, o, m]) {
+    const d = new Float32Array(20); const [t0, b0, x, y] = OGA[o]; const X = MUN[k]; const { w, h } = X;
+    d[T1] = d[T2] = t0; d[B1] = d[B2] = b0; d[X1] = x || 0; d[X2] = -(x || 0); d[Y1] = d[Y2] = y || 0;
+    const o1 = m === 'vral' ? [w * 1.02, h * 0.98] : [w * 0.72, h * 0.86]; const hb = h * 0.62;
+    const mu = { rak: [w * 0.5, 0.8, 1.2, -0.3, -0.3], stram: [w * 0.68, 0.6, 0.6, -0.2, -0.2], gillar: [w * 0.68, 0.6, -2.8, 0.25, 0.25], pressad: [w * 0.8, 4.5, 5, -1.6, -1.6], bit: [w, 0.2 * hb, 0.2 * hb, -0.62 * hb, 0.57 * hb], pust: [w * 0.4, 0, 0, -0.42 * h, 0.42 * h] }[m] || [o1[0], -o1[1] * 0.5, -o1[1] * 0.5, -0.76 * o1[1], o1[1]];
+    [d[MX], d[MW], d[MV], d[MH], d[MT], d[MB]] = [0, mu[0], ...mu.slice(1).map((q) => X.y + q)];
+    const br = (q) => { if (BRYNEN[b]) return BRYNEN[b]; const l = LYFT[b][k][q]; return [-14.6 + 0.7 * l, -18.7 + 0.9 * l - (l < -4 ? 1 : 0), -19 + 0.9 * l]; };
+    [d[BIV], d[BMV], d[BYV]] = br(0); [d[BIH], d[BMH], d[BYH]] = br(1);
+    return { drag: d, vila: VILA[namn] || [0, 0], slutna: o === 'slut' || o === 'knip' };
+  }
+  // Hur fort minen kommer: ansträngningen genast, och lugnet efteråt i sin egen takt (sekunder)
+  const TID = { bas: 0.95, skratt: 0.75, fokus: 0.6, tungt: 0.95, bit: 0.26, kamp: 0.24, vral: 0.18, flam: 0.38, pust: 0.34, slut: 0.7, fokusblund: 1, snark: 0.7, snarkut: 0.6, smyg: 0.5, visslar: 0.5, allvar: 0.5, aj: 0.16, arg: 0.4, skall: 0.22 };
+  const mintid = (namn) => TID[namn] || 0.5;
   const MUN = { dl: { y: 45, w: 21, h: 16, veck: true }, dt: { y: 46, w: 24, h: 17, veck: false }, dj: { y: 46, w: 17, h: 13, veck: false } };
-  function minan(k, [b, o, m, rod, svett]) {
+  function minan(k, namn, [b, o, m, rod, svett]) {
     const [t, g] = yta(tex[k]);
     g.clearRect(-50, -34, 100, 46);
     if (k !== 'dj') sudda(g, k, tex[k]);
@@ -179,14 +199,13 @@ export function tungt(G) {
     let sk = null;
     if (k === 'dj') { if (tex.dj_skagg) { const [s, q] = yta(tex.dj_skagg); sudda(q, k, tex.dj_skagg); munnen(q, m, MUN.dj); sk = s; } } else munnen(g, m, MUN[k]);
     brynen(g, k, b); ogonen(g, k, o); hetta(g, 0, svett);
-    return { bas: t, skagg: sk };
+    return { bas: t, skagg: sk, ...dragen(k, namn, [b, o, m]) };
   }
   // en till, första gången den behövs (rum-gym-sack.js)
-  const mina = (o1, namn, spec) => { if (!o1.min[namn]) o1.min[namn] = minan(o1.k, spec); };
+  const mina = (o1, namn, spec) => { if (!o1.min[namn]) o1.min[namn] = minan(o1.k, namn, spec); };
   function miner(k) {
     const ut = {};
-    for (const [namn, spec] of Object.entries(MINER)) ut[namn] = minan(k, spec);
-    ut.flam.blund = ut.slut.bas; ut.pust.blund = ut.slut.bas; ut.fokus.blund = ut.fokusblund.bas; ut.bas.blund = ut.basblund.bas;
+    for (const [namn, spec] of Object.entries(MINER)) ut[namn] = minan(k, namn, spec);
     return ut;
   }
 
@@ -435,6 +454,6 @@ export function tungt(G) {
   // Bröstkorgen: vidgas med varje andetag.
   function brostet(o1) { const m = 0.24 + 0.76 * Math.max(o1.slut, o1.flas * 0.5); const a = G.andas(o1); o1.g.chest.scale.set(1 + 0.022 * m * a, 1 + 0.012 * m * a, 1 + 0.085 * m * (a + 0.4)); }
 
-  function ny(o1) { o1.min = miner(o1.k); o1.ans = { nu: o1.min.bas, fran: o1.min.bas, f: 1 }; Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
-  return { ny, mina, fyra, knahand, betala, andan, vila, minen, trott, brostet, droppar, knan, armh };
+  function ny(o1) { o1.min = miner(o1.k); o1.ans = minspel(o1.k); o1.ans.satt(o1.min.bas, 0); for (const m of [o1.g.face, o1.g.skagg]) if (m) m.material.userData.bland.minOga.value.set([-22, 12, -2, 0, 22, 12, -2, 0]); Object.assign(o1, { slut: 0, svett: 0, svettas: 0, vat: 0, motv: 0, motvillig: false, sida: o1.vem === 'DT' ? -1 : 1 }); o1.flackar = flackar(o1); }
+  return { ny, mina, mintid, fyra, knahand, betala, andan, vila, minen, trott, brostet, droppar, knan, armh };
 }

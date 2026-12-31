@@ -36,9 +36,9 @@ const VANDER = { rygg: ['sida'], sida: ['rygg', 'mage'], mage: ['sida'] }; // (s
 // Platserna. nod: punkten i nätet (NAT i rum-gym-ihop.js) man går till först. s: åt vilket håll huvudet är. id: bara en
 // i taget på samma ställe.
 const PLATSER = {
-  golv: [{ id: 'mitt', x: -30, z: 186, nod: 'matta', s: 1 }, { id: 'mitt', x: 14, z: 186, nod: 'matta', s: -1 }, { id: 'v', x: -442, z: 262, nod: 'rep', s: 1 }, { id: 'h', x: 440, z: 236, nod: 'vilaH', s: -1 }],
-  sitt: [{ id: 'mitt', x: 0, z: 170, nod: 'matta', vr: -0.35 }, { id: 'v', x: -400, z: 236, nod: 'rep', vr: 0.42 }, { id: 'h', x: 400, z: 226, nod: 'vilaF', vr: -0.4, s: -1 }],
-  vagg: [{ id: 'vagg', x: -560, z: -298, nod: 'horn', vr: 0.12, s: -1 }, { id: 'vagg', x: 150, z: -290, nod: 'h1', vr: -0.05, s: -1 }],
+  golv: [{ id: 'mitt', x: -30, z: 186, nod: 'matta', s: 1 }, { id: 'mitt', x: 14, z: 186, nod: 'matta', s: -1 }, { id: 'v', x: -376, z: 262, nod: 'rep', s: 1 }, { id: 'h', x: 414, z: 236, nod: 'vilaH', s: -1 }],
+  sitt: [{ id: 'mitt', x: 0, z: 170, nod: 'matta', vr: -0.35 }, { id: 'v', x: -335, z: 236, nod: 'rep', vr: 0.42 }, { id: 'h', x: 380, z: 226, nod: 'vilaF', vr: -0.4, s: -1 }],
+  vagg: [{ id: 'vagg', x: -515, z: -298, nod: 'horn', vr: 0.12, s: -1 }, { id: 'vagg', x: 150, z: -290, nod: 'h1', vr: -0.05, s: -1 }],
   bank: [{ id: 'bank', nod: 'bank' }], kant: [{ id: 'bank', nod: 'v3', s: 1 }], stang: [{ id: 'bank', nod: 'pass' }], tredje: [{ id: 'tredje', nod: 'tredje', s: 1 }], sack: [{ id: 'sack', nod: 'h2', s: -1 }],
 };
 
