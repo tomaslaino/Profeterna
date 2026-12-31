@@ -7,7 +7,7 @@
 //                                    skärmar: i telefonen sveper man åt sidorna (rum-gym-svep.js)
 //   gym-….-nere.webp                 samma rum nere vid mattan (hämtas när någon går dit). På vägen dit och tillbaka går
 //                                    den ena bilden över i den andra (nere)
-//   gym-….-sten, -affisch.webp       väggen kring affischerna, från nära håll (naraVy, nara): hämtas när man går fram
+//   gym-….-sm94, -ventura.webp       väggen kring affischerna, från nära håll (naraVy, nara): hämtas när man går fram
 //   gym-….-ljus.webp                 hur stor del av ljuset som kommer rakt från lamporna (det gänget skymmer)
 // Här läggs bilden på de ytor som gänget kan stå bakom eller kasta skugga på (stomme), i ett enda ritanrop, och
 // skuggorna räknas ovanpå: ur skuggkartan, och mjukt där fötter, kroppar och skivor är nära en yta (klot). Bara det som
@@ -46,13 +46,13 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare och när man ser sig om åt sidorna
 // (rum-gym-svep.js, kant i MATTEN). W: bildens bredd (högst 4096, mer tar inte alla grafikkort).
 // -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
-export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-tavla': { tw: 1.25, th: 1.03, W: 2600, exp: 1.1 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
+export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sm94': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-ventura': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-tavla': { tw: 1.25, th: 1.03, W: 2600, exp: 1.1 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
 // (band: stereon, där vyn sedan flyttas efter det man gör: rum-gym-stereo-nara.js)
 // (tavla: krittavlan, där man stryker sina streck: rum-gym-tavla-nara.js. w, h: så mycket som ska rymmas, i cm, ner: så
 // långt under tavlans mitt man tittar, för hyllan med kritorna, D: så långt från väggen)
-export const NARA = ['sten', 'affisch', 'band', 'tavla'];
+export const NARA = ['sm94', 'ventura', 'band', 'tavla'];
 export const TAVLAN = { w: 392, h: 376, ner: 4, D: 320 };
 export function naraVy(MATT, id) {
   if (id === 'band') return naraVyn(MATT);
