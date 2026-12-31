@@ -7,6 +7,7 @@
 //   sack     boxningssäcken
 //   spegel   spänner sig framför spegeln
 //   matta    situps
+//   hantlar  hantlarna på golvet, två övningar
 //
 // Står någon annan där slutar hen efter repetitionen och flyttar på sig. Det man bad om sist gäller, och efteråt tränar hen
 // vidare som vanligt. Är det någon som ska göra sina tio, eller ska ni lyfta er stång, går det före.
@@ -29,6 +30,7 @@ const STATIONER = {
   rep: { etikett: 'Hopprepet', nod: ['rep'], ring: [-350, 273, 60, 46], sak: [-390, -310, 0, 12, 238, 313] },
   sack: { etikett: 'Boxningssäcken', nod: ['sack', 'handskar'], ring: [-190, -112, 66, 58], sak: [-231, -149, 50, 320, -122, -122] },
   spegel: { etikett: 'Spegeln', nod: ['spegel'], ring: [-400, -200, 78, 62], sak: [-450, -266, 48, 392, -322, -322] },
+  hantlar: { etikett: 'Hantlarna', nod: ['hantlar'], ring: [414, 292, 92, 40], sak: [340, 490, 0, 26, 262, 308] },
   matta: { etikett: 'Situps på mattan', nod: [], ring: [0, 128, 62, 84], sak: [-85, 85, 0, 8, 2, 250] },
 };
 

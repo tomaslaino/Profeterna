@@ -49,6 +49,7 @@ import { brak } from './rum-gym-brak.js';
 import { fusk } from './rum-gym-fusk.js';
 import { ovningar } from './rum-gym-ovningar.js';
 import { passet } from './rum-gym-pass.js';
+import { hantlarna } from './rum-gym-hantlar.js';
 import { sacken } from './rum-gym-sack.js';
 import { isar } from './rum-gym-isar.js';
 import { stationer } from './rum-gym-station.js';
@@ -154,8 +155,8 @@ export const MATTEN = {
       fram: [[-296, -78], [-206, -34], [-142, 14], [-70, -22], [160, 40]], framfor: [[164, 84]], bredvid: [[-296, -78], [-206, -34], [-142, 6]],
     },
     vila: [{ x: 588, z: 172, vr: -0.75 }, { x: 224, z: 226, vr: 0.3 }], andan: { x: -180, z: 206, vr: 0.4 },
-    // rep: där man hoppar hopprep, boll: medicinbollen på golvet (vr: hur man står när man tar upp den), situps: höften och åt vilket håll fötterna är
-    rep: { x: -350, z: 238, vr: 0.3 }, boll: { x: -196, z: 96, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 },
+    // hantlar: där man står med dem (rum-gym-hantlar.js). rep: där man hoppar hopprep, boll: medicinbollen på golvet (vr: hur man står när man tar upp den), situps: höften och åt vilket håll fötterna är
+    rep: { x: -350, z: 238, vr: 0.3 }, boll: { x: -196, z: 96, vr: -0.55 }, situps: { x: 16, z: 122, vr: -1.5 }, hantlar: { x: 414, z: 284, vr: -0.26 },
   },
 };
 
@@ -864,6 +865,7 @@ export async function gym(o) {
       if (BRAK.pagar()) val.push(...BRAK.par(), ...BRAK.par(), ...BRAK.par());
       if (PO.vem() && PO.vem() !== o1) val.push(PO.vem(), PO.vem());
       if (UT.vem() && UT.vem() !== o1) val.push(UT.vem(), UT.vem());
+      if (HA.vem() && HA.vem() !== o1) val.push(HA.vem());
       val.push('en');
       o1.valV = val[Math.floor(slump(0, val.length))]; o1.lutaM = slump() < 0.45 ? slump(-0.09, 0.09) : 0;
     }
@@ -1190,6 +1192,7 @@ export async function gym(o) {
     if (n === 'bank') yield* pressa(o1);
     else if (n === 'sack') yield* boxas(o1);
     else if (n === 'spegel') yield* PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1), true);
+    else if (n === 'hantlar') yield* medHantlar(o1, true);
     else for (let i = 0; i < 2 && !brytTredje(o1) && !UT.lust(o1); i++) yield* (n === 'matta' ? situps(o1) : tredje(o1, n));
     // (kom skulden eller stången emellan innan hen var framme går hen dit efteråt)
     if (!o1.vill && ST.mot.get(o1) === n && (SK.nu === o1 || IH.bryt())) o1.vill = n;
@@ -1216,6 +1219,12 @@ export async function gym(o) {
     V, folk, nu: () => t, slump, SK, Bk, MATT, IH, blanda, hall, ga, star, staende, huvudet, ur, andas, andasTill, MOT_EN, tittaPa, stilla: o.calm || o.frys != null, armar: { HANG, HOFT, KORS, EN },
     SM: () => SM, tredje: () => TR.vem, boxar: () => Boolean(SA.vem), bollen: () => OV.PR.vad === 'boll', vilar: (...x) => vilar(...x), slapp: (o1) => { if (TR.vem === o1) TR.vem = null; },
   });
+  // Hantlarna (rum-gym-hantlar.js)
+  const HA = hantlarna({
+    THREE, V, E, ur, varld, sp, slump, nu: () => t, dt: () => dt, L, MATT, folk, SK, IH, blanda, hall, ga, star, plats, golv, lokalt, andas, andasTill, boj, laddar, tittaPa, duns: (x) => duns(x), bryt: (o1) => brytTredje(o1),
+    stilla: o.calm || o.frys != null, natt: () => SO.somnig(), vantad: (n, o1) => ST.vantad(n, o1), upptaget: () => Boolean(OV.pagar() || BRAK.pagar() || UT.vem()), upplagg: (...x) => PA.upplagg(...x), lott: (l) => PA.lott(l), form: (o1, n) => PA.form(o1, n),
+  });
+  function* medHantlar(o1, bara = false) { if (TR.vem === o1) TR.vem = null; yield* HA.tranar(o1, bara); if (!brytTredje(o1) && !UT.lust(o1)) yield* andas1(o1, bara ? 'hantlar' : null); }
   function* betala(o1) {
     // (ångrat redan innan hen har gått)
     if (SK.avbryt) { SK.nu = null; SK.antal = 0; return; }
@@ -1262,7 +1271,7 @@ export async function gym(o) {
   const fri = (o1) => !PA.stannar(o1) && (OV.pagar() || !naste() || PA.tomt() || (Bk.pressar && !(utanPass() && passare() === o1) && (naste() !== o1 || tidigt())));
   const tillTredje = (o1) => !PO.upptagen(o1) && OV.valbara(o1).length > 0 && (!TR.vem || TR.vem === o1) && fri(o1);
   // (lyss: någon står och pratar med hen just nu)
-  const nytt = (o1) => !(o1.lyss > t) && (tillTredje(o1) || (fri(o1) && PA.sugen(o1)));
+  const nytt = (o1) => !(o1.lyss > t) && (tillTredje(o1) || (fri(o1) && (PA.sugen(o1) || HA.lust(o1))));
   // Vad det blir: oftast en övning, ibland spegeln, säcken eller mattan, och ibland något helt annat.
   const situpsT = new Map();
   function* nagot(o1) {
@@ -1273,9 +1282,11 @@ export async function gym(o) {
       if (!PO.vem() && !OV.pagar() && !ST.vantad('sack', o1) && !UT.tar('sack') && SA.lust(o1)) l.push(['sack', 1.4]);
     }
     if (!o.calm && o.frys == null && ST.kan(o1, 'matta') && !SK.nu && !SK.ko.length && !UT.paMattan() && t > (situpsT.get(o1) ?? 20)) l.push(['situps', 0.3]);
+    if (fri(o1) && HA.lust(o1)) l.push(['hantlar', 1.3]);
     if (PA.sugen(o1)) l.push(['arende', 1.8]);
     const vad = l.length ? PA.lott(l) : null;
     if (vad === 'tredje') yield* tredje(o1);
+    else if (vad === 'hantlar') yield* medHantlar(o1);
     else if (vad === 'spegel') yield* PO.runda(o1, () => brytRunda(o1), () => brytTredje(o1));
     else if (vad === 'sack') yield* boxas(o1);
     else if (vad === 'situps') { situpsT.set(o1, t + slump(100, 240)); yield* situps(o1); const S = !brytTredje(o1) && PA.viloplats(o1); if (S) yield* PA.gar(o1, S.n, S); }
@@ -1395,7 +1406,7 @@ export async function gym(o) {
     r.toneMappingExposure = 1.02;
     stangarna(); L.tick(t);
     for (const o1 of folk) visa(o1);
-    skugga();
+    HA.visa(); skugga();
     L.mala(kam, ispegeln(), ork > 1 || !vidSpegeln());
   }
   // Det som kan synas i spegeln: vi själva
@@ -1674,7 +1685,7 @@ export async function gym(o) {
   function nyStorlek() { clearTimeout(nyT); nyT = setTimeout(() => { if (!pa && !o.calm && o.frys == null) return; storlek(); bild(); }, 120); }
 
   const prov = /[?&]rum-gym-prov\b/.test(location.search) ? { NA, SV, tillAffisch, franAffisch, naraSteg, OV, prova: (x) => { prova = x; }, fro: (x) => { fro = x; }, TH, visa1: visa, visa, tavlan, HEJ, SM, IH, PO, SA, TU, FU, ST, skicka, brytTredje, vidare, slump, rita, stanna: () => { pa = false; }, jag, THREE, folk, Bk, SK, TR, St, L, kam, r, scen, spola, steg, bild, storlek, tryckRad, get t() { return t; }, golv, MATT, vila, star, hamtar, vilor: { HANG, HOFT, EN, KORS, GNUGG, SKAK, AXLAR, PEPP, APPLAD } } : null;
-  if (prov) window.__gym = Object.assign(prov, { BRAK, UT, SO, PA, STN, LJUD });
+  if (prov) window.__gym = Object.assign(prov, { BRAK, UT, SO, PA, STN, LJUD, HA });
 
   const har = {
     // (i telefonen ser man sig om en gång när man kommer ner, från trappan bort till bänken: då syns det att rummet fortsätter åt sidorna.
