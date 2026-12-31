@@ -1,5 +1,5 @@
 /* Gymmet AK Tretton bakom porten på fasaden (rum-gym.js, gymmet i rum.js): gängets duk över hela fönstret, och
-   osynliga knappar (som går att svepa från, rum-gym-svep.js) över krittavlans rader, klockan och stereon. Namnet och foten i rummet ligger över. */
+   osynliga knappar (som går att svepa från, rum-gym-svep.js) över krittavlan, klockan och stereon. Namnet och foten i rummet ligger över. */
 .rum-gym { position: absolute; inset: 0; z-index: 1; overflow: hidden; overflow: clip; background: #050605; contain: strict; touch-action: none; }
 .rum-gym canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* mörkret i porten: täcker medan man går in och ut */
@@ -21,6 +21,13 @@
 /* (in genom porten: fasaden förstoras mot den medan det mörknar) */
 .rum-fasad.till-porten { transform-origin: var(--port-x) var(--port-y); transition: scale 0.42s cubic-bezier(0.5, 0, 0.75, 0.6); scale: 1.35; }
 @media (prefers-reduced-motion: reduce) { .gym-morker, .rum-fasad.till-porten { transition: none; } }
+/* Framme vid krittavlan (rum-gym-tavla-nara.js): genomskinliga ytor över strecken, som man stryker med fingret */
+.gym-tavla { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.gym-tavla[hidden], .gym-tavla > [hidden] { display: none; }
+.gym-tavla > * { position: absolute; pointer-events: auto; touch-action: none; cursor: default; border-radius: 4px; -webkit-tap-highlight-color: transparent; }
+.gym-tavla > .strecken { cursor: pointer; }
+.gym-tavla > .strecken:focus { outline: none; }
+.gym-tavla > .strecken:focus-visible { background: radial-gradient(closest-side, rgba(255, 250, 225, 0.13), rgba(255, 250, 225, 0)); }
 /* Framme vid stereon (rum-gym-stereo-nara.js): genomskinliga knappar över delarna i bilden */
 .gym-stereo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .gym-stereo[hidden] { display: none; }

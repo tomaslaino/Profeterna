@@ -2652,6 +2652,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   lyfter vikter om man klickar in sig i dörren till vänster om baren. Det ska vara nån unken 90-talskänsla." Tre förslag
   ritades i den riktiga scenen (A Träningskupongen, B Stången, C Skulden), och användaren valde C, "och vi vill ha en
   bänkpress också. Gubbarna ska ju självklart flytta lite på sig också. De ska passa åt varandra". Se [Gymmet](#gymmet).
+- **Stryka sina streck själv (2026-12-31, användarens önskemål):** "kan du ordna så att vi själva kan ordna så att vi har
+  gjort armhävningar osv. Det behöver inte göras visuellt i matchfixarna". Av tre förslag (A strecken på tavlan, B en
+  träningsbok där också situps, knäböj och löpning räknas, och C appens ikon) valde användaren A. Se *Stryka själv* under
+  [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek mot en låtsasskuld. Inte provat i en riktig telefon.
 - **Jobbigt för förlorarna (2026-12-28, användarens önskemål):** "Gör så att det ser jobbigt ut för förlorarna." Den som
   betalade sin skuld skrattade sig igenom hälften av armhävningarna och reste sig glad och utvilad. Nu blir det tyngre för
   varje, och hen är slut länge efteråt, se *Det ska kännas att förlora* under [Gymmet](#gymmet). Provat i headless Chrome i
@@ -9076,10 +9080,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   mot porten, så att det är klart när man är framme (`bygg` i rum.js).
 - **Skulden (krittavlan):** *Ett fel = tio armhävningar.* Varje fel på din kupong är ett streck, räknat ur säsongens
   omgångar (`data/tippare.json`, `skulden` i [public/rum-gym.js](public/rum-gym.js)) från och med Stryktipset den 26
-  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald. Ett
-  tryck på en rad och den personen går till mattan och gör tio på ungefär 35 sekunder, så att man kan göra dem samtidigt;
-  klockan räknar med ett pip för varje. Efter den tionde stryks ett streck, hos alla. Ett tryck till medan det pågår avbryter,
-  och ett tryck på de strukna strecken tar tillbaka ett. Trycker man på flera rader gör de sina i tur och ordning.
+  december 2026 (`START`), så att ingen började med en hel höst i skuld. Skulden följer med tills den är betald.
+- **Stryka själv** (2026-12-31, [public/rum-gym-tavla-nara.js](public/rum-gym-tavla-nara.js)): ett tryck på tavlan tar den
+  nära, och där stryker var och en det hen har gjort, utan att figuren går till mattan. Ett tryck på ett streck stryker det
+  och alla före det, ett tryck till på det sista strukna tar tillbaka det, och drar man längs raden följer kritan fingret.
+  Det sparas när man släpper, hos alla. Bara det som är gjort sedan den senaste omgången går att ta tillbaka, och högst fyrtio tior per
+  omgång sparas (`MEST`, samma tal i worker/skulden.mjs). Strecken står still när man stryker: platsen räknas ur alla
+  streck, de gjorda också (`radernas` i rum-gym-lokal.js). Den första sekunden, medan kameran är på väg, går inget att
+  stryka, så att ett dubbelklick på tavlan inte räknas. Medan man står där väntar kameran, skivorna som glider in på er stång
+  och det gemensamma lyftet (`vidTavlan`). Väggen runt tavlan har en egen bild (`gym-dator-tavla`), och kritan ritas finare (`skarp`).
+- **Till mattan:** den som vill ha sällskap trycker på sig själv två gånger, och figuren går till mattan och gör tio på
+  ungefär 35 sekunder, så att man kan göra dem samtidigt; klockan räknar med ett pip för varje. Efter den tionde stryks ett
+  streck, hos alla. Så länge tavlan räknar avbryter ett tryck på den. Är det flera på tur gör de sina i ordning.
 - **Det ska kännas att förlora** ([public/rum-gym-tungt.js](public/rum-gym-tungt.js)): motvilligt fram och en suck, och
   sedan tyngre för varje armhävning. Höften sjunker, ena armen kommer upp före den andra, det fastnar halvvägs, rumpan åker
   upp i en paus, och en gång viker sig armarna så att hen ligger på mattan mitt i alltihop. Var och en har sina svårigheter
@@ -9292,7 +9304,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   inget går att klicka gör dig till ingen igen. Ingen släpper stången för att visa upp sig: den som håller i något nickar
   medan bröstmusklerna hoppar, och spänner sig när händerna är fria (`sen`, inom en halv minut), den som passar släpper med ena
   handen så länge stången går lätt, och den som gör sina armhävningar skakar på huvudet.
-  **Ett klick till på dig själv** och du går till mattan och gör tio, som ett tryck på din rad på tavlan (`sjalv` i
+  **Ett klick till på dig själv** och du går till mattan och gör tio, utan att man behöver räkna själv (`sjalv` i
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
   hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar spänner sig som
   vanligt. Ett klick på någon annan rör aldrig skulden.

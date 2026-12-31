@@ -238,7 +238,7 @@ export function ihop(G) {
     if (!allaKlara()) LY.vill = false;
     else if (!stilla && !LY.vill && !G.sover()) { let l = null; try { l = localStorage.getItem(LYFT); } catch { /* utan */ } if (l !== SK.data.id) { LY.vill = true; LY.tidigast = nu() + 1.4; } }
   }
-  const ledigt = () => (!SK.nu || (SK.antal >= 10 && folk.indexOf(SK.nu) !== SKYMMER)) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && nu() > LY.tidigast;
+  const ledigt = () => (!SK.nu || (SK.antal >= 10 && folk.indexOf(SK.nu) !== SKYMMER)) && !SK.ko.length && !SK.streck && !GL.p && KA.m.x < 0.03 && !G.vidTavlan() && nu() > LY.tidigast;
   const lyfts = (o1) => Boolean(LY.fas && !LY.klara.has(o1));
   const plats = (o1) => ({ x: LS.x + (LY.ord.get(o1) - 1) * LS.isar, z: LS.z, vr: 0 });
   // Så håller hen i den: händerna där stången är just där, och kroppen så långt upp som den hinner.
@@ -325,7 +325,7 @@ export function ihop(G) {
   }
   const KA = { m: fjader(), l: fjader(), mal: 0, malL: 0, kvar: 0, vem: null };
   function nere() {
-    const m = SK.nu; if (stilla || SK.avbryt || (!m && !SK.ko.length)) return 0;
+    const m = SK.nu; if (stilla || SK.avbryt || G.vidTavlan() || (!m && !SK.ko.length)) return 0; // (står man vid tavlan görs tiorna utan en)
     if (m && m.var === 'matta' && SK.antal < 10) return L.nereKlar() ? 1 : 0;
     if (m && SK.antal >= 10) return SK.ko.length || nu() < KA.kvar ? KA.mal : 0;
     return KA.mal; // (nästa är på väg till mattan: kvar där nere)
@@ -360,7 +360,7 @@ export function ihop(G) {
     if (KA.mal && SK.nu && SK.nu.var === 'matta') KA.vem = SK.nu; else if (!SK.nu) KA.vem = null;
     const fore = [KA.m.x, KA.l.x]; dra(KA.m, mal, d, mal ? 3.4 : 3.1); dra(KA.l, malL, d, 2.6);
     if (fore[0] !== KA.m.x || fore[1] !== KA.l.x) G.kamera();
-    if (GL.p && KA.m.x < 0.22) { GL.p = Math.max(0, GL.p - d / 0.8); S0.glid(GL.p > 0.5 ? 1 - 2 * (1 - GL.p) ** 2 : 2 * GL.p ** 2); if (!GL.p) G.duns(0.4); }
+    if (GL.p && KA.m.x < 0.22 && !G.vidTavlan()) { GL.p = Math.max(0, GL.p - d / 0.8); S0.glid(GL.p > 0.5 ? 1 - 2 * (1 - GL.p) ** 2 : 2 * GL.p ** 2); if (!GL.p) G.duns(0.4); }
     tavlan(d);
   }
   // den tionde är gjord: 10 står kvar en stund, och kameran likaså

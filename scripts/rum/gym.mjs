@@ -1,4 +1,4 @@
-// node scripts/rum/gym.mjs [dator|dator-nere|dator-sten|dator-affisch|dator-band|dator-spegel]: räknar fram bilderna av gymmet AK Tretton (gym.html, gym-saker.js, gym-ytor.js och
+// node scripts/rum/gym.mjs [dator|dator-nere|dator-sten|dator-affisch|dator-band|dator-tavla|dator-spegel]: räknar fram bilderna av gymmet AK Tretton (gym.html, gym-saker.js, gym-ytor.js och
 // stomme i public/rum-gym-lokal.js) till public/rum/gym-<vy>.webp och deras -ljus. Tar ett par minuter.
 // Ska köras när något som står still i gymmet har ändrats. --prov <mapp>: en snabb grov png i mappen i stället.
 // Kräver Google Chrome (scripts/hasse/cdp.mjs) och cwebp (brew install webp).
@@ -6,7 +6,7 @@ import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'
 import { oppna, HERE } from '../hasse/cdp.mjs';
 const RUM = path.dirname(new URL(import.meta.url).pathname);
 const PUB = path.join(HERE, '../../public');
-const VYER = ['dator', 'dator-nere', 'dator-sten', 'dator-affisch', 'dator-band', 'dator-spegel'];
+const VYER = ['dator', 'dator-nere', 'dator-sten', 'dator-affisch', 'dator-band', 'dator-tavla', 'dator-spegel'];
 const arg = process.argv.slice(2); const pi = arg.indexOf('--prov'); const prov = pi >= 0 ? arg[pi + 1] : null;
 const vyer = arg.filter((a) => VYER.includes(a)); const o = { exp: Number(process.env.EXP || 0) || undefined, gata: Number(process.env.GATA || 0) || undefined, ...(prov ? { n: Number(process.env.N || 40), k: Number(process.env.K || 0.5) } : { n: Number(process.env.N || 420) }) };
 const typ = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.woff2': 'font/woff2' };
