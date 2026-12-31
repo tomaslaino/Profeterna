@@ -1503,7 +1503,7 @@ export async function gym(o) {
   if (o.upp) knapp('trappa', () => o.upp()).setAttribute('aria-label', 'Upp på gatan');
   // (stationerna: bara när någon är vald)
   for (const n of ST.NAMN) { const b = knapp(n, () => skicka(n)); b.classList.add('station'); b.hidden = true; b.setAttribute('aria-label', ST.etikett(n)); }
-  const AFFISCH = { sm94: 'Affischen från SM i tyngdlyftning 1994', ventura: 'Affischen mot steroider med Jesse Ventura från 1988', band: 'Stereon', tavla: 'Krittavlan' };
+  const AFFISCH = { sm94: 'Affischen från SM i tyngdlyftning i Trelleborg 1994', ventura: 'Affischen mot steroider med Jesse Ventura från 1988', band: 'Stereon', tavla: 'Krittavlan' };
   for (const id of Object.keys(L.affischer)) { const b = knapp(id, () => tillAffisch(id)); b.classList.add('fram'); b.setAttribute('aria-label', AFFISCH[id]); b.addEventListener('pointerenter', () => L.forNara(id)); }
   // (framme vid en affisch är hela fönstret en knapp: tillbaka)
   const bort = knapp('bort', () => STN.bak() || franAffisch()); bort.classList.add('bort'); bort.hidden = true; bort.setAttribute('aria-label', 'Tillbaka');
