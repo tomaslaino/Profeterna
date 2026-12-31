@@ -12,6 +12,8 @@ import { MATTEN } from '/rum-gym.js';
 import { GLSL, NR } from '/skiss/rum/gym-ytor.js';
 import { saker, framsidan, YTOR } from '/skiss/rum/gym-saker.js';
 
+import { hamtaPlanscher } from '/skiss/rum/gym-planscher.js';
+await hamtaPlanscher();
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 await Promise.all(['700 40px Caveat', '40px Anton', '40px "Alfa Slab One"', '40px Skrivmaskin'].map((f) => document.fonts.load(f)));
 const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
@@ -23,6 +25,7 @@ if (!THREE.ShaderChunk.lights_pars_begin.includes('9000.0')) throw new Error('hi
 
 // vy: 'dator', 'dator-nere', 'dator-sten', 'dator-affisch' eller 'dator-spegel'; o: { n: varv, k: skala } → { hel, ljus } som png
 window.baka = async (vy, o = {}) => {
+  globalThis.FORSLAG = o.forslag || null;
   const N = o.n || 320; const MATT = MATTEN.dator; const v = VY[vy];
   const W = Math.round(v.W * (o.k || 1)); const H = Math.round((W * v.th) / v.tw);
   const scen = new THREE.Scene(); scen.background = new THREE.Color('#000');

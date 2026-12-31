@@ -6,6 +6,7 @@ import { spegelPlan } from '/rum-gym-spegel.js';
 import { sm94 } from './gym-sm94.js';
 import { stenlyftet } from './gym-stenlyftet.js';
 import { stereon } from './gym-stereo.js';
+import { PLANSCHER, plansch } from './gym-planscher.js';
 
 export const YTOR = {
   vagg: { yta: 'vagg' }, golv: { yta: 'golv', env: 0.55 }, tak: { yta: 'tak' }, plattform: { yta: 'plattform' }, matta: { yta: 'matta' },
@@ -39,6 +40,9 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
     for (let i = 0; i < q.count; i++) { const a = Math.abs(q.getX(i)) / w * 2; const b = q.getY(i) / h * 2; const hx = Math.max(0, a - 0.72) / 0.28; const hy = Math.max(0, Math.abs(b) - 0.78) / 0.22; q.setZ(i, res * hx * hy * (b < 0 ? 1 : 0.35) + 0.25 * Math.sin(q.getY(i) * 0.09)); }
     g.computeVertexNormals(); const k = nat(g, m); k.position.set(x, y, BAK + 1.2); k.rotation.z = vrid; return k;
   };
+
+  // (förslagen: vilken plansch som sitter var)
+  const akta = (sida) => { const [namn, x, y, w, vrid] = globalThis.FORSLAG[sida]; const p = PLANSCHER[namn]; const B = p.form > 1 ? 2000 : 1300; lapp(w, w / p.form, x, y, 'krita', vrid, 5).material = karta(duk(B, Math.round(B / p.form), (g, W, H) => plansch(g, W, H, p, { R, flackar })), { r: p.r }); };
 
   // ---------- taket ----------
 
@@ -123,7 +127,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
   }
   { const K = MATT.klocka; const g = G(K.x, K.y, BAK + 12); g.scale.setScalar(K.s); lada(138, 60, 20, 'svart', 0, 0, 0, g, 5); lada(126, 48, 2, 'gummi', 0, 0, 9.6, g, 0.5); for (const s of [-1, 1]) for (const q of [-1, 1]) { const b = pinne(V(s * 63.5, q * 25, 9.8), V(s * 63.5, q * 25, 10.8), 1.5, 'zink', g, 12); b.castShadow = false; } }
   {
-    { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g); }), { r: 0.6 }); }
+    if (globalThis.FORSLAG) akta('hoger'); else { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g); }), { r: 0.6 }); }
     lapp(58, 43, MATT.lapp.x, MATT.lapp.y, 'krita', -0.05, 4).material = karta(duk(640, 480, (g, W, H) => { papper(g, W, H, '#f4efdd'); g.fillStyle = '#23201a'; g.textAlign = 'center'; g.font = '700 116px Caveat'; g.fillText('Torka av', W / 2, 216); g.fillText('bänken!', W / 2, 340); g.fillStyle = 'rgba(214,196,120,.6)'; g.fillRect(W / 2 - 70, 0, 140, 46); }), { r: 0.85 });
   }
 
@@ -193,7 +197,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
     gata = { p: [xm + 8, 745, -125], m: [xm, 120, -110], s: 1e6, v: 0.85 };
   }
   // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
-  { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
+  if (globalThis.FORSLAG) akta('vanster'); else { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
 
   // stereon, kassettstället och lappen med kanalerna
   stereon(kit, { THREE, RoundedBoxGeometry, G, duk, karta, papper, flackar, lapp, R }, { MATT });
