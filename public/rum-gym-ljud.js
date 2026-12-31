@@ -8,7 +8,7 @@
 // Ljudet måste sättas igång av ett tryck. Stereon stängs av när man går upp (tyst), och fortsätter när man kommer ner igen.
 //
 //   stereoljud()  → { S, start(), kraft(), spela(), spola(±1), stopp(), band(id), ur(), kanal(id), visare(p), drar(ja), stega(±1),
-//                     volym(v), niva(), hors(), nu(), rull(), tyst(ja), pa(andrat) }
+//                     volym(v), niva(), slag(), sen(), hors(), nu(), rull(), tyst(ja), pa(andrat) }
 //     S: { pa, lage: 'band' eller 'radio', p: visaren 0–1, vol, i: bandet i luckan (eller null), sida, t }
 import { ARKIV, BAND, KANALER, NIVA, NYA, latnyckel } from './rum-gym-banden.js';
 
@@ -55,6 +55,8 @@ function bygg() {
     // (lådan: ingen riktig djupbas, och lite av den i stället)
     A.mix = gain(1); const lag = filter('highpass', 42); const kropp = filter('peaking', 95, 2.5, 0.9); A.mix.connect(lag); lag.connect(kropp); kropp.connect(A.ut); A.ut.connect(tak); tak.connect(c.destination);
     A.an = c.createAnalyser(); Object.assign(A.an, { fftSize: 512, smoothingTimeConstant: 0.35, minDecibels: -75, maxDecibels: -15 }); A.mix.connect(A.an); A.buf = new Uint8Array(A.an.frequencyBinCount); A.vag = new Uint8Array(A.an.fftSize);
+    // (en till åt takten: utan eftersläpning, så att anslagen syns)
+    A.slag = c.createAnalyser(); Object.assign(A.slag, { fftSize: 1024, smoothingTimeConstant: 0, minDecibels: -80, maxDecibels: -12 }); A.mix.connect(A.slag); A.slagen = new Uint8Array(A.slag.frequencyBinCount);
     const spelare = () => { const el = new Audio(); el.crossOrigin = 'anonymous'; el.preload = 'auto'; const g = gain(0); c.createMediaElementSource(el).connect(g); const p = el.play(); if (p && p.catch) p.catch(() => {}); return { el, g }; }; // (play: låser upp spelaren i Safari)
     // radion
     A.radio = spelare(); A.radio.g.connect(A.mix);
@@ -192,10 +194,18 @@ function bygg() {
     A.an.getByteFrequencyData(A.buf); const b = (A.buf[0] + A.buf[1] + A.buf[2] + A.buf[3]) / 1020; bas0 += (b - bas0) * 0.04;
     return { bas: kl((b - bas0 * 0.9) * 3.2), tot: kl((20 * Math.log10(rms + 1e-5) + 38) / 30) };
   }
+  // Basen, mitten och diskanten just nu, 0–1 var, som takten räknas ur (rum-gym-takt.js), eller null när det är tyst
+  function slag() {
+    if (!c || !S.pa || tystad || c.state !== 'running') return null;
+    A.slag.getByteFrequencyData(A.slagen); const hz = c.sampleRate / A.slag.fftSize; const del = (f0, f1) => { const a = Math.max(1, Math.round(f0 / hz)); const b = Math.round(f1 / hz); let s = 0; for (let i = a; i <= b; i++) s += A.slagen[i]; return s / (255 * (b - a + 1)); };
+    return [del(40, 140), del(180, 700), del(1800, 5600)];
+  }
   // Kanalen som visaren står på, när radion är på
   const nu = () => { if (!S.pa || S.lage !== 'radio') return null; const { k, d } = narmast(); return d < (LASA + TAPPA) / 2 ? k.id : null; };
   return {
-    S, start, kraft, spela, spola, stopp, band, ur, kanal, radioPa, visare, volym, niva, nu,
+    S, start, kraft, spela, spola, stopp, band, ur, kanal, radioPa, visare, volym, niva, nu, slag,
+    // (så mycket senare hörs det än det mäts, i sekunder: det tar en stund till högtalarna, längst med trådlösa)
+    sen: () => (c ? Math.min(0.35, c.outputLatency || c.baseLatency || 0) - 0.015 : 0),
     drar(ja) { Ra.drar = ja; if (!ja) radion(); },
     // (dit visaren ska när man släpper den nära en kanal)
     fanga(p = S.p) { const { k, d } = narmast(p); return d < FANGA ? pAv(k.f) : p; },
