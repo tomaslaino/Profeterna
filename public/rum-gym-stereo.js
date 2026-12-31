@@ -16,7 +16,7 @@ export const STEREO = {
 // Stället sticker ut från väggen, och sitter därför lite närmare: så är de lika långt bort när man står framför.
 const RADER = 8;
 export const STALL = { x: 126, y: 100, w: 53, d: 31, n: RADER, steg: 9 };
-export const LAPP = { x: -136, y: 100, w: 58, h: 79, vrid: 0.01, topp: 4.6, marg: 7.5 };
+export const LAPP = { x: -136, y: 100, w: 58, h: 79, vrid: 0.01, topp: 4.6, marg: 4.8 };
 export const KASSETT = { w: 47, h: 29.5, t: 6.2 };
 export const MHZ = [87.5, 108.5];
 export const fack = (i) => ((STALL.n - 1) / 2 - i) * STALL.steg;
@@ -60,7 +60,7 @@ export function kassettBild(g, W, H, i, sida = 0, kvar = 1) {
 // Kanalerna på lappen (g är i cm, från lappens övre vänstra hörn)
 export function lappBild(g) {
   g.textBaseline = 'alphabetic';
-  KANALER.forEach((k, i) => { const y = LAPP.topp + (i + 1) * STALL.steg - 2; g.fillStyle = '#1c2a55'; g.textAlign = 'right'; skrivet(g, k.f.toFixed(1).replace('.', ','), 20.4, y, 13, 6.4); g.textAlign = 'left'; g.fillStyle = '#1b1a18'; skrivet(g, k.namn, 24, y, LAPP.w - 26, 7.6); });
+  KANALER.forEach((k, i) => { const y = LAPP.topp + (i + 1) * STALL.steg - 2; g.fillStyle = '#1c2a55'; g.textAlign = 'right'; skrivet(g, k.f.toFixed(1).replace('.', ','), 18.6, y, 13, 6.4); g.textAlign = 'left'; g.fillStyle = '#1b1a18'; skrivet(g, k.namn, 22, y, LAPP.w - 26, 7.6); });
 }
 
 // ---------- stommen ----------
@@ -198,7 +198,7 @@ export function stereo3d({ THREE, MATT, ror, ovan, LATT }) {
     tot += (x.tot - tot) * (x.tot > tot ? 0.6 : 1 - Math.exp(-d * 7)); lyser.geometry.setDrawRange(0, 12 * Math.round(tot * (S.vu.n / 2)));
     nere.forEach((q, i) => { q.visible = (i === 1 && x.gar) || (i === 0 && x.spol < 0) || (i === 2 && x.spol > 0) || x.nere === i; });
     for (const q of koner) { q.visible = x.tot > 0.02; q.scale.setScalar(1 + 0.1 * x.bas); }
-    const i = KANALER.findIndex((k) => k.id === x.kanal); ring.visible = i >= 0; if (i >= 0) ring.position.set(0.8, lappRad(i) - 0.2, 0);
+    const i = KANALER.findIndex((k) => k.id === x.kanal); ring.visible = i >= 0; if (i >= 0) ring.position.set(0.4, lappRad(i) - 0.2, 0);
     const b = iLucka(); if (b && b.p >= NER) { b.rita(x.sida, x.rull); snurr += d * (x.gar ? 1.6 : x.spol * 19); b.hjul.forEach((h) => { h.rotation.z = -snurr; }); }
   }
   // hörnen av det man trycker på för att gå fram

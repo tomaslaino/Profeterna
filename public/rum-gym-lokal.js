@@ -45,7 +45,7 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare och när man ser sig om åt sidorna
 // (rum-gym-svep.js, kant i MATTEN). W: bildens bredd (högst 4096, mer tar inte alla grafikkort).
 // -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
-export const VY = { dator: { tw: 0.76, th: 0.36, W: 3972 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
+export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
 // (band: stereon, där vyn sedan flyttas efter det man gör: rum-gym-stereo-nara.js)
