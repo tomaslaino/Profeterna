@@ -310,10 +310,10 @@ export function ovningar(G) {
       // Bakåt över huvudet, så att det hamnar bakom hälarna: händerna slänger i väg det, det saktar in på vägen upp och
       // faller ner på andra sidan (som en pendel). Sedan ligger det på golvet.
       o1.minNu = 'fokus'; yield* dra(o1, q, { ut: 1, ner: 0 }, 0.5, st);
-      q.th = R.th = -0.35; q.fi = -0.35; R.sparr = 0;
+      const fi0 = q.th + 0.6 - 2 * PI * Math.round((q.th + 0.6) / (2 * PI)); let s0 = 0; q.th = R.th = -0.35; R.sparr = 0; // (händerna börjar där de är)
       for (let w = 0; q.th > -2 * PI + 0.42;) {
-        const d = dt(); w = Math.min(w + 27 * d, Math.sqrt(26 + ((2 * TY) / RAD) * (1 + Math.cos(q.th)))); q.th = Math.max(-2 * PI + 0.42, q.th - w * d); R.th = q.th; R.w = Math.min(1, R.w + d / 0.16);
-        const u = -(q.th + 0.35) / (2 * PI); q.fi = q.th - 0.7; q.r = 2.6 * Math.sin(PI * kl(u * 1.15)) ** 0.8; q.y = -4.5 * Math.sin(2 * PI * kl(u * 1.6)) * (u < 0.625 ? 1 : 0); o1.P = st(q); yield;
+        const d = dt(); s0 += d; w = Math.min(w + 27 * d, Math.sqrt(26 + ((2 * TY) / RAD) * (1 + Math.cos(q.th)))); q.th = Math.max(-2 * PI + 0.42, q.th - w * d); R.th = q.th; R.w = Math.min(1, R.w + d / 0.16);
+        const u = -(q.th + 0.35) / (2 * PI); q.fi = lerp(fi0, q.th - 0.7, mjuk(s0 / 0.24)); q.r = 2.6 * Math.sin(PI * kl(u * 1.15)) ** 0.8; q.y = -4.5 * Math.sin(2 * PI * kl(u * 1.6)) * (u < 0.625 ? 1 : 0); o1.P = st(q); yield;
       }
       q.th += 2 * PI; R.w = 0; R.sparr = -1; { const f = q.fi + 2 * PI; const till = q.th + 0.6; let s1 = 0; q.y = 0; yield* hall(o1, (s) => { s1 = mjuk(s / 0.26); q.fi = lerp(f, till, s1); q.r = 0; return st(q); }, (s) => s > 0.3); } q.fi = undefined;
       // och så hoppar hen: varvet räknas i c, och c = 1, 2 … är när repet går under fötterna
