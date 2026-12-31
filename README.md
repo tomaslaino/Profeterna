@@ -2782,6 +2782,9 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   stod i vägen är borta. Se *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome före och efter, över fem
   simulerade timmar var: ingen når längre in i trappräcket, och de går inte in i varandra oftare än förut. Inte provat i en
   riktig telefon.
+- **Dra gymmet åt sidorna med musen (2026-12-31, användarens önskemål):** "Jag lyckas inte dra skärmen fram och tillbaka åt
+  sidorna på källargymmet med musen - ordna det på olika sätt". Det var avstängt i datorn. Se *Dra rummet åt sidorna i
+  datorn* under [Gymmet](#gymmet).
 - **Aldrig samma pass i gymmet (2026-12-30, användarens önskemål):** "Kan du göra alla mer naturliga på gymmet - det ser ut
   som att vi går exakt samma rundor och tränar på exakt samma sätt hela tiden". Det stämde: slumpen började på samma tal vid
   varje besök, och turen vid bänken gick runt i samma ordning. Se *Passet* under [Gymmet](#gymmet). Mätt i headless Chrome i
@@ -8966,6 +8969,12 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   stannar vid bänken (`start`): där syns nästan alltid någon, medan mitten av rummet är tom fyra gånger av fem. När någon
   gör sina tio, eller ni lyfter er stång, vrids kameran till mitten. Ett tryck medan det glider stannar det bara, och ett
   svep som börjar på en knapp trycker inte på den.
+- **Dra rummet åt sidorna i datorn** (2026-12-31, samma fil, `kant` i `MATTEN`): förut gick det bara i ett högt fönster. Nu
+  kommer man in mitt i rummet som vanligt, och på sidorna finns hela trappan och ribbstolen. Det går på tre sätt: hålla
+  ner musknappen och dra (markören är en hand när det går), två fingrar på styrplattan eller hjulet (`hjul`), och ←/→
+  (`titta`). Hjulet lämnas aldrig till webbläsaren, för två fingrar åt sidan betyder annars bakåt, ut på gatan. Bilden av
+  rummet är bredare än förut (`VY` i rum-gym-lokal.js), och `kant` får inte gå utanför den. Ju bredare fönster, desto
+  mindre finns det att dra fram. Vid en affisch ligger rummet kvar där man lämnade det.
 - **Nere på mattan** (2026-12-30, [public/rum-gym-ihop.js](public/rum-gym-ihop.js)): när någon gör sina tio åker kameran ner
   till mattan (`nere` i `MATTEN`). De andra två lägger undan det de har, ställer sig på varsin sida och hejar (`hejar`): de
   applåderar, pumpar med en näve eller med båda, eller böjer sig ner med händerna på knäna, aldrig samma sak
@@ -9061,6 +9070,20 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   fångas och läggs ner, repet läggs ifrån sig.
   Armarna är också kortare än förut när hen inte ligger i bänken (`al`), marklyftet görs med raka armar och stången tätt
   intill benen, och minen är koncentrerad (`fokus`) i stället för tom.
+- **Tyngd i bollen och hopprepet** (2026-12-31, användaren: "det är frågetecken kring om det finns gravitation öht";
+  [public/rum-gym-ovningar.js](public/rum-gym-ovningar.js)). Banorna i luften var redan riktiga kastparabler. Det var allt runt
+  omkring som såg viktlöst ut:
+  - *Tyngden* (`TY`, 1500 i stället för 981): med de stora huvudena är figurerna ungefär tre meter höga i rummets mått, och ögat
+    mäter med kroppen. Gäller den som hoppar, repet och bollen, inte skivstången.
+  - *Kastet* (`kasta`): bollen lämnade händerna med en fart uppåt som händerna aldrig hade haft. Nu räknas farten ut först, och
+    händerna driver bollen dit från magen (`bana`), med benen. `o1.bv` är bollens egen väg och `q.m` hur mycket händerna följer den.
+  - *Fångsten* (`fangar`): bollen stannade på en bild. Nu bromsas den på en kvarts sekund, drar med sig armarna och axlarna ner
+    (`tu`), knäna viker sig och kroppen gungar bakåt innan den lyfts upp igen.
+  - *Hoppet* (`hojden`, `hoppar`): benen är nästan raka när hen lättar och böjs när hen landar, höften bromsas av benen i stället
+    för att byta fart på en bild, hälarna går ner mot golvet, och axlarna, händerna och huvudet sitter löst (`dallrar`).
+  - *Repet*: går fortast under fötterna och trögast över huvudet (`vinkel`), dras av händerna i stället för att dra dem, och slår i
+    golvet. När det släpptes for det i väg i 30–40 m/s, eftersom farten räknades per bild och inte per steg och punkterna låg
+    ojämnt i bågen (`jamn`). Nu faller det, och fastnar mot smalbenen eller hälarna (`sparra`).
 - **Ingen går genom sig själv eller någon annan** (2026-12-30, användaren: "Ibland blir det vissa buggar på vissa rörelser i
   gymmet", med en bild på hopprepet; [public/rum-gym-isar.js](public/rum-gym-isar.js)): ställningarna vet inte hur tjock
   kroppen är, så det rättas sist av allt, i `visa`. En hand i magen flyttas ut, armbågen vrids tills armen går utanför
