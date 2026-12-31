@@ -47,8 +47,9 @@ export function jympan(G) {
     },
     // knäna upp, varannat, och händerna dras ner mot dem
     kna(f, h) {
-      const k = Math.floor(f); const j = (k + (h > 0 ? 1 : 0)) % 2; const u = Math.sin(PI * (f - k)) ** 0.9;
-      return { x: (j ? -1 : 1) * 3.4 * u, upp: 0.6 * u, fot: [0, 1].map((i) => (i === j ? [0, 15 * u, 34 * u, 0.3 * u] : [0, 0, 0, 0])), arm: ['uppe', 'nere', u], lut: 0.05 * u - 0.02, vrid: (j ? 1 : -1) * 0.07 * u };
+      // (u går mjukt genom noll på slaget: annars rycker armarna till där de vänder)
+      const k = Math.floor(f); const j = (k + (h > 0 ? 1 : 0)) % 2; const s1 = Math.sin(PI * (f - k)); const u = s1 * s1;
+      return { x: (j ? -1 : 1) * 3.4 * s1, upp: 0.6 * u, fot: [0, 1].map((i) => (i === j ? [0, 15 * u, 34 * u, 0.3 * u] : [0, 0, 0, 0])), arm: ['uppe', 'nere', u], lut: 0.05 * u - 0.02, vrid: (j ? 1 : -1) * 0.07 * s1 };
     },
     // åt sidan med armen upp åt samma håll
     stracka(f, h) {
@@ -80,11 +81,12 @@ export function jympan(G) {
   // Hela ställningen vid slaget b (räknat från att passet började)
   function st(o1, b) {
     const F = o1.F; const P0 = PLATS[o1.k]; const sista = PASSET.length * 8; b = Math.max(0, b); const n = Math.min(PASSET.length, Math.floor(b / 8)); const f = b - n * 8; const del = (m) => (m >= PASSET.length ? 'slut' : PASSET[m]);
-    const D = DEL[del(n)](Math.min(f, n >= PASSET.length ? 99 : 7.9999), P0.hall); const q = P0.stor; const s1 = slaget(b, 1.6); const a = G.andas(o1);
+    // (mellan två delar går bålen och armarna över på ett halvt slag)
+    const w = n > 0 ? mjuk(f / 0.6) : 1; const D = DEL[del(n)](Math.min(f, n >= PASSET.length ? 99 : 7.9999), P0.hall); const E0 = n > 0 && w < 1 ? DEL[del(n - 1)](7.9999, P0.hall) : null;
+    if (E0) for (const k of ['lut', 'vrid', 'sida', 'x', 'upp']) D[k] = lerp(E0[k] || 0, D[k] || 0, w);
+    const q = P0.stor; const s1 = slaget(b, 1.6); const a = G.andas(o1);
     const p = { hoft: [o1.hoft - 1.6 - (D.hopp ? 5 : 2.6) * s1 * q + D.upp * q, -1], hx: D.x * q, lut: D.lut + 0.012 * s1 + 0.1 * o1.flas * 0.5, vrid: D.vrid * q, sida: (D.sida || 0) * q, ax: 0.7 * a + 1.2 * s1, huvud: [0.035 * s1 - D.lut * 0.5, -0.5 * D.vrid, 0],
       fot: D.fot.map((x, i) => { const v = x[3] * q; const [fa, u] = rull(v); return [sp(i) * F.w * 0.42 + x[0] * q, x[1] * q + fa, sp(i) * 0.14, Math.max(0, x[2] * q) + (v > 0 ? u * 0.4 : u), v]; }), kna: [V(-0.35, 0.1, 1), V(0.35, 0.1, 1)] };
-    // (mellan två delar går armarna över på ett halvt slag)
-    const w = n > 0 ? mjuk(f / 0.55) : 1; const E0 = n > 0 && w < 1 ? DEL[del(n - 1)](7.9999, P0.hall) : null;
     p.armar = [0, 1].map((i) => {
       const x = (d) => { const m = mellan(armen(o1, d.arm[0], i, d.sv || 0), armen(o1, d.arm[1], i, d.sv || 0), d.arm[2]); return m; }; const m = E0 ? mellan(x(E0), x(D), w) : x(D);
       const led = m.hand === 'grepp' ? V(0, -F.arm * 0.3, 3.2 + F.arm * 1.2) : V(0, 0, 0); const h = m.W.sub(led.applyQuaternion(G.handQ(m.y, m.z)));
@@ -120,7 +122,7 @@ export function jympan(G) {
       if (slutar()) return;
       if (J.fas === 'samlas') { J.fas = 'pagar'; const b = MU.T.b; J.b0 = Math.ceil((b + 4) / 4) * 4; }
       o1.minNu = 'fokus'; const fas = () => MU.T.b - J.b0 - P0.sen;
-      if (leder) { const kla = (x) => G.star(o1, G.APPLAD, 1 - slaget(MU.T.b, 1.8) * (x > 0.35 ? 1 : 0)); yield* G.blanda(o1, () => kla(0), 0.4); yield* G.hall(o1, kla, () => fas() > -0.75 || slutar()); } else yield* G.hall(o1, () => { o1.blick = G.huvudet(ledare); return G.star(o1); }, () => fas() > -0.75 || slutar());
+      if (leder) { const kla = (x) => G.star(o1, G.APPLAD, 1 - slaget(MU.T.b, 1.8) * mjuk((x - 0.1) / 0.6)); yield* G.blanda(o1, () => kla(0), 0.4); yield* G.hall(o1, kla, () => fas() > -0.75 || slutar()); } else yield* G.hall(o1, () => { o1.blick = G.huvudet(ledare); return G.star(o1); }, () => fas() > -0.75 || slutar());
       if (slutar()) return;
       yield* G.blanda(o1, () => st(o1, Math.max(0, fas())), 0.42);
       const slut = PASSET.length * 8 + SLUT; let titt = 0; let ser = 0;
