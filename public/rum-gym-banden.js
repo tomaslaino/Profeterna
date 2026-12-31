@@ -43,20 +43,42 @@ export const BAND = [
 // Kanalerna: riktiga webbradiokanaler som spelar nittiotal, på påhittade frekvenser. Alla är CORS-öppna (kontrollerat
 // 2026-12-31). Adresserna går direkt till servern: streams.90s90s.de skickar okända namn till en kanal med nyare musik.
 //   logg      [vems, kanalens nummer] i kanalernas egen lista över vad som spelas just nu
-//   reserv    en liknande kanal: när den första inte svarar, och när den spelar något som är nyare än nittiotalet (NYA)
+//   reserv    liknande kanaler från åttiotalet, i tur och ordning: när den första inte svarar, och när den spelar något
+//             som är nyare än nittiotalet (NYA)
 const R = 'https://regiocast.streamabc.net/regc-';
+const ROCK80 = { url: `${R}80s80srock2191507-mp3-192-4255750`, logg: ['80s80s', 440] };
+const HIPHOP80 = { url: `${R}80s80shiphop3449572-mp3-192-3635250`, logg: ['80s80s', 647] };
+const DANS80 = { url: `${R}80s80sdance2523717-mp3-192-6754296`, logg: ['80s80s', 673] };
+const TECHNO80 = { url: `${R}80s80stechno-mp3-192-6907852`, logg: ['80s80s', 780] };
 export const KANALER = [
-  { id: 'rock', f: 89.1, namn: 'Rock', url: `${R}90s90srock1436287-mp3-192-2191420`, reserv: `${R}80s80srock2191507-mp3-192-4255750`, logg: ['90s90s', 652] },
-  { id: 'grunge', f: 91.6, namn: 'Grunge', url: `${R}90s90sgrunge7540920-mp3-192-4353468`, reserv: `${R}radiobobgrunge4112801-mp3-192-5387631`, logg: ['90s90s', 253] },
-  { id: 'hardrock', f: 94.2, namn: 'Hårdrock', url: `${R}bobhairmetal-mp3-192-1656252`, reserv: `${R}80s80srock2191507-mp3-192-4255750`, logg: ['bob', 790] },
-  { id: 'hiphop', f: 96.8, namn: 'Hiphop', url: `${R}90s90shiphop9858510-mp3-192-3156332`, reserv: `${R}80s80shiphop3449572-mp3-192-3635250`, logg: ['90s90s', 265] },
-  { id: 'eurodance', f: 99.3, namn: 'Eurodance', url: `${R}90s90seurodance7558633-mp3-192-3419489`, reserv: `${R}90s90smayday-mp3-192-7828761`, logg: ['90s90s', 188] },
-  { id: 'techno', f: 101.9, namn: 'Techno', url: `${R}90s90stechno2195701-mp3-192-2408420`, reserv: `${R}90s90smayday-mp3-192-7828761`, logg: ['90s90s', 261] },
-  { id: 'rave', f: 104.4, namn: 'Rave', url: `${R}90s90srave-mp3-192-2687569`, reserv: `${R}90s90smayday-mp3-192-7828761`, logg: ['90s90s', 705] },
-  { id: 'guld', f: 106.9, namn: 'Guldkanalen', url: 'https://stream.dbmedia.se/gk90tal96' },
+  { id: 'rock', f: 89.1, namn: 'Rock', url: `${R}90s90srock1436287-mp3-192-2191420`, reserv: [ROCK80], logg: ['90s90s', 652] },
+  { id: 'grunge', f: 91.6, namn: 'Grunge', url: `${R}90s90sgrunge7540920-mp3-192-4353468`, reserv: [ROCK80], logg: ['90s90s', 253] },
+  { id: 'hardrock', f: 94.2, namn: 'Hårdrock', url: `${R}bobhairmetal-mp3-192-1656252`, reserv: [ROCK80], logg: ['bob', 790] },
+  { id: 'hiphop', f: 96.8, namn: 'Hiphop', url: `${R}90s90shiphop9858510-mp3-192-3156332`, reserv: [HIPHOP80], logg: ['90s90s', 265] },
+  { id: 'eurodance', f: 99.3, namn: 'Eurodance', url: `${R}90s90seurodance7558633-mp3-192-3419489`, reserv: [DANS80, HIPHOP80], logg: ['90s90s', 188] },
+  { id: 'techno', f: 101.9, namn: 'Techno', url: `${R}90s90stechno2195701-mp3-192-2408420`, reserv: [TECHNO80, HIPHOP80], logg: ['90s90s', 261] },
+  { id: 'rave', f: 104.4, namn: 'Rave', url: `${R}90s90srave-mp3-192-2687569`, reserv: [TECHNO80, HIPHOP80], logg: ['90s90s', 705] },
+  { id: 'house', f: 106.9, namn: 'House', url: `${R}90s90shouse9480822-mp3-192-5444193`, reserv: [DANS80, HIPHOP80], logg: ['90s90s', 655] },
 ];
 // En låt som den skrivs i NYA: artistens och låtens namn utan gäster, versioner och skiljetecken
 const rent = (s) => String(s || '').toLowerCase().replace(/\s*[([].*$/, '').replace(/\s+(feat|ft|featuring|vs|pres|with)\b.*$/, '').replace(/[^\p{L}\p{N}]+/gu, '');
 export const latnyckel = (artist, lat) => `${rent(artist)}|${rent(lat)}`;
-// Låtarna som kanalerna spelar fast de är från 2000 eller senare (ur kanalernas listor för en vecka, 2026-12-31)
-export const NYA = new Set(['3doorsdown|kryptonite']);
+// Låtarna som kanalerna spelar fast de är från 2000 eller senare, nyinspelningar och nya remixer inräknade, och några där
+// året inte går att belägga. Ur sexton dagars listor (sex för reserverna), varje låt uppslagen för sig, 2026-12-31.
+export const NYA = new Set([
+  '3doorsdown|kryptonite', 'guanoapes|biginjapan', 'daysofthenew|runningknees', 'delasoul|allgood', 'foxybrown|candy',
+  'gurusjazzmatazz|keepyourworries', 'jurassic5|whatsgolden', 'juvenile|slowmotion', 'mop|anteup',
+  'peterock|grownmansport', 'atc|aroundtheworld', 'atc|myheartbeatslikeadrum', 'frenchaffair|myheartgoesboom',
+  'loft|summersummer2022', 'loft|freeme', 'go|letsallchantclubchant', 'odyssey|talktome', 'prezioso|tellmewhymix',
+  'carlcox|iwantyouforever', 'djmisjahdjtim|access', 'cosmicgate|firewire', 'lexykpaul|thegreatestdj',
+  'mellowtrax|outaspace', 'tomcraft|prosac', 'vernon|wonderer', 'elektrochemielk|bassheavy', 'hex|alrighttolove',
+  'raygod|releaseoffantasy', 'spiritofsound|combinationofsound', 'happyravers|hardcoredreams', 'powernation|myhouse',
+  'mallinaga|sunrise', 'crashdïet|generationwild', 'heat|nationwide', 'heat|neverletgo',
+  'hardcoresuperstar|moonshine', 'hollywoodrose|recklesslife', 'johndivatherocketsoflove|lolita',
+  'johndivatherocketsoflove|voodoosexandvampires', 'johndivatherocketsoflove|wildlife', 'kissindynamite|ecstasy',
+  'kissindynamite|glorydays', 'kissindynamite|ivegotthefire', 'kissindynamite|moneysexpower',
+  'kissindynamite|queenofthenight', 'steelpanther|deathtoallbutmetal', 'steelpanther|eyesofapanther',
+  'thedarkness|ibelieveinathingcalledlove', 'thedarkness|japaneseprisoneroflove', 'thedarkness|motorheart',
+  'thedarkness|rockandrollpartycowboy', 'thepoodles|metalwillstandtall', 'thepoodles|nightofpassion',
+  'petshopboys|westendgirls', 'jamieprincipalpetetongjulesbuckleytheheritageorchestra|yourlove',
+]);

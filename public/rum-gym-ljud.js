@@ -80,18 +80,20 @@ function bygg() {
 
   // ---------- radion ----------
 
-  // k: kanalen som är laddad, res: ur reserven, klar: den hörs, haft: den har hörts sedan den valdes
-  const Ra = { k: null, res: false, klar: false, haft: false, drar: false, laddT: 0, omT: 0, vaktT: 0, nyT: 0, fel: 0, slappT: 0 };
+  // k: kanalen som är laddad, res: reserven som hörs i stället (0: kanalen själv), sparr: hur länge var och en av dem ska hoppas över,
+  // klar: den hörs, haft: den har hörts sedan den valdes
+  const Ra = { k: null, res: 0, sparr: [], klar: false, haft: false, drar: false, laddT: 0, omT: 0, vaktT: 0, fel: 0, slappT: 0 };
   function narmast(p = S.p) { const f = fAv(p); let k = null; let d = Infinity; for (const x of KANALER) { const e = Math.abs(x.f - f); if (e < d) { d = e; k = x; } } return { k, d }; }
-  function ladda(k, res = false) {
-    clearTimeout(Ra.omT); Ra.k = k; Ra.res = res && Boolean(k.reserv); Ra.klar = false; A.radio.el.src = Ra.res ? k.reserv : k.url; kor(A.radio.el);
-  }
-  function slappRadio() { clearTimeout(Ra.laddT); clearTimeout(Ra.omT); clearTimeout(Ra.vaktT); clearTimeout(Ra.nyT); Ra.k = null; Ra.klar = Ra.haft = false; Ra.fel = 0; if (A.radio) tom(A.radio); }
+  const kallan = (k, i) => (i ? k.reserv[i - 1] : k); const antal = (k) => 1 + (k.reserv || []).length;
+  // den första som varken är trasig eller spelar något nyare än nittiotalet
+  function basta(k) { const n = antal(k); const nu = Date.now(); for (let i = 0; i < n; i++) if (!(Ra.sparr[i] > nu)) return i; return (Ra.res + 1) % n; }
+  function ladda(k, res = 0) { clearTimeout(Ra.omT); Ra.k = k; Ra.res = res; Ra.klar = false; A.radio.el.src = kallan(k, res).url; kor(A.radio.el); }
+  function slappRadio() { clearTimeout(Ra.laddT); clearTimeout(Ra.omT); clearTimeout(Ra.vaktT); Ra.k = null; Ra.klar = Ra.haft = false; Ra.fel = 0; if (A.radio) tom(A.radio); }
   function radioHande(h) {
     if (!Ra.k || !A.radio.el.getAttribute('src')) return;
     if (h === 'playing') { Ra.klar = Ra.haft = true; Ra.fel = 0; } else Ra.klar = false;
-    // (svarar den inte provas den andra adressen, och sedan den första igen)
-    if (h === 'error' || h === 'ended') { Ra.fel++; const k = Ra.k; clearTimeout(Ra.omT); Ra.omT = setTimeout(() => { if (Ra.k === k) ladda(k, !Ra.res); }, Ra.fel < 2 ? 50 : 5000); }
+    // (svarar den inte tar nästa över, och efter fem minuter provas den igen)
+    if (h === 'error' || h === 'ended') { Ra.fel++; const k = Ra.k; clearTimeout(Ra.omT); Ra.sparr[Ra.res] = Date.now() + 300000; Ra.omT = setTimeout(() => { if (Ra.k === k) ladda(k, basta(k)); }, Ra.fel < 3 ? 50 : 5000); }
     radion();
   }
   // Var visaren står, och vad som ska höras där
@@ -99,22 +101,27 @@ function bygg() {
     if (!c) return;
     if (!S.pa || tystad || S.lage !== 'radio') { param(A.radio.g.gain, 0, 0.02); param(A.brus.gain, 0, 0.02); if (Ra.k) slappRadio(); return; }
     const { k, d } = narmast(); const s = 1 - mjuk(LASA, TAPPA, d);
-    if (s > 0.02 && Ra.k !== k) { clearTimeout(Ra.laddT); clearTimeout(Ra.slappT); Ra.slappT = 0; const byt = () => { if (!S.pa || tystad || S.lage !== 'radio' || narmast().k !== k || Ra.k === k) return; Ra.haft = false; Ra.fel = 0; clearTimeout(Ra.nyT); ladda(k); vakta(k); radion(); }; if (Ra.drar) Ra.laddT = setTimeout(byt, 240); else { byt(); return; } } else if (s <= 0.02 && Ra.k && !Ra.slappT) Ra.slappT = setTimeout(() => { Ra.slappT = 0; if (narmast().d > TAPPA) slappRadio(); }, 4000);
+    if (s > 0.02 && Ra.k !== k) { clearTimeout(Ra.laddT); clearTimeout(Ra.slappT); Ra.slappT = 0; const byt = () => { if (!S.pa || tystad || S.lage !== 'radio' || narmast().k !== k || Ra.k === k) return; Ra.haft = false; Ra.fel = 0; Ra.sparr = []; ladda(k); vakta(k); radion(); }; if (Ra.drar) Ra.laddT = setTimeout(byt, 240); else { byt(); return; } } else if (s <= 0.02 && Ra.k && !Ra.slappT) Ra.slappT = setTimeout(() => { Ra.slappT = 0; if (narmast().d > TAPPA) slappRadio(); }, 4000);
     const ratt = Ra.k === k; const hors = ratt && Ra.klar;
     param(A.radio.g.gain, hors ? s : 0, 0.05); param(A.brus.gain, 0.2 * (1 - (ratt && Ra.haft ? s : ratt ? s * 0.8 : 0)), 0.05);
   }
-  // Det som spelas just nu, ur kanalens egen lista. En låt som är nyare än nittiotalet: reservkanalen tills den är slut.
-  async function vakta(k) {
-    clearTimeout(Ra.vaktT); if (!k.logg || !k.reserv) return;
+  // Till när det som spelas just nu är nyare än nittiotalet, ur kanalens egen lista (0: det är det inte)
+  async function nyTill(logg) {
     try {
-      const r = await fetch(`https://iris-${k.logg[0]}.loverad.io/flow.json?station=${k.logg[1]}&offset=1&count=2&ts=${Math.floor(Date.now() / 1000)}`); const d = await r.json(); if (Ra.k !== k) return;
+      const r = await fetch(`https://iris-${logg[0]}.loverad.io/flow.json?station=${logg[1]}&offset=1&count=2&ts=${Math.floor(Date.now() / 1000)}`); const d = await r.json(); const nu = Date.now();
       for (const e of (d.result && d.result.entry) || []) {
         const l = e.song && e.song.entry && e.song.entry[0]; const a = l && l.artist && l.artist.entry && l.artist.entry[0]; if (!a || !NYA.has(latnyckel(a.name, l.title))) continue;
-        const slut = Date.parse(e.airtime) + (Number(e.duration) || 240) * 1000 + 12000 - Date.now(); if (slut <= 0 || slut > 900000) continue;
-        if (!Ra.res) { ladda(k, true); radion(); } clearTimeout(Ra.nyT); Ra.nyT = setTimeout(() => { if (Ra.k === k && Ra.res) { ladda(k); radion(); } }, slut); break;
+        const slut = Date.parse(e.airtime) + (Number(e.duration) || 240) * 1000 + 12000; if (slut > nu && slut < nu + 900000) return slut;
       }
     } catch { /* då spelas kanalen som den är */ }
-    if (Ra.k === k) Ra.vaktT = setTimeout(() => vakta(k), 20000);
+    return 0;
+  }
+  // En låt som är nyare än nittiotalet: reserven tills den är slut. Reserverna har egna listor, som läses likadant.
+  async function vakta(k) {
+    clearTimeout(Ra.vaktT); const n = antal(k); if (n < 2) return;
+    for (let i = 0; i < n; i++) { const till = await nyTill(kallan(k, i).logg); if (Ra.k !== k) return; if (till) Ra.sparr[i] = Math.max(till, Ra.sparr[i] || 0); if (!(Ra.sparr[i] > Date.now())) break; }
+    const i = basta(k); if (i !== Ra.res) { ladda(k, i); radion(); }
+    Ra.vaktT = setTimeout(() => vakta(k), 15000);
   }
 
   // ---------- bandet ----------

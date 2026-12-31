@@ -2803,6 +2803,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome i 24
   simulerade timmar, mot 21 i den större lokalen: övningarna görs lika ofta, men någon tränger sig rakt förbi en annan ungefär
   var fjärde timme (förut var tjugonde), och två gånger blev någon stående i över två minuter. Inte provat i en riktig telefon.
+- **Kassetter och radiokanaler i gymmet (2026-12-31, användarens önskemål):** "Kan du ordna så att man kan välja kassetter och
+  radiokanaler i stereon där i källaren och att man då kan lyssna på musik som passar källarträningen. Tänk på att det är
+  90-tal - och att det inte får vara nyare musik än det". Se *Stereon* under [Gymmet](#gymmet). Provat i headless Chrome i
+  dator- och telefonstorlek, stående och liggande, med uppmätt ljud. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -9178,7 +9182,26 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   öronen, skägget slutar i strån längs käken, håret släpper inte igenom huden, lemmarna smalnar av utan kulor i lederna och
   shortsen har hela ben. Armen får sträckas upp till en tredjedel (`TANJ`) hellre än att handen släpper det den håller i.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
-  (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
+  (Wake Lock).
+- **Stereon** (2026-12-31, användarens önskemål): ett klick på den går fram till den. Till vänster hänger en lapp med åtta
+  radiokanaler, till höger ett ställ med åtta kassetter, och på apparaten finns på/av, skalan, volymen och fyra tangenter.
+  Väljer man en kanal åker visaren dit, och den ringas in på lappen. Väljer man en kassett matas den gamla ut och flyger
+  tillbaka till sitt fack. I telefonen är raderna för små att träffa från stereon, så där går kameran vidare till lappen
+  eller stället, med ett tryck eller ett svep, och tillbaka när man har valt. Lysdioderna och högtalarna följer ljudet.
+  - **Filerna:** [rum-gym-banden.js](public/rum-gym-banden.js) (kassetterna och kanalerna),
+    [rum-gym-ljud.js](public/rum-gym-ljud.js) (ljudet), [rum-gym-stereo.js](public/rum-gym-stereo.js) (måtten och det som
+    rör sig), [rum-gym-stereo-nara.js](public/rum-gym-stereo-nara.js) (knapparna och kameran) och
+    [scripts/rum/gym-stereo.js](scripts/rum/gym-stereo.js) (det som bakas in i bilden). Ändras lappens eller kassetternas
+    text måste `dator`, `dator-band` och de andra vyerna räknas om.
+  - **Aldrig nyare än nittiotalet.** Kassetterna är konserter från 1989 till 1999 ur Internet Archives konsertsamling, där
+    banden själva har sagt ja till att de sprids. Kanalerna är nittiotalskanaler, men de smyger in enstaka nyare låtar.
+    Därför läses kanalens egen låtlista var tjugonde sekund (`vakta`), och är låten från 2000 eller senare (`NYA`) hörs en
+    reservkanal tills den är slut. `NYA` kommer ur sexton dagars låtlistor, där varje låts år är uppslaget.
+  - **Ljudet** går genom Web Audio: kassetterna är jämnade i styrka (`NIVA`), en låt som inte går att hämta hoppas över, och
+    svarar inte kanalen spelas reserven. Affärens radio tystnar när man går ner och sätts på igen när man går upp. Det som
+    var på och volymen finns kvar till nästa besök (`localStorage`, `rum-gym-stereo`).
+  - **Kameran** står still och bilden flyttas i stället i sidled, så att den bakade bilden stämmer hela vägen (`tg` och
+    `mitt`). I provläget: `__gym.LJUD` och `__gym.STN`.
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (håller i
   stången hela vägen, nickar för varje repetition och tar i om den sista fastnar), och den tredje med marklyft på plattformen.
   Efter setet applåderar passaren, och sedan lottas vem som har bänken härnäst, se *Passet*. Går någon till mattan lägger hen tillbaka stången först, och
