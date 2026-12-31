@@ -2803,6 +2803,10 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   *Möbleringen* under [Gymmet](#gymmet). Mätt i headless Chrome i 24
   simulerade timmar, mot 21 i den större lokalen: övningarna görs lika ofta, men någon tränger sig rakt förbi en annan ungefär
   var fjärde timme (förut var tjugonde), och två gånger blev någon stående i över två minuter. Inte provat i en riktig telefon.
+- **Kassetter och radiokanaler i gymmet (2026-12-31, användarens önskemål):** "Kan du ordna så att man kan välja kassetter och
+  radiokanaler i stereon där i källaren och att man då kan lyssna på musik som passar källarträningen. Tänk på att det är
+  90-tal - och att det inte får vara nyare musik än det". Se *Stereon* under [Gymmet](#gymmet). Provat i headless Chrome i
+  dator- och telefonstorlek, stående och liggande, med uppmätt ljud. Inte provat i en riktig telefon.
 
 ## Arkitektur
 
@@ -5687,9 +5691,26 @@ bilderna är ritade.
 Ansiktsbilderna (`rum/ansikte-*.svg` och DJ:s mun i `rum/skagg-dj.svg`) görs om i webbläsaren
 för läget (`uttryck` och `skaggUttryck`): munnen och vecken runt den ritas om, ögonbrynen vrids
 kring ytterändan, ett ögonlock i hudens färg läggs över ögat och rodnaden tonas ner eller upp.
-Ögonen har samma uppbyggnad som förut, så att blinkningen (`blundar`) görs av det nya ansiktet.
-Bilderna för läget byggs när det ändras (sju till som mest: ansiktena, deras blinkningar och
-skägget) och de förra släpps; skrattar de åt ett skämt är det de vanliga skrattbilderna.
+Bilderna för läget byggs när det ändras (ansiktena och skägget) och de förra släpps; skrattar de åt
+ett skämt är det de vanliga skrattbilderna.
+
+**Minerna rör sig** (2026-12-31, [public/rum-min.js](public/rum-min.js), användarens önskemål: "Kan du göra
+övergången mellan våra emotioner mer naturliga - både i källaren och baren"). Förut tonades den ena bilden över i den
+andra, så att man såg två munnar och dubbla ögonbryn mitt i bytet, och blinkningen bytte bild tvärt. Nu flyttar sig
+ögonen, brynen och munnen dit de ska. Affären och gymmet använder samma kod:
+
+- **Dragen:** varje min har tjugo tal som säger var ögonlocken, blicken, munnen och brynen sitter i bilden (`drag` i
+  rum-uttryck.js, `dragen` i rum-gym-tungt.js). Skuggaren (`minMat`) drar både den gamla och den nya bilden dit dragen är
+  just nu, så att de ligger på samma ställe medan den ena tonas över i den andra. Ett nytt läge eller en ny ritning måste få
+  egna drag, annars syns två munnar igen. Insidan av ögat och munnen tas ur den bild där de är öppna.
+- **Rörelsen** (`minspel`): dragen är fjädrar som räknas ut exakt, så att de går likadant i alla bildtakter, och en ny min
+  mitt i en annan fortsätter därifrån ansiktet är. Ögonen kommer först, sedan brynen och sist munnen, med ena sidan strax före
+  den andra. Ofta kommer en blinkning när minen byts, och blicken flyttas bakom ögonlocket. Huvudet följer med en aning
+  (`vila`), men inte när det redan rör sig av något annat.
+- **Farten:** ett skratt kommer fort och lägger sig långsamt, och stämningarna tar ett par sekunder (`KANSLA.min`). I
+  gymmet har varje min sin egen tid (`TID` i rum-gym-tungt.js).
+- **Blinkningen** drar ner ögonlocket i samma bild. De särskilda blinkningsbilderna behövs inte längre, så det är färre
+  bilder att rita och ha i minnet. När ansiktet är stilla ser det ut precis som förut.
 
 **Nerverna under matcherna** (2026-11-16, `nerverLage` i rum.js, `NERV` och `nervKropp` i rum-3d.js;
 användarens önskemål: "Kan du göra så att vi ibland ser nervösa ut när vi följer matcherna live … vissa resultat
@@ -8875,6 +8896,24 @@ arbete från ~300 till ~65–120 ms/s (headless Chrome, `?rum-kval=1`, regn på 
 ungefär som förut. Med `prefers-reduced-motion` står allt still och ingen går förbi. `?rum-fasad` öppnar den direkt
 (för bilder, med `?rum-t` står allt det som rör sig på den tiden).
 
+**Grannarna ovanför affären (2026-12-31, användarens önskemål: "kan du ordna så att det händer mer i de här
+fönstrena"):** bakom fönstren bor det folk ([public/rum-fasad-grannar.js](public/rum-fasad-grannar.js),
+`RumFasadGrannar`). Förut var det en siluett, en gardin eller en adventsljusstake som stod still. Samma människor bor
+kvar i samma fönster (`BOR`, `HEM`): tanten med katten till vänster, farbrorn med älghornet på balkongen, familjen till
+höger, och högre upp ett par, en som gympar, en med kikare, en fönsterputsare, en student och en som läser.
+
+- **Det som händer** (`STUND`, en funktion per sak): tanten vattnar, stickar, spanar bakom gardinen och lutar sig ut över en
+  kudde, katten knuffar på krukan; farbrorn röker (under paraply när det regnar), piskar mattan, dirigerar och fyller i
+  kupongen; barnet ritar i imman, gömmer sig bakom gardinen och vinkar, och på natten går pappan av och an med den minsta.
+  Ibland pratar tanten och farbrorn från var sitt fönster (`samtalT`, `samtalF`). På nyårsnatten står alla där med hatt
+  och glas (`nyar`).
+- **Efter klockan och vädret** (`nar`, `lagt`): lottat i block om tre minuter ur dygnets sekunder, så att alla som tittar
+  ser samma sak. Våningen närmast affären har korta pauser, de andra längre (`GLEST`), så att ungefär hälften är tomma. De
+  flesta släcker och sover på natten. Lampor och blickar glider (`mjukt`, `MINNE`), också när fasaden byggs om.
+- **Egen duk** (`rf-grannar`) ovanpå kvällens mörker men bakom regnet, klippt efter bågarna. Rummen, gardinerna och krukorna
+  är färdiga bilder tills något i dem ändras (`bilden`); bara den som rör sig ritas. I telefonstorlek med processorn ×4
+  går huvudtrådens arbete från 160 till 186 ms/s, i samma takt som förut. Med `prefers-reduced-motion` står de still.
+
 **Gänget i fönstret hackar inte (2026-11-16, användarens önskemål):** gänget utifrån ritades bara var 110:e ms i datorn
 och var 240:e i telefonen (9 och 4 bilder i sekunden, medan regnet och de som går förbi rörde sig 24–30 gånger), och
 varje gång hela gängets duk, två till tre gånger fler bildpunkter än det som kopierades. Nu:
@@ -9041,7 +9080,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   gången, hållningen, andningen och minen, och den som är slut passar ingen vid bänken. Sju miner i halva storleken,
   droppar som faller och blir fläckar på golvet, och svett på tröjan: det syns utan färg också. Allt skapas vid start, och
   dropparna ritas bara när någon svettas.
-- **Proffsminerna** (2026-12-30, `MINER` i rum-gym-tungt.js): i affären är ansiktena ritade glada, men här nere är de tre
+- **Proffsminerna** (2026-12-30, `MINER` i rum-gym-tungt.js; hur de går från den ena till den andra står under *Minerna rör sig*): i affären är ansiktena ritade glada, men här nere är de tre
   proffs. Vardagsminen (`bas`) är samlad: låga bryn, stadig blick och stängd, rak mun. Ingen skrattar i gymmet. Den som
   är nöjd (`skratt`, namnet är kvar från affären) höjer ena ögonbrynet och drar ena mungipan en aning uppåt. Var och en har
   sina egna bryn (`LYFT`). Ansträngningen, tröttheten och ilskan ser ut som förut. En min som inte finns blir `bas`.
@@ -9178,7 +9217,28 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   öronen, skägget slutar i strån längs käken, håret släpper inte igenom huden, lemmarna smalnar av utan kulor i lederna och
   shortsen har hela ben. Armen får sträckas upp till en tredjedel (`TANJ`) hellre än att handen släpper det den håller i.
 - **Klockan:** vilan mellan seten, 1:30 ner till noll med pip och vibration. Skärmen slocknar inte medan gymmet är öppet
-  (Wake Lock). **Bandspelaren** är samma radio som i affären (`RumRadio.kraft`).
+  (Wake Lock).
+- **Stereon** (2026-12-31, användarens önskemål): ett klick på den går fram till den. Till vänster hänger en lapp med åtta
+  radiokanaler, till höger ett ställ med åtta kassetter, och på apparaten finns på/av, skalan, volymen och fyra tangenter.
+  Väljer man en kanal åker visaren dit, och den ringas in på lappen. Väljer man en kassett matas den gamla ut och flyger
+  tillbaka till sitt fack. I telefonen är raderna för små att träffa från stereon, så där går kameran vidare till lappen
+  eller stället, med ett tryck eller ett svep, och tillbaka när man har valt. Lysdioderna och högtalarna följer ljudet.
+  - **Filerna:** [rum-gym-banden.js](public/rum-gym-banden.js) (kassetterna och kanalerna),
+    [rum-gym-ljud.js](public/rum-gym-ljud.js) (ljudet), [rum-gym-stereo.js](public/rum-gym-stereo.js) (måtten och det som
+    rör sig), [rum-gym-stereo-nara.js](public/rum-gym-stereo-nara.js) (knapparna och kameran) och
+    [scripts/rum/gym-stereo.js](scripts/rum/gym-stereo.js) (det som bakas in i bilden). Ändras lappens eller kassetternas
+    text måste `dator`, `dator-band` och de andra vyerna räknas om.
+  - **Aldrig nyare än nittiotalet.** Kassetterna är konserter från 1989 till 1999 ur Internet Archives konsertsamling, där
+    banden själva har sagt ja till att de sprids. Kanalerna är nittiotalskanaler, men de smyger in enstaka nyare låtar,
+    hårdrockskanalen nästan var tionde. Därför läses kanalens egen låtlista var femtonde sekund (`vakta`), och är låten från
+    2000 eller senare (`NYA`) hörs en åttiotalskanal tills den är slut. Reservernas listor läses likadant. `NYA` kommer ur
+    sexton dagars låtlistor, där varje låts år är uppslaget. En kanal utan låtlista går inte att vakta, och därför är
+    ingen sådan med. Lägger en kanal in en ny låt som inte står i `NYA` hörs den ändå.
+  - **Ljudet** går genom Web Audio: kassetterna är jämnade i styrka (`NIVA`), en låt som inte går att hämta hoppas över, och
+    svarar inte kanalen tar reserven över. Affärens radio tystnar när man går ner och sätts på igen när man går upp. Det som
+    var på och volymen finns kvar till nästa besök (`localStorage`, `rum-gym-stereo`).
+  - **Kameran** står still och bilden flyttas i stället i sidled, så att den bakade bilden stämmer hela vägen (`tg` och
+    `mitt`). I provläget: `__gym.LJUD` och `__gym.STN`.
 - **Gänget tränar av sig självt och byter plats:** en i bänkpressen, en på pallen bakom som passar (håller i
   stången hela vägen, nickar för varje repetition och tar i om den sista fastnar), och den tredje med marklyft på plattformen.
   Efter setet applåderar passaren, och sedan lottas vem som har bänken härnäst, se *Passet*. Går någon till mattan lägger hen tillbaka stången först, och

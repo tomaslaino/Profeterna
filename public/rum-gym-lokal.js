@@ -16,7 +16,7 @@
 // ÄNDRAS NÅGOT SOM STÅR STILL (stomme här, MATTEN i rum-gym.js, sakerna och ytorna i scripts/rum/gym-saker.js):
 // kör node scripts/rum/gym.mjs, annars stämmer inte bilden med det som rör sig.
 //
-//   lokal(v, { MATT }) → löfte om { scen, stang, tavla, klocka, bandspelare, klot, tick, … }
+//   lokal(v, { MATT }) → löfte om { scen, stang, tavla, klocka, stereo, ovan, klot, tick, … }
 //     v: verkstaden i rum-3d.js (gängets duk och byggare)
 //     MATT: var allt står (MATTEN i rum-gym.js)
 //     frys, stilla: en fast tid i sekunder (?rum-t), och utan rörelser: fönstret (rum-gym-fonster.js)
@@ -28,7 +28,7 @@
 //     tavla.rita(data, streck, jag)   krittavlan: { DL: { kvar, gjort } … }; streck { vem, p }: strecket som dras just nu;
 //                                jag: den du är
 //     klocka.satt(text, svag)    siffrorna
-//     bandspelare.pa(true)       lampan
+//     stereo                     det som rör sig på stereon (rum-gym-stereo.js)
 //     klot(i, x, y, z, r)        något runt som skymmer ljuset nära en yta (i: vilket)
 //     sula(i, p, lut, vr)        en skosula, för den smala skuggan precis där den möter golvet
 //     tick(t)                    droppen, de som går förbi fönstret och den trötta glödlampan
@@ -36,6 +36,7 @@
 import { gatan } from './rum-gym-fonster.js';
 
 import { spegelPlan, spegeln } from './rum-gym-spegel.js';
+import { stereoStomme, stereo3d, naraVyn } from './rum-gym-stereo.js';
 
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
@@ -44,11 +45,13 @@ export const RAND = 178; // den svarta randen på väggen, i cm
 // som syns i ett vanligt fönster, så att de räcker när fönstret är högre eller bredare och när man ser sig om åt sidorna
 // (rum-gym-svep.js, kant i MATTEN). W: bildens bredd (högst 4096, mer tar inte alla grafikkort).
 // -nere: vyn vid mattan (nere i MATTEN). -spegel: rummet i spegeln, sett från andra sidan glaset (rum-gym-spegel.js). exp: ljusare än rummet (0.8), som när ögat vänjer sig i en mörk vrå.
-export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
+export const VY = { dator: { tw: 0.68, th: 0.42, W: 3944 }, 'dator-nere': { tw: 0.77, th: 0.42, W: 2860 }, 'dator-sten': { tw: 0.86, th: 0.57, W: 2860, exp: 1.75 }, 'dator-affisch': { tw: 0.86, th: 0.57, W: 2860, exp: 1.85 }, 'dator-band': { tw: 0.6, th: 0.36, W: 3200, exp: 1.5 }, 'dator-spegel': { tw: 0.26, th: 0.2, W: 1040 } };
 // Affischerna man kan gå fram till, och vyn framför dem: rakt framifrån, med hela
 // affischen och lite av väggen runt om. minst: så brett att affischen ryms på bredden också i telefonen.
-export const NARA = ['sten', 'affisch'];
+// (band: stereon, där vyn sedan flyttas efter det man gör: rum-gym-stereo-nara.js)
+export const NARA = ['sten', 'affisch', 'band'];
 export function naraVy(MATT, id) {
+  if (id === 'band') return naraVyn(MATT);
   const A = MATT[id]; const D = 320; const h = (A.w / 0.7) * 0.625; const y = A.y - A.w * 0.03;
   return { fov: (2 * Math.atan(h / D)) / DEG, p: [A.x, y, MATT.BAK + D], m: [A.x, y, MATT.BAK], minst: (A.w * 0.55) / h };
 }
@@ -232,7 +235,9 @@ export function stomme(kit, { MATT }, mat) {
   }
   // mattan för armhävningarna
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);
-  return { grupp, nat, lada, pinne, plan, V };
+  // stereon på hantelstället, och kassettstället bredvid (rum-gym-stereo.js)
+  const { hantlar } = stereoStomme({ THREE, nat, lada, svarv, V, pinne, grupp }, MATT);
+  return { grupp, nat, lada, pinne, plan, V, hantlar };
 }
 export const FONSTER = [190, 74];
 
@@ -492,6 +497,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
 
   // Bilden av väggen från nära håll hämtas när man går fram, och en i taget ligger på grafikkortet.
   const affischer = Object.fromEntries(NARA.filter((id) => MATT[id]).map((id) => {
+    if (id === 'band') return [id, { K: naraVy(MATT, id), ruta: [] }]; // (rum-gym-stereo-nara.js)
     const A = MATT[id]; const w = A.w / 2; const h = A.w / 1.4;
     return [id, { K: naraVy(MATT, id), ruta: [[-w, h], [w, h], [-w, -h], [w, -h]].map(([x, y]) => V(A.x + x, A.y + y, BAK + 2)) }];
   }));
@@ -506,11 +512,9 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     x.loft.catch(() => { if (nu3 === x) nu3 = null; });
     return x.loft;
   }
-  // (högtalarnas koner sitter en bit ut från bilden av bandspelaren, och skulle glida av den på vägen)
   // m: 0 där man var, 1 framme; syns: hur mycket av bilden som har hunnit tona fram sedan den kom
   function nara(m, syns = 1) {
     const x = Math.max(0, Math.min(1, (m - 0.1) / 0.6)); yta.uniforms.uMix3.value = nu3 && nu3.klar ? x * x * (3 - 2 * x) * syns : 0; yta.uniforms.uNara.value = m;
-    for (const k of [...konor, lampan]) k.visible = m < 0.05;
     // gänget tonas bort innan kameran är framme vid någon av dem
     const b = Math.max(0, Math.min(1, (m - 0.08) / 0.32)); const f = b * b * (3 - 2 * b); over.uniforms.uTackning.value = yta.uniforms.uFri.value = f; for (const q of ovanpa) q.visible = f > 0; SP.fri(f);
   }
@@ -721,21 +725,11 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     p.position.set(K.x, K.y, BAK + 12 + 10.6 * K.s); ror.add(p); igen(p);
   }
 
-  // Bandspelarens lampa och konerna, som rör sig med musiken (lådan är med i bilden)
-  const Bs = MATT.band;
-  const lampa = new THREE.MeshBasicMaterial({ color: '#3a0d08' });
-  const konor = []; let lampan = null;
-  {
-    const g = new THREE.Group(); g.position.set(Bs.x, Bs.y, Bs.z); g.rotation.y = Bs.vr || 0; ror.add(g);
-    const m = M('#565a5e', { metalness: 0.5, roughness: 0.4 });
-    for (const s of [-1, 1]) { const k = new THREE.Mesh(svarv(THREE, [[0, 2.4], [4.4, 1.7], [8.6, 0], [9.4, -0.6]], 24).rotateX(Math.PI / 2), m); k.position.set(s * 48, 40, 20.4); g.add(k); konor.push(k); }
-    const l = lampan = new THREE.Mesh(new THREE.SphereGeometry(1.9, 10, 8), lampa); l.position.set(0, 51.5, 19); g.add(l);
-  }
-  const bandspelare = {
-    spelar: false,
-    pa(x) { bandspelare.spelar = Boolean(x); lampa.color.set(x ? '#ff3b22' : '#3a0d08'); },
-    ruta: () => [[-75, 100], [75, 100], [-75, 0], [75, 0]].map(([x, y]) => V(Bs.x + x, Bs.y + y, Bs.z + 18)),
-  };
+  // Stereon: visaren, bandet i luckan, lysdioderna … (lådan är med i bilden). ovan: som igen, men den nya följer med den
+  // gamla (syns: när den ska vara med). Genomskinlig, för annars ritas den före bilden från nära håll och hamnar under.
+  // ton: lampornas ljus där, för det som inte är målat efter bilden.
+  function ovan(p, syns = null, ton = null) { const m = p.material.clone(); m.transparent = true; const q = new THREE.Mesh(p.geometry, m); q.renderOrder = 12; q.visible = false; q.onBeforeRender = () => { m.color.copy(p.material.color); if (ton) m.color.multiply(ton); m.opacity = syns && !syns() ? 0 : p.material.opacity * over.uniforms.uTackning.value; }; p.add(q); ovanpa.push(q); }
+  const stereo = stereo3d({ THREE, MATT, ror, ovan, LATT }); affischer.band.ruta = stereo.ruta();
 
   // ---------- det som rör sig av sig självt ----------
 
@@ -753,7 +747,6 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     // den trötta glödlampan över bänken blinkar till då och då
     const b = t % 23; const sl = (b > 11 && b < 11.09) || (b > 11.2 && b < 11.26);
     yta.uniforms.uBlink.value.w = sl ? 0.4 : 0;
-    if (bandspelare.spelar) for (const k of konor) k.scale.setScalar(1 + 0.05 * Math.max(0, Math.sin(t * 13.2)));
   }
   const klot = (i, x, y, z, rad) => { klotet[i].set(x, y, z, rad); };
   // (p: mitt under sulan, lut: hur mycket hälen är uppe, vr: åt vilket håll tån pekar)
@@ -770,5 +763,5 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   };
 
   return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, bandspelare, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+    affischer, nara, hamtaNara, slappNara, naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

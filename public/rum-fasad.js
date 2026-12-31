@@ -21,7 +21,8 @@
 // fönstrets form: skyltfönstret, dörren och skylten syns alltid, och i ett brett fönster bron och himlen,
 // i ett högt fler våningar och mer trottoar. Med mus går resten av gatan att dra fram (vida, drag). Det som står still är en SVG per lager som ritas om bara när
 // ljuset eller vädret ändras (sig); det som rör sig (de som går, speglingarna, regnet och snön, molnen och
-// barberarens stång) ritas i tre dukar i en takt (TAKT), och står still med prefers-reduced-motion.
+// barberarens stång) ritas i tre dukar i en takt (TAKT), och står still med prefers-reduced-motion. De som bor
+// ovanför affären, i fönstren, har en egen duk (rum-fasad-grannar.js).
 //
 //   RumFasad.bygg(rum, o) → { el, ny(), ut(), glas(duk), nara(pa, glid) } bygger fasaden i rum (.rum) och ritar den;
 //     nara(true) går kameran fram till löpsedelsstället, nara(false) tillbaka, nara() står den där; glas(duk)
@@ -581,54 +582,23 @@ window.RumFasad = (() => {
 
   // ---------- huset ----------
 
-  // Ett fönster på våningarna ovanför (cx mitten, y underkant): vita bågar med spröjs, himlen i glaset på
-  // dagen och tänt efter klockan, adventsljusstakar och stjärnor i advent, och ibland en fransk balkong.
-  const WARM = ['#ffd58a', '#ffc56b', '#f6e7c1', '#ffcf7a', '#a9c4ff'];
+  // Fönstren på våningarna ovanför: mitten (cx), underkanten (yb) och om det är en fransk balkong.
+  const FONSTREN = [[178, [-60, 690]], [-302, [330]], [-782, []]].flatMap(([yb, bal]) => [-420, -60, 330, 690, 1050].map((cx) => ({ cx, yb, balkong: bal.includes(cx) })));
+  // Ett sådant fönster: karmen, bågarna med spröjs, blecket och balkongräcket. Det som är innanför glaset – rummen, de
+  // som bor där, gardinerna och adventsljusen – ritas i en egen duk (rum-fasad-grannar.js, grannarna i rita); utan
+  // den är glaset mörkt, med himlen i.
   // ett rinnmärke på putsen, smalare nedåt (toningen rf-rinn står i huset)
   const rinn = (x, y, w, h) => `<path d="M${r1(x - w / 2)} ${y} Q${r1(x - w * 0.3)} ${r1(y + h * 0.6)} ${r1(x - w * 0.08)} ${r1(y + h)} L${r1(x + w * 0.1)} ${r1(y + h * 0.9)} Q${r1(x + w * 0.3)} ${r1(y + h * 0.5)} ${r1(x + w / 2)} ${y} Z" fill="url(#rf-rinn)"/>`;
-  function fonster(v, L, cx, yb, R, balkong) {
+  function fonster(v, L, cx, yb, balkong) {
     const w = 190;
     const h = 330;
     const x = cx - w / 2;
     const y = yb - h;
     const omf = puts('#eadfca', '#17130f', L);
-    const r = R(); const rc = R(); const rd = R();
-    const tand = r < L.tand;
     let s = `<rect x="${x - 22}" y="${y - 26}" width="${w + 44}" height="${h + 40}" fill="${omf}"/><rect x="${x - 30}" y="${y - 40}" width="${w + 60}" height="16" fill="${omf}"/>`;
     s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${mix(mix('#120e11', '#ffffff', 0.03), mix('#26303a', L.sky[1], 0.4), L.dag)}"/>`;
     if (L.dag > 0.2) s += `<path d="M${x} ${y} H${r1(x + w * 0.7)} L${x} ${r1(y + h * 0.6)} Z" fill="${L.sky[0]}" opacity="${r1(0.35 * L.dag)}"/>`;
-    if (tand) s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${WARM[(rc * 5) | 0]}" opacity="${r1(0.5 * (1 - 0.85 * L.dag))}"/>`;
-    // gardinerna
-    if (rd < 0.5) s += `<g fill="${tand ? mix('#f2e2c0', '#ffffff', L.dag) : '#e9e1d2'}" opacity="${r1(tand ? 0.6 : 0.45 * L.dag + 0.05)}"><path d="M${x + 4} ${y + 4} h${r1(w * 0.22)} q-10 ${r1(h * 0.5)} 6 ${r1(h - 8)} h${r1(-w * 0.22 - 6)} Z"/><path d="M${x + w - 4} ${y + 4} h${r1(-w * 0.22)} q10 ${r1(h * 0.5)} -6 ${r1(h - 8)} h${r1(w * 0.22 + 6)} Z"/></g>`;
-    // adventsstjärnor och ljusstakar
-    if (v.advent && rd > 0.4) {
-      const on = 1 - 0.5 * L.dag;
-      if (rc < 0.5) {
-        const sy = y + h * 0.4;
-        let pts = '';
-        for (let j = 0; j < 10; j++) { const a = -Math.PI / 2 + j * Math.PI / 5; const rr = j % 2 ? 11 : 26; pts += `${r1(cx + Math.cos(a) * rr)},${r1(sy + Math.sin(a) * rr)} `; }
-        s += `<line x1="${cx}" y1="${y}" x2="${cx}" y2="${r1(sy - 26)}" stroke="#222" stroke-width="1.2"/><circle cx="${cx}" cy="${r1(sy)}" r="50" fill="#ffb24a" opacity="${r1(0.35 * on)}"/><polygon points="${pts}" fill="#ffc874" opacity="${r1(0.55 + 0.45 * on)}"/>`;
-      } else {
-        const b = y + h - 4;
-        s += `<polygon points="${x + 18},${b} ${x + w - 18},${b} ${cx},${b - 46}" fill="#1c140c" opacity=".85"/>`;
-        for (let j = 0; j < 7; j++) { const t = j / 6; s += `<rect x="${r1(x + 24 + t * (w - 48) - 2)}" y="${r1(b - (1 - Math.abs(t - 0.5) * 2) * 40 - 14)}" width="4" height="12" fill="#f3ead9"/><circle cx="${r1(x + 24 + t * (w - 48))}" cy="${r1(b - (1 - Math.abs(t - 0.5) * 2) * 40 - 18)}" r="4" fill="#fff0b4" opacity="${r1(0.5 + 0.5 * on)}"/>`; }
-        s += `<ellipse cx="${cx}" cy="${r1(b - 30)}" rx="70" ry="40" fill="#ffc874" opacity="${r1(0.25 * on)}"/>`;
-      }
-    }
-    // Grannarna: i några tända fönster sitter någon vid fönstret eller en katt bakom räcket, som siluetter mot
-    // ljuset inne, på kvällen (en egen följd per fönster och dag, så att det inte ändrar vilka som är tända)
     const RG = rng(Math.round(cx * 7 - yb * 3) + v.dag * 131 + v.manad * 17 + 7);
-    const vem = RG();
-    const sil = tand && L.dag < 0.5 ? r1(0.82 * (1 - L.dag * 2)) : 0;
-    if (sil && vem < 0.3) {
-      const hx = r1(cx + (RG() - 0.5) * 90);
-      const hy = yb - 102;
-      s += `<path d="M${hx - 46} ${yb} V${hy + 62} Q${hx - 44} ${hy + 36} ${hx - 18} ${hy + 32} Q${hx - 24} ${hy + 20} ${hx - 22} ${hy + 4} Q${hx - 18} ${hy - 22} ${hx} ${hy - 22} Q${hx + 19} ${hy - 22} ${hx + 21} ${hy + 2} Q${hx + 22} ${hy + 20} ${hx + 15} ${hy + 32} Q${hx + 44} ${hy + 38} ${hx + 48} ${hy + 64} V${yb} Z" fill="#160f0a" opacity="${sil}"/>`;
-    } else if (sil && vem < 0.45) {
-      const kx = r1(cx + (RG() - 0.5) * 120);
-      const ky = yb - 2;
-      s += `<g fill="#0b0908" stroke="#0b0908" opacity="${sil}"><path d="M${kx - 20} ${ky} Q${kx - 24} ${ky - 30} ${kx - 10} ${ky - 40} L${kx - 12} ${ky - 54} L${kx - 3} ${ky - 46} Q${kx + 2} ${ky - 48} ${kx + 6} ${ky - 46} L${kx + 12} ${ky - 55} L${kx + 12} ${ky - 40} Q${kx + 24} ${ky - 28} ${kx + 20} ${ky} Z" stroke="none"/><path d="M${kx + 18} ${ky - 2} Q${kx + 46} ${ky - 2} ${kx + 42} ${ky - 28}" fill="none" stroke-width="5" stroke-linecap="round"/></g>`;
-    }
     // bågarna: mittpost, tvärpost och spröjs
     const fr = mix('#2a2622', mix('#f4efe4', '#a6abb2', 0.25 * L.m), L.dag);
     const tv = y + h * 0.32;
@@ -796,10 +766,7 @@ window.RumFasad = (() => {
     for (let x = VARLD.x0 + 20; x < HORN; x += 110 + RP() * 200) rg += rinn(x, 248, 6 + RP() * 10, 40 + RP() * 110);
     s += rg;
     // fönstren på våningarna ovanför (de syns i höga fönster)
-    const RW = rng(23);
-    for (const [yb, bal] of [[178, [-60, 690]], [-302, [330]], [-782, []]]) {
-      for (const cx of [-420, -60, 330, 690, 1050]) s += fonster(v, L, cx, yb, RW, bal.includes(cx));
-    }
+    for (const { cx, yb, balkong } of FONSTREN) s += fonster(v, L, cx, yb, balkong);
     // hörnets kedjestenar
     let kedja = '';
     for (let y = VARLD.y0; y < 214; y += 64) kedja += `<rect x="${HORN - 52}" y="${y}" width="${(y / 64) % 2 ? 52 : 40}" height="58" fill="${list}"/>`;
@@ -1368,6 +1335,7 @@ window.RumFasad = (() => {
   const TAKT = LATT ? 24 : 30;
   // (medan en bil eller buss syns: de kör fort, och i 30 bilder i sekunden hoppar de på en stor skärm)
   const TAKT_GATA = LATT ? 30 : 60;
+  const GRANN_PX = LATT ? 1e6 : 1.6e6;
   const DEG = Math.PI / 180;
   // fram och tillbaka med mjuka vändningar (som ease-in-out alternate): 0 … 1 … 0 på 2·p sekunder
   const pendel = (t, p) => {
@@ -5951,7 +5919,7 @@ window.RumFasad = (() => {
   function ritaFram(R, t) {
     const { syn: V, L } = R;
     const c = R.fram;
-    const lista = deSomGar(R, t);
+    const lista = (R.gar = deSomGar(R, t));
     const iBild = (x) => x > V.x - 260 && x < V.x + V.w + 260;
     const bilar = R.bilar.some((b) => { const x = glidX(b.g, t); return x < DORR.x + DORR.w + 100 && x + b.w > FON.x - 100; });
     // (bilarna och bussarna på gatan framför, rum-fasad-gatan.js)
@@ -6013,6 +5981,11 @@ window.RumFasad = (() => {
   let livG = null;
   const livMatt = () => livG || (livG = { ...gataMatt(), ljus: randLjus });
 
+  // De som bor ovanför affären (rum-fasad-grannar.js): rummen bakom fönstren, vilka som bor där och vad de har för sig.
+  const GRANN = () => window.RumFasadGrannar || null;
+  // (tiden för dem: dygnets sekunder, så att alla som tittar ser samma sak hända på samma gång)
+  const DYGN0 = (performance.timeOrigin / 1000) % 86400;
+
   const bucket = (x, n) => Math.round(x * n) / n;
   function sig(V, v, L, o) {
     return [V.x, V.y, V.w, V.h, v.slag, bucket(v.mangd, 5), v.snotackt, v.blott, v.advent, v.arstid, lovet(v), v.timme >> 1, v.nyar,
@@ -6048,7 +6021,8 @@ window.RumFasad = (() => {
     // varje ombygge av scenen (rita) och varje gång man gick ut och in igen (ut). Scenens dukar, bilarnas och
     // molnens (dukarna).
     const slapp = (c) => { if (c && c.width) { c.width = 0; c.height = 0; } };
-    const dukarna = (R) => (R ? [R.fram && R.fram.canvas, R.nara && R.nara.c.canvas, R.nara && R.nara.skiss.canvas, R.bak && R.bak.canvas, R.barber && R.barber.canvas,
+    const dukarna = (R) => (R ? [R.fram && R.fram.canvas, R.nara && R.nara.c.canvas, R.nara && R.nara.skiss.canvas, R.bak && R.bak.canvas, R.barber && R.barber.canvas, R.grannar && R.grannar.c && R.grannar.c.canvas,
+      ...(R.grannar ? GRANN().dukar() : []),
       ...(R.bilar || []).map((b) => b.bild), ...((R.himlen && R.himlen.moln) || []).map((m) => m.bild)] : []);
     // (scenen i fönstrets punkter: F.k punkter per enhet i världen, passa)
     const duk = (cls, r, px) => `<canvas class="${cls}" width="${Math.max(1, Math.round(r.w * px))}" height="${Math.max(1, Math.round(r.h * px))}" style="left:${r1((r.x - F.W.x) * F.k)}px; top:${r1((r.y - F.W.y) * F.k)}px; width:${r1(r.w * F.k)}px; height:${r1(r.h * F.k)}px"></canvas>`;
@@ -6062,7 +6036,12 @@ window.RumFasad = (() => {
       // (och dukarnas bildpunkter, i steg om en åttondel: storleken på skärmen, tathet)
       const px = tathet(V);
       const s = `${sig(V, v, L, o)},${Math.round(px * 8)}`;
-      if (s === F.sig) return;
+      if (s === F.sig) {
+        // (grannarna följer klockan och ljuset ändå: någon tänder, någon går och lägger sig)
+        const g = F.ro && F.ro.grannar;
+        if (g) g.S = GRANN().bygg(F.W, v, L, gataMatt(), FONSTREN) || g.S;
+        return;
+      }
       F.sig = s;
       // (V fönstret som det står från början, W hela gatan som ritas: scenen är så bred, och kameran flyttas i den)
       const varX = F.V ? synX() - F.V.x : 0;
@@ -6093,8 +6072,12 @@ window.RumFasad = (() => {
       // (pyntets dukar: som de andra, men högst 1400 bildpunkter på fönstrets bredd)
       const pyntPx = Math.min(px, 1400 / FON.w);
       const pyntBild = pyntBilder(L, pyntPx);
+      // (grannarnas duk: över alla fönster som finns i scenen, högst GRANN_PX bildpunkter)
+      const grannS = GRANN() ? GRANN().bygg(W, v, L, gataMatt(), FONSTREN) : null;
+      const grannPx = grannS ? Math.min(px, Math.sqrt(GRANN_PX / (grannS.R.w * grannS.R.h))) : 0;
       const R = {
         px, V, L, bakR, himlen, bred,
+        grannar: grannS ? { S: grannS, r: grannS.R, px: grannPx, c: null } : null,
         // (den del som syns just nu: rorelse)
         syn: { x: V.x, y: V.y, w: V.w, h: V.h },
         folk: lugn ? null : folket(W, v, L),
@@ -6135,6 +6118,8 @@ window.RumFasad = (() => {
         stallHtml(stallet(v, L, o)) +
         portHtml() +
         svg(W, kvallsljus(W, v, L, o)) +
+        // (över kvällens mörker, så att det lyser i fönstren, men bakom dimman, regnet och snön)
+        (grannS ? duk('rf-grannar', grannS.R, grannPx) : '') +
         (L.dimma > 0.05 ? `<div class="rf-lager rf-dimma" style="background:${mix('#2a2622', '#aeb3b6', L.dag)}; opacity:${r1(0.32 * L.dimma)}"></div>` : '') +
         duk('rf-fram', { x: W.x, y: V.y, w: V.w, h: V.h }, px);
       F.glasR = { x: r1(glasX * sk), y: r1(glasY * sk), w: r1(FON.w * sk), h: r1(FON.h * sk) };
@@ -6147,6 +6132,7 @@ window.RumFasad = (() => {
       R.fram = scen.querySelector('.rf-fram').getContext('2d');
       R.bak = himlen ? scen.querySelector('.rf-bak').getContext('2d') : null;
       R.barber = barberR ? scen.querySelector('.rf-barber').getContext('2d') : null;
+      if (R.grannar) R.grannar.c = scen.querySelector('.rf-grannar').getContext('2d');
       F.ro = R;
       if (F.nara) naraDuk(true, false);
       F.sedelHtml = '';
@@ -6563,6 +6549,14 @@ window.RumFasad = (() => {
         const c = R.barber;
         c.setTransform(R.px, 0, 0, R.px, -BARBER.x * R.px, -BARBER.y * R.px);
         ritaBarber(c, calm() ? 0 : t);
+      }
+      // (grannarna: med prefers-reduced-motion står de still, som i en fast bild)
+      if (R.grannar && R.grannar.c && dags(R.sGrannar, TAKT)) {
+        R.sGrannar = ms;
+        const g = R.grannar;
+        const still = o.still != null || calm();
+        g.c.setTransform(g.px, 0, 0, g.px, -g.r.x * g.px, -g.r.y * g.px);
+        GRANN().rita(g.c, g.S, t, o.still != null ? t : t + DYGN0, (t) => (R.gar || deSomGar(R, t)).map(([f, , x]) => [x, f.dir]), { still, nu, syn: R.bred ? R.syn : null });
       }
     }
     function loop() {

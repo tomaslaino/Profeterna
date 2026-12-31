@@ -1,5 +1,5 @@
 /* Gymmet AK Tretton bakom porten på fasaden (rum-gym.js, gymmet i rum.js): gängets duk över hela fönstret, och
-   osynliga knappar (som går att svepa från, rum-gym-svep.js) över krittavlans rader, klockan och bandspelaren. Namnet och foten i rummet ligger över. */
+   osynliga knappar (som går att svepa från, rum-gym-svep.js) över krittavlans rader, klockan och stereon. Namnet och foten i rummet ligger över. */
 .rum-gym { position: absolute; inset: 0; z-index: 1; overflow: hidden; overflow: clip; background: #050605; contain: strict; touch-action: none; }
 .rum-gym canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
 /* mörkret i porten: täcker medan man går in och ut */
@@ -21,3 +21,13 @@
 /* (in genom porten: fasaden förstoras mot den medan det mörknar) */
 .rum-fasad.till-porten { transform-origin: var(--port-x) var(--port-y); transition: scale 0.42s cubic-bezier(0.5, 0, 0.75, 0.6); scale: 1.35; }
 @media (prefers-reduced-motion: reduce) { .gym-morker, .rum-fasad.till-porten { transition: none; } }
+/* Framme vid stereon (rum-gym-stereo-nara.js): genomskinliga knappar över delarna i bilden */
+.gym-stereo { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.gym-stereo[hidden] { display: none; }
+.gym-stereo > * { position: absolute; margin: 0; padding: 0; border: 0; background: none; border-radius: 4px; pointer-events: auto; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.gym-stereo > [hidden] { display: none; }
+.gym-stereo > .yta { cursor: default; }
+.gym-stereo > .dit { cursor: zoom-in; } .gym-stereo > .dit.yta { cursor: default; }
+.gym-stereo > .skala { cursor: ew-resize; } .gym-stereo > .vol { cursor: grab; border-radius: 50%; } .gym-stereo > .vol:active { cursor: grabbing; }
+.gym-stereo > :focus-visible { outline: 2px solid #f0d699; outline-offset: 1px; } .gym-stereo > .yta:focus-visible { outline: none; }
+@media (hover: hover) { .gym-stereo > .rad:hover { background: rgba(255, 250, 225, 0.1); } }
