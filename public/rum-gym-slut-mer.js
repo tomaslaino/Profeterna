@@ -6,8 +6,8 @@
 //
 // Och på andra ställen (PLATSER), där hen råkade vara när det tog slut:
 //
-//   vagg     glider ner längs väggen och blir sittande, ibland efter en stund med pannan mot den
-//   panna    står kvar så, med pannan mot väggen och armarna hängande
+//   vagg     glider ner längs väggen, lite i taget, och blir sittande
+//   panna    står med pannan och händerna mot väggen
 //   bank     sitter på bänken, glider av den och blir sittande på golvet med ryggen mot den
 //   over     faller fram över bänken och hänger där som en blöt handduk
 //   platt    sätter sig på plattformen med fötterna under stången
@@ -96,7 +96,7 @@ export function mer(G, H) {
     for (let x = -0.55; x < 0.7; x += 0.02) { const h = hu(x); const c = g.hc.position.clone().applyQuaternion(h).add(g.hg.position).applyQuaternion(P.q).add(P.h); const n = V(0, 0, -1).applyQuaternion(P.q.clone().multiply(h).invert()); if (c.z - Math.hypot(n.x * R.rx, n.y * R.ry, n.z * (R.rz + 3)) >= z + 1) { a = x; break; } }
     return hu(a + fram);
   }
-  // Pannan mot väggen och armarna hängande. S.z är väggen.
+  // Pannan mot väggen. S.z är väggen.
   STALL.panna = (o1, S, q = {}) => {
     const F = o1.F; const a = andas(o1); const m = matt(o1); const r = 0.1 * Math.sin(nu() * 0.33 + o1.fas); const T = F.torso - 10; const c = Math.cos(m.psi); const s = Math.sin(m.psi); 
     const b = { h: V(0, m.hy + 0.5 * a, m.hz), upp: V(0.02, c, -s), fram: V(0, -s, -c), ax: 1.8 * a - 2, kn: [V(-0.2, 0, -1), V(0.2, 0, -1)] };
@@ -164,7 +164,7 @@ export function mer(G, H) {
   const PLATSER = {
     vagg: {
       vikt: 1.3, nod: 'sten', kan: () => true,
-      plan(o1) { const W = vaggen(); const S = { x: W.x + lott(-6, 6), z: W.z + 47, vr: lott(-0.12, 0.05), y: 0 }; const T = lokal(S, bort(o1.F)); const P = { ...S, z: MATT.BAK, vr: 0 }; return { S, T, P, forst: Math.random() < 0.45 ? 'panna' : null, yta: [[S.x, S.z], [T.x, T.z]] }; },
+      plan(o1) { const W = vaggen(); const S = { x: W.x + lott(-6, 6), z: W.z + 47, vr: lott(-0.12, 0.05), y: 0 }; const T = lokal(S, bort(o1.F)); return { S, T, yta: [[S.x, S.z], [T.x, T.z]] }; },
       *gor(o1, pl, direkt) {
         const { S, T } = pl; const q = { u: 1, b: Math.random() < 0.5 ? 0 : 1 }; const st = () => STALL.vagg(o1, S, q); const till = q.b; o1.nere = true;
         if (!direkt) {
@@ -178,7 +178,7 @@ export function mer(G, H) {
     panna: {
       vikt: 0.8, nod: 'sten', kan: () => true,
       plan(o1) { const W = vaggen(); const m = matt(o1); const S = { x: W.x + lott(-8, 8), z: W.z, vr: 0, y: 0 }; const T = { x: S.x, z: S.z + m.fz + 4, vr: PI }; return { S, T, yta: [[S.x, S.z + m.hz], [T.x, T.z]] }; },
-      *gor(o1, pl, direkt) { const { S, T } = pl; o1.lutar = true; const st = () => STALL.panna(o1, S); if (direkt) o1.P = st(); else { min(o1, 'bas'); yield* blanda(o1, st, 1.1); } min(o1, 'slut'); const l = direkt ? lott(8, 18) : pl.kort || slump(13, 24); yield* hall(o1, st, (s) => s > l || o1.brytS()); o1.lutar = false; if (!pl.kort) yield* rest(o1, T, 1.1); else { plats(o1, T); min(o1, 'bas'); yield* blanda(o1, () => star(o1), 0.95); } },
+      *gor(o1, pl, direkt) { const { S, T } = pl; o1.lutar = true; const st = () => STALL.panna(o1, S); if (direkt) o1.P = st(); else { min(o1, 'bas'); yield* blanda(o1, st, 1.1); } min(o1, 'slut'); const l = direkt ? lott(8, 18) : slump(13, 24); yield* hall(o1, st, (s) => s > l || o1.brytS()); o1.lutar = false; yield* rest(o1, T, 1.1); },
     },
     bank: {
       vikt: 1.1, nod: 'bank', tar: 'bank', kan: () => !Bk.pressar && !Bk.passar,
