@@ -22,7 +22,7 @@ const TVA = 2 * Math.PI;
 const slaget = (b, n = 1.4) => (0.5 + 0.5 * Math.cos(TVA * b)) ** n;
 
 // Vad kanalerna och banden är för musik, och hur fort den brukar gå: [lägst, högst, vanligast] slag i minuten
-const SLAG = { rock: ['rock', 84, 156, 120], grunge: ['grunge', 78, 150, 112], hardrock: ['hardrock', 84, 156, 120], hiphop: ['hiphop', 76, 112, 93], eurodance: ['euro', 120, 152, 136], techno: ['dans', 118, 152, 134], rave: ['dans', 124, 172, 144], house: ['dans', 112, 134, 123], breakdance: ['hiphop', 96, 134, 114], disco: ['disko', 102, 136, 119], attiotal: ['euro', 98, 152, 122] };
+const SLAG = { rock: ['rock', 84, 156, 120], grunge: ['grunge', 78, 150, 112], hardrock: ['hardrock', 84, 156, 120], hiphop: ['hiphop', 76, 112, 93], eurodance: ['euro', 120, 152, 136], techno: ['dans', 118, 152, 134], rave: ['dans', 124, 172, 144], house: ['dans', 112, 134, 123], breakdance: ['hiphop', 88, 134, 114], disco: ['disko', 102, 136, 119], attiotal: ['euro', 98, 152, 122] };
 const BANDEN = { pumpkins: 'grunge', localh: 'grunge', candlebox: 'grunge', mudhoney: 'grunge', soundtrack: 'grunge', 311: 'hiphop', tomtom: 'disco' };
 const SOM = { acdc: 'hardrock' }; // (kanalen är samma sak som en annan)
 
