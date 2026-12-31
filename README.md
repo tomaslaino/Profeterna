@@ -8892,6 +8892,24 @@ arbete från ~300 till ~65–120 ms/s (headless Chrome, `?rum-kval=1`, regn på 
 ungefär som förut. Med `prefers-reduced-motion` står allt still och ingen går förbi. `?rum-fasad` öppnar den direkt
 (för bilder, med `?rum-t` står allt det som rör sig på den tiden).
 
+**Grannarna ovanför affären (2026-12-31, användarens önskemål: "kan du ordna så att det händer mer i de här
+fönstrena"):** bakom fönstren bor det folk ([public/rum-fasad-grannar.js](public/rum-fasad-grannar.js),
+`RumFasadGrannar`). Förut var det en siluett, en gardin eller en adventsljusstake som stod still. Samma människor bor
+kvar i samma fönster (`BOR`, `HEM`): tanten med katten till vänster, farbrorn med älghornet på balkongen, familjen till
+höger, och högre upp ett par, en som gympar, en med kikare, en fönsterputsare, en student och en som läser.
+
+- **Det som händer** (`STUND`, en funktion per sak): tanten vattnar, stickar, spanar bakom gardinen och lutar sig ut över en
+  kudde, katten knuffar på krukan; farbrorn röker (under paraply när det regnar), piskar mattan, dirigerar och fyller i
+  kupongen; barnet ritar i imman, gömmer sig bakom gardinen och vinkar, och på natten går pappan av och an med den minsta.
+  Ibland pratar tanten och farbrorn från var sitt fönster (`samtalT`, `samtalF`). På nyårsnatten står alla där med hatt
+  och glas (`nyar`).
+- **Efter klockan och vädret** (`nar`, `lagt`): lottat i block om tre minuter ur dygnets sekunder, så att alla som tittar
+  ser samma sak. Våningen närmast affären har korta pauser, de andra längre (`GLEST`), så att ungefär hälften är tomma. De
+  flesta släcker och sover på natten. Lampor och blickar glider (`mjukt`, `MINNE`), också när fasaden byggs om.
+- **Egen duk** (`rf-grannar`) ovanpå kvällens mörker men bakom regnet, klippt efter bågarna. Rummen, gardinerna och krukorna
+  är färdiga bilder tills något i dem ändras (`bilden`); bara den som rör sig ritas. I telefonstorlek med processorn ×4
+  går huvudtrådens arbete från 160 till 186 ms/s, i samma takt som förut. Med `prefers-reduced-motion` står de still.
+
 **Gänget i fönstret hackar inte (2026-11-16, användarens önskemål):** gänget utifrån ritades bara var 110:e ms i datorn
 och var 240:e i telefonen (9 och 4 bilder i sekunden, medan regnet och de som går förbi rörde sig 24–30 gånger), och
 varje gång hela gängets duk, två till tre gånger fler bildpunkter än det som kopierades. Nu:
