@@ -1,10 +1,10 @@
 // Allt i gymmet AK Tretton som bara finns i bilden av rummet: rören, glödlamporna, ribbstolens fästen, hantelstället, stereon
-// (gym-stereo.js), affischen, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
+// (gym-stereo.js), planscherna, tavlans ram … (det gänget kan stå bakom eller på ligger i stomme, public/rum-gym-lokal.js).
 // YTOR: namnet på ytan → vilken (gym-ytor.js), färg, sträv, metall.
 import { svarv, skivForm, skivBild, SKIVOR, FONSTER, RAND, trapphuset, portensValv } from '/rum-gym-lokal.js';
 import { spegelPlan } from '/rum-gym-spegel.js';
 import { sm94 } from './gym-sm94.js';
-import { stenlyftet } from './gym-stenlyftet.js';
+import { VENTURA, ventura } from './gym-ventura.js';
 import { stereon } from './gym-stereo.js';
 
 export const YTOR = {
@@ -21,7 +21,7 @@ export const YTOR = {
 
 const DAMM = 0.09; // hur mycket ljus som syns i dammet under en lampa
 
-export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MATT }) {
+export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys, bilder }, { MATT }) {
   const { nat, lada, pinne, plan, V, grupp } = kit;
   const { TAK, BAK, SB } = MATT;
   let fro = 11; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
@@ -123,7 +123,7 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
   }
   { const K = MATT.klocka; const g = G(K.x, K.y, BAK + 12); g.scale.setScalar(K.s); lada(138, 60, 20, 'svart', 0, 0, 0, g, 5); lada(126, 48, 2, 'gummi', 0, 0, 9.6, g, 0.5); for (const s of [-1, 1]) for (const q of [-1, 1]) { const b = pinne(V(s * 63.5, q * 25, 9.8), V(s * 63.5, q * 25, 10.8), 1.5, 'zink', g, 12); b.castShadow = false; } }
   {
-    { const A = MATT.affisch; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g); }), { r: 0.6 }); }
+    { const A = MATT.sm94; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', 0.02, 7).material = karta(duk(1120, 1600, (g) => { g.scale(2, 2); papper(g, 560, 800, '#d9c78f'); sm94(g); }), { r: 0.6 }); }
     lapp(58, 43, MATT.lapp.x, MATT.lapp.y, 'krita', -0.05, 4).material = karta(duk(640, 480, (g, W, H) => { papper(g, W, H, '#f4efdd'); g.fillStyle = '#23201a'; g.textAlign = 'center'; g.font = '700 116px Caveat'; g.fillText('Torka av', W / 2, 216); g.fillText('bänken!', W / 2, 340); g.fillStyle = 'rgba(214,196,120,.6)'; g.fillRect(W / 2 - 70, 0, 140, 46); }), { r: 0.85 });
   }
 
@@ -209,8 +209,8 @@ export function saker(kit, { THREE, RoundedBoxGeometry, duk, karta, lys }, { MAT
     }
     gata = { p: [xm + 6, G0 + PH - 24, BAK + 46], m: [xm, 60, BAK + 330], s: 2.1e5, v: 1 };
   }
-  // stenlyftet i München 1967: sist, så att slumpen i allt annat är som förut
-  { const A = MATT.sten; const m = karta(duk(1120, 1600, (g) => { g.scale(2, 2); stenlyftet(g, { papper, flackar, R }); }), { r: 0.75 }); m.alphaTest = 0.5; lapp(A.w, A.w / 0.7, A.x, A.y, 'krita', A.vrid, 6).material = m; }
+  // Jesse Ventura, 1988: sist, så att slumpen i allt annat är som förut
+  { const A = MATT.ventura; const f = VENTURA.form; lapp(A.w, A.w / f, A.x, A.y, 'krita', A.vrid, 5).material = karta(duk(1300, Math.round(1300 / f), (g, W, H) => ventura(g, W, H, bilder.ventura, { R, flackar })), { r: 0.36 }); }
 
   // stereon, kassettstället och lappen med kanalerna
   stereon(kit, { THREE, RoundedBoxGeometry, G, duk, karta, papper, flackar, lapp, R }, { MATT });

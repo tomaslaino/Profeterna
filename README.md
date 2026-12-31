@@ -2675,12 +2675,16 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
   0,45 sekunder i stället för 0,62, och det mesta är själva gången dit. In och ut tre gånger lämnar inget kvar i grafikminnet. Inte provat i en riktig telefon.
 - **Arnold på väggen (2026-12-29, användarens önskemål):** "Finns det rimliga arnold schwarzenegger-affischer att ha på
   gymmet? Kom ihåg att det ska passa temat." Av fyra förslag (ett mittuppslag från 1974, stenlyftet i München 1967,
-  *Rovdjuret* och *Terminator 2*) valde användaren stenlyftet, och sedan "Gör den större". Se *Stenlyftet* under
-  [Gymmet](#gymmet). Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
+  *Rovdjuret* och *Terminator 2*) valde användaren stenlyftet, och sedan "Gör den större". Den togs ner
+  2026-12-31, när Jesse Ventura kom upp. Provat i headless Chrome i dator- och telefonstorlek. Inte provat i en riktig telefon.
 - **SM-affischen (2026-12-29, användarens önskemål):** "Kan du göra den där postern med 'SM i tyngdlyftning 1994' bättre.
   Just nu är det bara någon sträckgubbe? Kan du göra den bättre med 90-talsvibes?" Av tre förslag (A *Mönstren*, B *Fotot*,
   ett grovt raster på orange, och C *Rymden*, krom och laserrutnät) valde användaren Mönstren, det rekommenderade. Affischen
   blev samtidigt lite större. B och C finns kvar i 7c8f1607 på grenen `gym-affisch`. Se *SM 1994* under [Gymmet](#gymmet).
+- **En äkta plansch i gymmet (2026-12-31, användarens önskemål):** "hur skulle du göra om planscherna så att de var mer
+  trovärdiga … att det var riktiga äkta planscher". Av tre par inskannade original (Eugen Sandow 1894, Jesse Ventura 1988 och
+  Ernest Roeber 1898) valde användaren "bara ventura", i stället för Arnold. SM 1994 flyttade till Arnolds plats under
+  klockan. De andra finns kvar på grenen `gym-akta`. Se *Jesse Ventura* under [Gymmet](#gymmet).
 - **Klicka på gänget i gymmet (2026-12-29, användarens önskemål):** "Kan du fixa så att man kan klicka på var och en av oss
   även på gymsidan - precis som på barsidan?" Se *Klicka på gänget* under [Gymmet](#gymmet). Provat i headless Chrome i dator-
   och telefonstorlek och med minskad rörelse, och i två och en halv simulerad minut med ett klick varannan sekund: armarna
@@ -9034,7 +9038,7 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
 - **Lamporna** (2026-12-30, `lampor` i `MATTEN`): emaljerade skärmar i stället för lysrör, en över varje plats, och mörkt
   runt omkring, så att blicken hamnar på gänget och inte på väggarna.
 - **Möbleringen** (2026-12-30, `MATTEN`): var sak har luft runt sig, och inget hänger bakom något annat. Från vänster:
-  trappan, plattformen, spegeln, säcken, tavlan över mattan, stenlyftet under klockan, bänken under fönstret och SM 1994.
+  trappan, plattformen, spegeln, säcken, tavlan över mattan, SM 1994 under klockan, bänken under fönstret och Jesse Ventura.
   Lokalen är 15 meter bred, två skärmar i telefonen. (Först var den 17 och tre skärmar, men det var svårt att få överblick.)
   Trängst är det mellan plattformen, säcken och mattan: vägen dit går i en båge (`k0` i `NAT`), och de som hejar står tätt
   intill mattan. Den som måste förbi någon som står still väntar i upp till trettio sekunder. Flyttas något står platsen också i `NAT`
@@ -9068,22 +9072,24 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   runt den som står i vägen, och väntar på sin tur där det är trångt (`vanta`). Vill två dit den andra står, eller möts
   de och båda släpper fram, kliver den ena åt sidan tills den andra har gått förbi (`stegAt`), och har någon ställt sig på
   vägen sedan hen gick stannar hen och tar en annan (`imur`).
-- **Stenlyftet** (2026-12-29, [scripts/rum/gym-stenlyftet.js](scripts/rum/gym-stenlyftet.js), platsen är `sten` i
-  `MATTEN`): en affisch från München 1967, där Arnold Schwarzenegger vann och lyfte en sten på 508 tyska skålpund mellan
-  benen, stående på två fotstöd. Affischen är vår, ingen avbild av en riktig: ett tryck i tre färger på Bayerns blå rutor,
-  gulnat, vikt och upptejpat. Remsan med segraren är klistrad över efteråt, i två rader så att namnet går att läsa tvärs över
-  rummet, och någon i klubben har räknat om det till kilo med tuschpenna. Året, staden och vikten är belagda, men inte var i
-  München det var, så det står inte. Den hänger under klockan, och räknas med i bilderna av rummet som allt annat
-  (`gym.mjs`).
-- **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `affisch` i `MATTEN`): affischen
-  under fönstret, med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
+- **Jesse Ventura** (2026-12-31, [scripts/rum/gym-ventura.js](scripts/rum/gym-ventura.js), platsen är `ventura` i
+  `MATTEN`): en äkta plansch, *Don't pump trouble – stay away from steroids*, som den amerikanska läkemedelsmyndigheten FDA
+  gav ut 1988 med fribrottaren Jesse Ventura. Den är inskannad och inte ritad: här läggs bara tiden i källaren till (blekt
+  svart, gulnat papper, veck, nötta kanter och tejp i hörnen), och ljuset är lyft så att han syns tvärs över rummet, också i
+  svartvitt. Den hänger under fönstret, så att han pekar bredvid lappen *Torka av bänken!*. Bilden
+  (`gym-ventura-1988.jpg`) kommer från [Artvee](https://artvee.com/dl/dont-pump-trouble-stay-away-from-steroids/), som anger
+  den som fri att använda (public domain), och originalet finns hos
+  [National Library of Medicine](https://collections.nlm.nih.gov/catalog/nlm:nlmuid-101437736-img). Den ersatte den egna
+  affischen med Arnold Schwarzenegger och stenlyftet i München 1967.
+- **SM 1994** (2026-12-29, [scripts/rum/gym-sm94.js](scripts/rum/gym-sm94.js), platsen är `sm94` i `MATTEN`): affischen
+  under klockan (till 2026-12-31 under fönstret), med trianglar, sicksack och rutnät i lila, rosa, turkost och gult. Lyftaren har hockeyfrilla,
   mustasch och pannband och är ingen särskild person. Han är modellerad i formler
   ([gym-sm94-lyftare.js](scripts/rum/gym-sm94-lyftare.js)), sedd av en kamera underifrån, och trycks i tre toner per färg med
   svart kontur, så att han syns mot den ljusa cirkeln också i svartvitt.
 - **Nära affischerna** (2026-12-30, `NARA` och `naraVy` i [public/rum-gym-lokal.js](public/rum-gym-lokal.js), `NA` i
   rum-gym.js): ett tryck på en affisch och kameran går fram tills den fyller höjden (i telefonen bredden). Ett tryck var som
   helst, Tillbaka, Esc eller bakåt går tillbaka in i rummet. Bilden av rummet är för grov för det, så väggen är räknad en
-  gång till från nära håll (`gym-dator-sten`, `gym-dator-affisch`), lite ljusare (`exp` i `VY`), som när
+  gång till från nära håll (`gym-dator-sm94`, `gym-dator-ventura`), lite ljusare (`exp` i `VY`), som när
   ögat vänjer sig. De bilderna hämtas först när man pekar eller trycker på affischen, tonas in på vägen och släpps när man
   har gått tillbaka. Den som står mellan kameran och
   affischen tonas bort på vägen fram och är tillbaka när man går ut: rummet ritas en gång till ovanpå gänget (`ovanpa`).
