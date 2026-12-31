@@ -165,6 +165,21 @@ export const MATTEN = {
   },
 };
 
+// (SKISS: ?sk=a|b|c, förslagen på hur gymmet hör ihop med huset)
+{
+  const sk = globalThis.SKISS || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('sk')); const D = MATTEN.dator;
+  const lag = { x0: -756, x1: -646, topp: 350, antal: 19, djup: 19.4, plan: 66, hal: -60, tak: 780, lag: true, dw: 100, dh: 236 };
+  if (sk === 'a' || sk === 'b') { D.trappa = lag; D.fonster = { x: 572, y: 418, s: 1 }; D.affisch = { x: 622, y: 268, w: 130 }; D.lapp = { x: 526, y: 206 }; D.namn = { x: -398, y: 474, fs: 38 }; D.lykta = { x: -596, y: 548 }; }
+  if (sk === 'b') D.hus = 350;
+  { const st = typeof location !== 'undefined' && new URLSearchParams(location.search).get('start'); if (st) D.hog.start = Number(st); }
+  if (sk === 'c') {
+    D.trappa = { x0: -68, x1: 68, topp: 296, antal: 16, djup: 19, plan: 66, hal: -60, tak: 780, lag: true, mitt: true, dw: 122, dh: 288 };
+    D.lykta = { x: 116, y: 520 }; D.namn = { x: 548, y: 474, fs: 27 }; D.hylla = -400; D.lampor = [[-384, 50, 500], [0, 340, 500, 0.45], [400, 50, 500]]; D.tavla = { x: -400, y: 370, w: 352, h: 288 }; D.band = { x: -400, y: 118, z: -296 }; D.handskar = { x: -524, y: 186 };
+    D.spegel = { ...D.spegel, x: 262 }; D.klocka = { x: 262, y: 470, s: 1 }; D.sten = { x: -664, y: 290, w: 138, vrid: 0.014 }; D.fonster = { x: 572, y: 384, s: 1 }; D.affisch = { x: 622, y: 232, w: 130 }; D.lapp = { x: 526, y: 180 };
+    D.sack = { ...D.sack, x: -640 }; D.matta = { ...D.matta, z: 268 };
+  }
+}
+
 const ARMAR = 1.2; // (de når runt huvudet i bänken; annars är de kortare: al i figur)
 const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 

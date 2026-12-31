@@ -13,7 +13,7 @@ float cell(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 mg = vec2(0.), mr = v
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y); vec2 r = g + h3(vec3(i + g, 3.)).xy - f; float d = dot(r, r); if (d < md) { md = d; mr = r; mg = g; } }
   md = 9.; for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec2 g = mg + vec2(x, y); vec2 r = g + h3(vec3(i + g, 3.)).xy - f; if (dot(mr - r, mr - r) > 1e-5) md = min(md, dot(.5 * (mr + r), normalize(r - mr))); }
   return md; }
-uniform float uTAK; uniform vec2 uHink; uniform vec2 uPlatt; uniform vec4 uText; uniform sampler2D uTextT; uniform vec2 uBank;
+uniform float uHus; uniform float uTAK; uniform vec2 uHink; uniform vec2 uPlatt; uniform vec4 uText; uniform sampler2D uTextT; uniform vec2 uBank;
 struct Yta { vec3 f; float r; float m; float h; };
 vec3 lin(float r, float g, float b) { return pow(vec3(r, g, b) / 255., vec3(2.2)); }
 
@@ -22,10 +22,19 @@ Yta vagg(vec3 p, vec3 n) {
   Yta o; o.m = 0.;
   float topp = smoothstep(-.35, .35, y - RANDY + (f3(s * .4) - .5) * 1.1);
   vec3 gul = mix(lin(204., 192., 150.), lin(182., 168., 126.), fb(s * .012)); vec3 gron = mix(lin(112., 128., 108.), lin(92., 110., 92.), fb(s * .014 + 5.));
+  bool hus = uHus > 0. && !sida && p.z < 0.; float hust = 0.; float husr = 0.; float hush = 0.;
+  if (hus) { // ovanför trottoaren samma puts med vågräta fogar som ute, under den husets grund i granit
+    hust = step(uHus, y); float gy = fract((y - uHus) / 25.); float fo = smoothstep(.06, .035, min(gy, 1. - gy));
+    gul = mix(lin(218., 205., 172.), lin(198., 184., 148.), fb(s * .012)) * (1. - .62 * fo);
+    float rad = floor(y / 50.); float bx = q.x / 96. + .5 * mod(rad, 2.) + .16 * (h1(vec3(rad, 3., 1.)) - .5); vec2 bf = vec2(fract(bx), fract(y / 50.)); vec2 bi = vec2(floor(bx), rad); float kn = min(min(bf.x, 1. - bf.x) * 96., min(bf.y, 1. - bf.y) * 50.) + 1.6 * (f3(s * .3) - .5); float ff = smoothstep(2.3, 1.1, kn); float rund = smoothstep(0., 9., kn);
+    vec3 gr = mix(lin(168., 161., 146.), lin(138., 133., 122.), h1(vec3(bi, 5.))) * (.78 + .4 * fb(s * .07)); gr *= .82 + .36 * ns(s * 1.7); gr = mix(gr, lin(92., 86., 74.), ff);
+    float ba = smoothstep(uHus - 15., uHus - 14., y) * (1. - hust); gr = mix(gr, lin(186., 178., 160.) * (.8 + .3 * fb(s * .07)), ba); gr *= 1. - .55 * smoothstep(3., 0., abs(y - uHus + 15.5)); ff *= 1. - ba; rund = mix(rund, 9., ba);
+    gron = gr; topp = hust; hush = mix(1.6 * rund + 1.1 * fb(s * .09) + .25 * ns(s * .9) - .8 * ff, -.12 * fo, hust); husr = mix(.8, .9, hust);
+  }
   o.f = mix(gron, gul, topp); o.f *= .9 + .2 * fb(s * .05);
-  o.r = mix(.34, .5, topp) + .16 * (fb(s * .09) - .5); o.h = .05 * f3(s * vec3(1.5, 1.1, 1.));
+  o.r = mix(.34, .5, topp) + .16 * (fb(s * .09) - .5); o.h = .05 * f3(s * vec3(1.5, 1.1, 1.)); if (hus) { o.r = husr; o.h = hush; }
   // den svarta randen, dragen för hand
-  float rand = smoothstep(3.7, 3.2, abs(y - RANDY + (f3(vec3(q.x * .05, 2., 8.)) - .5) * 1.4 + (ns(s * 1.3) - .5) * .5)); o.f = mix(o.f, lin(26., 29., 25.), rand * .93);
+  float rand = smoothstep(3.7, 3.2, abs(y - RANDY + (f3(vec3(q.x * .05, 2., 8.)) - .5) * 1.4 + (ns(s * 1.3) - .5) * .5)); if (!hus) o.f = mix(o.f, lin(26., 29., 25.), rand * .93);
   // klubbens namn, målat med schablon och slitet
   if (!sida && p.z < 0. && uText.z > 0.) { vec2 t = (q - uText.xy) / uText.zw + .5; if (t.x > 0. && t.x < 1. && t.y > 0. && t.y < 1.) { float a = texture2D(uTextT, t).r; a *= smoothstep(.36, .5, fb(s * .14) + .1) * (.75 + .25 * f3(s * .8)); o.f = mix(o.f, lin(38., 54., 42.), a * .9); o.r = mix(o.r, .7, a); } }
   // smuts: från golvet, i hörnen, och svarta märken efter skivor
@@ -43,7 +52,7 @@ Yta vagg(vec3 p, vec3 n) {
   // färgen har släppt i sjok: först ett äldre lager, sedan puts, och längst in tegel
   float fl = .74 * fb(s * .0115 + 7.) + .2 * fb(s * .045 + 3.) + .06 * fb(s * .22); fl += .045 * exp(-y / 45.) + .03 * vat - .022 * topp;
   if (!sida && p.z < 0. && uText.z > 0.) { vec2 t = abs((q - uText.xy) / uText.zw); fl -= .12 * smoothstep(.62, .45, max(t.x, t.y)); }
-  float T = .628; // (det äldre lagret skymtar bara här och där: en ljus kant runt varje fläck såg ut som ett fel i bilden)
+  float T = .628; if (hus) fl -= .2 * (1. - hust) + .03; // (det äldre lagret skymtar bara här och där: en ljus kant runt varje fläck såg ut som ett fel i bilden)
   float glimt = smoothstep(.5, .68, ns(s * .1 + 31.)); float aldre = smoothstep(T - .011 * glimt - .001, T - .007 * glimt + .003, fl); float puts = smoothstep(T - .001, T + .006, fl); float kr = smoothstep(T - .035, T - .012, fl) * (1. - aldre); float te = smoothstep(T + .05, T + .058, fl + .02 * (ns(s * .5) - .5));
   o.f *= 1. + .06 * kr; o.h += .06 * kr;
   o.f = mix(o.f, mix(lin(118., 124., 114.), lin(164., 154., 124.), topp) * (.8 + .3 * fb(s * .1)), aldre); o.h -= .06 * aldre;

@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/typsnitt.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<body style="margin:0;background:#111"><script>window.GYM_BAKAR = true;</script><script type="module">
+<body style="margin:0;background:#111"><script>window.GYM_BAKAR = true; window.SKISS = new URLSearchParams(location.search).get('sk');</script><script type="module">
 // Bilden av gymmet AK Tretton (public/rum/gym-dator.webp och dess -ljus), räknad i förväg med
 // node scripts/rum/gym.mjs. Samma rum många gånger om, och medelvärdet av alla: varje gång sitter ljuset på ett nytt
 // ställe i lamporna (så att skuggorna blir mjuka), och några strålar följs till första och andra stället de träffar,
@@ -30,7 +30,7 @@ window.baka = async (vy, o = {}) => {
 
   // ---------- ytorna ----------
 
-  const gemensamt = { uTAK: { value: MATT.TAK }, uHink: { value: new THREE.Vector2(MATT.hink.x, MATT.hink.z) }, uPlatt: { value: MATT.platt ? new THREE.Vector2(MATT.platt.x, MATT.platt.z) : new THREE.Vector2(-9999, 0) }, uBank: { value: new THREE.Vector2(MATT.bank.x, MATT.bank.z) }, uText: { value: new THREE.Vector4() }, uTextT: { value: null } };
+  const gemensamt = { uHus: { value: MATT.hus || 0 }, uTAK: { value: MATT.TAK }, uHink: { value: new THREE.Vector2(MATT.hink.x, MATT.hink.z) }, uPlatt: { value: MATT.platt ? new THREE.Vector2(MATT.platt.x, MATT.platt.z) : new THREE.Vector2(-9999, 0) }, uBank: { value: new THREE.Vector2(MATT.bank.x, MATT.bank.z) }, uText: { value: new THREE.Vector4() }, uTextT: { value: null } };
   const duk = (w, h, rita) => { const c = document.createElement('canvas'); c.width = w; c.height = h; rita(c.getContext('2d'), w, h); return c; };
   if (MATT.namn) { const n = MATT.namn; const s = 4; const w = 700; const h = 110; const t = new THREE.CanvasTexture(duk(w * s, h * s, (g, WW, HH) => { g.fillStyle = '#000'; g.fillRect(0, 0, WW, HH); g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `${n.fs * s}px "Alfa Slab One"`; g.letterSpacing = `${6 * s}px`; g.fillText('AK TRETTON', WW / 2, HH * 0.75); })); t.anisotropy = 8; gemensamt.uTextT.value = t; gemensamt.uText.value.set(n.x, n.y + h * 0.25, w, h); } else gemensamt.uTextT.value = new THREE.Texture();
   const patch = (m, nr, u = {}) => {
@@ -82,6 +82,7 @@ window.baka = async (vy, o = {}) => {
   const fo = MATT.fonster; const F = new THREE.SpotLight('#ffb765', 0, 0, 0.5, 0.4, 0); { F.castShadow = true; F.shadow.mapSize.set(2048, 2048); F.shadow.bias = -0.001; F.shadow.camera.near = 40; F.shadow.camera.far = 1600; scen.add(F, F.target); }
   // ljuset i trapphuset, ner för trappan: trapphuset skymmer allt annat
   const TR = new THREE.SpotLight('#ffcb8c', 0, 0, gata.v, 0.5, 2); { TR.castShadow = true; TR.shadow.mapSize.set(2048, 2048); TR.shadow.bias = -0.0012; TR.shadow.normalBias = 1; TR.shadow.camera.near = 20; TR.shadow.camera.far = 1800; scen.add(TR, TR.target); }
+  if (gata.lykta) { const ly = new THREE.PointLight('#ffbf6e', 30000, 0, 2); ly.position.set(...gata.lykta); scen.add(ly); }
   // klockans röda sken på väggen
   const kl = new THREE.PointLight('#ff3018', 2600, 0, 2); kl.position.set(MATT.klocka.x, MATT.klocka.y, MATT.BAK + 46); scen.add(kl);
 

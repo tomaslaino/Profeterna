@@ -177,7 +177,7 @@ export function stomme(kit, { MATT }, mat) {
   const taket = (x0, x1, z0, z1) => { plan(x1 - x0, z1 - z0, 'tak', (x0 + x1) / 2, TAK, (z0 + z1) / 2).rotation.x = Math.PI / 2; };
   sida(-1, BAK, bort); sida(1, BAK, bort);
   plan(2 * SB, 1500, 'golv', 0, 0, BAK + 750).rotation.x = -Math.PI / 2;
-  taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort);
+  if (T.lag) taket(-SB, SB, BAK, bort); else { taket(H.X, SB, BAK, bort); taket(-SB, H.X, T.hal, bort); }
 
   // trappan, i ett stycke, och trapphusets väggar bakom öppningen
   const skiva = (punkter, tjock, m) => nat(new THREE.ExtrudeGeometry(new THREE.Shape(punkter.map(([a, b]) => new THREE.Vector2(a, b))), { depth: tjock, bevelEnabled: false }), m);
@@ -188,7 +188,8 @@ export function stomme(kit, { MATT }, mat) {
     vand(skiva(H.profil, T.x1 - T.x0, 'betong'), T.x1);
     // muren under stegen, ut mot rummet, följer kanterna på dem
     const [fx, fy] = H.nos(T.antal - 1); vand(skiva([[0, 0], [0, T.topp + 2], [T.plan + 2, T.topp + 2], [fx + 2, fy + 2], [fx + 2, 0]], H.X - T.x1, 'mur'), H.X);
-    const y1 = T.tak; const z1 = T.hal; lucka(-SB - 14, H.X + 14, TAK, y1, BAK - 14, BAK); lucka(-SB - 14, -SB, TAK, y1, BAK, z1 + 14); lucka(H.X, H.X + 14, TAK + 0.4, y1, BAK, z1 + 14); lucka(-SB, H.X, TAK + 0.4, y1, z1, z1 + 14); lucka(-SB - 14, H.X + 14, y1, y1 + 14, BAK - 14, z1 + 14);
+    if (T.mitt) vand(skiva([[0, 0], [0, T.topp + 2], [T.plan + 2, T.topp + 2], [fx + 2, fy + 2], [fx + 2, 0]], H.X - T.x1, 'mur'), T.x0);
+    if (!T.lag) { const y1 = T.tak; const z1 = T.hal; lucka(-SB - 14, H.X + 14, TAK, y1, BAK - 14, BAK); lucka(-SB - 14, -SB, TAK, y1, BAK, z1 + 14); lucka(H.X, H.X + 14, TAK + 0.4, y1, BAK, z1 + 14); lucka(-SB, H.X, TAK + 0.4, y1, z1, z1 + 14); lucka(-SB - 14, H.X + 14, y1, y1 + 14, BAK - 14, z1 + 14); }
   }
 
   // ribbstolen på sidoväggen, nära affischen: stolparna och ribborna
@@ -204,6 +205,7 @@ export function stomme(kit, { MATT }, mat) {
     const [FW, FH] = FONSTER;
     for (const s of [-1, 1]) { lada(FW + 22, 11, 16, 'jarn', 0, s * (FH / 2 + 4), 6, g); lada(11, FH + 18, 16, 'jarn', s * (FW / 2 + 4), 0, 6, g); }
     for (let i = 1; i < 7; i++) pinne(V(-FW / 2 + (i * FW) / 7, -FH / 2, 9), V(-FW / 2 + (i * FW) / 7, FH / 2, 9), 2.2, 'jarn', g, 10);
+    if (T.lag) pinne(V(-FW / 2, 0, 9), V(FW / 2, 0, 9), 2.2, 'jarn', g, 10);
   }
 
   // Bänken i rött galon, i bänkens egna axlar: fötterna åt +z, huvudet åt −z (B i rum-gym.js). Stolparna med krokar för

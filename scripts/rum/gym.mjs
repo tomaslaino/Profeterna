@@ -17,7 +17,7 @@ const srv = http.createServer((req, res) => {
 });
 await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
 const u = await oppna({ W: 800, H: 600, tid: 400000 });
-await u.send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/skiss/rum/gym.html` });
+await u.send('Page.navigate', { url: `http://127.0.0.1:${srv.address().port}/skiss/rum/gym.html${process.env.SK ? `?sk=${process.env.SK}` : ''}` });
 for (let i = 0; i < 200 && !(await u.ev('window.klar === true')); i++) await u.sov(100);
 for (const vy of vyer.length ? vyer : VYER) {
   const b = await u.ev(`window.baka('${vy}', ${JSON.stringify(o)})`);
