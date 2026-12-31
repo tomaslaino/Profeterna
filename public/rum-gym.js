@@ -54,7 +54,8 @@ import { hantlarna } from './rum-gym-hantlar.js';
 import { sacken } from './rum-gym-sack.js';
 import { isar } from './rum-gym-isar.js';
 import { stationer } from './rum-gym-station.js';
-import { garderoben, monstra } from './rum-gym-klader.js';
+import { garderoben } from './rum-gym-klader.js';
+import { tyger } from './rum-gym-tyg.js';
 import { somn } from './rum-gym-somn.js';
 import { svepet } from './rum-gym-svep.js';
 import { stereoljud } from './rum-gym-ljud.js';
@@ -177,7 +178,7 @@ const BENEN = 1.09; // låret och underbenet ihop, i F.legs
 //      lager(ut): något är framme (ut lägger bort det), eller inte längre (null) }
 export async function gym(o) {
   const { v, el, duk } = o;
-  const { THREE, r, LATT, tex, knit, denim } = v;
+  const { THREE, r, LATT, tex, knit } = v;
   const MATT = MATTEN.dator;
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
   const Qn = () => new THREE.Quaternion();
@@ -196,7 +197,7 @@ export async function gym(o) {
   // ---------- vi tre ----------
 
   const nat = (g, m, p) => { const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; p.add(x); return x; };
-  const KL = garderoben(v.OVERALLER, !o.calm && o.frys == null);
+  const KL = garderoben(!o.calm && o.frys == null); const TY = tyger(v, kast);
   const KR = kropp(v);
   function figur(i) {
     const F0 = v.sitt(v.FIGS[i], v.PLATSER[i]);
@@ -214,30 +215,32 @@ export async function gym(o) {
     if (kla.linne) for (const A of g.arms) { A.sleeve.visible = false; A.cuff.visible = false; }
     // (överarmen smalnar av mot armbågen, och i linne är axeln rund)
     for (const A of g.arms) { A.up.geometry.dispose(); A.up.geometry = KR.lem(F.a, F.arm * (kla.linne ? 1.24 : 1), F.arm * 0.92); A.lo.geometry.dispose(); A.lo.geometry = KR.lem(F.b, F.arm * 0.92, F.arm * 0.92, null); }
-    if (kla.troja) {
-      const tyg = (c) => v.mat(c, { bumpMap: knit, bumpScale: 0.6 }, 'tyg'); g.chest.children[0].material = monstra(THREE, tyg(kla.troja), kla, F.torso, F.w);
-      if (kla.rand) g.randig = g.chest.children[0]; // (slås inte ihop med fållen och halsen, v.klar: då försvann ränderna)
-      if (!kla.linne) { const m = tyg(kla.rand && kla.rand[0] === 'ok' ? kla.rand[1] : kla.troja); for (const A of g.arms) A.sleeve.material = m; }
-      // (fållen, halsen och ärmsluten)
-      if (kla.kant) { const m = tyg(kla.kant); g.chest.children[1].material = g.chest.children[2].material = m; for (const A of g.arms) A.cuff.material = m; }
-    }
+    // (tröjan målas med snitt, mönster och tryck, rum-gym-tyg.js; fållen, halsen och ärmsluten är egna bitar)
+    const tyg = (f) => v.mat(f, { bumpMap: knit, bumpScale: 0.6 }, 'tyg'); const kant = tyg(kla.kant || kla.troja); const [bal, fall, hals] = g.chest.children;
+    bal.material = TY.troja(kla, F, c.skin); fall.material = hals.material = kant; if (kla.snitt) g.chest.remove(hals); if (kla.snitt === 'trika') g.chest.remove(fall);
+    if (!kla.linne) { const m = tyg(kla.arm || kla.troja); for (const A of g.arms) { A.sleeve.material = m; A.cuff.material = kla.snitt ? m : kant; } }
+    g.tyg = [bal]; // (slås inte ihop med något annat, v.klar: då försvann mönstret)
     KR.sommen(g);
-    if (kla.tryck) {
-      const T = F.torso;
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(F.w * 1.012, F.w * 0.965, T * 0.42, 40, 1, true, -0.62, 1.24), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.8, map: v.canvasTex(512, 256, (x, W) => { x.fillStyle = kla.tryck[1]; x.textAlign = 'center'; x.font = `${kla.tryck[2]}px "Alfa Slab One"`; x.fillText(kla.tryck[0], W / 2, 168); }) }));
-      m.position.y = T * 0.62; m.scale.z = (F.depth / F.w) * 1.02; m.receiveShadow = true; g.chest.add(m);
-    }
     if (kla.balte) KR.balte(F, L.M('#a5713d', { roughness: 0.55 }), L.krom, g.chest);
+    if (kla.vaska) TY.magvaska(F, ...kla.vaska, L.krom, g.chest);
     KR.huvudet(g, F, kla.band && v.mat(kla.band, { bumpMap: knit, bumpScale: 1, roughness: 0.95 }));
     // benen att gå och lyfta med
-    const lang = kla.D.ben === 'lang';
     p.th = F.legs * 0.58; p.sh = F.legs * (BENEN - 0.58);
-    const tyg = lang ? v.mat(kla.D.byxa[0], kla.mjuka ? { bumpMap: knit, bumpScale: 0.7 } : { roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06 }, 'tyg') : v.mat(kla.shorts, { bumpMap: c.pants === 'jeans' ? denim : knit, bumpScale: 0.7 }, 'tyg');
-    g.torso.children[0].material = tyg;
+    const lang = kla.lang; const vid = lang && kla.byxa.vid; const r0 = F.leg; const BY = kla.byxa && TY.byxa(kla, F, p.th, p.sh); const losa = BY ? null : tyg(kla.shorts); const hud = kla.tights ? v.mat(kla.tights, { roughness: 0.3, clearcoat: 0.8 }, 'tyg') : g.hud;
+    g.torso.children[0].material = BY ? BY.hoft() : losa; g.tyg.push(g.torso.children[0]);
+    if (kla.sko) for (const f of g.feet) f.children.forEach((x, i) => { x.material = x.material.clone(); x.material.color.set(kla.sko[i === 0 ? 0 : i < 3 ? 1 : 2]); });
+    const nedre = (s) => (lang ? BY.vad(s) : hud); const ovre = (s) => (lang ? BY.lar(s) : hud);
     p.ben = [-1, 1].map((s, j) => {
-      const B = { s, lar: nat(KR.lem(p.th, F.leg * 1.28, F.leg * (lang ? 1.25 : 1.02), lang ? 0 : 0.45), lang ? tyg : g.hud, g.fig), vad: nat(KR.lem(p.sh, F.leg * (lang ? 1.25 : 1.02), F.leg * (lang ? 1.25 : 1.02), null), lang ? tyg : g.hud, g.fig), fot: g.feet[j] };
-      if (!lang) { B.kort = nat(KR.byxben(p.th, F.leg), tyg, g.fig); B.str = nat(new THREE.CylinderGeometry(F.leg * 1.12, F.leg * 1.12, kla.strumpa, 24), v.mat('#ece8dc', { roughness: 0.9 }), g.fig); }
-      g.fig.add(B.fot);
+      const B = { s, fot: g.feet[j] };
+      if (vid) { B.lar = nat(TY.vidben(p.th, r0, 0), ovre(s), g.fig); B.vad = nat(TY.vidben(p.sh, r0, 1), nedre(s), g.fig); }
+      else { B.lar = nat(KR.lem(p.th, r0 * 1.28, r0 * (lang ? 1.25 : 1.02), lang ? 0 : 0.45), ovre(s), g.fig); B.vad = nat(KR.lem(p.sh, r0 * (lang ? 1.25 : 1.02), r0 * (lang ? 1.25 : 1.02), null), nedre(s), g.fig); }
+      if (!lang) {
+        B.kort = nat(BY ? TY.lycra(p.th, r0) : KR.byxben(p.th, r0), BY ? BY.kort(s) : losa, g.fig);
+        // (kanten nertill på shortsen)
+        if (kla.shortsKant) { const k = nat(new THREE.TorusGeometry(r0 * 1.45, 1.1, 8, 32), tyg(kla.shortsKant), B.kort); k.rotation.x = Math.PI / 2; k.position.y = p.th * 0.7 - 1.6; k.castShadow = false; }
+        B.str = nat(TY.strumpa(kla.strumpa[0], r0), v.mat(kla.strumpa[1], { roughness: 0.9 }), g.fig);
+      }
+      B.randig = Boolean(BY); g.fig.add(B.fot);
       return B;
     });
     // händerna: ett grepp och en öppen hand per arm, och svettbanden
@@ -486,7 +489,7 @@ export async function gym(o) {
     });
   }
   // så långt bakom stången som låren behöver
-  const BAK = (o1) => o1.F.leg * (o1.kla.D.ben === 'lang' ? 1.28 : 1.56) + 3.4;
+  const BAK = (o1) => o1.F.leg * o1.kla.tjock + 3.4;
   const BORTA = -44; // och där man står när man inte lyfter
   // Hur var och en lyfter: hur länge upp, ner och vila mellan. DL tungt och jämnt, DT snabbt utan att släppa ner tyngden, DJ försiktigt.
   const STIL = { dl: [1.1, 1.08, 1.3], dt: [0.86, 0.82, 0.45], dj: [1.02, 1.04, 1] };
@@ -604,6 +607,9 @@ export async function gym(o) {
   const TANJ = 1.33;
   const v1 = V(0, 0, 0); const q1 = Qn(); const IS = isar({ THREE }); const m1 = new THREE.Matrix4(); const hogerut = V(0, 0, 0); const inuti = V(0, 0, 0); const HANDM = V(0, 9, 0);
   const langst = (S, P, max) => { const d = v1.copy(P).sub(S); const l = d.length(); return l > max ? P.sub(d.multiplyScalar(1 - max / l)) : P; };
+  // Benen i mönstrat tyg vrids inte runt sig själva när de svänger: framsidan pekar dit knät pekar, så att randen stannar på utsidan
+  const bx = V(0, 0, 0); const by = V(0, 0, 0); const bz = V(0, 0, 0);
+  function framat(x, fr, till, kna, fot) { by.copy(till).sub(fr).normalize(); bz.set(0, 0, 0.4).applyQuaternion(fot).add(kna); bz.addScaledVector(by, -bz.dot(by)); if (bz.lengthSq() < 0.01) return; bx.crossVectors(by, bz.normalize()); x.quaternion.setFromRotationMatrix(m1.makeBasis(bx, by, bz)); }
   function visa(o1) {
     const P = MU.over(o1, HEJ.over(o1)); const F = o1.F; const g = o1.g; // (o1.P, med uppvisningen över sig)
     TU.brostet(o1); PO.brostet(o1); PO.magen(o1); UT.brostet(o1, dt); SO.brostet(o1);
@@ -623,10 +629,10 @@ export async function gym(o) {
       // (räcker benet inte till sträcks det en aning, det syns inte: annars hade foten lyft från golvet)
       const lang0 = o1.th + o1.sh; if (H.distanceTo(A) > lang0 * 1.035) langst(H, A, lang0 * 1.035);
       const lang = IS.rakt(H.distanceTo(A) / lang0, 1, 0.02); const K = v.ik(H, A, o1.th * lang, o1.sh * lang, P.kn[j]);
-      v.place(b.lar, H, K); v.place(b.vad, K, A); PO.benet(o1, j, H, K, A);
+      v.place(b.lar, H, K); v.place(b.vad, K, A); if (b.randig) { framat(b.lar, H, K, P.kn[j], P.f[j].q); framat(b.vad, K, A, P.kn[j], P.f[j].q); } PO.benet(o1, j, H, K, A);
       if (b.kort) {
-        b.kort.position.copy(H); b.kort.quaternion.setFromUnitVectors(UPP, K.clone().sub(H).normalize());
-        const e = A.clone().sub(K).normalize(); b.str.position.copy(A).addScaledVector(e, -o1.kla.strumpa / 2 - 1); b.str.quaternion.setFromUnitVectors(UPP, e);
+        b.kort.position.copy(H); if (b.randig) b.kort.quaternion.copy(b.lar.quaternion); else b.kort.quaternion.setFromUnitVectors(UPP, K.clone().sub(H).normalize());
+        const e = A.clone().sub(K).normalize(); b.str.position.copy(A).addScaledVector(e, -o1.kla.strumpa[0] / 2 - 1); b.str.quaternion.setFromUnitVectors(UPP, e);
       }
       b.fot.position.set(0, -5.5, 2).applyQuaternion(P.f[j].q).add(A); b.fot.quaternion.copy(P.f[j].q);
     });

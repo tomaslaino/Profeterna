@@ -215,7 +215,7 @@ export function visar(G) {
     for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) {
       const a = (x / NX) * 2 - 1; const b = (y / NY) * 2 - 1; const th = s * (0.68 + 0.5 * a); const h = 0.69 + 0.2 * b; const r = Math.min(1, Math.hypot(a, b));
       // (tyngst nertill, som en riktig)
-      const g = (0.5 + 0.5 * Math.cos(Math.PI * r)) * (1 - 0.22 * b); const p = (d) => [Math.sin(th) * (radie(h) * F.w + d), h * F.torso, Math.cos(th) * (radie(h) * F.w + d) * (F.depth / F.w)];
+      const g = (0.5 + 0.5 * Math.cos(Math.PI * r)) * (1 - 0.22 * b); const p = (d) => [Math.sin(th) * (radie(h) * F.w + d), h * F.torso, Math.cos(th) * (radie(h) * F.w + d)];
       bas.push(...p(-1.6)); ut.push(...p(-1.6 + 11 * g));
     }
     for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const q = y * (NX + 1) + x; const n = q + NX + 1; ix.push(...(s > 0 ? [q, q + 1, n, q + 1, n + 1, n] : [q, n, q + 1, q + 1, n, n + 1])); }
@@ -224,7 +224,7 @@ export function visar(G) {
   }
   function brosten(o1, k) {
     const syns = k && Math.max(...k) > 0.01; if (!o1.kullar && !syns) return; const F = o1.F;
-    if (!o1.kullar) o1.kullar = [-1, 1].map((s) => { const m = new THREE.Mesh(lapp(F, s), o1.g.chest.children[0].material); m.receiveShadow = true; m.frustumCulled = false; o1.g.chest.add(m); return m; });
+    if (!o1.kullar) o1.kullar = [-1, 1].map((s) => { const m = new THREE.Mesh(lapp(F, s), o1.g.chest.children[0].material); m.scale.z = F.depth / F.w; m.receiveShadow = true; m.frustumCulled = false; o1.g.chest.add(m); return m; });
     o1.kullar.forEach((m, i) => { m.visible = Boolean(syns && k[i] > 0.01); if (m.visible) m.morphTargetInfluences[0] = Math.min(1.15, k[i]); });
   }
 
