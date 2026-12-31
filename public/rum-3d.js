@@ -177,6 +177,7 @@ import { festen, drakt, festklader } from './rum-fest.js';
 import { TECKEN, LOS, blanda, nasta as nastaTecken, KORS, KORS_MENY, korsChans, TUMROT, LAPP_HALL, LAPP_GOR, LAPP_MENY, LAPP_GREPP, LAPP_PLATT, lappBlanda, lappKropp } from './rum-tecken.js';
 import { uttryck, skaggUttryck, skaggTom, las as lasSvg, skriv as skrivSvg, drag, OGON } from './rum-uttryck.js';
 import { minMat, minspel } from './rum-min.js';
+import { mjukt } from './rum-mjukt.js';
 import { DANSER, DANS_SLAG, DANS_IN, formen, dansLage, dansKropp, dansSjung, dansBlund, dansVarv, gung as dansGung, dansStil } from './rum-dans.js';
 import { vaxter } from './rum-vaxter.js';
 import { ljusbild } from './rum-ljusbild.js';
@@ -3810,7 +3811,7 @@ export async function figurer(canvas, opt = {}) {
   // Handen H i ställningen hp ut ur huvudena Ks: handflatans mitt och handleden med sin tjocklek,
   // och – går armen inte fri med armbågen – ut så mycket som fattas, rakt ut från huvudet där armen
   // går djupast in. Ger hp, eller en ny med handen flyttad.
-  function huvudFri(o, Ks, A, H, hp) {
+  function huvudFri(o, Ks, A, H, hp, S) {
     // handens axlar som i orient, och näven flyttas så att handleden är där hp säger (pose)
     const Y = hp.y.clone().normalize();
     const Z = hp.z.clone().sub(Y.clone().multiplyScalar(hp.z.dot(Y))).normalize();
@@ -3827,7 +3828,6 @@ export async function figurer(canvas, opt = {}) {
         if (d) { p.add(d); flytt = true; }
       }
     }
-    const S = shoulder(o, A);
     for (let i = 0; i < 3; i++) {
       const r = armbageFri(Ks, A, S, lok(p, vrist), o.F.a, o.F.b, hp.pole);
       if (r.f <= 0) break;
@@ -6054,7 +6054,7 @@ export async function figurer(canvas, opt = {}) {
     },
     // fingrarna trummar på bordet
     trumma: {
-      len: 6, in: 1.1, ut: 1.1,
+      len: 6, in: 1.1, ut: 1.1, hart: true,
       hand: (o, A, t) => {
         if (A !== fri(o)) return null;
         const k = Math.max(0, Math.sin(t * 8 + o.phase)) ** 2;
@@ -6691,7 +6691,7 @@ export async function figurer(canvas, opt = {}) {
   }
   const trumUpp = (l) => sm(TRUMMA.slut, TRUMMA.upp, l);
   AKTER.allsangTrumma = {
-    sang: true,
+    sang: true, hart: true,
     len: 11, in: 0.8, ut: 1.6,
     hand: (o, A, t, l) => {
       const T = TRUMMA;
@@ -8286,15 +8286,83 @@ export async function figurer(canvas, opt = {}) {
     p.y = mjuk(o, 'hojd', t, [p.y], 1, 1500)[0];
     x = mjuk(o, 'ben', t, [o.knees[0].rotation.x, o.knees[1].rotation.x, o.feet[0].rotation.x, o.feet[1].rotation.x], 0.1, 120);
     for (let i = 0; i < 2; i++) { o.knees[i].rotation.x = x[i]; o.feet[i].rotation.x = x[i + 2]; }
+    flytKropp(o, t);
+  }
+  // Allt som rör sig vänder mjukt (2026-12-31, rum-mjukt.js): huvudet slog om på en enda bild i varje slag och skratt, och
+  // bålen, benen och händerna likadant. Nu går de genom en styv fjäder, en tjugondels sekund efter. Bålen svarar också på
+  // det armarna gör (svar, räknat i förra bilden), och huvudet står kvar när den gör det.
+  const MJ = mjukt({ THREE });
+  const FLYT = { bal: 24, huvud: 26, hojd: 30, ben: 30, hand: 30, hart: 58, dans: 44 };
+  const flyter = () => !(DA || opt.calm || STILL_BLICK);
+  const mj = (o) => o.mj || (o.mj = {});
+  function flytKropp(o, t) {
+    const { rotation: b, position: p } = o.torso;
+    const h = o.hg.rotation;
+    if (flyter()) {
+      const M0 = mj(o);
+      const ak = aktNu(o, t);
+      const d = ak && /^italo/.test(ak.namn) ? FLYT.dans : 0;
+      let x = MJ.folj(M0, 'bal', t, [b.x, b.y, b.z], d || FLYT.bal);
+      b.set(x[0], x[1], x[2]);
+      x = MJ.folj(M0, 'huvud', t, [h.x, h.y, h.z], d || FLYT.huvud);
+      h.set(x[0], x[1], x[2]);
+      p.y = MJ.folj(M0, 'hojd', t, [p.y], d || FLYT.hojd)[0];
+      x = MJ.folj(M0, 'ben', t, [o.knees[0].rotation.x, o.knees[1].rotation.x, o.feet[0].rotation.x, o.feet[1].rotation.x], d || FLYT.ben);
+      for (let i = 0; i < 2; i++) { o.knees[i].rotation.x = x[i]; o.feet[i].rotation.x = x[i + 2]; }
+    }
+    // (ställs figuren som den var då, för en rökpuff, är svaret detsamma som i bilden)
+    const sv = o.svar;
+    if (!sv) return;
+    const w = (1 - sovW(o, t)) * (o.st ? 1 - o.st.w : 1);
+    b.x += sv.lean * w;
+    b.y += sv.twist * w;
+    b.z += sv.side * w;
+    h.x -= sv.lean * w;
+    h.y -= sv.twist * w;
+    h.z -= 0.7 * sv.side * w;
+  }
+  // Axeln på armen A i figurens axlar, när handen är i p: den följer med armen upp och fram (axel i rum-mjukt.js)
+  const axD = new THREE.Vector3();
+  const axQ = new THREE.Quaternion();
+  function axeln(o, A, t, p) {
+    const S = shoulder(o, A);
+    if (!flyter()) return S;
+    axD.subVectors(p, S).applyQuaternion(axQ.copy(o.torso.quaternion).invert());
+    const x = MJ.axel(mj(o), o.arms.indexOf(A), t, A.s, axD, o.F.a + o.F.b);
+    return S.add(axD.set(x[0], x[1], x[2]).applyQuaternion(o.torso.quaternion));
   }
   // handen (hp: läget, axlarna och armbågens håll)
   const mjukV = (o, n, t, v, g, acc) => { const x = mjuk(o, n, t, [v.x, v.y, v.z], g, acc); return new THREE.Vector3(x[0], x[1], x[2]); };
-  function mjukHand(o, A, t, hp) {
+  const vridH = new THREE.Object3D();
+  // Handen H har ställts i hp. Handleden sitter olika i de olika händerna (den öppna, den om flaskan, näven och den med
+  // fingrar): byts de står handleden kvar, och handen glider dit den ska vara.
+  const vrW = new THREE.Vector3();
+  function handled(o, A, t, H) {
+    const vr = H.userData.wrist;
+    vrW.copy(vr).multiply(H.scale);
+    const mal = H === A.fist ? [0, 0, 0] : vrW.toArray();
+    const x = flyter() ? MJ.folj(mj(o), `vr${o.arms.indexOf(A)}`, t, mal, 13) : mal;
+    H.position.add(vrW.set(x[0] - vrW.x, x[1] - vrW.y, x[2] - vrW.z).applyQuaternion(H.quaternion));
+  }
+  function mjukHand(o, A, t, hp, slapW = 1) {
     if (DA || opt.calm || STILL_BLICK) return hp;
     const n = o.arms.indexOf(A);
     const y = hp.y.clone().normalize();
     const z = hp.z.clone().normalize();
-    return { p: mjukV(o, `p${n}`, t, hp.p, 2.5, 4000), y: mjukV(o, `y${n}`, t, y, 0.1, 120), z: mjukV(o, `z${n}`, t, z, 0.1, 120), pole: mjukV(o, `a${n}`, t, hp.pole.clone().normalize(), 0.15, 300) };
+    const ut = { p: mjukV(o, `p${n}`, t, hp.p, 2.5, 4000), y: mjukV(o, `y${n}`, t, y, 0.1, 120), z: mjukV(o, `z${n}`, t, z, 0.1, 120), pole: mjukV(o, `a${n}`, t, hp.pole.clone().normalize(), 0.15, 300) };
+    // (och utan tvära vändningar, flytKropp: styvare när handen slår i takt)
+    const ak = aktNu(o, t);
+    const w = !ak ? FLYT.hand : ak.a.hart ? FLYT.hart : /^italo/.test(ak.namn) ? FLYT.dans : FLYT.hand;
+    const M0 = mj(o);
+    for (const k of ['p', 'pole']) ut[k].fromArray(MJ.folj(M0, `${k}${n}`, t, ut[k].toArray(), w));
+    // (vridningen för sig: pekar y och z nästan åt samma håll slår handen runt på en bild)
+    orient(vridH, ut.p, ut.y, ut.z);
+    const q = MJ.vrid(M0, `q${n}`, t, vridH.quaternion, w);
+    ut.y.set(0, 1, 0).applyQuaternion(q);
+    ut.z.set(0, 0, 1).applyQuaternion(q);
+    // (fingrarna släpar efter handleden: mindre med ölen eller skylten i handen)
+    MJ.slap(M0, n, t, ut.p, ut.y, slapW);
+    return ut;
   }
   // skylten, när den byter mellan handen och bordet (bara i bilden: läget i m är som lappStall satte det)
   const lappMj = new THREE.Object3D();
@@ -8391,22 +8459,23 @@ export async function figurer(canvas, opt = {}) {
         if (A.bench) A.bench.visible = true;
         if (iLapp && A.cig) A.cig.visible = false;
       }
-      hp = mjukHand(o, A, t, hp);
-      // handen ut ur huvudet, och armen runt det (huvudFri)
+      const S = axeln(o, A, t, hp.p);
+      // handen ut ur huvudet, och armen runt det (huvudFri) – och först sedan mjukt, annars hoppar handen när den
+      // plötsligt är på väg in
       const KA = armHuvuden(o, A, Ks);
-      const fri = huvudFri(o, KA, A, H, hp);
-      if (fri !== hp) {
-        hp = fri;
-        if (fg) orient(A.hand, hp.p, hp.y, hp.z);
-      }
+      hp = mjukHand(o, A, t, huvudFri(o, KA, A, H, hp, S), grepp > 0 ? 1 - grepp : A.thing && A.thing.visible ? 0.45 : 1);
+      if (fg) orient(A.hand, hp.p, hp.y, hp.z);
       orient(H, hp.p, hp.y, hp.z);
+      // (näven: handleden där den öppna handens handled var)
+      handled(o, A, t, H);
       if (iLapp && lp.lyft > 0) { H.updateMatrix(); lappStall(o, lp, H, fg && (!tk || tk.A !== A)); }
-      // näven: handleden där den öppna handens handled var
-      if (H === A.fist) H.position.sub(H.userData.wrist.clone().applyQuaternion(H.quaternion));
       H.updateMatrix();
       const Wr = H.userData.wrist.clone().applyMatrix4(H.matrix);
-      const S = shoulder(o, A);
       const { E } = armbageFri(KA, A, S, Wr, o.F.a, o.F.b, hp.pole);
+      if (flyter()) {
+        MJ.armbage(mj(o), `arm${o.arms.indexOf(A)}`, t, S, Wr, E);
+        A.reach = { s: A.s, d: Wr.clone().sub(A.S).sub(axD.set(0, o.hipY + 3, 0)) };
+      }
       const du = E.clone().sub(S).normalize();
       const sl = S.clone().add(du.clone().multiplyScalar(o.F.a * 0.48));
       place(A.up, S, E);
@@ -8449,6 +8518,7 @@ export async function figurer(canvas, opt = {}) {
         A.cig.userData.halo.scale.setScalar(8 + 7 * g);
       }
     }
+    if (flyter()) o.svar = MJ.svar(mj(o), t, o.arms.map((A) => A.reach), o.F.a + o.F.b);
     mjukLapp(o, t);
   }
 
