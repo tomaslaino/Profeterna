@@ -320,7 +320,7 @@ export function ovningar(G) {
       const antal = Math.round(S.fart * slump(...X.tid)); const miss = n < omg && slump() < S.miss; let c = varv(q.th, S.fart); let f = 0.5; let fart = 0; R.sparr = 0;
       const slutar = () => (bryt(o1) && c > 1.2 ? Math.ceil(c + 0.9) : antal) /* (aldrig mitt i ett hopp) */; let sista = antal;
       while (c < sista - 0.045) {
-        sista = Math.min(sista, slutar()); fart += (S.fart * (1 + 0.03 * gung(nu() * 0.7 + o1.fas)) - fart) * (1 - Math.exp(-dt() * 7)); f = Math.max(fart, S.fart * 0.75); c = Math.min(sista - 0.045, c + fart * dt()); R.w = Math.min(1, R.w + dt() / 0.14);
+        sista = Math.min(sista, slutar()); fart += (G.takt(c, S.fart * (1 + 0.03 * gung(nu() * 0.7 + o1.fas))) - fart) * (1 - Math.exp(-dt() * 7)); f = Math.max(fart, S.fart * 0.75); c = Math.min(sista - 0.045, c + fart * dt()); R.w = Math.min(1, R.w + dt() / 0.14);
         q.y = hojden(S, f, c, sista); { const h = 0.008 * f; o1.lyfts = (hojden(S, f, c + h, sista) - 2 * q.y + hojden(S, f, c - h, sista)) / 0.008 ** 2; }
         // (den foten som inte bär: upp bakåt, och ner igen när det är dess tur)
         if (S.vaxlar) for (const j of [0, 1]) { const e = Math.abs(((((c - 0.5 - j) % 2) + 3) % 2) - 1); q[`f${j}`] = 13 * mjuk((e - 0.3) / 0.7) * mjuk((c - 0.6) * 1.5) * mjuk((sista - 0.4 - c) * 2); }

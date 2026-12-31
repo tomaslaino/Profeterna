@@ -284,7 +284,7 @@ export function sacken(G) {
     if (X.snurr) return runt(o1, d);
     let hopp = 0; if (X.gar && X.efter < 0.12 && !X.steg) { X.gar = false; X.b = Math.floor(X.b) + 0.999; } const studsar = X.studs > 0.12 && !X.gar;
     if (studsar || X.flykt) {
-      const b0 = X.b; X.b += d * (X.st.takt || 2) * (1 - 0.25 * o1.flas) * (1 + 0.45 * X.efter); const n = Math.floor(X.b) > Math.floor(b0); if (n && X.efter > 0.5 && X.st.takt < 2.3) { X.gar = true; X.flykt = null; X.hopp = 0; return fotterna(o1, 0); } const u = X.b - Math.floor(X.b);
+      const b0 = X.b; X.b += d * G.musik().takt(X.b, (X.st.takt || 2) * (1 - 0.25 * o1.flas)) * (1 + 0.45 * X.efter); const n = Math.floor(X.b) > Math.floor(b0); if (n && X.efter > 0.5 && X.st.takt < 2.3) { X.gar = true; X.flykt = null; X.hopp = 0; return fotterna(o1, 0); } const u = X.b - Math.floor(X.b);
       if (n && !X.steg) X.flykt = X.fot.map((x, j) => { const m = platsen(o1, j); const dx = m.x - x.x; const dz = m.z - x.z; const l = Math.hypot(dx, dz); const k = Math.min(1, (34 + 36 * X.efter) / Math.max(l, 1)); return { fr: { ...x }, till: { x: x.x + dx * k, z: x.z + dz * k, vr: x.vr + kl(vinkel(x.vr, m.vr), -0.5, 0.5) } }; });
       // (L1: så stor del av takten är hen i luften, lika länge som ett hopp så högt tar. Annars ser det ut som att hen svävar)
       if (n || !X.L1) X.L1 = kl((X.st.takt || 2) * Math.sqrt((8 * STUDS * X.studs) / 981), 0.12, 0.44) + 0.16 * X.efter; const { L1 } = X; if (X.flykt) {

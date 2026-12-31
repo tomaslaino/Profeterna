@@ -17,7 +17,7 @@ const LAG = 72; const HOG = 176; const STEG = 0.8; const N = Math.round((HOG - L
 const MINNE = 5.5; // sekunder
 const VIKT = [1, 0.8, 0.9]; // hur mycket ett anslag i basen, mitten och diskanten betyder
 const SNABB = 0.028; const TROG = 0.13; // (sekunder: det som hörs just nu mot det som nyss hördes)
-const EFTER = 0.035; // (så långt efter anslaget sticker det upp som mest)
+const EFTER = 0.02; // (så långt efter anslaget sticker det upp som mest)
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const TVA = 2 * Math.PI;
 

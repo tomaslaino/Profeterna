@@ -6,7 +6,8 @@
 //
 // Var och en har sina vanor (VANOR), och gör aldrig samma sak som någon annan just då, eller samma sak två gånger i rad.
 //
-//   smasaker(G) → { steg(o1, dt), vill(o1, namn, om), armar(o1, a), kropp(o1), vrids(o1), av(o1) }
+//   smasaker(G) → { steg(o1, dt), vill(o1, namn, om), armar(o1, a), kropp(o1), vrids(o1), av(o1), SAKER }
+//     (musiken lägger till sina i SAKER: rum-gym-musik.js)
 //
 // Ett läge är i bålens axlar (samma som g.torso): x åt sidan, y uppåt från höften, z framåt. s: armens sida (−1, 1).
 
@@ -200,6 +201,8 @@ export function smasaker(G) {
       const s = sp(i); const b = a[i]; const L = S.andra && i !== m.i ? S.andra(o1, i, T, s, m.langd) : S.arm(o1, i, T, s, m.langd);
       // (den andra armen är en aning efter)
       const w = i === m.i ? m.w : mjuk(m.w ** 1.25);
+      // (t: en annan hand, som djävulshornen. Den byts halvvägs, och handleden är kvar)
+      const form = L.t && w > 0.5 && o1.arm[i].H[L.t] ? L.t : b.t; const led = form === b.t ? b.led : o1.arm[i].H[form].userData.wrist;
       // (handleden flyttas, inte handen: släpper hen taget mitt i hoppar den annars)
       const p0 = b.led.clone().applyQuaternion(b.q).add(b.p).sub(g.position).applyQuaternion(qi); const l = p0.distanceTo(L.p);
       // (runt kroppens mitt, i en båge utåt: rakt fram är 0, rakt ut åt sidan π/2)
@@ -210,7 +213,7 @@ export function smasaker(G) {
       // (upp mot ansiktet vänds handen ett halvt varv: via rakt fram, annars kan den vända åt fel håll)
       const k = mjuk(w); const till = qm.clone().multiply(handQ(L.y, L.z)); const via = S.via && qm.clone().multiply(handQ(V(-s * 0.35, 0, 1), V(s * 0.7, 0.7, 0)));
       const q = via ? b.q.clone().slerp(via, k).slerp(via.clone().slerp(till, k), k) : b.q.clone().slerp(till, k);
-      ny[i] = { ...b, l: lerp(b.l, L.l || Math.max(b.l, 0.9), w), p: p.applyQuaternion(qm).add(g.position).sub(b.led.clone().applyQuaternion(q)), q, pole: b.pole.clone().lerp(L.pole.normalize().applyQuaternion(qm), w).normalize() };
+      ny[i] = { ...b, t: form, led, l: lerp(b.l, L.l || Math.max(b.l, 0.9), w), p: p.applyQuaternion(qm).add(g.position).sub(led.clone().applyQuaternion(q)), q, pole: b.pole.clone().lerp(L.pole.normalize().applyQuaternion(qm), w).normalize() };
     }
     return ny;
   }
@@ -218,5 +221,5 @@ export function smasaker(G) {
   // Så långt huvudet kan vridas: med handen i ansiktet tittar man nästan rakt fram, annars hamnar handen bakom axeln.
   const vrids = (o1) => (o1.sma && o1.sma.ner == null && SAKER[o1.sma.namn].ansikte ? 0.4 : 1.05);
 
-  return { steg, vill, av, kropp, armar, vrids, SAKER, borja };
+  return { steg, vill, av, kropp, armar, vrids, SAKER, borja, pa, mot };
 }
