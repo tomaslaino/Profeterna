@@ -9195,14 +9195,15 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   sig om först. Den som är slut orkar inte riktigt (`orkar`), och den som ligger på mattan får bara upp ena armen (`nere`).
   Ett klick till mitt i går vidare till nya poser. Allt räknas ur hur länge uppvisningen har pågått och ligger ovanpå det hen
   gör: `o1.P` ändras aldrig. Mät och blanda handleden (`p + led·q`), inte `p`: den punkten hoppar när handen knyts.
-- **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och då ritas
-  kritringar på golvet, en under hen och en vid varje station: bänken, plattformen, hopprepet, säcken, spegeln och mattan. I
-  telefonen sveper man åt sidan till den station man vill ha, och då ligger ringarna kvar. Ett tryck på ringen eller redskapet, och hen nickar, lägger ifrån
-  sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Ringen
-  ligger kvar tills hen är framme. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
+- **Välja station** ([public/rum-gym-station.js](public/rum-gym-station.js)): den man klickar på är vald, och ett tryck på
+  en station skickar dit hen: bänken, plattformen, hopprepet, säcken, spegeln eller mattan. I telefonen sveper man åt sidan
+  till den station man vill ha. Hen nickar, lägger ifrån
+  sig det hen har, går dit och tränar: ett set i bänken, en runda vid säcken eller spegeln, annars två omgångar. Inget ritas
+  i rummet för valet: kritringarna på golvet togs bort 2026-12-31, och guldramen för tangentbordet blev samma svaga ljus som
+  när man pekar. Står någon annan där slutar den efter repetitionen och flyttar på sig (`undan`,
   `ivagen`), och den som skickas till bänken får någon som passar. Skulden och den gemensamma stången går före, och
   sedan går hen dit hen var på väg. Ett klick på
-  tomt golv släpper valet, och efter femton sekunder försvinner ringarna av sig själva (`KVAR`). `o1.vill` är dit hen är
+  tomt golv släpper valet, och efter femton sekunder släpper det av sig självt (`KVAR`). `o1.vill` är dit hen är
   skickad men inte har börjat gå, `o1.bad` det hen gör för att någon bad om det. Ett klick till på dig själv räknas som tio
   på skulden bara när du redan är vald. Den som är helt slut reser sig när hen skickas någonstans, eller när någon annan
   ska till mattan. Sover de väcker ett val av station alla (`skickad` i rum-gym-somn.js). Medicinbollen går inte att välja, eftersom den kräver två. I lugnt läge är hen på
