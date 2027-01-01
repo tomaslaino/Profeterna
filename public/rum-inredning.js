@@ -2457,6 +2457,7 @@ export async function inredning(el, opt = {}) {
   async function pynt(namn) {
     if (namn === PY.namn) return;
     PY.namn = namn;
+    PY.klart = false;
     const n = ++PY.n;
     for (const [k, b] of Object.entries(PY.B)) {
       b.canvas.remove();
@@ -2470,6 +2471,7 @@ export async function inredning(el, opt = {}) {
       delete PY.B[k];
     }
     if (!namn || !PY.P) {
+      PY.klart = true;
       if (opt.ljus) opt.ljus();
       return;
     }
@@ -2499,6 +2501,8 @@ export async function inredning(el, opt = {}) {
       b.paint();
       await paus();
     }
+    // (allt hänger: en fasad som ritades under tiden ritas om, sig i rum-fasad.js)
+    PY.klart = true;
     // (rummets mörker på kvällen går runt det som lyser, ljusKlockan i rum.js)
     if (opt.ljus) opt.ljus();
   }
@@ -2599,5 +2603,5 @@ export async function inredning(el, opt = {}) {
     rad: LP.rad,
     nu(id) { if (LP.nu(id)) B.radiolapp.paint(); },
   };
-  return { draw: tick, namn: setNamn, skarp, natt, stopp, ratt: (v) => ratt(v).catch(() => { /* utan skylten: fönstret som vanligt */ }), lapp, pyntLjus, lampLjus, pyntUtifran, pyntNamn: () => PY.namn || null };
+  return { draw: tick, namn: setNamn, skarp, natt, stopp, ratt: (v) => ratt(v).catch(() => { /* utan skylten: fönstret som vanligt */ }), lapp, pyntLjus, lampLjus, pyntUtifran, pyntNamn: () => PY.namn || null, pyntKlart: () => Boolean(PY.klart) };
 }

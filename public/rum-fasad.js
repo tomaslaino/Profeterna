@@ -6036,7 +6036,7 @@ window.RumFasad = (() => {
   function sig(V, v, L, o) {
     return [V.x, V.y, V.w, V.h, v.slag, bucket(v.mangd, 5), v.snotackt, v.blott, v.advent, v.arstid, lovet(v), v.timme >> 1, v.nyar,
       bucket(L.dag, 20), bucket(L.sol, 10), bucket(L.guld, 10), bucket(L.m, 10), bucket(L.tand, 30), L.lampor, bucket(L.dimma, 5),
-      Math.round(v.temp), Math.round(v.vind / 3), bucket(inne(o, L), 10), o.hogtid ? o.hogtid() : ''].join();
+      Math.round(v.temp), Math.round(v.vind / 3), bucket(inne(o, L), 10), o.hogtid ? o.hogtid() : '', o.pyntKlart && o.pyntKlart() ? 1 : 0].join();
   }
 
   function svg(V, inner, cls = '') {

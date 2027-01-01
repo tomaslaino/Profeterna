@@ -5129,6 +5129,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       pynt: (namn, x) => (R.inr && R.inr.pyntUtifran ? R.inr.pyntUtifran(namn, x) : null),
       // (och vilken högtid det är: julgranen och girlangen ute till jul)
       hogtid: () => (R.inr && R.inr.pyntNamn ? R.inr.pyntNamn() : null),
+      // (och om allt har hunnit hängas upp: annars kunde dörren bli utan när man gick ut medan det hängdes upp)
+      pyntKlart: () => Boolean(R.inr && R.inr.pyntKlart && R.inr.pyntKlart()),
       // veckans löpsedel i stället på trottoaren (rum-affischer.js; samma som hänger hos Hasse Backe)
       sedel: () => (R.saker && R.saker.sedel ? R.saker.sedel() : null),
       calm: () => RORELSE_AV.matches,
