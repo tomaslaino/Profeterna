@@ -14,8 +14,9 @@
 //   slut         ibland orkar någon inte mer, och sitter eller ligger på mattan en stund (rum-gym-slut.js).
 //   affischerna  kameran går fram till den man trycker på (NA), och ett tryck till, Tillbaka eller Esc går tillbaka.
 //   gänget       som vid bordet i affären är du den du klickade på (rum-gym-klick.js). Hen går fram mot kameran och visar
-//                upp sig (rum-gym-fram.js), eller spänner sig där hen är om det inte går (rum-gym-visar.js). Ett tryck på en station sedan, och hen går dit och tränar (rum-gym-station.js). Ett klick till på dig själv och
-//                hen går till mattan.
+//                upp sig (rum-gym-fram.js), eller spänner sig där hen är om det inte går (rum-gym-visar.js). Ett tryck på en
+//                station sedan, och hen går dit och tränar (rum-gym-station.js). Ett klick till på dig själv och hen går
+//                till mattan.
 //
 // Gänget tränar av sig självt och går mellan redskapen: en ligger i bänkpressen, en står på pallen bakom och passar
 // (tar undan stången medan den andra lägger sig eller sätter sig upp, håller i den hela vägen och tar i om den sista
@@ -752,7 +753,6 @@ export async function gym(o) {
     const vr0 = o1.vr; const rikt = (s) => { if (kort) return vr0; const q = kurva.getTangentAt(kl(s / D)); return Math.atan2(q.x, q.z); };
     // (aldrig samma gång två gånger: lite fortare eller långsammare, och armarna svänger inte lika mycket)
     const fart1 = slump(0.92, 1.07) * (o1.rask || 1); const arm1 = T.lika.map((x) => x * slump(0.82, 1.12));
-    const tung = Math.max(o1.slut, o1.motv); // (slut eller motvillig: kortare steg, och långsammare)
     const pl = stegplan({ D, Ls: T.Ls * (1 - 0.2 * tung) * (o1.rask > 1 ? 1.07 : 1), rikt, vr: vr0, slut: vr, forst: o1.forst }); const M = pl.M; o1.forst = 1 - o1.forst;
     const f0 = pl.forst ? 0 : 1; const vems = (n) => (n + f0) % 2; const s1 = sp(vems(1));
     // hur fötterna ska stå när hen är framme: den ena en bit fram, och tyngden på den andra
