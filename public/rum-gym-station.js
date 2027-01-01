@@ -19,6 +19,8 @@
 //
 //   stationer(G) → { valj(o1), vald(), skicka(o1, namn), kan(o1), hos(o1), undan(o1), ivagen(o1), plats(o1), … }
 
+import { arFram, tillFram } from './rum-gym-fram.js';
+
 const NARA = 104; // så nära stationen får ingen annan stå
 const KVAR = 15; // så länge är hen vald om man inte väljer någon station, i sekunder
 
@@ -42,7 +44,8 @@ export function stationer(G) {
   // ---------- vem ska vart ----------
 
   // (på mattan ligger hen längs med: både fötterna och ryggen ska få plats)
-  const pa = (n) => (n === 'matta' ? [[MATT.situps.x, MATT.situps.z], lokalt(MATT.situps, 0, 60)] : S[n].nod.map((k) => IH.NAT.noder[k]));
+  // (fram-dl …: platsen framför kameran, rum-gym-fram.js)
+  const pa = (n) => (arFram(n) ? [IH.NAT.noder[n]] : n === 'matta' ? [[MATT.situps.x, MATT.situps.z], lokalt(MATT.situps, 0, 60)] : S[n].nod.map((k) => IH.NAT.noder[k]));
   const hos = (o1) => (Bk.pressar === o1 ? 'bank' : SA.vem === o1 ? 'sack' : PO.vem() === o1 ? 'spegel' : OV.iPar(o1) ? 'matta' : o1.gor);
   const langt = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const tar = (x) => x.ytor || (x === G.slutar() && x.upptar) || [];
@@ -51,6 +54,7 @@ export function stationer(G) {
   const ledigt = (o1, n) => folk.every((x) => x === o1 || [...tar(x), ...(x.mal ? [x.mal] : []), ...(!x.vart || x.forsta ? [[x.x, x.z]] : [])].every((q) => pa(n).every((p) => langt(p, q) > NARA - 4)));
   // Kan hen börja gå dit nu?
   function kan(o1, n = o1.vill) {
+    if (arFram(n)) return !(BRAK.pagar() && BRAK.par().includes(o1)) && ledigt(o1, n);
     if (!n || BRAK.pagar() || !ledigt(o1, n) || (G.upptagen(n) && o1.gor !== n)) return false; // (upptagen: någon är slut just där, rum-gym-slut.js)
     if (n === 'bank') return !Bk.pressar && !OV.pagar();
     if (n === 'rep') return !OV.R.hos;
@@ -96,6 +100,7 @@ export function stationer(G) {
   const syns = (n) => Boolean(vald) && hos(vald) !== n;
   const framme = (o1, n) => hos(o1) === n && !o1.vill && !o1.vart && pa(n).some((p) => langt(p, [o1.x, o1.z]) < NARA);
   function steg() {
+    if (vald && tillFram(vald)) fran = nu(); // (så länge hen står framför en)
     if (vald && !calm && nu() - fran > KVAR) slapp();
     for (const [o1, n] of mot) if (framme(o1, n) || (o1.vill !== n && o1.bad !== n)) mot.delete(o1);
   }

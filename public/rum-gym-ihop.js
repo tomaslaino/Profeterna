@@ -48,6 +48,11 @@ export function ihop(G) {
   // ---------- vägarna ----------
 
   const granne = {}; for (const k of N.kanter.split(' ')) { const [a, b] = k.split('-'); const l = Math.hypot(N.noder[a][0] - N.noder[b][0], N.noder[a][1] - N.noder[b][1]); (granne[a] = granne[a] || []).push([b, l]); (granne[b] = granne[b] || []).push([a, l]); }
+  // En plats som läggs medan man är här (rum-gym-fram.js): p är var, l de som den går att nå från
+  function nod(n, p, l) {
+    for (const k of Object.keys(granne)) granne[k] = granne[k].filter(([g]) => g !== n); N.noder[n] = p; granne[n] = [];
+    for (const k of l) { const d = Math.hypot(N.noder[k][0] - p[0], N.noder[k][1] - p[1]); granne[n].push([k, d]); granne[k].push([n, d]); }
+  }
   const bort = ([px, pz], [ax, az], [bx, bz]) => { const x = bx - ax; const z = bz - az; const u = kl(((px - ax) * x + (pz - az) * z) / (x * x + z * z || 1)); return Math.hypot(ax + x * u - px, az + z * u - pz); };
   const trangt = (h, a, b) => h.reduce((s, p) => s + (p[2] ?? 1) * kl((NARA - bort(p, a, b)) / 40), 0);
   // → { p: punkterna på vägen (utan målet), l: hur långt det är }. hinder: där det står någon, och där går man bara om det
@@ -369,7 +374,7 @@ export function ihop(G) {
   S0.grupp.position.set(LS.x, S0.rad, LS.z); S0.visa(0); S0.grupp.visible = false; LY.y = S0.rad;
 
   return {
-    LY, KA, TV, GL, NAT: N, fjader, dra, steg, vidare, nyData, tionde, hejas, hejar, lyfts, lyfter, vantar, allaKlara,
+    LY, KA, TV, GL, NAT: N, nod, fjader, dra, steg, vidare, nyData, tionde, hejas, hejar, lyfts, lyfter, vantar, allaKlara,
     vag: vagTill, vingla, runt, passeras, fritt, vanta, stegAt, langt,
     // något de ska göra ihop pågår: alla lägger undan det de har
     // (kallad: skulden eller stången, som går före jympapasset)

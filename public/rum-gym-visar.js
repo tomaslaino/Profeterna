@@ -187,6 +187,12 @@ export function visar(G) {
     }
   }
 
+  // Handen som pekar byggs första gången den behövs
+  function finger(o1, i) {
+    const x = o1.arm[i]; if (!x.H.tecken) { x.H.tecken = v.fingerHand(o1.F.arm, o1.g.hud, o1.g.fig, sp(i)); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); x.H.tecken.scale.setScalar(1.12); }
+    v.fingrar(x.H.tecken, PEK);
+  }
+
   // Ställningen att rita: o1.P med uppvisningen över sig. Kroppen vrids en bit mot en, och händerna går runt huvudet.
   function over(o1, h, T, w) {
     const P = o1.P; const L = laget(o1, h, T); const F = o1.F; const en = h.en;
@@ -202,7 +208,7 @@ export function visar(G) {
     const c = ut.h.clone(); c.y += 3; const M = { h: ut.h, q: ut.q, a: L.a.map((a, i) => (en != null && en !== i ? P.a[i] : { ...a, p: a.p.clone().applyQuaternion(ut.q).add(c), q: ut.q.clone().multiply(a.q), pole: a.pole.clone().applyQuaternion(ut.q) })) };
     armarna(P, M, ut, w, w ** 1.2); armbagar(ut, w, ut.q, h.prog[0].namn === 'nere' ? -0.12 : -0.55); /* (den som sitter på mattan stöder sig på en hand bakom ryggen) */ if (en != null) ut.a[1 - en] = P.a[1 - en];
     runtom(o1, ut, en, mjuk(w * 3)); // (lite i taget: en hand som redan är vid huvudet, som på mattan, hoppar annars)
-    for (const [i, a] of ut.a.entries()) if (a.t === 'tecken') { const x = o1.arm[i]; if (!x.H.tecken) { x.H.tecken = v.fingerHand(F.arm, o1.g.hud, o1.g.fig, sp(i)); x.H.tecken.traverse((k) => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); x.H.tecken.scale.setScalar(1.12); } v.fingrar(x.H.tecken, PEK); }
+    for (const [i, a] of ut.a.entries()) if (a.t === 'tecken') finger(o1, i);
     return ut;
   }
 
@@ -245,5 +251,5 @@ export function visar(G) {
     return T - S.fran > S.upp * 0.9 ? S.min : n ? h.prog[n - 1].min : 'bas';
   }
 
-  return { rad, fram, byt, styrka, over, brosten, blicken, minen, puls, POSE, ALLA, SATT };
+  return { finger, rad, fram, byt, styrka, over, brosten, blicken, minen, puls, POSE, ALLA, SATT };
 }

@@ -106,6 +106,8 @@ export function isar({ THREE }) {
   // Var en fot får sättas ner (x, z, vriden vr): bredvid lådan, inte med tån i den. → [x, z]
   function undan(x, z, vr, lador) {
     for (const o of lador) {
+      // (stången på golvet: skon hamnar på ena sidan eller den andra, aldrig på den)
+      if (o.stang) { if (Math.abs(x - o.x) > o.b + 14) continue; const c = Math.cos(vr); const s = 12 * Math.abs(Math.sin(vr)) + 1; const b = z - o.z; const fore = -o.d - (c > 0 ? 26 : 14) * Math.abs(c) - s; const efter = o.d + (c > 0 ? 14 : 26) * Math.abs(c) + s; if (b > fore && b < efter) z = o.z + (b - fore < efter - b ? fore : efter); continue; }
       const dx = x - o.x; const dz = z - o.z; const cs = Math.cos(o.vr); const sn = Math.sin(o.vr); const a = dx * cs - dz * sn; const b = dx * sn + dz * cs; const ex = Math.max(0, Math.abs(a) - o.b) * Math.sign(a); const ez = Math.max(0, Math.abs(b) - o.d) * Math.sign(b); const ut = Math.hypot(ex, ez); if (ut < 1) continue; // (står på den)
       const nx = (ex * cs + ez * sn) / ut; const nz = (-ex * sn + ez * cs) / ut; const fram = -(nx * Math.sin(vr) + nz * Math.cos(vr)); const sida = Math.abs(nx * Math.cos(vr) - nz * Math.sin(vr));
       const mot = Math.hypot(fram * (fram > 0 ? 26 : 14), sida * 12) + 1 - ut; if (mot > 0) { x += nx * mot; z += nz * mot; }

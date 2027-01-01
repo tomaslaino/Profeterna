@@ -149,7 +149,7 @@ export function poser(G) {
       u.s = s; const slut = 1 - mjuk((s - tid + 0.3) / 0.3); u.k = Z.kraft * (0.15 + 0.85 * mjuk(s / 0.3)) * (0.9 + 0.12 * Math.sin(s * takt) * mjuk(s - 0.3)) * (0.35 + 0.65 * slut);
       u.d = darr(nu(), fas) * mjuk((s - 0.4) * 1.3) * slut; muskler(); o1.flas = Math.max(o1.flas, 0.3 * mjuk(s / tid));
       o1.minNu = A.min ? A.min(s, tid) : A.titt === 'puss' ? (s > 0.5 && s < 1.2 ? 'bit' : 'skratt') : s > 0.25 && s < tid - 0.2 ? min : 'bas'; blick(s);
-      if (o1.k === 'dj' && s > 0.7 && s < tid - 0.3 && !kom && sedd(o1)) kom = true;
+      if (o1.k === 'dj' && !o1.modig && s > 0.7 && s < tid - 0.3 && !kom && sedd(o1)) kom = true;
       return st();
     }, (s) => s > tid || kom || bryt());
     o1.minNu = 'bas'; slappna(o1); return kom;
@@ -247,6 +247,7 @@ export function poser(G) {
   return {
     // (någon posar framför spegeln: då ställer sig ingen annan i vägen)
     upptagen: (o1) => vidS && vem !== o1,
+    en, pys, domen, pakommen, vander, slappna, BRED, SATT, // (till rum-gym-fram.js)
     lust, lott, runda, besok, nasta: nasta1, vem: () => vem, steg, brostet, muskel, benet: SP.benet, magen: SP.magen, ny, POSE, ALLA, lana: (x) => Object.assign(ALLA, x), arm, upp, // (de sista tre: till rum-gym-visar.js)
   };
 }
