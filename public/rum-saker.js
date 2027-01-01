@@ -30,7 +30,8 @@
 // rubrik: rum-affischer.js)
 
 import { dagens, bord } from './rum-fika.js';
-import { utanSkuggor, felkoll, matt, fraga } from './rum-gpu.js';
+import { utanSkuggor, grafikkort, felkoll, matt, fraga } from './rum-gpu.js';
+import { kantmjuk } from './rum-kant.js';
 import { affischer } from './rum-affischer.js';
 
 const DEG = Math.PI / 180;
@@ -205,6 +206,8 @@ async function props(pult, opt) {
   const prSteg = (pr = 1) => Math.max(0.75, Math.min(PR, PR * pr));
   const r = new THREE.WebGLRenderer({ canvas: matt(canvas, BOX.w, BOX.h, prSteg(opt.pr)), alpha: true, antialias: opt.kant !== false });
   felkoll(r);
+  // (kanterna mjuka i efterhand, som gängets i rum-3d.js)
+  const KANT = opt.kant === false && /PowerVR/i.test(grafikkort(r)) ? kantmjuk(THREE, r) : null;
   r.setDrawingBufferSize(BOX.w, BOX.h, prSteg(opt.pr));
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
@@ -961,6 +964,7 @@ async function props(pult, opt) {
     if (BYTER) return;
     if (Q.skugga > 1) r.shadowMap.needsUpdate = Q.n++ % Q.skugga === 0;
     r.render(scene, cam);
+    if (KANT && !Q.enkel) KANT();
   }
 
   // Hur fint sakerna ritas, när datorn inte hinner med (KVAL i rum.js), som
@@ -1007,6 +1011,7 @@ async function props(pult, opt) {
       r.setSize(BOX.w, BOX.h, false);
       // (en duk som får ny storlek är tom: annars blinkar sakerna bort till nästa bild)
       r.render(scene, cam);
+      if (KANT && !Q.enkel) KANT();
     }
     Q.skugga = skugga;
     r.shadowMap.autoUpdate = skugga <= 1;

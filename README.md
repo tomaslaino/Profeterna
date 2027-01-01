@@ -7492,6 +7492,26 @@ handen och den på bordet görs efter ljusbilden och fick inte dess ljus, så de
 (`LB.pa`), och det måste allt göra som byggs senare med ett material som lyses upp. Steget sparas under ett nytt namn
 (`rum-kval6`), så att den som hade gått ner ett steg för att steg 0 var tungt får börja om.
 
+### Mjukare grafik: kanterna i telefonen och en jämn takt (2027-01-01)
+
+Användarens önskemål: "jag vill att vi ska röra oss normalt – ibland är det väl med ryck. Det är mer att jag vill att grafiken ska bli
+mjukare". Dagen före hade rörelserna själva jämnats ut med fjädrar och fått fler små gester. Det såg onaturligt ut och togs tillbaka
+helt (31c74a14): **hur gänget rör sig ska inte ändras för att bilden ska bli mjukare.** Två saker gjorde bilden hård:
+
+- **Trappsteg längs kanterna i telefonen.** PowerVR (Pixel 10) får ingen kantutjämning (se *Jämnare kanter och jämnare takt*), så
+  håret, armarna, bordskanten och skivstången hade trappsteg som kröp när någon rörde sig, i affären och i gymmet. Nu jämnas
+  kanterna ut i efterhand ([public/rum-kant.js](public/rum-kant.js), `r.mjukaKanter` i rum-3d.js, som gymmet och fasaden också
+  använder, och för sig i rum-saker.js): den färdiga bilden kopieras och ritas tillbaka en gång, och bara längs kanterna hämtas färgen
+  en bit vid sidan av. Ansikten och text är lika skarpa som förut. Inte på det lägsta steget, dit rummet går om grafikkortet kraschar.
+- **Takten växlade.** Gänget ritades 60 gånger i sekunden när det gick fort och 30 annars, i telefonen 30 och 20, och bytte ett par
+  gånger i sekunden. Nu är det 60 på steg 0 och 1 så fort någon rör sig alls (`ROR` 5 i stället för 25 punkter i sekunden), och takten
+  står kvar 0,7 sekunder efteråt (`rorTakt` i rum.js). Hinner enheten inte med (`rorKoll`, räknat på gängets egna bilder) blir det
+  jämna 30 en minut, och sedan dubbelt så länge var gång.
+
+Mätt i ett Chrome-fönster: datorn 52 → 60 bilder i sekunden och telefonläget 26 → 60, båda utan en enda växling på 18 sekunder (förut 1,4
+och 1,9 i sekunden), också med processorn fyra gånger långsammare. Med 22 ms extra arbete per bild går telefonläget till 30 inom sex
+sekunder och stannar där. PowerVR är provat med påhittat namn på grafikkortet, inte i en riktig Pixel 10.
+
 ### Gängets ljus ur en färdig bild (2026-12-29)
 
 Användarens önskemål: "Kan du förbättra grafiken på sidan matchfixarna och samtidigt göra så att det flyter bättre på sämre

@@ -588,7 +588,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     }
     r.setRenderTarget(skuggRut); r.render(skuggScen, kam);
     SP.mala(kam, ispegel, [rummet, ...ovanpa], glesa);
-    r.setRenderTarget(null); r.render(scen, kam);
+    r.setRenderTarget(null); r.render(scen, kam); if (r.mjukaKanter) r.mjukaKanter();
   }
 
   // ---------- fönstret i trottoarens höjd: de som går förbi ----------

@@ -180,6 +180,7 @@ import { minMat, minspel } from './rum-min.js';
 import { DANSER, DANS_SLAG, DANS_IN, formen, dansLage, dansKropp, dansSjung, dansBlund, dansVarv, gung as dansGung, dansStil } from './rum-dans.js';
 import { vaxter } from './rum-vaxter.js';
 import { ljusbild } from './rum-ljusbild.js';
+import { kantmjuk } from './rum-kant.js';
 
 const DEG = Math.PI / 180;
 const D = 1400;
@@ -469,6 +470,10 @@ export async function figurer(canvas, opt = {}) {
   r.toneMapping = THREE.ACESFilmicToneMapping;
   r.toneMappingExposure = 1.05;
   const POWERVR = utanSkuggor(r);
+  // (kanterna mjuka i efterhand där grafikkortet inte får göra det själv, också i gymmet, som lånar duken: rum-kant.js.
+  // Inte på det lägsta steget, dit rummet går om grafikkortet har kraschat)
+  const KANT = opt.kant === false && /PowerVR/i.test(grafikkort(r)) ? kantmjuk(THREE, r) : null;
+  r.mjukaKanter = () => { if (KANT && !Q.enkel) KANT(); };
   r.shadowMap.enabled = !POWERVR && !opt.enkel;
   r.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
@@ -3231,11 +3236,12 @@ export async function figurer(canvas, opt = {}) {
     root.add(bankM);
   }
   function rendera(k) {
-    if (!LB) return r.render(scene, k);
+    if (!LB) { r.render(scene, k); return r.mjukaKanter(); }
     bildFore(k);
     scene.matrixWorldAutoUpdate = false;
     r.render(scene, k);
     scene.matrixWorldAutoUpdate = true;
+    r.mjukaKanter();
   }
   function bildFore(k) {
     scene.updateMatrixWorld();

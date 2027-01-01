@@ -3660,12 +3660,35 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (R.on && R.ko.length) R.ko.shift()();
   };
 
-  // Rör sig gänget så fort att det syns i steg i den vanliga takten? (ROR: punkter på skärmen per sekund. Inte
-  // medan man är framme vid något, och inte när datorn nyss inte hann med det, kanna.)
-  const ROR = 25;
-  function rorSig(K, ms) {
-    if (!K.ror || calm() || nara() || R.vbak || R.vlatt || R.stilla || ms < (R.rorVila || 0)) return false;
-    return Boolean(R.fig && R.fig.fart && syns(R.gang)) && R.fig.fart() * (R.k || 1) > ROR && (R.rorNyss = true);
+  // Gängets takt när det rör sig så att det syns (ror i KVAL), annars 0. ROR: punkter på skärmen per sekund. Också en
+  // långsam nick går i steg i den vanliga takten: 25 punkter i sekunden, gränsen till 2027-01-01, är tre av telefonens
+  // bildpunkter per bild på steg 1. Och takten står kvar ROR_KVAR efter den sista rörelsen: förut växlade den fram och
+  // tillbaka ett par gånger i sekunden, och det är växlingen man ser. (Inte medan man är framme vid något, och inte när
+  // enheten nyss inte hann med: först 30 i stället för 60, rorTak, och sedan inte alls, rorVila.)
+  const ROR = 5;
+  const ROR_KVAR = 700;
+  function rorTakt(K, ms) {
+    const ror = ms < (R.rorTak || 0) ? Math.min(K.ror || 0, 30) : K.ror || 0;
+    if (ror <= K.takt || calm() || nara() || R.vbak || R.vlatt || R.stilla || ms < (R.rorVila || 0)) return 0;
+    if (!R.fig || !R.fig.fart || !syns(R.gang)) return 0;
+    if (R.fig.fart() * (R.k || 1) > ROR) R.rorSist = ms;
+    return ms - (R.rorSist || -1e9) < ROR_KVAR ? ror : 0;
+  }
+  // Hinner enheten inte med den takten? Räknat på gängets egna bilder i två sekunder (d: sedan den förra). Då vilar den
+  // en minut, och sedan dubbelt så länge var gång: 30 jämna bilder i sekunden är mjukare än 40 ojämna.
+  function rorKoll(ms, d, ror) {
+    if (R.kvalLas || document.hidden || d > 400 || !R.framme || ms < ((R.kanna || {}).fran || 0)) { R.rorN = R.rorSum = 0; return; }
+    R.rorN = (R.rorN || 0) + 1;
+    R.rorSum = (R.rorSum || 0) + d;
+    if (R.rorSum < 2000) return;
+    const andel = (R.rorN * 1000) / ror / R.rorSum;
+    R.rorN = R.rorSum = 0;
+    if (andel >= 0.8) return;
+    R.rorPaus = Math.min(16 * 6e4, (R.rorPaus || 3e4) * 2);
+    if (ror > 30) R.rorTak = ms + R.rorPaus;
+    else R.rorVila = ms + R.rorPaus;
+    // (och rummet räknas om från början i den nya takten, innan det får gå ner ett steg)
+    if (R.kanna) Object.assign(R.kanna, { fran: ms + 1500, n: 0, sum: 0, hack: 0, vant: 0, daliga: 0 });
   }
 
   function loop() {
@@ -3693,10 +3716,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       // (glesare när videon är på väg hem, R.vbak i zoomVideo)
       const K = R.vbak === 'gles' ? { ...KVAL[R.kval], takt: Math.min(KVAL[R.kval].takt, VBAK_TAKT) } : KVAL[R.kval];
       // (rör sig gänget ritas det oftare, ror: går takten jämnt upp i den bara gänget, annars allt)
-      const ror = rorSig(K, ms) ? K.ror : 0;
+      const ror = rorTakt(K, ms);
       const extra = ror % K.takt === 0 ? ror : 0;
       const takt = extra ? K.takt : ror || K.takt;
       const bild = ms - R.last > 1000 / takt - 4;
+      const gangFore = R.gangSist;
       if (bild) {
         R.last = R.gangSist = ms;
         frame(Math.min(100, dt), ms);
@@ -3710,6 +3734,12 @@ ${window.RumRegister ? RumRegister.nara() : ''}
           R.gangSist = ms;
           frame(0, ms, true);
         }
+      }
+      // (den tätare takten räknas för sig, mellan två av gängets bilder när båda är i den)
+      if (R.gangSist !== gangFore) {
+        if (ror && R.rorFore === ror) rorKoll(ms, ms - gangFore, ror);
+        else R.rorN = R.rorSum = 0;
+        R.rorFore = ror;
       }
       gatan(ms);
       // (i Chrome räknas gängets bilder: huvudtråden väcks bara till dem, och till
@@ -3748,8 +3778,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // väljer steget och låser det; en fast bild (?rum-t) har annars allt.
   // takt: bilder i sekunden för 3D-delarna och ställningarna på gatan, pr: bildpunkterna i
   // 3D (gånger de vanliga), skugga: skuggorna räknas om var så många bilder,
-  // ror: gängets takt när någon rör sig så att det syns (rorSig) – 30 bilder i sekunden är två av skärmens bildrutor
-  // per bild, och en arm i fart går då i synliga steg –, detalj: gänget byggs av så många trianglar (gånger de vanliga), vrid:
+  // ror: gängets takt när någon rör sig så att det syns (rorTakt) – 30 bilder i sekunden är två av skärmens bildrutor
+  // per bild, och en arm i fart går då i synliga steg, mest i telefonen, där steg 1 är det vanliga –, detalj: gänget byggs av så många trianglar (gånger de vanliga), vrid:
   // kameran vrids efter musen i varje bildruta (annars i takten – Chrome
   // räknar om alla rummets lager varje gång världen vrids), enkel: gänget och
   // sakerna utan skuggkarta, miljö och de svaga lamporna (enkeltLjus i rum-3d.js), bild: gängets ljus och
@@ -3757,7 +3787,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
   // glesare än minst bildpunkter per punkt
   const KVAL = [
     { takt: 30, ror: 60, pr: 1, skugga: 1, detalj: 1, damm: true, vrid: true, bild: true, minst: 1 },
-    { takt: 20, ror: 30, pr: 0.75, skugga: 2, detalj: 0.6, damm: true, vrid: false, bild: true, minst: 1 },
+    { takt: 20, ror: 60, pr: 0.75, skugga: 2, detalj: 0.6, damm: true, vrid: false, bild: true, minst: 1 },
     { takt: 15, ror: 30, pr: 0.55, skugga: 4, detalj: 0.45, damm: false, vrid: false, bild: true, minst: 0.9 },
     { takt: 15, pr: 0.5, skugga: 0, detalj: 0.35, damm: false, vrid: false, enkel: true, bild: true, minst: 0.8 },
   ];
@@ -3939,11 +3969,11 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     const dalig = (TOMMA ? andel < (LATT ? 0.7 : 0.8) : bps < 45 && Math.abs(bps - 30) > 3) || K.hack > K.n * 0.1;
     K.daliga = dalig ? K.daliga + 1 : 0;
     K.n = K.sum = K.hack = K.vant = 0;
-    const rorde = R.rorNyss;
-    R.rorNyss = false;
-    if (dalig && rorde) {
+    // (den tätare takten vilar först, rorKoll)
+    if (dalig && R.rorFore) {
       R.rorPaus = Math.min(16 * 6e4, (R.rorPaus || 3e4) * 2);
-      R.rorVila = ms + R.rorPaus;
+      if (R.rorFore > 30) R.rorTak = ms + R.rorPaus;
+      else R.rorVila = ms + R.rorPaus;
       K.daliga = 0;
       return;
     }
