@@ -177,7 +177,6 @@ import { festen, drakt, festklader } from './rum-fest.js';
 import { TECKEN, LOS, blanda, nasta as nastaTecken, KORS, KORS_MENY, korsChans, TUMROT, LAPP_HALL, LAPP_GOR, LAPP_MENY, LAPP_GREPP, LAPP_PLATT, lappBlanda, lappKropp } from './rum-tecken.js';
 import { uttryck, skaggUttryck, skaggTom, las as lasSvg, skriv as skrivSvg, drag, OGON } from './rum-uttryck.js';
 import { minMat, minspel } from './rum-min.js';
-import { mjukt } from './rum-mjukt.js';
 import { DANSER, DANS_SLAG, DANS_IN, formen, dansLage, dansKropp, dansSjung, dansBlund, dansVarv, gung as dansGung, dansStil } from './rum-dans.js';
 import { vaxter } from './rum-vaxter.js';
 import { ljusbild } from './rum-ljusbild.js';
@@ -3811,7 +3810,7 @@ export async function figurer(canvas, opt = {}) {
   // Handen H i ställningen hp ut ur huvudena Ks: handflatans mitt och handleden med sin tjocklek,
   // och – går armen inte fri med armbågen – ut så mycket som fattas, rakt ut från huvudet där armen
   // går djupast in. Ger hp, eller en ny med handen flyttad.
-  function huvudFri(o, Ks, A, H, hp, S) {
+  function huvudFri(o, Ks, A, H, hp) {
     // handens axlar som i orient, och näven flyttas så att handleden är där hp säger (pose)
     const Y = hp.y.clone().normalize();
     const Z = hp.z.clone().sub(Y.clone().multiplyScalar(hp.z.dot(Y))).normalize();
@@ -3828,6 +3827,7 @@ export async function figurer(canvas, opt = {}) {
         if (d) { p.add(d); flytt = true; }
       }
     }
+    const S = shoulder(o, A);
     for (let i = 0; i < 3; i++) {
       const r = armbageFri(Ks, A, S, lok(p, vrist), o.F.a, o.F.b, hp.pole);
       if (r.f <= 0) break;
@@ -4037,19 +4037,6 @@ export async function figurer(canvas, opt = {}) {
       pitch += su.pitch * sw;
       breath += su.breath * sw;
       lift += su.lift * sw;
-    }
-    // (och det man gör utan att tänka på det, smatt)
-    const sg = smatt(o, t);
-    const sk1 = sg && sg.g.kropp ? sg.g.kropp(o, sg.l, sg) : null;
-    if (sk1) {
-      lean += (sk1.lean || 0) * sg.w;
-      pitch += (sk1.pitch || 0) * sg.w;
-      yaw += (sk1.yaw || 0) * sg.w;
-      roll += (sk1.roll || 0) * sg.w;
-      twist += (sk1.twist || 0) * sg.w;
-      side += (sk1.side || 0) * sg.w;
-      lift += (sk1.lift || 0) * sg.w;
-      if (sk1.knee) for (let i = 0; i < 2; i++) knee[i] += sk1.knee[i] * sg.w;
     }
     if (kb) {
       const w = ak.wk;
@@ -5173,121 +5160,6 @@ export async function figurer(canvas, opt = {}) {
     s.t = t;
     return s.x.slice();
   }
-  // Det man gör utan att tänka på det (2026-12-31): drar i kragen, borstar av tröjan, stryker med handen över bordet eller
-  // låret, slår ut med handen, tar sig i örat, gnuggar armen, tittar på etiketten, tänjer nacken, rullar axlarna, flyttar
-  // sig på stolen. Mellan påhitten (AKTER), som är stora och gemensamma, satt man annars bara. Var och en har sina vanor
-  // (vikterna; DJ har cigaretten i den lediga handen och håller den borta från ansiktet och kläderna) och gör något ungefär var tionde sekund – aldrig medan man dricker, röker, gör ett påhitt eller sover.
-  // hand: läget (A: den lediga handen, eller den med ölen: flaska), kropp: som påhittens, och ax: axlarna upp.
-  // l: sekunder in i den, x.v: hur just den gången är. Bara ur klockan, som allt annat i vardagen.
-  const SMATT_LEN = 4.4;
-  const SMATT_PER = { dl: { per: 9.7, fro: 0.31 }, dt: { per: 8.9, fro: 0.67 }, dj: { per: 10.6, fro: 0.13 } };
-  const dunk = (l, vid, lang) => (l > vid && l < vid + lang ? Math.sin((Math.PI * (l - vid)) / lang) ** 2 : 0);
-  // (en punkt på tröjan: x åt sidan av halva bredden, y av höjden)
-  const paTrojan = (o, x, y, ut = 0) => iBal(o, new THREE.Vector3(x * o.F.w, y * o.T, (o.F.depth || o.F.w * 0.7) * Math.sqrt(Math.max(0.1, 1 - x * x * 0.8)) + ut));
-  const SMATT = {
-    kragen: {
-      len: 2.8, vikt: { dl: 1.2, dt: 1.4, dj: 0 },
-      hand: (o, A, l) => { const s = A.s; const u = dunk(l, 0.95, 0.4) + dunk(l, 1.4, 0.45); return handflata(o, paTrojan(o, s * 0.3, 0.83, 2 + 3.5 * u), new THREE.Vector3(-s * 0.55, 0.8, 0.15), new THREE.Vector3(s * 0.1, 0.1, 1), new THREE.Vector3(s, -0.8, 0)); },
-      kropp: (o, l) => { const s = fri(o).s; const u = dunk(l, 0.95, 0.4) + dunk(l, 1.4, 0.45); return { pitch: -0.07 - 0.03 * u, roll: -s * 0.07, yaw: -s * 0.1 }; },
-    },
-    borsta: {
-      len: 3, vikt: { dl: 1, dt: 1.5, dj: 0 },
-      hand: (o, A, l) => { const s = A.s; const u = 0.5 - 0.5 * Math.cos((l - 0.7) * 7.4); return handflata(o, paTrojan(o, s * (0.02 + 0.26 * u), 0.62 - 0.12 * u, 2.5), new THREE.Vector3(-s * 0.95, 0.1 - 0.3 * u, 0.15), new THREE.Vector3(0, 0.1, 1), new THREE.Vector3(s, -0.6, 0.1)); },
-      kropp: (o) => ({ pitch: 0.2, lean: 0.02, yaw: 0.05 * fri(o).s }),
-    },
-    // (handen över bordet, eller fram och tillbaka över låret)
-    stryka: {
-      len: 3.4, vikt: { dl: 1.6, dt: 1.6, dj: 0 },
-      hand: (o, A, l) => {
-        const s = A.s; const u = Math.sin((l - 0.6) * 3.6) * bump(l, 0.4, 0.8, 2.6, 3);
-        if (o.F.plats.vila && A.kind === 'vila') { const h = paBordet(o, A, 0, 0, 0.3); h.p.x += 7 * u; h.p.z += 2.5 * Math.cos((l - 0.6) * 3.6) - 2.5; h.y.applyAxisAngle(UP, 0.12 * u); return h; }
-        return { p: new THREE.Vector3(s * o.F.w * 0.37, o.hipY + 9.4, o.thigh * (0.74 + 0.2 * u)), y: new THREE.Vector3(-s * 0.1, -0.08, 1), z: new THREE.Vector3(0, 1, 0.1), pole: new THREE.Vector3(s, -0.2, -0.6) };
-      },
-      kropp: (o, l) => ({ lean: 0.03 + 0.012 * Math.sin((l - 0.6) * 3.6), pitch: 0.04 }),
-    },
-    knacka: {
-      len: 2.3, vikt: { dl: 1, dt: 0.8, dj: 0 },
-      hand: (o, A, l) => { const k = dunk(l, 0.6, 0.26) + dunk(l, 0.86, 0.24) + dunk(l, 1.18, 0.3); const h = paBordet(o, A, 15, 14, 0.4 + 5 * k); h.y.y += 0.3 * k; return h; },
-      kropp: (o, l) => ({ pitch: 0.05 + 0.03 * (dunk(l, 0.66, 0.26) + dunk(l, 1.24, 0.3)) }),
-    },
-    // (vet inte: handen ut med handflatan upp, och axlarna upp – DL framför sig, för DT:s arm ligger bredvid)
-    slarut: {
-      len: 2.5, vikt: { dl: 2, dt: 1.6, dj: 2.2 },
-      hand: (o, A, l, x) => { const s = A.s; const n = o.F.a + o.F.b; const u = bump(l, 0.45, 0.85, 1.4, 1.9); return { p: shoulder(o, A).add(new THREE.Vector3(s * n * (o.F.key === 'dl' ? 0.04 + 0.07 * u : 0.3 + 0.1 * u + 0.08 * x.v), -n * (0.46 - 0.12 * u), n * 0.5)), y: new THREE.Vector3(s * (0.35 + 0.3 * u), 0.2, 0.85), z: new THREE.Vector3(s * 0.25, -1, 0.15), pole: new THREE.Vector3(s, -0.8, -0.3) }; },
-      kropp: (o, l) => { const s = fri(o).s; const u = bump(l, 0.4, 0.8, 1.4, 1.9); return { roll: s * 0.09 * u, pitch: -0.03 * u, twist: s * 0.03 * u, ax: 4 * u }; },
-    },
-    orat: {
-      len: 3.1, vikt: { dl: 1, dt: 1, dj: 0 },
-      hand: (o, A, l) => { const s = A.s; const P = o.F.head; const d = huvudAxlar(o); const u = dunk(l, 1, 0.5) + dunk(l, 1.6, 0.5); return handflata(o, inHead(o, new THREE.Vector3(s * (P.rx * 1.02 + 1), -P.ry * 0.22 - 2.4 * u, P.rz * 0.06)), d(-s * 0.05, 1, 0.12), d(s, 0, 0.15), new THREE.Vector3(s, -0.5, 0)); },
-      kropp: (o, l) => { const s = fri(o).s; return { roll: -s * (0.08 + 0.03 * dunk(l, 1, 1.1)), pitch: 0.03 }; },
-    },
-    kinden: {
-      len: 2.7, vikt: { dl: 1, dt: 1.1, dj: 0 },
-      hand: (o, A, l) => { const s = A.s; const P = o.F.head; const d = huvudAxlar(o); const k = bump(l, 0.7, 0.9, 1.7, 1.95); return handflata(o, inHead(o, new THREE.Vector3(s * P.rx * 0.74, -P.ry * (0.44 - 0.03 * k * Math.sin(l * 21)), P.rz * 0.7)), d(-s * 0.35, 1, 0.05), d(s * 0.72, 0, 0.7), new THREE.Vector3(s, -0.9, 0.1)); },
-      kropp: (o) => { const s = fri(o).s; return { roll: -s * 0.09, yaw: -s * 0.05 }; },
-    },
-    // (DL har halsduken i vägen)
-    armen: {
-      len: 3.4, vikt: { dl: 0, dt: 1.4, dj: 0 },
-      hand: (o, A, l) => { const s = A.s; const u = Math.sin((l - 0.7) * 5.4) * bump(l, 0.6, 0.9, 2.5, 2.8); return handflata(o, paTrojan(o, -s * 0.66, 0.6 + 0.07 * u, 6), new THREE.Vector3(-s * 0.95, 0.22, -0.15), new THREE.Vector3(-s * 0.15, 0.15, 1), new THREE.Vector3(s, -0.7, 0.3)); },
-      kropp: (o, l) => { const s = fri(o).s; return { twist: -s * 0.05, ax: 1.6, lean: 0.02, pitch: 0.03, roll: 0.01 * Math.sin(l * 5.4) }; },
-    },
-    // tittar på etiketten, och vrider flaskan
-    etikett: {
-      len: 4, flaska: true, vikt: { dl: 1.8, dt: 0, dj: 1.8 },
-      hand: (o, A, l) => { const s = A.s; const n = o.F.a + o.F.b; const v = 0.65 * Math.sin((l - 0.8) * 1.7) * bump(l, 0.7, 1.1, 3, 3.5); return { p: shoulder(o, A).add(new THREE.Vector3(-s * n * 0.02, -n * 0.2, n * 0.66)), y: new THREE.Vector3(-s * 0.06, 1, -0.16), z: new THREE.Vector3(s * 0.9, 0.05, 0.3).applyAxisAngle(UP, s * v), pole: new THREE.Vector3(s, -0.8, -0.2) }; },
-      kropp: (o) => { const s = skalArm(o).s; return { pitch: 0.17, yaw: s * 0.2, lean: 0.02 }; },
-    },
-    vagga: {
-      len: 4.4, vikt: { dl: 0.9, dt: 1.2, dj: 0.8 },
-      kropp: (o, l, x) => { const w = Math.sin(l * 2.86) * (x.v < 0.5 ? 1 : -1); return { side: 0.045 * w, roll: -0.05 * w, twist: 0.02 * w }; },
-    },
-    nickar: { len: 2, vikt: { dl: 1, dt: 1, dj: 1 }, kropp: (o, l) => ({ pitch: 0.1 * dunk(l, 0.25, 0.7) + 0.07 * dunk(l, 0.95, 0.65) }) },
-    ruskar: { len: 1.9, vikt: { dl: 0.6, dt: 0.7, dj: 0.7 }, kropp: (o, l) => ({ yaw: 0.1 * Math.sin(l * 8.2), pitch: 0.04 }) },
-    nacken: {
-      len: 4.2, vikt: { dl: 1.1, dt: 0.9, dj: 1.2 },
-      kropp: (o, l, x) => { const s = x.v < 0.5 ? 1 : -1; const u = bump(l, 0.1, 0.9, 1.5, 2.2) - bump(l, 1.8, 2.6, 3.2, 4.1); return { roll: s * 0.21 * u, pitch: 0.03, ax: -1.2 }; },
-    },
-    axlarna: { len: 3, vikt: { dl: 1.1, dt: 0.9, dj: 1.3 }, kropp: (o, l) => { const u = dunk(l, 0.3, 1.1) + dunk(l, 1.5, 1.1); return { ax: 5 * u, lean: -0.025 * u, pitch: 0.03 * u }; } },
-    // (flyttar sig på stolen: lyfter, vrider och sätter sig)
-    stolen: {
-      len: 2.2, vikt: { dl: 1.2, dt: 1.4, dj: 1 },
-      kropp: (o, l, x) => { const s = x.v < 0.5 ? 1 : -1; const u = bump(l, 0.1, 0.6, 0.8, 1.3); const v = bump(l, 0.3, 0.8, 1.1, 1.9); return { lift: 2.6 * u, lean: 0.07 * u, side: s * 0.05 * v, twist: s * 0.05 * v, pitch: -0.05 * u, knee: [0.08 * u, 0.05 * v] }; },
-    },
-  };
-  const SMATT_MINNE = new Map();
-  function smattNr(k, n) {
-    return iMinnet(SMATT_MINNE, `${k}${n}`, () => {
-      const l = Object.entries(SMATT).filter(([, g]) => g.vikt[k]);
-      const valt = (i) => { let r = hash(i * 0.917 + SMATT_PER[k].fro * 6.1) * l.reduce((a, [, g]) => a + g.vikt[k], 0); for (const [namn, g] of l) if ((r -= g.vikt[k]) <= 0) return namn; return l[0][0]; };
-      // (inte samma två gånger i rad)
-      const a = valt(n);
-      return a === valt(n - 1) ? valt(n + 0.5) : a;
-    });
-  }
-  // Det o gör just nu, eller null: { g, namn, l, v, w }
-  function smatt(o, t) {
-    if (opt.calm) return null;
-    const c = o.smattC;
-    if (c && c.t === t) return c.x;
-    const x = smatt0(o, t);
-    o.smattC = { t, x };
-    return x;
-  }
-  function smatt0(o, t) {
-    const S = SMATT_PER[o.F.key];
-    const x = vana(t, S.per, S.fro, SMATT_LEN, 0.15);
-    if (!x) return null;
-    const namn = smattNr(o.F.key, x.n);
-    const g = SMATT[namn];
-    if (x.l >= g.len) return null;
-    const fart = g.hand ? 0.62 : 0.4;
-    let w = bump(x.l, 0, fart, g.len - fart - 0.08, g.len);
-    w *= ready(o, t) * (1 - aktW(o, t)) * (1 - sovW(o, t)) * (1 - vaknaW(o, t)) * (1 - Math.max(drinkW(o, t), dragW(o, t))) * (1 - cheerW(o, t)) * (1 - sinkW(o, t)) * (o.st ? 1 - o.st.w : 1);
-    // (den som pratar använder händerna till det, och efter klunken torkar man sig)
-    if (g.hand && !g.flaska) w *= (1 - pratW(o, t)) * (1 - torka(o, t));
-    return w > 0.004 ? { g, namn, l: x.l, v: x.v, w } : null;
-  }
   // Benen under stolen: en stund då och då vippar den ena foten i en takt – fort när man är nervös –
   // eller dinglar ena benet fram och tillbaka (oftare den som är glad). Bara knäna och fötterna.
   const FOT = { len: 6, dl: { per: 17, fro: 0.12 }, dt: { per: 21, fro: 0.52 }, dj: { per: 15, fro: 0.86 } };
@@ -5586,10 +5458,7 @@ export async function figurer(canvas, opt = {}) {
     return { p: at, y, z, pole: new THREE.Vector3(s, -0.7, 0.1) };
   }
   function handRest(o, A, t) {
-    let h = handRest0(o, A, t);
-    const sg = smatt(o, t);
-    const sp = sg && sg.g.hand && (sg.g.flaska ? A.thing : A === fri(o)) ? sg.g.hand(o, A, sg.l, sg) : null;
-    if (sp) h = bage(h, sp, sg.w);
+    const h = handRest0(o, A, t);
     const w = A === fri(o) ? torka(o, t) : 0;
     return w > 0 ? bage(h, torkPose(o, A, t), w) : h;
   }
@@ -6185,7 +6054,7 @@ export async function figurer(canvas, opt = {}) {
     },
     // fingrarna trummar på bordet
     trumma: {
-      len: 6, in: 1.1, ut: 1.1, hart: true,
+      len: 6, in: 1.1, ut: 1.1,
       hand: (o, A, t) => {
         if (A !== fri(o)) return null;
         const k = Math.max(0, Math.sin(t * 8 + o.phase)) ** 2;
@@ -6822,7 +6691,7 @@ export async function figurer(canvas, opt = {}) {
   }
   const trumUpp = (l) => sm(TRUMMA.slut, TRUMMA.upp, l);
   AKTER.allsangTrumma = {
-    sang: true, hart: true,
+    sang: true,
     len: 11, in: 0.8, ut: 1.6,
     hand: (o, A, t, l) => {
       const T = TRUMMA;
@@ -8417,86 +8286,15 @@ export async function figurer(canvas, opt = {}) {
     p.y = mjuk(o, 'hojd', t, [p.y], 1, 1500)[0];
     x = mjuk(o, 'ben', t, [o.knees[0].rotation.x, o.knees[1].rotation.x, o.feet[0].rotation.x, o.feet[1].rotation.x], 0.1, 120);
     for (let i = 0; i < 2; i++) { o.knees[i].rotation.x = x[i]; o.feet[i].rotation.x = x[i + 2]; }
-    flytKropp(o, t);
-  }
-  // Allt som rör sig vänder mjukt (2026-12-31, rum-mjukt.js): huvudet slog om på en enda bild i varje slag och skratt, och
-  // bålen, benen och händerna likadant. Nu går de genom en styv fjäder, en tjugondels sekund efter. Bålen svarar också på
-  // det armarna gör (svar, räknat i förra bilden), och huvudet står kvar när den gör det.
-  const MJ = mjukt({ THREE });
-  const FLYT = { bal: 24, huvud: 26, hojd: 30, ben: 30, hand: 30, hart: 58, dans: 44 };
-  const flyter = () => !(DA || opt.calm || STILL_BLICK);
-  const mj = (o) => o.mjM || (o.mjM = {});
-  function flytKropp(o, t) {
-    const { rotation: b, position: p } = o.torso;
-    const h = o.hg.rotation;
-    if (flyter()) {
-      const M0 = mj(o);
-      const ak = aktNu(o, t);
-      const d = ak && /^italo/.test(ak.namn) ? FLYT.dans : 0;
-      let x = MJ.folj(M0, 'bal', t, [b.x, b.y, b.z], d || FLYT.bal);
-      b.set(x[0], x[1], x[2]);
-      x = MJ.folj(M0, 'huvud', t, [h.x, h.y, h.z], d || FLYT.huvud);
-      h.set(x[0], x[1], x[2]);
-      p.y = MJ.folj(M0, 'hojd', t, [p.y], d || FLYT.hojd)[0];
-      x = MJ.folj(M0, 'ben', t, [o.knees[0].rotation.x, o.knees[1].rotation.x, o.feet[0].rotation.x, o.feet[1].rotation.x], d || FLYT.ben);
-      for (let i = 0; i < 2; i++) { o.knees[i].rotation.x = x[i]; o.feet[i].rotation.x = x[i + 2]; }
-    }
-    // (ställs figuren som den var då, för en rökpuff, är svaret detsamma som i bilden)
-    const sv = o.mjSvar;
-    if (!sv) return;
-    const w = (1 - sovW(o, t)) * (o.st ? 1 - o.st.w : 1);
-    b.x += sv.lean * w;
-    b.y += sv.twist * w;
-    b.z += sv.side * w;
-    h.x -= sv.lean * w;
-    h.y -= sv.twist * w;
-    h.z -= 0.7 * sv.side * w;
-  }
-  // Axeln på armen A i figurens axlar, när handen är i p: den följer med armen upp och fram (axel i rum-mjukt.js)
-  const axD = new THREE.Vector3();
-  const axQ = new THREE.Quaternion();
-  function axeln(o, A, t, p) {
-    const S = shoulder(o, A);
-    if (!flyter()) return S;
-    axD.subVectors(p, S).applyQuaternion(axQ.copy(o.torso.quaternion).invert());
-    const x = MJ.axel(mj(o), o.arms.indexOf(A), t, A.s, axD, o.F.a + o.F.b);
-    // (axlarna upp av sig själva: smatt)
-    const sg = smatt(o, t);
-    const ax = sg && sg.g.kropp ? (sg.g.kropp(o, sg.l, sg).ax || 0) * sg.w : 0;
-    return S.add(axD.set(x[0], x[1] + ax, x[2]).applyQuaternion(o.torso.quaternion));
   }
   // handen (hp: läget, axlarna och armbågens håll)
   const mjukV = (o, n, t, v, g, acc) => { const x = mjuk(o, n, t, [v.x, v.y, v.z], g, acc); return new THREE.Vector3(x[0], x[1], x[2]); };
-  const vridH = new THREE.Object3D();
-  // Handen H har ställts i hp. Handleden sitter olika i de olika händerna (den öppna, den om flaskan, näven och den med
-  // fingrar): byts de står handleden kvar, och handen glider dit den ska vara.
-  const vrW = new THREE.Vector3();
-  function handled(o, A, t, H) {
-    const vr = H.userData.wrist;
-    vrW.copy(vr).multiply(H.scale);
-    const mal = H === A.fist ? [0, 0, 0] : vrW.toArray();
-    const x = flyter() ? MJ.folj(mj(o), `vr${o.arms.indexOf(A)}`, t, mal, 13) : mal;
-    H.position.add(vrW.set(x[0] - vrW.x, x[1] - vrW.y, x[2] - vrW.z).applyQuaternion(H.quaternion));
-  }
-  function mjukHand(o, A, t, hp, slapW = 1) {
+  function mjukHand(o, A, t, hp) {
     if (DA || opt.calm || STILL_BLICK) return hp;
     const n = o.arms.indexOf(A);
     const y = hp.y.clone().normalize();
     const z = hp.z.clone().normalize();
-    const ut = { p: mjukV(o, `p${n}`, t, hp.p, 2.5, 4000), y: mjukV(o, `y${n}`, t, y, 0.1, 120), z: mjukV(o, `z${n}`, t, z, 0.1, 120), pole: mjukV(o, `a${n}`, t, hp.pole.clone().normalize(), 0.15, 300) };
-    // (och utan tvära vändningar, flytKropp: styvare när handen slår i takt)
-    const ak = aktNu(o, t);
-    const w = !ak ? FLYT.hand : ak.a.hart ? FLYT.hart : /^italo/.test(ak.namn) ? FLYT.dans : FLYT.hand;
-    const M0 = mj(o);
-    for (const k of ['p', 'pole']) ut[k].fromArray(MJ.folj(M0, `${k}${n}`, t, ut[k].toArray(), w));
-    // (vridningen för sig: pekar y och z nästan åt samma håll slår handen runt på en bild)
-    orient(vridH, ut.p, ut.y, ut.z);
-    const q = MJ.vrid(M0, `q${n}`, t, vridH.quaternion, w);
-    ut.y.set(0, 1, 0).applyQuaternion(q);
-    ut.z.set(0, 0, 1).applyQuaternion(q);
-    // (fingrarna släpar efter handleden: mindre med ölen eller skylten i handen)
-    MJ.slap(M0, n, t, ut.p, ut.y, slapW);
-    return ut;
+    return { p: mjukV(o, `p${n}`, t, hp.p, 2.5, 4000), y: mjukV(o, `y${n}`, t, y, 0.1, 120), z: mjukV(o, `z${n}`, t, z, 0.1, 120), pole: mjukV(o, `a${n}`, t, hp.pole.clone().normalize(), 0.15, 300) };
   }
   // skylten, när den byter mellan handen och bordet (bara i bilden: läget i m är som lappStall satte det)
   const lappMj = new THREE.Object3D();
@@ -8593,23 +8391,22 @@ export async function figurer(canvas, opt = {}) {
         if (A.bench) A.bench.visible = true;
         if (iLapp && A.cig) A.cig.visible = false;
       }
-      const S = axeln(o, A, t, hp.p);
-      // handen ut ur huvudet, och armen runt det (huvudFri) – och först sedan mjukt, annars hoppar handen när den
-      // plötsligt är på väg in
+      hp = mjukHand(o, A, t, hp);
+      // handen ut ur huvudet, och armen runt det (huvudFri)
       const KA = armHuvuden(o, A, Ks);
-      hp = mjukHand(o, A, t, huvudFri(o, KA, A, H, hp, S), grepp > 0 ? 1 - grepp : A.thing && A.thing.visible ? 0.45 : 1);
-      if (fg) orient(A.hand, hp.p, hp.y, hp.z);
+      const fri = huvudFri(o, KA, A, H, hp);
+      if (fri !== hp) {
+        hp = fri;
+        if (fg) orient(A.hand, hp.p, hp.y, hp.z);
+      }
       orient(H, hp.p, hp.y, hp.z);
-      // (näven: handleden där den öppna handens handled var)
-      handled(o, A, t, H);
       if (iLapp && lp.lyft > 0) { H.updateMatrix(); lappStall(o, lp, H, fg && (!tk || tk.A !== A)); }
+      // näven: handleden där den öppna handens handled var
+      if (H === A.fist) H.position.sub(H.userData.wrist.clone().applyQuaternion(H.quaternion));
       H.updateMatrix();
       const Wr = H.userData.wrist.clone().applyMatrix4(H.matrix);
+      const S = shoulder(o, A);
       const { E } = armbageFri(KA, A, S, Wr, o.F.a, o.F.b, hp.pole);
-      if (flyter()) {
-        MJ.armbage(mj(o), `arm${o.arms.indexOf(A)}`, t, S, Wr, E);
-        A.mjReach = { s: A.s, d: Wr.clone().sub(A.S).sub(axD.set(0, o.hipY + 3, 0)) };
-      }
       const du = E.clone().sub(S).normalize();
       const sl = S.clone().add(du.clone().multiplyScalar(o.F.a * 0.48));
       place(A.up, S, E);
@@ -8652,7 +8449,6 @@ export async function figurer(canvas, opt = {}) {
         A.cig.userData.halo.scale.setScalar(8 + 7 * g);
       }
     }
-    if (flyter()) o.mjSvar = MJ.svar(mj(o), t, o.arms.map((A) => A.mjReach), o.F.a + o.F.b);
     mjukLapp(o, t);
   }
 
