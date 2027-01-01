@@ -6311,6 +6311,30 @@ ingen ny duk och inget nytt lager, ritat en gång, och utifrån genom samma kame
 (`pyntUtifran`). Uppmätt i Chrome: samma 50 dukar inne med och utan, flingorna och snön byggs på 1–10 ms. Ute på
 fasaden står granen vid dörren och girlangen under skylten (se [Fasaden](#fasaden)).
 
+**Sex högtider till** (2027-01-01, användarens önskemål: "kan du hitta fler högtidsdagar och pynta på matchfixarna"):
+dagar som hör hemma i en tobaksaffär, mellan dem som redan fanns. Alla ligger i samma dukar som det andra pyntet, ritade
+en gång, och syns i fönstret, på dörren, på bardisken, utifrån och hos Hasse:
+
+- **Alla hjärtans dag** (`hjartan`, 8–14 februari): vikta pappershjärtan på ett snöre (`hjartgirlang`), hjärtan av
+  bikupepapper (`bikupor`), ett hjärta av rosor på dörren (`rosenhjarta`), en chokladask och en ros (`chokladask`).
+- **Valborg** (`valborg`, 24 april – 2 maj): majblommor i trådar (`majblommor`), en krans av nyutslagen björk med
+  majblommor (`majkrans`), en studentmössa och björkris (`studentmossa`). Infaller påsken sent går den före.
+- **Nationaldagen** (`nationaldag`, 1–7 juni): en flagglina (`flagglina`), två flaggor i kors på dörren
+  (`korsflaggor`), en bordsflagga och en jordgubbstårta (`bordsflagga`).
+- **VM-bronset** (`brons`, 11–18 juli; bronsmatchen spelades den 16 juli 1994): bronsmedaljer i blågula band
+  (`medaljer`), en halsduk (`halsduk`), Brolins tröja på en galge på dörren (`matchtroja`), en fotboll och en flagga
+  (`boll`).
+- **Tipsets födelsedag** (`tips`, 16–22 oktober; Stryktipset hade premiär den 20 oktober 1934): kort med 1, X och 2 på
+  ett snöre (`tipsgirlang`), ballonger, en kokard med 13 på dörren (`kokard`) och en prinsesstårta med ljus formade som
+  årets siffror, 93 år 2027 (`tarta`, `tipsAr`).
+- **Fars dag** (`fars`, måndagen till andra söndagen i november): slipsar från nittiotalet på rad (`slipsar`), en
+  skjorta vikt av papper med texten Till pappa på dörren (`pappskjorta`), en cigarrlåda och en pipa (`cigarrlada`).
+
+Det som har text (tröjan, halsduken, korten, medaljerna, kokarden och skjortan) har en egen baksida, så att det går att
+läsa både inifrån och från gatan (`tryck`). På nationaldagen och när bronset firas sitter två flaggor i kors på skyltens
+krön ute (`flaggorna` i [public/rum-fasad.js](public/rum-fasad.js), statisk SVG). Kalendern är provad för alla år till
+2099: varje högtid kommer en gång om året och ingen krockar med en annan.
+
 **Askkoppen, snusdosan och fläkten** står på pulten bakom högen, mellan kupongen och tidningen, i three.js som
 gänget ([public/rum-saker.js](public/rum-saker.js), med en egen duk i pultens plan): en
 askkopp i bärnstensfärgat glas med tre spår, aska och fimpar, där en cigarett ligger i ett
@@ -6564,7 +6588,8 @@ finns (`bast`, `samst`, `datorn`, `ledare`, `skrall`, `kross`, `kupong`, `rysare
 `?rum-fika=semlor` (`pepparkakor`, `lussekatter`, `kanelbullar`, `paskagg`,
 `chokladbollar`) fikat, `?rum-ol=jul` (`pask`) ölen och `?rum-fest=jul` (`lucia`, `nyar`,
 `pask`, `midsommar`, `inget`) högtidskläderna och `?rum-pynt=jul` (`pask`, `midsommar`, `kraftor`,
-`halloween`, `nyar`, `inget`) högtidspyntet, i rummet och hos Hasse. Gänget: `?rum-plats=0` (`1`, `2`)
+`halloween`, `nyar`, `hjartan`, `valborg`, `nationaldag`, `brons`, `tips`, `fars`, `inget`) högtidspyntet, i rummet och hos
+Hasse. Gänget: `?rum-plats=0` (`1`, `2`)
 var de sitter vid bordet, `?rum-vantar=DL,DT` som om de inte hade lämnat in,
 `?rum-stopp=<timmar>` som om det var så långt kvar till spelstoppet, `?rum-tittar` som
 om matcherna pågick, `?rum-nerv=dl:0.9,dt:0.4:jagar` hur spända de är av matcherna (och tv:n på; se *Nerverna

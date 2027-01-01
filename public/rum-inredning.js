@@ -2246,7 +2246,7 @@ export async function inredning(el, opt = {}) {
       const g = morkt;
       return b && b.malad && lage(g) ? [`${k}-${lage(g)}`, () => (morkt === g && b.canvas.isConnected && (k !== 'ram' || namn === text) && !gl.getContext().isContextLost() ? b.hel() : null), text] : null;
     };
-    LAGER.spara([...SPARAS.map((k) => post(k, B[k], k === 'ram' ? namn : '')), ...Object.entries(PY.B).map(([k, b]) => post(`${k}-${PY.namn}`, b, ''))].filter(Boolean));
+    LAGER.spara([...SPARAS.map((k) => post(k, B[k], k === 'ram' ? namn : '')), ...Object.entries(PY.B).map(([k, b]) => post(`${k}-${pyntNyckel()}`, b, ''))].filter(Boolean));
   }, 5000);
   // Gängets skylt i fönstret: { tal, nr: kupongens nummer } eller null, då hänger den inte där (lappa i rum.js).
   async function ratt(v) {
@@ -2383,6 +2383,55 @@ export async function inredning(el, opt = {}) {
       const fl = (x, y, k, z = -13, topp = KARM) => ({ ...PK(x, topp, z), ned: (y - topp) / K, k, vrid: ((x * 7) % 5 - 2) * 0.12 });
       F.push(S.fladdermoss([fl(484, 240, 1.6), fl(534, 214, 1.9), fl(706, 204, 2), fl(742, 160, 1.7), fl(746, 238, 1.5)]));
       DR.push(S.fladdermoss([fl(96, 340, 1.9, -18, 140), fl(178, 372, 1.6, -18, 140)]));
+    } else if (namn === 'hjartan') {
+      F.push(S.hjartgirlang(KROKAR));
+      // hjärtan av bikupepapper där neonen, gängets skylt (RATT) och skivan inte skymmer dem
+      F.push(S.bikupor([[298, 196, 15, '#c4141f'], [336, 250, 11, '#f0b9c0'], [470, 222, 9, '#f0b9c0'], [530, 214, 12, '#c4141f'], [716, 174, 14, '#c4141f'], [750, 216, 9.5, '#f0b9c0']]
+        .map(([x, y, h, f]) => ({ ...PK(x, KARM, -13), ned: (y - KARM) / K, h, f }))));
+      D.push(S.chokladask());
+      const kr = S.rosenhjarta();
+      kr.position.copy(PK(136, 372, -18));
+      DR.push(kr);
+    } else if (namn === 'valborg') {
+      F.push(S.majblommor([[282, 176, 6.5, 0], [314, 236, 7.5, 1], [350, 190, 5.5, 2], [440, 226, 6, 3], [492, 214, 7, 0], [540, 232, 5.5, 4], [706, 218, 7, 2], [728, 160, 6.5, 1], [758, 206, 6, 0], [812, 148, 6, 3], [858, 168, 5.5, 4], [906, 150, 6.5, 2]]
+        .map(([x, y, R, sort], i) => ({ ...PK(x, KARM, -13), ned: (y - KARM) / K - R * 0.5, R, sort, vrid: ((i * 5) % 7 - 3) * 0.09 }))));
+      D.push(S.studentmossa());
+      const kr = S.majkrans();
+      kr.position.copy(PK(136, 372, -18));
+      DR.push(kr);
+    } else if (namn === 'nationaldag') {
+      F.push(S.flagglina(KROKAR));
+      D.push(S.bordsflagga());
+      const fl = S.korsflaggor();
+      fl.position.copy(PK(136, 398, -18));
+      DR.push(fl);
+    } else if (namn === 'brons') {
+      // halsduken ovanför skivan, och medaljerna i luckorna som äggen
+      F.push(S.halsduk(PK(786, KARM + 4, -14), PK(940, KARM + 4, -14), { s: 2.2, h: 14 }));
+      F.push(S.medaljer([[290, 200, 6], [326, 246, 5.2], [542, 218, 5.8], [712, 214, 6], [748, 184, 5.2]]
+        .map(([x, y, R], i) => ({ ...PK(x, KARM, -13), ned: (y - KARM) / K - R, R, vrid: ((i * 3) % 5 - 2) * 0.1 }))));
+      D.push(S.boll());
+      const tr = S.matchtroja({ krok: 5 });
+      tr.position.copy(PK(136, 346, -18));
+      DR.push(tr);
+    } else if (namn === 'tips') {
+      F.push(S.tipsgirlang(KROKAR));
+      D.push(S.tarta('prinsess', P.tipsAr(window.Vader ? Vader.nu() : null)));
+      const ko = S.kokard();
+      ko.position.copy(PK(136, 380, -18));
+      DR.push(ko);
+      // (ballongerna hänger i en klase från karmen, med knutarna uppåt)
+      const ba = S.ballonger([[-6, 31, 0, '#c8491f'], [6, 37, 2, '#f3e8d0'], [-1, 48, -4, '#22222a']]);
+      ba.rotation.z = Math.PI;
+      ba.position.copy(PK(300, KARM, -14));
+      F.push(ba);
+    } else if (namn === 'fars') {
+      F.push(S.slipsar([[274, 42, 0], [304, 40, 3], [704, 41, 6], [733, 43, 4], [762, 40, 2], [795, 42, 5], [826, 41, 1], [857, 43, 7], [888, 40, 3], [919, 42, 0]]
+        .map(([x, l, sort], i) => ({ ...PK(x, KARM, -13), ned: 2.2, l, sort, vrid: ((i * 3) % 5 - 2) * 0.35 }))));
+      D.push(S.cigarrlada());
+      const sk = S.pappskjorta({ b: 38 });
+      sk.position.copy(PK(136, 398, -18));
+      DR.push(sk);
     }
     const grupp = (lista) => {
       if (!lista.length) return null;
@@ -2403,6 +2452,8 @@ export async function inredning(el, opt = {}) {
     return { pyntF: f, pyntD: d, pyntP: p };
   }
   const PY = { namn: undefined, B: {}, P: null, n: 0 };
+  // (bilderna från förra besöket: tårtan på tipsets födelsedag har årets siffror)
+  const pyntNyckel = () => (PY.namn === 'tips' && PY.P ? `tips${PY.P.tipsAr(window.Vader ? Vader.nu() : null)}` : PY.namn);
   async function pynt(namn) {
     if (namn === PY.namn) return;
     PY.namn = namn;
@@ -2440,7 +2491,7 @@ export async function inredning(el, opt = {}) {
       PY.B[k] = b;
       // (från förra besöket, eller målat nu)
       const g0 = morkt;
-      const s = await hamta(`${k}-${namn}`, g0);
+      const s = await hamta(`${k}-${pyntNyckel()}`, g0);
       if (n !== PY.n) return;
       if (s && morkt === g0 && b.lagg(s.bild)) continue;
       await bygg(b);

@@ -6481,6 +6481,30 @@ export async function figuren(duk, { hog = false, latt = false, pr = 1 } = {}) {
       sak(S.pumpa({ R: 7 }), dx + 330, T, DZ + 60, 20);
       const fl = (x, y, k) => ({ ...V3(x, 900, GZ), ned: (900 - y) / PCM, k, vrid: ((x / 100) % 5 - 2) * 0.12 });
       sak(S.fladdermoss((hog ? [[900, 250, 2.4], [1250, 380, 2]] : [[1050, 380, 2.4], [1300, 220, 2.8], [1560, 420, 2.2], [1760, 260, 2.6]]).map(([x, y, k]) => fl(x, y, k))), 0, 0, 0);
+    } else if (namn === 'hjartan') {
+      // (trådarna går upp ur bilden, som äggens)
+      sak(S.bikupor([[-160, 380, 15, '#c4141f'], [20, 180, 11, '#f0b9c0'], [190, 330, 17, '#c4141f'], [360, 130, 12, '#c4141f'], [500, 300, 11, '#f0b9c0']]
+        .map(([x, y, h, f]) => ({ ...V3(fx - 200 + x, 900, GZ), ned: (900 - y) / PCM, h, f }))), 0, 0, 0);
+      sak(S.chokladask(), dx, T, DZ, -12);
+    } else if (namn === 'valborg') {
+      sak(S.majblommor([[-170, 400, 8, 0], [0, 200, 9, 1], [150, 370, 7.5, 2], [320, 150, 9, 3], [460, 340, 8, 4], [620, 200, 8.5, 0]]
+        .map(([x, y, R, sort], i) => ({ ...V3(fx - 200 + x, 900, GZ), ned: (900 - y) / PCM, R, sort, vrid: ((i * 5) % 7 - 3) * 0.09 }))), 0, 0, 0);
+      sak(S.studentmossa(), dx, T, DZ + 20, -14);
+    } else if (namn === 'nationaldag') {
+      sak(S.flagglina([V3(-200, 520, GZ), V3(850, 520, GZ), V3(1866, 520, GZ)], { s: 6, b: 15, mellan: 18 }), 0, 0, 0);
+      sak(S.bordsflagga(), dx, T, DZ + 20, -10);
+    } else if (namn === 'brons') {
+      sak(S.medaljer([[-150, 380, 7], [20, 220, 7.5], [170, 360, 7], [330, 180, 7.5], [480, 330, 7]]
+        .map(([x, y, R], i) => ({ ...V3(fx - 200 + x, 900, GZ), ned: (900 - y) / PCM, R, vrid: ((i * 3) % 5 - 2) * 0.1 }))), 0, 0, 0);
+      sak(S.boll(), dx, T, DZ + 20, -12);
+    } else if (namn === 'tips') {
+      sak(S.tipsgirlang([V3(-200, 520, GZ), V3(850, 520, GZ), V3(1866, 520, GZ)], { s: 6, b: 12, mellan: 14 }), 0, 0, 0);
+      sak(S.tarta('prinsess', P.tipsAr(window.Vader ? Vader.nu() : null)), dx, T, DZ + 20, -10);
+      if (!hog) sak(S.ballonger([[-6, 50, 0, '#c8491f'], [6, 57, 2, '#f3e8d0'], [0, 43, -4, '#22222a']]), ex, T, DZ + 60, 0);
+    } else if (namn === 'fars') {
+      sak(S.slipsar([[-170, 0], [-40, 3], [90, 1], [220, 6], [350, 4], [480, 2], [610, 7]]
+        .map(([x, sort], i) => ({ ...V3(fx - 200 + x, 620, GZ), ned: 2.2, l: 42, sort, vrid: ((i * 3) % 5 - 2) * 0.35 }))), 0, 0, 0);
+      sak(S.cigarrlada(), dx, T, DZ + 20, -14);
     }
     return { namn, hog, scen, baren };
   }
@@ -6491,6 +6515,8 @@ export async function figuren(duk, { hog = false, latt = false, pr = 1 } = {}) {
       return null;
     }
     const P = await import('./rum-pynt.js');
+    // (texten på tårtan, medaljerna och lådan: typsnittet kan vara oläst här när sidan öppnas direkt hos honom)
+    if (['brons', 'tips', 'fars'].includes(namn)) await document.fonts.load('400 40px "Alfa Slab One"', '1X2').catch(() => null);
     if (!PYB || PYB.namn !== namn || PYB.hog !== hog) {
       if (PYB) PYB.scen.traverse((x) => {
         if (x.geometry) x.geometry.dispose();
