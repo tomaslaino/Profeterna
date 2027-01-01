@@ -6262,7 +6262,8 @@ pyntet gäller i dagar eller veckor, men på själva högtidsdagen händer det n
   (också på tv:n, `hogtid` i rum-tv.js) med jubel och skål, raketerna i fönstret
   ([public/rum-raketer.js](public/rum-raketer.js)), äggpickningen (påskafton från 13), små grodorna (midsommarafton från
   15), snapsvisan (kräftorna från 20) och ljuset på tv:n klockan tre på julafton. Gänget är vaket till halv två på
-  nyårsnatten. Den som väntar på omgången lägger kupongen på bordet så länge och tar upp den igen.
+  nyårsnatten. Den som väntar på omgången lägger kupongen på bordet så länge och tar upp den igen. Poängskyltarna läggs ner en i taget före
+  det som behöver båda händerna och kommer upp efteråt (`stundLapp`).
 
 Den som kommer in mitt i får se dagens återkommande stund efter 18 sekunder. Prova med `?rum-bord=jul:2` (namn:steg),
 `?rum-stund=grodor`, `?rum-besok=tomten` (och `@6` med `?rum-t` för en stilla bild sex sekunder in), `?rum-raketer=1`, och

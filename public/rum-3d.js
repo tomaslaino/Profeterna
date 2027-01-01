@@ -4527,6 +4527,11 @@ export async function figurer(canvas, opt = {}) {
   const LPV = {};
   // (så länge radion spelar ligger skylten på bordet: de behöver båda händerna)
   const radioLapp = (t) => { const R = SJUNG.radio; const k = sm(R.at, R.at + LP_TID, t); return R.pa ? k : 1 - k; };
+  // (och under de av högtidens stunder som behöver båda händerna, hogtid: ner innan den börjar och upp efteråt, en i taget:
+  // annars lutar sig alla fram samtidigt och huvudena möts)
+  const LAPP_NER = new Set(['nedrakning', 'tolvslaget', 'aggpick', 'grodor', 'snapsvisa']);
+  const LAPP_EFTER = 1.2;
+  const stundLapp = (o, t) => { const l = STUND.lapp; if (!l) return 0; const i = LAPP_EFTER * figs.indexOf(o); const n = l.ner + i; const u = l.upp + i; return sm(n, n + LP_TID, t) * (1 - sm(u, u + LP_TID, t)); };
   function lappVag(x, t) {
     const mal = x.ner ? 0 : 1;
     const tid = LP_TID * Math.abs(mal - x.p0);
@@ -4540,7 +4545,7 @@ export async function figurer(canvas, opt = {}) {
     if (!x) return null;
     const bort = x.ut == null ? 0 : Math.max(0, t - x.ut) / LP_TID;
     if (bort >= 1) return null;
-    const p = lappVag(x, t) * (1 - sm(0, 0.7, bort)) * (1 - sovW(o, t)) * (1 - (o.st ? o.st.w : 0)) * (1 - radioLapp(t));
+    const p = lappVag(x, t) * (1 - sm(0, 0.7, bort)) * (1 - sovW(o, t)) * (1 - (o.st ? o.st.w : 0)) * (1 - radioLapp(t)) * (1 - stundLapp(o, t));
     const w = sm(0, LP_BORD, p);
     const lyft = sm(LP_BORD, 1, p);
     const ton = 1 - sm(0.7, 1, bort);
@@ -6583,7 +6588,7 @@ export async function figurer(canvas, opt = {}) {
   }
   // Sången som vem sjunger vid t, eller (efter ett mål som sänkte hen) armarna i kors.
   // STUND: det gänget gör på högtidens klockslag (hogtid), ett påhitt ur rum-firande.js för alla tre.
-  const STUND = { namn: null, t0: 0, len: 0, kod: null };
+  const STUND = { namn: null, t0: 0, len: 0, kod: null, lapp: null };
   function tvingad(o, t) {
     const m = SJUNG.mal;
     if (m && t >= m.t0) {
@@ -10366,13 +10371,15 @@ export async function figurer(canvas, opt = {}) {
     const sov = !bild && figs.some((o) => sovW(o, t) > 0.3);
     if (sov) allaVakna0(t, [0.2, 1, 1.9]);
     const vantar = figs.filter((o) => o.inneAt === Infinity && kupU(o, t) < 0.95);
-    const innan = bild ? -inne : fran != null ? -fran - sen : fore != null ? fore - sen : Math.max(minst, sov ? 7 : vantar.length ? 5.4 : 0.6);
+    // (skyltarna ner på bordet, den som har sin uppe)
+    const lapp = LAPP_NER.has(namn) && figs.some((o) => (lappNu(o, t) || { w: 0 }).w > 0);
+    const innan = bild ? -inne : fran != null ? -fran - sen : fore != null ? fore - sen : Math.max(minst, sov ? 7 : vantar.length ? 5.4 : lapp ? LP_TID + 2 * LAPP_EFTER + 0.3 : 0.6);
     vantar.forEach((o, n) => {
       const nu = KUPR[o.F.key];
       if (nu && nu.d > 0 && nu.ater == null) return;
       KUPR[o.F.key] = { at: bild ? -1e9 : t + 0.2 + 0.5 * n, u0: kupU(o, t), d: 1, ater: t + innan + len + 1 + 1.6 * n };
     });
-    Object.assign(STUND, { namn: akt, t0: t + innan, len });
+    Object.assign(STUND, { namn: akt, t0: t + innan, len, lapp: LAPP_NER.has(namn) ? { ner: bild ? -1e9 : Math.max(t, t + innan - LP_TID - 2 * LAPP_EFTER - 0.1), upp: t + innan + len + 0.5 } : null });
     return innan;
   }
   // Prova det som händer i rummet, för bilder (?rum-orsak): 'inne' att vem lämnar in (de andra höjer
