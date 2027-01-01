@@ -548,6 +548,17 @@ export async function figurer(canvas, opt = {}) {
   win.position.set(-150, 320, -700);
   win.target.position.set(-150, -40, 0);
   scene.add(win, win.target);
+  // Raketerna på nyårsnatten (rum-raketer.js): skenet av den som just sprack kommer in genom fönstret (farg 'r,g,b').
+  // (Bara när ljuset räknas i varje bild; i den färdiga ljusbilden räcker raketerna själva.)
+  const WIN0 = { f: new THREE.Color('#ffb35c'), s: 0.35 };
+  const WINF = new THREE.Color();
+  function small(farg, s) {
+    if (LB) return;
+    const k = farg ? Math.min(1, s) : 0;
+    if (k > 0.01) WINF.setStyle(`rgb(${farg})`);
+    win.color.copy(WIN0.f).lerp(WINF, Math.min(1, k * 1.6));
+    win.intensity = WIN0.s + 5.5 * k;
+  }
 
   const root = new THREE.Group();
   scene.add(root);
@@ -3029,6 +3040,7 @@ export async function figurer(canvas, opt = {}) {
     stamGlom();
     for (const c of [...bord.children]) if (c.userData.efter) bord.remove(c);
     if (lage === 'bra') bord.add(tarta());
+    tartaUndan();
     for (const o of figs) efterFig(o);
     // den som bär högtidens huvudbonad och får kronan (eller blir av med den)
     // byggs om, så att kronan sitter där bonaden satt (build)
@@ -4449,7 +4461,9 @@ export async function figurer(canvas, opt = {}) {
   const kupU = (o, t) => {
     const s = KUPR[o.F.key];
     if (!s) return 0;
-    return t <= s.at ? s.u0 : Math.min(1, Math.max(0, s.u0 + (s.d * (t - s.at)) / TR));
+    const u = t <= s.at ? s.u0 : Math.min(1, Math.max(0, s.u0 + (s.d * (t - s.at)) / TR));
+    // (och upp igen av sig självt efter högtidens stund, hogtid)
+    return s.ater != null && t > s.ater ? Math.max(0, u - (t - s.ater) / TR) : u;
   };
   // (när händerna är fria för dansen, eller null: den som inte väntar, eller redan är fri)
   function kupFri(o) {
@@ -6568,6 +6582,8 @@ export async function figurer(canvas, opt = {}) {
     return x;
   }
   // Sången som vem sjunger vid t, eller (efter ett mål som sänkte hen) armarna i kors.
+  // STUND: det gänget gör på högtidens klockslag (hogtid), ett påhitt ur rum-firande.js för alla tre.
+  const STUND = { namn: null, t0: 0, len: 0, kod: null };
   function tvingad(o, t) {
     const m = SJUNG.mal;
     if (m && t >= m.t0) {
@@ -6576,7 +6592,11 @@ export async function figurer(canvas, opt = {}) {
         if (l < AKTER.kors.len) return { namn: 'kors', l, t0: m.t0 };
       } else if (l < AKTER[m.namn].len) return { namn: m.namn, l, t0: m.t0 };
     }
-    const r = radioSang(t);
+    // högtidens stund (hogtid): före radion, som tonar bort när den börjar
+    const s = STUND;
+    if (s.namn && t >= s.t0 && t < s.t0 + s.len && !(m && m.at < s.t0 + s.len && malSlut(m) > s.t0)) return { namn: s.namn, l: t - s.t0, t0: s.t0 };
+    let r = radioSang(t);
+    if (r && s.namn && r.t0 < s.t0 + s.len && r.t0 + AKTER[r.namn].len > s.t0) r = r.t0 < s.t0 ? { ...r, av: Math.min(r.av ?? Infinity, s.t0 - 0.9) } : null;
     if (!r || !m || r.t0 + AKTER[r.namn].len <= m.at || r.t0 >= malSlut(m)) return r;
     // (radions sång tonar bort vid målet, och den som skulle börja under målets sång blir inte av)
     return r.t0 < m.at ? { ...r, av: Math.min(r.av ?? Infinity, m.at) } : null;
@@ -6588,6 +6608,7 @@ export async function figurer(canvas, opt = {}) {
     if (m && m.at < b && malSlut(m) > a) s = Math.max(a, m.at);
     const R = SJUNG.radio;
     if (R.fran < b && R.till > a) s = Math.min(s, Math.max(a, R.fran));
+    if (STUND.namn && STUND.t0 < b && STUND.t0 + STUND.len > a) s = Math.min(s, Math.max(a, STUND.t0 - 0.9));
     return s === Infinity ? null : s;
   }
 
@@ -7768,6 +7789,8 @@ export async function figurer(canvas, opt = {}) {
   }
   function dansPose(o, A, L, v) {
     if (L.till) return lerpPose(dansPose(o, A, L.fran, v), dansPose(o, A, L.till, v), L.k);
+    // (färdig i figurens axlar, rum-firande.js)
+    if (L.at) return { p: L.at, y: L.y, z: L.z, pole: L.pole };
     const s = A.s;
     const n = o.F.a + o.F.b;
     const S = shoulder(o, A);
@@ -7828,7 +7851,7 @@ export async function figurer(canvas, opt = {}) {
     if (m.l !== x.l || m.t0 !== x.t0 || m.d !== d) {
       m.l = x.l; m.t0 = x.t0; m.d = d;
       m.v = dansV(o, A, x);
-      m.L = dansLage(d, dansB(x.l), A.s, m.v);
+      m.L = d.egen ? d.egen(o, A, x.l, x) : dansLage(d, dansB(x.l), A.s, m.v);
     }
     return m;
   }
@@ -7847,7 +7870,7 @@ export async function figurer(canvas, opt = {}) {
     return k > 0 ? lerpPose(ner, dansPose(o, A, L, v), k) : ner;
   }
   // (bara när radion spelar eller nyss har spelat: annars kostar det ingenting)
-  const dansKan = (o, t) => t >= SJUNG.radio.fran && (t < SJUNG.radio.till + 2 || SJUNG.radio.pa) || PROV[o.F.key];
+  const dansKan = (o, t) => t >= SJUNG.radio.fran && (t < SJUNG.radio.till + 2 || SJUNG.radio.pa) || (STUND.namn && t >= STUND.t0 && t < STUND.t0 + STUND.len) || PROV[o.F.key];
   // Handen med fingrar just nu (null: den vanliga, med det som är i den), för pose.
   function dansFingrar(o, A, t) {
     const x = dansKan(o, t) && aktNu(o, t);
@@ -7867,7 +7890,7 @@ export async function figurer(canvas, opt = {}) {
   // Varvet på barstolen, i grader.
   function dansSnurr(o, t) {
     const x = dansKan(o, t) && aktNu(o, t);
-    if (!x || !x.a.dans) return 0;
+    if (!x || !x.a.dans || x.a.dans.egen) return 0;
     return dansVarv(x.a.dans, dansB(x.l), dansVNu(o, x)) * x.w;
   }
   // Takten i kroppen så länge radion spelar och ingen dans eller sång pågår: var och en på
@@ -8393,6 +8416,7 @@ export async function figurer(canvas, opt = {}) {
         H.visible = true;
         H.scale.setScalar(fg.stor);
         fingrar(H, fg.form);
+        if (STUND.kod) STUND.kod.saker(o, A, H, aktNu(o, t));
         if (A.pen) o.earPen.visible = true;
         if (A.bench) A.bench.visible = true;
         if (iLapp && A.cig) A.cig.visible = false;
@@ -9454,6 +9478,9 @@ export async function figurer(canvas, opt = {}) {
     if (sov > 0.15 || vk || gr > 0.3) return { lage: 'trott', in: 0.8, blink: 'trott' };
     const stangd = korsBlund(o, t);
     const med = (y) => ({ blink: true, stangd, ...y });
+    // (högtidens stund har sina egna miner, rum-firande.js)
+    const mn = x && x.a.min && x.w > 0.3 ? x.a.min(o, x.l, x) : null;
+    if (mn) return med(mn);
     // sången: munnen öppen i takten, emellan ett leende
     if (sang && x.w > 0.3) return med(sw > 0.5 ? { lage: 'sjunger', in: 0.12 } : { lage: mild(s, 'glad'), in: 0.15 });
     const k = o.F.key;
@@ -9750,6 +9777,7 @@ export async function figurer(canvas, opt = {}) {
     smokeEfter(t);
     radioRita(t);
     zRita(t);
+    if (dukat.g && dukat.g.userData.ror) dukat.g.userData.tick(t, blossNu(t));
     // högtidens huvudbonad: lågorna i luciakronan fladdrar, och en hög bonad
     // tar den av sig som sover med huvudet på bordet
     for (const o of figs) {
@@ -10134,6 +10162,37 @@ export async function figurer(canvas, opt = {}) {
   let vNu = opt.vader;
   // det som hör till högtiden på bordet (nyår: konfetti och serpentiner)
   let bordFest = { namn: undefined, g: null };
+  // Festbordet på själva dagen (rum-stunder.js säger när och hur långt man har ätit, rum-festbord.js bygger
+  // det). Koden hämtas bara de dagarna. Prinsesstårtan från dagen efter får vänta medan det är dukat.
+  const dukat = { nyckel: '', g: null, bygg: null };
+  function tartaUndan() {
+    for (const c of bord.children) if (c.userData.efter) c.visible = !dukat.g;
+  }
+  // (tomteblossen på nyårstårtan tänds vid tolvslaget och brinner i en minut)
+  const blossNu = (t) => (STUND.namn === 'nyar' ? bump(t - STUND.t0, 9.2, 10.2, 62, 70) : 0);
+  async function bordKod() {
+    dukat.bygg = dukat.bygg || (await import('./rum-festbord.js')).festbord({ mat, mesh });
+  }
+  function duka(v) {
+    const B = window.RumStunder ? window.RumStunder.bord(v) : null;
+    const nyckel = B ? [B.namn, B.steg, B.ar].join() : '';
+    if (nyckel === dukat.nyckel) return;
+    if (B && !dukat.bygg) {
+      bordKod().then(() => duka(vNu)).catch((err) => console.warn('Rummet: festbordet kunde inte ritas', err));
+      return;
+    }
+    dukat.nyckel = nyckel;
+    if (dukat.g) { bord.remove(dukat.g); dukat.g.traverse((x) => { if (x.geometry) x.geometry.dispose(); }); }
+    dukat.g = B ? dukat.bygg(B) : null;
+    if (dukat.g) {
+      bord.add(dukat.g);
+      if (Q.enkel) enkelMaterial(dukat.g);
+      if (LB) bildMaterial(dukat.g);
+    }
+    if (LB) bildNy = true;
+    tartaUndan();
+  }
+  if (window.RumStunder && window.RumStunder.bord(opt.vader)) await bordKod().catch(() => {});
   function ute(v) {
     vNu = v;
     // (klockan för påhitten efter tiden på dygnet)
@@ -10144,6 +10203,7 @@ export async function figurer(canvas, opt = {}) {
       bordFest = { namn: fest, g: FEST.bord(fest, BORD.r) };
       if (bordFest.g) bord.add(bordFest.g);
     }
+    duka(v);
     const L = v && window.RumUte ? window.RumUte.light(v) : null;
     const dag = L ? L.dag : 0;
     win.color.set('#ffb35c').lerp(new THREE.Color(L ? L.sky[2] : '#ffb35c'), dag);
@@ -10151,6 +10211,8 @@ export async function figurer(canvas, opt = {}) {
     const kv = 1 - Math.min(1, Math.max(0, (dag - 0.12) / 0.33));
     win.color.lerp(new THREE.Color('#ff5a48'), 0.55 * kv);
     win.intensity = 0.35 + 1.7 * dag + 0.25 * kv;
+    WIN0.f.copy(win.color);
+    WIN0.s = win.intensity;
     hemiDag = 0.42 + 0.2 * dag;
     hemi.intensity = hemiDag;
     figs.forEach((o, i) => {
@@ -10277,6 +10339,41 @@ export async function figurer(canvas, opt = {}) {
     if ((id || null) === nu) return;
     if (id) Object.assign(R, { id, fran: t, till: Infinity });
     else R.till = t;
+  }
+  // Högtidens stund (rum-stunder.js säger när): gänget lägger ifrån sig kupongerna, den som sover vaknar, och
+  // alla tre gör den tillsammans (rum-firande.js). in: så många sekunder in i den, för bilder (?rum-stund).
+  async function stundKod() {
+    if (STUND.kod) return STUND.kod;
+    const { firande } = await import('./rum-firande.js');
+    const K = firande({ AKTER, sm, bump, hash, FI, huvudPa, roller, motPunkt, motMitten, skalArm, fri, upp, handRest, lerpPose, dansPose, dansHand, pekaPa, iFig, shoulder, figs, TV, BORD, SILL, mat, mesh,
+      nytt: (x) => { if (Q.enkel) enkelMaterial(x); if (LB) bildMaterial(x); } });
+    Object.assign(AKTER, K.AKTER);
+    return (STUND.kod = K);
+  }
+  // sen: så många sekunder efter klockslaget det blev (nedräkningen ska ta slut på tolvslaget). minst: så lång tid
+  // innan de börjar (den som ska knacka på måste hinna fram till dörren, besoka i rum.js). smal: besöket står i fönstret bakom
+  // dem i stället för i dörren. → sekunderna tills den börjar, eller null när en annan pågår.
+  async function hogtid(namn, klocka, inne = null, { sen = 0, minst = 0, smal = false } = {}) {
+    const K = await stundKod();
+    K.lage.smal = smal;
+    const S = K.STUND[namn];
+    const t = klocka();
+    if (!S || (STUND.namn && t < STUND.t0 + STUND.len + 2 && inne == null)) return null;
+    const [akt, fore, fran] = S;
+    const len = AKTER[akt].len;
+    const bild = inne != null;
+    // (den som sover vaknar, och den som väntar på omgången lägger kupongen på bordet så länge)
+    const sov = !bild && figs.some((o) => sovW(o, t) > 0.3);
+    if (sov) allaVakna0(t, [0.2, 1, 1.9]);
+    const vantar = figs.filter((o) => o.inneAt === Infinity && kupU(o, t) < 0.95);
+    const innan = bild ? -inne : fran != null ? -fran - sen : fore != null ? fore - sen : Math.max(minst, sov ? 7 : vantar.length ? 5.4 : 0.6);
+    vantar.forEach((o, n) => {
+      const nu = KUPR[o.F.key];
+      if (nu && nu.d > 0 && nu.ater == null) return;
+      KUPR[o.F.key] = { at: bild ? -1e9 : t + 0.2 + 0.5 * n, u0: kupU(o, t), d: 1, ater: t + innan + len + 1 + 1.6 * n };
+    });
+    Object.assign(STUND, { namn: akt, t0: t + innan, len });
+    return innan;
   }
   // Prova det som händer i rummet, för bilder (?rum-orsak): 'inne' att vem lämnar in (de andra höjer
   // ölen; alla = alla tre är inne och skålar), 'vader' att det börjar regna, snöa eller åska (vem: regn,
@@ -10707,5 +10804,5 @@ export async function figurer(canvas, opt = {}) {
       },
     };
   }
-  return { gpu: () => grafikkort(r), draw, fart: () => FART.v, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
+  return { gpu: () => grafikkort(r), draw, fart: () => FART.v, utifran, lana, verkstad, inne, ute, lage, mal, radio, radioPrat, orsak, radioPa: () => SJUNG.radio.pa, radioLage, radioEtiketter, radioDetalj, narbild, radioRuta, radioDelar, radioP, radioEtikett, spel, nerver, slut, senast, stund: hogtid, small, uttryck: (t) => kanKlar(t ?? KAN.t), prova, ga, pekar, spegel, hej, vald, tecken, lappar, lappVand, lappProva, natt, somn, vakna: vakna1, efter, under, huvud, platser, kval };
 }

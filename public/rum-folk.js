@@ -457,6 +457,8 @@ window.RumFolk = (() => {
       return Number.isFinite(x) ? Math.max(0, Math.min(1, x)) : 1;
     }
     if (!v) return 0;
+    // (nyårsnatten: ljuset är tänt till halv två, rum-stunder.js)
+    if (window.RumStunder && RumStunder.vaken(v)) return 0;
     const m = v.timme * 60 + (v.minut || 0);
     if (m >= 23 * 60) return (m - 23 * 60) / 60;
     if (m < 6 * 60) return 1;
@@ -467,6 +469,7 @@ window.RumFolk = (() => {
   function arSomn(v) {
     if (q.has('rum-somn')) return q.get('rum-somn') !== '0';
     if (q.has('rum-natt')) return q.get('rum-natt') !== '0';
+    if (window.RumStunder && RumStunder.vaken(v)) return false;
     return Boolean(v && (v.timme < 7 || v.timme * 60 + (v.minut || 0) >= 22 * 60 + 30));
   }
   function ute(v) {

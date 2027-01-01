@@ -6246,6 +6246,28 @@ julbocken 2 800, serpentinerna 2 800, midsommarstången 4 800, lövruskan 6 500,
 med flaskan 8 700, högst åtta nät per sak, var och en byggd på 1–30 ms en gång; gänget har flera hundra tusen
 trianglar och ritas i varje bildruta.
 
+**Själva dagen** (2027-01-01, användarens val av tre förslag: "A,B och C. Det ska vara snyggt!!!"): kläderna och
+pyntet gäller i dagar eller veckor, men på själva högtidsdagen händer det något på klockslag.
+[public/rum-stunder.js](public/rum-stunder.js) har dagarna, tiderna (`PROGRAM`, `BORD`) och `mount`, som kör dem.
+
+- **Festbordet** ([public/rum-festbord.js](public/rum-festbord.js), `duka` i rum-3d.js): bordet dukas för lucia,
+  julafton, nyår, påskafton, midsommarafton och kräftorna (premiären och fredagar och lördagar i augusti), och maten tar
+  slut i fem steg under kvällen. Koden hämtas bara de dagarna.
+- **Besöket** ([public/rum-besok.js](public/rum-besok.js), `besoka` i rum.js): tomten på julafton (16–20), luciatåget (7–9
+  och 17–19), påskkärringarna på skärtorsdagen (15–18.30), studenterna på vardagar i början av juni (13–16.30) och
+  grannarna med tomtebloss efter tolvslaget. De är 3D-figurer i en egen duk bakom väggens glas som bara finns medan någon är där.
+  I telefonen på höjden och i ett smalt fönster syns inte dörren: då (`smal`) står de i fönstret bakom gänget. Skenet
+  från ljus och bloss ligger i en egen duk ovanpå glaset (`glod`), annars släcker det mörka dörrglaset det.
+- **Klockslaget** ([public/rum-firande.js](public/rum-firande.js), `hogtid` i rum-3d.js): nedräkningen på nyårsafton
+  (också på tv:n, `hogtid` i rum-tv.js) med jubel och skål, raketerna i fönstret
+  ([public/rum-raketer.js](public/rum-raketer.js)), äggpickningen (påskafton från 13), små grodorna (midsommarafton från
+  15), snapsvisan (kräftorna från 20) och ljuset på tv:n klockan tre på julafton. Gänget är vaket till halv två på
+  nyårsnatten. Den som väntar på omgången lägger kupongen på bordet så länge och tar upp den igen.
+
+Den som kommer in mitt i får se dagens återkommande stund efter 18 sekunder. Prova med `?rum-bord=jul:2` (namn:steg),
+`?rum-stund=grodor`, `?rum-besok=tomten` (och `@6` med `?rum-t` för en stilla bild sex sekunder in), `?rum-raketer=1`, och
+`?rum-klocka=2026-12-31T23:59` för tolvslaget på riktigt.
+
 **Snyggare pynt och pyntet utifrån** (2026-11-16, användarens önskemål: "göra högtidsföremålen på både
 animationssidan och Hasse Backe snyggare … men att det ändå inte drar så mycket grafik. Kom ihåg att vissa av de här
 föremålen också ska vara med på utsidan"):

@@ -3334,6 +3334,89 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     if (!still()) setInterval(() => { if (R.on) go(); }, 20000);
   }
 
+  // Högtidens klockslag (rum-stunder.js): gänget gör stunden (rum-firande.js) och någon knackar på dörren.
+  // ?rum-stund=grodor@6 och ?rum-besok=tomten@5: så många sekunder in med ?rum-t, annars om och om igen från nu.
+  function stunder() {
+    if (!window.RumStunder || !R.fig || !R.fig.stund || R.stunder) return;
+    R.stunder = true;
+    const fel = (err) => console.warn('Rummet: stunden kunde inte börja', err);
+    const stund = (namn, inne, sen = 0) => R.fig.stund(namn, now, inne, { sen }).then((innan) => { if (inne == null) tvStund(namn, innan); }).catch(fel);
+    const besok = (namn, inne) => besoka(namn, inne).catch(fel);
+    const prov = [['stund', stund], ['besok', besok]].map(([k, f]) => [R.q.get(`rum-${k}`), f]).filter((x) => x[0]);
+    if (prov.length) {
+      for (const [v, f] of prov) {
+        const [namn, inne] = v.split('@');
+        if (still()) { R.stundKlar = f(namn, Number(inne) || 0).then(() => frame()); continue; }
+        const go = () => { if (R.on) f(namn, null); };
+        go();
+        setInterval(go, 50000);
+      }
+      return;
+    }
+    if (calm()) return;
+    RumStunder.mount({ nu: () => Vader.nu(), pa: () => Boolean(R.on && !document.hidden), stund: (n, sen) => stund(n, null, sen), besok: (n) => besok(n, null) });
+  }
+  // Det tv:n visar till stunden: nedräkningen på nyårsafton (innan: så långt det är kvar tills gänget börjar räkna
+  // från tio) och årtalet, och ljuset klockan tre på julafton.
+  function tvStund(namn, innan) {
+    if (innan == null || !R.tv || !R.tv.hogtid || !['nedrakning', 'tolvslaget', 'tretiden'].includes(namn)) return;
+    const om = (s, fn) => { if (s > -0.5) setTimeout(() => { if (R.on) fn(); }, Math.max(0, s * 1000)); };
+    if (namn === 'tretiden') return om(Math.max(0, innan), () => R.tv.hogtid('ljus', null, 17000));
+    const v = Vader.nu();
+    for (let i = 0; i < 10 && namn === 'nedrakning'; i++) om(innan + i, () => R.tv.hogtid('rakna', 10 - i, 1500));
+    om(Math.max(0, innan + 10), () => R.tv.hogtid('rakna', v.manad > 6 ? v.ar + 1 : v.ar, 15000));
+  }
+  // Någon knackar på (rum-besok.js): figurerna görs i ordning utom synhåll, gänget lägger undan kupongerna, och den
+  // som kommer är vid dörren när de vänder sig om. Inte när grafiken redan har fullt upp (steg 3).
+  async function besoka(namn, inne = null) {
+    const bild = inne != null;
+    if (!bild && (R.kval >= 3 || R.vilar || !syns(R.uteSyn))) return;
+    R.besok = R.besok || import('./rum-besok.js').then((m) => m.besok(R.el, {
+      pr: () => [1.3, 1, 0.8, 0.7][R.kval] * (LATT ? 0.85 : 1),
+      takt: () => KVAL[R.kval].takt,
+      pa: () => Boolean(R.on && !R.vilar && syns(R.uteSyn)),
+      ljus: () => window.RumUte.light(R.vader || Vader.nu()),
+    }));
+    const B = await R.besok;
+    if (!B.har(namn)) return;
+    if (bild) {
+      await B.bild(namn, inne);
+      const knack = B.knack(namn);
+      await R.fig.stund(namn, now, inne - knack, { smal: B.smal() });
+      return;
+    }
+    if (!(await B.forbered(namn))) return;
+    const knack = B.knack(namn);
+    const innan = await R.fig.stund(namn, now, null, { minst: knack, smal: B.smal() });
+    if (innan == null) return B.slut();
+    await new Promise((r) => setTimeout(r, Math.max(0, innan - knack) * 1000));
+    await B.kom(namn);
+  }
+  // Raketerna i fönstret på nyårsnatten (rum-raketer.js): duken finns bara då. Skenet faller på gänget bakifrån.
+  function raketer(v) {
+    const pa = Boolean(window.RumStunder && v && RumStunder.raketer(v) > 0) && (!calm() || still());
+    if (pa && !R.raketer) {
+      R.raketer = true;
+      let sist = -1e9;
+      let niva = 0;
+      import('./rum-raketer.js').then((m) => {
+        if (!R.raketer) return;
+        R.raketer = m.raketer(R.el, {
+          niva: () => {
+            if (performance.now() - sist > 1000) { sist = performance.now(); niva = RumStunder.raketer(Vader.nu()); }
+            return niva;
+          },
+          sken: (farg, s) => { if (R.fig && R.fig.small) R.fig.small(farg, s); },
+          rad: LATT || R.kval >= 2 ? 0.6 : 0.9,
+        });
+        if (still()) frame();
+      }).catch((err) => { R.raketer = null; console.warn('Rummet: inga raketer', err); });
+    } else if (!pa && R.raketer && R.raketer.stang) {
+      R.raketer.stang();
+      R.raketer = null;
+    }
+  }
+
   // ?rum-lapp=dl:kinden:kolla@2: hur skylten hålls, för bilder (rum-3d.js, LAPP_HALL i rum-tecken.js).
   function provLapp() {
     const v = R.q.get('rum-lapp');
@@ -3621,6 +3704,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
       if ((!calm() || still()) && syns(damm) && !damm.hidden) dust(t);
       // (ställningarna på gatan; var figurerna är räknas i varje bildruta, gatan i loop)
       if (!calm()) uteTakt();
+      if (R.raketer && R.raketer.rita && syns(R.uteSyn)) R.raketer.rita(t);
     };
     // I Safari väntar bildrutan på att grafiken ska hinna rita klart det som
     // har ritats i 3D, så i en telefon blev var tredje bildruta för lång – det
@@ -4056,6 +4140,7 @@ ${window.RumRegister ? RumRegister.nara() : ''}
     ljusKlockan();
     ljusIhop();
     R.el.classList.toggle('aska', v.slag === 'aska');
+    raketer(v);
     // lysröret släckt på natten (rum-folk.js)
     if (window.RumFolk) RumFolk.ute(v);
     if (R.fig && R.fig.ute) {
@@ -4197,6 +4282,8 @@ ${window.RumRegister ? RumRegister.nara() : ''}
         provSlut();
         provAkt();
         provOrsak();
+        stunder();
+        if (R.stundKlar) await R.stundKlar;
         provLapp();
         provGa();
         provRadio();

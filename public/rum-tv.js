@@ -191,6 +191,34 @@ window.RumTv = (() => {
     return `<svg viewBox="0 0 192 144" preserveAspectRatio="none">${rader}</svg>`;
   }
 
+  // Högtidens ruta (hogtid i mount), i samma klossar: nedräkningen på nyårsafton, en siffra i taget och till sist
+  // årtalet, och klockan tre på julafton ljuset som tänds i fönstret. Med gänget i bild (AV) bara siffran, i hörnet.
+  function raknaBild(n, remsa) {
+    const t = [...String(n)];
+    const [x0, x1, y, h] = remsa ? [136, 186, 112, 26] : t.length > 2 ? [12, 180, 44, 56] : [0, 192, 18, 108];
+    const b = Math.min(h / 7, (x1 - x0) / (t.length * 6 - 1));
+    const x = (x0 + x1 - (t.length * 6 - 1) * b) / 2;
+    let s = '';
+    t.forEach((c, i) => GLYPH[c].split('|').forEach((row, j) => {
+      for (const m of row.matchAll(/#+/g)) s += `<rect x="${(x + (i * 6 + m.index) * b).toFixed(2)}" y="${(y + (j * h) / 7).toFixed(2)}" width="${(m[0].length * b + 0.1).toFixed(2)}" height="${(h / 7 + 0.25).toFixed(2)}"/>`;
+    }));
+    return `<svg viewBox="0 0 192 144" preserveAspectRatio="none"><path d="${remsa ? 'M130 104H192V144H130Z' : 'M0 0H192V144H0Z'}"/><g class="${t.length > 2 ? 'ar' : 'tal'}">${s}</g></svg>`;
+  }
+  const LJUS = ['.........R.........', '........RRR........', '........RYR........', '.......RRYRR.......', '.......RYYYR.......', '.......RYWYR.......', '.......RYWYR.......', '........RYR........', '.........S.........', '.......WWWWW.......', '.......WWWWW.......', '.......WWWWW.......', '.......WWWWW.......', '.......WWWWW.......', '.......WWWWW.......', '..GG...WWWWW...GG..', '.GGGGG.WWWWW.GGGGG.', 'GGRGGGGWWWWWGGGGRGG', '.GGGGRGGGGGGGRGGGG.', '...MMMMMMMMMMMMM...', '....MMMMMMMMMMM....'];
+  function ljusBild() {
+    const K = { R: '#ff5a2c', Y: '#fff23c', W: '#f4f3ec', G: '#35e05a', M: '#c9a13c', S: '#6b6a66' };
+    const [b, h] = [7.2, 6];
+    let veke = '';
+    let laga = '';
+    LJUS.forEach((rad, j) => {
+      for (const m of rad.matchAll(/([A-Z])\1*/g)) {
+        const r = `<rect x="${(96 - 9.5 * b + m.index * b).toFixed(1)}" y="${(9 + j * h).toFixed(1)}" width="${(m[0].length * b + 0.1).toFixed(1)}" height="${h + 0.2}" fill="${K[m[1]]}"/>`;
+        if (j < 8) laga += r; else veke += r;
+      }
+    });
+    return `<svg viewBox="0 0 192 144" preserveAspectRatio="none"><path d="M0 0H192V144H0Z" style="fill:#101a4a"/>${veke}<g class="laga">${laga}</g></svg>`;
+  }
+
   // Bandet: raderna 1–3 i blått med rubriken i gula klossar till vänster. En
   // rad är en text eller bitar [text, färg, sida] som står till höger, eller
   // { cols } – text i kolumnerna under (rubrikerna i en tabell).
@@ -781,6 +809,16 @@ window.RumTv = (() => {
       T.malTid = setTimeout(malBort, MAL_MS);
       return !T.ute;
     }
+    // Högtidens ruta (stunder i rum.js): sort 'rakna' med siffran eller årtalet, eller 'ljus', i ms.
+    function hogtid(sort, n, ms) {
+      if (!T.on || (sort === 'ljus' && T.ingang)) return false;
+      malBort();
+      malEl.innerHTML = sort === 'ljus' ? ljusBild() : raknaBild(n, T.ingang);
+      malEl.hidden = false;
+      direkt();
+      T.malTid = setTimeout(malBort, ms);
+      return !T.ute;
+    }
 
     // Sidan: ritas om bara när den har ändrats; ny = uppifrån och ner.
     function draw(ny) {
@@ -1009,6 +1047,7 @@ window.RumTv = (() => {
         direkt();
       },
       mal,
+      hogtid,
       // Frontens mått när tv:n är vriden fram, mätta med rekt (för kameran i
       // rum.js, som rättar Safaris mått i zoom). Mätningen lägger ut rummet,
       // så rum.js mäter en gång och minns måtten – precis innan tv:n tas fram,

@@ -163,25 +163,7 @@ window.RumUte = (() => {
         s += `<svg class="rum-seglare" style="top:${r1(140 + R() * 40)}px; animation-duration:${r1(dur)}s; animation-delay:-${r1(R() * dur)}s; --dy:${r1((R() - 0.5) * 60)}px" viewBox="-8 -4 16 8" width="16" height="8"><path d="M-7 1 Q-3 -3 0 0 Q3 -3 7 1 Q3 -1 0 1 Q-3 -1 -7 1 Z" fill="#1a1a20"/></svg>`;
       }
     }
-    // fyrverkerierna: nyårsnatten, och lite här och var på nyårsafton
-    const nyarsafton = v.manad === 12 && v.dag === 31 && v.timme >= 18;
-    if (v.nyar || nyarsafton) {
-      const n = v.nyar ? 9 : 3;
-      const cols = ['#ffd36a', '#ff5a4a', '#7dffb0', '#ffffff', '#7ab8ff', '#ff8ad8'];
-      for (let i = 0; i < n; i++) {
-        const c = pick(R, cols);
-        const x = R() < 0.35 ? 70 + R() * 140 : 290 + R() * 300;
-        const y = 142 + R() * 50;
-        const rr = 14 + R() * 16;
-        let rays = '';
-        for (let j = 0; j < 14; j++) {
-          const a = j / 14 * 2 * Math.PI + R() * 0.2;
-          rays += `<line x1="${r1(Math.cos(a) * rr * 0.25)}" y1="${r1(Math.sin(a) * rr * 0.25)}" x2="${r1(Math.cos(a) * rr)}" y2="${r1(Math.sin(a) * rr + 2)}"/><circle cx="${r1(Math.cos(a) * rr)}" cy="${r1(Math.sin(a) * rr + 3)}" r="1"/>`;
-        }
-        const dur = (v.nyar ? 2.6 : 9) + R() * 4;
-        s += `<svg class="rum-pang" style="left:${r1(x - 40)}px; top:${r1(y - 40)}px; animation-duration:${r1(dur)}s; animation-delay:-${r1(R() * dur)}s" viewBox="-40 -40 80 80" width="80" height="80"><g stroke="${c}" fill="${c}" stroke-width="1.3" stroke-linecap="round">${rays}</g><circle r="4" fill="#fff" opacity=".8"/></svg>`;
-      }
-    }
+    // (raketerna på nyårsnatten är en egen duk ovanpå, rum-raketer.js)
     return s;
   }
 

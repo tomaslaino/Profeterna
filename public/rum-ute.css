@@ -43,14 +43,6 @@
   80% { transform: translate(820px, calc(var(--dy) * 0.4)) rotate(-6deg); }
   100% { transform: translate(1060px, 0) rotate(0); }
 }
-.rum-pang { position: absolute; opacity: 0; animation: rum-pang ease-out infinite; }
-@keyframes rum-pang {
-  0% { opacity: 0; transform: scale(0.15); }
-  3% { opacity: 1; }
-  28% { opacity: 0.9; transform: scale(1); }
-  48% { opacity: 0; transform: scale(1.08) translateY(5px); }
-  100% { opacity: 0; transform: scale(1.08) translateY(5px); }
-}
 
 /* flaggan vajar (i duken), i ett eget lager: annars ritas hela utsikten om
    hela tiden, och ett lager som ritas om hålls i två buffertar i Safari */
@@ -124,5 +116,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rum-ute *, .rum-ute *::before, .rum-ute *::after { animation: none; }
-  .rum-gar, .rum-lov, .rum-seglare, .rum-pang, .rum-blixt { display: none; }
+  .rum-gar, .rum-lov, .rum-seglare, .rum-blixt { display: none; }
 }
