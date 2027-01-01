@@ -167,11 +167,11 @@ export function ihop(G) {
   // Det man gör när man hejar: st(s) är ställningen s sekunder in. fart: hur fort nävarna går, och aldrig lika fort som den andra.
   function sak(o1, vad) {
     const tatt = Boolean(LY.fas);
-    const f = slump(6.6, 8.8); const fr = nu(); const s = () => nu() - fr; const arm = VILA[Math.floor(slump(0, 3.99))]; if (arm === EN) o1.en = o1.tvM > 0 ? 1 : 0;
+    const f = slump(6.6, 8.8) * o1.satt.kvick; const fr = nu(); const s = () => nu() - fr; const arm = VILA[Math.floor(slump(0, 3.99))]; if (arm === EN) o1.en = o1.tvM > 0 ? 1 : 0;
     return {
       pepp: { tid: slump(1.5, 2.6), st: () => star(o1, PEPP, (0.5 + 0.5 * Math.sin(s() * f)) ** 1.6 * (0.75 + 0.25 * Math.sin(s() * 2.3))) },
       tva: { tid: slump(1.2, 2.1), st: () => star(o1, TVA, 0.5 - 0.5 * Math.cos(s() * f * 0.86)) },
-      applad: { tid: slump(1.4, 2.4), st: () => star(o1, APPLAD, Math.sqrt(Math.cos(s() * f * 0.93) ** 2 + 0.03) - 0.17) },
+      applad: { tid: slump(1.4, 2.4), st: () => star(o1, APPLAD, o1.satt.klapp * (Math.sqrt(Math.cos(s() * f * 0.93) ** 2 + 0.03) - 0.17)) },
       jubel: { tid: slump(1.3, 2), st: () => star(o1, tatt ? JUBEL_TATT : JUBEL, 0.5 + 0.5 * Math.sin(s() * f)) },
       knan: { tid: slump(2.2, 3.8), st: () => hamtar(o1) },
       vila: { tid: slump(1.6, 3), st: () => star(o1, arm, s()), lugn: true },

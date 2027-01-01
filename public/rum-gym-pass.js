@@ -17,7 +17,7 @@ const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, s) => a + (b - a) * s;
 const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
 
-// Uppläggen. vikt: hur gärna DL, DT och DJ gör så. antal: hur många. ner och upp: hur lång tid det tar mot det vanliga.
+// Uppläggen (tiderna gånger var och ens eget tempo: lyft i SATT, rum-gym-gang.js). vikt: hur gärna DL, DT och DJ gör så. antal: hur många. ner och upp: hur lång tid det tar mot det vanliga.
 // botten och topp: hur länge stången är stilla där (sekunder till). fast: hur ofta den sista fastnar. trott: från och till.
 //   korta: halva repetitioner på slutet; lag: så långt ner går stången (0 är golvet); axlar: rycker på axlarna däruppe;
 //   haller: håller kvar den sista så länge; slapper: släpper stången mellan varje
@@ -143,9 +143,9 @@ export function passet(G) {
   function upplagg(o1, ovn) {
     const i = folk.indexOf(o1); const nyckel = o1.k + ovn; const l = Object.keys(UPP[ovn]).filter((n) => n !== forra.get(nyckel));
     const namn = o1.uppV && UPP[ovn][o1.uppV] ? o1.uppV : lott(l.map((n) => [n, UPP[ovn][n].vikt[i] * form(o1, ovn + n)])); forra.set(nyckel, namn);
-    const u = UPP[ovn][namn]; const antal = mellan(u.antal, true) + (u.antal ? G.extra(o1) : 0); const [t0, t1] = u.trott || [0, 1];
+    const u = UPP[ovn][namn]; const antal = mellan(u.antal, true) + (u.antal ? G.extra(o1) : 0); const [t0, t1] = u.trott || [0, 1]; const L1 = o1.satt.lyft;
     return {
-      namn, antal, ner: mellan(u.ner), upp: mellan(u.upp), botten: mellan(u.botten), topp: mellan(u.topp), fast: slump() < (u.fast || 0), tr: (n) => lerp(t0, t1, n / Math.max(1, antal)),
+      namn, antal, ner: mellan(u.ner) * L1[1], upp: mellan(u.upp) * L1[0], vila: L1[2], botten: mellan(u.botten), topp: mellan(u.topp) + L1[3], fast: slump() < (u.fast || 0), tr: (n) => lerp(t0, t1, n / Math.max(1, antal)),
       korta: mellan(u.korta, true), lag: mellan(u.lag), axlar: mellan(u.axlar, true), haller: mellan(u.haller), slapper: Boolean(u.slapper), vrid: Boolean(u.vrid), satt: u.satt,
       omg: mellan(u.omg, true), tid: u.tid || [6, 9], fart: mellan(u.fart) || 1, fotbyte: slump() < (u.fotbyte || 0),
     };
