@@ -8427,27 +8427,10 @@ svanhalsar, och gatuskylten *S:t Eriksgatan* på hörnet. Till höger om huset b
 med en cykel mot det, parkeringsförbudet och en gatlykta, och bortom räcket slänten ned mot spåren, trädtopparna,
 kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två lyftkranar, under himlen.
 
-- **Huset i naturligt ljus (2026-12-31, användarens önskemål):** "jag vill att just den sidan ska bli snyggare - den
-  skiljer sig ganska mycket från de andra". Två förslag i den riktiga sidan (A *Naturligt ljus*, B mörkt som på en scen),
-  och A valdes: på dagen är huset ljust och lamporna är släckta, på kvällen är väggen blå och sval, så att fönstret och
-  lamporna lyser varmt mot den. Huset, bron, marken, julgranen och snön är byggda i 3D med riktiga material och skuggor
-  ([scripts/rum/fasad-hus.js](scripts/rum/fasad-hus.js), i måtten från rum-fasad.js, `hus`), men 3D-scenen finns inte i
-  sidan. Ljus går att lägga ihop, så varje ljus för sig är räknat i förväg till en bild (`LAGER`: himlen, molnens ljusa
-  del, solen, lamporna, rummets ljus ut på gatan, neonen och julens lampor), i nio rutor (`RUTOR`) och fyra uppsättningar
-  (vanlig, jul, snö, jul i snö): `node scripts/rum/fasad.mjs`, en till två minuter per uppsättning. **Ändras huset eller
-  måtten i rum-fasad.js måste bilderna räknas om.**
-  - [public/rum-fasad-ljus.js](public/rum-fasad-ljus.js) lägger ihop dem på grafikkortet i en enda ritning, vart och ett så
-    starkt och i den färg som klockan och vädret säger (`styrkor`), med speglingen i den våta marken, och lämnar en vanlig
-    duk (`.rf-hus`). Inget 3D, inga skuggkartor (Pixel 10 klarar inga) och inget arbete i bildrutorna. Bara de rutor och
-    ljus som syns hämtas: omkring 1 MB första gången, sedan sparade (sw.js).
-  - Huset läggs ihop medan man är i rummet (`forberedFasad` i rum.js: när rummet är färdigt och när handen kommer till
-    dörren), så att det står där i samma ögonblick som man går ut. Duken ligger kvar till nästa gång. När ljuset ändras
-    läggs en ny ihop vid sidan av och byts in när den är klar. Hinner den inte bli klar tonas det gamla huset bort.
-  - Går det inte (inget nät, ingen WebGL 2) ritas huset som förut, i SVG: `huset`, `bron`, `marken`, `porten` med flera
-    finns kvar för det. En ändring där syns alltså bara i reserven; ändra i fasad-hus.js också.
-  - Det som rör sig eller lyser i glaset är som förut, ovanpå: grannarna, gänget, neonen, texten på glaset, dropparna. De
-    som går och bilarna är rundade med en toning (`volym`, `lackglans`, `bussglans`), och kvällshimlen är blå också när det
-    är mulet (`ljuset`).
+- **Huset ser ut som det gör (2027-01-01, användarens önskemål):** den 31 december byggdes huset om i 3D i naturligt ljus
+  (196e9f6d), men det ändrade själva byggnaden och togs bort igen: "jag ville ju att det skulle vaa snyggare - inte att du
+  skulle ändra byggnadens egentliga utseende". Ska fasaden bli snyggare ska huset, porten, lamporna och kvällens mörker
+  vara desamma.
 - **Gänget i fönstret:** genom skyltfönstret syns vi vagt, bakifrån, vid barbordet – inte en ritning utan samma 3D-scen
   som inne (`utifran` i rum-3d.js): en kamera ute på trottoaren i ögonhöjd ser vinkelrätt in genom glaset (`FONSTER`, en
   ruta i världen från fönsterbänken upp med samma form som fönstret i fasaden), och det den ser ritas i gängets egen duk,

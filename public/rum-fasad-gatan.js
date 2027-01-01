@@ -793,7 +793,7 @@ window.RumFasadGatan = (() => {
       kallt: v.temp < 6,
     };
     // färgerna i gatans ljus: i mörkret siluetter med en aning av lacken, som de som går
-    S.ton = (c) => G.mix(G.mix(L.natt || '#06070a', c, L.natt ? 0.26 + 0.74 * L.dag : 0.13 + 0.87 * L.dag), '#ffb060', 0.07 * (1 - L.dag));
+    S.ton = (c) => G.mix(G.mix('#06070a', c, 0.13 + 0.87 * L.dag), '#ffb060', 0.07 * (1 - L.dag));
     S.glas = S.lamps ? '#0c0d10' : G.mix(S.ton('#1d252e'), L.sky[2], 0.35 * L.dag);
     S.himmel = L.sky[0];
     // (filerna i den ordning de ritas: den bortersta, närmast affären, först)
@@ -1680,13 +1680,18 @@ window.RumFasadGatan = (() => {
       else if (!b.F.sadel) c.fillRect(-h, -300, b.L, 300);
       c.restore();
       if (S.lamps) {
-        // (mjukt utdraget nedåt, som ljus i blöt asfalt)
+        // (smalnar av nedåt, som ljus i blöt asfalt, i stället för ett rakt band)
         for (const [x, rgb, a] of ljus) {
-          c.save();
-          c.translate(x, 60);
-          c.scale(0.13, 1);
-          sken(c, 0, 0, 125, rgb, a * 1.3);
-          c.restore();
+          const g = c.createLinearGradient(0, 4, 0, 280);
+          g.addColorStop(0, `rgba(${rgb},${a})`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+          c.fillStyle = g;
+          c.beginPath();
+          c.moveTo(x - 7, 4);
+          c.quadraticCurveTo(x - 1.5, 70, x, 280);
+          c.quadraticCurveTo(x + 1.5, 70, x + 7, 4);
+          c.closePath();
+          c.fill();
         }
       }
     }
@@ -2740,36 +2745,6 @@ window.RumFasadGatan = (() => {
   }
 
   // En bil (eller skåpbilen): lacken i tre toner, rutorna med himlen i, listen, stötfångarna, hjulen och lyktorna.
-  // Lacken är rundad (2026-12-31): himlen speglas på axeln under rutorna och på taket, marken i sidan, och det mörknar
-  // mot tröskeln, i en toning i höjd med karossen (inom den, clip).
-  function lackglans(c, F, S) {
-    if (!F.gl || F.glS !== S) {
-      F.glS = S;
-      const [, , ty] = F.tak;
-      const g = c.createLinearGradient(0, ty, 0, -14);
-      const u = (y) => Math.min(1, Math.max(0, (y - ty) / (-14 - ty)));
-      const k = 0.35 + 0.65 * S.L.dag;
-      const v = (a) => `rgba(255,250,240,${(a * k).toFixed(3)})`;
-      const m = (a) => `rgba(6,8,14,${a})`;
-      const b = F.belt;
-      const l = F.list[0];
-      g.addColorStop(0, v(0.42));
-      g.addColorStop(u(ty + 7), v(0.04));
-      g.addColorStop(u(b - 2), v(0.05));
-      g.addColorStop(u(b + 1), v(0.5));
-      g.addColorStop(u(b + 9), v(0.26));
-      g.addColorStop(u(b + (l - b) * 0.45), v(0.05));
-      g.addColorStop(u(b + (l - b) * 0.55), m(0.14));
-      g.addColorStop(u(l - 2), m(0.2));
-      g.addColorStop(u(F.list[1] + 1), v(0.1));
-      g.addColorStop(u(F.list[1] + 8), m(0.16));
-      g.addColorStop(1, m(0.55));
-      F.gl = g;
-    }
-    c.fillStyle = F.gl;
-    c.fillRect(-F.L / 2 - 10, F.tak[2] - 12, F.L + 20, 240);
-  }
-
   function ritaBil(c, b, dir, S, fart, broms, t, vrid) {
     const F = b.F;
     const P = vag(F.kaross);
@@ -2800,7 +2775,6 @@ window.RumFasadGatan = (() => {
     c.fillRect(-h - 10, F.list[1], F.L + 20, 60);
     c.fillStyle = S.ton(F.listKrom ? '#b9bdc2' : '#18191c');
     c.fillRect(-h - 10, F.list[0], F.L + 20, F.list[1] - F.list[0]);
-    lackglans(c, F, S);
     c.restore();
     if (b.duk) {
       c.save();
@@ -2955,29 +2929,6 @@ window.RumFasadGatan = (() => {
     lyktor(c, b, S, F.fram, F.bak, broms);
   }
 
-  // Bussens kaross är rundad som bilarnas lack (lackglans): himlen på takets kant och strax under rutorna, mörkare mot
-  // kjolen. På kvällen lyser rören i taket inne: ljusast överst i rutorna, mörkast vid golvet i dörrarna.
-  function bussglans(c, F, S) {
-    if (F.gl && F.glS === S) return;
-    F.glS = S;
-    const k = 0.35 + 0.65 * S.L.dag;
-    const v = (a) => `rgba(255,250,240,${(a * k).toFixed(3)})`;
-    const m = (a) => `rgba(6,8,14,${a})`;
-    const g = c.createLinearGradient(0, -302, 0, -28);
-    const u = (y) => (y + 302) / 274;
-    for (const [y, f] of [[-302, v(0.5)], [-292, v(0.1)], [-280, m(0.2)], [-164, v(0.04)], [-161, v(0.42)], [-148, v(0.18)], [-122, v(0.02)], [-112, m(0.12)], [-82, m(0.26)], [-79, v(0.12)], [-70, m(0.06)], [-28, m(0.5)]]) g.addColorStop(u(y), f);
-    F.gl = g;
-    F.inne = null;
-    if (S.lamps) {
-      const i = c.createLinearGradient(0, -272, 0, -42);
-      for (const [y, f] of [[-272, '#f4e6bd'], [-262, '#eddba8'], [-215, '#d2b981'], [-170, '#ae925f'], [-42, '#57462e']]) i.addColorStop((y + 272) / 230, f);
-      F.inne = i;
-      const o = c.createLinearGradient(0, -300, 0, -130);
-      for (const [q, a] of [[0, 0], [0.18, 0.1], [0.7, 0.1], [1, 0]]) o.addColorStop(q, `rgba(255,226,168,${a})`);
-      F.sken = o;
-    }
-  }
-
   // Bussen: en eller två delar (ledbussen med bälgen emellan), rutor och dörrar, skylten med linjen och, på kvällen,
   // upplyst inne med folk i.
   function ritaBuss(c, b, dir, S, fart, broms, t) {
@@ -2985,8 +2936,7 @@ window.RumFasadGatan = (() => {
     const mix = S.G.mix;
     const kjol = mix(b.c, '#000000', 0.42);
     const tak = S.ton('#c9ccd0');
-    bussglans(c, F, S);
-    const ruta = F.inne || S.glas;
+    const ruta = S.lamps ? '#e6d6a6' : S.glas;
     under(c, b, S, [[F.L / 2 - 4, '255,240,210', 0.32], [-F.L / 2 + 2, '255,60,40', 0.28]]);
     niga(c, F);
     // (på dagen syns det bakom genom rutorna och dörrarnas glas; på kvällen är den upplyst inne)
@@ -3011,13 +2961,6 @@ window.RumFasadGatan = (() => {
       c.fillRect(x0 - 4, -80, x1 - x0 + 8, 52);
       c.fillStyle = S.ton('#121418');
       c.fillRect(x0 + 6, -276, x1 - x0 - 12, 112);
-      c.fillStyle = F.gl;
-      c.fillRect(x0 - 4, -306, x1 - x0 + 8, 278);
-      // (plåtens skarvar, och hörnen fram och bak som viker av)
-      c.fillStyle = 'rgba(6,8,14,.22)';
-      for (let x = x0 + 150; x < x1 - 60; x += 150) c.fillRect(x, -158, 1.2, 126);
-      if (fram) { c.fillStyle = 'rgba(6,8,14,.16)'; c.fillRect(x1 - 16, -302, 20, 274); }
-      if (bak) { c.fillStyle = 'rgba(6,8,14,.2)'; c.fillRect(x0 - 4, -302, 16, 274); }
       c.restore();
       // aggregatet på taket
       c.fillStyle = tak;
@@ -3109,8 +3052,9 @@ window.RumFasadGatan = (() => {
       // inneljuset lyser ut lite kring rutorna
       c.save();
       c.globalCompositeOperation = 'lighter';
-      c.fillStyle = F.sken;
-      c.fillRect(-h + 10, -300, F.L - 20, 170);
+      c.globalAlpha = 0.12;
+      c.fillStyle = '#ffe2a8';
+      c.fillRect(-h + 10, -280, F.L - 20, 120);
       c.restore();
     }
   }
