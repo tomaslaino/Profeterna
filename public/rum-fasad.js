@@ -1039,6 +1039,52 @@ window.RumFasad = (() => {
     return s;
   }
 
+  // ---------- flaggorna ----------
+  //
+  // På nationaldagen och när VM-bronset firas (2027-01-01; pyntet inne, o.hogtid) sitter två flaggor i kors på skyltens
+  // krön, mitt emellan svanhalsarna, så att de syns också i en telefon. De hänger stilla och ritas med resten av fasaden.
+  const flaggUte = (o) => Boolean(o.hogtid && ['nationaldag', 'brons'].includes(o.hogtid()));
+  function flaggorna(v, L) {
+    const cx = SKYLT.x + SKYLT.w / 2;
+    const y0 = SKYLT.y - 6;
+    const LANG = 112;
+    const B = 84;
+    const H = B * 0.625;
+    const vin = 37 * Math.PI / 180;
+    const bla = tone('#0b5aa6', L, 0.1);
+    const gul = tone('#f5c400', L, 0.12);
+    const trad = tone('#efe7d6', L, 0.1);
+    let s = '';
+    for (const m of [-1, 1]) {
+      const tx = cx + m * Math.sin(vin) * LANG;
+      const ty = y0 - Math.cos(vin) * LANG;
+      // (ytan: v längs stången från toppen, u ut från den, där duken sjunker av sin tyngd och går i veck)
+      const P = (u, w) => {
+        const px = tx - m * Math.sin(vin) * (4 + w * H);
+        const py = ty + Math.cos(vin) * (4 + w * H);
+        return [px + m * (u * B * 0.86 + Math.sin(u * 7 + w * 1.2) * 1.5), py + u * B * 0.22 + u * u * B * 0.2 + Math.sin(u * 6.6 + w * 0.8) * 3.2 * u];
+      };
+      const falt = (u0, u1, w0, w1, f, a = '') => {
+        const N = Math.max(2, Math.round((u1 - u0) * 16));
+        const pts = [];
+        for (let i = 0; i <= N; i++) pts.push(P(u0 + ((u1 - u0) * i) / N, w0));
+        for (let i = N; i >= 0; i--) pts.push(P(u0 + ((u1 - u0) * i) / N, w1));
+        return `<path d="M${pts.map(([x, y]) => `${r1(x)} ${r1(y)}`).join(' L')} Z" fill="${f}"${a}/>`;
+      };
+      // stången och knoppen
+      s += `<path d="M${r1(cx)} ${r1(y0 + 8)} L${r1(tx)} ${r1(ty)}" stroke="#000" stroke-width="4" opacity="${r1(0.3 * L.dag)}" transform="translate(5 6)"/>`;
+      // skuggan på väggen, på dagen
+      if (L.dag > 0.2) s += `<g transform="translate(7 9)" opacity="${r1(0.2 * L.dag)}">${falt(0, 1, 0, 1, '#000')}</g>`;
+      s += falt(0, 1, 0, 1, bla) + falt(5 / 16, 7 / 16, 0, 1, gul) + falt(0, 1, 0.4, 0.6, gul);
+      // vecken: mörka och ljusa band tvärs över duken
+      for (const [u, b, f, a] of [[0.14, 0.1, '#000', 0.13], [0.42, 0.14, '#000', 0.16], [0.28, 0.1, '#fff', 0.1], [0.62, 0.12, '#fff', 0.12], [0.8, 0.13, '#000', 0.17]]) s += falt(u, Math.min(1, u + b), 0, 1, f, ` opacity="${a}"`);
+      s += `<path d="M${r1(cx)} ${r1(y0 + 8)} L${r1(tx)} ${r1(ty)}" stroke="${trad}" stroke-width="3.6" stroke-linecap="round"/><circle cx="${r1(tx)}" cy="${r1(ty - 1)}" r="4" fill="${tone('#d8b046', L, 0.15)}"/>`;
+    }
+    // fästet på skyltens krön
+    s += `<path d="M${r1(cx - 11)} ${r1(SKYLT.y + 1)} l4 -13 h14 l4 13 Z" fill="${tone('#26282a', L)}"/>`;
+    return s;
+  }
+
   // Ljuset. På dagen skuggor under gesimsen, skylten och svanhalsarna och i porten, så att fasaden får djup.
   // På kvällen är bottenvåningen och trottoaren mörkare (en mask med mjuka hål där något lyser) och ljuset
   // skarpt: käglor från svanhalsarna ned över skylten, en liten gloria kring lyktorna, rummets sken på
@@ -6101,7 +6147,7 @@ window.RumFasad = (() => {
       const sk = F.k;
       const pyntDukar = pyntBild.map((b, i) => (b ? duk('rf-pynt', i ? DORR : FON, pyntPx) : '')).join('');
       const framfor = `<g clip-path="url(#rf-hal)">${huset(W, v, L, o)}</g>${bron(W, v, L)}${marken(W, v, L)}${GATA() ? GATA().mark(W, v, L, gataMatt()) : ''}${texten(v, L)}` +
-        (julUte(o) ? girlangen(v, L) + granen(v, L) : '');
+        (julUte(o) ? girlangen(v, L) + granen(v, L) : '') + (flaggUte(o) ? flaggorna(v, L) : '');
       scen.style.transform = '';
       scen.style.width = `${r1(W.w * sk)}px`;
       scen.style.height = `${r1(V.h * sk)}px`;

@@ -1,5 +1,6 @@
 // Klicken på gänget i gymmet (rum-gym.js): du blir den du klickade på (Samtal.pult.vem, samma val som i affären; det går
-// alltså bara för den som inte har lämnat in), och hen spänner sig för dig, i nya poser varje gång (rum-gym-visar.js). Då
+// alltså bara för den som inte har lämnat in), och hen går fram mot kameran och visar upp sig (rum-gym-fram.js). Kan hen inte
+// komma spänner hen sig där hen är, i nya poser varje gång (rum-gym-visar.js): det är det som står här. Då
 // dras ett kritstreck under ditt namn på tavlan, och din figur tittar på markören eller fingret (spegeln). Ett klick där
 // inget går att klicka gör dig till ingen igen. Pekar man på någon tittar hen på en.
 //

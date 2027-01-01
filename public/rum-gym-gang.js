@@ -41,14 +41,39 @@ export function rull(v) {
 
 const HAL = 0.3; const FRAM = 0.29; const SVING = 0.8;
 
-// Hur var och en går. steg: av benets längd; takt: steg i sekunden; bredd: mellan fötterna, av kroppens; sida: hur mycket
-// tyngden flyttas; list: höften som sjunker över benet i luften; hoft och axlar: hur mycket de vrids mot varandra; arm och
-// boj: armarnas sving och armbågarna; ta: hur högt hälen är när tån lämnar golvet (korta ben, stora skor: mindre). DL går tungt och brett, DT kort och raskt, DJ långt och löst.
+// Hur var och en går och står. DL går som om ryggen var för bred för armarna: bredbent med tårna utåt, vaggande från fot till
+// fot, långsamt och med hakan uppe. DT har alltid lite bråttom: korta studsiga steg uppe på tårna, framåtlutad och med armbågarna
+// böjda. DJ släntrar: långa låga steg med höften först, axlarna hängande, armarna som pendlar efter och blicken i golvet.
+//
+// Gången. steg: av benets längd; takt: steg i sekunden; bredd: mellan fötterna, av kroppens; tar: fötterna utåt (radianer); sida:
+// hur mycket tyngden flyttas; vagg: bålen lutad över den fot som bär; list: höften som sjunker över benet i luften; hoft och
+// axlar: hur mycket de vrids mot varandra; fore: höften framför axlarna; lut: framåt; studs: hur mycket lägre när foten tar
+// emot; ta och tid: hur högt hälen är när tån lämnar golvet (korta ben, stora skor: mindre), och hur tidigt den börjar
+// lyfta; hog: foten högre i luften; nick och blick: huvudet i takt med stegen, och hur högt hen tittar.
+// Armarna. ut och ned: överarmen och underarmen ut från kroppen; hand: handryggen framåt; arm och boj: svinget och armbågarna i det;
+// bas: böjda från början; bak: armbågen bakåt; lika: höger och vänster; w och z: pendeln, hur snabb och hur trög den är.
+// Stående. brett: mellan fötterna; fram: den fria foten; hang: höften åt sidan; axel: axlarna upp; rak: bålen; byter: hur ofta
+// tyngden byter ben; vipp: gungar upp på tå; lugn: hur lång tid det tar att ändra ställning.
 const SATT = {
-  dl: { steg: 0.7, takt: 1.74, bredd: 0.26, sida: 4.6, list: 0.075, hoft: 0.09, axlar: 0.12, arm: 0.3, boj: 0.2, lut: 0.045, ta: 0.6 },
-  dt: { steg: 0.74, takt: 1.96, bredd: 0.27, sida: 3.5, list: 0.055, hoft: 0.1, axlar: 0.15, arm: 0.38, boj: 0.3, lut: 0.06, ta: 0.52 },
-  dj: { steg: 0.71, takt: 1.55, bredd: 0.28, sida: 4, list: 0.065, hoft: 0.11, axlar: 0.1, arm: 0.29, boj: 0.15, lut: 0.02, ta: 0.68 },
+  dl: {
+    steg: 0.66, takt: 1.58, bredd: 0.4, tar: 0.32, sida: 7, vagg: 0.075, list: 0.05, hoft: 0.06, axlar: 0.19, fore: 0, lut: -0.01, studs: 0, ta: 0.5, tid: 0.62, hog: 0, nick: 0, blick: 14, glans: 0.4,
+    ut: 0.4, ned: 0.13, hand: 0.75, arm: 0.2, boj: 0.1, bas: 0.3, bak: 0, lika: [1, 1], w: 10, z: 0.6,
+    brett: 0.54, fram: [0, 5], hang: 4, axel: 1, rak: -0.022, byter: [4, 10], vipp: 0, lugn: 1.06,
+  },
+  dt: {
+    steg: 0.68, takt: 2.2, bredd: 0.2, tar: 0.04, sida: 2, vagg: 0, list: 0.05, hoft: 0.13, axlar: 0.2, fore: -1, lut: 0.085, studs: 2, ta: 0.66, tid: 0.8, hog: 2, nick: 0.02, blick: 0, glans: 0.75,
+    ut: 0.15, ned: 0.02, hand: 0, arm: 0.45, boj: 0.38, bas: 0.58, bak: -0.1, lika: [1, 1], w: 14, z: 0.6,
+    brett: 0.36, fram: [2, 7], hang: 5, axel: 0.5, rak: 0.02, byter: [1.5, 4.2], vipp: 0.24, lugn: 0.86,
+  },
+  dj: {
+    steg: 0.8, takt: 1.36, bredd: 0.2, tar: 0.2, sida: 4.5, vagg: -0.02, list: 0.1, hoft: 0.15, axlar: 0.08, fore: 4.5, lut: -0.075, studs: 0, ta: 0.72, tid: 0.62, hog: -0.4, nick: 0.055, blick: -40, glans: 0.4,
+    ut: 0.1, ned: 0.01, hand: 0.25, arm: 0.33, boj: 0.1, bas: 0.13, bak: 0.05, lika: [0.6, 1.1], w: 6.5, z: 0.32,
+    brett: 0.44, fram: [8, 15], hang: 9, axel: -3, rak: -0.045, byter: [5, 12], vipp: 0, lugn: 1.16,
+  },
 };
+// (slut eller motvillig, tung 0–1: då orkar ingen hålla stilen, och alla släpar sig fram på ungefär samma sätt)
+const SLAPP = { vagg: 0.02, lut: 0.03, studs: 0, hog: -0.5, blick: -50, ut: 0.14, ned: 0.01, arm: 0.2, boj: 0.1, bas: 0.16, bak: 0, axel: -2, rak: 0.02 };
+export const sliten = (T, tung) => { const k = 0.75 * mjuk(tung / 0.9); if (k < 0.01) return T; const ut = { ...T }; for (const [n, x] of Object.entries(SLAPP)) ut[n] = lerp(T[n], x, k); return ut; };
 // ben: lårets och underbenets längd ihop.
 export const sattet = (k, ben) => ({ ...SATT[k], Ls: SATT[k].steg * ben });
 
@@ -105,15 +130,15 @@ export function stegplan({ D, Ls, rikt, vr, slut, forst = 0 }) {
 export const avtryckVid = (n) => n + FRAM;
 
 // Foten i golvet: hur den lutar vid b. n: steget som satte ner den (null: där den stod från början), upp: när den lyfts
-// (null: den står kvar), am(b): stegens längd, ta: hur högt hälen går.
-export function fotLutar(b, n, upp, am, ta) {
+// (null: den står kvar), am(b): stegens längd, ta: hur högt hälen går, tid: så lång del av ett steg tar det.
+export function fotLutar(b, n, upp, am, ta, tid = 0.62) {
   let v = 0;
   if (n != null) v -= HAL * am(n - 0.3) * (1 - mjuk((b - (n - 0.2)) / 0.18));
-  if (upp != null) v += ta * am(upp + 0.35) * kl((b - (upp - 0.62)) / 0.62) ** 1.9;
+  if (upp != null) v += ta * am(upp + 0.35) * kl((b - (upp - tid)) / tid) ** 1.9;
   return v;
 }
 // Foten i luften, w 0–1 genom svingen: [hur långt den har kommit, hur den lutar, hur högt över golvet sulan är]. v0 och v1:
-// lutningen när den lämnar golvet och när den tar i igen.
+// lutningen när den lämnar golvet och när den tar i igen. hinder: så mycket högre.
 export const iLuften = (b, k) => (b - (k - 1)) / SVING;
 export function svingen(w, v0, v1, a, hinder = 0) {
   const e = kurva([0, 1], [0, 1], w, 0.55 * a, 0.12);

@@ -6311,6 +6311,30 @@ ingen ny duk och inget nytt lager, ritat en gång, och utifrån genom samma kame
 (`pyntUtifran`). Uppmätt i Chrome: samma 50 dukar inne med och utan, flingorna och snön byggs på 1–10 ms. Ute på
 fasaden står granen vid dörren och girlangen under skylten (se [Fasaden](#fasaden)).
 
+**Sex högtider till** (2027-01-01, användarens önskemål: "kan du hitta fler högtidsdagar och pynta på matchfixarna"):
+dagar som hör hemma i en tobaksaffär, mellan dem som redan fanns. Alla ligger i samma dukar som det andra pyntet, ritade
+en gång, och syns i fönstret, på dörren, på bardisken, utifrån och hos Hasse:
+
+- **Alla hjärtans dag** (`hjartan`, 8–14 februari): vikta pappershjärtan på ett snöre (`hjartgirlang`), hjärtan av
+  bikupepapper (`bikupor`), ett hjärta av rosor på dörren (`rosenhjarta`), en chokladask och en ros (`chokladask`).
+- **Valborg** (`valborg`, 24 april – 2 maj): majblommor i trådar (`majblommor`), en krans av nyutslagen björk med
+  majblommor (`majkrans`), en studentmössa och björkris (`studentmossa`). Infaller påsken sent går den före.
+- **Nationaldagen** (`nationaldag`, 1–7 juni): en flagglina (`flagglina`), två flaggor i kors på dörren
+  (`korsflaggor`), en bordsflagga och en jordgubbstårta (`bordsflagga`).
+- **VM-bronset** (`brons`, 11–18 juli; bronsmatchen spelades den 16 juli 1994): bronsmedaljer i blågula band
+  (`medaljer`), en halsduk (`halsduk`), Brolins tröja på en galge på dörren (`matchtroja`), en fotboll och en flagga
+  (`boll`).
+- **Tipsets födelsedag** (`tips`, 16–22 oktober; Stryktipset hade premiär den 20 oktober 1934): kort med 1, X och 2 på
+  ett snöre (`tipsgirlang`), ballonger, en kokard med 13 på dörren (`kokard`) och en prinsesstårta med ljus formade som
+  årets siffror, 93 år 2027 (`tarta`, `tipsAr`).
+- **Fars dag** (`fars`, måndagen till andra söndagen i november): slipsar från nittiotalet på rad (`slipsar`), en
+  skjorta vikt av papper med texten Till pappa på dörren (`pappskjorta`), en cigarrlåda och en pipa (`cigarrlada`).
+
+Det som har text (tröjan, halsduken, korten, medaljerna, kokarden och skjortan) har en egen baksida, så att det går att
+läsa både inifrån och från gatan (`tryck`). På nationaldagen och när bronset firas sitter två flaggor i kors på skyltens
+krön ute (`flaggorna` i [public/rum-fasad.js](public/rum-fasad.js), statisk SVG). Kalendern är provad för alla år till
+2099: varje högtid kommer en gång om året och ingen krockar med en annan.
+
 **Askkoppen, snusdosan och fläkten** står på pulten bakom högen, mellan kupongen och tidningen, i three.js som
 gänget ([public/rum-saker.js](public/rum-saker.js), med en egen duk i pultens plan): en
 askkopp i bärnstensfärgat glas med tre spår, aska och fimpar, där en cigarett ligger i ett
@@ -6564,7 +6588,8 @@ finns (`bast`, `samst`, `datorn`, `ledare`, `skrall`, `kross`, `kupong`, `rysare
 `?rum-fika=semlor` (`pepparkakor`, `lussekatter`, `kanelbullar`, `paskagg`,
 `chokladbollar`) fikat, `?rum-ol=jul` (`pask`) ölen och `?rum-fest=jul` (`lucia`, `nyar`,
 `pask`, `midsommar`, `inget`) högtidskläderna och `?rum-pynt=jul` (`pask`, `midsommar`, `kraftor`,
-`halloween`, `nyar`, `inget`) högtidspyntet, i rummet och hos Hasse. Gänget: `?rum-plats=0` (`1`, `2`)
+`halloween`, `nyar`, `hjartan`, `valborg`, `nationaldag`, `brons`, `tips`, `fars`, `inget`) högtidspyntet, i rummet och hos
+Hasse. Gänget: `?rum-plats=0` (`1`, `2`)
 var de sitter vid bordet, `?rum-vantar=DL,DT` som om de inte hade lämnat in,
 `?rum-stopp=<timmar>` som om det var så långt kvar till spelstoppet, `?rum-tittar` som
 om matcherna pågick, `?rum-nerv=dl:0.9,dt:0.4:jagar` hur spända de är av matcherna (och tv:n på; se *Nerverna
@@ -8918,8 +8943,8 @@ kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två l
       och några pratar med den bredvid, de som står gungar med bussen, och cigaretten ger ett bloss då och då.
     - **Genom bilen:** rutorna står öppna i karossen och det mörka bandet (`evenodd`), och glaset är tonat
       (0,36 på dagen, 0,32 på kvällen, och glasets dis framför dem som åker), så att affären, skylten och de som går
-      förbi syns genom bilarna, skåpbilarna och lastbilens hytt; bussarnas rutor och dörrarnas glas på dagen (på
-      kvällen är bussen upplyst inne som förut).
+      förbi syns genom bilarna, skåpbilarna och lastbilens hytt; bussarnas rutor och dörrarnas glas på dagen (sedan
+      2027-01-01 också på kvällen, se *Bussarna* nedan).
     - **Lätt för svaga enheter:** det nya lottas ur ett eget frö per person, så att alla andra drag och all trafik är
       som förut. Rörelserna kostar inget att rita (fordonen ritas ändå om i varje bild), glaset bara en annan
       fyllregel, och bussens säten ritas med tre anrop. De små dragen räknas nu efter punkter på skärmen, inte
@@ -8927,6 +8952,24 @@ kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två l
       inte ritar det som inte syns. Fyra fordon med en full ledbuss utan grafikkort: 1,6 → 1,8 ms per bild i stor
       skala och 0,66 → 0,79 i telefonens; med grafikkort 3,2 → 3,4 och 2,2 → 2,4 (med läsning av duken varje bild).
       Provat i fasaden på datorn dag och kväll (bilder och film); inte i en riktig telefon.
+
+- **Bussarna (2027-01-01, användarens önskemål):** "gör bussarna snyggare än det här" (med en skärmbild på den röda
+  bussen på kvällen) och "Man ser inte något igenom öht förresten". Samma bussar, färger, linjer och mått som förut, men
+  omritade (`ritaBuss`, `bussVagar`, `bussFarg` och `bussHjul` i rum-fasad-gatan.js).
+    - **Rakt igenom, också på kvällen:** förut var rutorna fyllda med gult när det var tänt inne. Nu är de glas med ett
+      varmt ljus i luften, starkast under lysrören i taket, och affären, skylten, slingan och de som går syns mellan
+      stolparna och ända ner genom dörrarna. Den bortre sidan (`BORT`), stängerna i mittgången (`MITTEN`) och sätena där
+      ligger längre in mot ögat (160 cm upp), så att de förskjuts mot karossen när bussen kör förbi.
+    - **Karossen:** rundat tak med fläkt och luckor, lutande vindruta runt hörnet, blank lack (himlen upptill, gatan
+      nertill och ett sken som står kvar när bussen glider förbi), skarvar och luckor i plåten, aluminiumlist,
+      motorgaller, gummilister, fällbara överdelar på varannan ruta, backspegel på arm, SL:s märke och vagnsnumret.
+      Baklyktorna är tre i en smal ram i stället för en röd stapel, sidoljusen är orange, och hjulen har bultar som
+      snurrar. Snön ligger på taket med en ojämn kant. Det ljusa bandet tvärs över rutorna på kvällen är borta.
+    - **Lätt för svaga enheter:** vägarna byggs en gång per slag (`F.P`) och toningarna en gång per buss, och de som åker,
+      hjulen och lyktorna ritas bara när de syns i duken (`spann`). En bildruta med en ledbuss på kvällen på datorn:
+      1,5 → 1,4 ms med grafikkort och 4,3 → 5,0 utan. Trafiken och de som åker lottas som förut.
+    - Gatan inifrån rummet och bron bakom Hasse Backe ritar samma bussar. Provat i fasaden dag, kväll, snö och regn, på
+      datorn och i telefonens storlek; inte i en riktig telefon.
 
 Fasaden tonar fram medan man tar ett steg bakåt från dörren (`.in`), och ett klick var som helst, Esc, *Tillbaka* eller
 bakåt går in genom dörren igen (se [Bakåt](#bakåt)); klicket når inte gänget bakom (rum-folk.js valde annars den
@@ -9167,7 +9210,10 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   stå. Höften går i en båge över benet som bär, axlarna vrids emot, och armarna är pendlar som släpar efter (`svang`). Den
   som står har tyngden på ett ben och byter då och då (`tyngd`). Huvudet är tungt och hinner ikapp kroppen (`folj`), och det
   vänder sig före kroppen när hen ska åt ett annat håll. Mellan två ställningar börjar huvudet, höften och händerna inte
-  samtidigt (`blanda`, `mix`). Var och en har sin egen gång (`SATT`). Andningen räknas fram bild för bild (`o1.and`) och
+  samtidigt (`blanda`, `mix`). Var och en går och står på sitt eget sätt (`SATT`, tydligt olika sedan 2027-01-01): DL
+  bredbent och vaggande med armarna ut från kroppen, DT med korta studsiga steg, framåtlutad med böjda armbågar, och hen
+  gungar ibland på tå när hen står, DJ med långa låga steg, höften först, hängande axlar och blicken i golvet. Den som är
+  slut eller motvillig orkar inte hålla stilen (`sliten`). Andningen räknas fram bild för bild (`o1.and`) och
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
   Den som passar håller i stången hela tiden och böjer sig så långt som den kräver, men aldrig så att huvudet går in i den
   som ligger (`LUTAR`); DL och DT går upp på tå samtidigt, och resten får armarna klara (`passar`). Den som passar räknas
@@ -9403,6 +9449,18 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   rum-gym.js): hen nickar, lägger ifrån sig det hen har och går dit. Ett klick till medan det pågår ångrar, och då skakar
   hen på huvudet (`svara`). Det andra klicket i ett dubbelklick räknas inte, och den som inget har kvar spänner sig som
   vanligt. Ett klick på någon annan rör aldrig skulden.
+- **Fram till kameran** (2027-01-01, [public/rum-gym-fram.js](public/rum-gym-fram.js), användarens önskemål: "kan du göra så att vi
+  går fram mot kameran och gör olika spänngrejor när vi blir klickade på i gymmet"): den man klickar på nickar, lägger ifrån
+  sig det hen har, kliver över er stång och ställer sig mitt framför en, från höften och upp i datorn och i helfigur i
+  telefonen. Där gör hen tre eller fyra poser, pustar, bugar eller kommer på att de andra ser, och går tillbaka in. Varannan
+  pose är gjord för den som tittar (`NYA`: knytnäven mot en, brösten som hoppar med armarna i kors, händerna på knäna och
+  sedan upp, fingret mot en, vågen genom armarna, muskeln som hoppar i takt) och varannan är spegelns. Klickar man på en till
+  ställer den sig snett bakom, så att alla tre får plats. Platsen läggs när man klickar (`platsen`): mitt i det man ser just
+  då, också när rummet är draget åt sidan. Den är en station som de andra (`fram-dl` …), men var och en har sin egen. Kan hen
+  inte komma (`kan`: någon gör sina tio, ni lyfter, hen sover, ligger på mattan eller är mitt i halvbråket) spänner hen sig
+  där hen är, som förut. I lugnt läge går ingen fram. Det tar ungefär 12 sekunder från klicket: hälften är att göra klart det
+  hen höll på med. Stången är ett hinder som fötterna känner av (`stang` i `LADOR`), och vid den går en i taget (`smalt` i
+  rum-gym-ihop.js).
 - **Uppvisningen** (2026-12-30, [public/rum-gym-visar.js](public/rum-gym-visar.js)): den man väljer vänder sig mot en och visar
   två eller tre poser, som om det fanns hur mycket muskler som helst att visa. Där är spegelns sju, och fem som bara görs för
   publik (`NYA`): armarna växelvis, bröstmusklerna som hoppar var för sig, bröstet från sidan, armen som vevas i gång och
