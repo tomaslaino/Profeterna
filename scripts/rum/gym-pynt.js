@@ -90,9 +90,9 @@ export function pynta(kit, { THREE }, { MATT }, typ) {
     const b = []; const N = 4; for (let k = 0; k < N; k++) for (let j = k ? 1 : 0; j <= 12; j++) { const t = j / 12; b.push(V(T.x - ramX + ((k + t) / N) * 2 * ramX, ramY - 2 - 4 * 17 * t * (1 - t), BAK + 18)); } glitter(b, 7.5, '#e9e6da');
     // tomteluvan på Jesse Ventura
     const A = MATT.ventura; const L = new THREE.Group(); L.position.set(A.x + LUVA[0], A.y + LUVA[1], BAK + 5); L.rotation.z = LUVA[2]; L.scale.setScalar(LUVA[3]); P.add(L);
-    const k = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0.5, 8, 1), V(3, 16, 1.5), V(9, 20, 2), V(14, 17, 2.5)]); const rr = new THREE.TubeGeometry(k, 40, 1, 24); const pp = rr.attributes.position; const fr = []; for (let s = 0; s <= 40; s++) fr.push(k.getPointAt(s / 40)); for (let n = 0; n < pp.count; n++) { const s = Math.floor(n / 25); const c = fr[s]; const w = 8.4 * (1 - s / 40) ** 0.8 + 0.7; pp.setXYZ(n, c.x + (pp.getX(n) - c.x) * w, c.y + (pp.getY(n) - c.y) * w, c.z + (pp.getZ(n) - c.z) * w * 0.5); } rr.computeVertexNormals(); nat(rr, yt('#a8141c', 0.9), L);
-    const pals = yt('#efebe0', 1); nat(new THREE.TorusGeometry(8.2, 2.5, 12, 40).rotateX(Math.PI / 2).scale(1, 1, 0.55), pals, L); nat(new THREE.SphereGeometry(3.1, 16, 12).translate(14, 16, 2.5), pals, L);
+    const k = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0.5, 8, 1), V(3, 16, 1.5), V(9, 17, 2), V(14, 11, 2.5)]); const rr = new THREE.TubeGeometry(k, 40, 1, 24); const pp = rr.attributes.position; const fr = []; for (let s = 0; s <= 40; s++) fr.push(k.getPointAt(s / 40)); for (let n = 0; n < pp.count; n++) { const s = Math.floor(n / 25); const c = fr[s]; const w = 8.4 * (1 - s / 40) ** 0.8 + 0.7; pp.setXYZ(n, c.x + (pp.getX(n) - c.x) * w, c.y + (pp.getY(n) - c.y) * w, c.z + (pp.getZ(n) - c.z) * w * 0.5); } rr.computeVertexNormals(); nat(rr, yt('#a8141c', 0.9), L);
+    const pals = yt('#efebe0', 1); nat(new THREE.TorusGeometry(8.2, 2.5, 12, 40).rotateX(Math.PI / 2).scale(1, 1, 0.55), pals, L); nat(new THREE.SphereGeometry(3.1, 16, 12).translate(14, 10, 2.5), pals, L);
   }
   return { ljus };
 }
-const LUVA = [-4, 40, 0.12, 1.5];
+const LUVA = [-5, 36, -0.08, 1.3];

@@ -243,6 +243,14 @@ export function stomme(kit, { MATT }, mat) {
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);
   // stereon på hantelstället, och kassettstället bredvid (rum-gym-stereo.js)
   const { hantlar } = stereoStomme({ THREE, nat, lada, svarv, V, pinne, grupp }, MATT);
+  // SKISS (?gym-skiss=a|b): det av pyntet som hänger framför fönstret, där de som går förbi ritas ovanpå bilden
+  const sk = globalThis.GYM_BAKAR ? null : new URLSearchParams(location.search).get('gym-skiss');
+  if (sk === 'a' || sk === 'b') {
+    const fo = MATT.fonster; const p = [];
+    if (sk === 'a') for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5; const r = i % 2 ? 11.8 : 27; p.push([Math.cos(a) * r, Math.sin(a) * r]); }
+    else { const k = 2.1; const u = 4.8; const h = (i) => 3.6 + (3 - Math.abs(i - 3)) * 3.3; const x0 = -3.5 * u; p.push([x0 - 0.8, 0]); for (let i = 0; i < 7; i++) { const m = x0 + (i + 0.5) * u; const t = h(i); p.push([x0 + i * u, t], [m - 0.8, t], [m - 0.8, t + 8], [m + 0.8, t + 8], [m + 0.8, t], [x0 + (i + 1) * u, t]); } p.push([-x0 + 0.8, 0]); for (const q of p) { q[0] *= k; q[1] *= k; } }
+    const q = nat(new THREE.ShapeGeometry(new THREE.Shape(p.map(([a, b]) => new THREE.Vector2(a, b)))), 'krita', grupp, false); q.position.set(fo.x, sk === 'a' ? fo.y - 2 : fo.y - 46.6, BAK + (sk === 'a' ? 30 : 17));
+  }
   return { grupp, nat, lada, pinne, plan, V, hantlar };
 }
 export const FONSTER = [190, 74];
