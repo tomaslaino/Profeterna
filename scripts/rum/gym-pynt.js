@@ -123,5 +123,69 @@ export function pynta(kit, { THREE }, { MATT }, namn) {
     const v = satt(S.vav({ b: 34, spindel: 30 }), MATT.SB - 64, TAK - 2, BAK + 9, 2); v.scale.x = -2;
     satt(S.fladdermoss([[-262, 604, 38, 5.2, 0.25], [-312, 604, 16, 4, -0.3], [-206, 604, 20, 4.2, 0.1]].map(([x, y, n, k, w]) => ({ x, y, z: 0, ned: n, k, vrid: w }))), 0, 0, BAK + 14, 1);
   }
+  const dorr = [porten, TR.topp + 128];
+  // längs räcket: gor(i, k) ger det som hänger i varje krok, byggt i origo
+  const hang = (n, k, gor, upp = -4, ut = 5) => langs(n - 1, TR.plan + 16, fot - 8, upp).forEach((p, i) => { satt(gor(i), p.x + ut, p.y, p.z, k).rotation.y = 0.45; });
+  const en = (bredd) => [V(-bredd, 0, 0), V(0, -0.4, 0), V(bredd, 0, 0)]; // (ett kort snöre, för en enda flagga eller vimpel)
+  if (namn === 'hjartan') {
+    // Långa röda rosor i hinken, hjärtan i papper över tavlan och längs räcket, och ett hjärta av rosor på porten
+    const d = []; const H0 = 30;
+    for (let i = 0; i < 17; i++) {
+      const a = i * 2.4; const r = 3 + 25 * Math.sqrt(i / 17); const topp = V(Math.cos(a) * r * 1.15, 124 - r * 1.1 + 8 * R(), Math.sin(a) * r * 1.15); const rot = V(topp.x * 0.3, H0, topp.z * 0.3); const mitt = rot.clone().lerp(topp, 0.55).add(V(topp.x * 0.14, 0, topp.z * 0.14));
+      const kurva = new THREE.CatmullRomCurve3([rot, mitt, topp]); d.push(malad(new THREE.TubeGeometry(kurva, 12, 0.55, 5), '#3c6a2a'));
+      for (const t of [0.5, 0.66, 0.8]) { const b = kurva.getPointAt(t); const v = R() * 6.3; const g = new THREE.SphereGeometry(4.4, 8, 4).scale(1, 0.12, 0.5).translate(4, 0, 0).rotateZ(0.35).rotateY(v).translate(b.x, b.y, b.z); d.push(malad(g, i % 2 ? '#3a6b2b' : '#4b7f35')); }
+      // blomman: kronblad i fyra varv, slutna innerst
+      const lut = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), kurva.getTangentAt(1).add(V(0, 0.2, 0.55)).normalize());
+      for (const [n, rad, oppen, f] of [[1, 1.9, 0.3, '#6d0812'], [3, 2.9, 0.55, '#8d0c18'], [4, 3.9, 0.85, '#a90f1d'], [5, 4.8, 1.15, '#c01626']]) for (let k = 0; k < n; k++) d.push(malad(new THREE.SphereGeometry(rad, 9, 6, 0, (6.9 / n) % 6.283 || 6.28, oppen * 0.5, Math.PI * 0.62 - oppen * 0.1).scale(1, 1.05, 1).rotateY((k / n) * 6.283 + rad).applyQuaternion(lut).translate(topp.x, topp.y, topp.z), f));
+    }
+    for (const g of d) g.deleteAttribute('uv');
+    const m = nat(blanda(d), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide }), P); m.position.set(hi.x, 0, hi.z);
+    satt(S.hjartgirlang(ramen(4, 1.5, 2), { s: 3 }), T.x, ramY + 5, BAK + 17, 1.5);
+    satt(S.rosenhjarta({ h: 34 }), dorr[0], dorr[1] - 2, BAK + 15, 1.15);
+    hang(5, 1.9, (i) => S.bikupor([{ x: 0, y: 0, z: 0, ned: [5, 8, 6, 9, 5][i], h: [11, 9, 12, 9, 11][i], f: i % 2 ? '#f0b9c0' : '#c4141f' }]));
+  }
+  if (namn === 'valborg') {
+    // Björkris med musöron i hinken, majblommor på tavlans ram och längs räcket, och kransen på porten
+    for (const [x, z, h, v, l, f] of [[0, 0, 104, false, 0, 3], [-9, 5, 84, true, 0.2, 11], [9, 3, 88, false, -0.17, 7]]) { const g = satt(S.bjorkris({ hojd: h, vanster: v, fro: f }), hi.x + x, 32, hi.z + z); g.rotation.z = l; }
+    satt(S.majkrans({ R: 16 }), dorr[0], dorr[1], BAK + 15, 1.3);
+    satt(S.majblommor([-1, -0.5, 0, 0.5, 1].map((u, i) => ({ x: (u * (ramX - 4)) / 1.5, y: 2, z: 0, ned: 2, R: 6.4, sort: [0, 1, 2, 1, 0][i], vrid: u * 0.2 }))), T.x, ramY, BAK + 15, 1.5);
+    hang(6, 1.8, (i) => S.majblommor([{ x: 0, y: 0, z: 0, ned: [9, 13, 10, 14, 9, 12][i], R: 6, sort: i % 5, vrid: (i % 3 - 1) * 0.1 }]));
+  }
+  if (namn === 'nationaldag') {
+    // Flaggan i hinken, små flaggor över tavlan och längs räcket, och två i kors på porten
+    const g = new THREE.Group(); g.position.set(hi.x + 10, 8, hi.z - 4); g.rotation.y = 0.3; P.add(g); const H1 = 140; const b = 68; const h = b * 0.625; const d = [];
+    const duken = (u, v) => V(-(1.2 + u * b * 0.92), H1 - 2 - v * h - u * u * b * 0.16, (Math.sin(u * 6.5) * 5.6 + Math.sin(u * 3 + v * 2) * 2) * Math.min(1, u * 3));
+    const us = [0, 5 / 16, 7 / 16, 1]; const vs = [0, 0.4, 0.6, 1];
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const q = new THREE.PlaneGeometry(1, 1, 12, 5); const a = q.attributes.position; for (let k = 0; k < a.count; k++) { const p = duken(us[i] + (us[i + 1] - us[i]) * (a.getX(k) + 0.5), vs[j] + (vs[j + 1] - vs[j]) * (0.5 - a.getY(k))); a.setXYZ(k, p.x, p.y, p.z); } q.computeVertexNormals(); d.push(malad(q, i === 1 || j === 1 ? '#f5c400' : '#0b5aa6')); }
+    nat(blanda(d), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }), g); nat(new THREE.CylinderGeometry(0.9, 1.2, H1, 12), yt('#f4f0e6', 0.5), g).position.y = H1 / 2; nat(new THREE.SphereGeometry(2.4, 14, 10), yt('#d8b046', 0.3, { metalness: 0.8 }), g).position.y = H1 + 2;
+    satt(S.flagglina(ramen(4, 1.9, 2), { s: 2.4 }), T.x, ramY + 7, BAK + 18, 1.9);
+    satt(S.korsflaggor({ H: 44, b: 23 }), dorr[0], dorr[1] + 6, BAK + 14, 1.3);
+    hang(6, 2.3, () => S.flagglina(en(8), { s: 0.4 }), -2, 9);
+  }
+  if (namn === 'brons') {
+    // Fotbollarna i hinken, landslagströjan på porten, halsduken ovanför fönstret och medaljerna på räcket
+    for (const [x, y, z, a, b] of [[-14, 50, 9, 0.4, 1], [13, 51, 10, 1.2, 0.3], [-9, 50, -14, 2, 0.8], [14, 50, -12, 0.9, 2.2], [0, 65, 1, 2.6, 1.7]]) { const g = satt(S.boll({ R: 11, flagga: false }), hi.x + x, y - 11, hi.z + z); g.rotation.y = a; }
+    satt(S.matchtroja(), dorr[0], dorr[1] + 18, BAK + 14, 1.15);
+    satt(S.halsduk(V(-74, 0, 0), V(74, 0, 0), { s: 9, h: 24 }), fo.x, 508, BAK + 6, 1);
+    hang(6, 1.9, (i) => S.medaljer([{ x: 0, y: 0, z: 0, ned: [14, 17, 13, 18, 14, 16][i], R: 5.6, vrid: (i % 3 - 1) * 0.08 }]), -4, 8);
+    P.traverse((x) => { if (x.isMesh && x.material.map && x.material.metalness > 0.3) { x.material.metalness = 0.25; x.material.color.setRGB(1.5, 1.4, 1.3); } }); // (bronset skulle annars bara spegla mörkret i rummet)
+  }
+  if (namn === 'tips') {
+    // Tipset fyller år: ballonger i hinken, 1 X 2 över tavlan, vimplar längs räcket, och kokarden på porten
+    satt(S.ballonger([[-12, 47, 1, '#c8491f'], [11, 52, 3, '#f3e8d0'], [0, 35, 8, '#22222a']]), hi.x, 46, hi.z, 1.55);
+    satt(S.tipsgirlang(ramen(4, 1.6, 2), { s: 2.4 }), T.x, ramY + 5, BAK + 17, 1.6);
+    satt(S.kokard(), dorr[0], dorr[1] + 2, BAK + 15, 1.2);
+    hang(8, 2.3, (i) => S.vimplar(en(5), { s: 0.3, h: 10, farger: [['#c8491f', '#f3e8d0', '#33333c'][i % 3]] }), -2, 9);
+  }
+  if (namn === 'fars') {
+    const SL = [3, 1, 5, 6, 3, 1];
+    // Ett metspö i hinken, med flötet nere i den, slipsarna på räcket och papperskjortan på porten
+    const spo = [V(17, 14, -6), V(23, 70, -8), V(23, 124, -7), V(11, 160, -3), V(-9, 164, 2), V(-15, 158, 3)].map((p) => p.add(V(hi.x, 0, hi.z))); const k = new THREE.CatmullRomCurve3(spo);
+    for (let i = 0; i < 7; i++) { const q = []; for (let j = 0; j <= 8; j++) q.push(k.getPointAt((i + j / 8) / 7)); nat(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q), 12, 2.3 - i * 0.26, 8), yt(i % 2 ? '#b98a45' : '#c99a52', 0.45, { clearcoat: 0.5 }), P); const n = nat(new THREE.SphereGeometry(2.8 - i * 0.3, 10, 8), yt('#8a5f2a', 0.5), P); n.position.copy(q[8]); }
+    const t = spo[5]; const m = V(t.x, 68, t.z); nat(new THREE.CylinderGeometry(0.16, 0.16, t.y - 44, 4), yt('#e8e6dc', 0.5), P).position.set(t.x, (t.y + 44) / 2, t.z);
+    nat(new THREE.SphereGeometry(5, 18, 9, 0, 6.3, 0, Math.PI / 2), yt('#c2181f', 0.25, { clearcoat: 1 }), P).position.copy(m); nat(new THREE.SphereGeometry(5, 18, 9, 0, 6.3, Math.PI / 2, Math.PI / 2), yt('#f2efe6', 0.25, { clearcoat: 1 }), P).position.copy(m); nat(new THREE.CylinderGeometry(0.7, 0.7, 19, 8), yt('#c2181f', 0.4), P).position.copy(m);
+    satt(S.pappskjorta({ b: 38 }), dorr[0], dorr[1] + 6, BAK + 14, 1.25);
+    hang(6, 1.5, (i) => S.slipsar([{ x: 0, y: 0, z: 0, ned: 2.2, l: [38, 41, 37, 42, 39, 40][i], sort: SL[i], vrid: (i % 3 - 1) * 0.3 }]), 2, 11);
+  }
   return { ljus, grupp: P };
 }

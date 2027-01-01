@@ -13,7 +13,7 @@
 import { pyntet } from './rum-pynt.js';
 import { RUTOR } from './rum-gym-pynt-rutor.js';
 
-export const DROPPEN = { jul: 168, nyar: 168, pask: 118, midsommar: 160, kraftor: 66, halloween: 98 };
+export const DROPPEN = { jul: 172, nyar: 172, hjartan: 126, pask: 118, valborg: 134, midsommar: 160, brons: 76, kraftor: 66, tips: 110, halloween: 98 };
 
 export function hogtiden() {
   try { const n = pyntet(typeof window !== 'undefined' && window.Vader ? window.Vader.nu() : null); return n && RUTOR[n] ? n : null; } catch { return null; }

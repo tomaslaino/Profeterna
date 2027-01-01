@@ -8,7 +8,7 @@
 import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { oppna, HERE } from '../hasse/cdp.mjs';
 const RUM = path.dirname(new URL(import.meta.url).pathname); const PUB = path.join(HERE, '../../public');
-const HOGTIDER = ['jul', 'nyar', 'pask', 'midsommar', 'kraftor', 'halloween']; const VYER = ['dator', 'dator-nere', 'dator-tavla', 'dator-ventura', 'dator-sm94', 'dator-band'];
+const HOGTIDER = ['jul', 'nyar', 'hjartan', 'pask', 'valborg', 'nationaldag', 'midsommar', 'brons', 'kraftor', 'tips', 'halloween', 'fars']; const VYER = ['dator', 'dator-nere', 'dator-tavla', 'dator-ventura', 'dator-sm94', 'dator-band'];
 const arg = process.argv.slice(2); const val = (n) => { const i = arg.indexOf(n); return i >= 0 ? arg[i + 1] : null; };
 const ra = val('--ra'); const packa = val('--packa'); const ut = packa || ra || fs.mkdtempSync(path.join(os.tmpdir(), 'gym-pynt-')); fs.mkdirSync(ut, { recursive: true });
 const hog = HOGTIDER.filter((n) => arg.includes(n)); const vyer = VYER.filter((n) => arg.includes(n));
