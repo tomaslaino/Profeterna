@@ -7,6 +7,7 @@
 //
 //   hogtiden() → namnet, eller null när det inte är högtid eller när gymmet inte har något pynt för den
 //   lappar(högtid, bild, hamta) → löfte om [{ x, y, bild }]: bitarna till bilden (gym-dator, gym-dator-ljus …)
+//   lappfil(högtid, bild) → filen de ligger i, för att hämta den i förväg
 //   framfor(högtid, MATT) → [{ p: hörnen, x, y, z }]: det som hänger framför fönstret, där de som går förbi ritas ovanpå bilden
 //   DROPPEN: var droppen från röret landar, i cm, när något står i hinken (och då kräks ingen i den: rum-gym-slut-mer.js)
 
@@ -20,12 +21,14 @@ export function hogtiden() {
 }
 
 const VAL = { premultiplyAlpha: 'none', colorSpaceConversion: 'none' };
+const vyn = (bild) => bild.slice(4).replace(/-ljus$/, '');
+// filen med bitarna till en bild, eller null
+export const lappfil = (n, bild) => (n && RUTOR[n][vyn(bild)] ? `gym-pynt-${n}-${bild.slice(4)}` : null);
 export async function lappar(n, bild, hamta) {
-  const ljus = bild.endsWith('-ljus'); const vy = bild.slice(4, ljus ? -5 : undefined); const l = n && RUTOR[n][vy];
-  if (!l) return [];
+  const fil = lappfil(n, bild); if (!fil) return [];
   try {
-    const d = ljus ? 3 : 1; const ark = await createImageBitmap(await hamta(`gym-pynt-${n}-${vy}${ljus ? '-ljus' : ''}`), VAL);
-    const ut = await Promise.all(l.map(async ([x, y, w, h, ax, ay]) => ({ x: x / d, y: y / d, bild: await createImageBitmap(ark, ax / d, ay / d, w / d, h / d, VAL) })));
+    const d = bild.endsWith('-ljus') ? 3 : 1; const ark = await createImageBitmap(await hamta(fil), VAL);
+    const ut = await Promise.all(RUTOR[n][vyn(bild)].map(async ([x, y, w, h, ax, ay]) => ({ x: x / d, y: y / d, bild: await createImageBitmap(ark, ax / d, ay / d, w / d, h / d, VAL) })));
     ark.close(); return ut;
   } catch { return []; } // (utan pyntet: rummet som vanligt)
 }

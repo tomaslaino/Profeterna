@@ -38,7 +38,7 @@ import { gatan } from './rum-gym-fonster.js';
 
 import { spegelPlan, spegeln } from './rum-gym-spegel.js';
 import { stereoStomme, stereo3d, naraVyn } from './rum-gym-stereo.js';
-import { hogtiden, lappar, framfor, DROPPEN } from './rum-gym-pynt.js';
+import { hogtiden, lappar, lappfil, framfor, DROPPEN } from './rum-gym-pynt.js';
 
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
@@ -80,6 +80,7 @@ function hamta(namn) {
   }
   return hamtade.get(namn);
 }
+const iForvag = (namn) => { for (const n of [namn, lappfil(hogtiden(), namn)]) if (n) hamta(n).catch(() => {}); };
 // Högtidspyntet till en bild (rum-gym-pynt.js), hämtat och uppackat i samma stund som den.
 const pynten = new Map();
 const lapp = (namn) => { if (!pynten.has(namn)) pynten.set(namn, lappar(hogtiden(), namn, hamta)); return pynten.get(namn); };
@@ -857,6 +858,6 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     return ut;
   };
 
-  return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) hamta(`gym-${NERE}${s}`).catch(() => {}); },
-    affischer, nara, hamtaNara, slappNara, natt, exponering: () => 1.02 * (1 - 0.66 * morkt()), naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) hamta(`gym-${namn}-${id}${s}`).catch(() => {}); }, lagstang: lagstangen(MATT.lagstang), stang, losa, SKIVOR, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
+  return { scen, bygg, ror, smida: { farga, ihop, stal }, nere, hamtaNere, nereKlar: () => nereKlar, slut: () => { dod = true; }, forNere: () => { for (const s of ['', '-ljus']) iForvag(`gym-${NERE}${s}`); },
+    affischer, nara, hamtaNara, slappNara, natt, exponering: () => 1.02 * (1 - 0.66 * morkt()), naraKlar: () => Boolean(nu3 && nu3.klar), forNara: (id) => { for (const s of ['', '-ljus']) iForvag(`gym-${namn}-${id}${s}`); }, lagstang: lagstangen(MATT.lagstang), stang, losa, SKIVOR, tavla, klocka, stereo, ovan, klot, sula, storlek, skuggRut, mala, spegel: SP, tick, krom, M, kast, ljus: { L1, hemi, framf, kant } };
 }

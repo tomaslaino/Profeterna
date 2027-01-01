@@ -89,7 +89,8 @@ export function pynta(kit, { THREE }, { MATT }, namn) {
     const kr = [racke(8), ...langs(5)]; satt(S.girlang(ned(kr, 1.3), { s: 7, tjock: 5, utan: [0, 1, 2, 3, 4, 5] }), 4, 0, 0, 1.3);
     for (const q of [-0.7, 0, 0.7]) ljus.push([T.x + q * ramX, ramY - 8, BAK + 60, '#ffb964', 2600]); for (const i of [1, 3, 5]) ljus.push([kr[i].x + 40, kr[i].y - 10, kr[i].z, '#ffb964', 2200]);
     if (namn === 'nyar') {
-      // serpentinerna från räcket, och ballongerna längst ner på det
+      // serpentinerna i girlangens ändar, utanför det som står på tavlan, och från räcket, och ballongerna längst ner på det
+      const t = []; for (const q of [-1, 1]) for (const [x, l] of [[ramX + 2, 26], [ramX - 7, 18], [ramX + 10, 14]]) t.push([V(q * x, 0, 0).divideScalar(2.7), l]); satt(S.serpentiner(t), T.x, ramY - 4, BAK + 26, 2.7);
       const s = []; langs(13).slice(1, -1).forEach((p, i) => s.push([p.clone().add(V(5, -6, 0)).divideScalar(2), [15, 21, 12, 24, 17][i % 5]])); satt(S.serpentiner(s), 0, 0, 0, 2);
       const b = racke(fot, 2); satt(S.ballonger([[-8, 46, 2, '#d4a838'], [9, 52, 4, '#c8ccd2'], [1, 36, 7, '#1c1c22']]), b.x, b.y, b.z, 1.9);
     }
@@ -120,7 +121,7 @@ export function pynta(kit, { THREE }, { MATT }, namn) {
     // Pumpan på hinken, tre små i trappan, nätet i hörnet vid stupröret och fladdermössen ovanför namnet
     satt(S.pumpa({ R: 12 }), hi.x - 1, 43, hi.z, 2.7).rotation.y = -0.3; ljus.push([hi.x - 26, 74, hi.z + 62, '#ff8a2c', 6500]);
     for (const [i, k, v] of [[3, 1.5, 0.9], [9, 1.7, 1.1], [15, 1.9, 1]]) { const [d, y] = H.nos(i); satt(S.pumpa({ R: 9 }), TR.x1 - 24, y, BAK + d - TR.djup * 0.5, k).rotation.y = v; ljus.push([TR.x1 - 6, y + 20, BAK + d + 26, '#ff8a2c', 1500]); }
-    const v = satt(S.vav({ b: 34, spindel: 30 }), MATT.SB - 64, TAK - 2, BAK + 9, 2); v.scale.x = -2;
+    const v = satt(S.vav({ b: 34, spindel: 30 }), MATT.SB - 64, TAK - 2, BAK + 9, 2); v.scale.x = -2; v.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.material = new THREE.MeshStandardMaterial({ color: new THREE.Color(3.4, 3.3, 3), roughness: 1, side: THREE.DoubleSide }); }); // (tråden lyser inte själv, men fångar ljuset)
     satt(S.fladdermoss([[-262, 604, 38, 5.2, 0.25], [-312, 604, 16, 4, -0.3], [-206, 604, 20, 4.2, 0.1]].map(([x, y, n, k, w]) => ({ x, y, z: 0, ned: n, k, vrid: w }))), 0, 0, BAK + 14, 1);
   }
   const dorr = [porten, TR.topp + 128];

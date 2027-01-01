@@ -1,6 +1,6 @@
 // node scripts/rum/gym.mjs [dator|dator-nere|dator-sm94|dator-ventura|dator-band|dator-tavla|dator-spegel]: räknar fram bilderna av gymmet AK Tretton (gym.html, gym-saker.js, gym-ytor.js och
 // stomme i public/rum-gym-lokal.js) till public/rum/gym-<vy>.webp och deras -ljus. Tar ett par minuter.
-// Ska köras när något som står still i gymmet har ändrats. --prov <mapp>: en snabb grov png i mappen i stället.
+// Ska köras när något som står still i gymmet har ändrats, och efter den gym-pynt.mjs (högtidspyntet ligger på samma bilder). --prov <mapp>: en snabb grov png i mappen i stället.
 // Kräver Google Chrome (scripts/hasse/cdp.mjs) och cwebp (brew install webp).
 import fs from 'node:fs'; import http from 'node:http'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 import { oppna, HERE } from '../hasse/cdp.mjs';

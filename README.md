@@ -9369,6 +9369,20 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   finns bara i bilden och dämpas för sig. Gänget och stängerna ritas mörkare (`exponering`), med gatlyktan som kant bakifrån.
   Kritan på tavlan går att läsa. Nära en affisch och stereon är mörkret borta, som nära sakerna i affären. Den man väcker
   mitt i natten tränar i mörkret, som i affären. Prov: `?rum-gym&rum-natt` (`=0.5` halvvägs).
+- **Högtidspyntet** (2027-01-01, [public/rum-gym-pynt.js](public/rum-gym-pynt.js) och
+  [scripts/rum/gym-pynt.js](scripts/rum/gym-pynt.js); användarens önskemål: "kan du även dekorera gymmet med pynt", och sedan
+  "A och B. Dessutom för andra högtider än julen"): samma högtider och dagar som i affären (`pyntet` i rum-pynt.js), och samma
+  saker, i större skala. Varje högtid ställer något i hinken under röret som läcker, och resten sitter på tavlans ram,
+  trappräcket, porten och i fönstret: gran till jul (och serpentiner och ballonger till nyår), rosor till alla hjärtans dag,
+  påskris, björkris till valborg, flaggan till nationaldagen, en midsommarstång, fotbollar till VM-bronset, kräftor, ballonger
+  när tipset fyller år, en pumpa till halloween och ett metspö till fars dag. Droppen från röret landar på det som står där
+  (`DROPPEN`), och ingen i gänget kräks i hinken då. Pyntet är bakat i bilden som resten av rummet, men bara de bitar som
+  ändras är sparade: `node scripts/rum/gym-pynt.mjs [högtid …] [vy …]` räknar samma bild utan och med pyntet och lägger
+  skillnaden på en lapp per högtid och vy (`public/rum/gym-pynt-*.webp`, var bitarna sitter står i rum-gym-pynt-rutor.js). De
+  läggs på rummets bild på grafikkortet när den hämtas, så inget extra ritas medan man är där. Det blå i `-ljus` är den del av
+  ljuset som kommer ur pyntet: den lyser också när lamporna är släckta. Ändras något som står still i gymmet ska både gym.mjs
+  och gym-pynt.mjs köras. Det som hänger framför fönstret måste också finnas som form (`framfor`), annars går de ute på gatan
+  ovanpå det. Prov: `?rum-gym&rum-pynt=pask` (namnen i `PYNT`), med `&rum-natt`.
 - **Halvbråken** (2026-12-30, [public/rum-gym-brak.js](public/rum-gym-brak.js), platserna är `brakV` och `brakH` i `NAT`):
   ibland, efter ett set, tycker den som passade att den sista inte räknas, och de två går ut på mattan och gör upp om det.
   Den tredje sätter sig på bänken och tittar på. Det finns fem sorter: knuffen, stirrar, boxas, tjafs och avstånd (DJ håller
