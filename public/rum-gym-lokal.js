@@ -38,6 +38,7 @@ import { gatan } from './rum-gym-fonster.js';
 
 import { spegelPlan, spegeln } from './rum-gym-spegel.js';
 import { stereoStomme, stereo3d, naraVyn } from './rum-gym-stereo.js';
+import { hogtiden, lappar, framfor, DROPPEN } from './rum-gym-pynt.js';
 
 const DEG = Math.PI / 180;
 export const RAND = 178; // den svarta randen på väggen, i cm
@@ -79,6 +80,10 @@ function hamta(namn) {
   }
   return hamtade.get(namn);
 }
+// Högtidspyntet till en bild (rum-gym-pynt.js), hämtat och uppackat i samma stund som den.
+const pynten = new Map();
+const lapp = (namn) => { if (!pynten.has(namn)) pynten.set(namn, lappar(hogtiden(), namn, hamta)); return pynten.get(namn); };
+const taLapp = (namn) => { const l = lapp(namn); pynten.delete(namn); return l; };
 // Uppackad till bildpunkter, vid sidan av allt annat. Den första gången är det gjort innan man är inne.
 const uppackade = new Map();
 function packaUpp(namn) {
@@ -86,7 +91,7 @@ function packaUpp(namn) {
   uppackade.delete(namn);
   return l;
 }
-if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) for (const n of ['gym-dator', 'gym-dator-ljus', 'gym-dator-spegel']) { const l = packaUpp(n); l.catch(() => uppackade.delete(n)); uppackade.set(n, l); }
+if (typeof innerHeight === 'number' && !globalThis.GYM_BAKAR) for (const n of ['gym-dator', 'gym-dator-ljus', 'gym-dator-spegel']) { const l = packaUpp(n); l.catch(() => uppackade.delete(n)); uppackade.set(n, l); lapp(n); }
 
 // ---------- former ----------
 
@@ -243,14 +248,8 @@ export function stomme(kit, { MATT }, mat) {
   lada(MATT.matta.w, 4, MATT.matta.d, 'matta', MATT.matta.x, 2, MATT.matta.z - MATT.matta.d * 0.28, grupp, 1.6);
   // stereon på hantelstället, och kassettstället bredvid (rum-gym-stereo.js)
   const { hantlar } = stereoStomme({ THREE, nat, lada, svarv, V, pinne, grupp }, MATT);
-  // SKISS (?gym-skiss=a|b): det av pyntet som hänger framför fönstret, där de som går förbi ritas ovanpå bilden
-  const sk = globalThis.GYM_BAKAR ? null : new URLSearchParams(location.search).get('gym-skiss');
-  if (sk === 'a' || sk === 'b') {
-    const fo = MATT.fonster; const p = [];
-    if (sk === 'a') for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5; const r = i % 2 ? 11.8 : 27; p.push([Math.cos(a) * r, Math.sin(a) * r]); }
-    else { const k = 2.1; const u = 4.8; const h = (i) => 3.6 + (3 - Math.abs(i - 3)) * 3.3; const x0 = -3.5 * u; p.push([x0 - 0.8, 0]); for (let i = 0; i < 7; i++) { const m = x0 + (i + 0.5) * u; const t = h(i); p.push([x0 + i * u, t], [m - 0.8, t], [m - 0.8, t + 8], [m + 0.8, t + 8], [m + 0.8, t], [x0 + (i + 1) * u, t]); } p.push([-x0 + 0.8, 0]); for (const q of p) { q[0] *= k; q[1] *= k; } }
-    const q = nat(new THREE.ShapeGeometry(new THREE.Shape(p.map(([a, b]) => new THREE.Vector2(a, b)))), 'krita', grupp, false); q.position.set(fo.x, sk === 'a' ? fo.y - 2 : fo.y - 46.6, BAK + (sk === 'a' ? 30 : 17));
-  }
+  // det av högtidspyntet som hänger framför fönstret (de som går förbi ute ritas ovanpå bilden av väggen)
+  if (!globalThis.GYM_BAKAR) for (const q of framfor(hogtiden(), MATT)) nat(new THREE.ShapeGeometry(new THREE.Shape(q.p.map(([x, y]) => new THREE.Vector2(x, y)))), 'krita', grupp, false).position.set(q.x, q.y, q.z);
   return { grupp, nat, lada, pinne, plan, V, hantlar };
 }
 export const FONSTER = [190, 74];
@@ -344,9 +343,17 @@ varying vec4 vB; varying vec4 vB2; varying vec4 vB3; varying vec3 vW;
 ${BRUS}
 // Rummet ur en av bilderna, och hur stor del av ljuset som kommer rakt från lamporna.
 // (i ett mycket brett fönster räcker bilden inte till: där speglas den, i mörkret)
+#ifdef PYNT
+float sken = 0.0;
+#endif
 vec4 rummet(sampler2D hel, sampler2D ljus, vec4 b) {
   vec2 u = b.xy / b.w * 0.5 + 0.5; vec2 utanfor = max(abs(u - 0.5) - 0.5, 0.0); u.y = 1.0 - u.y; u = 1.0 - abs(1.0 - abs(u));
-  return vec4(texture2D(hel, u, -0.6).rgb * exp(-dot(utanfor, vec2(1.0)) * 30.0), texture2D(ljus, u).r);
+  vec3 l = texture2D(ljus, u).rgb;
+#ifdef PYNT
+  // (blått över rött: hur stor del av ljuset som kommer ur högtidspyntet)
+  sken = smoothstep(0.02, 0.09, l.b - l.r) * (l.b - l.r) / max(1.0 - l.r, 0.05);
+#endif
+  return vec4(texture2D(hel, u, -0.6).rgb * exp(-dot(utanfor, vec2(1.0)) * 30.0), l.r);
 }
 // Rummet med lamporna släckta (natt): det svala som är kvar, gatlyktan genom gallerfönstret som ligger över golvet och
 // bänken, ljuset genom portens överljus, lyktan bredvid den och skenet från klockans röda siffror.
@@ -378,9 +385,15 @@ vec3 natten(vec3 c, float del, float fritt) {
 }
 void main() {
   vec2 s = gl_FragCoord.xy / uRes;
-  vec4 h = uMix < 1.0 ? rummet(uHel, uLjus, vB) : vec4(0.0); if (uMix > 0.0) h = mix(h, rummet(uHel2, uLjus2, vB2), uMix);
+#ifdef PYNT
+  float gl = 0.0;
+#define SKEN(m) gl = mix(gl, sken, m);
+#else
+#define SKEN(m)
+#endif
+  vec4 h = vec4(0.0); if (uMix < 1.0) { h = rummet(uHel, uLjus, vB); SKEN(1.0) } if (uMix > 0.0) { h = mix(h, rummet(uHel2, uLjus2, vB2), uMix); SKEN(uMix) }
   // (bilden från nära håll visar bara det som är framför kameran där: resten är kvar ur den andra)
-  if (uMix3 > 0.0) { vec2 q = abs(vB3.xy / vB3.w); h = mix(h, rummet(uHel3, uLjus3, vB3), uMix3 * step(0.0, vB3.w) * (1.0 - smoothstep(0.9, 0.995, max(q.x, q.y)))); }
+  if (uMix3 > 0.0) { vec2 q = abs(vB3.xy / vB3.w); float m = uMix3 * step(0.0, vB3.w) * (1.0 - smoothstep(0.9, 0.995, max(q.x, q.y))); h = mix(h, rummet(uHel3, uLjus3, vB3), m); SKEN(m) }
   vec3 c = h.rgb; float del = h.a;
   vec2 sk = 0.25 * (texture2D(uSkugga, s + uSkP * vec2(0.75, 0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.25, 0.75)).rg + texture2D(uSkugga, s + uSkP * vec2(-0.75, -0.25)).rg + texture2D(uSkugga, s + uSkP * vec2(0.25, -0.75)).rg);
   sk = mix(sk, vec2(1.0), uFri);
@@ -391,6 +404,10 @@ void main() {
   // (på dagen är det himlen som lyser genom portens valv; i bilden är det lyktan ute)
   if (uDagen.w > 0.0) { float i = porten() * uDagen.w; c = mix(c, uDagen.rgb * min(1.0, dot(c, vec3(0.5, 0.7, 0.4))), i); }
   if (uNatt > 0.0) c = mix(c, natten(h.rgb * mix(0.25, 1.0, sk.g), del, sk.g), uNatt);
+#ifdef PYNT
+  // (pyntet lyser som förut när lamporna är släckta)
+  c += h.rgb * gl * mix(0.25, 1.0, sk.g) * uNatt;
+#endif
   // mörkare ut mot kanterna, och upptill i telefonen så att namnet går att läsa
   float kant = length((s - vec2(0.5, 0.55)) * vec2(1.0, 1.05)) / 0.72;
   c *= mix(1.0, 0.36, smoothstep(0.5, 1.05, kant) * (1.0 - 0.45 * uNara));
@@ -426,12 +443,16 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   const pa = []; let dod = false;
   const bilden = (n, o, y = vy) => {
     const t = new THREE.Texture(); Object.assign(t, { flipY: false, generateMipmaps: !LATT, minFilter: LATT ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter, ...o });
-    pa.push(packaUpp(n).then((im) => {
-      if (dod) { if (im.close) im.close(); return; } // (man hann gå ut)
+    pa.push(Promise.all([packaUpp(n), taLapp(n)]).then(([im, pynt]) => {
+      if (dod) { for (const q of [im, ...pynt.map((x) => x.bild)]) if (q.close) q.close(); return; } // (man hann gå ut)
       t.image = im; t.needsUpdate = true;
       // (när den ligger på grafikkortet behövs den inte i datorns minne också)
       t.onUpdate = () => { if (im.close) im.close(); t.onUpdate = null; };
       r.initTexture(t);
+      // högtidspyntet läggs på där, och de mindre bilderna räknas om en gång, efter den sista biten
+      const mm = t.generateMipmaps;
+      pynt.forEach((q, i) => { const d = new THREE.Texture(q.bild); d.flipY = false; t.generateMipmaps = mm && i === pynt.length - 1; r.copyTextureToTexture(new THREE.Vector2(q.x, q.y), d, t); q.bild.close(); });
+      t.generateMipmaps = mm;
     }));
     kast.push(t);
     return t;
@@ -443,7 +464,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   const sulorna = Array.from({ length: SULOR }, () => new THREE.Vector4(0, -999, 0, 0)); const sulornas = Array.from({ length: SULOR }, () => new THREE.Vector2(0, 1));
   const skuggRut = new THREE.WebGLRenderTarget(4, 4, { generateMipmaps: false }); kast.push(skuggRut);
   const yta = new THREE.ShaderMaterial({
-    vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: NATTENS,
+    vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: { ...NATTENS, ...(hogtiden() ? { PYNT: 1 } : {}) },
     uniforms: {
       uNatt: { value: 0 }, uLampan: { value: MATT.lampor.map(([x, z, y]) => V(x, y + 16, z)) }, uRutan: { value: V(MATT.fonster.x, MATT.fonster.y, BAK) }, uGatan: { value: V(...GATLYKTAN) },
       uSiffror: { value: V(MATT.klocka.x, MATT.klocka.y, BAK + 26) }, uPorten: { value: new THREE.Vector4(...portensValv(MATT)) }, uLyktan: { value: V(...MATT.trappa.lykta, BAK + 24) }, uDagen: { value: new THREE.Vector4(1, 1, 1, 0) },
@@ -473,7 +494,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     // där de två ritningarna inte räknar lika).
     const djupet = new THREE.Mesh(rum.geometry, new THREE.ShaderMaterial({ vertexShader: 'void main() { vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * w; }', fragmentShader: 'void main() { gl_FragColor = vec4(0.0); }', colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 8 }));
     djupet.onBeforeRender = () => { r.state.buffers.depth.setMask(true); r.clearDepth(); };
-    over = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: NATTENS, transparent: true, depthWrite: false, uniforms: { ...yta.uniforms, uTackning: { value: 0 } } });
+    over = new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, defines: { ...NATTENS, ...(hogtiden() ? { PYNT: 1 } : {}) }, transparent: true, depthWrite: false, uniforms: { ...yta.uniforms, uTackning: { value: 0 } } });
     ovanpa.push(djupet, new THREE.Mesh(rum.geometry, over));
     ovanpa.forEach((x, i) => { x.renderOrder = 10 + i; x.visible = x.frustumCulled = x.matrixAutoUpdate = false; scen.add(x); });
   }
@@ -686,7 +707,7 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
   // De lösa skivorna (rum-gym-rekord.js), med hålet i mitten och axeln längs x
   const losa = (kg) => ({ rad: SKIVOR[kg][2], tjock: SKIVOR[kg][3], ny: () => ihop([skiva(kg, -SKIVOR[kg][3] / 2, 1)], skivYta(), ror) });
   // droppen under röret, som faller i hinken
-  const hi = MATT.hink;
+  const hi = MATT.hink; const landar = (hogtiden() && DROPPEN[hogtiden()]) || 46; // (i det som står i hinken, när det är högtid)
   const droppe = new THREE.Mesh(new THREE.SphereGeometry(1.5, 12, 8), M('#8f9c98', { roughness: 0.12, transparent: true, opacity: 0.5 })); droppe.castShadow = false;
   droppe.position.set(hi.x, 100, hi.ror); ror.add(droppe);
 
@@ -811,10 +832,10 @@ export function lokal(v, { MATT, frys = null, stilla = false }) {
     // droppen: hänger och växer vid röret, och faller i hinken
     const p = (t % 3.9) / 3.9; const topp = TAK - 66;
     const fall = Math.max(0, p - 0.72) / 0.28;
-    droppe.position.y = topp + (46 - topp) * Math.min(1, fall * fall * 1.05);
+    droppe.position.y = topp + (landar - topp) * Math.min(1, fall * fall * 1.05);
     // (genomskinlig, och utdragen när den faller fort: annars en vit prick mitt på affischen)
     droppe.scale.set(1, 1 + 1.6 * Math.min(1, fall * 2), 1).multiplyScalar(fall > 0 ? 1 : 0.3 + 0.9 * p); droppe.material.opacity = 0.55 - 0.3 * Math.min(1, fall * 2);
-    droppe.visible = droppe.position.y > 48;
+    droppe.visible = droppe.position.y > landar + 2;
     // de som går förbi ute
     if (gata.rita(performance.now())) { gataT.needsUpdate = true; ruta.visible = true; }
     dagen();

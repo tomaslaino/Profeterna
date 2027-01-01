@@ -20,6 +20,8 @@
 //   mer(G, H) → { PLATSER, kryp, sjunker, viker, vidBollen(o1), bollenKvar() }: H är ställningarna och rörelserna i
 //     rum-gym-slut.js, och ställningarna här läggs till bland dem (STALL)
 
+import { hogtiden } from './rum-gym-pynt.js';
+
 const kl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, s) => a + (b - a) * s;
 const mjuk = (x) => { const t = kl(x); return t * t * (3 - 2 * t); };
@@ -209,7 +211,7 @@ export function mer(G, H) {
       *gor(o1, pl, direkt) { TR.vem = o1; yield* stunden(o1, pl.S, pl.T, pl.rad, direkt); },
     },
     hink: {
-      vikt: 0.8, nod: 'r4', tar: 'bank', kan: () => !Bk.pressar && !Bk.passar,
+      vikt: 0.8, nod: 'r4', tar: 'bank', kan: () => !Bk.pressar && !Bk.passar && !hogtiden(), // (då står det något i hinken)
       plan(o1) { const M = MATT.hink; const S = { x: M.x, z: M.z, vr: 0, y: 0 }; const x = M.x - o1.g.hc.position.y - o1.g.hg.position.y * 0.83 - 6; return { S, T: { x: x - 4, z: M.z + 2, vr: PI / 2 }, yta: [[x, M.z], [M.x - 40, M.z]] }; },
       *gor(o1, pl, direkt) {
         const { S, T } = pl; const q = { kr: 0, upp: 0 }; o1.nere = o1.lutar = true; const st = () => STALL.hink(o1, S, q);

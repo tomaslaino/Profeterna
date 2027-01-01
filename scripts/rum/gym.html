@@ -69,13 +69,13 @@ window.baka = async (vy, o = {}) => {
   // (rummet i spegeln: det som är bakom kameran är med, och det som sitter på väggen runt spegeln skymmer inte)
   const ispegeln = vy.endsWith('-spegel'); if (ispegeln) framsidan(kit, { THREE }, { MATT });
 
-  const pynt = o.pynt ? pynta(kit, { THREE }, { MATT }, o.pynt) : { ljus: [] };
+  const pynt = o.pynt ? pynta(kit, { THREE }, { MATT }, o.pynt) : { ljus: [] }; if (pynt.grupp) pynt.grupp.traverse((x) => { x.userData.pynt = true; });
 
   // slå ihop per yta, så att varje varv går fort
   kit.grupp.updateMatrixWorld(true);
   const grupper = new Map(); kit.grupp.traverse((x) => { if (!x.isMesh) return; const k = `${x.material.uuid}|${x.castShadow}`; if (!grupper.has(k)) grupper.set(k, []); grupper.get(k).push(x); });
   const delar = [];
-  for (const l of grupper.values()) { const g = mergeGeometries(l.map((x) => { const q = (x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone()).applyMatrix4(x.matrixWorld); for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k) && !(k === 'color' && x.material.vertexColors)) q.deleteAttribute(k); return q; }), false); const m = new THREE.Mesh(g, l[0].material); m.castShadow = l[0].castShadow; m.receiveShadow = true; m.frustumCulled = false; scen.add(m); delar.push(m); }
+  for (const l of grupper.values()) { const lika = Object.keys(l[0].geometry.attributes).filter((k) => l.every((x) => x.geometry.attributes[k])); const g = mergeGeometries(l.map((x) => { const q = (x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone()).applyMatrix4(x.matrixWorld); for (const k of Object.keys(q.attributes)) if (!lika.includes(k) || (!['position', 'normal', 'uv'].includes(k) && !(k === 'color' && x.material.vertexColors))) q.deleteAttribute(k); return q; }), false); const m = new THREE.Mesh(g, l[0].material); m.castShadow = l[0].castShadow; m.receiveShadow = true; m.userData.pynt = l[0].userData.pynt; m.frustumCulled = false; scen.add(m); delar.push(m); }
   const grova = kit.grupp.children.flatMap((x) => (x.isMesh ? [x] : [])).filter((x) => ['vagg', 'golv', 'tak', 'plattform', 'matta', 'mur', 'betong'].includes(x.userData.yta));
 
   // ---------- ljuset ----------
@@ -119,12 +119,12 @@ window.baka = async (vy, o = {}) => {
 
   const kam = bakKamera(THREE, MATT, vy);
   const RT = (typ, mip = false) => new THREE.WebGLRenderTarget(W, H, { type: typ, minFilter: mip ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter, magFilter: mip ? THREE.LinearFilter : THREE.NearestFilter, generateMipmaps: mip, colorSpace: THREE.LinearSRGBColorSpace });
-  const en = RT(THREE.HalfFloatType); let A = RT(THREE.FloatType); let B = RT(THREE.FloatType); let Da = RT(THREE.FloatType); let Db = RT(THREE.FloatType);
+  const en = RT(THREE.HalfFloatType); let A = RT(THREE.FloatType); let B = RT(THREE.FloatType); let Da = RT(THREE.FloatType); let Db = RT(THREE.FloatType); let Ga = RT(THREE.FloatType); let Gb = RT(THREE.FloatType); // (G: bara det som lyser i pyntet)
   const skarm = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); skarm.frustumCulled = false; const S2 = new THREE.Scene(); S2.add(skarm); const K2 = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const VS = 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
   const plus = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: 'uniform sampler2D a, b; varying vec2 u; void main() { gl_FragColor = texture2D(a, u) + min(texture2D(b, u), vec4(40.)); }', uniforms: { a: { value: null }, b: { value: null } }, depthTest: false, toneMapped: false });
   const lagg = (till, a, b) => { plus.uniforms.a.value = a.texture; plus.uniforms.b.value = b.texture; skarm.material = plus; r.setRenderTarget(till); r.render(S2, K2); };
-  for (const t of [A, B, Da, Db]) { r.setRenderTarget(t); r.setClearColor(0, 0); r.clear(); }
+  for (const t of [A, B, Da, Db, Ga, Gb]) { r.setRenderTarget(t); r.setClearColor(0, 0); r.clear(); }
   r.setSize(16, 16, false); r.setClearColor(0, 1);
   // det blanka speglar rummet självt: en bild åt varje håll, från mitten
   satt(0); const kub = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true }); const kk = new THREE.CubeCamera(8, 3000, kub); kk.position.set(0, 190, 60); kk.update(r, scen); const pm = new THREE.PMREMGenerator(r); scen.environment = pm.fromCubemap(kub.texture).texture;
@@ -137,6 +137,7 @@ window.baka = async (vy, o = {}) => {
     r.setRenderTarget(en); r.render(scen, kam); lagg(B, A, en); [A, B] = [B, A];
     if (i % 3 === 0) { const sp = S.map((l) => l.intensity); const e = scen.environmentIntensity; for (const l of S) l.intensity = 0; F.intensity = TR.intensity = kl.intensity = fyll.intensity = 0; for (const l of PL) l.intensity = 0; const env = scen.environment; scen.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.visible = false; if (x.isMesh && x.material.envMapIntensity !== undefined) { x.userData.e = x.material.envMapIntensity; } }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) { m.userData.e = m.envMapIntensity; m.envMapIntensity = 0; }
       r.shadowMap.autoUpdate = false; r.setRenderTarget(en); r.render(scen, kam); r.shadowMap.autoUpdate = true; lagg(Db, Da, en); [Da, Db] = [Db, Da]; nd++;
+      if (PL.length) { const pi = P.map((l) => l.intensity); for (const l of P) l.intensity = 0; for (const l of PL) l.intensity = l.userData.s; const li = ly.intensity; ly.intensity = 0; for (const x of delar) if (x.userData.pynt && x.material.isMeshBasicMaterial) x.visible = true; r.shadowMap.autoUpdate = false; r.setRenderTarget(en); r.render(scen, kam); r.shadowMap.autoUpdate = true; lagg(Gb, Ga, en); [Ga, Gb] = [Gb, Ga]; P.forEach((l, k) => { l.intensity = pi[k]; }); ly.intensity = li; }
       S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; fyll.intensity = FYLL; for (const l of PL) l.intensity = l.userData.s; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
     if (i % 16 === 15) { r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().FLOAT, new Float32Array(4)); await new Promise((k) => setTimeout(k)); }
   }
@@ -144,19 +145,56 @@ window.baka = async (vy, o = {}) => {
 
   const mjuk = RT(THREE.HalfFloatType, true); plus.fragmentShader = `uniform sampler2D a; uniform float d; varying vec2 u; void main() { gl_FragColor = vec4(texture2D(a, u).rgb / d, 1.); }`; plus.uniforms.d = { value: N }; plus.needsUpdate = true; plus.uniforms.a.value = A.texture; skarm.material = plus; r.setRenderTarget(mjuk); r.render(S2, K2);
   const dir = RT(THREE.HalfFloatType, true); plus.uniforms.a.value = Da.texture; plus.uniforms.d.value = nd; r.setRenderTarget(dir); r.render(S2, K2);
+  const gld = RT(THREE.HalfFloatType, true); plus.uniforms.a.value = Ga.texture; plus.uniforms.d.value = nd; r.setRenderTarget(gld); r.render(S2, K2);
   r.setRenderTarget(null); r.setSize(W, H, false);
-  const ut = new THREE.ShaderMaterial({ depthTest: false, toneMapped: false, vertexShader: VS, uniforms: { a: { value: mjuk.texture }, d: { value: dir.texture }, l: { value: 0 }, toneMappingExposure: { value: o.exp || v.exp || 0.8 }, px: { value: new THREE.Vector2(1 / W, 1 / H) } }, fragmentShader: `#include <common>
+  const ut = new THREE.ShaderMaterial({ depthTest: false, toneMapped: false, vertexShader: VS, uniforms: { a: { value: mjuk.texture }, d: { value: dir.texture }, g: { value: gld.texture }, l: { value: 0 }, toneMappingExposure: { value: o.exp || v.exp || 0.8 }, px: { value: new THREE.Vector2(1 / W, 1 / H) } }, fragmentShader: `#include <common>
     ${THREE.ShaderChunk.tonemapping_pars_fragment.replace('uniform float toneMappingExposure;', 'uniform float toneMappingExposure;')}
-    uniform sampler2D a, d; uniform float l; uniform vec2 px; varying vec2 u;
+    uniform sampler2D a, d, g; uniform float l; uniform vec2 px; varying vec2 u;
     vec3 glod(float n, float rad) { vec3 s = vec3(0.); for (int i = 0; i < 48; i++) { float f = float(i) + .5; float w = f * 2.39996; s += max(textureLod(a, u + vec2(cos(w), sin(w)) * sqrt(f / 48.) * rad * px, n).rgb - vec3(.9), 0.); } return s / 48.; }
     void main() { vec3 c = texture2D(a, u).rgb; float k = 1. / (px.x * 2720.);
-      if (l > .5) { vec3 e = texture2D(d, u).rgb; const vec3 w = vec3(.2126, .7152, .0722); gl_FragColor = vec4(vec3(clamp(dot(e, w) / max(dot(c, w), 1e-4), 0., 1.)), 1.); return; }
+      if (l > .5) { vec3 e = texture2D(d, u).rgb; const vec3 w = vec3(.2126, .7152, .0722); float q = clamp(dot(e, w) / max(dot(c, w), 1e-4), 0., 1.); float gl = clamp(dot(texture2D(g, u).rgb, w) / max(dot(c, w), 1e-4), 0., 1.); gl_FragColor = vec4(q, q, q + (1. - q) * gl, 1.); return; } // (blått över rött: hur stor del som kommer från pyntet)
       c += glod(3., 26. * k) * .05 + glod(5., 90. * k) * .035 + glod(6., 260. * k) * .03;
       c = ACESFilmicToneMapping(c); gl_FragColor = vec4(mix(c * 12.92, 1.055 * pow(max(c, vec3(0.)), vec3(1. / 2.4)) - .055, step(.0031308, c)), 1.); }` });
+  const ren = (l) => { ut.uniforms.l.value = l; skarm.material = ut; r.setRenderTarget(null); r.render(S2, K2); const c = new OffscreenCanvas(W, H).getContext('2d', { willReadFrequently: true }); c.drawImage(r.domElement, 0, 0); return c.getImageData(0, 0, W, H); };
   const bild = async (l) => { ut.uniforms.l.value = l; skarm.material = ut; r.setRenderTarget(null); r.render(S2, K2); const b = await new Promise((k) => r.domElement.toBlob(k, 'image/png')); return new Promise((k) => { const f = new FileReader(); f.onload = () => k(f.result); f.readAsDataURL(b); }); };
-  const svar = { hel: await bild(0), ljus: await bild(1), ms: Math.round(performance.now() - t0), W, H, fel: r.info.programs.filter((p) => p.diagnostics && !p.diagnostics.runnable).map((p) => JSON.stringify(p.diagnostics).slice(0, 1500)) };
-  r.clippingPlanes = []; for (const t of [en, A, B, Da, Db, mjuk, dir]) t.dispose();
+  const svar = { ...(o.ra ? { hel: ren(0), ljus: ren(1) } : { hel: await bild(0), ljus: await bild(1) }), ms: Math.round(performance.now() - t0), W, H, fel: r.info.programs.filter((p) => p.diagnostics && !p.diagnostics.runnable).map((p) => JSON.stringify(p.diagnostics).slice(0, 1500)) };
+  r.clippingPlanes = []; for (const t of [en, A, B, Da, Db, Ga, Gb, mjuk, dir, gld]) t.dispose();
   return svar;
+};
+
+// Bitarna av bilden som pyntet ändrar (gym-pynt.mjs): samma bild räknad utan och med, och rutorna kring det som skiljer, tätt packade
+// på en lapp. Kanterna går mjukt över i rummet utan pynt. → { rutor: [[x, y, w, h, var på lappen x, y]], hel, ljus } eller null
+const RUT = 96; const BLOCK = 16; const KANT = 12; // (KANT: så mycket av bilden runt varje bit som är med på lappen: annars blöder grannen in i den när lappen komprimeras)
+const utan = {};
+window.lappen = async (vy, pynt, o = {}) => {
+  const nyckel = `${vy} ${JSON.stringify(o)}`; const a = utan[nyckel] || (utan[nyckel] = await window.baka(vy, { ...o, ra: true })); const b = await window.baka(vy, { ...o, pynt, ra: true }); if (a.fel.length || b.fel.length) throw new Error(JSON.stringify([...a.fel, ...b.fel]));
+  const { W, H } = a; const bw = Math.ceil(W / BLOCK); const bh = Math.ceil(H / BLOCK); const pa = new Uint8Array(bw * bh);
+  for (let j = 0; j < bh; j++) for (let i = 0; i < bw; i++) { let s = 0; let m = 0; let n = 0; for (let y = j * BLOCK; y < Math.min(H, (j + 1) * BLOCK); y += 2) for (let x = i * BLOCK; x < Math.min(W, (i + 1) * BLOCK); x += 2) { const p = (y * W + x) * 4; const d = Math.max(Math.abs(a.hel.data[p] - b.hel.data[p]), Math.abs(a.hel.data[p + 1] - b.hel.data[p + 1]), Math.abs(a.hel.data[p + 2] - b.hel.data[p + 2])); s += d; n++; if (d > m) m = d; } pa[j * bw + i] = s / n > (o.grans || 3) || m > 40 ? 1 : 0; }
+  // (ensamma små fält är brus.) Fältet växer lite åt alla håll, och går mjukt över i rummet utan pynt ytterst
+  const vaxa = (q, n, minst = 1) => { const u = new Uint8Array(q.length); for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { let s = 0; for (let b = Math.max(0, y - n); b <= Math.min(bh - 1, y + n); b++) for (let a = Math.max(0, x - n); a <= Math.min(bw - 1, x + n); a++) s += q[b * bw + a]; u[y * bw + x] = s >= minst ? 1 : 0; } return u; };
+  const grannar = vaxa(pa, 1, 2); const falt = vaxa(pa.map((q, k) => q & grannar[k]), 2); const ton = new Float32Array(bw * bh);
+  for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) { let s = 0; for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) s += falt[Math.max(0, Math.min(bh - 1, y + b)) * bw + Math.max(0, Math.min(bw - 1, x + a))]; ton[y * bw + x] = s / 9; }
+  // (bara hela rutor som ryms i bilden: det yttersta av den syns inte)
+  const NW = Math.floor(W / RUT); const NH = Math.floor(H / RUT); const ytter = vaxa(falt, 2);
+  const tal = (X, Y) => { const u = Math.max(0, Math.min(bw - 1, (X + 0.5) / BLOCK - 0.5)); const v = Math.max(0, Math.min(bh - 1, (Y + 0.5) / BLOCK - 0.5)); const x = Math.floor(u); const y = Math.floor(v); const a = u - x; const b = v - y; const x1 = Math.min(bw - 1, x + 1); const y1 = Math.min(bh - 1, y + 1); const q = (ton[y * bw + x] * (1 - a) + ton[y * bw + x1] * a) * (1 - b) + (ton[y1 * bw + x] * (1 - a) + ton[y1 * bw + x1] * a) * b; return q * Math.min(1, (NW * RUT - 1 - X) / 20, (NH * RUT - 1 - Y) / 20); };
+  // rutorna fältet rör vid, i så stora rektanglar det går
+  const tar = new Uint8Array(NW * NH); const per = RUT / BLOCK; for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) for (let b = 0; b < per; b++) for (let a = 0; a < per; a++) if (ytter[(y * per + b) * bw + x * per + a]) tar[y * NW + x] = 1;
+  let l = [];
+  for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) {
+    if (!tar[y * NW + x]) continue; let bast = [0]; let bredd = 1e9;
+    for (let h = 1; y + h <= NH && tar[(y + h - 1) * NW + x]; h++) { let w = 0; while (w < bredd && x + w < NW && tar[(y + h - 1) * NW + x + w]) w++; bredd = w; if (w * h > bast[0]) bast = [w * h, w, h]; }
+    const [, w, h] = bast; for (let b = 0; b < h; b++) tar.fill(0, (y + b) * NW + x, (y + b) * NW + x + w); l.push([x * RUT, y * RUT, w * RUT, h * RUT]);
+  }
+  if (!l.length) return null;
+  l.sort((p, q) => q[3] - p[3]);
+  const K2x = 2 * KANT; const AW = Math.max(1536, ...l.map((q) => q[2] + K2x)); let x = 0; let y = 0; let rad = 0; const rutor = l.map(([X, Y, w, h]) => { if (x + w + K2x > AW) { x = 0; y += rad; rad = 0; } const q = [X, Y, w, h, x + KANT, y + KANT]; x += w + K2x; rad = Math.max(rad, h + K2x); return q; }); const AH = y + rad; const bredd = Math.max(...rutor.map((q) => q[4] + q[2])) + KANT;
+  const ark = async (k, d) => {
+    const c = new OffscreenCanvas(bredd, AH); const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, bredd, AH);
+    for (const [X, Y, w, h, ax, ay] of rutor) { const bw2 = w + K2x; const im = g.createImageData(bw2, h + K2x); for (let j = 0; j < h + K2x; j++) for (let i = 0; i < bw2; i++) { const xx = Math.max(0, Math.min(W - 1, X + i - KANT)); const yy = Math.max(0, Math.min(H - 1, Y + j - KANT)); const p = (yy * W + xx) * 4; const q = (j * bw2 + i) * 4; const f = Math.max(0, tal(xx, yy)); for (let e = 0; e < 3; e++) im.data[q + e] = a[k].data[p + e] + (b[k].data[p + e] - a[k].data[p + e]) * f; im.data[q + 3] = 255; } g.putImageData(im, ax - KANT, ay - KANT); }
+    let u = c; if (d > 1) { u = new OffscreenCanvas(bredd / d, AH / d); const e = u.getContext('2d'); e.imageSmoothingQuality = 'high'; e.drawImage(c, 0, 0, bredd / d, AH / d); }
+    const bl = await u.convertToBlob({ type: 'image/png' }); return new Promise((ok) => { const f = new FileReader(); f.onload = () => ok(f.result.split(',')[1]); f.readAsDataURL(bl); });
+  };
+  return { rutor, W, H, yta: Math.round((100 * rutor.reduce((s, q) => s + q[2] * q[3], 0)) / (W * H)), hel: await ark('hel', 1), ljus: await ark('ljus', 3), ms: b.ms };
 };
 window.klar = true;
 </script>

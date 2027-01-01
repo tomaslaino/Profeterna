@@ -1,12 +1,14 @@
-// Högtidspyntet i gymmet AK Tretton, i den bakade bilden (gym.html): samma saker som i affären (public/rum-pynt.js)
-// och några som bara finns här. SKISS: typ 'a' granen i hinken, 'b' ljusen, 'c' skivgranen.
+// Högtidspyntet i gymmet AK Tretton, i den bakade bilden (gym.html, node scripts/rum/gym-pynt.mjs): samma saker som i
+// affären (public/rum-pynt.js), i större skala, och några som bara finns här. Varje högtid ställer något i hinken under
+// röret som läcker, och där får det sitt vatten. Resten sitter på tavlans ram, på trappräcket, på porten och i fönstret.
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { svarv, trapphuset } from '/rum-gym-lokal.js';
+import { trapphuset } from '/rum-gym-lokal.js';
 import { pyntSaker } from '/rum-pynt.js';
+import { STJARNA, STAKE } from '/rum-gym-pynt.js';
 
-// → { ljus: [[x, y, z, färg, styrka]] }: det som lyser i pyntet och ger ljus åt rummet
-export function pynta(kit, { THREE }, { MATT }, typ) {
-  const { grupp, V } = kit; const { BAK } = MATT; const ljus = [];
+// → { ljus: [[x, y, z, färg, styrka]] }: det som lyser i pyntet och ger ljus åt rummet, och grupp (allt pyntet)
+export function pynta(kit, { THREE }, { MATT }, namn) {
+  const { grupp, V } = kit; const { BAK, TAK } = MATT; const ljus = [];
   let fro = 29; const R = () => { fro = (fro * 16807) % 2147483647; return fro / 2147483647; };
   const S = pyntSaker((c, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.6, ...o }));
   const P = new THREE.Group(); grupp.add(P);
@@ -20,7 +22,6 @@ export function pynta(kit, { THREE }, { MATT }, typ) {
   const yt = (c, r = 0.5, o = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, ...o });
   const lampan = (c, s) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(s) });
   const kulor = (l, rad, m, p = P, kast = false) => { const q = nat(mergeGeometries(l.map((v) => new THREE.SphereGeometry(rad, 12, 9).translate(v.x, v.y, v.z))), m, p); q.castShadow = kast; return q; };
-  const trad = (pts, rad, m, p = P, n = 120) => nat(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n, rad, 6), m, p);
   const stjarnform = (r0, r1, dj) => { const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5; const r = i % 2 ? r1 : r0; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: dj, bevelEnabled: true, bevelThickness: dj * 0.8, bevelSize: r0 * 0.07, bevelSegments: 2 }).translate(0, 0, -dj / 2); };
 
   // En kvist av gran, ritad på ett kort
@@ -50,49 +51,77 @@ export function pynta(kit, { THREE }, { MATT }, typ) {
     nat(new THREE.CylinderGeometry(1, 3, h * 0.95, 10).translate(0, h * 0.475, 0), yt('#4a3524', 0.9), g);
     return { g, ut };
   }
-  // lampor i spiral runt en kon, och glitter längs en kurva
-  const spiral = (h0, h1, r0, r1, varv, n) => Array.from({ length: n }, (x, i) => { const u = i / (n - 1); const a = u * varv * 2 * Math.PI; const r = r0 + (r1 - r0) * u; return V(Math.cos(a) * r, h0 + (h1 - h0) * u, Math.sin(a) * r); });
-  function glitter(pts, rad, c, p = P) {
-    const k = new THREE.CatmullRomCurve3(pts); const L = k.getLength(); const pos = []; const n = Math.round(L * 9);
-    for (let i = 0; i < n; i++) { const b = k.getPointAt(R()); const d = V(R() - 0.5, R() - 0.5, R() - 0.5).normalize(); const t = b.clone().addScaledVector(d, rad * (0.7 + 0.5 * R())); const s = V(R() - 0.5, R() - 0.5, R() - 0.5).cross(d).normalize().multiplyScalar(0.34); pos.push(b.x - s.x, b.y - s.y, b.z - s.z, b.x + s.x, b.y + s.y, b.z + s.z, t.x, t.y, t.z); }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); nat(g, yt(c, 0.28, { metalness: 0.55, side: THREE.DoubleSide }), p);
-  }
   const T = MATT.tavla; const ramY = T.y + T.h / 2 + 11; const ramX = T.w / 2 + 11; const fo = MATT.fonster;
 
-  if (typ === 'a') {
-    // Granen står i hinken under röret som läcker, lite på sned, och får sitt vatten därifrån
-    const h = 128; const { g, ut } = gran(h, 46); g.position.set(MATT.hink.x, 42, MATT.hink.z); g.rotation.z = 0.045; P.add(g);
+  const TR = MATT.trappa; const H = trapphuset(MATT); const porten = (TR.x0 + TR.x1) / 2; const hi = MATT.hink;
+  // räcket: d ut från väggen → punkten på ledstången
+  const fot = H.fot - 10; const racke = (d, upp = 0) => V(H.X - 0.5, (d <= TR.plan ? TR.topp : TR.topp - ((d - TR.plan) / TR.djup) * H.h) + 92 + upp, BAK + d);
+  const langs = (n, d0 = TR.plan, d1 = fot, upp = 0) => Array.from({ length: n + 1 }, (x, i) => racke(d0 + ((d1 - d0) * i) / n, upp));
+  const ned = (l, k) => l.map((p) => p.clone().divideScalar(k)); // (sakerna byggs i centimeter och skalas sedan upp)
+  const ramen = (n, k, ut = 0) => Array.from({ length: n + 1 }, (x, i) => V(((i / n) * 2 - 1) * (ramX + ut) / k, 0, 0));
+  const blanda = (l) => mergeGeometries(l.map((g) => (g.index ? g.toNonIndexed() : g)));
+  const malad = (g, c) => { const q = new THREE.Color(c); const n = g.attributes.position.count; const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([q.r, q.g, q.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
+  // löv och sommarblommor tätt längs en kurva
+  const lov = (kurva, tjock, p = P, blommor = 0.16) => {
+    const L = kurva.getLength(); const d = []; const upp = V(0, 1, 0);
+    const blad = new THREE.Shape(); blad.moveTo(0, 0); blad.quadraticCurveTo(2.5, 2.2, 0, 7); blad.quadraticCurveTo(-2.5, 2.2, 0, 0);
+    for (let i = 0; i < L * 2.1; i++) {
+      const b = kurva.getPointAt(R()); const r = V(R() - 0.5, R() - 0.5, R() - 0.25).normalize(); b.addScaledVector(r, tjock * (0.3 + 0.5 * R()));
+      const q = new THREE.Quaternion().setFromUnitVectors(upp, r); d.push(malad(new THREE.ShapeGeometry(blad, 3).rotateY(R() * 6).applyQuaternion(q).translate(b.x, b.y, b.z), ['#4f8a2c', '#6da53a', '#88bb4a', '#3f7226'][Math.floor(R() * 4)]));
+      if (R() < blommor) { const f = ['#fbfaf3', '#f2c21c', '#3f78ec', '#fbfaf3'][Math.floor(R() * 4)]; const u = V(r.x * 0.6, r.y * 0.6, Math.abs(r.z) + 0.7).normalize(); const c = b.clone().addScaledVector(u, 3.4); const k = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), u); d.push(malad(new THREE.CircleGeometry(3, 9).applyQuaternion(k).translate(c.x, c.y, c.z), f)); d.push(malad(new THREE.SphereGeometry(1.1, 8, 6).translate(c.x + u.x * 0.5, c.y + u.y * 0.5, c.z + u.z * 0.5), f === '#fbfaf3' ? '#f2c21c' : '#8a5a12')); }
+    }
+    for (const g of d) g.deleteAttribute('uv');
+    nat(blanda(d), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide }), p);
+  };
+
+  if (namn === 'jul' || namn === 'nyar') {
+    // Granen i hinken, lite på sned
+    const h = 128; const { g, ut } = gran(h, 46); g.position.set(hi.x, 42, hi.z); g.rotation.z = 0.045; P.add(g);
     const fram = ut.filter((p) => p.z > -6 && p.y < h * 0.85); kulor(fram.filter((p, i) => i % 5 === 0).map((p) => p.clone().add(V(0, -4, 1))), 3.3, yt('#b3121d', 0.14, { clearcoat: 1, metalness: 0.3 }), g, true); kulor(fram.filter((p, i) => i % 5 === 2).map((p) => p.clone().add(V(0, -4, 1))), 2.9, yt('#d9b04a', 0.22, { metalness: 1 }), g, true);
     kulor(ut.filter((p, i) => i % 2 === 1).map((p) => p.clone().multiply(V(0.94, 1, 0.94)).add(V(0, 2, 0))), 1.15, lampan('#ffcf86', 9), g);
     const st = nat(stjarnform(9, 4, 2), yt('#e3b94e', 0.25, { metalness: 0.9, emissive: '#7a5210', emissiveIntensity: 0.8 }), g); st.position.y = h + 5;
-    ljus.push([MATT.hink.x - 20, 110, MATT.hink.z + 46, '#ffb45e', 5200]);
-    satt(S.stjarna({ R: 27, r: 11.8, d: 11, snore: 30 }), fo.x, fo.y - 2, BAK + 30, 1, { sken: 0.5 }); ljus.push([fo.x, fo.y, BAK + 60, '#ff7a3a', 4200]);
-    satt(S.krans({ R: 17 }), (MATT.trappa.x0 + MATT.trappa.x1) / 2, MATT.trappa.topp + 128, BAK + 15, 1.15);
-  }
-  if (typ === 'b') {
-    // Ljusen: girlangen över tavlan och längs räcket, och ljusstaken i fönstret
-    satt(S.girlang([-1, -0.5, 0, 0.5, 1].map((q) => V(q * ramX / 1.5, 0, 0)), { s: 9, tjock: 6 }), T.x, ramY - 1, BAK + 19, 1.5);
-    const H = trapphuset(MATT); const TR = MATT.trappa; const xr = H.X - 4.5; const y = (d) => (d <= TR.plan ? TR.topp : TR.topp - ((d - TR.plan) / TR.djup) * H.h) + 92; const fot = H.fot - 10; const kr = [V(xr + 4, y(8), BAK + 8), V(xr + 4, y(TR.plan), BAK + TR.plan)]; for (let i = 1; i <= 5; i++) { const d = TR.plan + ((fot - TR.plan) * i) / 5; kr.push(V(xr + 4, y(d), BAK + d)); }
-    satt(S.girlang(kr.map((p) => p.clone().divideScalar(1.3)), { s: 7, tjock: 5, utan: [0, 1, 2, 3, 4, 5] }), 0, 0, 0, 1.3);
-    satt(S.ljusstake(), fo.x, fo.y - 37 - 9.6, BAK + 15, 2.1); ljus.push([fo.x, fo.y, BAK + 50, '#ffb35e', 4200]);
+    ljus.push([hi.x - 20, 110, hi.z + 46, '#ffb45e', 5200]);
+    // stjärnan och ljusstaken i fönstret, kransen på porten, och girlangen över tavlan och längs räcket
+    satt(S.stjarna({ R: STJARNA.R, r: STJARNA.r, d: 11, snore: 30 }), fo.x + STJARNA.x, fo.y + STJARNA.y, BAK + STJARNA.z, 1, { sken: 0.5 }); ljus.push([fo.x + STJARNA.x, fo.y, BAK + 60, '#ff7a3a', 4200]);
+    satt(S.ljusstake(), fo.x + STAKE.x, fo.y + STAKE.y, BAK + STAKE.z - 2, STAKE.k); ljus.push([fo.x + STAKE.x, fo.y, BAK + 50, '#ffb35e', 3600]);
+    satt(S.krans({ R: 17 }), porten, TR.topp + 128, BAK + 15, 1.15);
+    satt(S.girlang(ramen(4, 1.5), { s: 8, tjock: 6, utan: [0, 1, 2, 3] }), T.x, ramY + 3, BAK + 19, 1.5);
+    const kr = [racke(8), ...langs(5)]; satt(S.girlang(ned(kr, 1.3), { s: 7, tjock: 5, utan: [0, 1, 2, 3, 4, 5] }), 4, 0, 0, 1.3);
     for (const q of [-0.7, 0, 0.7]) ljus.push([T.x + q * ramX, ramY - 8, BAK + 60, '#ffb964', 2600]); for (const i of [1, 3, 5]) ljus.push([kr[i].x + 40, kr[i].y - 10, kr[i].z, '#ffb964', 2200]);
+    if (namn === 'nyar') {
+      // serpentinerna från räcket, och ballongerna längst ner på det
+      const s = []; langs(13).slice(1, -1).forEach((p, i) => s.push([p.clone().add(V(5, -6, 0)).divideScalar(2), [15, 21, 12, 24, 17][i % 5]])); satt(S.serpentiner(s), 0, 0, 0, 2);
+      const b = racke(fot, 2); satt(S.ballonger([[-8, 46, 2, '#d4a838'], [9, 52, 4, '#c8ccd2'], [1, 36, 7, '#1c1c22']]), b.x, b.y, b.z, 1.9);
+    }
   }
-  if (typ === 'c') {
-    // Skivgranen: lösa skivor på varandra på en stång, störst nederst, med glitter, lampor och en stjärna överst
-    const g = new THREE.Group(); g.position.set(584, 0, BAK + 52); P.add(g); const farg = [yt('#2f5d3c', 0.5), yt('#3a6c47', 0.5)]; let yy = 0.5; let i = 0;
-    for (const rad of [45, 45, 40, 40, 35, 35, 30, 30, 25, 25, 20, 20, 15, 15, 10.5]) { const t = 9.4; const q = nat(svarv(THREE, [[3, t], [rad * 0.62, t * 0.86], [rad * 0.68, t], [rad * 0.95, t], [rad, t * 0.78], [rad, t * 0.22], [rad * 0.95, 0], [3, 0]], 72), farg[i++ % 2], g); q.position.y = yy; yy += t + 0.3; }
-    nat(new THREE.CylinderGeometry(2.6, 2.6, yy + 9, 18).translate(0, (yy + 9) / 2, 0), yt('#cfd2d0', 0.2, { metalness: 1 }), g);
-    const st = nat(stjarnform(11, 4.9, 2.4), yt('#e3b94e', 0.25, { metalness: 0.9, emissive: '#7a5210', emissiveIntensity: 0.8 }), g); st.position.y = yy + 15;
-    glitter(spiral(14, yy - 8, 48, 14, 4.2, 90), 4.8, '#e9e6da', g);
-    const l = spiral(8, yy - 4, 48.5, 13.5, 6.3, 74); kulor(l, 1.35, lampan('#ffcf86', 9), g); trad(l, 0.35, yt('#15301f', 0.6), g, 400);
-    ljus.push([584 - 10, 90, BAK + 130, '#ffb45e', 5200]);
-    // glittret i bågar över tavlan
-    const b = []; const N = 4; for (let k = 0; k < N; k++) for (let j = k ? 1 : 0; j <= 12; j++) { const t = j / 12; b.push(V(T.x - ramX + ((k + t) / N) * 2 * ramX, ramY - 2 - 4 * 17 * t * (1 - t), BAK + 18)); } glitter(b, 7.5, '#e9e6da');
-    // tomteluvan på Jesse Ventura
-    const A = MATT.ventura; const L = new THREE.Group(); L.position.set(A.x + LUVA[0], A.y + LUVA[1], BAK + 5); L.rotation.z = LUVA[2]; L.scale.setScalar(LUVA[3]); P.add(L);
-    const k = new THREE.CatmullRomCurve3([V(0, 0, 0), V(0.5, 8, 1), V(3, 16, 1.5), V(9, 17, 2), V(14, 11, 2.5)]); const rr = new THREE.TubeGeometry(k, 40, 1, 24); const pp = rr.attributes.position; const fr = []; for (let s = 0; s <= 40; s++) fr.push(k.getPointAt(s / 40)); for (let n = 0; n < pp.count; n++) { const s = Math.floor(n / 25); const c = fr[s]; const w = 8.4 * (1 - s / 40) ** 0.8 + 0.7; pp.setXYZ(n, c.x + (pp.getX(n) - c.x) * w, c.y + (pp.getY(n) - c.y) * w, c.z + (pp.getZ(n) - c.z) * w * 0.5); } rr.computeVertexNormals(); nat(rr, yt('#a8141c', 0.9), L);
-    const pals = yt('#efebe0', 1); nat(new THREE.TorusGeometry(8.2, 2.5, 12, 40).rotateX(Math.PI / 2).scale(1, 1, 0.55), pals, L); nat(new THREE.SphereGeometry(3.1, 16, 12).translate(14, 10, 2.5), pals, L);
+  if (namn === 'pask') {
+    // Påskriset i hinken (kannan det annars står i syns inte), äggen i band från räcket, kransen och kycklingarna vid kritorna
+    satt(S.paskris({ hojd: 38 }), hi.x, 3, hi.z, 3.1);
+    satt(S.agg(langs(7).slice(1).map((p, i) => ({ ...p.clone().add(V(5, -4, 0)).divideScalar(2.6), ned: [5, 8, 4, 9, 6, 7, 5][i], k: [1.15, 1, 1.25][i % 3] }))), 0, 0, 0, 2.6);
+    satt(S.krans({ typ: 'pask', R: 16 }), porten, TR.topp + 128, BAK + 13, 1.25);
+    const hy = T.y - T.h / 2 - 9.6; satt(S.kycklingar([[0, 0, 1, 0.5]]), T.x - 98, hy, BAK + 13, 3.1); satt(S.kycklingar([[0, 0, 1, -0.3]]), T.x - 78, hy, BAK + 14, 2.5); satt(S.kycklingar([[0, 0, 1, -0.5]]), T.x + 98, hy, BAK + 13, 2.9);
   }
-  return { ljus };
+  if (namn === 'midsommar') {
+    // Midsommarstången i hinken, vimplarna över tavlan, och löv och blommor längs räcket och runt porten
+    satt(S.stang({ hojd: 46 }), hi.x - 2, 4, hi.z + 2, 3.4).rotation.y = -0.42;
+    satt(S.vimplar(ramen(4, 1.8, 4), { s: 2.6, h: 9.5, farger: ['#1467bd', '#f7cb0a'] }), T.x, ramY + 6, BAK + 17, 1.8);
+    lov(new THREE.CatmullRomCurve3([racke(8), ...langs(10)].map((p) => p.add(V(4, 0, 0)))), 9);
+    const ring = Array.from({ length: 24 }, (x, i) => V(porten + 20 * Math.cos((i / 24) * 2 * Math.PI), TR.topp + 128 + 20 * Math.sin((i / 24) * 2 * Math.PI), BAK + 15)); lov(new THREE.CatmullRomCurve3(ring, true), 7, P, 0.3);
+  }
+  if (namn === 'kraftor') {
+    // Kräftorna i hinken, upplagda i en hög på fatet, och månarna på ett snöre ovanför fönstret (fria från taklampan) och längs räcket
+    const f = satt(S.kraftfat({ snaps: false }), hi.x, 49, hi.z, 2.35); const ho = f.children[1];
+    for (const [k, y, a] of [[0.86, 2, 0.5], [0.7, 4.1, 1.3], [0.5, 6, 2.2]]) { const q = new THREE.Mesh(ho.geometry, ho.material); q.castShadow = q.receiveShadow = true; q.scale.set(k, 1, k); q.position.y = y; q.rotation.y = a; f.add(q); }
+    satt(S.lyktor(ned([V(fo.x - 104, 500, 0), V(fo.x, 500, 0), V(fo.x + 104, 500, 0)], 1.35), [[0.14, 9.4, 1], [0.5, 9.4, 0], [0.86, 9.4, 2]], { s: 2 }), 0, 0, BAK + 24, 1.35);
+    satt(S.lyktor(ned(langs(4, TR.plan, fot, -2).map((p) => p.add(V(6, 0, 0))), 1.35), [[0.13, 9, 0], [0.38, 9, 2], [0.63, 9, 1], [0.88, 9, 0]], { s: 2 }), 0, 0, 0, 1.35);
+    ljus.push([fo.x, 474, BAK + 74, '#ffb04a', 5200]); for (const d of [110, 200, 290, 370]) { const p = racke(d, -30); ljus.push([p.x + 46, p.y, p.z, '#ffb04a', 2400]); }
+  }
+  if (namn === 'halloween') {
+    // Pumpan på hinken, tre små i trappan, nätet i hörnet vid stupröret och fladdermössen ovanför namnet
+    satt(S.pumpa({ R: 12 }), hi.x - 1, 43, hi.z, 2.7).rotation.y = -0.3; ljus.push([hi.x - 26, 74, hi.z + 62, '#ff8a2c', 6500]);
+    for (const [i, k, v] of [[3, 1.5, 0.9], [9, 1.7, 1.1], [15, 1.9, 1]]) { const [d, y] = H.nos(i); satt(S.pumpa({ R: 9 }), TR.x1 - 24, y, BAK + d - TR.djup * 0.5, k).rotation.y = v; ljus.push([TR.x1 - 6, y + 20, BAK + d + 26, '#ff8a2c', 1500]); }
+    const v = satt(S.vav({ b: 34, spindel: 30 }), MATT.SB - 64, TAK - 2, BAK + 9, 2); v.scale.x = -2;
+    satt(S.fladdermoss([[-262, 604, 38, 5.2, 0.25], [-312, 604, 16, 4, -0.3], [-206, 604, 20, 4.2, 0.1]].map(([x, y, n, k, w]) => ({ x, y, z: 0, ned: n, k, vrid: w }))), 0, 0, BAK + 14, 1);
+  }
+  return { ljus, grupp: P };
 }
-const LUVA = [-5, 36, -0.08, 1.3];
