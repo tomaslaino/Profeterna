@@ -12,6 +12,7 @@ import { MATTEN } from '/rum-gym.js';
 import { GLSL, NR } from '/skiss/rum/gym-ytor.js';
 import { saker, framsidan, YTOR } from '/skiss/rum/gym-saker.js';
 import { VENTURA } from '/skiss/rum/gym-ventura.js';
+import { pynta } from '/skiss/rum/gym-pynt.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const bilder = { ventura: new Image() }; bilder.ventura.src = VENTURA.fil; await bilder.ventura.decode();
@@ -68,11 +69,13 @@ window.baka = async (vy, o = {}) => {
   // (rummet i spegeln: det som är bakom kameran är med, och det som sitter på väggen runt spegeln skymmer inte)
   const ispegeln = vy.endsWith('-spegel'); if (ispegeln) framsidan(kit, { THREE }, { MATT });
 
+  const pynt = o.pynt ? pynta(kit, { THREE }, { MATT }, o.pynt) : { ljus: [] };
+
   // slå ihop per yta, så att varje varv går fort
   kit.grupp.updateMatrixWorld(true);
   const grupper = new Map(); kit.grupp.traverse((x) => { if (!x.isMesh) return; const k = `${x.material.uuid}|${x.castShadow}`; if (!grupper.has(k)) grupper.set(k, []); grupper.get(k).push(x); });
   const delar = [];
-  for (const l of grupper.values()) { const g = mergeGeometries(l.map((x) => { const q = (x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone()).applyMatrix4(x.matrixWorld); for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k)) q.deleteAttribute(k); return q; }), false); const m = new THREE.Mesh(g, l[0].material); m.castShadow = l[0].castShadow; m.receiveShadow = true; m.frustumCulled = false; scen.add(m); delar.push(m); }
+  for (const l of grupper.values()) { const g = mergeGeometries(l.map((x) => { const q = (x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone()).applyMatrix4(x.matrixWorld); for (const k of Object.keys(q.attributes)) if (!['position', 'normal', 'uv'].includes(k) && !(k === 'color' && x.material.vertexColors)) q.deleteAttribute(k); return q; }), false); const m = new THREE.Mesh(g, l[0].material); m.castShadow = l[0].castShadow; m.receiveShadow = true; m.frustumCulled = false; scen.add(m); delar.push(m); }
   const grova = kit.grupp.children.flatMap((x) => (x.isMesh ? [x] : [])).filter((x) => ['vagg', 'golv', 'tak', 'plattform', 'matta', 'mur', 'betong'].includes(x.userData.yta));
 
   // ---------- ljuset ----------
@@ -87,6 +90,9 @@ window.baka = async (vy, o = {}) => {
   const ly = new THREE.PointLight('#ffbf6e', 30000, 0, 2); ly.position.set(MATT.trappa.lykta[0], MATT.trappa.lykta[1] - 2, MATT.BAK + 44); scen.add(ly);
   // klockans röda sken på väggen
   const kl = new THREE.PointLight('#ff3018', 2600, 0, 2); kl.position.set(MATT.klocka.x, MATT.klocka.y, MATT.BAK + 46); scen.add(kl);
+
+  // det som lyser i pyntet (gym-pynt.js)
+  const PL = pynt.ljus.map(([x, y, z, f, s]) => { const l = new THREE.PointLight(f, s, 0, 2); l.position.set(x, y, z); l.userData.s = s; scen.add(l); return l; });
 
   // det svaga ljuset överallt: allt som studsar fler gånger än strålarna följs
   const FYLL = 0.2; const fyll = new THREE.AmbientLight('#ffdca8', FYLL); scen.add(fyll);
@@ -129,9 +135,9 @@ window.baka = async (vy, o = {}) => {
     satt(i); const jx = ((i * 0.7548777) % 1) - 0.5; const jy = ((i * 0.5698403) % 1) - 0.5;
     kam.setViewOffset(W, H, jx, jy, W, H); kam.updateProjectionMatrix();
     r.setRenderTarget(en); r.render(scen, kam); lagg(B, A, en); [A, B] = [B, A];
-    if (i % 3 === 0) { const sp = S.map((l) => l.intensity); const e = scen.environmentIntensity; for (const l of S) l.intensity = 0; F.intensity = TR.intensity = kl.intensity = fyll.intensity = 0; const env = scen.environment; scen.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.visible = false; if (x.isMesh && x.material.envMapIntensity !== undefined) { x.userData.e = x.material.envMapIntensity; } }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) { m.userData.e = m.envMapIntensity; m.envMapIntensity = 0; }
+    if (i % 3 === 0) { const sp = S.map((l) => l.intensity); const e = scen.environmentIntensity; for (const l of S) l.intensity = 0; F.intensity = TR.intensity = kl.intensity = fyll.intensity = 0; for (const l of PL) l.intensity = 0; const env = scen.environment; scen.traverse((x) => { if (x.isMesh && x.material.isMeshBasicMaterial) x.visible = false; if (x.isMesh && x.material.envMapIntensity !== undefined) { x.userData.e = x.material.envMapIntensity; } }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) { m.userData.e = m.envMapIntensity; m.envMapIntensity = 0; }
       r.shadowMap.autoUpdate = false; r.setRenderTarget(en); r.render(scen, kam); r.shadowMap.autoUpdate = true; lagg(Db, Da, en); [Da, Db] = [Db, Da]; nd++;
-      S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; fyll.intensity = FYLL; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
+      S.forEach((l, k) => { l.intensity = sp[k]; }); kl.intensity = 2600; fyll.intensity = FYLL; for (const l of PL) l.intensity = l.userData.s; scen.traverse((x) => { x.visible = true; }); for (const m of new Set(delar.map((x) => x.material))) if (m.envMapIntensity !== undefined) m.envMapIntensity = m.userData.e; void e; void env; }
     if (i % 16 === 15) { r.getContext().readPixels(0, 0, 1, 1, r.getContext().RGBA, r.getContext().FLOAT, new Float32Array(4)); await new Promise((k) => setTimeout(k)); }
   }
   // ---------- framkallningen: glöden kring lamporna, samma toner som gänget ritas med, och sRGB ----------
