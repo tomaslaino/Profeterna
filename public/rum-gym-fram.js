@@ -7,6 +7,7 @@
 //              ett halvbråk. Då spänner hen sig där hen är, om det går (rum-gym-klick.js)
 //     visar    hela uppträdandet, en generator som allt annat de gör. bryt(): hen behövs någon annanstans
 //     glom     hen ska inte hit längre
+//     hem      tillbaka in i rummet, för den som blev avbruten och står kvar (kvar)
 //
 // Platsen är en station som alla andra (rum-gym-station.js), men var och en har sin egen (fram-dl …) och den läggs när man
 // klickar: mitt i det man ser just då, också när rummet är draget åt sidan, och så nära att armarna får plats i fönstret.
@@ -22,7 +23,7 @@ export const arFram = (n) => typeof n === 'string' && n.startsWith('fram-');
 export const tillFram = (o1) => arFram(o1.vill) || arFram(o1.bad);
 
 // Vad som ska få plats, i cm: från höften till mössan, och armarna rakt ut åt båda hållen. NARA: så nära får ingen annan stå.
-const HOG = 167; const BRED = 145; const NARA = 108;
+const HOG = 195; const BRED = 145; const NARA = 108;
 // Var och ens sätt: hur många poser, hur fort hen går fram, och hur det slutar. DL är grundlig, DT gör en till och bugar,
 // och DJ kommer på att de andra också är här.
 const SATT = {
@@ -175,9 +176,11 @@ export function framtill(G) {
       yield* hall(o1, () => { o1.blick = MOT_EN; return star(o1, arm1); }, (s) => s > 1.6 || S.rad.length || bryt()); if (!S.rad.length) break;
     }
     slappna(o1); o1.modig = false; o1.blick = null; S.inne = false; S.gar = true;
-    // och tillbaka in i rummet, så att det går att se igen
-    for (let i = 0; i < 8 && !bryt(); i++) { const T = G.viloplats(o1); if (T) { yield* G.gar(o1, T.n, T); break; } yield* G.vilar(o1, 1.5, bryt); }
+    yield* hem(o1, bryt);
   }
+  // och tillbaka in i rummet, så att det går att se igen. kvar(o1): hen blev avbruten och står här fortfarande
+  function* hem(o1, bryt) { for (let i = 0; i < 8 && !bryt(); i++) { const T = G.viloplats(o1); if (T) { yield* G.gar(o1, T.n, T); return; } yield* G.vilar(o1, 1.5, bryt); } }
+  const kvar = (o1) => Boolean(o1.fram) && !tillFram(o1) && o1.z > MATT.lagstang.z + 40 && o1.var === 'runda';
 
-  return { klick, visar, glom, kan, platsen, NYA, FORST, framme: (o1) => Boolean(tillFram(o1) && o1.fram && o1.fram.inne) };
+  return { klick, visar, glom, hem, kvar, kan, platsen, NYA, FORST, framme: (o1) => Boolean(tillFram(o1) && o1.fram && o1.fram.inne) };
 }

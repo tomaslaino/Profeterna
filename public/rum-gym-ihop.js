@@ -101,6 +101,8 @@ export function ihop(G) {
     const ny = [...vagen(o1.x, o1.z, till, h, (paMattan() && SK.nu !== o1) || slut(o1)).p, [ex, ez]]; return l(ny) < l(vag) - 30 ? ny : vag;
   }
 
+  // (över stången, till och från platsen framför kameran, går det bara att gå en i taget: då ser de varandra på långt håll)
+  const smalt = (x) => x.z > LS.z || String(x.bad).startsWith('fram-');
   // Innan hen går: står någon i vägen, är någon på väg förbi just där, eller är någon annan på väg från stången, väntar hen en stund.
   // Vill två dit den andra står väntar de på varandra: då kliver den ena åt sidan (stegAt) och släpper fram den andra.
   const mitti = (o1, x, v) => krock(o1, [[x.x, x.z]], v) >= 0.75;
@@ -130,7 +132,7 @@ export function ihop(G) {
     // (står det fortfarande någon just där väntar hen lite till, hellre än att gå rakt igenom)
     let tat = false; while (nu() - fran < max || (tat && nu() - fran < 30 && SK.nu !== o1 && !o1.brad)) {
       if (nu() - sist > 0.3) { sist = nu(); const v = runt(o1, vag); const andra = /^lyft/.test(o1.var) && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < 460); if (fri == null && !trangsel()) fri = nu();
-        const mote = nu() - (SK.nu === o1 ? (fri ?? nu()) + 0.6 : fran) < 3 && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < 250) && krock(o1, gaende(o1), v) > 0.8; if (!andra && !mote && !trangsel() && krock(o1, ivagen(o1), v) < 0.75) return;
+        const mote = nu() - (SK.nu === o1 ? (fri ?? nu()) + 0.6 : fran) < 3 && folk.some((x) => x !== o1 && x.vart && Math.hypot(x.x - o1.x, x.z - o1.z) < (smalt(x) || smalt(o1) ? 620 : 250)) && krock(o1, gaende(o1), v) > 0.8; if (!andra && !mote && !trangsel() && krock(o1, ivagen(o1), v) < 0.75) return;
         tat = krock(o1, ivagen(o1), v) >= 0.75; o1.vantar = v; const x = !klev && nu() - fran > 0.9 && folk.find((y) => y !== o1 && y.vantar && mitti(o1, y, v) && mitti(y, o1, y.vantar));
         const s = x && (rang(o1) > rang(x) || !stegAt(x, o1)) ? stegAt(o1, x) : null;
         const k = !klev && !s && trangsel() ? kanten(o1) : null;

@@ -980,7 +980,7 @@ export async function gym(o) {
       yield* hall(o1, () => ligger(o1), (s) => s > (SK.nu ? 0.1 : 0.7));
       yield* blanda(o1, () => sitter(o1), 1.15, kommerUpp);
       // (håller passaren underifrån hinner hen med två curls bakom ryggen på den andra)
-      const curla = () => !SK.nu && Bk.passar && Bk.passar.hall.vand.every((x) => x);
+      const curla = () => !SK.nu && !ST.bankSlut() && Bk.passar && Bk.passar.hall.vand.every((x) => x);
       for (let i = 0; i < 2 && curla(); i++) { yield* flytta(UNDAN.y - 46, UNDAN.z + 6, 0.85, () => sitter(o1)); yield* flytta(UNDAN.y, UNDAN.z, 0.8 + 0.25 * i, () => sitter(o1)); }
       yield* flytta(B.krok.y, B.krok.z, 1, () => sitter(o1), (u) => mjuk((u - 0.6) / 0.4), (u) => mjuk(u / 0.62));
     }
@@ -1358,6 +1358,7 @@ export async function gym(o) {
       else if (o1.vill && ST.kan(o1)) yield* trana(o1);
       else if (ST.ivagen(o1) && ST.plats(o1)) { const { n, S } = ST.plats(o1); if (TR.vem === o1) TR.vem = null; yield* ga(o1, [...IH.vag(o1, n), [S.x, S.z]], S.vr); o1.var = 'runda'; }
       else if (o1.vill) yield* vilar(o1, 4, () => SK.nu === o1 || IH.bryt() || !o1.vill || ST.kan(o1) || ST.ivagen(o1));
+      else if (FR.kvar(o1) && !brytTredje(o1)) yield* FR.hem(o1, () => brytTredje(o1));
       else if (UT.lust(o1)) yield* UT.ligger(o1, () => brytTredje(o1));
       else if (RK.hejas(o1)) yield* RK.hejar(o1);
       else if (RK.plockar(o1)) yield* RK.plocka(o1);
