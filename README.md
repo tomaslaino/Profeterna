@@ -9213,7 +9213,13 @@ förväg, och gänget lyfter i linnen, bälte och pannband.
   samtidigt (`blanda`, `mix`). Var och en går och står på sitt eget sätt (`SATT`, tydligt olika sedan 2027-01-01): DL
   bredbent och vaggande med armarna ut från kroppen, DT med korta studsiga steg, framåtlutad med böjda armbågar, och hen
   gungar ibland på tå när hen står, DJ med långa låga steg, höften först, hängande axlar och blicken i golvet. Den som är
-  slut eller motvillig orkar inte hålla stilen (`sliten`). Andningen räknas fram bild för bild (`o1.and`) och
+  slut eller motvillig orkar inte hålla stilen (`sliten`). Samma tre sätt präglar allt annat också (alla siffror i `SATT`,
+  [public/rum-gym-gang.js](public/rum-gym-gang.js)): DL brett och tungt (sitter bredbent med armbågarna ut, lyfter långsamt
+  och står med armarna i kors), DT tätt och kvickt (på kanten av bänken med en fot som vickar, korta vilor och knän som
+  fjädrar med i hantellyften), DJ långt och slappt (bakåtlutad på händerna tills passaren är framme, `o1.sb`, ena armen
+  hängande när hen hämtar andan, höften som hänger i armhävningen). Tempot läggs på i `upplagg` och gäller därför alla
+  övningar, men aldrig det de gör i takt med varandra. Måste någon vänta innan hen går sänks armarna mjukt (`ga`): förut
+  hoppade de från kors till hängande på en enda bild. Andningen räknas fram bild för bild (`o1.and`) och
   aldrig ur klockan: annars skenar den varje gång takten ändras, mer ju längre man har varit där.
   Den som passar håller i stången hela tiden och böjer sig så långt som den kräver, men aldrig så att huvudet går in i den
   som ligger (`LUTAR`); DL och DT går upp på tå samtidigt, och resten får armarna klara (`passar`). Den som passar räknas

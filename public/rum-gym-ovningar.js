@@ -247,7 +247,7 @@ export function ovningar(G) {
   }
 
   // Hur var och en hoppar. fart: varv i sekunden; hopp: [när på varvet, hur högt]; vaxlar: en fot i taget; miss: hur ofta det fastnar
-  const HOPP = { dl: { fart: 1.28, hopp: [[0, 14], [0.5, 3.5]], miss: 0.75, hand: 5 }, dt: { fart: 2.3, hopp: [[0, 7.5]], vaxlar: true, miss: 0.3, hand: 3 }, dj: { fart: 1.86, hopp: [[0, 16]], miss: 0.5, hand: 4 } };
+  const HOPP = { dl: { fart: 1.28, hopp: [[0, 14], [0.5, 3.5]], miss: 0.75, hand: 5, bred: 0.38 }, dt: { fart: 2.3, hopp: [[0, 7.5]], vaxlar: true, miss: 0.3, hand: 3, bred: 0.24 }, dj: { fart: 1.7, hopp: [[0, 11]], miss: 0.5, hand: 6, bred: 0.3 } };
   // Höjden vid c (varv): i luften en kastparabel (TY). I golvet tar benen emot farten och ger tillbaka den: fort ner,
   // djupast i mitten och fort upp. D: hur mjuka benen är. (sista: varvet där det tar slut. Då, och på det första, står hen
   // kvar i golvet.)
@@ -277,7 +277,7 @@ export function ovningar(G) {
     // (hälarna går ner nästan till golvet när hen landar, och tårna pekar i luften)
     const tar = (TA + 0.1 * mjuk(luft / 9) - 0.27 * (1 - Math.exp(-djup / 4.5))) * q.ut;
     const p = { hoft: [o1.hoft + 0.3 * q.ut + rull(TA * q.ut)[1] - djup + luft, -1 - 0.6 * bojd * q.ut], hx: 0.8 * gung(nu() * 1.3 + o1.fas), lut: 0.03 + 0.019 * bojd + 0.12 * q.ner, ax: a + 0.75 * e, huvud: [0.02 - 0.016 * e - 0.008 * bojd + 0.3 * q.ner, 0, 0.03 * gung(nu() * 0.8 + o1.fas)], kna: [V(-0.28, 0.1, 1), V(0.28, 0.1, 1)] };
-    p.fot = [0, 1].map((j) => { const lyft = j ? q.f1 : q.f0; const v = tar + 0.035 * lyft; const [ff, fu] = rull(v); return [sp(j) * F.w * lerp(0.4, 0.29, q.ut), ff - 0.55 * lyft + (j ? 1.5 : -1.5), sp(j) * 0.14, fu + luft + lyft, v]; });
+    p.fot = [0, 1].map((j) => { const lyft = j ? q.f1 : q.f0; const v = tar + 0.035 * lyft; const [ff, fu] = rull(v); return [sp(j) * F.w * lerp(0.4, S.bred, q.ut), ff - 0.55 * lyft + (j ? 1.5 : -1.5), sp(j) * 0.14, fu + luft + lyft, v]; });
     // (händerna går före repet och drar det med sig)
     const fi = q.fi ?? q.th + 0.6; const r = S.hand * q.ut * (1 + (q.r || 0)); const c = Math.cos(fi); const s = Math.sin(fi);
     p.armar = [0, 1].map((i) => ({
@@ -559,8 +559,8 @@ export function ovningar(G) {
   }
   // Räknar: en nick för varje, och hejar på mot slutet.
   function* raknar(o1) {
-    const { HOFT, KORS, PEPP, APPLAD, EN } = G.armar; const o2 = med(o1); let arm = [HOFT, KORS, EN][Math.floor(slump(0, 2.99))]; o1.en = o1.tvM > 0 ? 1 : 0; let rep = 0; let nickT = -9; const f = slump(7, 8.6); const t0 = nu();
-    const st = () => { o1.blick = G.fusk().bort(o1) || huvudet(o2); if (SU.rep !== rep) { rep = SU.rep; nickT = nu(); } const P = star(o1, arm, arm === PEPP ? (0.5 + 0.5 * Math.sin((nu() - t0) * f)) ** 1.6 : arm === APPLAD ? Math.abs(Math.cos((nu() - t0) * f)) ** 0.7 : 0); const n = nu() - nickT; if (n < 0.5) P.hu.multiply(E(0.18 * Math.sin((PI * n) / 0.5) ** 2, 0, 0)); return P; };
+    const { HOFT, KORS, PEPP, APPLAD, EN } = G.armar; const o2 = med(o1); let arm = [HOFT, KORS, EN][Math.floor(slump(0, 2.99))]; o1.en = o1.tvM > 0 ? 1 : 0; let rep = 0; let nickT = -9; const f = slump(7, 8.6) * o1.satt.kvick; const t0 = nu();
+    const st = () => { o1.blick = G.fusk().bort(o1) || huvudet(o2); if (SU.rep !== rep) { rep = SU.rep; nickT = nu(); } const P = star(o1, arm, arm === PEPP ? (0.5 + 0.5 * Math.sin((nu() - t0) * f)) ** 1.6 : arm === APPLAD ? o1.satt.klapp * Math.abs(Math.cos((nu() - t0) * f)) ** 0.7 : 0); const n = nu() - nickT; if (n < 0.5) P.hu.multiply(E(0.18 * Math.sin((PI * n) / 0.5) ** 2, 0, 0)); return P; };
     yield* blanda(o1, st, 0.7); const klar = () => SU.fas === 'klar' || slut() || !iPar(o2);
     yield* hall(o1, st, () => klar() || SU.rep >= 5);
     if (!klar()) { arm = PEPP; o1.minNu = 'skratt'; yield* blanda(o1, st, 0.45); const lang = slump(2.2, 3.4); yield* hall(o1, st, (s) => klar() || s > lang); arm = HOFT; o1.minNu = 'bas'; if (!klar()) yield* blanda(o1, st, 0.6); yield* hall(o1, st, klar); }

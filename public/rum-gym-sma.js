@@ -163,12 +163,14 @@ export function smasaker(G) {
   const vill = (o1, namn, om = 0) => { o1.smaV = { namn, fran: nu() + om }; };
   function av(o1) { if (o1.sma && o1.sma.ner == null) o1.sma.ner = nu(); }
 
+  // (var och en i sin takt: SATT i rum-gym-gang.js)
+  const kvick = (o1) => (o1.sma.namn === 'horn' ? 1 : o1.satt.kvick ** 0.6);
   // En bild fram, efter att o1.P är räknad. o1.lag: vad hen gör ('star', 'gar', 'sitter', annars null), o1.hander: 'fria',
   // 'sidan' eller 'kors'.
   function steg(o1, dt) {
     const t = nu(); const m = o1.sma;
     if (m) {
-      const S = SAKER[m.namn]; const T = t - m.at;
+      const S = SAKER[m.namn]; const T = (t - m.at) * kvick(o1);
       const ledig = S.armar === 2 ? vilar(o1, 0) && vilar(o1, 1) : !S.armar || vilar(o1, m.i);
       if (m.ner == null && (!ledig || !o1.lag || !S.var.includes(o1.lag) || (o1.klickt && o1.klickt.at != null) || (S.armar === 2 && o1.lag === 'star' && o1.hander !== 'fria'))) m.ner = t;
       m.w = mj(T / IN(S)) * (1 - mj((T - m.langd + UT(S)) / UT(S))) * (m.ner == null ? 1 : 1 - mj((t - m.ner) / BORT(S)));
@@ -176,6 +178,7 @@ export function smasaker(G) {
       if (T > m.langd || (m.ner != null && t - m.ner > BORT(S))) { o1.sma = null; o1.smaT = t + slump(1.8, o1.lag === 'gar' ? 9 : 5); }
       return;
     }
+    if (o1.sb > 0.02) return; // (lutar sig på händerna)
     const v = o1.smaV;
     if (v && t > v.fran) { if (borja(o1, v.namn)) { o1.smaV = null; return; } if (t > v.fran + 4) o1.smaV = null; }
     if (o1.smaT == null) o1.smaT = t + slump(0.5, 5);
@@ -188,7 +191,7 @@ export function smasaker(G) {
   // Det bålen och huvudet gör till: { q (bålen), h (huvudet), ax } eller null
   function kropp(o1) {
     const m = o1.sma; if (!m || m.w < 0.002) return null; const S = SAKER[m.namn]; if (!S.kropp) return null;
-    const k = S.kropp(nu() - m.at, sp(m.i), m.langd, o1); const h = k.huvud || [0, 0, 0]; const w = m.w;
+    const k = S.kropp((nu() - m.at) * kvick(o1), sp(m.i), m.langd, o1); const h = k.huvud || [0, 0, 0]; const w = m.w;
     return { q: E((k.lut || 0) * w, (k.vrid || 0) * w, (k.sida || 0) * w), h: E(h[0] * w, h[1] * w, h[2] * w, 'YXZ'), ax: (k.ax || 0) * w };
   }
 
@@ -196,7 +199,7 @@ export function smasaker(G) {
   const qm = new THREE.Quaternion(); const qi = new THREE.Quaternion();
   function armar(o1, a) {
     const m = o1.sma; if (!m || m.w < 0.002) return a; const S = SAKER[m.namn]; if (!S.armar) return a;
-    const T = nu() - m.at; const g = o1.g.torso; qm.copy(g.quaternion); qi.copy(qm).invert(); const F = o1.F; const ny = [...a];
+    const T = (nu() - m.at) * kvick(o1); const g = o1.g.torso; qm.copy(g.quaternion); qi.copy(qm).invert(); const F = o1.F; const ny = [...a];
     for (const i of S.armar === 2 ? [0, 1] : [m.i]) {
       const s = sp(i); const b = a[i]; const L = S.andra && i !== m.i ? S.andra(o1, i, T, s, m.langd) : S.arm(o1, i, T, s, m.langd);
       // (den andra armen är en aning efter)

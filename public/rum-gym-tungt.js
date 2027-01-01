@@ -273,11 +273,11 @@ export function tungt(G) {
   // Armhävningen. u: 0 uppe, 1 nere (över 1: på mattan). s: höften under (+) eller över (−) den raka linjen, i cm. v: ena
   // axeln före den andra. n: huvudets lutning framåt, r: på sned. ut: armarna glider utåt på golvet. sk: hur de skakar.
   function armh(o1, q, sk = 0) {
-    const F = o1.F; const t = G.nu(); const Lb = F.legs * BENEN * 0.985; const Tb = F.torso - 10; const gx = F.w * 1.25;
+    const F = o1.F; const t = G.nu(); const Lb = F.legs * BENEN * 0.985; const Tb = F.torso - 10; const gx = F.w * o1.satt.tio[0]; const fx = o1.satt.tio[1];
     const upp = 8 + Math.sqrt(o1.len ** 2 - (gx - F.w * 0.88) ** 2) - 3; const ner = F.depth + 13;
     const za = -(Lb + Tb) * Math.cos(Math.asin(kl(((upp + ner) / 2 - 19) / (Lb + Tb), -0.9, 0.9))) + 3;
     const dar = sk * (Math.sin(t * 41) + 0.6 * Math.sin(t * 57 + 1));
-    const s = Math.max(-Math.min(Lb, Tb) * 0.8, Math.min(Math.min(Lb, Tb) * 0.8, q.s));
+    const s = Math.max(-Math.min(Lb, Tb) * 0.8, Math.min(Math.min(Lb, Tb) * 0.8, q.s + o1.satt.tio[3]));
     const d = Math.sqrt(Lb * Lb - s * s) + Math.sqrt(Tb * Tb - s * s);
     let y = lerp(upp, ner, q.u) + dar * 0.8; const ya = 19 - 7 * mjuk((q.u - 1) * 4);
     let z = za + Math.sqrt(Math.max(1, d * d - (y - ya) ** 2));
@@ -288,14 +288,14 @@ export function tungt(G) {
     const hy = Math.max(F.depth * 0.72, ya + Lb * Math.sin(a)); const hz = za + Lb * Math.cos(a);
     const lut = LUGN - Math.atan2(y - hy, z - hz);
     const ta = 1.1 + 0.45 * mjuk((q.u - 1) * 4);
-    const p = { hoft: [hy, hz], hx: dar * 0.5 + (q.x || 0), lut, vrid: q.v, rygg: 1, huvud: [-lut + q.n, 0, q.r + 0.012 * dar], fot: [[-13, za, 0, ya - 13, ta], [13, za, 0, ya - 13, ta]], kna: [V(-0.1, -1, 0.2), V(0.1, -1, 0.2)] };
+    const p = { hoft: [hy, hz], hx: dar * 0.5 + (q.x || 0), lut, vrid: q.v, rygg: 1, huvud: [-lut + q.n + o1.satt.tio[4] * mjuk(2 - 2 * Math.abs(q.r)) * mjuk((1.15 - q.u) * 6), 0, q.r + 0.012 * dar], fot: [[-fx, za, 0, ya - 13, ta], [fx, za, 0, ya - 13, ta]], kna: [V(-0.1, -1, 0.2), V(0.1, -1, 0.2)] };
     const ut = q.ut || 0;
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * (gx + 17 * ut), 6, 13 * ut), y: V(-sp(i) * (0.12 + 0.3 * ut), 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((q.u - 0.8) * 3), -0.5) }));
     return varld(p, { ...MA, y: 4 }, F);
   }
   // Fusket: knäna i mattan och fötterna i vädret, armarna böjs knappt, och huvudet gör resten. u: 0 uppe, 1 nere
   function knan(o1, u) {
-    const F = o1.F; const Tb = F.torso - 10; const gx = F.w * 1.25; const L = o1.th + Tb; const upp = 8 + Math.sqrt(o1.len ** 2 - (gx - F.w * 0.88) ** 2) - 3; const ner = F.depth + 13; const yk = 7;
+    const F = o1.F; const Tb = F.torso - 10; const gx = F.w * o1.satt.tio[0]; const L = o1.th + Tb; const upp = 8 + Math.sqrt(o1.len ** 2 - (gx - F.w * 0.88) ** 2) - 3; const ner = F.depth + 13; const yk = 7;
     const zk = 3 - Math.sqrt(Math.max(1, L * L - ((upp + ner) / 2 - yk) ** 2)); const y = lerp(upp, ner, 0.3 * u); const z = zk + Math.sqrt(Math.max(1, L * L - (y - yk) ** 2)); const k = o1.th / L; const hy = lerp(yk, y, k); const hz = lerp(zk, z, k); const lut = LUGN - Math.atan2(y - hy, z - hz); const v = 1.3 - 0.14 * u;
     const p = { hoft: [hy, hz], lut, rygg: 1, huvud: [-lut + 0.06 + 0.5 * u, 0, 0], fot: [-F.w * 0.62, F.w * 0.62].map((x) => [x, zk - o1.sh * Math.cos(v), 0, yk + o1.sh * Math.sin(v) - 13, LUGN + v + 0.2]), kna: [V(-0.1, -1, 0.1), V(0.1, -1, 0.1)] };
     p.armar = [0, 1].map((i) => ({ l: 1, hand: 'vila', p: V(sp(i) * gx, 6, 0), y: V(-sp(i) * 0.12, 0, 1), z: V(0, 1, 0), pole: V(sp(i), 0.2 + 0.5 * mjuk((u - 0.8) * 3), -0.5) }));
@@ -341,7 +341,7 @@ export function tungt(G) {
     let sk = 0;
     // till en annan ställning på mattan, på tid; kurva: hur, skak: hur armarna darrar på vägen
     function* till(mal, tid, { kurva = mjuk, skak = 0, min } = {}) {
-      const f = { ...q }; const s0 = sk; tid *= TAKT;
+      const f = { ...q }; const s0 = sk; tid *= TAKT * o1.satt.tio[2];
       for (let u = 0; u < 1;) {
         u = Math.min(1, u + G.dt() / tid); const e = kurva(u); for (const k of Object.keys(mal)) q[k] = lerp(f[k], mal[k], e);
         sk = lerp(s0, skak, Math.min(1, u * 3)); if (min) o1.minNu = min; else if (min === null) flasa();

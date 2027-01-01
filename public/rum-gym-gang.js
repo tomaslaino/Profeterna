@@ -54,21 +54,39 @@ const HAL = 0.3; const FRAM = 0.29; const SVING = 0.8;
 // bas: böjda från början; bak: armbågen bakåt; lika: höger och vänster; w och z: pendeln, hur snabb och hur trög den är.
 // Stående. brett: mellan fötterna; fram: den fria foten; hang: höften åt sidan; axel: axlarna upp; rak: bålen; byter: hur ofta
 // tyngden byter ben; vipp: gungar upp på tå; lugn: hur lång tid det tar att ändra ställning.
+// Allt annat i gymmet, samma tre sätt. kvick: gester, klapp och huvudvridningar mot det vanliga; lyft: [upp, ner, vila emellan,
+// stilla där uppe (sekunder)]; sats: hur många gånger hen tar sats före marklyftet; res: hur mycket hen lutar sig fram för att
+// komma upp eller ner; sidan: hur ofta händerna är i sidan på vägen från stången; klapp: hur stora applåderna är.
+// vilor: hur gärna hen står med händerna i sidan, en hand i sidan, armarna i kors, hängande, rullar axlarna, skakar loss.
+// sitt: knäna isär och fötterna fram (cm), tårna utåt, bålen framåt, huvudet, händerna ut och fram på låren, armbågarna ut, om
+// foten vickar, och om hen lutar sig bakåt på händerna. pust (händerna på knäna): mellan fötterna, huvudet, hur djupt, och om den
+// ena armen hänger. lig (bänken): fötterna isär, fram, utåt och på tå.
+// hantel: mellan fötterna, armarna ut, bålen, knäna böjda och hur mycket de fjädrar med i varje lyft.
+// tio (armhävningarna): mellan händerna, mellan fötterna (cm), tiden, höften som hänger (cm) och huvudet.
 const SATT = {
   dl: {
     steg: 0.66, takt: 1.58, bredd: 0.4, tar: 0.32, sida: 7, vagg: 0.075, list: 0.05, hoft: 0.06, axlar: 0.19, fore: 0, lut: -0.01, studs: 0, ta: 0.5, tid: 0.62, hog: 0, nick: 0, blick: 14, glans: 0.4,
     ut: 0.4, ned: 0.13, hand: 0.75, arm: 0.2, boj: 0.1, bas: 0.3, bak: 0, lika: [1, 1], w: 10, z: 0.6,
     brett: 0.54, fram: [0, 5], hang: 4, axel: 1, rak: -0.022, byter: [4, 10], vipp: 0, lugn: 1.06,
+    kvick: 0.86, lyft: [1.1, 1.08, 1.3, 0], sats: [0, 1.6], res: 1.3, sidan: 0.9, klapp: 1.25, vilor: [1.8, 0.7, 2.2, 1.7, 0.5, 0.3],
+    sitt: { isar: 30, fram: 0, tar: 0.55, lut: 0.03, huvud: -0.1, ut: 5, hand: 10, arm: 0.75, vick: 0, bak: 0 }, pust: [0.7, -0.24, 0, 0], lig: [24, 20, 0.5, 0],
+    hantel: { bred: 0.66, ut: 0.36, lut: -0.02, kn: 0, fj: 0 }, tio: [1.32, 19, 1.08, 0, 0],
   },
   dt: {
     steg: 0.68, takt: 2.2, bredd: 0.2, tar: 0.04, sida: 2, vagg: 0, list: 0.05, hoft: 0.13, axlar: 0.2, fore: -1, lut: 0.085, studs: 2, ta: 0.66, tid: 0.8, hog: 2, nick: 0.02, blick: 0, glans: 0.75,
     ut: 0.15, ned: 0.02, hand: 0, arm: 0.45, boj: 0.38, bas: 0.58, bak: -0.1, lika: [1, 1], w: 14, z: 0.6,
     brett: 0.36, fram: [2, 7], hang: 5, axel: 0.5, rak: 0.02, byter: [1.5, 4.2], vipp: 0.24, lugn: 0.86,
+    kvick: 1.2, lyft: [0.86, 0.82, 0.45, 0], sats: [1.2, 3.99], res: 0.7, sidan: 0.3, klapp: 0.7, vilor: [1.1, 0.9, 0.7, 2.4, 0.9, 1.3],
+    sitt: { isar: 2, fram: -7, tar: 0.1, lut: 0.2, huvud: -0.16, ut: -4, hand: 7, arm: 0, vick: 1, bak: 0 }, pust: [0.4, 0, -6, 0], lig: [9, 8, 0.15, 0.3],
+    hantel: { bred: 0.4, ut: 0.23, lut: 0.035, kn: 2, fj: 4.5 }, tio: [1.16, 9, 0.84, 0, -0.06],
   },
   dj: {
     steg: 0.8, takt: 1.36, bredd: 0.2, tar: 0.2, sida: 4.5, vagg: -0.02, list: 0.1, hoft: 0.15, axlar: 0.08, fore: 4.5, lut: -0.075, studs: 0, ta: 0.72, tid: 0.62, hog: -0.4, nick: 0.055, blick: -40, glans: 0.4,
     ut: 0.1, ned: 0.01, hand: 0.25, arm: 0.33, boj: 0.1, bas: 0.13, bak: 0.05, lika: [0.6, 1.1], w: 6.5, z: 0.32,
     brett: 0.44, fram: [8, 15], hang: 9, axel: -3, rak: -0.045, byter: [5, 12], vipp: 0, lugn: 1.16,
+    kvick: 0.82, lyft: [1.06, 1.18, 1.15, 0.16], sats: [0, 1.3], res: 1, sidan: 0.45, klapp: 0.6, vilor: [0.5, 2, 0.9, 3.3, 0.3, 0.3],
+    sitt: { isar: 11, fram: 26, tar: 0.42, lut: 0.1, huvud: 0.12, ut: -4, hand: -6, arm: 0, vick: 0, bak: 1 }, pust: [0.48, 0.26, 8, 1], lig: [15, 36, 0.35, 0],
+    hantel: { bred: 0.48, ut: 0.22, lut: -0.055, kn: 0, fj: 0 }, tio: [1.22, 13, 1.1, 4, 0.14],
   },
 };
 // (slut eller motvillig, tung 0–1: då orkar ingen hålla stilen, och alla släpar sig fram på ungefär samma sätt)
