@@ -8943,8 +8943,8 @@ kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två l
       och några pratar med den bredvid, de som står gungar med bussen, och cigaretten ger ett bloss då och då.
     - **Genom bilen:** rutorna står öppna i karossen och det mörka bandet (`evenodd`), och glaset är tonat
       (0,36 på dagen, 0,32 på kvällen, och glasets dis framför dem som åker), så att affären, skylten och de som går
-      förbi syns genom bilarna, skåpbilarna och lastbilens hytt; bussarnas rutor och dörrarnas glas på dagen (på
-      kvällen är bussen upplyst inne som förut).
+      förbi syns genom bilarna, skåpbilarna och lastbilens hytt; bussarnas rutor och dörrarnas glas på dagen (sedan
+      2027-01-01 också på kvällen, se *Bussarna* nedan).
     - **Lätt för svaga enheter:** det nya lottas ur ett eget frö per person, så att alla andra drag och all trafik är
       som förut. Rörelserna kostar inget att rita (fordonen ritas ändå om i varje bild), glaset bara en annan
       fyllregel, och bussens säten ritas med tre anrop. De små dragen räknas nu efter punkter på skärmen, inte
@@ -8952,6 +8952,24 @@ kontaktledningarnas stolpar och stan på andra sidan med en kyrkspira och två l
       inte ritar det som inte syns. Fyra fordon med en full ledbuss utan grafikkort: 1,6 → 1,8 ms per bild i stor
       skala och 0,66 → 0,79 i telefonens; med grafikkort 3,2 → 3,4 och 2,2 → 2,4 (med läsning av duken varje bild).
       Provat i fasaden på datorn dag och kväll (bilder och film); inte i en riktig telefon.
+
+- **Bussarna (2027-01-01, användarens önskemål):** "gör bussarna snyggare än det här" (med en skärmbild på den röda
+  bussen på kvällen) och "Man ser inte något igenom öht förresten". Samma bussar, färger, linjer och mått som förut, men
+  omritade (`ritaBuss`, `bussVagar`, `bussFarg` och `bussHjul` i rum-fasad-gatan.js).
+    - **Rakt igenom, också på kvällen:** förut var rutorna fyllda med gult när det var tänt inne. Nu är de glas med ett
+      varmt ljus i luften, starkast under lysrören i taket, och affären, skylten, slingan och de som går syns mellan
+      stolparna och ända ner genom dörrarna. Den bortre sidan (`BORT`), stängerna i mittgången (`MITTEN`) och sätena där
+      ligger längre in mot ögat (160 cm upp), så att de förskjuts mot karossen när bussen kör förbi.
+    - **Karossen:** rundat tak med fläkt och luckor, lutande vindruta runt hörnet, blank lack (himlen upptill, gatan
+      nertill och ett sken som står kvar när bussen glider förbi), skarvar och luckor i plåten, aluminiumlist,
+      motorgaller, gummilister, fällbara överdelar på varannan ruta, backspegel på arm, SL:s märke och vagnsnumret.
+      Baklyktorna är tre i en smal ram i stället för en röd stapel, sidoljusen är orange, och hjulen har bultar som
+      snurrar. Snön ligger på taket med en ojämn kant. Det ljusa bandet tvärs över rutorna på kvällen är borta.
+    - **Lätt för svaga enheter:** vägarna byggs en gång per slag (`F.P`) och toningarna en gång per buss, och de som åker,
+      hjulen och lyktorna ritas bara när de syns i duken (`spann`). En bildruta med en ledbuss på kvällen på datorn:
+      1,5 → 1,4 ms med grafikkort och 4,3 → 5,0 utan. Trafiken och de som åker lottas som förut.
+    - Gatan inifrån rummet och bron bakom Hasse Backe ritar samma bussar. Provat i fasaden dag, kväll, snö och regn, på
+      datorn och i telefonens storlek; inte i en riktig telefon.
 
 Fasaden tonar fram medan man tar ett steg bakåt från dörren (`.in`), och ett klick var som helst, Esc, *Tillbaka* eller
 bakåt går in genom dörren igen (se [Bakåt](#bakåt)); klicket når inte gänget bakom (rum-folk.js valde annars den

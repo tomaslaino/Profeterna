@@ -532,9 +532,9 @@ window.RumFasadGatan = (() => {
   };
   const BUSS = {
     // stadsbussen, tolv meter: en del med tre dörrar
-    buss: { L: 1200, hj: [-255, 340], r: 50, delar: [[-600, 600, true, true]], dorrar: [[420, 530], [-60, 60], [-480, -380]], skylt: [300, 540] },
+    buss: { L: 1200, hj: [-255, 340], r: 50, delar: [[-600, 600, true, true]], dorrar: [[420, 530], [-60, 60], [-480, -380]], skylt: [300, 540], marke: [170] },
     // ledbussen, arton meter: två delar och bälgen emellan
-    ledbuss: { L: 1800, hj: [-620, 60, 640], r: 50, delar: [[-900, -232, false, true], [-168, 900, true, false]], led: [-232, -168], dorrar: [[720, 830], [180, 290], [-470, -360]], skylt: [600, 840] },
+    ledbuss: { L: 1800, hj: [-620, 60, 640], r: 50, delar: [[-900, -232, false, true], [-168, 900, true, false]], led: [-232, -168], dorrar: [[720, 830], [180, 290], [-470, -360]], skylt: [600, 840], marke: [430] },
   };
   // Plogbilen: hytt, flak med sandspridare, det sneda plogbladet och det gula blinkljuset.
   const PLOG = { L: 860, hj: [-250, 160], r: 46 };
@@ -1737,7 +1737,7 @@ window.RumFasadGatan = (() => {
   // som fångar den (S.luft: regn, snö, dimma), som ett mjukt sken från lyktan och framåt. Förut var fläcken en ellips
   // med skarpa kanter och strålen en kil med raka kanter också i klar luft, som lade ett grått sken över dem som gick
   // och bilen framför. Lika många ritanrop som förut.
-  function lyktor(c, b, S, fram, bak, broms) {
+  function lyktor(c, b, S, fram, bak, broms, styrka = 1) {
     const [fx, fy, fw, fh] = fram;
     const [bx, by, bw, bh] = bak;
     const fxe = fx + fw;
@@ -1770,7 +1770,7 @@ window.RumFasadGatan = (() => {
         c.fillRect(-230, -230, 460, 460);
         c.restore();
       }
-      sken(c, fxe - 2, fy + fh / 2, 70, '255,244,214', 0.6);
+      sken(c, fxe - 2, fy + fh / 2, 70, '255,244,214', 0.6 * styrka);
       // (bromsljuset mjukare sedan 2026-11-17: det lyste som en varningslampa i mörkret)
       sken(c, bx, byc, broms ? 60 : 44, '255,48,32', broms ? 0.44 : 0.32);
       c.restore();
@@ -1820,8 +1820,8 @@ window.RumFasadGatan = (() => {
   // De lever (livet, räknat ur tiden, var och en i sin takt): andas och blinkar, föraren pratar med den i baksätet i
   // tur och ordning eller nickar i takten till radion, barnet vinkar, hunden flämtar, någon läser kvällstidningen i
   // bussen, de som står gungar, cigaretten ger ett bloss, och alla lutar sig fram när det bromsar. Rutorna är glas:
-  // de står öppna i karossen, så att affären och de som går förbi syns svagt genom bilen (bussen bara på dagen, då
-  // den inte är upplyst inne).
+  // de står öppna i karossen, så att affären och de som går förbi syns genom bilen och bussen (bussen också på
+  // kvällen, när den är upplyst inne: ritaBuss).
   //
   // Nittiotal (2026-11-28): biltelefonen med spiralsladd i de stora bilarna, hantverkaren i arbetsjacka och keps i
   // skåpbilen och brevbäraren i Postens blå i den gula, raggaren med flottfrilla i amerikanaren med tärningarna i
@@ -1975,9 +1975,9 @@ window.RumFasadGatan = (() => {
   const AXEL = [-1, -143];
   // Bussens säten från sidan (mitten i x 0, i bussens höjd): ryggen och handtaget ovanpå.
   // (alla säten i en väg per slag, så att de ritas med tre anrop)
-  const BUSS_SATE = (x) => `M${r1(x - 9)} -193 Q${r1(x - 9.5)} -203 ${r1(x - 1.5)} -203.5 H${r1(x + 2)} Q${r1(x + 9)} -203 ${r1(x + 9)} -195 L${r1(x + 10.5)} -150 H${r1(x - 9.5)} Z`;
-  const BUSS_SATE_M = (x) => `M${r1(x - 9)} -193 Q${r1(x - 9.5)} -203 ${r1(x - 1.5)} -203.5 H${r1(x + 0.5)} Q${r1(x - 4)} -202 ${r1(x - 4.2)} -194 L${r1(x - 3.6)} -150 H${r1(x - 9.5)} Z`;
-  const BUSS_HANDTAG = (x) => `M${r1(x - 5)} -203 Q${r1(x + 1.5)} -211 ${r1(x + 8)} -202`;
+  const BUSS_SATE = (x) => `M${r1(x - 9.5)} -192 Q${r1(x - 10)} -205 ${r1(x - 1.5)} -205.5 Q${r1(x + 6)} -205.5 ${r1(x + 7.4)} -197 Q${r1(x + 8.4)} -186 ${r1(x + 11.5)} -176 L${r1(x + 13)} -140 H${r1(x - 6.5)} Z`;
+  const BUSS_SATE_M = (x) => `M${r1(x - 9.5)} -192 Q${r1(x - 10)} -205 ${r1(x - 1.5)} -205.5 L${r1(x - 0.5)} -205.4 Q${r1(x - 6)} -203 ${r1(x - 5.6)} -193 L${r1(x - 2.4)} -140 H${r1(x - 6.5)} Z`;
+  const BUSS_HANDTAG = (x) => `M${r1(x - 7.5)} -201 Q${r1(x - 7)} -212.5 ${r1(x)} -212.5 Q${r1(x + 5.5)} -212.5 ${r1(x + 5)} -203`;
   // Hunden bakom baksätet (en labrador, vänd framåt, huvudets mitt i 0) och Wunderbaumen i backspegeln.
   const HUND = {
     hals: 'M-7 2 Q-11 14 -12 34 H9 Q6 16 4 6 Z', huvud: ellS(0, 0, 8.2, 7.4), nos: 'M4 -3.5 L15 0 Q16.5 5 12 6 L3 6.5 Z',
@@ -2251,10 +2251,10 @@ window.RumFasadGatan = (() => {
     const F = b.F;
     I.star = [];
     I.saten = [];
-    I.sateF = t('#6a2e2c');
-    I.sateM = mix(I.sateF, '#000000', 0.3);
-    I.handtag = t('#c8ccd0');
-    I.stang = t('#d9a82a');
+    I.sateF = t(b.typ === 'ledbuss' ? '#2c4672' : '#6e2c2a');
+    I.sateM = mix(I.sateF, '#000000', 0.34);
+    I.sateB = mix(I.sateF, '#000000', 0.42);
+    I.handtag = t('#a8acb0');
     F.rutor.forEach(([a, e], i) => {
       if (e - a < 60) return;
       const f = b.folk[i];
@@ -2929,67 +2929,290 @@ window.RumFasadGatan = (() => {
     lyktor(c, b, S, F.fram, F.bak, broms);
   }
 
-  // Bussen: en eller två delar (ledbussen med bälgen emellan), rutor och dörrar, skylten med linjen och, på kvällen,
-  // upplyst inne med folk i.
-  function ritaBuss(c, b, dir, S, fart, broms, t) {
-    const F = b.F;
-    const mix = S.G.mix;
-    const kjol = mix(b.c, '#000000', 0.42);
-    const tak = S.ton('#c9ccd0');
-    const ruta = S.lamps ? '#e6d6a6' : S.glas;
-    under(c, b, S, [[F.L / 2 - 4, '255,240,210', 0.32], [-F.L / 2 + 2, '255,60,40', 0.28]]);
-    niga(c, F);
-    // (på dagen syns det bakom genom rutorna och dörrarnas glas; på kvällen är den upplyst inne)
-    const genom = !S.lamps;
-    for (const [x0, x1, fram, bak] of F.delar) {
-      const p = new Path2D();
-      if (genom) {
-        for (const [a, e] of F.rutor) if (a >= x0 && e <= x1) p.rect(a, -270, e - a, 100);
-        for (const [d0, d1] of F.dorrar) if (d0 >= x0 && d1 <= x1) { p.rect(d0, -272, (d1 - d0) / 2 - 3, 230); p.rect((d0 + d1) / 2 + 3, -272, (d1 - d0) / 2 - 3, 230); }
-      }
-      p.moveTo(x0, -30);
-      if (bak) { p.lineTo(x0 - 2, -44); p.lineTo(x0 - 2, -290); p.quadraticCurveTo(x0 - 2, -302, x0 + 10, -302); } else p.lineTo(x0, -302);
-      if (fram) { p.lineTo(x1 - 12, -302); p.quadraticCurveTo(x1, -302, x1, -288); p.lineTo(x1 + 2, -44); p.lineTo(x1 - 2, -30); } else { p.lineTo(x1, -302); p.lineTo(x1, -30); }
-      p.closePath();
-      c.fillStyle = b.c;
-      c.fill(p, 'evenodd');
-      c.save();
-      c.clip(p, 'evenodd');
-      c.fillStyle = tak;
-      c.fillRect(x0 - 4, -306, x1 - x0 + 8, 18);
-      c.fillStyle = kjol;
-      c.fillRect(x0 - 4, -80, x1 - x0 + 8, 52);
-      c.fillStyle = S.ton('#121418');
-      c.fillRect(x0 + 6, -276, x1 - x0 - 12, 112);
-      c.restore();
-      // aggregatet på taket
-      c.fillStyle = tak;
-      c.fillRect(x0 + (x1 - x0) * 0.3, -316, (x1 - x0) * 0.3, 14);
+  // Bussen: en eller två delar (ledbussen med bälgen emellan). Bakifrån och fram: det som syns genom rutorna (den
+  // bortre sidan, stängerna, sätena och de som åker), glaset, karossen med hål för rutorna och dörrarna, dörrarna,
+  // lyktorna, hjulen, skylten och spegeln.
+  //
+  // Man ser rakt igenom den, också på kvällen (2027-01-01, "man ser inte något igenom"): rutorna är glas på båda
+  // sidor, med ett varmt ljus i luften när det är tänt inne, och affären och de som går syns mellan stolparna. Den
+  // bortre sidan och stängerna ligger längre bort än karossen (BORT och MITTEN, mot ögat i fasaden), så att de
+  // förskjuts mot den när bussen kör förbi. Lacken är blank: himlen uppe på sidan, gatan nertill, och ett sken från
+  // gatlyktan som står kvar när bussen glider förbi. Bara det som syns i duken ritas (spann).
+  const BORT = 0.87;
+  const MITTEN = 0.94;
+  const rr = (x, y, w, h, r) => `M${r1(x + r)} ${r1(y)} H${r1(x + w - r)} Q${r1(x + w)} ${r1(y)} ${r1(x + w)} ${r1(y + r)} V${r1(y + h - r)} Q${r1(x + w)} ${r1(y + h)} ${r1(x + w - r)} ${r1(y + h)} H${r1(x + r)} Q${r1(x)} ${r1(y + h)} ${r1(x)} ${r1(y + h - r)} V${r1(y + r)} Q${r1(x)} ${r1(y)} ${r1(x + r)} ${r1(y)} Z`;
+  // bussens vägar, en gång per slag
+  function bussVagar(F) {
+    if (F.P) return F.P;
+    const P = {};
+    const h = F.L / 2;
+    // glaset: rutorna (förarens smalare upptill, efter vindrutan) och dörrarnas två halvor
+    const forar = F.rutor[F.rutor.length - 1];
+    const vanliga = F.rutor.filter((r) => r !== forar).sort((a, b) => a[0] - b[0]);
+    const [fa] = forar;
+    const fe = h;
+    const forarruta = `M${fa + 5} -270 H${fe - 29} Q${fe - 25} -270 ${fe - 24} -266 L${fe - 14.5} -176 Q${fe - 14} -170 ${fe - 20} -170 H${fa + 5} Q${fa} -170 ${fa} -175 V-265 Q${fa} -270 ${fa + 5} -270 Z`;
+    const halvor = F.dorrar.flatMap(([a, e]) => { const w = (e - a) / 2; return [[a + 3.5, w - 6], [a + w + 2.5, w - 6]]; });
+    P.rutorS = vanliga.map(([a, e]) => rr(a, -270, e - a, 100, 6)).join(' ') + ' ' + forarruta;
+    P.dorrS = halvor.map(([x, w]) => rr(x, -266, w, 214, 5)).join(' ');
+    P.glas = new Path2D(P.rutorS + ' ' + P.dorrS);
+    P.rutor = new Path2D(P.rutorS);
+    P.dorrglas = new Path2D(P.dorrS);
+    // karossens delar: bak rundad, fram med den lutande vindrutan och den rundade nosen
+    const delar = F.delar.map(([x0, x1, fram, bak]) =>
+      (bak ? `M${x0 + 8} -34 Q${x0 - 1} -34 ${x0 - 1.5} -46 L${x0 - 2} -236 Q${x0 - 2} -270 ${x0 + 3} -288 Q${x0 + 8} -305 ${x0 + 26} -305` : `M${x0} -36 V-303 H${x0 + 4}`) +
+      (fram ? ` H${x1 - 34} Q${x1 - 16} -305 ${x1 - 11.5} -288 L${x1 + 0.5} -168 Q${x1 + 3} -140 ${x1 + 3} -112 V-50 Q${x1 + 3} -34 ${x1 - 10} -34 Z` : ` H${x1} V-36 Z`)).join(' ');
+    P.skal = new Path2D(delar);
+    P.kaross = new Path2D(`${delar} ${P.rutorS} ${P.dorrS}`);
+    // det svarta bandet kring rutorna (med hål), och vindrutan runt hörnet
+    const band = [];
+    for (const [x0, x1, fram] of F.delar) {
+      const d = F.dorrar.filter(([a, e]) => a > x0 && e < x1).sort((a, b) => a[0] - b[0]);
+      let x = `M${x0 + 10} -164.5 Q${x0 + 5} -164.5 ${x0 + 5} -169.5 V-270 Q${x0 + 5} -275 ${x0 + 10} -275`;
+      for (const [a, e] of d) { band.push(`${x} H${a + 1} V-164.5 Z`); x = `M${e - 1} -164.5 V-275`; }
+      band.push(x + (fram ? ` H${x1 - 20.5} L${x1 - 9.5} -164.5 Z` : ` H${x1 - 10} Q${x1 - 5} -275 ${x1 - 5} -270 V-169.5 Q${x1 - 5} -164.5 ${x1 - 10} -164.5 Z`));
     }
+    P.band = new Path2D(`${band.join(' ')} ${P.rutorS}`);
+    P.vind = `M${h - 17.5} -283 L${h - 6.5} -166 Q${h - 4} -152 ${h + 2.3} -150 Q${h + 1.6} -160 ${h + 0.5} -168 L${h - 11} -284 Q${h - 14} -288 ${h - 17.5} -283 Z`;
+    // fönstrens fällbara överdel (varannan ruta) och gummilistens ljusa kant
+    P.fall = new Path2D(vanliga.filter((r, i) => i % 2 === 0 && r[1] - r[0] > 80).map(([a, e]) => `M${a} -244 H${e}`).join(' '));
+    P.dorrar = new Path2D(F.dorrar.map(([a, e]) => rr(a - 3, -275, e - a + 6, 233, 4)).join(' ') + ' ' + P.dorrS);
+    P.dorrmitt = new Path2D(F.dorrar.map(([a, e]) => `M${(a + e) / 2} -272 V-46`).join(' '));
+    P.dorrkant = new Path2D(F.dorrar.map(([a, e]) => `M${a - 2.4} -44 V-272 Q${a - 2.4} -274.4 ${a} -274.4 H${e}`).join(' '));
+    P.ledstang = new Path2D(F.dorrar.map(([a, e]) => { const m = (a + e) / 2; return `M${m - 8} -98 L${m - 42} -150 M${m + 8} -98 L${m + 42} -150`; }).join(' '));
+    // plåtens skarvar (inte i dörrarna eller hjulhusen) och luckorna i kjolen med sina lås
+    const fri = (x, m) => F.dorrar.every(([a, e]) => x < a - 8 || x > e + 8) && F.hj.every((q) => Math.abs(x - q) > m) && F.delar.some(([a, e]) => x > a + 12 && x < e - 12);
+    const skarv = [];
+    const lucka = [];
+    for (let x = -h + 122; x < h - 20; x += 122) if (fri(x, 72)) skarv.push(x);
+    for (let x = -h + 61; x < h - 20; x += 61) if (fri(x, 66)) lucka.push(x);
+    P.skarv = new Path2D(skarv.map((x) => `M${x} -163 V-84`).join(' ') + lucka.map((x) => `M${x} -76 V-37`).join(' '));
+    P.las = new Path2D(lucka.map((x) => [x - 9, x + 9].map((q) => `M${q + 1.5} -68 a1.5 1.5 0 1 0 -3 0 a1.5 1.5 0 1 0 3 0`).join(' ')).join(' '));
+    // aluminiumlisten ovanför kjolen (inte över dörrarna och hjulhusen)
+    const stopp = [...F.dorrar.map(([a, e]) => [a - 3, e + 3]), ...F.hj.map((q) => [q - 46, q + 46])].sort((a, b) => a[0] - b[0]);
+    P.list = [];
+    for (const [x0, x1, fram, bak] of F.delar) {
+      let x = x0 + (bak ? -1 : 0);
+      for (const [a, e] of stopp) if (a > x0 && e < x1) { P.list.push([x, a]); x = e; }
+      P.list.push([x, x1 + (fram ? 2.5 : 0)]);
+    }
+    // de orange sidoljusen
+    P.sido = [];
+    for (let x = -h + 150; x < h - 90; x += 290) { const q = [0, 30, -30, 60, -60, 90].map((d) => x + d).find((y) => fri(y, 62)); if (q !== undefined) P.sido.push(q); }
+    // motorgallret längst bak
+    P.galler = new Path2D(Array.from({ length: 6 }, (_, i) => rr(-h + 16, -142 + i * 7.4, 76, 4, 1.6)).join(' '));
+    // den bortre sidan: stolparna mitt emot och taklisten
+    const oppna = [...F.rutor, ...F.dorrar].sort((a, b) => a[0] - b[0]);
+    let s = `M${-h} -310 H${h - 16} V-268 H${-h} Z`;
+    let x = -h;
+    for (const [a, e] of oppna) { s += ` M${r1(x)} -270 H${r1(Math.max(x + 3, a - 1))} V-168 H${r1(x)} Z`; x = e + 1; }
+    P.stolpar = new Path2D(s);
+    // (dörrarna på andra sidan, med glas ända ner: karmarna och mitten)
+    P.karm = new Path2D(F.dorrar.map(([a, e]) => [a - 2, (a + e) / 2 - 2.5, e - 3].map((q) => `M${q} -268 h5 V-34 h-5 Z`).join(' ')).join(' '));
+    // stängerna i mittgången: en vid varannan stolpe och vid dörrarna, med ledstången i taket
+    const st = [...F.dorrar.flatMap(([a, e]) => [a + 6, e - 6]), ...vanliga.filter((r, i) => i % 2).map(([a]) => a + 20)];
+    P.stang = new Path2D(st.map((q) => `M${r1(q)} -300 V-34`).join(' ') + ` M${-h + 30} -262 H${h - 80}`);
+    P.knapp = new Path2D(st.map((q) => rr(q - 2.6, -196, 5.2, 8, 1.4)).join(' '));
+    // taket: kupan, två takluckor och fläkten
+    P.tak = new Path2D(F.delar.map(([x0, x1, fram, bak]) => `M${x0 + (bak ? 16 : 2)} -304 Q${x0 + (bak ? 20 : 4)} -310 ${x0 + (bak ? 34 : 10)} -310.5 H${x1 - (fram ? 46 : 10)} Q${x1 - (fram ? 30 : 4)} -310 ${x1 - (fram ? 24 : 2)} -304 Z`).join(' '));
+    P.flakt = new Path2D(F.delar.map(([x0, x1]) => { const w = x1 - x0; const a = x0 + w * 0.3; const e = x0 + w * 0.6; return `M${r1(a)} -309 L${r1(a + 12)} -317 Q${r1(a + 14)} -318 ${r1(a + 18)} -318 H${r1(e - 18)} Q${r1(e - 14)} -318 ${r1(e - 12)} -317 L${r1(e)} -309 Z ${rr(x0 + w * 0.12, -313.5, 62, 5, 2)} ${rr(x0 + w * 0.76, -313.5, 62, 5, 2)}`; }).join(' '));
+    P.sno = new Path2D(F.delar.map(([x0, x1, fram, bak]) => {
+      const a = x0 + (bak ? 12 : 0);
+      const e = x1 - (fram ? 22 : 0);
+      let q = `M${a} -303 Q${a + 4} -316 ${a + 26} -319 H${e - 26} Q${e - 4} -316 ${e} -303`;
+      for (let y = e, i = 0; y > a + 1; i++) { const n = Math.max(a, y - 34 - ((i * 37) % 23)); q += ` Q${r1((y + n) / 2)} ${-300 - ((i * 53) % 5)} ${r1(n)} -304`; y = n; }
+      return q + ' Z';
+    }).join(' '));
     if (F.led) {
+      // bälgen: vecken, rundade upptill och nertill
       const [a, e] = F.led;
-      c.fillStyle = S.ton('#1c1d20');
-      c.fillRect(a, -296, e - a, 262);
-      c.strokeStyle = S.ton('#3a3c40');
-      c.lineWidth = 3;
+      const n = 8;
+      const w = (e - a) / n;
+      P.balg = new Path2D(Array.from({ length: n }, (_, i) => { const q = a + i * w; return `M${r1(q)} -302 Q${r1(q + w / 2)} -308 ${r1(q + w)} -302 V-37 Q${r1(q + w / 2)} -32 ${r1(q)} -37 Z`; }).join(' '));
+      P.veck = new Path2D(Array.from({ length: n }, (_, i) => { const q = a + i * w; return `M${r1(q + w * 0.3)} -304 H${r1(q + w * 0.62)} V-35.5 H${r1(q + w * 0.3)} Z`; }).join(' '));
+      P.vecklj = new Path2D(Array.from({ length: n }, (_, i) => { const q = a + (i + 0.42) * w; return `M${r1(q)} -303.5 V-36`; }).join(' '));
+      P.ring = new Path2D(rr(a - 3, -306, 5, 272, 2) + rr(e - 2, -306, 5, 272, 2));
+    }
+    return (F.P = P);
+  }
+  // Färgerna och toningarna i bussens mått, en gång per buss, scen och duk.
+  function bussFarg(c, b, S) {
+    if (b.fg && b.fg.c === c && b.fg.S === S) return b.fg;
+    const mix = S.G.mix;
+    const natt = S.lamps;
+    const dag = S.L.dag;
+    // (på kvällen lite mer av lacken än på bilarna: den stora blanka sidan fångar gatlyktorna)
+    const lack = natt ? mix(b.c, b.lack, 0.14) : b.c;
+    const sken = natt ? '#ffc98a' : mix(S.himmel, '#f4f2ee', 0.62);
+    const ned = (y0, y1, steg) => { const g = c.createLinearGradient(0, y0, 0, y1); for (const [p, f] of steg) g.addColorStop(p, f); return g; };
+    const q = (y) => (y + 305) / 271;
+    const svart = (k) => mix(lack, '#000000', k);
+    const g = { c, S, lack };
+    g.kaross = ned(-305, -34, [
+      [0, mix(lack, sken, natt ? 0.2 : 0.45)], [q(-298), mix(lack, sken, natt ? 0.06 : 0.14)], [q(-280), lack], [q(-172), svart(0.1)],
+      [q(-163), mix(lack, sken, natt ? 0.16 : 0.3)], [q(-150), mix(lack, sken, natt ? 0.07 : 0.13)], [q(-126), lack], [q(-122), svart(0.07)], [q(-84), svart(0.16)],
+      [q(-80), svart(0.36)], [q(-50), svart(0.48)], [1, svart(0.66)],
+    ]);
+const ug = c.createRadialGradient(0, 0, 0, 0, 0, b.F.L / 2);
+    for (const [p, k] of [[0, 0.56], [0.5, 0.46], [0.8, 0.22], [1, 0]]) ug.addColorStop(p, `rgba(0,0,0,${k})`);
+    g.under = ug;
+    g.skarv = mix(lack, '#000000', 0.34);
+    g.kant = mix(lack, sken, natt ? 0.16 : 0.3);
+    g.svart = S.ton('#121317');
+    g.gummi = natt ? '#0b0b0d' : mix(S.ton('#121317'), '#000000', 0.2);
+    g.gummiL = mix(g.svart, sken, natt ? 0.14 : 0.3);
+    const alu = S.ton('#b4b8bd');
+    g.list = ned(-84, -78, [[0, mix(alu, '#ffffff', natt ? 0.06 : 0.35)], [0.45, alu], [1, mix(alu, '#000000', 0.45)]]);
+    const tak = S.ton('#c9ccd0');
+    g.tak = ned(-318, -303, [[0, mix(tak, sken, natt ? 0.14 : 0.3)], [0.5, tak], [1, mix(tak, '#000000', 0.35)]]);
+    // det inre: i lysrörens ljus på kvällen, i skugga på dagen
+    g.stolpe = natt ? '#8a7852' : S.ton('#767a7e');
+    g.taklist = natt ? '#d9c590' : S.ton('#a2a5a6');
+    g.golv = natt ? '#5a4e3a' : S.ton('#45474a');
+    g.ror = natt ? '#fffbe8' : S.ton('#e6e8e6');
+    g.stang = natt ? '#d9a236' : S.ton('#d9a82a');
+    g.stangL = natt ? '#ffe6a0' : mix(S.ton('#d9a82a'), '#ffffff', 0.45);
+    g.knapp = natt ? '#e0402e' : S.ton('#c0281e');
+    // luften inne: ljusast under lysrören, och mellan stolparna syns det som är bakom
+    g.luft = natt
+      ? ned(-270, -50, [[0, 'rgba(255,229,166,0.66)'], [0.1, 'rgba(255,222,154,0.4)'], [0.3, 'rgba(255,214,142,0.27)'], [0.5, 'rgba(250,204,132,0.2)'], [1, 'rgba(240,190,120,0.13)']])
+      : null;
+    // (himlen i glaset)
+    g.glansA = 0.1 + 0.16 * dag;
+    return (b.fg = g);
+  }
+  // det av bussen som syns i duken (i bussens mått)
+  function spann(c) {
+    const m = c.getTransform();
+    if (!m.a) return [-1e9, 1e9];
+    const p = -m.e / m.a;
+    const q = (c.canvas.width - m.e) / m.a;
+    return [Math.min(p, q) - 30, Math.max(p, q) + 30];
+  }
+  // Hjulet: däcket med sin kant, fälgen i stål med tio bultar och navet, som snurrar.
+  function bussHjul(c, x, r, S, vrid, driv) {
+    c.save();
+    c.translate(0, -r);
+    if (NIG) c.rotate(-NIG);
+    c.translate(x, 0);
+    const mix = S.G.mix;
+    const fin = finare(c);
+    const ring = (R, f) => { c.fillStyle = f; c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fill(); };
+    ring(r, '#101012');
+    if (fin) {
+      c.strokeStyle = S.ton('#3a3b3f');
+      c.lineWidth = 1.1;
       c.beginPath();
-      for (let x = a + 8; x < e; x += 9) { c.moveTo(x, -294); c.lineTo(x, -36); }
+      c.arc(0, 0, r * 0.9, 0, TAU);
+      c.moveTo(r * 0.7, 0);
+      c.arc(0, 0, r * 0.7, 0, TAU);
       c.stroke();
     }
-    // rutorna med folk i (inne), och dörrarna
-    c.fillStyle = ruta;
-    if (genom) c.globalAlpha = 0.45;
-    for (const [a, e] of F.rutor) c.fillRect(a, -270, e - a, 100);
+    const f = S.ton('#b4b8bd');
+    ring(r * 0.63, mix(f, '#000000', 0.55));
+    ring(r * 0.6, f);
+    ring(r * 0.53, mix(f, '#000000', driv ? 0.5 : 0.24));
+    ring(r * 0.44, mix(f, '#000000', driv ? 0.3 : 0.06));
+    if (fin) {
+      // (hålen i fälgen och bultarna kring navet)
+      const a0 = vrid / r;
+      c.fillStyle = mix(f, '#000000', 0.72);
+      c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = a0 + (i * TAU) / 10; const px = Math.cos(a) * r * 0.49; const py = Math.sin(a) * r * 0.49; c.moveTo(px + r * 0.032, py); c.arc(px, py, r * 0.032, 0, TAU); }
+      c.fill();
+      c.fillStyle = mix(f, '#ffffff', 0.3);
+      c.beginPath();
+      for (let i = 0; i < 10; i++) { const a = a0 + ((i + 0.5) * TAU) / 10; const px = Math.cos(a) * r * 0.35; const py = Math.sin(a) * r * 0.35; c.moveTo(px + r * 0.034, py); c.arc(px, py, r * 0.034, 0, TAU); }
+      c.fill();
+    }
+    ring(r * 0.25, mix(f, '#000000', 0.42));
+    ring(r * 0.22, mix(f, '#000000', driv ? 0.16 : 0.02));
+    ring(r * 0.1, mix(f, '#000000', 0.38));
+    // ljuset uppifrån på fälgens kant
+    c.globalAlpha = S.lamps ? 0.22 : 0.55;
+    c.strokeStyle = S.lamps ? '#ffd9a0' : '#ffffff';
+    c.lineWidth = r * 0.045;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.arc(0, 0, r * 0.575, -2.5, -1.1);
+    c.stroke();
     c.globalAlpha = 1;
+    c.restore();
+  }
+  // (x och f: var bussen är i scenen, för ögat och det som ligger längre in)
+  function ritaBuss(c, b, dir, S, fart, broms, t, x, f) {
+    const F = b.F;
+    const P = bussVagar(F);
+    const h = F.L / 2;
+    const natt = S.lamps;
+    const V = bussFarg(c, b, S);
+    const { G } = S;
+    const ogaX = f && f.um && G.OGA_X !== undefined ? (G.OGA_X - x) / (f.dir * f.k) : 0;
+    under(c, b, S, [[h - 4, '255,240,210', 0.32], [-h + 2, '255,60,40', 0.28]]);
+    if (natt) {
+      // (ljuset inifrån faller ut på gatan, mest genom dörrarna)
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.scale(1, 0.05);
+      for (const [d0, d1] of F.dorrar) sken(c, (d0 + d1) / 2, 60, 190, '255,214,142', 0.2);
+      c.restore();
+    }
+    // (mörkret under golvet, mellan hjulen)
+    c.fillStyle = V.under;
     c.save();
-    const RB = new Path2D();
-    for (const [a, e] of F.rutor) RB.rect(a, -270, e - a, 100);
-    c.clip(RB);
-    // (de som står längre in, sätena, de som sitter och chauffören, och glasets dis över dem)
-    const I = inne(S, b);
+    c.translate(0, -36);
+    c.scale(1, 36 / h);
+    c.fillRect(-h, 0, F.L, h);
+    c.restore();
+    niga(c, F);
+    const [v0, v1] = spann(c);
+    const syn = (a, e) => e > v0 && a < v1;
     const fin = finare(c);
-    for (const p of I.star) manniska(c, p, fin, t);
+    const I = inne(S, b);
+    const djup = (q) => { c.save(); c.translate(ogaX * (1 - q), -160 * (1 - q)); c.scale(q, q); };
+
+    // ---------- det som syns genom rutorna ----------
+    c.save();
+    c.clip(P.glas);
+    // den bortre sidan: taklisten med lysrören, stolparna, dörrarna där och golvet fram till dörrarna här
+    djup(BORT);
+    c.fillStyle = V.stolpe;
+    c.fill(P.stolpar);
+    c.fill(P.karm);
+    c.fillStyle = V.taklist;
+    c.fillRect(-h, -300, F.L - 16, 27);
+    c.fillStyle = V.ror;
+    c.fillRect(-h + 10, -282, F.L - 60, 5.5);
+    c.restore();
+    const golv = -160 + 126 * BORT;
+    c.fillStyle = V.golv;
+    for (const [d0, d1] of F.dorrar) if (syn(d0, d1)) c.fillRect(d0, golv, d1 - d0, -34 - golv);
+    // sätena på andra sidan, i skuggan
     const [sate, sateM, handtag] = I.satenP;
+    djup(BORT);
+    c.fillStyle = I.sateB;
+    c.fill(sate);
+    c.restore();
+    // ljuset i luften, bakom dem som åker
+    if (natt) {
+      c.fillStyle = V.luft;
+      c.fillRect(-h, -272, F.L, 232);
+    }
+    // stängerna i mittgången, med stoppknapparna
+    djup(MITTEN);
+    c.lineCap = 'round';
+    c.strokeStyle = V.stang;
+    c.lineWidth = 3.4;
+    c.stroke(P.stang);
+    if (fin) {
+      c.strokeStyle = V.stangL;
+      c.lineWidth = 0.9;
+      c.stroke(P.stang);
+      c.fillStyle = V.knapp;
+      c.fill(P.knapp);
+    }
+    c.restore();
+    for (const p of I.star) if (syn(p.x - 50, p.x + 50)) manniska(c, p, fin, t);
     c.fillStyle = I.sateF;
     c.fill(sate);
     c.fillStyle = I.sateM;
@@ -2997,66 +3220,258 @@ window.RumFasadGatan = (() => {
     c.strokeStyle = I.handtag;
     c.lineWidth = 2;
     c.stroke(handtag);
-    for (const p of I.folk) manniska(c, p, fin, t);
-    c.globalAlpha = I.dis;
-    c.fillStyle = ruta;
-    c.fill(RB);
-    c.globalAlpha = 1;
-    if (!S.lamps) {
-      c.globalAlpha = 0.16 + 0.2 * S.L.dag;
+    for (const p of I.folk) if (syn(p.x - 60, p.x + 60)) manniska(c, p, fin, t);
+
+    // ---------- glaset ----------
+    if (natt) {
+      // (en aning av det varma ljuset framför dem också)
+      c.globalAlpha = fin ? 0.07 : 0.3;
+      c.fillStyle = '#ffe2a8';
+      c.fillRect(-h, -272, F.L, 232);
+    } else {
+      c.globalAlpha = 0.14 + 0.1 * (1 - S.L.dag);
+      c.fillStyle = S.glas;
+      c.fillRect(-h, -272, F.L, 232);
+      // himlen: tonad uppifrån, och två blänk som står still när bussen glider förbi
+      c.globalAlpha = V.glansA;
       c.fillStyle = S.himmel;
-      for (let a = -F.L / 2 + 80; a < F.L / 2; a += 420) {
-        c.beginPath(); c.moveTo(a, -270); c.lineTo(a + 90, -270); c.lineTo(a + 20, -170); c.lineTo(a - 70, -170); c.closePath(); c.fill();
+      c.fillRect(-h, -272, F.L, 30);
+      c.globalAlpha = V.glansA * 0.55;
+      c.fillRect(-h, -242, F.L, 18);
+      c.beginPath();
+      for (let i = Math.floor((v0 - ogaX) / 470) - 1; i * 470 + ogaX < v1 + 200; i++) {
+        const a = i * 470 + ogaX;
+        for (const [q, w] of [[0, 62], [78, 14]]) { c.moveTo(a + q + 110, -272); c.lineTo(a + q + w + 110, -272); c.lineTo(a + q + w - 60, -40); c.lineTo(a + q - 60, -40); c.closePath(); }
       }
-      c.globalAlpha = 1;
+      c.fill();
     }
     c.restore();
-    for (const [d0, d1] of F.dorrar) {
-      c.fillStyle = S.ton('#121418');
-      if (genom) {
-        const q = new Path2D();
-        q.rect(d0 - 5, -280, d1 - d0 + 10, 246);
-        q.rect(d0, -272, (d1 - d0) / 2 - 3, 230);
-        q.rect((d0 + d1) / 2 + 3, -272, (d1 - d0) / 2 - 3, 230);
-        c.fill(q, 'evenodd');
-        c.globalAlpha = 0.45;
-      } else c.fillRect(d0 - 5, -280, d1 - d0 + 10, 246);
-      c.fillStyle = ruta;
-      c.fillRect(d0, -272, (d1 - d0) / 2 - 3, 230);
-      c.fillRect((d0 + d1) / 2 + 3, -272, (d1 - d0) / 2 - 3, 230);
-      c.globalAlpha = 1;
-      // (de gula stängerna innanför)
-      c.fillStyle = I.stang;
-      c.fillRect(d0 + 9, -272, 3.5, 230);
-      c.fillRect(d1 - 12.5, -272, 3.5, 230);
-    }
-    // skylten: linjen och slutstationen i orange
-    const [s0, s1] = F.skylt;
-    c.fillStyle = '#0c0a06';
-    c.fillRect(s0, -298, s1 - s0, 22);
-    text(c, b.mal ? `${b.nr}  ${b.mal}` : b.nr, (s0 + s1) / 2, -286, 20, dir, '#ffaa2a', s1 - s0 - 14);
-    if (S.snoTak) {
-      c.fillStyle = S.G.snoC(S.L);
-      c.fillRect(-F.L / 2 + 20, -322, F.L - 40, 8);
-    }
-    for (const x of F.hj) ritaHjul(c, x, F.r, 'buss', '#b8bcc2', -30, S);
-    // lyktorna
-    const h = F.L / 2;
-    c.fillStyle = S.lamps ? '#fffbea' : '#ece6cf';
-    c.fillRect(h - 6, -96, 8, 20);
-    c.fillStyle = broms ? '#ff3a26' : S.lamps ? '#cc2c1e' : S.ton('#a8201a');
-    c.fillRect(-h - 2, -130, 8, 60);
-    stank(c, b, S, fart, t, -36);
-    lyktor(c, b, S, [h - 6, -96, 8, 20], [-h - 2, -130, 8, 60], broms);
-    if (S.lamps) {
-      // inneljuset lyser ut lite kring rutorna
+    c.globalAlpha = 1;
+
+    // ---------- karossen ----------
+    c.fillStyle = V.kaross;
+    c.fill(P.kaross, 'evenodd');
+    // skenet på lacken, där gatlyktan (eller den ljusaste himlen) speglas
+    c.save();
+    c.beginPath();
+    for (const [x0, x1, fram] of F.delar) c.rect(x0, -164, x1 - x0 - (fram ? 2 : 0), 80);
+    c.clip();
+    c.globalCompositeOperation = 'lighter';
+    for (const q of natt ? [-330, 420] : [60]) {
+      const gx = ogaX + q;
+      if (!syn(gx - 330, gx + 330)) continue;
       c.save();
-      c.globalCompositeOperation = 'lighter';
-      c.globalAlpha = 0.12;
-      c.fillStyle = '#ffe2a8';
-      c.fillRect(-h + 10, -280, F.L - 20, 120);
+      c.translate(gx, -150);
+      c.scale(1, 0.16);
+      sken(c, 0, 0, natt ? 260 : 330, natt ? '255,190,120' : '255,255,255', natt ? 0.2 : 0.2);
       c.restore();
     }
+    c.restore();
+    // skarvarna i plåten, luckorna i kjolen och motorgallret
+    c.lineCap = 'butt';
+    if (fin) {
+      c.strokeStyle = V.skarv;
+      c.lineWidth = 1.1;
+      c.stroke(P.skarv);
+      c.save();
+      c.translate(1.3, 0);
+      c.globalAlpha = natt ? 0.16 : 0.26;
+      c.strokeStyle = V.kant;
+      c.lineWidth = 0.7;
+      c.stroke(P.skarv);
+      c.restore();
+      c.fillStyle = V.skarv;
+      c.fill(P.las);
+      if (syn(-h, -h + 110)) {
+        c.fillStyle = V.gummi;
+        c.fill(P.galler);
+      }
+    }
+    c.fillStyle = V.list;
+    for (const [a, e] of P.list) if (syn(a, e)) c.fillRect(a, -84, e - a, 5);
+    // det svarta bandet kring rutorna, gummilisterna och de fällbara överdelarna
+    c.fillStyle = V.gummi;
+    c.fill(P.band, 'evenodd');
+    c.strokeStyle = V.gummiL;
+    c.lineWidth = 0.9;
+    if (fin) {
+      c.stroke(P.rutor);
+      c.strokeStyle = V.gummi;
+      c.lineWidth = 3.2;
+      c.stroke(P.fall);
+      c.strokeStyle = V.gummiL;
+      c.lineWidth = 0.7;
+      c.stroke(P.fall);
+    }
+    // vindrutan runt hörnet
+    if (syn(h - 60, h + 30)) {
+      c.fillStyle = V.gummi;
+      c.fill(vag(P.vind));
+      c.globalAlpha = natt ? 0.3 : 0.6;
+      c.fillStyle = natt ? '#ffe2a8' : S.himmel;
+      c.beginPath();
+      c.moveTo(h - 12.5, -276);
+      c.lineTo(h - 2.6, -168);
+      c.lineTo(h - 0.6, -168);
+      c.lineTo(h - 11, -278);
+      c.closePath();
+      c.fill();
+      c.globalAlpha = 1;
+    }
+
+    // ---------- dörrarna ----------
+    c.fillStyle = V.gummi;
+    c.fill(P.dorrar, 'evenodd');
+    c.lineWidth = 4;
+    c.strokeStyle = V.gummi;
+    c.stroke(P.dorrmitt);
+    if (fin) {
+      c.strokeStyle = V.gummiL;
+      c.lineWidth = 0.9;
+      c.stroke(P.dorrglas);
+      c.stroke(P.dorrkant);
+      c.strokeStyle = V.stang;
+      c.lineWidth = 2.6;
+      c.lineCap = 'round';
+      c.stroke(P.ledstang);
+      c.lineCap = 'butt';
+    }
+
+    // ---------- bälgen ----------
+    if (F.led && syn(F.led[0], F.led[1])) {
+      c.fillStyle = S.ton('#17181b');
+      c.fill(P.balg);
+      c.fillStyle = S.ton('#34363b');
+      c.fill(P.veck);
+      if (fin) {
+        c.strokeStyle = S.ton('#5c5f66');
+        c.lineWidth = 0.9;
+        c.stroke(P.vecklj);
+      }
+      c.fillStyle = S.ton('#7c8086');
+      c.fill(P.ring);
+    }
+
+    // ---------- taket ----------
+    c.fillStyle = V.tak;
+    c.fill(P.flakt);
+    c.fill(P.tak);
+    if (S.snoTak) {
+      c.fillStyle = S.G.snoC(S.L);
+      c.fill(P.sno);
+    }
+
+    // ---------- skylten, märket och numret ----------
+    const [s0, s1] = F.skylt;
+    if (syn(s0, s1)) {
+      c.fillStyle = '#08080a';
+      c.fill(vag(rr(s0, -299, s1 - s0, 23, 3)));
+      if (natt && fin) {
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.translate((s0 + s1) / 2, -287.5);
+        c.scale(1, 0.14);
+        sken(c, 0, 0, (s1 - s0) * 0.56, '255,150,40', 0.3);
+        c.restore();
+      }
+      text(c, b.mal ? `${b.nr}  ${b.mal}` : b.nr, (s0 + s1) / 2, -286.6, 20, dir, natt ? '#ffb43c' : '#ffaa2a', s1 - s0 - 14);
+    }
+    if (fin) {
+      const vit = natt ? G.mix(S.ton('#eceae4'), '#eceae4', 0.14) : S.ton('#eceae4');
+      for (const mx of F.marke) {
+        if (!syn(mx - 30, mx + 30)) continue;
+        c.strokeStyle = vit;
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.arc(mx, -124, 17, 0, TAU);
+        c.stroke();
+        bokstaver(c, 'SL', mx, -123.2, 19, dir, vit);
+      }
+      if (syn(h - 90, h)) bokstaver(c, String(5100 + Math.floor((b.fart * 104729) % 800)), h - 44, -152, 9, dir, vit);
+    }
+
+    // ---------- hjulen ----------
+    for (const [i, hx] of F.hj.entries()) {
+      if (!syn(hx - 70, hx + 70)) continue;
+      c.fillStyle = '#070708';
+      c.beginPath();
+      c.arc(hx, -F.r, F.r + 8, Math.PI, 0);
+      c.lineTo(hx + F.r + 8, -33);
+      c.lineTo(hx - F.r - 8, -33);
+      c.closePath();
+      c.fill();
+      // (gummikanten runt hjulhuset)
+      c.strokeStyle = V.gummiL;
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(hx - F.r - 9, -34);
+      c.lineTo(hx - F.r - 9, -F.r);
+      c.arc(hx, -F.r, F.r + 9, Math.PI, 0);
+      c.lineTo(hx + F.r + 9, -34);
+      c.stroke();
+      bussHjul(c, hx, F.r, S, f ? (f.dir * x) / f.k : 0, i === (F.led ? 1 : 0));
+    }
+
+    // ---------- lyktorna och spegeln ----------
+    const rod = broms ? '#ff3a26' : natt ? '#cc2c1e' : S.ton('#a8201a');
+    if (syn(-h - 10, -h + 20)) {
+      // bak: rött, orange och rött i en smal ram runt hörnet
+      c.fillStyle = V.gummi;
+      c.fill(vag(rr(-h - 3, -138, 10, 66, 3)));
+      c.fillStyle = rod;
+      c.fill(vag(rr(-h - 2.4, -136, 7.6, 24, 2) + rr(-h - 2.4, -92, 7.6, 18, 2)));
+      c.fillStyle = S.ton('#d88a2a');
+      c.fill(vag(rr(-h - 2.4, -109, 7.6, 14, 2)));
+    }
+    if (syn(h - 80, h + 40)) {
+      // fram: stötfångaren, strålkastaren och blinkersen i hörnet
+      c.fillStyle = V.gummi;
+      c.fill(vag(`M${h - 62} -60 H${h + 3.5} V-48 Q${h + 3} -35 ${h - 10} -35 H${h - 62} Q${h - 66} -35 ${h - 66} -39 V-56 Q${h - 66} -60 ${h - 62} -60 Z`));
+      c.fill(vag(rr(h - 15, -104, 18.5, 26, 4)));
+      c.fillStyle = natt ? '#fffbea' : '#ece6cf';
+      c.fill(vag(rr(h - 9, -102, 11.6, 22, 3.5)));
+      c.fillStyle = S.ton('#d88a2a');
+      c.fill(vag(rr(h - 13.6, -102, 3.6, 22, 1.4)));
+      // backspegeln på sin arm
+      c.strokeStyle = V.gummi;
+      c.lineWidth = 3.4;
+      c.lineCap = 'round';
+      c.beginPath();
+      c.moveTo(h - 20, -296);
+      c.quadraticCurveTo(h + 2, -300, h + 9, -274);
+      c.stroke();
+      c.lineCap = 'butt';
+      c.fillStyle = V.gummi;
+      c.fill(vag(rr(h + 2, -276, 12.5, 38, 4.5)));
+      if (fin) {
+        c.strokeStyle = V.gummiL;
+        c.lineWidth = 0.9;
+        c.stroke(vag(`M${h + 4} -242 V-271 Q${h + 4} -274 ${h + 7} -274 H${h + 11}`));
+      }
+    }
+    // sidoljusen: små och orange
+    c.fillStyle = natt ? '#ffa63a' : S.ton('#d88a2a');
+    for (const q of P.sido) if (syn(q - 30, q + 30)) c.fillRect(q - 4, -74, 8, 4);
+    if (natt) {
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (const q of P.sido) if (syn(q - 30, q + 30)) sken(c, q, -72, 15, '255,150,50', 0.4);
+      c.restore();
+    }
+    stank(c, b, S, fart, t, -36);
+    lyktor(c, b, S, [h - 6, -101, 8, 20], [-h + 1, -130, 8, 50], broms, 0.6);
+  }
+  // bokstäver på lacken, rättvända åt båda hållen (som text, men i tryckt stil)
+  function bokstaver(c, s, x, y, hojd, dir, farg) {
+    c.save();
+    c.translate(x, y);
+    c.scale(dir, 1);
+    c.font = `800 ${hojd}px "Helvetica Neue", Arial, sans-serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = farg;
+    c.fillText(s, 0, 0);
+    c.restore();
   }
 
   // Plogbilen: orange, med flaket, plogbladet snett framför och det gula blinkljuset på hytten.
@@ -3794,7 +4209,7 @@ window.RumFasadGatan = (() => {
       c.translate(x, f.y);
       c.scale(f.dir * f.k, f.k);
       NIG = nig || 0;
-      if (b.typ === 'buss' || b.typ === 'ledbuss') ritaBuss(c, b, f.dir, S, fart, broms, t);
+      if (b.typ === 'buss' || b.typ === 'ledbuss') ritaBuss(c, b, f.dir, S, fart, broms, t, x, f);
       else if (b.typ === 'plog') ritaPlog(c, b, f.dir, S, fart, broms, t);
       else if (b.typ === 'lastbil') ritaLastbil(c, b, f.dir, S, fart, broms, t);
       else if (b.typ === 'cykel') ritaCykel(c, b, f.dir, S, fart, broms, t, (f.dir * x) / f.k);
