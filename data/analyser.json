@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:48:20.230Z",
+ "uppdaterad": "2027-01-02T08:49:30.856Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3596,6 +3596,86 @@
     "writtenAt": "2026-12-28T16:22:06.924Z",
     "attempts": 2
    },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880021",
+   "match": "Cambridge United – Mansfield Town",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T08:49:30.111Z",
+   "text": "Mansfield kommer till Abbey med tio raka utan seger\n\nCambridge United har börjat vinna de jämna matcherna, och oftast gör de det sent. Nigel Cloughs Mansfield har inte vunnit i ligan på tio matcher och förlorade senast med 0–5 på Hillsborough. Nu väntar en lång resa söderut till Abbey Stadium.\n\nMansfield åkte till Sheffield i tisdags och fick åka hem med fem insläppta. Sky Sports [1] beskriver hur två av målen kom på frisparkar och hur en inhoppare gjorde två mål på tio minuter. Därmed har laget gått tio ligamatcher utan seger. Enligt Sports Mole [2] ligger laget två poäng över nedflyttningsstrecket, och George Maris med en vadskada och Elliott Hewitt med en bristning i baksida lår är borta. Rhys Oates, George Abbott och Kyle Knoyle är osäkra. Ett lag som släpper in två mål på fasta situationer på en och samma kväll ska ut med en hink bollar på torsdagsträningen. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nNeil Harris lag har bara förlorat två av sina sex senaste ligamatcher, och Kelland Watts spelade hela matchen mot Doncaster efter sin skada i baksida lår [2]. Sports Mole [2] lyfter också fram Shayne Lavery, som har varit med om fyra mål på sina sex senaste matcher, och alla fyra har kommit efter att han hoppat in. Det passar ett lag som har gjort 13 mål och släppt in 6 under matchernas sista kvart. Mansfield har det precis tvärtom och har släppt in 11 mål på slutet. Det som finns på andra sidan är Michael Smith, som kom gratis från Preston och har gjort 8 mål på 18 ligamatcher [2]. Han och Watts kommer att få stå nära varandra på hörnorna hela eftermiddagen.\n\nTipset: 1X (krysset håller)\n\nPrognosen ger Cambridge mindre chans än spelbolagen gör. Den skillnaden har skäl. Mansfield spelar med tre mittbackar, och mot sådana lag har Cambridge bara tagit 1,4 poäng per match. Lika lite har laget tagit när vilan har varit kort, och nu har det gått fyra dagar sedan förra matchen. Det är det tydligaste som talar emot hemmalaget. Samtidigt tar Mansfield nästan aldrig poäng när de har släppt in första målet, de är skadedrabbade och de kommer från tio matcher utan seger [1, 2]. Cambridge är dessutom starka i slutminuterna. Därför stryker jag bortasegern och ringar in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Mansfield kommer till Abbey med tio raka utan seger",
+   "lead": "Cambridge United har börjat vinna de jämna matcherna, och oftast gör de det sent. Nigel Cloughs Mansfield har inte vunnit i ligan på tio matcher och förlorade senast med 0–5 på Hillsborough. Nu väntar en lång resa söderut till Abbey Stadium.",
+   "paragraphs": [
+    "Mansfield åkte till Sheffield i tisdags och fick åka hem med fem insläppta. Sky Sports [1] beskriver hur två av målen kom på frisparkar och hur en inhoppare gjorde två mål på tio minuter. Därmed har laget gått tio ligamatcher utan seger. Enligt Sports Mole [2] ligger laget två poäng över nedflyttningsstrecket, och George Maris med en vadskada och Elliott Hewitt med en bristning i baksida lår är borta. Rhys Oates, George Abbott och Kyle Knoyle är osäkra. Ett lag som släpper in två mål på fasta situationer på en och samma kväll ska ut med en hink bollar på torsdagsträningen. Så gjorde vi i Tjäderfors, och där regnade det in.",
+    "Neil Harris lag har bara förlorat två av sina sex senaste ligamatcher, och Kelland Watts spelade hela matchen mot Doncaster efter sin skada i baksida lår [2]. Sports Mole [2] lyfter också fram Shayne Lavery, som har varit med om fyra mål på sina sex senaste matcher, och alla fyra har kommit efter att han hoppat in. Det passar ett lag som har gjort 13 mål och släppt in 6 under matchernas sista kvart. Mansfield har det precis tvärtom och har släppt in 11 mål på slutet. Det som finns på andra sidan är Michael Smith, som kom gratis från Preston och har gjort 8 mål på 18 ligamatcher [2]. Han och Watts kommer att få stå nära varandra på hörnorna hela eftermiddagen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sky Sports",
+     "title": "sheffield wednesday 5 0 mansfield",
+     "url": "https://www.skysports.com/football/news/13622356/sheffield-wednesday-5-0-mansfield",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Sports Mole",
+     "title": "League One Gameweek 23",
+     "url": "https://www.sportsmole.co.uk/football/cambridge-united/preview/cambridge-vs-mansfield-prediction-team-news-lineups_612141.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Cambridge mindre chans än spelbolagen gör. Den skillnaden har skäl. Mansfield spelar med tre mittbackar, och mot sådana lag har Cambridge bara tagit 1,4 poäng per match. Lika lite har laget tagit när vilan har varit kort, och nu har det gått fyra dagar sedan förra matchen. Det är det tydligaste som talar emot hemmalaget. Samtidigt tar Mansfield nästan aldrig poäng när de har släppt in första målet, de är skadedrabbade och de kommer från tio matcher utan seger [1, 2]. Cambridge är dessutom starka i slutminuterna. Därför stryker jag bortasegern och ringar in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "krysset håller",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sports Mole",
+      "title": "League One Gameweek 23",
+      "url": "https://www.sportsmole.co.uk/football/cambridge-united/preview/cambridge-vs-mansfield-prediction-team-news-lineups_612141.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Sky Sports",
+      "title": "sheffield wednesday 5 0 mansfield",
+      "url": "https://www.skysports.com/football/news/13622356/sheffield-wednesday-5-0-mansfield",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:49:30.111Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": true
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": null,
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
