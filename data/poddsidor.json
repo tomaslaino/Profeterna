@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T10:13:57.914Z",
+ "uppdaterad": "2027-01-02T10:44:19.370Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -428,14 +428,21 @@
     "Ipswich Town"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:36:37.433Z",
-   "rubrik": "Lewis-Skelly eller stoltheten: Artetas prov mot Ipswich",
+   "skriven": "2027-01-02T10:32:42.924Z",
+   "rubrik": "Arsenal leder ligan, och läktaren sjunger om en petad 20-åring",
    "ingress": null,
-   "summering": "Hos Arsenal handlar allt om huruvida Arteta ger Lewis-Skelly chansen i en match som borde bli bekväm. Ipswichs supportrar har redan siktet inställt på Coventry och tvivlar på spelarnas vilja.",
+   "summering": "Arsenals supportrar vill se övertygande spel och Lewis-Skelly tillbaka, inte bara en seger. I Ipswich har man redan flyttat blicken till Coventry på onsdag och undrar om spelarna har gett upp.",
    "delar": [
     {
      "lag": "Arsenal",
      "kallor": [
+      {
+       "podd": "Arseblog Arsecast, The Arsenal Podcast",
+       "avsnitt": "Premier League preview pod: Ipswich home",
+       "datum": "2027-01-01",
+       "adress": "https://shows.acast.com/arseblog/episodes/premier-league-preview-pod-ipswich-home",
+       "typ": "podd"
+      },
       {
        "podd": "Online Gooner",
        "avsnitt": "CHAMPIONS 2025/2026 · Myles Lewis-Skelly ONE OF OUR OWN. · Max Dowman He's One Of Our Own",
@@ -534,17 +541,6 @@
           "2027-01-01"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Väntade Dowman och Eze på var sin kant gör supportrarna förväntansfulla framåt, men de oroar sig för hur mycket de två jobbar hem. Arsenals system kommer inte att anpassas efter dem.",
-         "s": "o",
-         "podd": [
-          "Arsenal Mania"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -552,32 +548,43 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Alla delar inte hyllningarna av Lewis-Skelly. En supporter menar att han aldrig fått en lång period på mittfältet som går att bedöma, och att hans brist på fart avslöjades när han spelade vänsterback.",
+         "t": "Anfallsspelet går för mycket i sidled. Ingen löper bakom backlinjen och alla anfallare vill ha bollen på foten, så motståndarna pressas sällan. Noni Madueke är den som kommer närmast den profil som saknas.",
          "s": "o",
          "podd": [
-          "Online Gooner"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna förklarar att hållna nollor har blivit sällsynta med fasta situationer. Motståndarna har lärt sig Arsenals hörnvarianter, och därför måste Arteta spela ett öppnare spel som lämnar laget mer sårbart bakåt.",
-         "s": "o",
-         "podd": [
-          "Arsenal Mania"
+          "Arseblog Arsecast, The Arsenal Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna väljer Arteta bort Lewis-Skelly för att laget gör för få mål. Zubimendi, Merino och Bruno Guimarães kan alla göra mål från kanten av straffområdet, medan ingen väntar sig mål av Lewis-Skelly.",
+         "s": "o",
+         "podd": [
+          "Arseblog Arsecast, The Arsenal Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Arsenal leder ligan utan att ha förlorat under den senaste perioden, men supportrarna har svårt att njuta. Värdarna beskriver en låg men ständig misstro mot laget, eftersom det släpper in mål i stort sett varje match.",
+         "s": "o",
+         "podd": [
+          "Arseblog Arsecast, The Arsenal Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna ser serieledningen som en rest från höstens början. Enligt dem har laget spelat dåligt i månader och lever på försprånget från när Lewis-Skelly och Rice var ligans bästa mittfältspar.",
          "s": "o",
@@ -588,47 +595,50 @@
           "2026-12-30"
          ],
          "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+        },
         {
-         "t": "Supportrarna ser Ipswich som ett test för Arteta. Tar han inte in Lewis-Skelly i en match som borde bli enkel misstänker de att det är av stolthet, och då väntas missnöjet på läktaren växa.",
+         "t": "Supportrarna oroar sig för att Lewis-Skelly säljs. Han är den ende mittfältaren som kan bära laget om tre–fyra år, och klubben behöver redan köpa två mittfältare under den tiden.",
          "s": "o",
          "podd": [
-          "Online Gooner"
+          "Arseblog Arsecast, The Arsenal Podcast"
          ],
          "datum": [
-          "2027-01-02"
+          "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Online Gooner ser man Ipswich som ett prov för Mikel Arteta: låter han Lewis-Skelly stå utanför i en match som borde bli bekväm misstänker supportrarna ren stolthet, och då väntas missnöjet på läktaren växa.",
-      "Argumentet är enkelt: laget har inte förlorat en ligamatch när han har startat centralt. Alla köper det inte, och en supporter påminner om att farten inte räckte när han spelade vänsterback.",
-      "På NOT606 beskrivs till och med segrarna som nervösa, med ett lag som går i ”tvåans eller treans växel”. Chanserna att avgöra missas, och sedan får laget darra sig igenom slutminuterna."
+      "Arsenal leder ligan, men i podden Arsecast beskriver man en ”allmän, lågmäld misstro” mot ett lag som släpper in mål i nästan varje match. En seger räcker inte för att vända stämningen: leder laget inte med 2–0 i halvtid blir många missnöjda.",
+      "Samtidigt växer frågan om Myles Lewis-Skelly. På bortasektionen mot Fulham sjöngs hans namn sedan han hamnat utanför matchtruppen, både som stöd och, enligt podden, som en passivt aggressiv pik mot Mikel Arteta.",
+      "På forumet Online Gooner ser man Ipswich som ett prov. Står Lewis-Skelly utanför igen i en match som borde bli enkel misstänker man att det är av stolthet, och då väntas missnöjet på läktaren växa."
      ],
      "citat": {
-      "sagt": "Att vi fortfarande ligger etta fast vi har varit usla i månader beror på säsongsstarten.",
-      "vem": "SteveO 35",
-      "podd": "Online Gooner",
+      "sagt": "Det känns som att vi alldeles för ofta ligger i tvåans eller treans växel och leker med maten.",
+      "vem": "BrunelGunner",
+      "podd": "NOT606",
       "typ": "forum",
       "datum": "2026-12-30"
      },
      "namn": [
+      "Myles Lewis-Skelly",
       "Mikel Arteta",
       "Lewis-Skelly"
      ],
-     "paSpel": "Ett test för Arteta: Lewis-Skelly tillbaka, annars surnar läktaren."
+     "paSpel": "Ett prov för Arteta: tillbaka med Lewis-Skelly, eller stoltheten före läktaren?"
     },
     {
      "lag": "Ipswich Town",
      "kallor": [
+      {
+       "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
+       "avsnitt": "681: Kings of Anglia - Can Town recover from Chelsea collapse? Plus our big January transfer window preview",
+       "datum": "2026-12-31",
+       "adress": "https://audioboom.com/posts/8999981",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Will we get it up the Arsenal? · Transfers 2026/27 · Chelski at home",
@@ -663,15 +673,15 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "TWTD tror att Aluko kan gå över till en femmannaförsvar med Jacob Greaves, Dara O'Shea och Issa Diop centralt och Abdoul Ouattara och Leif Davis som wingbackar. Christian Walton står i mål.",
-         "s": "h",
+         "t": "Alex Jones skulle spela med tre mittbackar, O'Shea, Diop och Greaves, och ha Enciso centralt bakom Maeda och Emersonn, eftersom en backlinje på fyra blir sönderkörd av Arsenal. Han tror ändå att tränaren kör 4-2-3-1 med Florentino och Emersonn in.",
+         "s": "o",
          "podd": [
-          "TWTD"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2027-01-02"
+          "2026-12-31"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       },
@@ -679,37 +689,48 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Laget släpper in inlägg hela tiden, eftersom yttrarna lämnas ensamma mot sina gubbar. När Ipswich själva kommer ut på kanten blir spelaren direkt dubbelbevakad och spelad ur matchen.",
+         "t": "Enligt värdarna är det inte anfallarnas fel i första hand. Oavsett om Akpom, Emersonn eller Flemming spelar lämnas niàn helt isolerad, och det är ett problem för hela laget.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-30"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Målvakten Christian Walton räddar bra på skott men går aldrig ut och tar bollen på fasta situationer. Flera supportrar vill hellre se Kjell Scherpen i mål.",
+         "t": "Enciso var taggad efter att ha petats mot Brentford och jobbade, men värdarna menar att han är en lyxspelare som laget inte har råd med mot de bästa lagen. Han slarvade också bort bevakningar på fasta situationer.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-30"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Leif Davis var lysande i säsongens början men dalade när O'Neil tog in Philogene framför honom. Han behöver Daizen Maeda och Saša Lukić på sin sida och en vänsterfotad mittback bredvid sig.",
+         "t": "Tre av Chelseas fyra mål kom på fasta situationer. Värdarna ser samma mönster vecka efter vecka: försvararna står stilla, ingen tar löpningarna, och laget verkar fortfarande inte veta hur det ska försvara sig.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Christian Walton var bäst på plan trots fyra insläppta mål. Han gjorde nio räddningar, och det sticker ut när klubben letar ny målvakt och både Scherpen och Palmer vill bort.",
+         "s": "h",
+         "podd": [
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -717,26 +738,26 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Ilskan riktas mot vd:n Mark Ashton, som styr värvningarna. Supportrarna menar att laget ser sämre ut nu, efter 350 miljoner pund på två år, än när klubben senast var i ligan.",
+         "t": "Laget har bara tagit två poäng sedan början av november. Supportrarna känner igen nedflyttningssäsongen för två år sedan: individuella misstag och ett lag som bara orkar hänga med i några minuter åt gången.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-30"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Supportrarna ser tecken på att spelarna redan har börjat ge upp, fast laget bara ligger tre poäng från säker mark. De tror att de flesta lämnar om laget åker ur.",
+         "t": "Värdarna är oense. Den ene tror inte att varken ny tränare eller värvningar vänder trenden. Den andre menar att truppen på pappret håller för att klara sig kvar, om bara rätt tränare får ut formen ur spelarna igen.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star"
          ],
          "datum": [
-          "2026-12-30"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -753,37 +774,28 @@
           "2026-12-30"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna ser inget bra sätt att spela mot Arsenal. Laget kan inte försvara sig djupt, och att spela öppet vore självmord.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På NOT606 har man redan avskrivit lördagen som en match utan förväntningar. Oron gäller i stället Coventry hemma på onsdag, så tandlöst är laget framåt.",
-      "Mot Arsenal ser supportrarna ingen väg: laget klarar inte att stå lågt, och att gå på öppet vore ”självmord”. Värre är känslan att spelarna redan har börjat ”lägga ner verktygen”, fast laget bara ligger tre poäng från säker mark.",
-      "Ilskan riktas mot vd:n Mark Ashton, som styr värvningarna och enligt supportrarna har byggt en dyr trupp som ser sämre ut än förra gången klubben var i ligan."
+      "I Ipswich har man redan avskrivit lördagen. På forumet NOT606 kallar supportrarna Arsenalmatchen en match utan förväntningar, och oron gäller i stället Coventry hemma på onsdag.",
+      "Där ser man också tecken på att spelarna har börjat ”lägga ner verktygen”, och i podden Kings of Anglia känner man igen den senaste nedflyttningssäsongen: individuella misstag och ett lag som bara hänger med några minuter åt gången.",
+      "Målvakten Christian Walton delar läktaren. I podden var han bäst på plan med nio räddningar mot Chelsea, medan flera på forumet hellre ser Kjell Scherpen i mål eftersom Walton aldrig går ut och tar bollen på fasta situationer."
      ],
      "citat": {
-      "sagt": "Vi försvarar bara man mot man på kanterna och släpper in inlägg hela tiden.",
-      "vem": "San Diego",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-12-30"
+      "sagt": "Men gör man rätt är det en bra trupp. Den är tillräckligt bra. Det står jag för.",
+      "vem": null,
+      "podd": "Kings of Anglia - Ipswich Town podcast from the EADT and Ipswich Star",
+      "typ": "podd",
+      "datum": "2026-12-31"
      },
      "namn": [
-      "Mark Ashton"
+      "Christian Walton",
+      "Kjell Scherpen",
+      "Walton"
      ],
-     "paSpel": "Inte mycket: oron gäller hemmamatchen mot Coventry på onsdag."
+     "paSpel": "Inte mycket: det är Coventry hemma på onsdag som oroar."
     }
    ]
   },
