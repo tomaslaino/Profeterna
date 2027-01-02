@@ -15,29 +15,29 @@
   "401882753",
   "401876367"
  ],
- "skriven": "2027-01-02T09:43:54.135Z",
+ "skriven": "2027-01-02T13:06:21.940Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-14.1",
- "underlag": "2027-01-02T09:39:32.249Z",
+ "underlag": "2027-01-02T12:57:36.422Z",
  "rubrik": {
   "id": "401879181",
   "kick": "LIVERPOOL",
   "rad": [
    [
-    "MAGVIRUS",
+    "ISAK HAR",
+    0
+   ],
+   [
+    "BLIVIT",
+    0
+   ],
+   [
+    "BEKVÄM",
     1
-   ],
-   [
-    "SLÅR TILL",
-    0
-   ],
-   [
-    "I LIVERPOOL",
-    0
    ]
   ],
-  "under": "”En del av spelarna ser ut som om de springer i sirap.” (Solid Air, NOT606)",
-  "plus": "FULHAMFANS FRUKTAR EN POÄNG",
-  "plusId": "401879179"
+  "under": "”Just nu är jag faktiskt lite desillusionerad över honom.” Conor, The Anfield Wrap",
+  "plus": "ARSENALLÄKTAREN PIKAR ARTETA",
+  "plusId": "401879185"
  }
 }
