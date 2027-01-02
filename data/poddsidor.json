@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T11:55:17.664Z",
+ "uppdaterad": "2027-01-02T12:28:26.237Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2419,14 +2419,21 @@
     "Mansfield Town"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:39:32.249Z",
-   "rubrik": "Trötta Cambridge väntar på att Lavery ska kliva in",
+   "skriven": "2027-01-02T12:17:17.540Z",
+   "rubrik": "Mansfields problem: en match är nittio minuter lång",
    "ingress": null,
-   "summering": "Cambridge går in med slitna ben och ett spel som bara lossnade när Shayne Lavery kom in.",
+   "summering": "Cambridge står och faller med när Lavery kommer in, och fruktar ett lag i kris som någon gång måste vinna. Mansfield har en trupp som tröttnar efter en timme och en läktare som tröttnar på Clough.",
    "delar": [
     {
      "lag": "Cambridge United",
      "kallor": [
+      {
+       "podd": "Under The Abbey Stand",
+       "avsnitt": "Good Knight 2026",
+       "datum": "2026-12-30",
+       "adress": "https://www.undertheabbeystand.com/p/good-knight-2026",
+       "typ": "podd"
+      },
       {
        "podd": "Cambridge Fans United",
        "avsnitt": "CUFC 1 v 0 Doncaster Rovers, 29th December 2026 - by Andrew Stephen | Cambridge Fans United",
@@ -2453,78 +2460,248 @@
        ]
       },
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Båda värdarna vill se Owen Moxon från start efter inhoppet mot Doncaster. Harris har sagt att Moxon är bra när laget styr matchen, och mot Mansfield väntar de sig mycket boll och ett försvar som ska brytas ner.",
+         "s": "o",
+         "podd": [
+          "Under The Abbey Stand"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Flera spelare ser trötta och slitna ut, särskilt Cathal Heffernan, som skribenten anser behöver vila. Truppen är hårt pressad av att spela för fullt hela tiden.",
-         "s": "h",
-         "podd": [
-          "Cambridge Fans United"
-         ],
-         "datum": [
-          "2026-12-30"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Shayne Lavery kom in efter paus och lyfte hela laget. Passningsspelet tog fart och han slog inlägget till segermålet. Skribenten utsåg honom till matchens lirare och menar att laget behöver honom.",
+         "t": "Planen att hålla matchen jämn och sedan byta in Shayne Lavery fungerar ibland, men supportrarna tvivlar på att den håller i längden. Utan Lavery på planen går laget knappt framåt, och bristen på bredd i anfallet kan kosta playoffplatsen.",
          "s": "o",
          "podd": [
-          "Cambridge Fans United"
+          "Under The Abbey Stand"
          ],
          "datum": [
           "2026-12-30"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "I första halvlek mot Doncaster, och även borta mot Notts County, övergav laget sitt passningsspel och sparkade långt och jagade. Självförtroendet var lågt när matchen började.",
+         "t": "I första halvlek mot Doncaster föll Dominic Ball ner som en tredje mittback bredvid Heffernan och Watts. När Moxon kom in för den skadade McLoughlin spelade Ball några meter högre, och den lilla ändringen gav laget fart och tempo.",
          "s": "h",
          "podd": [
-          "Cambridge Fans United"
+          "Under The Abbey Stand"
          ],
          "datum": [
           "2026-12-30"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Enligt skribenten ser laget alltid bättre ut när Pelly Ruddock Mpanzu är på planen, tack vare hans klass och spelförståelse.",
+         "t": "Shayne Lavery är inte längre bara en straffområdesspelare. Han faller djupt, springer i kanalerna, särskilt på vänsterkanten, och startar anfallen. Hans inlägg och passningar tillbaka har gett flera mål. Supportrarna undrar om han i dag snarare är offensiv mittfältare än nia.",
          "s": "o",
          "podd": [
-          "Cambridge Fans United"
+          "Under The Abbey Stand"
          ],
          "datum": [
           "2026-12-30"
          ],
-         "typ": "media"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna ser förmågan att resa sig direkt efter en förlust som lagets största styrka under Neil Harris. Med liten budget tävlar Cambridge med mentalitet och sammanhållning, och därför blir en dålig förlust aldrig en lång svit utan poäng.",
+         "s": "o",
+         "podd": [
+          "Under The Abbey Stand"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna är oense om hur långt laget kan nå. Den ene är nöjd med nionde plats och tror inte på en kamp om playoff i vår. Skälen är att konkurrenterna kan förstärka mer i januari och att laget inte vinner flera matcher i rad.",
+         "s": "o",
+         "podd": [
+          "Under The Abbey Stand"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Mansfield ser ut som den lättaste av helgmatcherna, men supportrarna är nervösa just för att Mansfield inte har vunnit på tio ligamatcher. De har sett det förr: ett lag i kris som vänder det mot Cambridge.",
+         "s": "o",
+         "podd": [
+          "Under The Abbey Stand"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Shayne Lavery kom in efter paus mot Doncaster och lyfte hela laget: passningsspelet tog fart, och det var hans inlägg som gav segermålet. Fansajten Cambridge Fans United utsåg honom till matchens lirare och konstaterar torrt att ”vi behövde Lavery”.",
-      "Innan han kom in var det samma visa som borta mot Notts County, med långa bollar, jakt och lågt självförtroende från start.",
-      "Ännu mer oroar tröttheten. Shane McLoughlin hade sett sliten ut länge innan han fick kliva av skadad, och skribenten vill att Cathal Heffernan får vila."
+      "I podden Under The Abbey Stand undrar man om Shayne Lavery numera är mer offensiv mittfältare än nia. Han faller djupt, springer i kanalerna till vänster och startar anfallen, och utan honom går laget knappt framåt.",
+      "Mot Doncaster kom han in efter paus och slog inlägget till segermålet, och Cambridge Fans United skriver att laget ”lyftes synbart”. Planen att hålla matchen jämn och byta in honom tror supportrarna inte håller i längden.",
+      "Mest nervösa gör dem Mansfields tio ligamatcher utan seger. De har sett lag i kris vända det mot Cambridge förr."
      ],
      "citat": {
-      "sagt": "i första halvlek, precis som på Meadow Lane, sparkade vi långt och jagade och glömde hur man spelar fotboll.",
+      "sagt": "De har inte vunnit på tio matcher. Som fotbollsfan skrämmer det mig, för någon gång måste de vinna.",
       "vem": null,
-      "podd": "Cambridge Fans United",
-      "typ": "media",
+      "podd": "Under The Abbey Stand",
+      "typ": "podd",
       "datum": "2026-12-30"
      },
      "namn": [
-      "Shayne Lavery",
-      "Shane McLoughlin",
-      "Cathal Heffernan"
-     ]
+      "Shayne Lavery"
+     ],
+     "paSpel": "Att slippa bli laget som bryter Mansfields långa svit utan seger."
     },
     {
      "lag": "Mansfield Town",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "Mansfield Matters Podcast",
+       "avsnitt": "SE10EP18 The end of...?",
+       "datum": "2026-12-31",
+       "adress": "https://shows.acast.com/mansfield-matters/episodes/6b36428e38d34a4372218bc0",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Enligt supportrarna är truppen gammal och otränad och klarar inte två halvlekar. Laget hänger med i första halvlek och faller ihop efter ungefär en timme, när spelare tar slut eller skadar sig.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Tidigare svackor under Clough hade alltid något ljus, som nollor eller oavgjorda matcher. Nu saknar laget farten för att hänga kvar i matcherna, och därför är oron större den här gången.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Trebackslinjen blir en djup femmannaförsvar med för lågt block, och utan fart kommer laget aldrig ur det. Jim Evans vill gå över till en fyrbackslinje direkt för att flytta upp laget.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "De dyra namnvärvningarna saknar den arbetsmoral som League One kräver. Jonathan Russell ses som den tydligaste: han kastar sig sällan in, drar sig för att skjuta och lägger hellre av bollen.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna är oense. En av dem säger att laget åker ur med den här truppen om inte januarifönstret ger nytt blod och spelare som Bolton, Hewitt och Maris skickas iväg. Jim Evans och Alan Wilson är säkra på att laget klarar sig kvar.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "För första gången under Cloughs tid har stämningen surnat, med rop på att Clough och Garner ska gå och sånger om att spelarna inte är värda tröjan. Alan Wilson menar att det är en minoritet.",
+         "s": "h",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Clough får inte sparken, men en av supportrarna tror att det här är hans sista säsong och att han har nått vägs ände. Ägarna, som styr klubben från Algarve, borde redan ha en plan för vem som tar över.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Med frånvarande ägare och utan någon ovanför tränaren ställs inga krav på ledningen. Allt har blivit för trevligt och mysigt i klubben, och David Sharps öga för värvningar saknas.",
+         "s": "o",
+         "podd": [
+          "Mansfield Matters Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I Mansfield Matters Podcast beskriver man en gammal trupp utan kondition. Laget hänger med i första halvlek och faller ihop efter ungefär en timme, när spelarna tar slut eller skadar sig.",
+      "Oron är större än i tidigare svackor under Clough, för nu saknas farten att ens hänga kvar i matcherna. För första gången under hans tid har stämningen surnat, med rop på att Clough och Garner ska gå.",
+      "Sparken väntas inte, men en supporter tror att detta är Cloughs sista säsong."
+     ],
+     "citat": {
+      "sagt": "Med truppen i det skick den är i nu, om jag ska vara brutalt ärlig, så åker vi ur.",
+      "vem": null,
+      "podd": "Mansfield Matters Podcast",
+      "typ": "podd",
+      "datum": "2026-12-31"
+     },
+     "namn": [
+      "Clough",
+      "Garner"
+     ],
+     "paSpel": "Tålamodet med Clough, nu när läktaren för första gången har börjat surna."
     }
    ]
   },
@@ -2537,14 +2714,21 @@
     "Burton Albion"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:39:54.282Z",
-   "rubrik": "Reserven O'Connell har blivit Stockports hjärta",
+   "skriven": "2027-01-02T12:28:26.237Z",
+   "rubrik": "Stockport ser bättre ut när Norwood går av",
    "ingress": null,
-   "summering": "Stockport har fått en oväntad ledare bakåt i O'Connell, men supportrarna grubblar över bytet av Diamond och oroar sig för ryktena kring Norwood.",
+   "summering": "Kring Stockport handlar allt om Norwood: är han fortfarande självskriven, och varför växer Bate och Wood när han inte är med?",
    "delar": [
     {
      "lag": "Stockport County",
      "kallor": [
+      {
+       "podd": "SK3 TV",
+       "avsnitt": "#124: Bradford, A Festive Perineum and 92% Jelly Beans",
+       "datum": "2026-12-29",
+       "adress": "https://shows.acast.com/sk3-tv/episodes/124-bradford-a-festive-perineum-and-92-jelly-beans",
+       "typ": "podd"
+      },
       {
        "podd": "The Scarf My Father Wore",
        "avsnitt": "County 1 Huddersfield 1",
@@ -2578,17 +2762,6 @@
           "2027-01-01"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Bland supportrarna går det rykten om Oliver Norwood, och skribenten är orolig för dem. Vad ryktena gäller sägs inte.",
-         "s": "h",
-         "podd": [
-          "The Scarf My Father Wore"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -2596,48 +2769,95 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Eoghan O'Connell kom in som reserv men har blivit backlinjens hjärta och håller enligt skribenten minst betyget 8 av 10 varje vecka. Lewis Bate var också utmärkt igen.",
+         "t": "Laget har sett bättre ut när Oliver Norwood har bytts ut eller suttit på bänken. Värdarna är oense om vad det betyder: en undrar om han inte längre är självskriven, den andra ser det som rotation och avfärdar ryktet om en konflikt med McNulty.",
          "s": "o",
          "podd": [
-          "The Scarf My Father Wore"
+          "SK3 TV"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-29"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Jack Diamond fortsätter att imponera och kallas lagets bästa bollförare. Att han byttes ut mot Benoný Andrésson när laget behövde hålla bollen ifrågasätts.",
+         "t": "Harry Wood har fått en roll lite längre bak på mittfältet, och värdarna tycker att han ser ännu bättre ut där än tidigare under hösten.",
          "s": "o",
          "podd": [
-          "The Scarf My Father Wore"
+          "SK3 TV"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-29"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Lewis Bate kliver fram mer när Norwood inte står på planen. Borta mot Oxford var han mer aggressiv och drev bollen framåt, vilket han sällan gör annars.",
+         "s": "h",
+         "podd": [
+          "SK3 TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Många supportrar vill ha en bollvinnare på mittfältet i januarifönstret. Värdarna menar att laget har bollen så mycket att det är bättre med spelare som Bate, Wood och Norwood som styr spelet och håller i bollen.",
+         "s": "o",
+         "podd": [
+          "SK3 TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna är mycket nöjda med McNulty som ledare och ansikte utåt. De tycker att hans stora idéer och visioner syns i hur laget spelar och att han har byggt en kultur av sammanhållning.",
+         "s": "o",
+         "podd": [
+          "SK3 TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Kritiken att laget saknar tuffhet avfärdas av värdarna. De påpekar att laget leder serien och har minst antal gula kort i divisionen, och att man kan vinna utan att spela fult.",
+         "s": "o",
+         "podd": [
+          "SK3 TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Eoghan O'Connell kom som reserv men har blivit hjärtat i Stockports backlinje, och på fansajten The Scarf My Father Wore anses han värd minst 8 av 10 varje vecka. Även Lewis Bate var utmärkt igen.",
-      "Mer omdiskuterat är att Jack Diamond, lagets bästa bollförare, byttes ut mot Benoný Andrésson i tisdags just när laget behövde hålla i bollen och flytta upp spelet. Det skedde mot Huddersfield, i en match som Stockport avslutade med nio man.",
-      "Sedan är det ryktena om Oliver Norwood: vad de gäller sägs inte, men skribenten ”gillar inte” dem."
+      "I podden SK3 TV säger man det rakt ut: County har sett bättre ut när Oliver Norwood har gått av, ”vilket är galet”. Värdarna är oense om han inte längre är självskriven eller om det bara är rotation. Den ene avfärdar ryktet om en konflikt med McNulty, men på fansajten The Scarf My Father Wore gillar skribenten inte ryktena om Norwood.",
+      "Utan honom kliver Lewis Bate fram och driver bollen framåt, som borta mot Oxford. Harry Wood har flyttats lite längre bak och ser där ännu bättre ut än under hösten."
      ],
      "citat": {
-      "sagt": "Det röda kortet vände matchen, men jag tycker synd om Gordon – han var dömd hur han än gjorde.",
-      "vem": "Dave Philbin",
-      "podd": "The Scarf My Father Wore",
-      "typ": "media",
-      "datum": "2027-01-01"
+      "sagt": "Vi toppar serien och har minst gula kort i divisionen. Om det betyder att vi saknar ballar, så tack för det.",
+      "vem": null,
+      "podd": "SK3 TV",
+      "typ": "podd",
+      "datum": "2026-12-29"
      },
      "namn": [
-      "Eoghan O'Connell",
+      "Oliver Norwood",
+      "McNulty",
       "Lewis Bate",
-      "Jack Diamond",
-      "Benoný Andrésson",
-      "Oliver Norwood"
+      "Harry Wood"
      ]
     },
     {
