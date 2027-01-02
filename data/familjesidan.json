@@ -15,35 +15,35 @@
   "401882753",
   "401876367"
  ],
- "skriven": "2027-01-02T09:44:18.724Z",
+ "skriven": "2027-01-02T13:06:50.633Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2027-01-02T09:39:32.249Z",
- "rubrik": "En gammal tränare kommer hem, en ny väntar och två sitter löst",
+ "underlag": "2027-01-02T12:57:36.422Z",
+ "rubrik": "Tre tränare sitter löst, och Brest väntar på en gammal arkitekt",
  "notiser": [
   {
-   "slag": "tillforordnad",
-   "lag": "Plymouth Argyle",
-   "namn": "Nancekivell",
-   "text": "leder Argyle i det som nästan säkert blir den sista matchen innan klubben presenterar en ny huvudtränare. Supportrarna tror inte att han har drivit ut vanmakten från Cleverley-tiden."
-  },
-  {
    "slag": "aterseende",
-   "lag": "Crystal Palace",
-   "namn": "Thomas Frank",
-   "text": "återvänder till Gtech Community Stadium som tränare för Crystal Palace, som han tog över i mitten av november. Det svider för Palacesupportrarna att Brentford ändå blev starkare utan honom."
+   "lag": "Marseille",
+   "namn": "Lorenzi",
+   "text": "ställs med Marseille mot Brest, där många ser honom som en av arkitekterna bakom framgångsåren. Flera vill hylla honom från läktaren och ändå slå hans nya klubb."
   },
   {
    "slag": "sitter_lost",
    "lag": "Fulham",
    "namn": "Arbeloa",
-   "text": "leder ett Fulham där många supportrar vill att beslutet att sparka honom redan är fattat. Calvin Bassey och Sander Berge har däremot offentligt ställt sig bakom honom."
+   "text": "sitter kvar trots att medier och många supportrar kräver att han får sparken. En supporter tror att klubben redan hade sparkat honom om den inte tänkte ha kvar honom genom transferfönstret."
   },
   {
    "slag": "sitter_lost",
-   "lag": "Nottingham Forest",
-   "namn": "Oliver Glasner",
-   "text": "möter Fulham i vad supportrarna kallar ett lackmustest. Spelar Forest som mot Sunderland, Coventry eller Palace tror de att förtroendet för honom på läktaren tar allvarlig skada."
+   "lag": "Mansfield Town",
+   "namn": "Clough",
+   "text": "har för första gången under sin tid i klubben hört rop på att han och Garner ska gå. Han får inte sparken, men en supporter tror att det här blir hans sista säsong."
+  },
+  {
+   "slag": "sitter_lost",
+   "lag": "Gillingham",
+   "namn": "Gareth Ainsworth",
+   "text": "har en oklar framtid i klubben enligt supportrarna. De vill inte se några permanenta värvningar i januari så länge det inte är bestämt vem som leder laget nästa säsong."
   }
  ]
 }
