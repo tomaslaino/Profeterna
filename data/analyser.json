@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T09:00:26.007Z",
+ "uppdaterad": "2027-01-02T09:01:57.717Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -4286,6 +4286,95 @@
     "version": "2026-11-16.1",
     "writtenAt": "2027-01-02T08:53:44.532Z",
     "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879178",
+   "match": "Sunderland – Hull City",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T09:01:19.756Z",
+   "text": "Hull saknar sin anfallare, och det har märkts\n\nHull City låg sexa i ligan när Oli McBurnie fick en smäll på låret mot Tottenham. Sedan dess har laget tagit en poäng på tre matcher och släppt in fem mål mot Leeds. På lördag väntar Sunderland, som har svårt att göra mål.\n\nDen 14 december vann Hull med 2–0 mot Tottenham. McBurnie gjorde sitt sjunde mål i sin sjunde match i högsta serien, men han byttes ut i andra halvlek efter en smäll mot låret från Marcos Senesi [1]. Tränaren Sergej Jakirovic sa om sin anfallare att han ”was fighting with their two centre-backs during the first half”, och om skadorna sa han bara ”I'm used to it” [1]. Enligt The Telegraph befarade klubben att han skulle bli borta i tre till fyra veckor [1]. Utan honom förlorade Hull med 1–2 mot Manchester City, spelade 1–1 mot Liverpool och förlorade med 0–5 hemma mot Leeds. Alternativen som nämndes var Ilyas Ansah, som kunde få sin första start för klubben, och Mohamed-Ali Cho [1]. Ett lag som står med en ny man längst fram slutar lätt att slå inläggen. Det ser du redan på uppvärmningen.\n\nSunderland har ett annat problem. Laget har gjort 16 mål på 18 ligamatcher, och det är sju mål färre än chanserna var värda. Skotten kommer för ofta utanför straffområdet, och inhopparna har gjort ett enda mål på hela säsongen. Enzo Le Fée är tillbaka efter en lång frånvaro, och han behövs i ett lag som har fått klara sig utan Xhaka, Brobbey, Diarra och Talbi. Senaste mötet mellan lagen var i september, då Sunderland vann med 1–0 i ligacupen. De tre mötena före det slutade också 1–0. I Grusnäs hade vi en säsong då varje match slutade så, och till slut tog vi ut straffskytten redan på tisdagen.\n\nTipset: 1X (Etta, försiktigt)\n\nPrognosen ger Sunderland något mindre chans än marknaden gör. Sunderland skapar mer än målen visar, och så brukar det jämna ut sig. Hull har å sin sida gjort fler mål och släppt in färre än chanserna var värda. Utan McBurnie har Hull varit ett sämre lag [1]. Det som talar tydligast mot Sunderland är att laget nästan aldrig vänder en match. När motståndaren har gjort första målet har det blivit en enda vinst på 15 matcher, och bänken ger inga mål. Hulls målvakt har dessutom räddat ovanligt mycket på sistone. Jag ringar in etta och kryss och låter tvåan stå.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Hull saknar sin anfallare, och det har märkts",
+   "lead": "Hull City låg sexa i ligan när Oli McBurnie fick en smäll på låret mot Tottenham. Sedan dess har laget tagit en poäng på tre matcher och släppt in fem mål mot Leeds. På lördag väntar Sunderland, som har svårt att göra mål.",
+   "paragraphs": [
+    "Den 14 december vann Hull med 2–0 mot Tottenham. McBurnie gjorde sitt sjunde mål i sin sjunde match i högsta serien, men han byttes ut i andra halvlek efter en smäll mot låret från Marcos Senesi [1]. Tränaren Sergej Jakirovic sa om sin anfallare att han ”was fighting with their two centre-backs during the first half”, och om skadorna sa han bara ”I'm used to it” [1]. Enligt The Telegraph befarade klubben att han skulle bli borta i tre till fyra veckor [1]. Utan honom förlorade Hull med 1–2 mot Manchester City, spelade 1–1 mot Liverpool och förlorade med 0–5 hemma mot Leeds. Alternativen som nämndes var Ilyas Ansah, som kunde få sin första start för klubben, och Mohamed-Ali Cho [1]. Ett lag som står med en ny man längst fram slutar lätt att slå inläggen. Det ser du redan på uppvärmningen.",
+    "Sunderland har ett annat problem. Laget har gjort 16 mål på 18 ligamatcher, och det är sju mål färre än chanserna var värda. Skotten kommer för ofta utanför straffområdet, och inhopparna har gjort ett enda mål på hela säsongen. Enzo Le Fée är tillbaka efter en lång frånvaro, och han behövs i ett lag som har fått klara sig utan Xhaka, Brobbey, Diarra och Talbi. Senaste mötet mellan lagen var i september, då Sunderland vann med 1–0 i ligacupen. De tre mötena före det slutade också 1–0. I Grusnäs hade vi en säsong då varje match slutade så, och till slut tog vi ut straffskytten redan på tisdagen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sports Mole",
+     "title": "Oli McBurnie injury: Games Hull City star could miss as new details emerge after Spurs heroics",
+     "url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/news/no-christmas-cheer-for-hull-as-mcburnie-injury-details-emerge-after-spurs-heroics_611256.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Sunderland något mindre chans än marknaden gör. Sunderland skapar mer än målen visar, och så brukar det jämna ut sig. Hull har å sin sida gjort fler mål och släppt in färre än chanserna var värda. Utan McBurnie har Hull varit ett sämre lag [1]. Det som talar tydligast mot Sunderland är att laget nästan aldrig vänder en match. När motståndaren har gjort första målet har det blivit en enda vinst på 15 matcher, och bänken ger inga mål. Hulls målvakt har dessutom räddat ovanligt mycket på sistone. Jag ringar in etta och kryss och låter tvåan stå.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Etta, försiktigt",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sports Mole",
+      "title": "Oli McBurnie injury: Games Hull City star could miss as new details emerge after Spurs heroics",
+      "url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/news/no-christmas-cheer-for-hull-as-mcburnie-injury-details-emerge-after-spurs-heroics_611256.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T09:01:19.756Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": true
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Hull låg sexa när anfallaren McBurnie fick en smäll på låret, och sedan dess har laget tagit en poäng på tre matcher och förlorat med 0–5 hemma mot Leeds. Han hade gjort sju mål på sju matcher. Nu står en kille längst fram som kanske startar för första gången, och då vet ingen vart bollen ska. Ett lag som saknar sin fasta punkt i anfallet blir ett lag utan plan.",
+     "Sunderland gör för få mål, det erkänner jag. De har gjort 16 på 18 matcher och skjuter för mycket utifrån. Men de skapar mer än så. Senaste mötet vann Sunderland med 1–0, och de tre före det slutade också 1–0. Sunderland behöver bara ett mål, och Hull har inte det som krävs för att göra två. Solklart, jag ringar in en etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "1–0",
+    "tips": "2027-01-02T09:01:19.756Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är det kört",
+      "Solklart"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T09:01:51.113Z",
+    "attempts": 2
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
