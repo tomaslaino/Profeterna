@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T12:28:26.237Z",
+ "uppdaterad": "2027-01-02T12:36:37.905Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2877,16 +2877,153 @@
     "Bristol Rovers"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:40:23.010Z",
-   "rubrik": "Rovers har knappt mittbackar kvar – och Mola kan gå",
+   "skriven": "2027-01-02T12:36:37.905Z",
+   "rubrik": "Northampton oroar sig för att bli svitbrytaren igen",
    "ingress": null,
-   "summering": "Bristol Rovers lutar sig mot Clinton Mola i en sönderskadad backlinje, samtidigt som frågan om hans framtid skaver under hela januarifönstret.",
+   "summering": "Maynard har vunnit tillbaka läktaren i Northampton, men målen saknas fortfarande. Rovers kommer med ett sönderskadat mittförsvar och en Mola som kanske snart är på väg bort.",
    "delar": [
     {
      "lag": "Northampton Town",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "It's All Cobblers To Me - Northampton Town Podcast",
+       "avsnitt": "Northampton Town 1-0 Cheltenham Town | MATCH REVIEW",
+       "datum": "2026-12-30",
+       "adress": "https://podcasts.apple.com/gb/podcast/its-all-cobblers-to-me-northampton-town-podcast/id1436309214?uo=4",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Joe Wormleighton bars av på bår mot Cheltenham och värdarna vet inte hur allvarligt det är. Det vore ett hårt slag, eftersom de räknar honom och Owen Dale som säsongens klart bästa spelare.",
+         "s": "b",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Elliott List gör sitt bästa som ensam anfallare men är enligt värdarna felplacerad. Med sin snabbhet skulle han passa bättre på kanten mittemot Owen Dale, med Matthew Warhurst eller en ny specialist på topp.",
+         "s": "o",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna tycker att Maynard redan har gjort laget mindre förutsägbart. Under Hogg var det endimensionellt och lätt att slå. Nu finns en riktning och en vilja att ändra taktik under matchens gång, även om mycket inte lyckas än.",
+         "s": "o",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Måltorkan sätter press på hela laget. I straffområdet tar spelarna en touch för mycket av ren nervositet, och backlinjen och målvakten Zach Jeacock vet att de inte har råd att släppa in något.",
+         "s": "h",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Mittfältet var mer närvarande när Connor Lemonheigh-Evans flyttades upp i banan och Wormleighton fick spela på kanten. Värdarna förstår inte varför Wormleighton inte hade startat tidigare under Maynard.",
+         "s": "o",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Att spelet har blivit så mycket bättre under Maynard ser en av värdarna som ett bevis för det hen fick kritik för att säga tidigare: att spelarna inte gav allt under förre tränaren.",
+         "s": "o",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Segern ses som en vändpunkt för stämningen bland fansen, inte nödvändigtvis på planen. Under hela 2026 har supportrarna saknat en koppling till tränaren, och Maynards kontakt med läktaren efter slutsignalen gav dem den.",
+         "s": "o",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Bristol Rovers har inte vunnit sedan november, men just därför är supportrarna oroliga. Northampton har för vana att bli laget som bryter andras svita utan seger.",
+         "s": "o",
+         "podd": [
+          "It's All Cobblers To Me - Northampton Town Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Efter den senaste segern gick Maynard fram till läktaren, och i podden It's All Cobblers To Me kallar man det ”en vändpunkt för hur fansen känner”. Hela 2026 saknade supportrarna en koppling till tränaren, och nu har de fått den.",
+      "I spelet ser de en tydligare riktning och en tränare som vågar ändra taktik under matchens gång, även om mycket ännu inte sitter. Framför mål är det värre: spelarna tar en touch för mycket i straffområdet, av ren nervositet tror värdarna.",
+      "Därför oroar motståndet. Ett lag utan seger sedan november är precis den sortens lag som Northampton brukar hjälpa på fötter."
+     ],
+     "citat": {
+      "sagt": "Har man ingen annan att ringa kan man oftast lita på att Cobblers bryter ens svit utan seger.",
+      "vem": null,
+      "podd": "It's All Cobblers To Me - Northampton Town Podcast",
+      "typ": "podd",
+      "datum": "2026-12-30"
+     },
+     "namn": [
+      "Maynard"
+     ],
+     "paSpel": "Känns som en playoffmatch: förlust betyder nedflyttningsstrid på riktigt."
     },
     {
      "lag": "Bristol Rovers",
@@ -2995,18 +3132,14 @@
       }
      ],
      "text": [
-      "Bristol Rovers kan bli av med sin bästa spelare redan den här månaden. Bristol Live kallar Clinton Mola säsongens bästa i laget och undrar öppet om han lämnar i januarifönstret, eftersom kontraktet går ut i sommar.",
-      "Just nu behövs han mer än någonsin. Med Alfie Kilgour och Ciarán Kelly skadade och Ben Purrington tveksam är mittbackarna nästan slut, och tidningen tror att Mola flyttar in som vänster mittback.",
-      "Försvaret höll bättre mot Port Vale, men mittfältet med Ryan De Havilland, Shaqai Forde och Reiss Russell-Denny orkade inte hela vägen."
+      "Bristol Live tror att Clinton Mola, enligt tidningen lagets bästa spelare den här säsongen, får spela vänster mittback när både Alfie Kilgour och Ciarán Kelly är skadade och Ben Purrington är tveksam. Samtidigt går hans kontrakt ut i sommar, och tidningen frågar sig om han kan lämna redan i januarifönstret.",
+      "Längre fram är problemet ett annat: laget har gjort ett enda mål på de senaste 584 minuterna. Mot Port Vale tappade dessutom mittfältet greppet mot slutet."
      ],
      "namn": [
       "Clinton Mola",
       "Alfie Kilgour",
       "Ciarán Kelly",
-      "Ben Purrington",
-      "Ryan De Havilland",
-      "Shaqai Forde",
-      "Reiss Russell-Denny"
+      "Ben Purrington"
      ]
     }
    ]
