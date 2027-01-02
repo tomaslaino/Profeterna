@@ -1,412 +1,517 @@
 {
- "omgang": "2026-12-29-et2637",
+ "omgang": "2027-01-02-y5uj5a",
  "matcher": [
-  "401879192",
-  "401879186",
-  "401879190",
-  "401879194",
-  "401879191",
-  "401879189",
-  "401879187",
-  "401879188",
-  "401878730",
-  "401879193",
-  "401879674",
-  "401879670",
-  "401879669"
+  "401878729",
+  "401879185",
+  "401879184",
+  "401879181",
+  "401879179",
+  "401879178",
+  "401880019",
+  "401880021",
+  "401880016",
+  "401880670",
+  "401880673",
+  "401882753",
+  "401876367"
  ],
- "skriven": "2026-12-28T15:04:07.142Z",
+ "skriven": "2027-01-02T09:09:05.228Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-10.3",
+ "poddar": "f1b1a949faae,f2daa41a0f4e,f3856176b1ad,f42d02e71455,f47489501369,f49bc78364fa,f5a52fdb9757,f652583f02af,f6999b250afd,f6b99050947d,f9375e7edaad,fac1b02a9c61,faf2e9194350,fb109a254779,fdf70b0f2cfa,feede50f4e06,ff186996449c,ff6d3188a749,ff70a54433a5,ffa05e571cb4,m0903a75f4e4,m61455eb8243,m6f8907749de,m8b9e83e9e44,ma09ec85dc50,ma856de6f7b5,mbfaddf98887,mcd191f54f6e,md819bfb9a63,me4d983983ca,me667c7e46a6,meb1c87782ed,mf61bbe66ee1,mfdafdfb38bf",
  "notiser": [
   {
    "nr": 1,
-   "id": "401879192",
-   "match": "Everton – Manchester City",
-   "avspark": "2026-12-29T20:15:00.000Z",
-   "rubrik": "Everton utan Grealish mot hans egen klubb",
-   "text": "Everton har förlorat de två senaste ligamatcherna, senast 0–2 hemma mot Sunderland, och ligger 14:e med 18 poäng. Grealish får inte spela mot klubben som har lånat ut honom, och Nørgaard är borta med en hälseneskada. Manchester City är tvåa med 34 poäng efter 2–1 borta mot Newcastle, men saknar Kovačić. När lagen möttes i Everton i maj blev det 3–3.",
-   "kallor": [],
+   "id": "401878729",
+   "match": "AFC Bournemouth – Aston Villa",
+   "avspark": "2027-01-02T17:30:00.000Z",
+   "rubrik": "Villa utan Mings efter raset mot Liverpool",
+   "text": "Aston Villa saknar Tyrone Mings, som är avstängd efter det röda kortet mot Liverpool. Enligt fansajten Aston Villa News flyttar Taylor Harwood-Bellis in bredvid Pau Torres. Victor Lindelöf ska göra ett sent konditionstest. Efter 2–5 mot Liverpool ser supportrarna på forumet Vital Villa matchen som ett test. Bournemouth vann senast med 2–0 mot Crystal Palace men saknar den avstängde Christie och Gannon-Doak, som har hjärnskakning.",
+   "kallor": [
+    {
+     "source": "Aston Villa News",
+     "title": "Aston Villa News: Aston Villa predicted XI vs Bournemouth: Ibrahim Mbaye and defender axed in triple change",
+     "url": "https://www.astonvillanews.co.uk/match/aston-villa-predicted-xi-vs-bournemouth-ibrahim-mbaye-and-defender-axed-in-triple-change",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    },
+    {
+     "source": "Aston Villa Review",
+     "title": "Aston Villa Review: Aston Villa team news, predicted line-up, TV details and match preview for Premier League visit to Bournemouth",
+     "url": "https://www.astonvillareview.com/p/aston-villa-team-news-predicted-xi-bournemouth-premier-league?action=share",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    },
+    {
+     "source": "Vital Villa (supporterforum)",
+     "title": "Vital Villa: Bournemouth v Aston Villa - Saturday 2nd January 2027",
+     "url": "https://forums.vitalfootball.co.uk/threads/bournemouth-v-aston-villa-saturday-2nd-january-2027-5-30pm.152953/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    }
+   ],
    "lag": [
-    "Everton",
-    "Manchester City"
+    "AFC Bournemouth",
+    "Aston Villa"
    ],
    "bilder": [
     {
-     "fil": "everton-54e5651c.jpg",
-     "kalla": "ESPN",
-     "foto": "Mark Cosgrove/News Images/NurPhoto via Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50893298/everton-david-moyes-james-tarkowski-fans-boos"
-    },
-    {
-     "fil": "manchester-city-1e8ce5c5.jpg",
+     "fil": "afc-bournemouth-c6ae6a7b.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/crwyy9e2kjl4o"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c6wyynnqy145o"
+    },
+    {
+     "fil": "aston-villa-4f26585f.jpg",
+     "kalla": "ESPN",
+     "foto": "Oli SCARFF / AFP via Getty Images",
+     "sida": "http://www.espn.com/soccer/report/_/gameId/401878737"
     }
    ]
   },
   {
    "nr": 2,
-   "id": "401879186",
-   "match": "Tottenham Hotspur – Brighton & Hove Albion",
-   "avspark": "2026-12-29T19:30:00.000Z",
-   "rubrik": "Brighton kommer efter två raka 4–0",
-   "text": "Brighton är trea med 33 poäng och har vunnit med 4–0 i de två senaste ligamatcherna, mot Ipswich och borta mot Fulham. Dunk, Mitoma och Ferguson är skadade. Tottenham ligger elva med 23 poäng och vann senast med 1–0 mot Bournemouth. Fem spelare är borta: Sávio, Mudryk, Xavi, Odobert och Tosin, som väntas tillbaka den 6 januari.",
-   "kallor": [],
+   "id": "401879185",
+   "match": "Arsenal – Ipswich Town",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Arteta väntas rotera mot jumbon Ipswich",
+   "text": "Bloggen Arseblog tror att Mikel Arteta roterar inför tisdagens match mot Brentford, med Konsa i stället för Saliba och Zubimendi i stället för Rice. Supportrarna på forumet Online Gooner vill se Lewis-Skelly på mittfältet. Jumbon Ipswich har förlorat sju av nio bortamatcher. Palacios och Furlong är skadade, och enligt fansajten TWTD kan Aluko gå över till en femmannaförsvar. Diop, Lukić, Enciso och Fatawu har fyra gula kort var.",
+   "kallor": [
+    {
+     "source": "Arseblog",
+     "title": "Arseblog: Ipswich Preview: Result and Performance Expected",
+     "url": "https://arseblog.com/2027/01/ipswich-preview-result-and-performance-expected/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    },
+    {
+     "source": "Online Gooner (supporterforum)",
+     "title": "Online Gooner: CHAMPIONS 2025/2026",
+     "url": "https://forum.onlinegooner.com/viewtopic.php?t=40811",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    },
+    {
+     "source": "TWTD",
+     "title": "TWTD: Aluko: Arsenal a Special Team",
+     "url": "https://www.twtd.co.uk/ipswich-town-news/53528/aluko-arsenal-a-special-team",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    }
+   ],
    "lag": [
-    "Tottenham Hotspur",
-    "Brighton & Hove Albion"
+    "Arsenal",
+    "Ipswich Town"
    ],
    "bilder": [
     {
-     "fil": "tottenham-hotspur-bed2f010.jpg",
-     "kalla": "ESPN",
-     "foto": "Alex Davidson/Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50880233/tottenham-roberto-de-zerbi-dominic-solanke"
+     "fil": "arsenal-33838634.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cm200xdy25yzo"
     },
     {
-     "fil": "brighton-and-hove-albion-5b7a4117.jpg",
-     "kalla": "ESPN",
-     "foto": "Adam Davy/PA Images via Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50890557/brighton-fabian-hurzeler-jack-hinshelwood"
+     "fil": "ipswich-town-ea7c4c22.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c8lyyzkwv29do"
     }
    ]
   },
   {
    "nr": 3,
-   "id": "401879190",
-   "match": "Hull City – Leeds United",
-   "avspark": "2026-12-29T19:30:00.000Z",
-   "rubrik": "Hull obesegrat hemma men truppen tunnas ut",
-   "text": "Hull har inte förlorat hemma i år, med 3 segrar och 6 oavgjorda, och spelade senast 1–1 mot Liverpool. Skadelistan är lång. Gourna-Douath och Norton-Cuffy är avstängda, McBurnie är skadad och Coyle har bara 25 procents chans att spela efter en hjärnskakning. Leeds är sexa med 27 poäng men har bara vunnit 2 av 9 bortamatcher, och förlorade senast 0–2 mot Aston Villa. Aaronson är skadad.",
-   "kallor": [],
+   "id": "401879184",
+   "match": "Brentford – Crystal Palace",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Slutkört Palace saknar Mateta mot Brentford",
+   "text": "Crystal Palace ser helt slutkört ut och släpper in mål sent i matcherna, säger Palace-poddaren Jim Daly till fansajten Beesotted. Laget ligger näst sist och saknar Mateta, Sarr, Chilwell och den avstängde Kamada. Supportrarna på forumet Holmesdale Online tycker att spelarna inte orkar med täta matcher. Brentford är sexa och vann med 3–1 mot Coventry, där Igor Thiago satte en straff och gjorde två assist.",
+   "kallor": [
+    {
+     "source": "Beesotted",
+     "title": "Beesotted: Six Points Ahead Of The Brentford v Crystal Palace Match",
+     "url": "https://beesotted.com/six-points-ahead-of-the-brentford-v-crystal-palace-match/",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    },
+    {
+     "source": "Holmesdale Online (supporterforum)",
+     "title": "Holmesdale Online: Brentford Predictions.",
+     "url": "https://forum.holmesdale.net/threads/brentford-predictions.4168/",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    }
+   ],
    "lag": [
-    "Hull City",
-    "Leeds United"
+    "Brentford",
+    "Crystal Palace"
    ],
    "bilder": [
     {
-     "fil": "hull-city-19f77806.jpg",
-     "kalla": "ESPN",
-     "foto": "Jess Hornby/Getty Images",
-     "sida": "http://www.espn.com/soccer/report/_/gameId/401878733"
+     "fil": "brentford-44579ae0.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/videos/ckreg111019po"
     },
     {
-     "fil": "leeds-united-23e5a6d7.jpg",
-     "kalla": "The 4th Official - A view from the sideline",
+     "fil": "crystal-palace-7cf5ffc4.jpg",
+     "kalla": "Metro",
      "foto": null,
-     "sida": "https://the4thofficial.net/2026/12/leeds-united-face-a-big-call-on-29-year-old-goalkeeper-should-they-want-him-back/"
+     "sida": "https://metro.co.uk/video/crystal-palace-boss-thomas-frank-fumes-clear-var-decision-arsenal-draw-3763403/"
     }
    ]
   },
   {
    "nr": 4,
-   "id": "401879194",
-   "match": "Aston Villa – Liverpool",
-   "avspark": "2026-12-30T20:15:00.000Z",
-   "rubrik": "Villa i form, Liverpool utan Kerkez",
-   "text": "Aston Villa har vunnit tre raka matcher utan att släppa in mål, senast 2–0 mot Leeds, och är femma med 28 poäng. Gomes är avstängd och Lindelöf, Goretzka och Onana är skadade. Liverpool ligger fyra med 30 poäng efter 1–1 mot Hull. Kerkez är avstängd, Virgil van Dijk har 25 procents chans att spela och Gravenberch, Endo och Ekitiké saknas. Villa vann mötet i maj med 4–2.",
-   "kallor": [],
+   "id": "401879181",
+   "match": "Liverpool – Coventry City",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Magvirus i Liverpool inför Coventrys besök",
+   "text": "Enligt supportrar på forumet NOT606 har ett magvirus gått genom Liverpools trupp, och Kerkez och Munoz står som tveksamma på grund av sjukdom. Mittbacken Virgil har 25 procents chans att spela med en knäskada. Femman vann med 5–2 mot Aston Villa senast. Coventry ligger 17:e, har en seger på åtta bortamatcher och saknar den avstängde Onyeka och skadade Awoniyi. På forumet Sky Blues Talk tänker supportrarna redan på Ipswich.",
+   "kallor": [
+    {
+     "source": "NOT606 (supporterforum)",
+     "title": "NOT606: Aston Villa v Liverpool",
+     "url": "https://not606.com/threads/aston-villa-v-liverpool.426160/",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    },
+    {
+     "source": "Sky Blues Talk (supporterforum)",
+     "title": "Sky Blues Talk: Liverpool vs Coventry City (A) - Anfield",
+     "url": "https://www.skybluestalk.co.uk/threads/liverpool-vs-coventry-city-a-anfield-sat-2nd-january-3pm-ko.182249/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    }
+   ],
    "lag": [
-    "Aston Villa",
-    "Liverpool"
+    "Liverpool",
+    "Coventry City"
    ],
    "bilder": [
     {
-     "fil": "aston-villa-d006a013.jpg",
+     "fil": "liverpool-dc11dc22.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/news/articles/cqde1z6jp0ywo"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c9vggeynkmn2o"
     },
     {
-     "fil": "liverpool-8e68ee5f.jpg",
+     "fil": "coventry-city-410da461.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cx8ddj6vj82no"
+     "sida": "https://www.bbc.co.uk/sport/football/videos/cwr7788rl9llo"
     }
    ]
   },
   {
    "nr": 5,
-   "id": "401879191",
-   "match": "Fulham – Arsenal",
-   "avspark": "2026-12-30T19:30:00.000Z",
-   "rubrik": "Saka kan göra comeback mot Fulham",
-   "text": "Bukayo Saka har varit borta med en lårskada sedan den 21 oktober och siktar på att göra comeback mot Fulham. Han klarade inte ett sent konditionstest före 1–1 mot Crystal Palace, och Mikel Arteta säger att Arsenal inte tänker stressa tillbaka honom. Ligaledaren har 38 poäng. Fulham är 18:e med 13 poäng och har förlorat tre raka matcher med 0–9 i målskillnad. King, Bobb, Sessegnon och målvakten Lecomte är skadade.",
+   "id": "401879179",
+   "match": "Nottingham Forest – Fulham",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Pressad Arbeloa sitter kvar i Fulham",
+   "text": "Fulhams tränare Arbeloa sitter kvar trots fyra raka förluster. Enligt fansajten HammyEnd beror det på att ingen trovärdig ersättare vill ta jobbet. På forumet Friends of Fulham vill en del supportrar se honom sparkad efter matchen. King, Bobb och Sessegnon är skadade. Forest ligger 13:e, och supportrarna på Forest Forum ser matchen som ett lackmustest för Oliver Glasner. Ndoye har 25 procents chans att spela.",
    "kallor": [
     {
-     "source": "France 24",
-     "title": "Arsenal taking no risks with Saka ahead of return, says Arteta",
-     "url": "https://www.france24.com/en/live-news/20261223-arsenal-taking-no-risks-with-saka-ahead-of-return-says-arteta",
-     "publishedAt": null
+     "source": "HammyEnd.com",
+     "title": "HammyEnd.com: Arbeloa set to stay in charge",
+     "url": "https://hammyend.com/index.php/2026/12/arbeloa-set-to-stay-in-charge/",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    },
+    {
+     "source": "Friends of Fulham (supporterforum)",
+     "title": "Friends of Fulham: Tomorrow",
+     "url": "https://www.friendsoffulham.com/forum/index.php?topic=101922.0",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    },
+    {
+     "source": "Forest Forum (supporterforum)",
+     "title": "Forest Forum: Official Premier League Matchday Thread #19 - Nottingham Forest vs Fulham, 02/01/27, KO 15:00 GMT",
+     "url": "https://www.forestforum.co.uk/index.php?threads/official-premier-league-matchday-thread-19-nottingham-forest-vs-fulham-02-01-27-ko-15-00-gmt.55000/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Fulham",
-    "Arsenal"
+    "Nottingham Forest",
+    "Fulham"
    ],
    "bilder": [
     {
-     "fil": "fulham-8b933a9f.jpg",
-     "kalla": "ESPN",
-     "foto": "Ryan Pierse/Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50885646/alvaro-arbeloa-fulham-sacking"
-    },
-    {
-     "fil": "arsenal-02a5faba.jpg",
+     "fil": "nottingham-forest-207e07ce.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/videos/cq233n1l1j0zo"
+     "sida": "https://www.bbc.co.uk/sport/football/videos/cqdj1770xlyeo"
+    },
+    {
+     "fil": "fulham-650f68f9.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/crp334vp8021o"
     }
    ]
   },
   {
    "nr": 6,
-   "id": "401879189",
-   "match": "Ipswich Town – Chelsea",
-   "avspark": "2026-12-30T20:15:00.000Z",
-   "rubrik": "Aluko leder Ipswich utan ny tränare",
-   "text": "Ipswich sparkade Gary O'Neil den 20 december efter 0–4 borta mot Brighton, och Sone Aluko leder laget tillfälligt. Han ser sin roll som något som avgörs från dag till dag och förbereder sig för Chelsea tills han får annat besked. Klubben var nära att anställa Anthony Barry, men det föll på julafton. Ipswich ligger sist med 13 poäng. Chelsea är åtta med 26 poäng efter 3–1 mot Coventry. João Pedro är tveksam.",
+   "id": "401879178",
+   "match": "Sunderland – Hull City",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Hull söker svar efter 0–5 mot Leeds",
+   "text": "Hull förlorade med 0–5 mot Leeds senast. Supportrarna på forumet NOT606 menar att bytet till en fyrbackslinje öppnade ytor i försvaret. McBurnie och Mendy är skadade. Sunderland ligger 16:e med 17 poäng och har gjort sex mål på åtta hemmamatcher. Xhaka, Brobbey, Diarra, Talbi och Browne är borta. På forumet Ready To Go oroar sig supportrarna för hur laget ska göra mål mot ett lågt stående Hull.",
    "kallor": [
     {
-     "source": "Suffolk News",
-     "title": "Sone Aluko working day-to-day at Ipswich Town as club continue to search for successor to Gary O’Neil",
-     "url": "https://www.suffolknews.co.uk/ipswich/sport/until-i-m-told-otherwise-i-ll-be-preparing-for-chelsea-9497166/",
-     "publishedAt": null
+     "source": "NOT606 (supporterforum)",
+     "title": "NOT606: Sunderland v Hull City",
+     "url": "https://not606.com/threads/sunderland-v-hull-city.426154/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
     },
     {
-     "source": "The Mag",
-     "title": "There have now been three Premier League managers sacked so far this 2026-27 season",
-     "url": "https://www.themag.co.uk/2026/12/premier-league-managers-sacked-2026-27-season-gary-oneil/",
-     "publishedAt": null
+     "source": "Ready To Go (supporterforum)",
+     "title": "Ready To Go: Hull is massive",
+     "url": "https://www.readytogo.net/smb/threads/hull-is-massive.1691399/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
     }
    ],
    "lag": [
-    "Ipswich Town",
-    "Chelsea"
+    "Sunderland",
+    "Hull City"
    ],
    "bilder": [
     {
-     "fil": "ipswich-town-ec33593d.jpg",
+     "fil": "sunderland-faec31d3.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cm0qqzp8yjvdo"
+     "sida": "https://www.bbc.co.uk/sport/football/videos/crkgv00eq2z2o"
     },
     {
-     "fil": "chelsea-f12f81eb.jpg",
-     "kalla": "ESPN",
-     "foto": "Carl Recine/Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50872433/chelsea-transfers-mike-penders"
+     "fil": "hull-city-2e1afb8a.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/videos/ck879wwwl4gpo"
     }
    ]
   },
   {
    "nr": 7,
-   "id": "401879187",
-   "match": "Newcastle United – Nottingham Forest",
-   "avspark": "2026-12-30T19:30:00.000Z",
-   "rubrik": "Forest saknar Wood och vinner sällan borta",
-   "text": "Nottingham Forest har bara vunnit 1 av 9 bortamatcher och har gjort 9,6 mål färre än vad chanserna motsvarar. Chris Wood är skadad och väntas tillbaka först den 5 januari. Forest är 13:e med 18 poäng och förlorade senast 0–2 mot Manchester United. Newcastle ligger tia med 25 poäng och förlorade senast 1–2 hemma mot Manchester City. Livramento är skadad och Thiaw har 75 procents chans att spela.",
-   "kallor": [],
+   "id": "401880019",
+   "match": "Plymouth Argyle – Luton Town",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Argyles sista match före tränarbeskedet",
+   "text": "Matchen blir nästan säkert Plymouths sista innan klubben presenterar en ny huvudtränare, skriver fansajten Argyle Life. Lutons 36-årige Nahki Wells har gjort 11 mål på de sex senaste ligamatcherna och står nu på 18 ligamål. Supportrarna på forumet Pasoti tvivlar på den ihopflickade backlinjen. Argyle förlorade med 1–2 mot MK Dons och har fem förluster på elva hemmamatcher. Luton är fyra i tabellen.",
+   "kallor": [
+    {
+     "source": "Argyle Life",
+     "title": "Argyle Life: Preview: Plymouth Argyle vs Luton",
+     "url": "https://argyle.life/first-team/matches/preview-plymouth-argyle-vs-luton-01-27/",
+     "publishedAt": "2027-01-01T00:00:00.000Z"
+    },
+    {
+     "source": "Pasoti (supporterforum)",
+     "title": "Pasoti: Argyle v Luton Town",
+     "url": "https://pasoti.co.uk/threads/argyle-v-luton-town-the-build-up.138398/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    }
+   ],
    "lag": [
-    "Newcastle United",
-    "Nottingham Forest"
+    "Plymouth Argyle",
+    "Luton Town"
    ],
    "bilder": [
     {
-     "fil": "newcastle-united-284eb1a2.jpg",
-     "kalla": "The Northern Echo",
+     "fil": "plymouth-argyle-dcd083eb.jpg",
+     "kalla": "The72 - Football League News",
      "foto": null,
-     "sida": "https://www.thenorthernecho.co.uk/sport/26849248.newcastle-uniteds-review-2026-year-major-changes/"
+     "sida": "https://the72.co.uk/2026/12/28/plymouth-argyle-eye-judan-ali-new-manager-hunt/"
     },
     {
-     "fil": "nottingham-forest-6833f738.jpg",
-     "kalla": "ESPN",
-     "foto": "Photo by Nathan Stirk/Getty Images.",
-     "sida": "http://www.espn.com/soccer/report/_/gameId/401879198"
+     "fil": "luton-town-43f3c174.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c6177r0w9vkeo"
     }
    ]
   },
   {
    "nr": 8,
-   "id": "401879188",
-   "match": "Manchester United – Sunderland",
-   "avspark": "2026-12-30T19:30:00.000Z",
-   "rubrik": "Pochettino väntar besked om försvararna",
-   "text": "Mauricio Pochettino tog över Manchester United efter Michael Carrick, som fick gå den 12 november. Laget är 17:e med 14 poäng efter 2–0 mot Nottingham Forest. Lisandro Martínez och de Ligt bedöms från dag till dag, och Yoro, Baleba, Šeško och Ugarte är skadade. Sunderland är 15:e med 17 poäng efter 2–0 borta mot Everton, men Angulo är avstängd och Xhaka och Brobbey är skadade.",
+   "id": "401880021",
+   "match": "Cambridge United – Mansfield Town",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Mansfield utan seger på tio ligamatcher",
+   "text": "Mansfield har inte vunnit på tio ligamatcher och förlorade med 0–5 mot Sheffield Wednesday senast, enligt Sports Mole. George Maris och Elliott Hewitt är borta, och Oates, Abbott och Knoyle är osäkra. Cambridge ligger tia, har hållit nollan i tre raka hemmamatcher och vann senast med 1–0 mot Doncaster. Shane McLoughlin och Sullay Kaikai är osäkra, medan Kelland Watts är tillbaka efter en allvarlig skada i baksida lår.",
    "kallor": [
     {
-     "source": "The Mag",
-     "title": "There have now been three Premier League managers sacked so far this 2026-27 season",
-     "url": "https://www.themag.co.uk/2026/12/premier-league-managers-sacked-2026-27-season-gary-oneil/",
-     "publishedAt": null
-    },
-    {
-     "source": "Manchester United",
-     "title": "How to watch and follow Man Utd v Sunderland",
-     "url": "https://www.manutd.com/en/news/how-to-watch-and-follow-united-v-sunderland-on-30-dec-2026",
+     "source": "Sports Mole",
+     "title": "League One Gameweek 23",
+     "url": "https://www.sportsmole.co.uk/football/cambridge-united/preview/cambridge-vs-mansfield-prediction-team-news-lineups_612141.html",
      "publishedAt": null
     }
    ],
    "lag": [
-    "Manchester United",
-    "Sunderland"
+    "Cambridge United",
+    "Mansfield Town"
    ],
    "bilder": [
     {
-     "fil": "manchester-united-6d8cf6f4.jpg",
-     "kalla": "BBC Sport",
+     "fil": "cambridge-united-0dee61c8.jpg",
+     "kalla": "Cambridge Independent",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cmx2240r5p43o"
+     "sida": "https://www.cambridgeindependent.co.uk/sport/nigel-will-get-them-back-on-track-u-s-boss-hails-opposit-9497716/"
     },
     {
-     "fil": "sunderland-8f6b8936.jpg",
-     "kalla": "BBC Sport",
+     "fil": "mansfield-town-6b42e29a.jpg",
+     "kalla": "Sports Mole",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cv5yy3ye4z0wo"
+     "sida": "https://www.sportsmole.co.uk/football/sheffield-wednesday/preview/sheff-weds-vs-mansfield-prediction-team-news-lineups_611925.html"
     }
    ]
   },
   {
    "nr": 9,
-   "id": "401878730",
-   "match": "Coventry City – Brentford",
-   "avspark": "2026-12-30T19:30:00.000Z",
-   "rubrik": "Brentfords försvar decimerat inför Coventry",
-   "text": "Brentford saknar fyra försvarare: Hickey, Schuster, Collins och Henry. Anfallaren Wilson är också skadad. Laget är sjua med 26 poäng och har bara förlorat 1 av 8 bortamatcher, senast blev det 0–0 mot Ipswich. Coventry ligger 16:e med 16 poäng och har släppt in 20 mål på 9 hemmamatcher, senast i 1–3 mot Chelsea. Yirenkyi är avstängd och Awoniyi skadad.",
-   "kallor": [],
+   "id": "401880016",
+   "match": "Stockport County – Burton Albion",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Två avstängda i Stockports försvar",
+   "text": "Stockport saknar Kyron Gordon och Ryan Glover, som båda är avstängda efter utvisningar, enligt Sports Mole. Adama Sidibeh och Brad Hills är skadade. Tvåan släppte in ett kvitteringsmål på tilläggstid och fick nöja sig med 1–1 mot Huddersfield. Burton ligger 18:e, förlorade med 1–4 mot Barnsley och har sex skadade, bland dem Finn Delap och Joe Lewis. Målvakten Corey Addai får inte spela mot klubben han är utlånad från.",
+   "kallor": [
+    {
+     "source": "Sports Mole",
+     "title": "League One Gameweek 23",
+     "url": "https://www.sportsmole.co.uk/football/stockport-county/preview/stockport-vs-burton-albion-prediction-team-news-lineups_612180.html",
+     "publishedAt": null
+    }
+   ],
    "lag": [
-    "Coventry City",
-    "Brentford"
+    "Stockport County",
+    "Burton Albion"
    ],
    "bilder": [
     {
-     "fil": "coventry-city-01f642fc.jpg",
+     "fil": "stockport-county-557cf247.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/news/articles/cmx2240dg0kno"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/ck3rrwpvwrd2o"
     },
     {
-     "fil": "brentford-cc445f76.jpg",
-     "kalla": "Khel Now",
+     "fil": "burton-albion-2ca0613e.jpg",
+     "kalla": "The League Paper",
      "foto": null,
-     "sida": "https://khelnow.com/football/ellery-balcombe-profile-brentford-202612"
+     "sida": "https://www.theleaguepaper.com/latest-news/football-league-division-one/burton-albion/473250/gary-toasts-his-long-two-years/"
     }
    ]
   },
   {
    "nr": 10,
-   "id": "401879193",
-   "match": "Crystal Palace – AFC Bournemouth",
-   "avspark": "2026-12-30T19:30:00.000Z",
-   "rubrik": "Palace utan Mateta under Frank",
-   "text": "Jean-Philippe Mateta skadade baksidan av låret mot Sunderland och blir borta i några veckor, enligt Crystal Palaces tränare Thomas Frank. Han tog över efter Pierre Sage i november. Palace är näst sist med 13 poäng, och Chilwell, Sarr och Timber är också borta. Bournemouth är tolva med 23 poäng men har inte vunnit på fem matcher, senast blev det 0–1 mot Tottenham. Truffert är avstängd.",
-   "kallor": [
-    {
-     "source": "ESPN",
-     "title": "Crystal Palace's Jean-Philippe Mateta out for 'some weeks' with injury",
-     "url": "https://www.espn.com/soccer/story/_/id/50871890/crystal-palace-jean-philippe-mateta-thomas-frank",
-     "publishedAt": null
-    },
-    {
-     "source": "The Mag",
-     "title": "There have now been three Premier League managers sacked so far this 2026-27 season",
-     "url": "https://www.themag.co.uk/2026/12/premier-league-managers-sacked-2026-27-season-gary-oneil/",
-     "publishedAt": null
-    }
-   ],
+   "id": "401880670",
+   "match": "Northampton Town – Bristol Rovers",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Bristol Rovers har förlorat fyra raka",
+   "text": "Bristol Rovers har förlorat fyra raka ligamatcher och åkte ur FA-cupen efter 0–3 mot Rotherham. Laget ligger 22:a i League Two med 20 poäng och har förlorat åtta av elva bortamatcher. Northampton är 20:e med 23 poäng och vann senast med 1–0 mot Cheltenham, efter tre matcher utan seger. På hemmaplan har laget bara släppt in nio mål på elva matcher.",
+   "kallor": [],
    "lag": [
-    "Crystal Palace",
-    "AFC Bournemouth"
+    "Northampton Town",
+    "Bristol Rovers"
    ],
    "bilder": [
     {
-     "fil": "crystal-palace-1be88b07.jpg",
-     "kalla": "ESPN",
-     "foto": "Richard Sellers/Sportsphoto/Allstar via Getty Images",
-     "sida": "https://www.espn.com/soccer/story/_/id/50871890/crystal-palace-jean-philippe-mateta-thomas-frank"
+     "fil": "northampton-town-4408bab6.jpg",
+     "kalla": "BBC Sport",
+     "foto": null,
+     "sida": "https://www.bbc.co.uk/news/videos/cre331jqnvwno"
     },
     {
-     "fil": "afc-bournemouth-9984c081.jpg",
-     "kalla": "Bournemouth Echo",
+     "fil": "bristol-rovers-b9ed394b.jpg",
+     "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bournemouthecho.co.uk/sport/26848622.alex-scott-afc-bournemouths-seven-game-winless-run/"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/c50mmvjj2dpro"
     }
    ]
   },
   {
    "nr": 11,
-   "id": "401879674",
-   "match": "Derby County – Sheffield United",
-   "avspark": "2026-12-29T19:45:00.000Z",
-   "rubrik": "Derby obesegrat i fem matcher",
-   "text": "Derby har inte förlorat på fem matcher, med 2 segrar och 3 oavgjorda, senast 1–1 mot Preston. Laget ligger ändå 21:a av 24 med 20 poäng och har bara vunnit 2 av 11 hemmamatcher. Sheffield United är nia med 35 poäng och vann senast med 1–0 mot Middlesbrough. Lagen har vunnit var sitt av de två senaste mötena. Skadeläget har inte gått att få fram.",
-   "kallor": [],
+   "id": "401880673",
+   "match": "Gillingham – Exeter City",
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "rubrik": "Gillingham i form, Exeter väntar City",
+   "text": "Supportrarna på forumet Vital Gillingham ser tränarens framtid som oklar och vill inte se några permanenta värvningar i januari förrän klubben har bestämt sig. Laget ligger nia, vann med 3–1 mot Barnet och har bara förlorat två av elva hemmamatcher. På forumet NOT606 hyllas mittbacken Omar Beckles. Exeter ligger 14:e och vann med 1–0 mot Swindon, men har sex förluster på elva bortamatcher. Om en vecka väntar Manchester City i FA-cupen.",
+   "kallor": [
+    {
+     "source": "Vital Gillingham (supporterforum)",
+     "title": "Vital Gillingham: Gills Vital 2026/2027 Prediction League - Match 25: Gillingham Vs Exeter City",
+     "url": "https://forums.vitalfootball.co.uk/threads/gills-vital-2026-2027-prediction-league-match-25-gillingham-vs-exeter-city.152942/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    },
+    {
+     "source": "NOT606 (supporterforum)",
+     "title": "NOT606: Gillingham Vs Exeter City - patchy70 prediction league 2026/2027",
+     "url": "https://not606.com/threads/gillingham-vs-exeter-city-patchy70-prediction-league-2026-2027.426193/",
+     "publishedAt": "2027-01-02T00:00:00.000Z"
+    }
+   ],
    "lag": [
-    "Derby County",
-    "Sheffield United"
+    "Gillingham",
+    "Exeter City"
    ],
    "bilder": [
     {
-     "fil": "derby-county-66319128.jpg",
-     "kalla": "BBC Sport",
+     "fil": "gillingham-f423dca1.jpg",
+     "kalla": "Kent Online",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/c8r4402k311do"
+     "sida": "https://www.kentonline.co.uk/medway/sport/reaction-gillingham-v-barnet-league-2-348933/"
     },
     {
-     "fil": "sheffield-united-cf69f30e.jpg",
+     "fil": "exeter-city-d240f2fc.jpg",
      "kalla": "BBC Sport",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cvgll956364xo"
+     "sida": "https://www.bbc.co.uk/sport/football/articles/cq2eexlxd11jo"
     }
    ]
   },
   {
    "nr": 12,
-   "id": "401879670",
-   "match": "Southampton – West Ham United",
-   "avspark": "2026-12-29T20:15:00.000Z",
-   "rubrik": "Southampton ohotat hemma, West Ham lika långt",
-   "text": "Southampton har inte förlorat hemma i år, med 9 segrar och 2 oavgjorda och målskillnaden 28–8. Borta går det sämre, och senast blev det 1–2 mot Charlton. West Ham har lika många poäng, 35, men ligger sjua före Southampton, som är åtta. West Ham spelade senast 1–1 mot Norwich efter två raka segrar. Skadeläget har inte gått att få fram.",
-   "kallor": [],
+   "id": "401882753",
+   "match": "Levante – Valencia",
+   "avspark": "2027-01-02T15:15:00.000Z",
+   "rubrik": "Levante i derbyt utan två spelare",
+   "text": "Levante saknar Manu Sánchez och Nacho Pérez, som fick två gula kort i förra matchen, enligt sajten Comuniate. Toljan och Oriol Rey är osäkra. Luis Castros lag ligger 18:e i La Liga med 13 poäng och förlorade med 0–1 mot Getafe. Javier Aguirres Valencia ligger 15:e och förlorade med 0–2 hemma mot Espanyol, men har fyra segrar på åtta bortamatcher. Danjuma är osäker.",
+   "kallor": [
+    {
+     "source": "Comuniate",
+     "title": "levante valencia previa alineaciones probables y consejos fantasy jornada 18 de laliga",
+     "url": "https://www.comuniate.com/noticias/39984/levante-valencia-previa-alineaciones-probables-y-consejos-fantasy-jornada-18-de-laliga",
+     "publishedAt": null
+    }
+   ],
    "lag": [
-    "Southampton",
-    "West Ham United"
+    "Levante",
+    "Valencia"
    ],
    "bilder": [
     {
-     "fil": "southampton-1863651f.jpg",
-     "kalla": "BBC Sport",
+     "fil": "levante-67cab562.jpg",
+     "kalla": "Sports Mole",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/cm2kkx7zww8yo"
+     "sida": "https://www.sportsmole.co.uk/football/valencia/preview/levante-vs-valencia-prediction-team-news-lineups_612216.html"
     },
     {
-     "fil": "west-ham-united-1bf76f89.jpg",
-     "kalla": "BBC Sport",
+     "fil": "valencia-e657b8e2.jpg",
+     "kalla": "Football Italia",
      "foto": null,
-     "sida": "https://www.bbc.co.uk/sport/football/articles/c6jee3qq7j12o"
+     "sida": "https://football-italia.net/valencia-ready-to-pay-part-of-dovbyk-loan/"
     }
    ]
   },
   {
    "nr": 13,
-   "id": "401879669",
-   "match": "Swansea City – Queens Park Rangers",
-   "avspark": "2026-12-29T19:45:00.000Z",
-   "rubrik": "Swansea utan seger på fyra matcher",
-   "text": "Swansea har spelat tre raka oavgjorda matcher, senast 2–2 borta mot Wolverhampton, och har inte vunnit på fyra matcher. Laget är ändå sexa med 36 poäng och har bara släppt in 8 mål på 11 hemmamatcher. QPR ligger tolva med 33 poäng och har en seger på de fem senaste matcherna. Senast blev det 1–1 mot Bristol City. Skadeläget har inte gått att få fram.",
-   "kallor": [],
+   "id": "401876367",
+   "match": "Brest – Marseille",
+   "avspark": "2027-01-02T16:00:00.000Z",
+   "rubrik": "Garcia mycket osäker för Marseille i Brest",
+   "text": "Marseilles vänsterback Ulisses Garcia är mycket osäker efter en lättare ljumskskada och saknades på torsdagens träning, enligt sajten Stéphane Larue. Mittbacken Derek Cornelius har varit borta med en höftskada sedan september, men Emerson Palmieri är tillbaka. Bruno Genesios lag är tvåa i Ligue 1 och har vunnit tre raka. Brest ligger nia och har förlorat två raka, senast med 0–1 hemma mot Troyes.",
+   "kallor": [
+    {
+     "source": "Stéphane Larue",
+     "title": "Jeudi 31 décembre 2026 Météo TV ce soir",
+     "url": "https://stephanelarue.com/om-garcia-et-cornelius-manquent-l-entrainement-deux-jours-avant-brest/",
+     "publishedAt": null
+    }
+   ],
    "lag": [
-    "Swansea City",
-    "Queens Park Rangers"
+    "Brest",
+    "Marseille"
    ],
    "bilder": [
     {
-     "fil": "swansea-city-e323396c.jpg",
+     "fil": "brest-b2e2f206.jpg",
      "kalla": "Sports Mole",
      "foto": null,
-     "sida": "https://www.sportsmole.co.uk/football/swansea-city/preview/swansea-vs-qpr-prediction-team-news-lineups_611908.html"
+     "sida": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-marseille-prediction-team-news-lineups_612137.html"
     },
     null
    ]
