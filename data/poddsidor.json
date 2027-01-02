@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T11:44:06.891Z",
+ "uppdaterad": "2027-01-02T11:55:17.664Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2083,14 +2083,21 @@
     "Luton Town"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:39:16.920Z",
-   "rubrik": "Hemma i Plymouth hoppas man på en bortamatch",
+   "skriven": "2027-01-02T11:55:17.664Z",
+   "rubrik": "Nancekivells sjätte sejour slutar med Nahki Wells på besök",
    "ingress": null,
-   "summering": "Argyle tar farväl av Nancekivell som tillförordnad och hoppas att Luton tar bollen. Oron gäller Nahki Wells mot en lappad backlinje.",
+   "summering": "Plymouth ställer en läckande backlinje mot ligans hetaste anfallare i den tillförordnade tränarens sista match. Lutons största oro är ett mittfält utan Walsh mot Harvey White.",
    "delar": [
     {
      "lag": "Plymouth Argyle",
      "kallor": [
+      {
+       "podd": "Green & White",
+       "avsnitt": "Mogged By The Ref: Plymouth Argyle 1-2 MK Dons + 2026 Review!",
+       "datum": "2026-12-31",
+       "adress": "https://shows.acast.com/greenwhite/episodes/6b364699358d315fb3f75e98",
+       "typ": "podd"
+      },
       {
        "podd": "Pasoti",
        "avsnitt": "Argyle v Luton Town - the build up · Predictions - Luton (h) · Who would we want? (New manager)",
@@ -2136,29 +2143,45 @@
      ],
      "grupper": [
       {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Xavier Amaechi bör börja i stället för att komma in från bänken. Han spelas som tia bakom Aribim Pepple, där Will Evans nu spelar, och laget går över till fyrbackslinje hemma. Trebackslinjen gör laget tunt framåt.",
+         "s": "o",
+         "podd": [
+          "Green & White"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Alex Hartridge beskrivs som femteval som mittback, och han övertygar inte supportrarna som en försvarare att lita på.",
-         "s": "o",
+         "t": "Efter en pigg start föll laget tillbaka i de gamla vanorna: långa bollar upp mot Pepple eller Evans och jakt på andrabollen, om och om igen. Bollen kom aldrig via mittfältet ut på kanterna.",
+         "s": "h",
          "podd": [
-          "Pasoti"
+          "Green & White"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Förra matchen visade enligt supportrarna ett återkommande mönster: Argyle pressade MK Dons utan att skapa riktiga chanser och föll sedan ihop under en avgörande halvtimme.",
+         "t": "Alex Hartridge ligger bakom en stor del av insläppen. Han slarvade bort bollen före 2–0 och anses ha del i 15 till 20 mål den här säsongen, från sådant han kunde gjort bättre till rena fadäser.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Green & White"
          ],
          "datum": [
-          "2026-12-29"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2177,21 +2200,43 @@
          "typ": "media"
         },
         {
-         "t": "Segern mot Oxford gav bara en kort lättnad. Supportrarna tror inte att Nancekivell har drivit ut Cleverley-tidens vanmakt, och de anser att laget behöver en mycket större kick för att vinna hemma.",
+         "t": "Segern mot Oxford lurade. Laget har ännu inte hämtat sig mentalt från svackan före jul, och hemma mot MK föll det ihop efter första insläppet.",
          "s": "o",
          "podd": [
-          "Pasoti"
+          "Green & White"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Laget är för snällt. Spelare som Harvey White, Boateng och Sorinola jobbar inte på domaren som andra lag gör, och när laget hamnar i underläge kryper det in i sitt skal och väntar på att någon annan ska ta ansvar.",
+         "s": "o",
+         "podd": [
+          "Green & White"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Supportrarna oroar sig för Nahki Wells, som kommer till Home Park efter ett hattrick. De tror att han ser fram emot att ställas mot en försvarslinje som läcker just nu.",
+         "s": "o",
+         "podd": [
+          "Green & White"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna tror att hemmamatchen kan passa Argyle bättre än vanligt. Luton väntas ta initiativet och ha bollen, och då kan det bli en match av samma slag som lagets bättre bortamatcher.",
          "s": "o",
@@ -2202,67 +2247,166 @@
           "2027-01-01"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna är rädda för Lutons Nahki Wells. Med den form han är i tror de inte att Argyles ihopflickade backlinje kan hålla honom borta från mål.",
-         "s": "o",
-         "podd": [
-          "Pasoti"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Enligt supportrarna avgör skadorna i backlinjen. Lutons bortaform är stark, och så länge Argyle inte har alla sina försvarare friska befarar de att laget får det tungt.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Luton är ensamt i ligan om att göra över två mål per match. Skribenten tror att Argyles försvar, som inte höll Aaron Collins borta i veckan, får svårt att stoppa dem.",
-         "s": "o",
-         "podd": [
-          "Argyle Life"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
         }
        ]
       }
      ],
      "text": [
-      "På forumet Pasoti hoppas man att Luton tar bollen, så att det blir ”mer som en typisk bortamatch”, där Argyle brukar trivas bättre.",
-      "Orosmomentet heter Nahki Wells. Få tror att den ihopflickade backlinjen kan hålla honom borta från mål, och Argyle Life är lika dyster.",
-      "Matchen blir den sista för Kevin Nancekivell som tillförordnad, hans sjätte sejour i rollen, innan en ny huvudtränare väntas utses veckan efter. Supportrarna önskar honom en seger som avsked, men tror inte att han har drivit ut vanmakten från Cleverley-tiden."
+      "I podden Green & White vet man redan vem som ska straffa dem: Nahki Wells lär ”slicka sig om munnen” när han ser den ihopflickade backlinjen.",
+      "Mest skuld får Alex Hartridge, som slarvade bort bollen före MK Dons andra mål och som på forumet Pasoti kallas femteval som mittback. Nancekivell själv säger att laget tappar bollen för snabbt.",
+      "Hoppet är mer finurligt än kaxigt. Vill Luton ha bollen kan det bli som en av lagets bättre bortamatcher, och efteråt väntas en ny huvudtränare presenteras."
      ],
      "citat": {
-      "sagt": "Jag tror att de behöver en mycket större vitamininjektion för att få till något som liknar en hemmaseger med nolla.",
-      "vem": "DomingoGarmy",
-      "podd": "Pasoti",
-      "typ": "forum",
-      "datum": "2027-01-01"
+      "sagt": "Jag tycker att vi är lite för snälla, och då får man inte de domslut man borde få.",
+      "vem": null,
+      "podd": "Green & White",
+      "typ": "podd",
+      "datum": "2026-12-31"
      },
      "namn": [
       "Nahki Wells",
-      "Kevin Nancekivell",
-      "Cleverley"
+      "Alex Hartridge",
+      "Nancekivell"
      ],
-     "paSpel": "Ett avsked: Nancekivells sista match som tillförordnad innan den nye tränaren kommer."
+     "paSpel": "Den tillförordnade tränarens avsked, innan den nye presenteras nästa vecka."
     },
     {
      "lag": "Luton Town",
-     "kallor": [],
-     "grupper": [],
-     "text": []
+     "kallor": [
+      {
+       "podd": "30 Points! Who Gives A Pod",
+       "avsnitt": "Can we overturn our Home Park Hoodoo? The Preview Show!",
+       "datum": "2026-12-31",
+       "adress": "https://podcasts.apple.com/gb/podcast/30-points-who-gives-a-pod/id1700311219?uo=4",
+       "typ": "podd"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna ser en ny modighet i laget. När motståndarna stänger passningsvägarna spelar Luton inte längre bara bakåt och i sidled. Spelare som Gore och Isaiah Jones går i stället på sina gubbar och öppnar ytor för djupledsbollarna, och värdarna ger Jack Wilshere äran.",
+         "s": "h",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Fasta situationer är det stora orosmomentet. Motståndarna har listat ut att målvakten James Shea är kort och låter en lång forward stå i vägen för honom. Värdarna påpekar ändå att det inte är Sheas fel när försvararna lämnar motståndare fria till nick.",
+         "s": "h",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Liam Walsh gick av med vad som såg ut som en muskelskada och väntas missa matchen. Värdarna menar att det märks direkt när han försvinner: Luton tappar kontrollen på mittfältet, precis som mot Sheffield Wednesday, och han går inte att ersätta med en likadan spelare.",
+         "s": "h",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "När Marshall och Wells båda startar finns ingen målfarlig anfallare kvar på bänken. Då återstår Devante Cole, som värdarna ser som ett stort steg ner och som enligt dem saknar självförtroende i ligan, till skillnad från i cupen.",
+         "s": "o",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Jamie Donley, den troliga ersättaren på mittfältet, får kritik. Han tappar bollen för lätt och är ibland för nonchalant med den, och med honom och Clark högt upp blev Gore ensam på mitten.",
+         "s": "o",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Värdarna är oense om lagets svaghet. Den ene tror på typiskt Luton-manér att laget snubblar mot lag det förväntas slå. Den andre invänder att Luton sedan förlusten mot MK Dons har slagit de lag man ska slå, något Luton-fans inte kunnat säga på länge.",
+         "s": "o",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Värdarna pekar ut Plymouths mittfältsmotor Harvey White, tidigare i Stevenage, som den som styr deras spel. Matchen avgörs på mittfältet, och där måste Luton ta kontrollen, särskilt utan Walsh.",
+         "s": "o",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Home Park har varit en mardröm. Förra året blev Luton överkört där, i en tid då laget inte kunde vinna borta. Nu menar värdarna att laget är ett annat djur och kan ta poäng var som helst.",
+         "s": "o",
+         "podd": [
+          "30 Points! Who Gives A Pod"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "I podden 30 Points! Who Gives A Pod ser man ett modigare Luton. När passningsvägarna stängs går Gore och Isaiah Jones på sina gubbar i stället för att spela bakåt, och äran ges till Jack Wilshere.",
+      "Oron gäller mittfältet, där Liam Walsh troligen saknas efter en muskelskada. Utan honom brukar kontrollen gå förlorad, och det är just där Harvey White styr Plymouths spel.",
+      "Vid fasta situationer har motståndarna dessutom listat ut att målvakten James Shea är kort, och de ställer en lång anfallare i vägen för honom."
+     ],
+     "citat": {
+      "sagt": "Vi är annorlunda i år. Vi är väldigt annorlunda i år. Och jag är säker på att vi kan åka vart som helst och ta poäng.",
+      "vem": null,
+      "podd": "30 Points! Who Gives A Pod",
+      "typ": "podd",
+      "datum": "2026-12-31"
+     },
+     "namn": [
+      "Gore",
+      "Isaiah Jones",
+      "Jack Wilshere",
+      "Liam Walsh",
+      "Harvey White",
+      "James Shea"
+     ],
+     "paSpel": "Revansch för Home Park, där laget blev överkört förra året."
     }
    ]
   },
