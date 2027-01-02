@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:57:26.407Z",
+ "uppdaterad": "2027-01-02T08:58:47.583Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3698,6 +3698,103 @@
     "version": "2026-11-16.1",
     "writtenAt": "2027-01-02T08:57:19.346Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879184",
+   "match": "Brentford – Crystal Palace",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T08:58:09.848Z",
+   "text": "Thomas Frank hittar nog vägen till Brentford själv\n\nThomas Frank tar med sig Crystal Palace till sin gamla klubb i västra London. Han kommer till ett Brentford som ligger sexa och har ett Palace som står på näst sista plats, är utan Daichi Kamada och inte har hållit nollan på länge.\n\nThomas Frank kommer tillbaka till Gtech Community Stadium, men han har inte mycket att säga om det. beIN Sports skriver bara att han förbereder sig för att möta sin gamla klubb [1]. Han vill hellre tala om försvaret, och det förstår jag. Palace har släppt in 50 mål i alla tävlingar, vilket är mest i Europas fem största ligor, och sex av dem har kommit efter den nittionde minuten [1]. Frank säger att laget alltid skapar chanser men att de måste bli bättre på att hålla bollen borta från det egna målet [1]. Sex mål på övertid löser man med en hink bollar och en lång torsdag med fasta situationer.\n\nKeith Andrews har inga nya skador att rapportera, men fem spelare är fortfarande borta, bland dem Nathan Collins och Callum Wilson [2]. I gengäld har han en inhoppare som gör mål. Fábio Carvalho har gjort fem mål och en målpassning på 287 minuter, det senaste när han kom in mot Coventry, och Andrews säger att han ”is pushing hard” [2]. Igor Thiago har varit med i åtta mål på elva ligamatcher [1].\n\nPalace har vunnit en av sina tolv senaste ligamatcher [1], och Brentford har inte förlorat någon av sina sju hemmamatcher mot Palace i ligan [1]. Bollen har aldrig läst en tabell, men den brukar ha hört talas om Dean Henderson, som ännu inte har hållit nollan i ligan den här säsongen [1].\n\nTipset: 1X (halvgardera)\n\nPrognosen ger Brentford ungefär sex chanser på tio, och det stämmer med det jag har läst. Palace försvarar sig dåligt och är utan Kamada, och Brentford har inte förlorat hemma mot dem i ligan [1]. Det som talar tydligast mot Brentford är turen. Laget har släppt in ungefär elva mål färre än motståndarnas chanser var värda, och en målvakt som räddar så mycket brukar inte fortsätta med det hela våren. Palace har dessutom gjort fler mål än chanserna var värda på senare tid, och Frank säger att laget skapar lägen i varje match [1]. Därför ringar jag in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Thomas Frank hittar nog vägen till Brentford själv",
+   "lead": "Thomas Frank tar med sig Crystal Palace till sin gamla klubb i västra London. Han kommer till ett Brentford som ligger sexa och har ett Palace som står på näst sista plats, är utan Daichi Kamada och inte har hållit nollan på länge.",
+   "paragraphs": [
+    "Thomas Frank kommer tillbaka till Gtech Community Stadium, men han har inte mycket att säga om det. beIN Sports skriver bara att han förbereder sig för att möta sin gamla klubb [1]. Han vill hellre tala om försvaret, och det förstår jag. Palace har släppt in 50 mål i alla tävlingar, vilket är mest i Europas fem största ligor, och sex av dem har kommit efter den nittionde minuten [1]. Frank säger att laget alltid skapar chanser men att de måste bli bättre på att hålla bollen borta från det egna målet [1]. Sex mål på övertid löser man med en hink bollar och en lång torsdag med fasta situationer.",
+    "Keith Andrews har inga nya skador att rapportera, men fem spelare är fortfarande borta, bland dem Nathan Collins och Callum Wilson [2]. I gengäld har han en inhoppare som gör mål. Fábio Carvalho har gjort fem mål och en målpassning på 287 minuter, det senaste när han kom in mot Coventry, och Andrews säger att han ”is pushing hard” [2]. Igor Thiago har varit med i åtta mål på elva ligamatcher [1].",
+    "Palace har vunnit en av sina tolv senaste ligamatcher [1], och Brentford har inte förlorat någon av sina sju hemmamatcher mot Palace i ligan [1]. Bollen har aldrig läst en tabell, men den brukar ha hört talas om Dean Henderson, som ännu inte har hållit nollan i ligan den här säsongen [1]."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "beIN Sports",
+     "title": "Frank targeting defensive improvements ahead of return to Brentford",
+     "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/frank-targeting-defensive-improvements-ahead-of-return-to-brentford-2026-12-31",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Brentford FC",
+     "title": "Brentford team news: Fábio Carvalho ‘pushing hard’ ahead of Crystal Palace visit, says Keith Andrews",
+     "url": "https://www.brentfordfc.com/en/news/first-team-brentford-v-crystal-palace-premier-league-02-01-2027-team-news-fabio-carvalho",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Brentford ungefär sex chanser på tio, och det stämmer med det jag har läst. Palace försvarar sig dåligt och är utan Kamada, och Brentford har inte förlorat hemma mot dem i ligan [1]. Det som talar tydligast mot Brentford är turen. Laget har släppt in ungefär elva mål färre än motståndarnas chanser var värda, och en målvakt som räddar så mycket brukar inte fortsätta med det hela våren. Palace har dessutom gjort fler mål än chanserna var värda på senare tid, och Frank säger att laget skapar lägen i varje match [1]. Därför ringar jag in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "halvgardera",
+    "sources": [
+     {
+      "n": 1,
+      "source": "beIN Sports",
+      "title": "Frank targeting defensive improvements ahead of return to Brentford",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/frank-targeting-defensive-improvements-ahead-of-return-to-brentford-2026-12-31",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:58:09.848Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": true
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Crystal Palace har släppt in 50 mål i alla tävlingar, och sex av dem har kommit efter den nittionde minuten. Ett lag som inte kan hålla tätt i slutet av matcherna har ingen ordning i sin organisation. Där ligger hunden begraven. Palace skapar lägen, det ska de ha, men de har vunnit en av sina tolv senaste ligamatcher och saknar dessutom Kamada.",
+     "Brentford saknar Nathan Collins bakåt, så de släpper nog in ett mål. Men de har Fábio Carvalho på bänken, och han har gjort fem mål på 287 minuter. När ett lag som kan byta in mål möter ett lag som tappar sent, då är det orsak och verkan. Ettan, och jag sover gott i natt."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–1",
+    "tips": "2027-01-02T08:58:09.848Z",
+    "uppdrag": {
+     "fraser": [
+      "Där tar det stopp",
+      "Där ligger hunden begraven"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T08:58:47.071Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
