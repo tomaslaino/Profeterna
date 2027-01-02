@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:58:47.583Z",
+ "uppdaterad": "2027-01-02T09:00:26.007Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3965,6 +3965,116 @@
     ]
    },
    "hasse": null,
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879181",
+   "match": "Liverpool – Coventry City",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T08:59:50.440Z",
+   "text": "Tjugofem år sedan sist, och Lampard är fortfarande arg\n\nLiverpool och Coventry har inte mötts i ligan sedan april 2001. Nu kommer Frank Lampards lag till Anfield efter fyra förluster på fem matcher, med en avstängd mittfältare och ett fortfarande färskt groll mot VAR från i onsdags.\n\nSenast de här lagen möttes var på Highfield Road i april 2001. Liverpool vann med 2–0 på sena mål av Sami Hyypiä och Gary McAllister, och samma vår åkte Coventry ur Premier League [1]. Efter ett kvarts sekel är laget tillbaka. Platsen säkrades med 1–1 mot Blackburn, och Lampard står på bänken [1]. Återseendet kunde ha varit trevligare. Coventry förlorade med 3–1 hemma mot Brentford i onsdags, och där fick Brentford en straff efter en VAR-granskning sedan Matt Grimes ansetts ha dragit ner Kevin Schade vid en hörna. ”The penalty is the wrong decision, it's as simple as that”, sa Lampard [2]. Frank Onyeka blev dessutom utvisad och missar lördagens match [2]. Jag tycker att man ska titta på hur man står på hörnan innan man skäller på domaren. Det där löser man med en hink bollar.\n\nLiverpool kommer från en 5–2-seger borta mot Aston Villa, men Bradley Barcola haltade av i den matchen, och Virgil van Dijk har inte spelat sedan förlusten mot Chelsea den 5 december [3]. Enligt Britbrief väntas Dominik Szoboszlai fortsätta som högerback, och på den platsen har han redan två målgivningar. Milos Kerkez är tillbaka efter sin avstängning och väntas ta vänsterbacken från Tsimikas [3]. Alexander Isak, som har gjort flest mål i laget, har gått torr i åtta matcher men väntas ändå starta [3]. För en anfallare är åtta matcher utan mål en evighet, och det vet alla som har stått på ett grus en novembertisdag.\n\nTipset: 1 (spik)\n\nPrognosen och marknaden ger Liverpool ungefär fyra chanser av fem, och jag ser ingen anledning att tvivla. Coventry har förlorat tolv av de tretton matcher där motståndaren gjort första målet, och deras målvakt har räddat för lite av skotten på senare tid. Det som talar tydligast mot Liverpool är Coventrys kontringar. Liverpool släpper till fler avslut på kontring än de flesta lag, och Isak har inte gjort mål på åtta matcher [1]. Mittlåset är också tunt utan van Dijk [1]. Med Onyeka avstängd [2] och ett Coventry som sett slitet ut hela december ringar jag ändå in en etta.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Tjugofem år sedan sist, och Lampard är fortfarande arg",
+   "lead": "Liverpool och Coventry har inte mötts i ligan sedan april 2001. Nu kommer Frank Lampards lag till Anfield efter fyra förluster på fem matcher, med en avstängd mittfältare och ett fortfarande färskt groll mot VAR från i onsdags.",
+   "paragraphs": [
+    "Senast de här lagen möttes var på Highfield Road i april 2001. Liverpool vann med 2–0 på sena mål av Sami Hyypiä och Gary McAllister, och samma vår åkte Coventry ur Premier League [1]. Efter ett kvarts sekel är laget tillbaka. Platsen säkrades med 1–1 mot Blackburn, och Lampard står på bänken [1]. Återseendet kunde ha varit trevligare. Coventry förlorade med 3–1 hemma mot Brentford i onsdags, och där fick Brentford en straff efter en VAR-granskning sedan Matt Grimes ansetts ha dragit ner Kevin Schade vid en hörna. ”The penalty is the wrong decision, it's as simple as that”, sa Lampard [2]. Frank Onyeka blev dessutom utvisad och missar lördagens match [2]. Jag tycker att man ska titta på hur man står på hörnan innan man skäller på domaren. Det där löser man med en hink bollar.",
+    "Liverpool kommer från en 5–2-seger borta mot Aston Villa, men Bradley Barcola haltade av i den matchen, och Virgil van Dijk har inte spelat sedan förlusten mot Chelsea den 5 december [3]. Enligt Britbrief väntas Dominik Szoboszlai fortsätta som högerback, och på den platsen har han redan två målgivningar. Milos Kerkez är tillbaka efter sin avstängning och väntas ta vänsterbacken från Tsimikas [3]. Alexander Isak, som har gjort flest mål i laget, har gått torr i åtta matcher men väntas ändå starta [3]. För en anfallare är åtta matcher utan mål en evighet, och det vet alla som har stått på ett grus en novembertisdag."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Liverpoolfc.com",
+     "title": "liverpool face coventry city first time 25 years",
+     "url": "https://www.liverpoolfc.com/news/liverpool-face-coventry-city-first-time-25-years?amp=1",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "The Irish News",
+     "title": "coventry boss frank lampard the human side of var is having a bad time of it MGNLUWHE75O5TL5443RUBHQLO4",
+     "url": "https://www.irishnews.com/sport/soccer/coventry-boss-frank-lampard-the-human-side-of-var-is-having-a-bad-time-of-it-MGNLUWHE75O5TL5443RUBHQLO4/",
+     "publishedAt": null
+    },
+    {
+     "n": 3,
+     "source": "Britbrief",
+     "title": "Liverpool XI vs Coventry: Team news, predicted lineup, injury latest",
+     "url": "https://britbrief.co.uk/sports/football/liverpool-xi-vs-coventry-team-news-predicted-lineup-injuries.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen och marknaden ger Liverpool ungefär fyra chanser av fem, och jag ser ingen anledning att tvivla. Coventry har förlorat tolv av de tretton matcher där motståndaren gjort första målet, och deras målvakt har räddat för lite av skotten på senare tid. Det som talar tydligast mot Liverpool är Coventrys kontringar. Liverpool släpper till fler avslut på kontring än de flesta lag, och Isak har inte gjort mål på åtta matcher [1]. Mittlåset är också tunt utan van Dijk [1]. Med Onyeka avstängd [2] och ett Coventry som sett slitet ut hela december ringar jag ändå in en etta.",
+    "signs": [
+     0
+    ],
+    "note": "spik",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Britbrief",
+      "title": "Liverpool XI vs Coventry: Team news, predicted lineup, injury latest",
+      "url": "https://britbrief.co.uk/sports/football/liverpool-xi-vs-coventry-team-news-predicted-lineup-injuries.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "The Irish News",
+      "title": "coventry boss frank lampard the human side of var is having a bad time of it MGNLUWHE75O5TL5443RUBHQLO4",
+      "url": "https://www.irishnews.com/sport/soccer/coventry-boss-frank-lampard-the-human-side-of-var-is-having-a-bad-time-of-it-MGNLUWHE75O5TL5443RUBHQLO4/",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:59:50.440Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Coventry har förlorat fyra av sina fem senaste matcher och kommer till Anfield utan Onyeka, som blev utvisad i förra matchen. Mot Brentford drog de på sig en straff på en hörna och släppte in tre mål på hemmaplan. Min kaffekopp står stadigare än den backlinjen.",
+     "Liverpool saknar van Dijk, och mittlåset är tunt utan honom. Coventry kommer att få sina kontringar, för Liverpool släpper till sådana lägen oftare än de flesta lag. Ett mål kan de alltså göra. Men när motståndaren gör första målet har Coventry förlorat tolv matcher av tretton, och Liverpool gjorde fem mål borta mot Aston Villa senast.",
+     "Coventry ser slitna ut och faller ihop när de hamnar i underläge. Det blir en etta, och den sover jag gott på."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–1",
+    "tips": "2027-01-02T08:59:50.440Z",
+    "uppdrag": {
+     "fraser": [
+      "Då är det kört",
+      "Vi tar det från början"
+     ],
+     "krydda": "Min kaffekopp står stadigare än den backlinjen.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T09:00:18.513Z",
+    "attempts": 2
+   },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
