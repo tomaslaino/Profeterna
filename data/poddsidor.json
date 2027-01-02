@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T10:44:19.370Z",
+ "uppdaterad": "2027-01-02T10:52:45.186Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -808,14 +808,21 @@
     "Crystal Palace"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:37:14.979Z",
-   "rubrik": "Frank åter hos klubben som blev bättre utan honom",
+   "skriven": "2027-01-02T10:52:45.186Z",
+   "rubrik": null,
    "ingress": null,
-   "summering": "Brentford funderar på att spara Schades fart till slutet, mot ett Palace som själva känner sig slutkört. Hos gästerna gnager både de trötta benen och jämförelsen med Franks gamla klubb.",
+   "summering": null,
    "delar": [
     {
      "lag": "Brentford",
      "kallor": [
+      {
+       "podd": "The Beesotted Brentford Pride of West London Podcast",
+       "avsnitt": "Can Thomas Frank Resurrect Palace Against His Old Bees? | Brentford v Crystal Palace Preview Podcast Part 2",
+       "datum": "2027-01-01",
+       "adress": "https://shows.acast.com/the-beesotted-brentford-pride-of-west-london-podcast/episodes/can-thomas-frank-resurrect-palace-against-his-old-bees-brent",
+       "typ": "podd"
+      },
       {
        "podd": "Beesotted",
        "avsnitt": "Six Points Ahead Of The Brentford v Crystal Palace Match | Beesotted",
@@ -840,72 +847,40 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Enligt Beesotted-poddaren Billy Grant är alla spelare som förtjänar mer speltid nu tillgängliga. Inga skador nämns inför matchen mot Crystal Palace.",
-         "s": "h",
-         "podd": [
-          "Beesotted"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Kevin Schade startade i stället för Dango Ouattara mot Coventry och fixade en straff. Billy Grant vill ändå hellre ha honom på bänken och släppa in honom efter ungefär en timme mot trötta ben.",
-         "s": "o",
-         "podd": [
-          "Beesotted"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Igor Thiago satte mot Coventry sin första straff sedan 2 maj och gjorde två assist. Billy Grant tror att Palaces läckande försvar är precis vad han behöver för att få tillbaka självförtroendet.",
+         "t": "Lainey tycker att Kevin Schade inte har nått sin potential i Brentford eftersom han måste försvara så mycket. Han tror att Schade skulle glänsa i en större klubb som alltid spelar på offensiven.",
          "s": "o",
          "podd": [
-          "Beesotted"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "media"
+         "typ": "podd"
         },
         {
-         "t": "Analytikern Stephen Gillett skriver på klubbens sajt att bara Liverpool har gjort fler direkta anfall än Brentford i år. Brentford gör också mål på störst andel av sina skott på mål i ligan, 44 procent.",
-         "s": "h",
+         "t": "Igor Thiago har kritiserats för att målen uteblir, men Lainey ser honom som navet i anfallet. Han blir dubbelmarkerad, vilket ger Keane Lewis-Potter ytor. Lainey tror att Thiago når 15 mål eller fler.",
+         "s": "o",
          "podd": [
-          "Brentford FC"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-31"
+          "2027-01-01"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         },
         {
-         "t": "Igor Thiago är i form: enligt klubbens sajt har han åtta målgivande insatser, fyra mål och fyra assist, på sina senaste tio matcher.",
-         "s": "h",
+         "t": "Fábio Carvalho har blivit en inhoppande målgörare som gör mål sent i matcherna, men han får inte de minuter han vill ha. Lainey ser hans plats när Brentford går för fullt anfall och var förvånad att han inte fick hoppa in mot Ipswich.",
+         "s": "o",
          "podd": [
-          "Brentford FC"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
-          "2026-12-31"
+          "2027-01-01"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -913,21 +888,54 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Kevin Schade har 18 månader kvar på kontraktet och förhandlingarna har kört fast. Tränaren Keith Andrews kallar honom högt värderad men säger att han måste vinna tillbaka sin plats, och flera storklubbar nämns när fönstret öppnat.",
-         "s": "b",
+         "t": "Billy Grant tror på magkänsla att Brentford värvar i januarifönstret för att ta nästa steg, och att Schade kan säljas redan nu om han inte finns med i de långsiktiga planerna.",
+         "s": "o",
          "podd": [
-          "Beesotted"
+          "The Beesotted Brentford Pride of West London Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "En del Brentfordsupportrar vill sälja Schade och kallar honom lat och missnöjd. Lainey tror att det handlar om hans personlighet och inte om någon motvilja mot klubben.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Supportrarna väntar sig att Thomas Frank ställer upp för att inte förlora, som när hans Tottenham spelade 0–0 i Brentford förra nyåret. Lainey anser att Keith Andrews missade chansen då och hoppas att han går för segern den här gången.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt Palace-supportrarna orkar laget inte hela matcherna eftersom den förra tränaren inte prioriterade konditionen. Lainey ser därför Brentfords inhoppare som ett vapen i slutet av matchen.",
+         "s": "o",
+         "podd": [
+          "The Beesotted Brentford Pride of West London Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Palace-poddaren Jim Daly säger att hans lag ser helt slutkört ut och släpper in mål sent i matcherna. Han lägger skulden på att den förra ledningen inte satsade på fysiken, och Palace har dessutom en ligacupsemifinal framför sig.",
          "s": "h",
@@ -938,44 +946,26 @@
           "2027-01-01"
          ],
          "typ": "media"
-        },
-        {
-         "t": "Brentfords förre tränare Thomas Frank återvänder till Gtech Community Stadium, nu som tränare för Crystal Palace, som han tog över i mitten av november, skriver klubbens sajt.",
-         "s": "b",
-         "podd": [
-          "Brentford FC"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "lokal"
         }
        ]
       }
      ],
      "text": [
-      "Kevin Schade startade mot Coventry och fixade en straff, men i Beesotted-podden vill Billy Grant ändå helst ha honom på bänken: ”låt honom ställa till total förödelse efter 65 minuter”.",
-      "Planen får stöd från oväntat håll: Palace-poddaren Jim Daly beskriver sitt lag som slutkört och läckande i matchernas slutminuter.",
-      "Samtidigt har förhandlingarna om ett nytt kontrakt för Schade kört fast, och flera storklubbar nämns nu när transferfönstret har öppnat. Keith Andrews kallar honom högt värderad men säger att han måste vinna tillbaka sin plats."
-     ],
-     "citat": {
-      "sagt": "Det här är den sortens lag som Thiago behöver möta för att få tillbaka självförtroendet.",
-      "vem": "Billy Grant",
-      "podd": "Beesotted",
-      "typ": "media",
-      "datum": "2027-01-01"
-     },
-     "namn": [
-      "Kevin Schade",
-      "Billy Grant",
-      "Jim Daly",
-      "Keith Andrews"
-     ],
-     "paSpel": "Återseendet med förre tränaren Thomas Frank, nu på Palaces bänk."
+      "Lainey tycker att Kevin Schade inte har nått sin potential i Brentford eftersom han måste försvara så mycket. Han tror att Schade skulle glänsa i en större klubb som alltid spelar på offensiven. Igor Thiago har kritiserats för att målen uteblir, men Lainey ser honom som navet i anfallet. Han blir dubbelmarkerad, vilket ger Keane Lewis-Potter ytor. Lainey tror att Thiago når 15 mål eller fler. Fábio Carvalho har blivit en inhoppande målgörare som gör mål sent i matcherna, men han får inte de minuter han vill ha. Lainey ser hans plats när Brentford går för fullt anfall och var förvånad att han inte fick hoppa in mot Ipswich.",
+      "Billy Grant tror på magkänsla att Brentford värvar i januarifönstret för att ta nästa steg, och att Schade kan säljas redan nu om han inte finns med i de långsiktiga planerna. En del Brentfordsupportrar vill sälja Schade och kallar honom lat och missnöjd. Lainey tror att det handlar om hans personlighet och inte om någon motvilja mot klubben.",
+      "Supportrarna väntar sig att Thomas Frank ställer upp för att inte förlora, som när hans Tottenham spelade 0–0 i Brentford förra nyåret. Lainey anser att Keith Andrews missade chansen då och hoppas att han går för segern den här gången. Enligt Palace-supportrarna orkar laget inte hela matcherna eftersom den förra tränaren inte prioriterade konditionen. Lainey ser därför Brentfords inhoppare som ett vapen i slutet av matchen. Palace-poddaren Jim Daly säger att hans lag ser helt slutkört ut och släpper in mål sent i matcherna. Han lägger skulden på att den förra ledningen inte satsade på fysiken, och Palace har dessutom en ligacupsemifinal framför sig."
+     ]
     },
     {
      "lag": "Crystal Palace",
      "kallor": [
+      {
+       "podd": "FYP Podcast",
+       "avsnitt": "703 | The Hand Cannot Be Balled",
+       "datum": "2026-12-29",
+       "adress": "https://podcasts.apple.com/gb/podcast/fyp-podcast/id373306875?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Holmesdale Online",
        "avsnitt": "Brentford Predictions. · A New Year Message from our Chairman · Crystal Palace vs. Bournemouth match thread",
@@ -993,33 +983,6 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Utan Mateta ser en supporter ingen mening med en renodlad nia, eftersom Strand Larsen och Nketiah inte har gett något. Hen vill gå över till 4-4-2 med Lerma längre bak tills Mateta är tillbaka.",
-         "s": "o",
-         "podd": [
-          "Holmesdale Online"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Med Kamada avstängd tror supportrarna att Hughes, eller möjligen Lerma, tar hans plats på mittfältet.",
-         "s": "o",
-         "podd": [
-          "Holmesdale Online"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
@@ -1034,29 +997,40 @@
          "typ": "forum"
         },
         {
+         "t": "Utan Mateta har Palace ingen fungerande nia. Inte ens när Jørgen Strand Larsen kom in, skadad, fanns en riktig centerforward, och supportrarna väntar sig att klubben köper i januari.",
+         "s": "o",
+         "podd": [
+          "FYP Podcast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Anan Khalaili gjorde sin bästa match och är mycket bättre som vingback i en fembackslinje än som högerback i en fyrbackslinje. De extra tio metrarna framåt gör stor skillnad.",
+         "s": "o",
+         "podd": [
+          "FYP Podcast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Palace har tappat poäng i matchernas slutminuter eftersom inhopparna inte har klarat jobbet. Supportrarna tycker att Frank nu hittar ett bättre sätt att byta, till exempel att ersätta en snabb ungdom på topp med en annan.",
+         "s": "o",
+         "podd": [
+          "FYP Podcast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
          "t": "Supportrarna menar att spelarna inte orkar med matcher tätt inpå varandra. Mittfältet saknar kraft, och därför tror de inte på mycket två dagar efter Bournemouth.",
-         "s": "o",
-         "podd": [
-          "Holmesdale Online"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Det som oroar mest är inte bara att nyförvärven inte räcker till. Flera av dem som redan fanns i laget har gått bakåt: Hughes och Chilwell har tappat farten och Wharton försöker för mycket.",
-         "s": "o",
-         "podd": [
-          "Holmesdale Online"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Kamada är avstängd mot Brentford, så supportrarna undrar varför han byttes ut och fick vila medan Wharton fick spela vidare. Nu måste Wharton spela igen, och de oroar sig för att han ska skadas.",
          "s": "o",
          "podd": [
           "Holmesdale Online"
@@ -1072,53 +1046,45 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Misstron är djup. En supporter räknar med att bara sex spelare håller måttet och bedömer risken för nedflyttning till omkring 75 procent, om inte klubben gör minst fem riktigt bra värvningar i januari.",
+         "t": "Supportrarna ser ett lag som inte längre ger upp. Under förre tränaren sjönk huvudena så fort laget låg under, men mot Arsenal kvitterade Palace direkt, dessutom på en fast situation, där laget har varit uselt åt båda hållen.",
          "s": "o",
          "podd": [
-          "Holmesdale Online"
+          "FYP Podcast"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-29"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
+         "typ": "podd"
+        },
         {
-         "t": "Brentford svider extra. Klubben förlorade den tränare som Palace nu har och blev ändå starkare, och supportrarna ser den som förebilden Palace borde ha siktat mot.",
+         "t": "Trots att laget ligger näst sist anser supportrarna att startelvan mot Arsenal är för bra för att åka ur, om Jean-Philippe Mateta är med på topp.",
          "s": "o",
          "podd": [
-          "Holmesdale Online"
+          "FYP Podcast"
          ],
          "datum": [
-          "2026-12-31"
+          "2026-12-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Dean Henderson berättar att Frank har slagit fast att det inte finns några ursäkter. Supportrarna erkänner att de själva har ursäktat förluster med kort förberedelsetid och tror att spelarna gjorde likadant.",
+         "s": "b",
+         "podd": [
+          "FYP Podcast"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Brentford svider extra på Holmesdale Online: klubben förlorade tränaren som Palace nu har och blev ändå starkare, ”det är dem vi borde ha satt som måttstock”.",
-      "Supportrarna ser samma läckor varje vecka, med mål in över högerkanten och ett tunt centralt mittfält som motståndarna promenerar igenom. Två dagar efter Bournemouth tror de inte att benen bär, och med Kamada avstängd måste Wharton köra igen.",
-      "Thomas Frank kallade själv Bournemouthmatchen den första rakt igenom dåliga insatsen under honom och pekade på kraftprovet mot Arsenal. En del på forumet hoppas att det var botten."
-     ],
-     "citat": {
-      "sagt": "Att värva Johnson för 100 000 pund och Strand Larsen för 120 000 pund i veckan är rena galenskapen.",
-      "vem": "palace99",
-      "podd": "Holmesdale Online",
-      "typ": "forum",
-      "datum": "2026-12-31"
-     },
-     "namn": [
-      "Kamada",
-      "Wharton",
-      "Thomas Frank"
-     ],
-     "paSpel": "Thomas Franks återkomst till klubben som klarade sig bättre utan honom."
+      "Supportrarna ser samma läckor vecka efter vecka. Många mål kommer in över högerkanten i försvaret, och formationen ger ett tunt centralt mittfält som motståndarna går rakt igenom. Utan Mateta har Palace ingen fungerande nia. Inte ens när Jørgen Strand Larsen kom in, skadad, fanns en riktig centerforward, och supportrarna väntar sig att klubben köper i januari. Anan Khalaili gjorde sin bästa match och är mycket bättre som vingback i en fembackslinje än som högerback i en fyrbackslinje. De extra tio metrarna framåt gör stor skillnad. Palace har tappat poäng i matchernas slutminuter eftersom inhopparna inte har klarat jobbet. Supportrarna tycker att Frank nu hittar ett bättre sätt att byta, till exempel att ersätta en snabb ungdom på topp med en annan. Supportrarna menar att spelarna inte orkar med matcher tätt inpå varandra. Mittfältet saknar kraft, och därför tror de inte på mycket två dagar efter Bournemouth.",
+      "Supportrarna ser ett lag som inte längre ger upp. Under förre tränaren sjönk huvudena så fort laget låg under, men mot Arsenal kvitterade Palace direkt, dessutom på en fast situation, där laget har varit uselt åt båda hållen. Trots att laget ligger näst sist anser supportrarna att startelvan mot Arsenal är för bra för att åka ur, om Jean-Philippe Mateta är med på topp. Dean Henderson berättar att Frank har slagit fast att det inte finns några ursäkter. Supportrarna erkänner att de själva har ursäktat förluster med kort förberedelsetid och tror att spelarna gjorde likadant."
+     ]
     }
    ]
   },
