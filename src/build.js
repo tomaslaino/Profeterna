@@ -70,7 +70,7 @@ const { filerSidan } = require('./filer');
 const { wholePercent } = require('./model');
 const rules = require('../config/forecast-rules');
 const kupongCfg = require('../config/kupong');
-const { COMPETITIONS, INTERNATIONAL, SEASON, isIntl } = require('../config/competitions');
+const { COMPETITIONS, INTERNATIONAL, UTLANDET, SEASON, isIntl, isUtland } = require('../config/competitions');
 const { landslagFil } = require('./landslag');
 
 const ROOT = path.join(__dirname, '..');
@@ -105,8 +105,8 @@ function writeSite(outDir = OUT, { journal = false, couponEndpoint, samtal = nul
     season: SEASON.label,
     rulesVersion: rules.version,
     journalHorizonDays: HORIZON_DAYS,
-    // Landskamperna (type 'intl') efter de engelska tävlingarna.
-    competitions: [...COMPETITIONS, ...INTERNATIONAL].map((c) => ({ id: c.id, name: c.name, short: c.short, type: c.type, espn: c.espn })),
+    // Landskamperna (type 'intl') och de utländska ligorna (type 'utland') efter de engelska tävlingarna.
+    competitions: [...COMPETITIONS, ...INTERNATIONAL, ...UTLANDET].map((c) => ({ id: c.id, name: c.name, short: c.short, type: c.type, espn: c.espn })),
   });
   // Analyserna, omgångarnas namn och tidningen (med Helgarderats familjesida och sista sida och veckans löpsedel), Hasses skrällar och utvärderingen efter omgången, som de ligger i repot.
   for (const f of ['analyser.json', 'omgangsnamn.json', 'tidning.json', 'poddsidor.json', 'sista-sidan.json', 'lopsedel.json', 'familjesidan.json', 'skrallar.json', 'utvardering.json']) {
@@ -232,8 +232,8 @@ function writeSite(outDir = OUT, { journal = false, couponEndpoint, samtal = nul
 
   const list = allMatches();
   // Prognosjournalen och utvärderingen gäller modellen, alltså bara de
-  // engelska matcherna – landskampernas prognos är marknadens.
-  const engelska = list.matches.filter((m) => !isIntl(m.comp));
+  // engelska matcherna – landskampernas och de utländska ligornas prognos är marknadens.
+  const engelska = list.matches.filter((m) => !isIntl(m.comp) && !isUtland(m.comp));
 
   // Prognosjournalen: loggar kommande matcher vars prognos är ny (bara med
   // --journal), läser sedan hela journalen och rättar spelade matcher.

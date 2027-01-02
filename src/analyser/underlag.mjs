@@ -38,7 +38,7 @@ function seasonOf(iso) {
 }
 
 function marketMissing(d) {
-  if (d.match.type === 'cup' || d.match.type === 'intl') return d.odds.note || 'DraftKings har inga odds för matchen';
+  if (['cup', 'intl', 'utland'].includes(d.match.type)) return d.odds.note || 'DraftKings har inga odds för matchen';
   return 'football-data.co.uk har inga odds för matchen ännu (läggs ut fre/tis)';
 }
 
@@ -172,7 +172,8 @@ function matchOf(m) {
   return match;
 }
 
-// Landskampen: marknadens prognos (spelbolagets odds utan marginal, målen ur en
+// Landskampen, och en utländsk ligamatch på Stryktipset (type 'utland', med ligan i stället
+// för landskamperna i orden): marknadens prognos (spelbolagets odds utan marginal, målen ur en
 // Poissonmodell som passar oddsen), tabellen och Nations League hittills, formen och
 // de tio senaste landskamperna, schemat och mötena sedan hösten 2024. Inga steg,
 // inga baslinjer och ingen modell – och skador, xG och domare står som okända.
@@ -183,7 +184,8 @@ function landPayloadOf(d) {
   const A = m.away;
   const trio = (v) => ({ [H]: v[0], Oavgjort: v[1], [A]: v[2] });
   const match = matchOf(m);
-  match.slag = 'landskamp';
+  const utland = m.type === 'utland';
+  match.slag = utland ? `ligamatch i ${m.compName}, utanför England` : 'landskamp';
 
   let prognos;
   if (p && p.status === 'ok' && Array.isArray(p.p)) {
@@ -206,25 +208,26 @@ function landPayloadOf(d) {
   out.odds = oddsOf(d.odds || {});
   out.lagen = teamsOf(d, H, A);
   out.form = {
-    förklaring: 'senaste 5 landskamperna, nyast först; V/O/F avgjort på 90 minuter',
+    förklaring: `senaste 5 ${utland ? 'ligamatcherna' : 'landskamperna'}, nyast först; V/O/F avgjort på 90 minuter`,
     [H]: formOf(d.teams.home),
     [A]: formOf(d.teams.away),
   };
   const senaste = (t) => (t.senaste || []).slice(5).map((x) => `${x.result || '?'} ${x.date} ${x.comp} ${x.home ? 'hemma' : 'borta'}${x.opponent ? ` mot ${x.opponent}` : ''} ${x.gf}–${x.ga}${x.decided ? ` (${x.decided})` : ''}`);
   if ((d.teams.home.senaste || []).length > 5 || (d.teams.away.senaste || []).length > 5) {
-    out['landskamperna före dem'] = { förklaring: 'landskamp 6–10 bakåt, nyast först (VM = världsmästerskapet, VMK = VM-kvalet, VSK = vänskapsmatch)', [H]: senaste(d.teams.home), [A]: senaste(d.teams.away) };
+    out[utland ? 'ligamatcherna före dem' : 'landskamperna före dem'] = { förklaring: utland ? 'ligamatch 6–10 bakåt, nyast först' : 'landskamp 6–10 bakåt, nyast först (VM = världsmästerskapet, VMK = VM-kvalet, VSK = vänskapsmatch)', [H]: senaste(d.teams.home), [A]: senaste(d.teams.away) };
   }
   const nasta = (t) => (t.schedule && t.schedule.next && t.schedule.next.opponent ? `${t.schedule.next.date} ${t.schedule.next.compName || t.schedule.next.comp} ${t.schedule.next.home ? 'hemma' : 'borta'} mot ${t.schedule.next.opponent}` : null);
-  if (nasta(d.teams.home) || nasta(d.teams.away)) out['nästa landskamp'] = { [H]: nasta(d.teams.home) || 'okänt', [A]: nasta(d.teams.away) || 'okänt' };
+  if (nasta(d.teams.home) || nasta(d.teams.away)) out[utland ? 'nästa ligamatch' : 'nästa landskamp'] = { [H]: nasta(d.teams.home) || 'okänt', [A]: nasta(d.teams.away) || 'okänt' };
   const pm = d.pastMeetings;
   if (pm) {
     out['tidigare möten'] = pm.list && pm.list.length
       ? pm.list.map((x) => `${x.date} ${x.compShort}: ${x.home} ${x.score.home}–${x.score.away} ${x.away}`)
       : `inga möten i landskamper sedan ${pm.first}`;
   }
-  const okand = (s) => (s && !s.unknown ? squadOf(s) : `okänt – ${(s && s.reason) || 'ingen fri källa för landslagens skador och avstängningar'}`);
+  const okand = (s) => (s && !s.unknown ? squadOf(s) : `okänt – ${(s && s.reason) || 'ingen fri källa för lagens skador och avstängningar'}`);
   out['skador och avstängningar'] = { [H]: okand(d.squad && d.squad.home), [A]: okand(d.squad && d.squad.away) };
-  out.okänt = [...(d.unknowns || []), 'xG och skott: finns inte för landslagen i de fria källorna.', 'Domaren: okänd.'];
+  if (utland) out['tidigare möten'] = (d.meetings || []).length ? d.meetings.map((x) => `${x.kickoff.slice(0, 10)} ${x.compShort}: ${x.home} ${x.score.home}–${x.score.away} ${x.away}`) : 'okänt – bara säsongens möten finns i källorna, och lagen har inte mötts i år';
+  out.okänt = [...(d.unknowns || []), `xG och skott: finns inte för ${utland ? 'lagen utanför England' : 'landslagen'} i de fria källorna.`, 'Domaren: okänd.'];
   return out;
 }
 

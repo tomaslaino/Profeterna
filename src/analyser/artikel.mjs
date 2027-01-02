@@ -34,12 +34,13 @@ function underlag(d) {
 const TECKEN = ['1', 'X', '2'];
 
 // Systemprompten för en landskamp: utan det som bara gäller klubbmatcherna (xG, skadelistan
-// och sajtens prognos) och med ac.landskamp före rösten.
-function landSystem() {
+// och sajtens prognos) och med ac.landskamp före rösten. En utländsk ligamatch på Stryktipset
+// likaså, med ac.utland.
+function landSystem(utland = false) {
   return ac.systemPrompt
     .replace(/Du får matchens siffror som JSON:[^\n]*/, 'Du får matchens siffror som JSON: tabellen i gruppen, formen, tidigare möten, marknadens prognos och spelbolagets odds.')
     .replace(/Prognosen är sajtens egen:[^\n]*/, 'Prognosen är marknadens: spelbolagets odds utan marginal – lägre odds, större chans.')
-    .replace(/\n\nSå här låter du:$/, `\n\n${ac.landskamp}\n\nSå här låter du:`);
+    .replace(/\n\nSå här låter du:$/, `\n\n${utland ? ac.utland : ac.landskamp}\n\nSå här låter du:`);
 }
 
 // Hela texten i en sträng: posten ska kunna läsas utan sajten.
@@ -61,7 +62,7 @@ export async function skrivAnalys(d, { rost, lardomar = [], tecken = null, now =
   const meta = { searches: 0, fetches: 0, seconds: 0, dollars: 0 };
   // En landskamp: andra siffror och marknadens prognos (config/analyser.js, landskamp).
   const landskamp = arLandskamp(d);
-  const system = landskamp ? landSystem() : ac.systemPrompt;
+  const system = landskamp ? landSystem(m.type === 'utland') : ac.systemPrompt;
   const opts = { system: `${system}\n\n${rost.trim()}`, model: ac.model, effort: ac.effort, timeoutMs: ac.timeoutMs };
   const fraga = `Nu är det ${nowFmt.format(now())} svensk tid.\n\nMatchens siffror (JSON):\n${JSON.stringify(base)}${tecken && harPrognos(d) ? `\n\n${uc.teckenTillAnalysen}\n${JSON.stringify(tecken)}` : ''}${lardomar.length && harPrognos(d) ? `\n\n${uc.tillAnalysen}\n${JSON.stringify(lardomar)}` : ''}`;
 

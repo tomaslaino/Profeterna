@@ -13,7 +13,7 @@
 // (src/check.js) kör exakt samma kod.
 
 const rules = require('../config/forecast-rules');
-const { SEASON, HISTORY, fdSeasonCode, competition } = require('../config/competitions');
+const { SEASON, HISTORY, fdSeasonCode, competition, isUtland } = require('../config/competitions');
 const M = require('./model');
 const { seasonData, neutralOf, LOWER, startYear } = require('./modeldata');
 const { load } = require('./matches');
@@ -676,11 +676,12 @@ function forecastAll({ now = new Date() } = {}) {
   }
   // Landskamperna: marknadens prognos (predictLand), utanför modellen.
   const D = load();
-  for (const m of D.land) {
+  // De utländska ligamatcherna på Stryktipset likaså.
+  for (const m of [...D.land, ...D.utland]) {
     try {
       out.set(m.id, predictLand(D, m));
     } catch (err) {
-      console.error(`[forecast] landskamp ${m.id}: ${err.message || err}`);
+      console.error(`[forecast] ${m.comp} ${m.id}: ${err.message || err}`);
     }
   }
   const latest = ctx.fits.size ? fitAt(ctx, Math.max(...ctx.fits.keys())) : null;
@@ -703,10 +704,13 @@ function forecastAll({ now = new Date() } = {}) {
 // dem resultaten, över 2,5 och båda gör mål – är de förväntade mål i en
 // Poissonmodell som stämmer bäst med oddsen för 1, X och 2 och, när de finns,
 // över/under. Utan odds är prognosen okänd. Går inte in i journalen eller
-// utvärderingen (src/build.js).
+// utvärderingen (src/build.js). Samma sak för de utländska ligamatcherna på
+// Stryktipset (UTLANDET i config/competitions.js, oddsen ur stryktips_utland).
 function predictLand(D, m) {
-  const o = (D.landOdds.byEvent[m.id]) || D.odds.byEvent[m.id] || null;
-  const team = (t) => ({ name: t.name, tier: null, division: 'Landslag', basis: 'eget', matches: null, seasonMatches: null, since: null });
+  const utland = isUtland(m.comp) ? competition(m.comp).name : null;
+  const slag = utland || 'Landskamp';
+  const o = utland ? D.utlandOdds.byEvent[m.id] || null : (D.landOdds.byEvent[m.id]) || D.odds.byEvent[m.id] || null;
+  const team = (t) => ({ name: t.name, tier: null, division: utland || 'Landslag', basis: 'eget', matches: null, seasonMatches: null, since: null });
   const out = {
     rulesVersion: rules.version,
     kind: 'marknaden',
@@ -718,7 +722,7 @@ function predictLand(D, m) {
   out.baselines = { naive: null, season: null, market, closing: null };
   if (!market) {
     out.status = 'okänt';
-    out.reasons = ['Landskamp: modellen räknar bara på lagen i England, och DraftKings (ESPN) har inga odds för matchen än.'];
+    out.reasons = [`${slag}: modellen räknar bara på lagen i England, och DraftKings (ESPN) har inga odds för matchen än.`];
     return out;
   }
   let total = null;
@@ -736,7 +740,7 @@ function predictLand(D, m) {
   out.scores = topScores(mx);
   out.steps = null;
   out.notes = [
-    `Landskamp: modellen räknar bara på lagen i England. Prognosen är marknadens – ${market.source}, utan spelbolagets marginal (${market.method === 'shin' ? 'Shin' : 'normerad'}).`,
+    `${slag}: modellen räknar bara på lagen i England. Prognosen är marknadens – ${market.source}, utan spelbolagets marginal (${market.method === 'shin' ? 'Shin' : 'normerad'}).`,
     `Målen är de förväntade mål som stämmer bäst med oddsen för 1, X och 2${total ? ` och över/under ${String(total.line).replace('.', ',')}` : ''} (Poisson).`,
   ];
   return out;

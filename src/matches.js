@@ -11,9 +11,9 @@
 
 const fs = require('fs');
 const path = require('path');
-const { COMPETITIONS, NATIONAL_LEAGUE, EUROPE, INTERNATIONAL, MOTEN_AR, competition, isIntl } = require('../config/competitions');
+const { COMPETITIONS, NATIONAL_LEAGUE, EUROPE, INTERNATIONAL, UTLANDET, MOTEN_AR, competition, isIntl, isUtland } = require('../config/competitions');
 const { readCache, CACHE_DIR } = require('./store');
-const { SOURCES, ODDS_WINDOW_DAYS, landEuropa } = require('./sources');
+const { SOURCES, ODDS_WINDOW_DAYS, landEuropa, utlandIds } = require('./sources');
 const { svenskt } = require('../config/landslag');
 const { keyOf, espnKey } = require('./teams');
 const { newsSv } = require('./skadetext');
@@ -164,11 +164,13 @@ function build() {
   const europeOdds = (eo && eo.data && eo.data.byEvent) || {};
 
   const L = landData();
+  const U = utlandData();
 
   return {
     matches,
-    byId: new Map([...matches, ...L.land].map((m) => [m.id, m])),
+    byId: new Map([...matches, ...L.land, ...U.utland].map((m) => [m.id, m])),
     ...L,
+    ...U,
     espnTeams,
     teamLeague,
     fixturesFetchedAt,
@@ -183,6 +185,51 @@ function build() {
     standings,
     fpl,
     unmapped: [...unmapped.values()],
+  };
+}
+
+// ---------- de utländska ligorna ----------
+
+// Ligamatcherna utanför England som har stått på Stryktipset (UTLANDET i
+// config/competitions.js) ligger i en egen lista, `utland`, utanför `matches`,
+// som landskamperna. Lagen har nyckeln `utl:<ESPN-id>`, så att de aldrig
+// blandas ihop med en engelsk klubb. utlandD är ligornas hela säsong i samma
+// form som den här inläsningen, så att lagens ligaresultat, tabell och form
+// räknas med samma funktioner som för de engelska (teamProfile).
+function utlandData() {
+  const ids = utlandIds();
+  const matches = [];
+  const espnTeams = new Map();
+  const teamLeague = new Map();
+  const fixturesFetchedAt = {};
+  const standings = {};
+  for (const c of UTLANDET) {
+    const cache = readCache(`espn_fixtures_${c.id}`);
+    fixturesFetchedAt[c.id] = cache ? cache.fetchedAt : null;
+    for (const m of (cache && cache.data && cache.data.matches) || []) {
+      matches.push({ ...m, comp: c.id, score90: regulationScore(m), hk: `utl:${m.home.espnId}`, ak: `utl:${m.away.espnId}` });
+      for (const t of [m.home, m.away]) {
+        espnTeams.set(`utl:${t.espnId}`, t);
+        teamLeague.set(`utl:${t.espnId}`, c.id);
+      }
+    }
+    const st = readCache(`espn_standings_${c.id}`);
+    const byTeam = new Map(((st && st.data && st.data.rows) || []).map((r) => [`utl:${r.espnId}`, r]));
+    standings[c.id] = { byTeam, fetchedAt: st ? st.fetchedAt : null, size: byTeam.size };
+  }
+  matches.sort((a, b) => a.kickoff.localeCompare(b.kickoff));
+  const oc = readCache('stryktips_utland');
+  const utlandOdds = { byEvent: (oc && oc.data && oc.data.byEvent) || {}, fetchedAt: oc ? oc.fetchedAt : null };
+  return {
+    utland: matches.filter((m) => ids.has(m.id)),
+    utlandOdds,
+    utlandD: {
+      matches, espnTeams, teamLeague, fixturesFetchedAt, standings, utlandOdds,
+      europe: [], europeOdds: {}, europeFetchedAt: {},
+      fd: { nl: { rows: [], fetchedAt: null } },
+      understat: { byPair: new Map(), matches: [], fetchedAt: null },
+      odds: { byEvent: {}, fetchedAt: null },
+    },
   };
 }
 
@@ -467,7 +514,7 @@ function allMatches() {
   const D = load();
   return {
     oddsFetchedAt: D.odds.fetchedAt,
-    matches: [...D.matches, ...D.land].sort((a, b) => a.kickoff.localeCompare(b.kickoff)).map((m) => {
+    matches: [...D.matches, ...D.land, ...D.utland].sort((a, b) => a.kickoff.localeCompare(b.kickoff)).map((m) => {
       const c = competition(m.comp);
       const o = oddsOf(D, m);
       return {
@@ -490,12 +537,13 @@ function allMatches() {
 
 function matchIds() {
   const D = load();
-  return [...D.matches, ...D.land].map((m) => m.id);
+  return [...D.matches, ...D.land, ...D.utland].map((m) => m.id);
 }
 
-// ESPN:s odds för en match (landskamperna har en egen hämtning, som sparar
-// oddsen också efter matchen).
+// ESPN:s odds för en match (landskamperna och de utländska ligamatcherna har
+// egna hämtningar, som sparar oddsen också efter matchen).
 function oddsOf(D, m) {
+  if (isUtland(m.comp)) return D.utlandOdds.byEvent[m.id] || null;
   return (isIntl(m.comp) ? D.landOdds.byEvent[m.id] : null) || D.odds.byEvent[m.id] || null;
 }
 
@@ -552,6 +600,7 @@ function matchDetail(id, { strength = null } = {}) {
   const m = D.byId.get(String(id));
   if (!m) return null;
   if (isIntl(m.comp)) return landDetail(D, m);
+  if (isUtland(m.comp)) return utlandDetail(D, m);
   const c = competition(m.comp);
   const hk = m.hk;
   const ak = m.ak;
@@ -965,13 +1014,9 @@ function mean(xs) {
 // okänt. Varje grupp bär sin källa och sitt datum.
 // ---------- landskamperna: underlaget ----------
 
-// Samma form som matchDetail, så att matchrutan och rummet visar en landskamp
-// som en annan match. Det som bara finns för klubbarna (skott och xG, domaren,
-// skadorna, modellens prognos) står som okänt med orsak.
-function landDetail(D, m) {
-  const home = landProfile(D, m.hk, m.kickoff, m.home);
-  const away = landProfile(D, m.ak, m.kickoff, m.away);
-  const unknowns = ['Landskamp: modellen räknar bara på lagen i England. Prognosen är marknadens – DraftKings odds via ESPN utan spelbolagets marginal.'];
+// Oddsen för en landskamp eller en utländsk ligamatch: bara DraftKings via ESPN.
+// Saknas de står orsaken i note (och bland det okända före matchen).
+function espnOdds(D, m, unknowns) {
   const odds = { espn: null, fdOpen: null, fdClose: null };
   const o = oddsOf(D, m);
   if (o) {
@@ -989,6 +1034,17 @@ function landDetail(D, m) {
   } else {
     odds.note = 'inga odds från före avspark finns sparade för matchen';
   }
+  return odds;
+}
+
+// Samma form som matchDetail, så att matchrutan och rummet visar en landskamp
+// som en annan match. Det som bara finns för klubbarna (skott och xG, domaren,
+// skadorna, modellens prognos) står som okänt med orsak.
+function landDetail(D, m) {
+  const home = landProfile(D, m.hk, m.kickoff, m.home);
+  const away = landProfile(D, m.ak, m.kickoff, m.away);
+  const unknowns = ['Landskamp: modellen räknar bara på lagen i England. Prognosen är marknadens – DraftKings odds via ESPN utan spelbolagets marginal.'];
+  const odds = espnOdds(D, m, unknowns);
   const ingen = { unknown: true, reason: 'Ingen fri källa för landslagens skador och avstängningar.' };
   unknowns.push('Skador och avstängningar: ingen fri källa för landslagen.');
   if (!m.completed) unknowns.push('Startelvor: publiceras först strax före avspark.');
@@ -1011,6 +1067,47 @@ function landDetail(D, m) {
     meetings: [],
     pastMeetings: landMeetings(D, m),
     lastMeeting: lastMeeting(D, m, D.land),
+    unknowns,
+  };
+}
+
+// ---------- de utländska ligorna: underlaget ----------
+
+// En utländsk ligamatch i samma form som matchDetail. Ligan hittills, tabellen,
+// och formen kommer ur ligans egen säsong (utlandD); skott, xG, skador, vila,
+// domare och möten från tidigare säsonger finns bara för de engelska lagen och
+// står som okända.
+function utlandDetail(D, m) {
+  const U = D.utlandD;
+  const c = competition(m.comp);
+  const home = teamProfile(U, m.hk, m.kickoff);
+  const away = teamProfile(U, m.ak, m.kickoff);
+  // (cuperna och Europaspelet hämtas inte för de här lagen, så vilan vore bara en gissning)
+  delete home.schedule;
+  delete away.schedule;
+  const unknowns = [`${c.name}: modellen räknar bara på lagen i England. Prognosen är marknadens – DraftKings odds via ESPN utan spelbolagets marginal.`];
+  const odds = espnOdds(D, m, unknowns);
+  const ingen = { unknown: true, reason: 'Ingen fri källa för skador och avstängningar utanför Premier League.' };
+  unknowns.push('Skador och avstängningar: fri källa finns bara för Premier League (FPL).');
+  if (!m.completed) unknowns.push('Startelvor: publiceras först strax före avspark.');
+  return {
+    match: {
+      ...summary(D, m),
+      venue: m.venue,
+      neutral: m.neutral,
+      winner: m.winner,
+      type: c.type,
+      tierNote: null,
+    },
+    prediction: null,
+    odds,
+    teams: { home, away },
+    rows: sideBySide(home, away),
+    squad: { home: ingen, away: ingen },
+    referee: { unknown: true, reason: 'Domare finns bara för de engelska ligamatcherna i de fria källorna.' },
+    meetings: seasonMeetings(U, m.hk, m.ak, m),
+    pastMeetings: null,
+    lastMeeting: lastMeeting(U, m, U.matches),
     unknowns,
   };
 }

@@ -119,6 +119,9 @@ window.RumMatchblad = (() => {
   // gruppens tabell ur data/landslag.json.
   const LAND = new Set(['unl', 'emk', 'vsk']);
   const arLand = (m, d) => Boolean((d && d.match && d.match.type === 'intl') || (m && LAND.has(m.comp)));
+  // En ligamatch utanför England (type 'utland', UTLANDET i config/competitions.js): ligan hittills
+  // utan xG, marknadens prognos och inga möten från tidigare säsonger.
+  const arUtland = (d) => Boolean(d && d.match && d.match.type === 'utland');
   let landslag = null;
   const loadLandslag = () => {
     if (!landslag) {
@@ -216,7 +219,7 @@ window.RumMatchblad = (() => {
       if (!x || !x.n) return '–';
       return veil[i] ? '?' : `${dec(x.f)}–${dec(x.a)}`;
     };
-    // (landslagen: vinster, oavgjorda och förluster i stället för xG)
+    // (landslagen och de utländska ligorna: vinster, oavgjorda och förluster i stället för xG)
     const vof = (t, i) => {
       const r = rec(t);
       if (!r || !r.n) return '–';
@@ -235,6 +238,7 @@ window.RumMatchblad = (() => {
     const liga = lg[0] !== lg[1] ? rad('Liga', (t) => esc(t.league ? t.league.name : 'okänd')) : '';
     const src = T.map((t) => t.xg && t.xg.source && t.xg.source.provider).filter(Boolean);
     const title = src.length ? ` title="${esc(`xG: ${[...new Set(src)].join(' och ')}`)}"` : '';
+    if (arUtland(d)) return del(rubrad('Ligan hittills') + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad('V–O–F', vof)}</div>`);
     if (land) return del(rubrad('Nations League hittills') + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad('V–O–F', vof)}</div>`, 'rl-landet');
     return del(rubrad('Ligan hittills', efter) + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad(`<span${title}>xG</span>`, xg)}</div>`);
   }
@@ -321,11 +325,11 @@ window.RumMatchblad = (() => {
       `<div>${rubrad('Förväntade mål')}<b class="rl-tal">${goals}</b></div>` +
       (top.length ? `<div>${rubrad('Troligast')}<span class="rb-topp">${top.map((t) => `<span class="rl-m${blev(t) ? ' blev' : ''}"><b>${mp(t)}<span>${t.home}–${t.away}</span></b><small>${fmt(1 / t.p)}</small></span>`).join('')}</span></div>` : '') +
       '</div>';
-    // landskamperna: marknadens prognos (oddsen utan spelbolagets marginal), inte modellens
+    // landskamperna och de utländska ligorna: marknadens prognos (oddsen utan spelbolagets marginal), inte modellens
     if (p.kind === 'marknaden') {
       const bolag = d.odds && d.odds.espn && d.odds.espn.provider;
       return del(rubrad('Marknadens prognos', esc(bolag ? `${bolag} utan marginal` : 'oddsen utan marginal')) + trio([m.home, 'Oavgjort', m.away], w.map(ur), w, res, `prog${m.id}`)) +
-        del(tva) + del('<p class="rb-inga">Modellen räknar bara på klubblagen i England. För landskamperna är prognosen marknadens: ' +
+        del(tva) + del('<p class="rb-inga">Modellen räknar bara på klubblagen i England. ' + `${arUtland(d) ? 'Här' : 'För landskamperna'} är prognosen marknadens: ` +
           'oddsen utan spelbolagets marginal, och målen ur en Poissonmodell som stämmer med dem.</p>');
     }
     return del(rubrad(fore ? 'Prognos före avspark' : 'Prognos efter 90 minuter') + trio([m.home, 'Oavgjort', m.away], w.map(ur), w, res, `prog${m.id}`)) +
@@ -523,6 +527,7 @@ window.RumMatchblad = (() => {
       ...(d.meetings || []).filter((x) => x.score).map((x) => ({ t: Date.parse(x.kickoff), x, when: x.kickoff.slice(0, 10), comp: x.compShort, hide: hides(x.kickoff.slice(0, 10)) })),
       ...((d.pastMeetings && d.pastMeetings.list) || []).filter((x) => x.score).map((x) => ({ t: Date.parse(x.date), x, when: x.date, comp: x.compShort, hide: false })),
     ].sort((a, b) => b.t - a.t);
+    if (!list.length && arUtland(d)) return tom('Lagen har inte mötts i ligan i år. Äldre möten finns bara för de engelska lagen.');
     if (!list.length) return tom('Lagen har inte mötts de senaste fem åren.');
     const n = { V: 0, O: 0, F: 0 };
     const letter = (x) => {

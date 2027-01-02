@@ -13,7 +13,7 @@
 // klubbarna står som "finns inte för landslagen". Nations League har sedan
 // 2026-11-14 trupperna, matchrapporterna, xG, skotten och korten.
 
-const { COMPETITIONS, INTERNATIONAL } = require('../config/competitions');
+const { COMPETITIONS, INTERNATIONAL, UTLANDET } = require('../config/competitions');
 const { SOURCES } = require('./sources');
 const { readCache, ageHours } = require('./store');
 const { unmappedNames } = require('./matches');
@@ -115,8 +115,9 @@ const KINDS = [
   { id: 'strength', label: 'Motståndets styrka' },
 ];
 
-// Kolumnerna: de engelska tävlingarna, sedan landskamperna.
-const COLUMNS = [...COMPETITIONS, ...INTERNATIONAL];
+// Kolumnerna: de engelska tävlingarna, sedan landskamperna och de utländska
+// ligorna på Stryktipset.
+const COLUMNS = [...COMPETITIONS, ...INTERNATIONAL, ...UTLANDET];
 
 // Det som webbläsaren hämtar själv, per datatyp och tävling.
 const LIVE = [
@@ -125,16 +126,17 @@ const LIVE = [
 
 // Orsak när en cell saknar källa: tävlingens id först, sedan typen.
 const LAND = 'finns inte för landslagen';
+const UTL = 'finns bara för de engelska lagen';
 const GAPS = {
   table: { cup: 'cuperna har ingen tabell', emk: 'EM-kvalets grupper lottas inför mars 2027', vsk: 'vänskapsmatcher har ingen tabell' },
-  stats: { cup: 'lagens ligadata används', intl: LAND },
-  xg: { cup: 'lagens ligadata används', intl: LAND },
-  referee: { cup: 'finns inte för cuperna', intl: LAND },
-  squad: { intl: LAND },
+  stats: { cup: 'lagens ligadata används', intl: LAND, utland: UTL },
+  xg: { cup: 'lagens ligadata används', intl: LAND, utland: UTL },
+  referee: { cup: 'finns inte för cuperna', intl: LAND, utland: UTL },
+  squad: { intl: LAND, utland: UTL },
   lineups: { intl: LAND },
-  players: { cup: 'lagens ligadata används', intl: LAND },
-  history: { cup: 'hämtas inte' },
-  europe: { intl: 'gäller inte landslagen', default: 'inga lag i Europa' },
+  players: { cup: 'lagens ligadata används', intl: LAND, utland: UTL },
+  history: { cup: 'hämtas inte', utland: 'hämtas inte' },
+  europe: { intl: 'gäller inte landslagen', utland: 'hämtas inte', default: 'inga lag i Europa' },
   video: { default: 'inga gratis sammandrag' },
   strength: { default: 'modellen räknar den själv' },
 };

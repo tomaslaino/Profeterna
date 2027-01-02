@@ -7,11 +7,12 @@ const RETRY_AFTER_ERROR_HOURS = 0.5;
 // Uppdaterar alla källor vars cache är äldre än maxAge (eller alla, med
 // force). Vid fel behålls senaste lyckade data i cachen med sitt datum;
 // felet sparas i posten och visas i källtabellen. Källor med stage: 2 läser
-// andra källors cache och körs därför efter de övriga.
+// andra källors cache och körs därför efter de övriga, och de med stage: 3
+// (sköldarna) efter dem.
 async function refreshAll({ force = false, only = null } = {}) {
   const selected = only ? SOURCES.filter((s) => only.includes(s.id)) : SOURCES;
   const results = [];
-  for (const stage of [1, 2]) {
+  for (const stage of [1, 2, 3]) {
     await Promise.all(selected.filter((s) => (s.stage || 1) === stage)
       .map((src) => refreshOne(src, force).then((r) => results.push(r))));
   }

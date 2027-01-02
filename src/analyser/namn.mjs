@@ -16,7 +16,7 @@ const RECENT_MAX = 12;
 // Omgången och dess matcher, som sidan räknar den (public/samtal.js, nameKey).
 export const namnNyckel = (round) => `${round.id}:${round.matcher.map((x) => String(x.id)).sort().join(',')}`;
 
-const COMP = { pl: 'Premier League', ch: 'Championship', l1: 'League One', l2: 'League Two', fac: 'FA-cupen', lc: 'Ligacupen', unl: 'Nations League', emk: 'EM-kvalet', vsk: 'vänskapslandskamp' };
+const COMP = { pl: 'Premier League', ch: 'Championship', l1: 'League One', l2: 'League Two', fac: 'FA-cupen', lc: 'Ligacupen', unl: 'Nations League', emk: 'EM-kvalet', vsk: 'vänskapslandskamp', esp: 'La Liga', fra: 'Ligue 1' };
 // Tävlingarna i lagens form och schema (ESPN:s förkortningar).
 const OTHER = { EFL: 'ligacupen', FAC: 'FA-cupen', CL: 'Champions League', EL: 'Europa League', ECL: 'Conference League', VM: 'VM', VMK: 'VM-kvalet', VSK: 'vänskapsmatch' };
 const RES = { V: 'seger', O: 'oavgjort', F: 'förlust' };

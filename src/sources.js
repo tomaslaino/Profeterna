@@ -5,7 +5,7 @@
 // (staleAfterHours). Metadatan (leverantör, vad den ger, verifieringsdatum)
 // visas i källtabellen – samma uppgifter som README:ns källtabell.
 
-const { COMPETITIONS, NATIONAL_LEAGUE, EUROPE, INTERNATIONAL, LANDSLAG_HISTORIK, LANDSLAG_MOTEN, SEASON, HISTORY, fdSeasonCode } = require('../config/competitions');
+const { COMPETITIONS, NATIONAL_LEAGUE, EUROPE, INTERNATIONAL, UTLANDET, LANDSLAG_HISTORIK, LANDSLAG_MOTEN, SEASON, HISTORY, fdSeasonCode } = require('../config/competitions');
 const espn = require('./fetchers/espn');
 const fdcouk = require('./fetchers/fdcouk');
 const understat = require('./fetchers/understat');
@@ -17,6 +17,8 @@ const fs = require('fs');
 const path = require('path');
 const { readCache, CACHE_DIR } = require('./store');
 const { svenskt } = require('../config/landslag');
+const { getJson } = require('./fetchers/http');
+const kupongCfg = require('../config/kupong');
 
 const VERIFIED = '2026-10-17';
 const ODDS_WINDOW_DAYS = 7;
@@ -109,6 +111,88 @@ for (const c of INTERNATIONAL) {
     },
   });
 }
+
+// De utländska ligorna (UTLANDET i config/competitions.js): hela spelprogrammet,
+// för formen och ligan hittills, och tabellen. Sajten visar bara matcherna som
+// har stått på en kupong (stryktips_utland nedan).
+for (const c of UTLANDET) {
+  SOURCES.push({
+    id: `espn_fixtures_${c.id}`,
+    provider: 'ESPN',
+    short: 'ESPN',
+    label: `Spelprogram och resultat – ${c.name} (för matcherna på Stryktipset)`,
+    comps: [c.id],
+    kinds: ['fixtures'],
+    maxAgeHours: 0.4,
+    staleAfterHours: 6,
+    verified: '2027-01-02',
+    fetch: () => espn.fetchFixtures(c.espn, SEASON),
+    summarize: (d) => {
+      const played = d.matches.filter((m) => m.completed);
+      return {
+        n: d.matches.length,
+        detail: d.matches.length ? `${played.length} spelade av ${d.matches.length}` : 'inga matcher publicerade än',
+        latestData: played.length ? played[played.length - 1].kickoff.slice(0, 10) : null,
+      };
+    },
+  });
+  SOURCES.push({
+    id: `espn_standings_${c.id}`,
+    provider: 'ESPN',
+    short: 'ESPN',
+    label: `Tabell – ${c.name}`,
+    comps: [c.id],
+    kinds: ['table'],
+    maxAgeHours: 3,
+    staleAfterHours: 24,
+    verified: '2027-01-02',
+    fetch: () => espn.fetchStandings(c.espn),
+    summarize: (d) => ({ n: d.rows.length, detail: `${d.rows.length} lag` }),
+  });
+}
+
+// De utländska ligamatcherna på Stryktipset: den öppna omgången ur
+// kupongtjänsten (GET …/stryktipset – Svenska Spel svarar den, inte bygget),
+// matcherna knutna till ESPN:s med tjänstens egna regler (linkDraw), och
+// DraftKings odds för dem, som för landskamperna. Läser sin egen förra
+// hämtning: en match som har stått på en kupong står kvar på sajten, och
+// oddsen från före avspark ligger kvar efter den. Mellan två omgångar är
+// ingen öppen, och då hämtas bara oddsen.
+SOURCES.push({
+  id: 'stryktips_utland',
+  provider: 'ESPN (DraftKings)',
+  short: 'DraftKings',
+  label: 'Utländska ligamatcher på Stryktipset, med odds 1X2 och över/under',
+  comps: UTLANDET.map((c) => c.id),
+  kinds: ['odds'],
+  maxAgeHours: 0.4,
+  staleAfterHours: 24,
+  verified: '2027-01-02',
+  stage: 2,
+  fetch: async () => {
+    const now = Date.now();
+    const prev = (readCache('stryktips_utland') || {}).data || {};
+    const matcher = { ...(prev.matcher || {}) };
+    const program = UTLANDET.flatMap((c) => ((readCache(`espn_fixtures_${c.id}`) || {}).data || { matches: [] }).matches.map((m) => ({ ...m, comp: c.id })));
+    if (!program.length) throw new Error('inget spelprogram för de utländska ligorna i cachen än');
+    const { linkDraw } = await import('../worker/stryktipset.mjs');
+    const svar = await getJson(kupongCfg.endpoint.replace(/kupong$/, 'stryktipset'));
+    if (!svar || !svar.ok) throw new Error((svar && svar.error) || 'kupongtjänsten gav inget svar');
+    if (svar.omgang) {
+      const lag = program.map((m) => ({ id: m.id, comp: m.comp, home: m.home.name, away: m.away.name, kickoff: m.kickoff }));
+      for (const x of linkDraw(svar.omgang, lag)) if (x.m) matcher[x.m.id] = { comp: x.m.comp, nr: svar.omgang.nr };
+    }
+    const events = program
+      .filter((m) => matcher[m.id] && Date.parse(m.kickoff) >= now - 3 * 86400000 && Date.parse(m.kickoff) <= now + ODDS_WINDOW_DAYS * 86400000)
+      .map((m) => ({ slug: UTLANDET.find((c) => c.id === m.comp).espn, id: m.id }));
+    const got = await espn.fetchOdds(events, { tolerant: true });
+    return { matcher, byEvent: { ...(prev.byEvent || {}), ...got.byEvent }, requested: got.requested, missing: got.missing, failed: got.failed };
+  },
+  summarize: (d) => ({
+    n: Object.keys(d.matcher).length,
+    detail: `${Object.keys(d.matcher).length} matcher på kupongerna, ${Object.keys(d.byEvent).length} med odds`,
+  }),
+});
 
 // Nations Leagues tabell: alla grupperna (A1–D2). Utan matcher räcker var
 // tredje timme. Har ett lag fler färdigspelade matcher i spelprogrammet än i
@@ -554,12 +638,13 @@ SOURCES.push({
   provider: 'ESPN',
   short: 'ESPN',
   label: 'Lagsköldar och landslagens flaggor',
-  comps: [...COMPETITIONS, ...INTERNATIONAL].map((c) => c.id),
+  comps: [...COMPETITIONS, ...INTERNATIONAL, ...UTLANDET].map((c) => c.id),
   kinds: ['crests'],
   maxAgeHours: 24 * 7,
   staleAfterHours: 24 * 30,
   verified: '2026-10-21',
-  stage: 2,
+  // (efter stryktips_utland, som säger vilka utländska lag som står på kupongen)
+  stage: 3,
   fetch: async () => {
     const byId = skoldarLag();
     if (!byId.size) throw new Error('inget spelprogram i cachen än');
@@ -596,6 +681,15 @@ function skoldarLag() {
       for (const t of [m.home, m.away]) {
         if (t && t.espnId) byId.set(t.espnId, { espnId: t.espnId, name: svenskt(t.name), land: t.land || (t.abbr ? t.abbr.toLowerCase() : null) });
       }
+    }
+  }
+  // (de utländska lagen: bara de som har stått på en kupong)
+  const utland = utlandIds();
+  for (const c of UTLANDET) {
+    const cache = readCache(`espn_fixtures_${c.id}`);
+    for (const m of (cache && cache.data && cache.data.matches) || []) {
+      if (!utland.has(m.id)) continue;
+      for (const t of [m.home, m.away]) if (t && t.espnId) byId.set(t.espnId, { espnId: t.espnId, name: t.name });
     }
   }
   // (bara när spelprogrammen finns: utan dem hämtas inga sköldar alls, som förut)
@@ -680,6 +774,20 @@ function playedEurope() {
   return out;
 }
 
+// De utländska ligamatcherna som sajten visar: de som har stått på en
+// Stryktipskupong (stryktips_utland) och de på gängets sparade kuponger, så att
+// en gammal kupong går att läsa också när källcachen har börjat om.
+function utlandIds() {
+  const c = readCache('stryktips_utland');
+  const ids = new Set(Object.keys((c && c.data && c.data.matcher) || {}));
+  try {
+    for (const k of require('./coupons').readCoupons().coupons) for (const m of k.matches) ids.add(m.id);
+  } catch (err) {
+    console.error('[sources] kupongernas matcher:', err.message || err);
+  }
+  return ids;
+}
+
 // De europeiska landslagen: ESPN-id för alla lag i Nations League, ur
 // cachen. null = inget spelprogram cachat än.
 function landEuropa() {
@@ -707,4 +815,4 @@ function tabellenSlapar(tabell) {
 // Trupper och spelarstatistik per liga (src/playersources.js).
 SOURCES.push(...require('./playersources').PLAYER_SOURCES);
 
-module.exports = { SOURCES, VERIFIED, ODDS_WINDOW_DAYS, landEuropa };
+module.exports = { SOURCES, VERIFIED, ODDS_WINDOW_DAYS, landEuropa, utlandIds };

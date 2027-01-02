@@ -74,6 +74,12 @@ module.exports = {
 
 Prognosen i siffrorna är marknadens: spelbolagets odds utan marginal, med målen räknade ur oddsen. Sajtens modell räknar bara på lagen i England och har ingen prognos för landskamper. Kalla den därför marknaden eller spelbolagen, aldrig modellen, modellens eller sajtens prognos, och skriv inte att du jämför prognosen med marknaden.`,
 
+  // Samma sak för en ligamatch utanför England (2027-01-02, när Stryktipset tog in
+  // La Liga och Ligue 1; type 'utland' i config/competitions.js).
+  utland: `Den här matchen spelas i en liga utanför England. Siffrorna är färre: tabellen, ligan hittills och de senaste ligamatcherna. Det finns ingen vila, ingen xG, ingen domare, ingen skadelista och inga möten från tidigare säsonger – läs på om skador, avstängningar och tränarnas presskonferenser i landets egna medier i stället.
+
+Prognosen i siffrorna är marknadens: spelbolagets odds utan marginal, med målen räknade ur oddsen. Sajtens modell räknar bara på lagen i England och har ingen prognos för matchen. Kalla den därför marknaden eller spelbolagen, aldrig modellen, modellens eller sajtens prognos, och skriv inte att du jämför prognosen med marknaden.`,
+
   // Kort med flit: kontrollerna sköts av koden. Rösten läggs till sist.
   systemPrompt: `Matchfixarna är ett gäng svenska kompisar som tippar engelsk fotboll tillsammans. Inför en match läser du på åt dem och skriver en artikel med din röst, och sedan tipset under den.
 

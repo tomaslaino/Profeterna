@@ -45,6 +45,22 @@ const INTERNATIONAL = [
   { id: 'vsk', name: 'Vänskapslandskamp', short: 'VSK', espn: 'fifa.friendly', type: 'intl', europa: true },
 ];
 
+// De utländska ligorna (sedan 2027-01-02): Stryktipset fyller ibland på med
+// matcher därifrån (vecka 53: Levante–Valencia och Brest–Marseille), och
+// omgången startar bara när alla tretton finns på sajten (autoRound i
+// worker/samtal.mjs). Sajten visar bara de matcher som har stått på en
+// Stryktipskupong (stryktips_utland i src/sources.js) – resten av ligan är
+// underlag för formen och tabellen. Som landskamperna har de marknadens prognos
+// och går inte in i prognosjournalen, utvärderingen eller modellens underlag.
+// type 'utland'. En liga till är en rad till här.
+//
+// ESPN (verifierat 2027-01-02): lagen heter som hos Svenska Spel, och
+// DraftKings odds finns i matchsammanfattningen.
+const UTLANDET = [
+  { id: 'esp', name: 'La Liga', short: 'ESP', espn: 'esp.1', type: 'utland' },
+  { id: 'fra', name: 'Ligue 1', short: 'FRA', espn: 'fra.1', type: 'utland' },
+];
+
 // Landslagens tidigare matcher – formen, de senaste mötena och vilan inför
 // landskamperna. Avslutade turneringar, så de hämtas sällan. Bara matcher där
 // ett europeiskt landslag spelar används (samma regel som vänskapsmatcherna).
@@ -119,7 +135,7 @@ function fdSeasonCode(startYear) {
 
 function competition(id) {
   return COMPETITIONS.find((c) => c.id === id) || (id === NATIONAL_LEAGUE.id ? NATIONAL_LEAGUE : null)
-    || EUROPE.find((c) => c.id === id) || INTERNATIONAL.find((c) => c.id === id) || null;
+    || EUROPE.find((c) => c.id === id) || INTERNATIONAL.find((c) => c.id === id) || UTLANDET.find((c) => c.id === id) || null;
 }
 
 // Landskamp (Nations League, EM-kval, vänskapsmatch)?
@@ -127,4 +143,9 @@ function isIntl(id) {
   return INTERNATIONAL.some((c) => c.id === id);
 }
 
-module.exports = { COMPETITIONS, NATIONAL_LEAGUE, EUROPE, INTERNATIONAL, LANDSLAG_HISTORIK, LANDSLAG_MOTEN, MOTEN_AR, SEASON, HISTORY, fdSeasonCode, competition, isIntl };
+// En ligamatch utanför England (UTLANDET)?
+function isUtland(id) {
+  return UTLANDET.some((c) => c.id === id);
+}
+
+module.exports = { COMPETITIONS, NATIONAL_LEAGUE, EUROPE, INTERNATIONAL, UTLANDET, LANDSLAG_HISTORIK, LANDSLAG_MOTEN, MOTEN_AR, SEASON, HISTORY, fdSeasonCode, competition, isIntl, isUtland };

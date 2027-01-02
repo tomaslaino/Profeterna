@@ -25,7 +25,7 @@ import { avgor, foreslaNya, galler, medProv, prova, stallning, undviks } from '.
 const T = ['1', 'X', '2'];
 const H = 3600000;
 const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
-const ESPN_LIGA = Object.fromEntries([...comp.COMPETITIONS, ...(comp.INTERNATIONAL || [])].filter((c) => c.espn).map((c) => [c.id, c.espn]));
+const ESPN_LIGA = Object.fromEntries([...comp.COMPETITIONS, ...(comp.INTERNATIONAL || []), ...(comp.UTLANDET || [])].filter((c) => c.espn).map((c) => [c.id, c.espn]));
 const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
 const ordAntal = (t) => String(t || '').split(/\s+/).filter(Boolean).length;
 const platt = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
