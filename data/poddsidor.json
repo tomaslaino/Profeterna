@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T11:09:27.445Z",
+ "uppdaterad": "2027-01-02T11:20:24.978Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1447,14 +1447,21 @@
     "Fulham"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:38:18.933Z",
-   "rubrik": "Fulhams supportrar fruktar en poäng mest av allt",
+   "skriven": "2027-01-02T11:20:24.978Z",
+   "rubrik": "Fulhamsupportrarna fruktar en poäng mer än förlust",
    "ingress": null,
-   "summering": "Forest spelar om Glasners förtroende på läktaren, inför supportrar som vill se laget våga från start. I Fulham handlar allt om Arbeloa, och spelarnas stöd för honom möts med misstro.",
+   "summering": "Forest spelar med Glasners förtroende på läktaren i potten, och supportrarna vill se slut på vanan att backa hem efter avspark. I Fulham väntar många bara på att Arbeloa ska få gå.",
    "delar": [
     {
      "lag": "Nottingham Forest",
      "kallor": [
+      {
+       "podd": "Forest Focus",
+       "avsnitt": "Nottingham Forest v Fulham opposition verdict | Doomed to the drop?",
+       "datum": "2027-01-01",
+       "adress": "https://podcasts.apple.com/gb/podcast/forest-focus/id1718916536?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Forest",
        "avsnitt": "Prediction League game 20 Forest v Fulham · NUFC VS NFFC · The January 2027 Transfer Window Thread.",
@@ -1471,22 +1478,6 @@
       }
      ],
      "grupper": [
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Med Dan Ndoye borta vill supportrarna se Callum Hudson-Odoi från start i stället för Igor Jesus, som de tycker har varit svag på sistone. De undrar också om Ola Aina ska ersätta Luca Netz, som var svag mot Newcastle.",
-         "s": "o",
-         "podd": [
-          "Forest Forum"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
       {
        "amne": "spel",
        "punkter": [
@@ -1522,28 +1513,6 @@
           "2027-01-01"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Forest har enligt supportrarna inte gjort ett enda mål på fasta situationer den här säsongen, trots att James McAtee och Neco Williams kan slå bra inlägg.",
-         "s": "h",
-         "podd": [
-          "Vital Forest"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna menar att Liam Delap har haft det svårt den här säsongen eftersom laget skapar så få verkliga målchanser åt sin centerforward.",
-         "s": "o",
-         "podd": [
-          "Forest Forum"
-         ],
-         "datum": [
-          "2026-12-30"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -1560,42 +1529,88 @@
           "2027-01-02"
          ],
          "typ": "forum"
-        },
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
         {
-         "t": "Trots tabelläget oroar sig en del supportrar inte alls för nedflyttning. De ser en stadig förbättring och hoppas att laget tar med sig den andra halvleken mot Newcastle, inte den första.",
-         "s": "o",
+         "t": "Fulham är i år bättre på bortaplan än på Craven Cottage. Enligt supportern har de tagit poäng mot Liverpool, Manchester City, Tottenham och Aston Villa på bortaplan, och ibland borde de ha fått mer.",
+         "s": "h",
          "podd": [
-          "Forest Forum"
+          "Forest Focus"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Fulhams stora problem är enligt supportern att laget inte gör mål, inte försvaret. Nyförvärvet Gonzalo García har inte klarat omställningen till Premier Leagues fysiska spel, och Rodrigo Muniz ger bara sex–åtta mål per säsong.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Arbeloa har fått överge den öppna, offensiva stil han var van vid från Real Madrid. Fulham har blivit stabilare bakåt, främst sedan David Affengruber ersatte Joachim Andersen i mittförsvaret.",
+         "s": "o",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Fulhamfansen är rasande över att Arbeloa inte har fått gå, och pressen växer för varje dåligt resultat. Supportern själv vill behålla honom. Han tror att klubben hade sparkat Arbeloa före Forestmatchen om den inte tänkte ha kvar honom genom transferfönstret.",
+         "s": "h",
+         "podd": [
+          "Forest Focus"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Forest Forum kallas Fulham ett lackmustest för Oliver Glasner. Spelar laget som mot Sunderland, Coventry eller Palace tror man att förtroendet för honom på läktaren tar allvarlig skada.",
-      "Önskemålet är konkret. Hemma brukar laget göra avspark och sedan ”lägga sig direkt lågt”, och nu vill supportrarna se hårda närkamper och snabbt spel från första minuten.",
-      "På Vital Forest är man oense om Matz Sels: en del lastar honom för målen mot Manchester United och Newcastle, andra menar att felen sitter i försvaret framför honom."
+      "På Forest Forum ses Fulham som ett lackmustest för Oliver Glasner. Spelar laget som mot Sunderland, Coventry eller Palace tror man att förtroendet för honom på läktaren tar allvarlig skada.",
+      "Där vill man också få bort en hemmavana: Forest gör avspark och lägger sig sedan direkt lågt. I stället efterlyses hårda närkamper och högt tempo från start.",
+      "På Vital Forest retar man sig på att laget går in i januari utan ett enda mål på fasta situationer, trots att James McAtee och Neco Williams slår bra inlägg."
      ],
      "citat": {
-      "sagt": "Som sagt, en utmärkt andremålvakt, men nu är det dags att hitta någon bättre.",
-      "vem": "finbar70",
-      "podd": "Vital Forest",
+      "sagt": "Inte det minsta orolig för nedflyttning i år, bara en stadig förbättring, och det verkar vi ju få.",
+      "vem": "theloner",
+      "podd": "Forest Forum",
       "typ": "forum",
-      "datum": "2026-12-31"
+      "datum": "2027-01-01"
      },
      "namn": [
       "Oliver Glasner",
-      "Matz Sels"
+      "James McAtee",
+      "Neco Williams"
      ],
-     "paSpel": "Förtroendet för Glasner på läktaren, om spelet ser ut som mot Sunderland."
+     "paSpel": "Glasners anseende på läktaren, som kan ta allvarlig skada."
     },
     {
      "lag": "Fulham",
      "kallor": [
+      {
+       "podd": "Cottage Talk: Fulham Podcast",
+       "avsnitt": "Cottage Talk: Friday Night Fulham - What Is Next For Fulham After The Loss To Arsenal?",
+       "datum": "2027-01-01",
+       "adress": "https://shows.acast.com/cottagetalk/episodes/cottage-talk-friday-night-fulham-what-is-next-for-fulham-aft",
+       "typ": "podd"
+      },
       {
        "podd": "Friends of Fulham",
        "avsnitt": "Tomorrow · ❄️ Winter Silly season transfer thread 2026/2027 ❄️ · Khan in UK",
@@ -1620,22 +1635,6 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Josh King, Oscar Bobb och Ryan Sessegnon är borta och kan enligt skribenten vara tillbaka först i februari.",
-         "s": "h",
-         "podd": [
-          "HammyEnd.com"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
@@ -1650,26 +1649,37 @@
          "typ": "forum"
         },
         {
-         "t": "Arbeloas tre unga spelare har enligt kritikerna visat sig vara helt oförberedda för Premier League, och ingen spelare anses ha blivit bättre under honom.",
+         "t": "Enligt Tony Gold är Arsenalmatchen säsongen i liten skala. Fulham kan spela bra i tjugo minuter men klarar inte de avgörande ögonblicken, håller inte en ledning i tio minuter och blir helt tandlöst när det har släppt in mål.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
-          "2027-01-02"
+          "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Försvararna av Arbeloa menar att laget har haft otur och skapar många bra målchanser men saknar lugnet att sätta dem. De pekar på att laget höll jämna steg med Arsenal.",
+         "t": "Tony Gold vill bli av med Antonee Robinson. Han menar att det bara är farten som räddar vänsterbacken, som står för högt, hamnar fel och blir blottad man mot man alldeles för ofta.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
-          "2027-01-02"
+          "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Utan Josh King och Oscar Bobb finns ingen kreativitet i laget. Den 35-årige Tom Cairney får spela Kings roll, som inte passar honom, och varken Iwobi eller Sander Berge skapar något.",
+         "s": "o",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1677,76 +1687,73 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Många vill att beslutet att sparka Arbeloa redan är fattat, så att en ny tränare presenteras direkt efter matchen vad resultatet än blir.",
+         "t": "Tony Gold är inte förvånad över att Arbeloa sitter kvar. Han tror inte att Vitor Pereira är lösningen med den här truppen och menar att problemet i grunden är spelarna.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Calvin Bassey och Sander Berge har offentligt ställt sig bakom Arbeloa. Några supportrar tror att det kan betyda att han är förlåten för den misslyckade taktiken mot Brighton.",
-         "s": "b",
-         "podd": [
-          "Friends of Fulham"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "En del supportrar ser matchen mot Forest som avgörande för Arbeloa. Visar laget inte kämpaglöd och vilja att utvecklas bör styrelsen sparka honom.",
+         "t": "Russ Goldman tror fortfarande på Arbeloa, tvärtemot kraven på sparken från medier och många supportrar. Han har sett förbättring och en tränare som erkänner sina misstag, och han vill att spelarna och ägarna också ställs till svars.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Flera menar att oavgjort vore det sämsta utfallet. Det hjälper inte i bottenstriden men kan ge Arbeloa mer tid, och då fortsätter laget sin långsamma väg mot nedflyttning.",
+         "t": "Värdarna lägger huvudansvaret på sportchefen Tony Khan och ägarna. Rekryteringen har varit katastrofal, över 100 miljoner pund har gått till spelare som inte håller, och ägaren låter sin son styra något han inte kan.",
          "s": "o",
          "podd": [
-          "Friends of Fulham"
+          "Cottage Talk: Fulham Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Russ Goldman har hört att Fulham har stora problem med att få ekonomin att gå ihop och kan behöva sälja spelare för att kunna köpa i januari.",
+         "s": "h",
+         "podd": [
+          "Cottage Talk: Fulham Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Bland Fulhams supportrar skrämmer en poäng mer än en förlust. På Friends of Fulham menar flera att oavgjort inte hjälper i bottenstriden men kan ge Arbeloa mer tid.",
-      "Kritiken gäller röriga laguttagningar och byten, och en taktik som har svängt från hejdlöst anfall till något som liknar Scott Parkers försiktiga spel. Många hoppas att sparken redan är bestämd, vad resultatet än blir.",
-      "Calvin Bassey och Sander Berge har offentligt ställt sig bakom tränaren, och några tolkar det som att han är förlåten för taktiken mot Brighton."
+      "På Friends of Fulham säger flera att oavgjort vore det värsta som kan hända: det hjälper inte i bottenstriden men kan ge Arbeloa mer tid. Många hoppas att beslutet redan är fattat och att en ny tränare presenteras direkt efter matchen, vad resultatet än blir.",
+      "Calvin Bassey och Sander Berge har offentligt ställt sig bakom honom, men det avfärdas av andra som ett sätt att köpa tid.",
+      "I podden Cottage Talk konstaterar Tony Gold att laget inte skapar något utan Josh King och Oscar Bobb. Ändå vill han behålla Arbeloa, eftersom problemet i grunden är spelarna."
      ],
      "citat": {
-      "sagt": "Att två rutinerade spelare säger så är bara ett sätt att köpa tid innan ett byte görs.",
-      "vem": "bill taylors apprentice",
-      "podd": "Friends of Fulham",
-      "typ": "forum",
+      "sagt": "Det har varit historien om vår säsong. Vi kan spela bra i tjugo minuter, men vi klarar inte de avgörande ögonblicken.",
+      "vem": "Tony Gold",
+      "podd": "Cottage Talk: Fulham Podcast",
+      "typ": "podd",
       "datum": "2027-01-01"
      },
      "namn": [
       "Arbeloa",
-      "Scott Parker",
       "Calvin Bassey",
-      "Sander Berge"
+      "Sander Berge",
+      "Tony Gold",
+      "Josh King",
+      "Oscar Bobb"
      ],
-     "paSpel": "Arbeloas jobb, och helst inget oavgjort som förlänger hans tid."
+     "paSpel": "Kanske Arbeloas jobb, och för en del är oavgjort värst."
     }
    ]
   },
