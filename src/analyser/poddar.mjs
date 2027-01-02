@@ -245,7 +245,7 @@ export function whisperLedtrad(lag, mot, spelare = [], sprak = null) {
 
 // Hämtar ljudet, skriver ut de första pc.minuter minuterna och tar bort ljudet.
 // → utskriften, ett stycke per minut. Utskriften sparas i mapp/utskrifter/<id>.min.txt.
-export async function skrivUt(a, { mapp, ledtrad = '', sprak = null, logg = () => {} }) {
+export async function skrivUt(a, { mapp, modellmapp = null, ledtrad = '', sprak = null, logg = () => {} }) {
   const ut = path.join(mapp, 'utskrifter');
   const ljud = path.join(mapp, 'ljud');
   fs.mkdirSync(ut, { recursive: true });
@@ -260,7 +260,7 @@ export async function skrivUt(a, { mapp, ledtrad = '', sprak = null, logg = () =
     await kor('curl', ['-sSL', '--fail', '--max-time', '900', '--max-filesize', '600000000', '-A', UA, '-o', mp3, a.ljud], { timeoutMs: 960000 });
     await kor('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', mp3, '-t', String(pc.minuter * 60), '-ar', '16000', '-ac', '1', wav], { timeoutMs: 600000 });
     fs.rmSync(mp3, { force: true });
-    const args = ['-m', path.join(mapp, pc.modell), '-f', wav, '-l', sprakAv(sprak) ? sprak : 'en', '-t', String(pc.tradar), '-osrt', '-of', bas];
+    const args = ['-m', path.join(modellmapp || mapp, pc.modell), '-f', wav, '-l', sprakAv(sprak) ? sprak : 'en', '-t', String(pc.tradar), '-osrt', '-of', bas];
     if (ledtrad) args.push('--prompt', ledtrad);
     await kor(pc.whisper, args, { timeoutMs: 90 * 60000 });
     const text = perMinut(fs.readFileSync(`${bas}.srt`, 'utf8'));
@@ -681,6 +681,22 @@ export function poddNyckel(fil) {
 // det förra låg kvar på pulten till dess. uppdaterad är för ett nytt nummer utan blad dagen då omgången startades.
 // → {omgang, nummer, spel, uppdaterad, amnen, matcher: [{id, nr, match, avspark}], sidor: [{id, nr, match, lag,
 //   rubrik, ingress, summering, citat, delar}]} (sidor kan vara tom) eller null utan omgång
+// Poddjobbets fil och sidojobbets (pc.sidojobb i config/poddar.js) som en: sidojobbets läsningar läggs till lagets,
+// och dess blad gäller för matcherna som det har skrivit. Bara när båda gäller omgången. → omgångens fil eller null
+export function medSidojobbet(fil, sido, omgang) {
+  const a = fil && fil.omgang === omgang ? fil : null;
+  const b = sido && sido.omgang === omgang && sido.lag ? sido : null;
+  if (!b) return fil || null;
+  if (!a) return b;
+  const lag = { ...a.lag };
+  for (const [namn, post] of Object.entries(b.lag)) {
+    const egna = (lag[namn] && lag[namn].avsnitt) || [];
+    const ny = new Map([...egna, ...(post.avsnitt || [])].map((x) => [x.id, x]));
+    lag[namn] = { ...(lag[namn] || {}), ...post, avsnitt: [...ny.values()] };
+  }
+  const blad = Object.fromEntries(Object.entries(b.sidor || {}).filter(([, s]) => s && s.redigerad));
+  return { ...a, uppdaterad: [a.uppdaterad, b.uppdaterad].filter(Boolean).sort().pop() || null, lag, sidor: { ...a.sidor, ...blad } };
+}
 export const sammaOmgang = (a, b) => Boolean(a && b) && String(a).slice(0, 10) === String(b).slice(0, 10);
 export function poddsidor(fil, round, nu = null) {
   if (!round || !Array.isArray(round.matcher) || !round.matcher.length) return null;

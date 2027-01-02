@@ -3992,6 +3992,9 @@ mot 20 (z −1,0). Vila, otur och uppställning låg inom slumpen. Inget av det 
 
 ```bash
 node scripts/analyser/skriv.mjs --utvardering <omgångens id> --ut /tmp/prov   # prova en omgång utan git
+
+**Sidojobbet (2027-01-02).** Poddjobbet för omgången `2027-01-02-y5uj5a` hade startat innan det kunde läsa de utländska klubbarna. `sidojobb` i `config/poddar.js` låter analysjobbet starta `poddar.mjs --bara-utlandsklubbar` bredvid, i mappen `Tidning/utland`, och `medSidojobbet` (`src/analyser/poddar.mjs`) för ihop resultatet med poddjobbets. Ett högre `varv` kör det en gång till. För andra omgångar händer inget.
+
 # --utan-lardomar: bara texterna, och lärdomarna som de är
 ```
 

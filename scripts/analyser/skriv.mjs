@@ -57,7 +57,7 @@
 //                    … --utan-lardomar                    och låter lärdomarna stå som de är
 
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -76,7 +76,7 @@ import { skrivTidning, attSkrivaTidning } from '../../src/analyser/tidning.mjs';
 import { skrivSista, attSkrivaSista } from '../../src/analyser/sista-sidan.mjs';
 import { skrivLopsedel, attSkrivaLopsedel } from '../../src/analyser/lopsedel.mjs';
 import { skrivFamilj, attSkrivaFamilj } from '../../src/analyser/familjesidan.mjs';
-import { poddsidor } from '../../src/analyser/poddar.mjs';
+import { poddsidor, medSidojobbet } from '../../src/analyser/poddar.mjs';
 import { veckansBilder, lagenI } from '../../src/analyser/tidning-bilder.mjs';
 import { attSkriva, knuffaPoddar } from '../../src/analyser/tider.mjs';
 import { attUtvardera, utvardera } from '../../src/analyser/utvardering.mjs';
@@ -473,7 +473,7 @@ async function tidningensBilder(t, details) {
 async function tidningen(round) {
   const nu = vantande.tidning || lasJson(FIL.tidning, null);
   // Det mest intressanta ur lagens supporterpoddar, uttaget av scripts/tidning/poddar.mjs.
-  const poddar = lasJson(path.join(TILLSTAND, 'Tidning', 'omgang.json'), null);
+  const poddar = omgangsfilen(round);
   const v = attSkrivaTidning(round, nu, { now: Date.now(), tvinga: BARA_TIDNING, poddar });
   const nyckel = `tidning:${round.id}:${v.tid}`;
   if (!v.skriv || !far(nyckel)) return;
@@ -492,13 +492,17 @@ async function tidningen(round) {
   }
 }
 
+// Omgångens fil från poddjobbet, med det som sidojobbet har läst (sidojobbet nedan).
+const SIDOMAPP = path.join(TILLSTAND, 'Tidning', 'utland');
+const omgangsfilen = (round) => medSidojobbet(lasJson(path.join(TILLSTAND, 'Tidning', 'omgang.json'), null), lasJson(path.join(SIDOMAPP, 'omgang.json'), null), round.id);
+
 // Informationssidorna ur supporterpoddarna (scripts/tidning/poddar.mjs skriver dem på poddarnas tider):
 // läggs ut när de har ändrats. Inget anrop till Claude här. En ny omgång ger ett nytt nummer direkt, innan något blad
 // är skrivet (2026-11-17: numret kommer ut när kupongen kommer).
 function poddsidorna(round) {
   // Bladen som ligger ute står kvar för matcher som jobbet inte har något eget blad till (landskamperna).
   const nu = vantande.poddsidor || lasJson(FIL.poddsidor, null);
-  const ny = poddsidor(lasJson(path.join(TILLSTAND, 'Tidning', 'omgang.json'), null), round, nu);
+  const ny = poddsidor(omgangsfilen(round), round, nu);
   if (!ny) return;
   const nytt = !nu || nu.omgang !== ny.omgang;
   if (!nytt && JSON.stringify([nu.matcher, nu.sidor]) === JSON.stringify([ny.matcher, ny.sidor])) return;
@@ -518,16 +522,17 @@ function poddsidorna(round) {
 // (låset Tidning/las med en levande process) väcks inte.
 const PODDJOBB = 'se.matchfixarna.poddar';
 const KNUFF = path.join(TILLSTAND, 'poddar-knuff.json');
-function poddjobbetGar() {
+const lasLever = (mapp) => {
   try {
-    const pid = Number(fs.readFileSync(path.join(TILLSTAND, 'Tidning', 'las'), 'utf8'));
+    const pid = Number(fs.readFileSync(path.join(mapp, 'las'), 'utf8'));
     if (!pid) return false;
     process.kill(pid, 0);
     return true;
   } catch {
     return false;
   }
-}
+};
+const poddjobbetGar = () => lasLever(path.join(TILLSTAND, 'Tidning')) || lasLever(SIDOMAPP);
 function poddjobbet(round) {
   if (process.platform !== 'darwin' || !PUBLICERA || UT) return;
   const tider = lasJson(path.join(TILLSTAND, 'Tidning', 'tider.json'), null);
@@ -541,6 +546,37 @@ function poddjobbet(round) {
     logg(`poddjobbet gick inte att väcka: ${String(err.stderr || err.message).trim().slice(0, 200)}`);
   }
   skrivJson(KNUFF, { omgang: round.id, at: new Date().toISOString() });
+}
+
+// Sidojobbet (2027-01-02): forumen och poddarna för klubbarna i de utländska ligorna, bredvid ett poddjobb som redan
+// går. Poddjobbet tar med dem själv sedan samma dag, men det som gick för dagens omgång hade startat med den förra
+// koden. Omgången står i config/poddar.js (sidojobb), så för andra omgångar händer inget här. Det går i en egen mapp,
+// för sig självt (launchd avslutar annars det som analysjobbet har startat), och försöks igen efter en halvtimme om
+// det stannar, högst tre gånger.
+const SIDOKNUFF = path.join(TILLSTAND, 'poddar-sidojobb.json');
+function sidojobbet(round) {
+  if (process.platform !== 'darwin' || !PUBLICERA || UT || TORRT) return;
+  if (!poddCfg.sidojobb || poddCfg.sidojobb.omgang !== round.id) return;
+  const varv = poddCfg.sidojobb.varv || 1;
+  const galler = (x) => Boolean(x) && x.omgang === round.id && (x.varv || 1) === varv;
+  if (galler(lasJson(path.join(SIDOMAPP, 'tider.json'), null)) || lasLever(SIDOMAPP)) return;
+  const k = lasJson(SIDOKNUFF, null);
+  const gjorda = galler(k) ? k.forsok : 0;
+  if (gjorda >= 3 || (gjorda && Date.now() - Date.parse(k.at) < H / 2)) return;
+  skrivJson(SIDOKNUFF, { omgang: round.id, varv, at: new Date().toISOString(), forsok: gjorda + 1 });
+  try {
+    fs.mkdirSync(SIDOMAPP, { recursive: true });
+    const ut = fs.openSync(path.join(path.dirname(LOGG), 'poddar-launchd.log'), 'a');
+    const barn = spawn(process.execPath, [path.join(ROOT, 'scripts', 'tidning', 'poddar.mjs'), '--bara-utlandsklubbar'], {
+      cwd: ROOT, detached: true, stdio: ['ignore', ut, ut],
+      env: { ...process.env, PODDAR_MAPP: SIDOMAPP, PODDAR_BAS: path.join(TILLSTAND, 'Tidning', 'omgang.json') },
+    });
+    barn.on('error', (err) => logg(`sidojobbet gick inte att starta: ${err.message}`));
+    barn.unref();
+    logg(`sidojobbet startat för ${round.id} (försök ${gjorda + 1})`);
+  } catch (err) {
+    logg(`sidojobbet gick inte att starta: ${err.message}`);
+  }
 }
 
 // Helgarderats sista sida: en gång per omgång, när omgångens matchblad har kommit.
@@ -1050,6 +1086,7 @@ async function main() {
 
   if (round) {
     poddjobbet(round);
+    sidojobbet(round);
     poddsidorna(round);
     await namnet(round);
     if (!lage.stoppad) await analyserna(round, roster);

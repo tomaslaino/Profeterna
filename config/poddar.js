@@ -52,6 +52,11 @@ module.exports = {
     { dag: 6, kl: '08:00' },
   ],
 
+  // Omgången som får ett sidojobb (sidojobbet i scripts/analyser/skriv.mjs): forumen och poddarna för klubbarna i de
+  // utländska ligorna, bredvid poddjobbet. Det behövdes bara 2027-01-02, när poddjobbet hade startat innan det kunde
+  // läsa dem; annars null. varv: ett högre tal kör det en gång till för samma omgång.
+  sidojobb: { omgang: '2027-01-02-y5uj5a', varv: 1 },
+
   // Mappen utanför repot, under ~/Library/Application Support/Matchfixarna/.
   mapp: 'Tidning',
   whisper: 'whisper-cli',

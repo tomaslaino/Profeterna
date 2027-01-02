@@ -38,6 +38,8 @@
 //   node scripts/tidning/poddar.mjs --utan-lokal         utan dem
 //   node scripts/tidning/poddar.mjs --bara-utland        bara landslagen och klubbarna utanför England
 //   node scripts/tidning/poddar.mjs --utan-utland        utan dem
+//   node scripts/tidning/poddar.mjs --bara-utlandsklubbar  bara poddarna och forumen för klubbarna i de utländska
+//                                                        ligorna på Stryktipset (sidojobbet, config/poddar.js)
 //   node scripts/tidning/poddar.mjs --bara-forra         bara förra klubben, också när den är avstängd (fr.pa)
 //   node scripts/tidning/poddar.mjs --utan-forra         utan förra klubben
 //   node scripts/tidning/poddar.mjs --traff              prövar bara omgångens spelade matcher och visar källornas
@@ -88,6 +90,11 @@ const UTAN_UTLAND = flagga('--utan-utland');
 const BARA_FORRA = flagga('--bara-forra');
 const UTAN_FORRA = flagga('--utan-forra');
 const BARA_TRAFF = flagga('--traff');
+// Sidojobbet (pc.sidojobb i config/poddar.js, startas av scripts/analyser/skriv.mjs): bara klubbarna i de utländska
+// ligorna på Stryktipset, bara forumen och poddarna, i en egen mapp (PODDAR_MAPP), så att det kan gå samtidigt med
+// poddjobbet. PODDAR_BAS är poddjobbets omgang.json: det som jobbet har läst i landets press tas med i matchbladen.
+const BARA_KLUBBAR = flagga('--bara-utlandsklubbar');
+const BAS = process.env.PODDAR_BAS || null;
 // Utan val är det launchd: då går skriptet bara på tiderna (config/poddar.js, tider). --nu
 // eller något annat val kör oavsett tid.
 const PA_TID = !ARGV.length;
@@ -95,11 +102,11 @@ const PA_TID = !ARGV.length;
 // skrivs alltid).
 const BARA = BARA_SIDOR || BARA_FORUM || BARA_MEDIA || BARA_LOKAL || BARA_UTLAND || BARA_FORRA || BARA_TRAFF;
 const MED_FORUM = !UTAN_FORUM && (!BARA || BARA_FORUM);
-const MED_MEDIA = !UTAN_MEDIA && (!BARA || BARA_MEDIA);
-const MED_LOKAL = !UTAN_LOKAL && (!BARA || BARA_LOKAL);
-const MED_UTLAND = !UTAN_UTLAND && (!BARA || BARA_UTLAND);
+const MED_MEDIA = !UTAN_MEDIA && !BARA_KLUBBAR && (!BARA || BARA_MEDIA);
+const MED_LOKAL = !UTAN_LOKAL && !BARA_KLUBBAR && (!BARA || BARA_LOKAL);
+const MED_UTLAND = !UTAN_UTLAND && !BARA_KLUBBAR && (!BARA || BARA_UTLAND);
 // Förra klubben är avstängd (fr.pa i config/forra.js); --bara-forra kör den ändå.
-const MED_FORRA = BARA_FORRA || (fr.pa && !UTAN_FORRA && !BARA);
+const MED_FORRA = BARA_FORRA || (fr.pa && !UTAN_FORRA && !BARA_KLUBBAR && !BARA);
 const MED_PODDAR = !BARA;
 // Källans slag som det står i loggen och i --visa.
 const TYPORD = { forum: 'forumet ', media: 'insatta ', lokal: 'lokalt ', motstand: 'intervjun i ', forra: 'förra klubben ' };
@@ -114,6 +121,8 @@ const FORRAREG = path.join(MAPP, 'forra.json');
 const OMGANG = path.join(MAPP, FIL_UT || (ETT_LAG || PROV ? 'prov.json' : 'omgang.json'));
 const TRAFF = path.join(MAPP, 'traff.json');
 const LAS = path.join(MAPP, 'las');
+// Whisper-modellen: i mappen, eller i poddjobbets mapp när den här är en annan.
+const MODELLMAPP = [MAPP, path.join(HEM, 'Library', 'Application Support', 'Matchfixarna', pc.mapp)].find((m) => fs.existsSync(path.join(m, pc.modell))) || MAPP;
 const TIDER = path.join(MAPP, 'tider.json');
 const DAG = 86400000;
 const site = String(process.env.ANALYSER_SAJT || kupongCfg.site).replace(/\/+$/, '');
@@ -510,6 +519,20 @@ function visaTraff({ detaljer = false } = {}) {
   for (const x of t) console.log(`  ${x.lag}: ${TYPORD[x.typ] || ''}${x.kalla} – ${x.ratt} av ${x.ratt + x.fel}`);
 }
 
+// Sidojobbet: det som poddjobbet har läst om lagen (landets press och klubben, i PODDAR_BAS) läggs bredvid forumen
+// och poddarna, så att bladet får allt.
+function lanaBasen(fil, matcher) {
+  const bas = lasJson(BAS, null);
+  if (!bas || bas.omgang !== fil.omgang || !bas.lag) return;
+  for (const lag of matcher.flatMap((m) => m.lagen)) {
+    const deras = ((bas.lag[lag] && bas.lag[lag].avsnitt) || []).filter((a) => a.typ && a.typ !== 'forum');
+    if (!deras.length) continue;
+    const post = fil.lag[lag] || (fil.lag[lag] = { ...bas.lag[lag], avsnitt: [] });
+    const egna = post.avsnitt.filter((a) => !a.typ || a.typ === 'forum');
+    post.avsnitt = [...egna, ...deras];
+  }
+}
+
 // Informationssidorna: en per match där något lag har uppgifter. Skrivs om när uppgifterna ändras.
 async function sidorna(fil, matcher) {
   fil.sidor = fil.sidor || {};
@@ -544,7 +567,7 @@ async function main() {
   const fel = betalvagar();
   if (fel.length) { logg(`STOPP: ${fel.join(', ')} är satt. Då skulle Claude Code kunna debiteras som API. Ta bort variabeln.`); process.exit(1); }
   if (!tagLas()) { logg('en körning pågår redan'); return; }
-  if (MED_PODDAR && !fs.existsSync(path.join(MAPP, pc.modell))) { logg(`STOPP: whisper-modellen saknas (${path.join(MAPP, pc.modell)})`); process.exit(1); }
+  if (MED_PODDAR && !fs.existsSync(path.join(MODELLMAPP, pc.modell))) { logg(`STOPP: whisper-modellen saknas (${path.join(MODELLMAPP, pc.modell)})`); process.exit(1); }
 
   if (!TORRT) {
     const inne = await inloggning().catch((err) => err);
@@ -555,7 +578,7 @@ async function main() {
 
   // Först prövas den förra omgångens spelade matcher, medan deras uppgifter ännu ligger i omgang.json
   // (den byts mot den nya omgången längre ner).
-  if (BARA_TRAFF || (!ETT_LAG && !PROV)) {
+  if (BARA_TRAFF || (!ETT_LAG && !PROV && !BARA_KLUBBAR)) {
     try {
       await traffen();
     } catch (err) {
@@ -583,7 +606,9 @@ async function main() {
     round = aktuell;
     if (!round) { logg('ingen omgång just nu'); return; }
     lagen = await omgangensLag(round);
-    if (!lagen.length) { logg(`${round.id}: alla matcher har börjat`); return; }
+    if (BARA_KLUBBAR) lagen = lagen.filter((l) => l.sprak);
+    if (!lagen.length) { logg(`${round.id}: ${BARA_KLUBBAR ? 'inga klubbar i de utländska ligorna att läsa' : 'alla matcher har börjat'}`); return; }
+    if (BARA_KLUBBAR) logg(`sidojobbet: ${lagen.map((l) => `${l.lag} (${l.sprak})`).join(', ')}`);
   }
 
   const register = lasJson(REGISTER, {});
@@ -666,6 +691,7 @@ async function main() {
   let sidor = 0;
   const skrivSidorna = async (vilka) => {
     try {
+      if (BAS) lanaBasen(fil, vilka);
       sidor += await sidorna(fil, vilka);
     } catch (err) {
       if (err instanceof Stopp) { logg(`STOPP (${err.slag}): ${err.message}`); process.exit(1); }
@@ -682,7 +708,7 @@ async function main() {
       gjorda++;
       try {
         for (let i = 0; annanUtskrift() && i < 30; i++) await new Promise((ok) => setTimeout(ok, 60000));
-        const utskrift = await skrivUt(a, { mapp: MAPP, ledtrad: whisperLedtrad(l.lag, l.mot, l.spelare, l.sprak || null), sprak: l.sprak || null, logg });
+        const utskrift = await skrivUt(a, { mapp: MAPP, modellmapp: MODELLMAPP, ledtrad: whisperLedtrad(l.lag, l.mot, l.spelare, l.sprak || null), sprak: l.sprak || null, logg });
         const u = await taUt(a, utskrift, { lag: l.lag, mot: l.mot, avspark: l.avspark, spelare: l.spelare, sprak: l.sprak || null });
         if (!u.rattKlubb) {
           // Fel podd i registret (en annan klubb med liknande namn): den tas bort och laget letas upp igen om en vecka.
@@ -705,6 +731,8 @@ async function main() {
     await skrivSidorna([m]);
   }
   if (!TORRT) logg(`klart: ${id}, ${gjorda} avsnitt, ${nya} nya uppgifter ur poddarna, ${nyaForum} ur forumen, ${nyaMedia} ur de insatta medierna, ${nyaLokal} ur klubben och lokaltidningen, ${nyaUtland} ur förbundet och landets press, ${nyaForra} ur förra klubben, ${sidor} sidor`);
+  // Sidojobbets sista pass: poddjobbet kan ha läst landets press medan avsnitten skrevs ut.
+  if (BARA_KLUBBAR && !TORRT) { await skrivSidorna(matcher); skrivJson(TIDER, { senast: new Date().toISOString(), omgang: round ? round.id : null, varv: (pc.sidojobb || {}).varv || 1 }); }
   if (schema) skrivJson(TIDER, { senast: new Date(schema.tid).toISOString(), ...(round ? { omgang: round.id } : {}) });
   if ((ETT_LAG || PROV) && !TORRT) visa(fil);
 }
