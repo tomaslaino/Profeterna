@@ -1,73 +1,49 @@
 {
- "omgang": "2026-12-29-et2637",
+ "omgang": "2027-01-02-y5uj5a",
  "matcher": [
-  "401879192",
-  "401879186",
-  "401879190",
-  "401879194",
-  "401879191",
-  "401879189",
-  "401879187",
-  "401879188",
-  "401878730",
-  "401879193",
-  "401879674",
-  "401879670",
-  "401879669"
+  "401878729",
+  "401879185",
+  "401879184",
+  "401879181",
+  "401879179",
+  "401879178",
+  "401880019",
+  "401880021",
+  "401880016",
+  "401880670",
+  "401880673",
+  "401882753",
+  "401876367"
  ],
- "skriven": "2026-12-29T06:32:31.111Z",
+ "skriven": "2027-01-02T09:44:18.724Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-20.1",
- "underlag": "2026-12-29T06:26:32.757Z",
- "rubrik": "En tränare har gått, tre sitter löst och Derby väntar på besked",
+ "underlag": "2027-01-02T09:39:32.249Z",
+ "rubrik": "En gammal tränare kommer hem, en ny väntar och två sitter löst",
  "notiser": [
   {
-   "slag": "avflyttad",
-   "lag": "Ipswich Town",
-   "namn": "Gary O'Neill",
-   "text": "har lämnat Ipswich Town. Supportrarna beskriver stämningen kring honom som splittrande och mot slutet giftig, och en av dem tycker att klubbledningen lät situationen pågå en vecka för länge."
-  },
-  {
    "slag": "tillforordnad",
-   "lag": "Ipswich Town",
-   "namn": "Shola Aluko",
-   "text": "leder Ipswich Town tillfälligt och hörde sitt namn sjungas från läktaren. En av värdarna i Blue Monday vill att han ses som ett verkligt alternativ till tränarjobbet på sikt."
+   "lag": "Plymouth Argyle",
+   "namn": "Nancekivell",
+   "text": "leder Argyle i det som nästan säkert blir den sista matchen innan klubben presenterar en ny huvudtränare. Supportrarna tror inte att han har drivit ut vanmakten från Cleverley-tiden."
   },
   {
    "slag": "aterseende",
-   "lag": "Hull City",
-   "namn": "Joe Gelhardt",
-   "text": "kan få chansen mot sin gamla klubb Leeds United. Med Oli McBurnie borta tycker flera supportrar att han är ett lyft jämfört med Ilyas Ansah."
-  },
-  {
-   "slag": "aterseende",
-   "lag": "Sheffield United",
-   "namn": "Rhian Brewster",
-   "text": "möter sin gamla klubb Derby County på Pride Park, och supportrarna tror att han vill visa den vad han kan."
-  },
-  {
-   "slag": "sitter_lost",
-   "lag": "Everton",
-   "namn": "Moyes",
-   "text": "sitter löst enligt värdarna i The Toffee TV Everton Podcast, som ser ett tränarbyte som oundvikligt och bara en fråga om när. De tror inte att han kan förändra sig."
+   "lag": "Crystal Palace",
+   "namn": "Thomas Frank",
+   "text": "återvänder till Gtech Community Stadium som tränare för Crystal Palace, som han tog över i mitten av november. Det svider för Palacesupportrarna att Brentford ändå blev starkare utan honom."
   },
   {
    "slag": "sitter_lost",
    "lag": "Fulham",
    "namn": "Arbeloa",
-   "text": "har tappat supportrarnas tro, och jobbet hänger enligt podden Cottage Talk på en tråd inför Arsenalmatchen. En av värdarna ville att han skulle sparkas redan i lördags."
+   "text": "leder ett Fulham där många supportrar vill att beslutet att sparka honom redan är fattat. Calvin Bassey och Sander Berge har däremot offentligt ställt sig bakom honom."
   },
   {
    "slag": "sitter_lost",
-   "lag": "West Ham United",
-   "namn": "Scott Parker",
-   "text": "har redan många supportrar emot sig som vill bli av med honom. En av värdarna i The West Ham Way Podcast har mer tålamod men undrar hur länge han klarar sig om laget rasar i tabellen."
-  },
-  {
-   "slag": "besked",
-   "lag": "Derby County",
-   "namn": "Derby County",
-   "text": "väntar på ett ”stort besked” inom två veckor från Turki Alalshikh, som drog sig ur i augusti men nu åter vill köpa klubben. Ägarfrågan kan avgöras kring årsskiftet."
+   "lag": "Nottingham Forest",
+   "namn": "Oliver Glasner",
+   "text": "möter Fulham i vad supportrarna kallar ett lackmustest. Spelar Forest som mot Sunderland, Coventry eller Palace tror de att förtroendet för honom på läktaren tar allvarlig skada."
   }
  ]
 }
