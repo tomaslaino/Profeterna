@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T12:36:37.905Z",
+ "uppdaterad": "2027-01-02T12:57:36.422Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -3153,14 +3153,21 @@
     "Exeter City"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:40:57.049Z",
-   "rubrik": "Gillingham spelar sitt bästa, och litar inte på det",
+   "skriven": "2027-01-02T12:57:36.422Z",
+   "rubrik": "Dödbollarna skrämmer Gillingham, och Cole är tillbaka",
    "ingress": null,
-   "summering": "Gillinghams supportrar njuter av formen men väntar på bakslaget, och Ainsworths sena byten skaver. Exeter kommer med en tunnare ledarstab och en plan att hålla matchen mållös länge.",
+   "summering": "Gillingham har hittat formen men släpper in mål på dödbollar och grälar om bytena. Exeter hoppas att Cole lyfter ett lag vars podd fortfarande skäms över buropen mot Newport.",
    "delar": [
     {
      "lag": "Gillingham",
      "kallor": [
+      {
+       "podd": "The ME7 Podcast",
+       "avsnitt": "The ME7 Podcast Preview & Review Show - Crawley, Barnet & Exeter",
+       "datum": "2026-12-31",
+       "adress": "https://theme7podcast.substack.com/p/the-me7-podcast-preview-and-review",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Gillingham",
        "avsnitt": "Gills Vital 2026/2027 Prediction League - Match 25: Gillingham Vs Exeter City · January Transfer Window · Ski Thread 26-27 NG",
@@ -3192,35 +3199,52 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Klubben meddelar att Armani Little fortfarande är borta. Han avtjänar den andra matchen av sin avstängning på tre matcher.",
-         "s": "b",
-         "podd": [
-          "Gillingham Football Club"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Klubben skriver att Lamin Sillah är tveksam. Han har ett benmärgsödem i fotleden och kommer att bedömas ända in i det sista.",
-         "s": "b",
-         "podd": [
-          "Gillingham Football Club"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Fasta situationer är Gillinghams akilleshäl. Tre mål har släppts in på dödbollar under julhelgen, och mot lag som slåss mot nedflyttning väntar supportrarna sig ännu fler bollar in i straffområdet.",
+         "s": "o",
+         "podd": [
+          "The ME7 Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Will Goodwin, som många supportrar hade avskrivit som skadebenägen och målsnål, är enligt värdarna den ende av anfallarna som kombinerar rörlighet, styrka och längd. Tränaren Gareth Ainsworth har sagt att han tror på honom.",
+         "s": "o",
+         "podd": [
+          "The ME7 Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "En av värdarna tycker att tiomålsskytten Ronan Hale gör mer nytta från vänsterkanten än som centeranfallare och påpekar att han gjorde de flesta av sina mål i Skottland därifrån.",
+         "s": "o",
+         "podd": [
+          "The ME7 Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna tillbakavisar bilden att Gillingham bara spelar bra mot topplagen för att de backar hem. Laget är som bäst när det pressar högt och kör över motståndaren.",
+         "s": "o",
+         "podd": [
+          "The ME7 Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Garath McCleary kan fylla platsen som högervingback, särskilt hemma, men supportrarna tror inte att han är lösningen på bortaplan. Högervingback är det de helst vill se värvat i januari.",
          "s": "o",
@@ -3231,45 +3255,34 @@
           "2026-12-31"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Omar Beckles kallades en ny Ehmer och fick kritik när han kom. Nu menar flera supportrar att mittbacken har varit brilliant större delen av säsongen och kanske är lagets bäste spelare hittills.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Ainsworth får kritik för att han byter in Bradley Dack och Tom Eaves med bara några minuter kvar, som mot Crawley. Är de matchvinnare ska de starta, menar en supporter, särskilt med de lönerna.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-27"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Gillinghams anfallare gör nu mål regelbundet: Will Goodwin gjorde två mål mot Barnet och Ronan Hale två mot Crawley. Dessutom kommer mål från mer tillbakadragna och breda positioner genom Jack Daley och Conor McManus.",
-         "s": "h",
-         "podd": [
-          "Gillingham Football Supporters' Club"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Ainsworth fick hård kritik för sina byten i början av säsongen. De senaste två månaderna har han enligt värdarna prickat rätt varje gång, och nu har han en bänk som kan avgöra matcher.",
+         "s": "o",
+         "podd": [
+          "The ME7 Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna menar att en del av publiken alltid behöver en syndabock. I år är det Armani Little, och han hängs ut för utvisningen mot Crawley mer för vem han är än för vad han gjorde.",
+         "s": "o",
+         "podd": [
+          "The ME7 Podcast"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Tränarens framtid är oklar i supportrarnas ögon. Så länge klubben inte har bestämt vem som leder laget nästa säsong vill de inte se några permanenta värvningar i januari.",
          "s": "o",
@@ -3280,46 +3293,38 @@
           "2026-12-31"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna gläds åt formen men litar inte på att den håller. Laget har inte varit stabilt på flera säsonger, och segern mot Barnet väcker frågan varför det inte går att spela så oftare.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
         }
        ]
       }
      ],
      "text": [
-      "På NOT606 gläds man åt formen men litar inte på den, eftersom laget inte har varit stabilt på flera säsonger. Även Zane Albarus säger att segern mot Barnet inte betyder något om den inte följs upp.",
-      "Omar Beckles kallades en ny Ehmer när han kom. Nu ses mittbacken som kanske säsongens bäste spelare.",
-      "Gareth Ainsworth får däremot kritik för att han byter in Bradley Dack och Tom Eaves med bara några minuter kvar. Är de matchvinnare ska de starta, ”de har ju enorma löner”."
+      "Tre mål på fasta situationer under julhelgen har gjort dödbollarna till Gillinghams akilleshäl, och i The ME7 Podcast räknar man med ännu fler bollar in i straffområdet. Barnets mål i första minuten kom på en snabb frispark, och värdarna vill se någon ställa sig framför bollen.",
+      "Om Gareth Ainsworth är man oense. Podden tycker att hans byten har suttit perfekt på senare tid. På NOT606 retar man sig i stället på att Bradley Dack och Tom Eaves bara får några minuter: ”De har ju enorma löner.”"
      ],
      "citat": {
-      "sagt": "Kanske det bästa vi har spelat under Ainsworth på Priestfield. Varenda en var lysande, trots den fruktansvärda första minuten.",
-      "vem": "The Changing Man",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-12-30"
+      "sagt": "De måste ha en syndabock. Max Clark förra säsongen, Max Ehmer året innan och Armani Little i år.",
+      "vem": null,
+      "podd": "The ME7 Podcast",
+      "typ": "podd",
+      "datum": "2026-12-31"
      },
      "namn": [
-      "Zane Albarus",
-      "Omar Beckles",
-      "Ehmer",
       "Gareth Ainsworth",
       "Bradley Dack",
       "Tom Eaves"
      ],
-     "paSpel": "Att visa att Barnetsegern inte var en engångsföreteelse, som så ofta förr."
+     "paSpel": "Att visa att Barnetsegern inte var ännu en engångsföreteelse."
     },
     {
      "lag": "Exeter City",
      "kallor": [
+      {
+       "podd": "The Big Bank Theory",
+       "avsnitt": "When Is A Shacket A Shacket?",
+       "datum": "2026-12-30",
+       "adress": "https://bigbanktheory.libsyn.com/when-is-a-shacket-a-shacket",
+       "typ": "podd"
+      },
       {
        "podd": "Exeweb",
        "avsnitt": "Gillingham vs Exeter City. Match day thread. 2 Jan 2027 · Gillingham vs Exeter City. Prediction and discussion thread · Man City at home arrangements",
@@ -3358,26 +3363,42 @@
          "typ": "media"
         },
         {
-         "t": "Lagkaptenen Jack Fitzwater reste med truppen till Swindon. Det väcker hopp om att han kan komma tillbaka tidigare än väntat.",
+         "t": "Sonny Cox gick av igen i Swindon efter comebacken, enligt uppgift med en ljumskskada som inte verkar vara snabbt läkt.",
          "s": "h",
          "podd": [
-          "Exeweb"
+          "The Big Bank Theory"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "media"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Reece Cole har träffat stolpen två gånger på ungefär en kvarts speltid i två inhopp. Värdarna menar att han i sin bästa form är bättre än alla andra i truppen och skulle lyfta laget rejält.",
+         "s": "o",
+         "podd": [
+          "The Big Bank Theory"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         },
         {
-         "t": "Vincent Harper haltade av planen mot Swindon, men smällen verkar inte ha gett några bestående besvär.",
-         "s": "h",
+         "t": "De senaste veckorna har bänken saknat spelare som kan förbättra laget, och det har kostat poäng. Med Cole och Anthony Scully tillbaka finns det åter alternativ att sätta in.",
+         "s": "o",
          "podd": [
-          "Exeweb"
+          "The Big Bank Theory"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "media"
+         "typ": "podd"
         }
        ]
       },
@@ -3385,69 +3406,70 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Tränaren Matt Taylor missade bortamatchen mot Swindon på grund av sjukdom. Han är förhoppningsvis på bättringsvägen inför Gillingham.",
-         "s": "b",
-         "podd": [
-          "Exeweb"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
-        },
-        {
-         "t": "Klubben meddelade på nyårsdagen att assisterande tränaren Kevin Nicholson har lämnat Exeter för att bli manager i Torquay United. Kvar i ledarstaben bredvid Matt Taylor finns Dan Green, som höll klubbens matchförhandsintervju.",
-         "s": "b",
-         "podd": [
-          "Exeter City Football Club"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Supportrarna tror att Gillingham blir ett helt annat hot framåt än Swindon och Newport var. Exeter måste försvara sig väl för att få med sig något.",
-         "s": "o",
-         "podd": [
-          "Exeweb"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Gillingham har vänt en svag period med sju poäng på de tre senaste matcherna, senast 3–1 mot Barnet. Skyttekungen Ronan Hale har nått tvåsiffrigt antal mål.",
+         "t": "Att delar av publiken buade i halvtid och efter 0–2 mot Newport kallas motbjudande. Laget hade inte förlorat en enda hemmamatch tidigare under säsongen.",
          "s": "h",
          "podd": [
-          "Exeweb"
+          "The Big Bank Theory"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "media"
+         "typ": "podd"
+        },
+        {
+         "t": "Ingen av anfallarna har tagit en given plats. Värdarna tror ändå inte att Matt Taylor lägger pengar på en anfallare i januari, eftersom laget varken åker ur eller går upp i år, om det inte är exakt rätt spelare.",
+         "s": "o",
+         "podd": [
+          "The Big Bank Theory"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Transferfönstret väcker oro. Lånet Jack Taylor kan kallas tillbaka av Stevenage efter en stark säsong, och Charlie Cummins kan säljas nu eftersom hans kontrakt går ut i sommar.",
+         "s": "o",
+         "podd": [
+          "The Big Bank Theory"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna ser förlusten mot Newport som en dålig dag på jobbet och inte som ett tecken på kris. Ett nytt och skadedrabbat lag har troligen presterat över förväntan.",
+         "s": "o",
+         "podd": [
+          "The Big Bank Theory"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Exeter tappade sin assisterande tränare på nyårsdagen: klubben bekräftar att Kevin Nicholson har gått till Torquay United som manager. Det sker samma vecka som Matt Taylor var sjuk och Dan Green fick leda laget i Swindon.",
-      "Greens recept är att hålla nollan så länge som möjligt och avgöra sent med kondition och avbytare. På Exeweb tror man att det krävs mot ett Gillingham som har mycket mer att komma med framåt än Swindon och Newport.",
-      "Att lagkaptenen Jack Fitzwater reste med till Swindon har väckt hopp om en tidigare återkomst än väntat."
+      "Reece Cole har träffat stolpen två gånger på en dryg kvarts speltid, och i The Big Bank Theory ser man honom i bästa form som truppens bäste spelare. Med honom och Anthony Scully tillbaka har bänken äntligen alternativ igen, efter veckor som enligt värdarna har kostat poäng.",
+      "Buropen i halvtid mot Newport kallas motbjudande, eftersom laget inte hade förlorat hemma på hela säsongen. Förlusten ses som en dålig dag på jobbet för ett nytt lag som troligen har presterat över förväntan.",
+      "Klubben har dessutom bekräftat att assisterande tränaren Kevin Nicholson har blivit manager i Torquay United."
      ],
+     "citat": {
+      "sagt": "Det finns inget som slår att slå Ainsworth. Jag hoppas verkligen att vi gör det.",
+      "vem": null,
+      "podd": "The Big Bank Theory",
+      "typ": "podd",
+      "datum": "2026-12-30"
+     },
      "namn": [
-      "Kevin Nicholson",
-      "Matt Taylor",
-      "Dan Green",
-      "Jack Fitzwater"
+      "Reece Cole",
+      "Anthony Scully",
+      "Kevin Nicholson"
      ],
-     "paSpel": "Första matchen sedan Nicholson lämnade för Torquay, med en tunnare ledarstab."
+     "paSpel": "Chansen att slå Gareth Ainsworth, vilket enligt podden slår det mesta."
     }
    ]
   },
