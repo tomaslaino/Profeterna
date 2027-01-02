@@ -1,0 +1,20 @@
+{
+  "namn": "Frank har nyckeln till Brentford",
+  "spel": "Stryktipset",
+  "skapad": "2027-01-02T14:55:56.970Z",
+  "matcher": [
+    { "id": "401878729", "match": "AFC Bournemouth – Aston Villa", "tecken": "2" },
+    { "id": "401879185", "match": "Arsenal – Ipswich Town", "tecken": "1X" },
+    { "id": "401879184", "match": "Brentford – Crystal Palace", "tecken": "12" },
+    { "id": "401879181", "match": "Liverpool – Coventry City", "tecken": "1X" },
+    { "id": "401879179", "match": "Nottingham Forest – Fulham", "tecken": "1X" },
+    { "id": "401879178", "match": "Sunderland – Hull City", "tecken": "12" },
+    { "id": "401880019", "match": "Plymouth Argyle – Luton Town", "tecken": "2" },
+    { "id": "401880021", "match": "Cambridge United – Mansfield Town", "tecken": "1X2" },
+    { "id": "401880016", "match": "Stockport County – Burton Albion", "tecken": "1" },
+    { "id": "401880670", "match": "Northampton Town – Bristol Rovers", "tecken": "1X" },
+    { "id": "401880673", "match": "Gillingham – Exeter City", "tecken": "1X2" },
+    { "id": "401882753", "match": "Levante – Valencia", "tecken": "12" },
+    { "id": "401876367", "match": "Brest – Marseille", "tecken": "12" }
+  ]
+}
