@@ -153,6 +153,21 @@
    ],
    "model": "claude-opus-5-5",
    "generatedAt": "2026-12-28T15:02:20.032Z"
+  },
+  {
+   "key": "2027-01-02-y5uj5a:401876367,401878729,401879178,401879179,401879181,401879184,401879185,401880016,401880019,401880021,401880670,401880673,401882753",
+   "id": "2027-01-02-y5uj5a",
+   "namn": "Frank har nyckeln till Brentford",
+   "syftar": "Thomas Frank byggde upp Brentford och kommer nu tillbaka dit som tränare för Crystal Palace, som ligger näst sist i tabellen.",
+   "forslag": [
+    "Frank har nyckeln till Brentford",
+    "Frank hälsar på i gamla kvarteren",
+    "Arsenal har vant sig vid utsikten",
+    "Exeter sparar krafterna till City",
+    "Frank hittar hem igen"
+   ],
+   "model": "claude-opus-5-5",
+   "generatedAt": "2027-01-02T08:46:15.004Z"
   }
  ]
 }
