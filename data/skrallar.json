@@ -1,60 +1,55 @@
 {
- "omgang": "2026-12-29-et2637",
- "version": "2026-12-27.5",
- "tid": 1798473600000,
+ "omgang": "2027-01-02-y5uj5a",
+ "version": "2026-12-29.1",
+ "tid": 1798815600000,
  "tips": {
-  "401878730": "2026-12-28T16:07:36.518Z",
-  "401879187": "2026-12-28T16:06:04.162Z",
-  "401879669": "2026-12-28T16:09:13.594Z",
-  "401879674": "2026-12-28T16:08:25.593Z"
+  "401879179": "2027-01-02T08:46:59.831Z",
+  "401880019": "2027-01-02T08:48:19.667Z",
+  "401880021": "2027-01-02T08:49:30.111Z",
+  "401880673": "2027-01-02T08:50:24.641Z"
  },
- "blad": {
-  "401878730": "2026-12-28T18:47:41.267Z",
-  "401879187": "2026-12-28T18:28:30.971Z",
-  "401879669": "2026-12-28T19:34:41.255Z"
- },
- "last": true,
+ "blad": {},
  "skrallar": [
   {
-   "id": "401879187",
-   "tecken": 2,
-   "favorit": 0,
-   "lag": "Nottingham Forest",
-   "mot": "Newcastle United",
-   "odds": 3.5,
-   "favoritOdds": 2.17,
-   "chans": 0.28,
-   "folket": 0.12,
-   "varde": 0.16,
-   "skal": "Det är lugnt, den här matchen har jag redan sett. Newcastle har bollen hemma på St James' Park och vet inte vad de ska göra med den. När de tappar den backar försvararna hem i stället för att gå i närkamp, och Morgan Gibbs-White får promenera fram till straffområdet. Orsak och verkan.\n\nNottingham Forest är inget lag man blir kär i. Före förra matchen kunde Manchester Uniteds tränare berätta exakt hur Forest skulle spela. Folk kallar det förutsägbart, men jag kallar det organisation. Newcastle får gärna veta vad som väntar, för de kan ändå inte göra något åt det."
-  },
-  {
-   "id": "401878730",
+   "id": "401880019",
    "tecken": 0,
    "favorit": 2,
-   "lag": "Coventry City",
-   "mot": "Brentford",
-   "odds": 4.25,
-   "favoritOdds": 1.83,
-   "chans": 0.231,
-   "folket": 0.15,
-   "varde": 0.081,
-   "skal": "Brentford har bara förlorat i ligan när någon har blivit utvisad. Med elva man på planen är de obesegrade. Organisationen håller alltså precis så länge alla är med, och nu saknas fyra backar.\n\nSpelarna är dessutom lätta att reta. Coventry läcker som ett såll, det ser jag också, men Frank Lampard behöver bara be sina spelare att vara jävligt otrevliga i en timme. Sedan sitter en av Brentfords spelare i omklädningsrummet och undrar vad som hände."
+   "lag": "Plymouth Argyle",
+   "mot": "Luton Town",
+   "odds": 3.65,
+   "favoritOdds": 1.89,
+   "chans": 0.257,
+   "folket": 0.22,
+   "varde": 0.037,
+   "skal": "Kevin Nancekivell är återigen tillfällig tränare i Plymouth, och nästa vecka kommer en ny chef. Varje spelare i truppen vet att det här är sista chansen innan någon annan tar ut laget. Jag vet ingen som springer så mycket som den som söker jobb.\n\nLuton har seriens skyttekung, men Lutons sjukstuga är full och Liam Walsh väntas saknas. Plymouth har slagit Luton tre gånger i de fyra senaste mötena. Luton kommer till Home Park för att spela fotboll, och Plymouth spelar för att få behålla sina platser i laget."
   },
   {
-   "id": "401879669",
+   "id": "401879179",
    "tecken": 2,
    "favorit": 0,
-   "lag": "Queens Park Rangers",
-   "mot": "Swansea City",
-   "odds": 3.1,
-   "favoritOdds": 2.33,
+   "lag": "Fulham",
+   "mot": "Nottingham Forest",
+   "odds": 4.6,
+   "favoritOdds": 1.87,
+   "chans": 0.213,
+   "folket": 0.16,
+   "varde": 0.053,
+   "skal": "Fulham har inte vunnit på tio matcher under Álvaro Arbeloa och gör nästan inga mål. Arbeloa säger att han tror på truppen. Det säger en tränare när han inget annat har att säga, och jag tycker att det hörs.\n\nMen Nottingham Forest skjuter som om målet flyttade på sig, och Forests inhoppare har gjort ett enda mål hela säsongen. Fulham har vunnit de flesta mötena på senare år. Lugn nu. När Forest byter in folk för att jaga ett mål blir det bara tystare på The City Ground."
+  },
+  {
+   "id": "401880673",
+   "tecken": 2,
+   "favorit": 0,
+   "lag": "Exeter City",
+   "mot": "Gillingham",
+   "odds": 2.9,
+   "favoritOdds": 2.23,
    "chans": 0.312,
-   "folket": 0.18,
-   "varde": 0.132,
-   "skal": "Queens Park Rangers är jävligt dåliga på bortaplan. De har vunnit en match av nio, och utan lagkaptenen Jimmy Dunne är det ingen som öppnar munnen på planen. Jag skulle inte låna ut cykeln till det laget.\n\nMen Swansea är sig inte likt. I början av säsongen pressade de överallt, och det såg ruskigt bra ut. Nu orkar de inte springa längre, publiken buar när laget leder, och mittbackarna glömmer att följa med upp. Ett mål räcker, och det klarar till och med Queens Park Rangers."
+   "folket": 0.22,
+   "varde": 0.092,
+   "skal": "Exeter ställer Kite ensam framför backlinjen, och resten av laget står tätt ihop framför honom. Gillingham har en skadelista lång som en kvittorulle, och när de får bollen hittar de ingen väg förbi Exeters mittfält. Exeter har inte bråttom.\n\nEfter en timme tappar Gillingham tålamodet och går upp med för många. Det håller inte i nittio minuter. Exeter springer i luckorna bakom, vinner en hörna, och Gillinghams målvakt har inte räddat mycket på sistone. Jag tror att Exeter hinner få in bollen en gång innan det blir mörkt."
   }
  ],
  "model": "claude-opus-5-5",
- "skriven": "2026-12-29T16:35:40.043Z"
+ "skriven": "2027-01-02T08:53:14.370Z"
 }
