@@ -8,7 +8,11 @@
   "401880021": "2027-01-02T08:49:30.111Z",
   "401880673": "2027-01-02T08:50:24.641Z"
  },
- "blad": {},
+ "blad": {
+  "401879179": "2027-01-02T11:20:24.978Z",
+  "401880019": "2027-01-02T11:55:17.664Z",
+  "401880673": "2027-01-02T12:57:36.422Z"
+ },
  "skrallar": [
   {
    "id": "401880019",
@@ -21,7 +25,7 @@
    "chans": 0.257,
    "folket": 0.22,
    "varde": 0.037,
-   "skal": "Kevin Nancekivell är återigen tillfällig tränare i Plymouth, och nästa vecka kommer en ny chef. Varje spelare i truppen vet att det här är sista chansen innan någon annan tar ut laget. Jag vet ingen som springer så mycket som den som söker jobb.\n\nLuton har seriens skyttekung, men Lutons sjukstuga är full och Liam Walsh väntas saknas. Plymouth har slagit Luton tre gånger i de fyra senaste mötena. Luton kommer till Home Park för att spela fotboll, och Plymouth spelar för att få behålla sina platser i laget."
+   "skal": "Kevin Nancekivell är tillfällig tränare i Plymouth och har en enda match på sig innan klubben presenterar en ny, så han har inget att förlora. Luton kommer utan Liam Walsh, och då tappar laget mittfältet. Plymouths Harvey White får bollen hela tiden, och jag tror att han styr hela första halvleken.\n\nEfter paus kommer hörnorna. Plymouth ställer en lång forward framför James Shea, Lutons korta målvakt, och Shea ser inte bollen förrän den ligger i nätet. Orsak och verkan. Lutons Nahki Wells har gjort arton mål, och nu får han springa efter White."
   },
   {
    "id": "401879179",
@@ -34,7 +38,7 @@
    "chans": 0.213,
    "folket": 0.16,
    "varde": 0.053,
-   "skal": "Fulham har inte vunnit på tio matcher under Álvaro Arbeloa och gör nästan inga mål. Arbeloa säger att han tror på truppen. Det säger en tränare när han inget annat har att säga, och jag tycker att det hörs.\n\nMen Nottingham Forest skjuter som om målet flyttade på sig, och Forests inhoppare har gjort ett enda mål hela säsongen. Fulham har vunnit de flesta mötena på senare år. Lugn nu. När Forest byter in folk för att jaga ett mål blir det bara tystare på The City Ground."
+   "skal": "Fulham är ett jävligt tråkigt lag. Laget har inte vunnit på tio matcher, och utan Josh King och Oscar Bobb finns ingen som kan passa framåt. Tränaren Álvaro Arbeloa säger att han tror på truppen, men det tror inte jag.\n\nMen sedan David Affengruber kom in i mittförsvaret släpper Fulham inte in mycket. Med de lägen Forest har haft borde laget ha gjort nästan elva mål till. Hemmalaget skjuter hela matchen och missar hela matchen, och ett lag som inte kan passa framåt behöver bara en boll som studsar rätt."
   },
   {
    "id": "401880673",
@@ -47,9 +51,9 @@
    "chans": 0.312,
    "folket": 0.22,
    "varde": 0.092,
-   "skal": "Exeter ställer Kite ensam framför backlinjen, och resten av laget står tätt ihop framför honom. Gillingham har en skadelista lång som en kvittorulle, och när de får bollen hittar de ingen väg förbi Exeters mittfält. Exeter har inte bråttom.\n\nEfter en timme tappar Gillingham tålamodet och går upp med för många. Det håller inte i nittio minuter. Exeter springer i luckorna bakom, vinner en hörna, och Gillinghams målvakt har inte räddat mycket på sistone. Jag tror att Exeter hinner få in bollen en gång innan det blir mörkt."
+   "skal": "Gillingham släppte in tre mål på fasta situationer under julhelgen, och nu har laget en lång skadelista och Armani Little avstängd. Jag tycker inte om det jag ser när bollen ligger still. Min kaffekopp står stadigare än den backlinjen.\n\nExeter stänger mittfältet, ställer sig tätt framför sitt eget mål och väntar. Laget gör få mål men släpper in ännu färre, och har därför inte bråttom. Efter paus kommer en hörna, och då står Gillinghams försvarare och tittar på varandra."
   }
  ],
  "model": "claude-opus-5-5",
- "skriven": "2027-01-02T08:53:14.370Z"
+ "skriven": "2027-01-02T13:04:23.554Z"
 }
