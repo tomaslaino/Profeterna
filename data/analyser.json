@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T09:04:30.497Z",
+ "uppdaterad": "2027-01-02T09:05:49.408Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -4554,6 +4554,111 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2027-01-02T09:01:51.113Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401882753",
+   "match": "Levante – Valencia",
+   "avspark": "2027-01-02T15:15Z",
+   "writtenAt": "2027-01-02T09:05:14.848Z",
+   "text": "Levante har inte vunnit på länge, minst sagt\n\nLevante tar emot Valencia i det 41:a stadsderbyt och ligger näst sist i tabellen. Valencia har inte vunnit en enda ligamatch på hemmaplan men fyra borta. Den här gången är det alltså Valencia som reser, och det är det laget verkar trivas bäst med.\n\nLevante har vunnit en av de tolv senaste mötena med Valencia, och det var en 1–0-seger hemma i mars 2021, skriver Sports Mole [1]. Av de 40 tidigare mötena i alla tävlingar har Valencia vunnit 21 och Levante nio. Comuniate skriver att Luís Castros lag behöver en seger \"como el comer\", alltså lika mycket som maten [2]. Dessutom vet de hur det känns att tappa ett övertag. Mot Alavés gjorde Petar Ratkov hattrick den 12 december [1], och ändå slutade matchen 3–3. En ledning med tre mål som rinner iväg på hemmaplan beror på hur man står i försvaret mot slutet, och det där löser man med en hink bollar.\n\nFörsvaret är också där det skaver inför lördagen. Högerbacken Nacho Pérez är avstängd efter två gula kort mot Getafe, och Manu Sánchez är den enda säkra skadan. Jeremy Toljan och Oriol Rey är fortfarande osäkra [1, 2]. Comuniate tror att Dela får gå in som högerback och Ndukwe i mittförsvaret [2].\n\nValencia avslutade året med en förlust mot Espanyol och vill nu enligt Comuniate \"recuperar la confianza\" [2]. Javier Aguirre saknar Aliou Dieng, Jesús Vázquez och Diego López [1], och Arnaut Danjuma är osäker in i det sista [2]. Danjuma och Umar Sadiq har gjort sex mål tillsammans den här säsongen [1]. Nyförvärvet Ilias Akhomach, lånad från Villarreal, kan få debutera om förbundet hinner godkänna honom [1, 2]. Bollen har aldrig läst en tabell, och allra minst i ett derby.\n\nTipset: X2 (Levante släpper alltid)\n\nSpelbolagen ser inget som skiljer lagen åt, och oavgjort är det enskilt troligaste utfallet. Levante har inte vunnit någon av sina fem senaste ligamatcher, saknar sin högerback och har vunnit en av de tolv senaste derbyna [1, 2]. Valencia har å sin sida vunnit fyra ligamatcher borta men ingen hemma, och skadorna gäller främst försvarsspelare [2]. En hemmaseger ser jag som det minst troliga, så jag ringar in oavgjort och Valencia.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Levante har inte vunnit på länge, minst sagt",
+   "lead": "Levante tar emot Valencia i det 41:a stadsderbyt och ligger näst sist i tabellen. Valencia har inte vunnit en enda ligamatch på hemmaplan men fyra borta. Den här gången är det alltså Valencia som reser, och det är det laget verkar trivas bäst med.",
+   "paragraphs": [
+    "Levante har vunnit en av de tolv senaste mötena med Valencia, och det var en 1–0-seger hemma i mars 2021, skriver Sports Mole [1]. Av de 40 tidigare mötena i alla tävlingar har Valencia vunnit 21 och Levante nio. Comuniate skriver att Luís Castros lag behöver en seger \"como el comer\", alltså lika mycket som maten [2]. Dessutom vet de hur det känns att tappa ett övertag. Mot Alavés gjorde Petar Ratkov hattrick den 12 december [1], och ändå slutade matchen 3–3. En ledning med tre mål som rinner iväg på hemmaplan beror på hur man står i försvaret mot slutet, och det där löser man med en hink bollar.",
+    "Försvaret är också där det skaver inför lördagen. Högerbacken Nacho Pérez är avstängd efter två gula kort mot Getafe, och Manu Sánchez är den enda säkra skadan. Jeremy Toljan och Oriol Rey är fortfarande osäkra [1, 2]. Comuniate tror att Dela får gå in som högerback och Ndukwe i mittförsvaret [2].",
+    "Valencia avslutade året med en förlust mot Espanyol och vill nu enligt Comuniate \"recuperar la confianza\" [2]. Javier Aguirre saknar Aliou Dieng, Jesús Vázquez och Diego López [1], och Arnaut Danjuma är osäker in i det sista [2]. Danjuma och Umar Sadiq har gjort sex mål tillsammans den här säsongen [1]. Nyförvärvet Ilias Akhomach, lånad från Villarreal, kan få debutera om förbundet hinner godkänna honom [1, 2]. Bollen har aldrig läst en tabell, och allra minst i ett derby."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sports Mole",
+     "title": "La Liga Gameweek 18",
+     "url": "https://www.sportsmole.co.uk/football/valencia/preview/levante-vs-valencia-prediction-team-news-lineups_612216.html",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Comuniate",
+     "title": "levante valencia previa alineaciones probables y consejos fantasy jornada 18 de laliga",
+     "url": "https://www.comuniate.com/noticias/39984/levante-valencia-previa-alineaciones-probables-y-consejos-fantasy-jornada-18-de-laliga",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Spelbolagen ser inget som skiljer lagen åt, och oavgjort är det enskilt troligaste utfallet. Levante har inte vunnit någon av sina fem senaste ligamatcher, saknar sin högerback och har vunnit en av de tolv senaste derbyna [1, 2]. Valencia har å sin sida vunnit fyra ligamatcher borta men ingen hemma, och skadorna gäller främst försvarsspelare [2]. En hemmaseger ser jag som det minst troliga, så jag ringar in oavgjort och Valencia.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Levante släpper alltid",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Comuniate",
+      "title": "levante valencia previa alineaciones probables y consejos fantasy jornada 18 de laliga",
+      "url": "https://www.comuniate.com/noticias/39984/levante-valencia-previa-alineaciones-probables-y-consejos-fantasy-jornada-18-de-laliga",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Sports Mole",
+      "title": "La Liga Gameweek 18",
+      "url": "https://www.sportsmole.co.uk/football/valencia/preview/levante-vs-valencia-prediction-team-news-lineups_612216.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T09:05:14.848Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Levante ledde med tre mål hemma mot Alavés och fick ändå nöja sig med 3–3. Det visar hur det står till bakåt när krafterna börjar ta slut. Nu är dessutom den ordinarie högerbacken avstängd, så backlinjen får byggas om med folk på fel platser. Det håller inte i nittio minuter.",
+     "Valencia har inte vunnit en enda ligamatch hemma men fyra borta. Laget mår bäst när någon annan måste föra spelet, och Levante måste vinna. Då öppnar sig ytorna, och Valencia vet vad man gör med dem.",
+     "Levante har vunnit ett av de tolv senaste derbyna och ingen av sina fem senaste ligamatcher. Det är lugnt. Jag tar en ren tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2027-01-02T09:05:14.848Z",
+    "uppdrag": {
+     "fraser": [
+      "Det är lugnt",
+      "Det håller inte i nittio minuter"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T09:05:42.797Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
