@@ -18,6 +18,7 @@ import lc from '../../config/lokal.js';
 import fr from '../../config/forra.js';
 import tc from '../../config/traff.js';
 import newsCfg from '../../config/news.js';
+import SPRAK from '../../config/sprak.js';
 import { jsonOf, unknownNumbers } from './kontroller.mjs';
 import { claudeSvar, Stopp } from './claude.mjs';
 
@@ -30,6 +31,10 @@ export const slug = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').to
 const ren = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
 // Lagets namn som de kan stå i en rubrik: ESPN-namnet och söknamnen i config/news.js.
 export const namnen = (lag) => [...new Set([lag, ...((newsCfg.names && newsCfg.names[lag]) || [])])];
+// Språkets inställningar (config/sprak.js) för ett lag utanför England, eller null (engelska).
+export const sprakAv = (sprak) => (sprak && SPRAK[sprak]) || null;
+// Ett utländskt lags namn i rubrikerna: som ovan, och kortnamnen på språket (Marseille: OM).
+export const namnenPa = (lag, sprak = null) => [...new Set([...namnen(lag), ...((sprakAv(sprak) && SPRAK[sprak].kort[lag]) || [])])];
 
 function kor(cmd, args, { timeoutMs = 600000 } = {}) {
   return new Promise((ok, nej) => {
@@ -99,9 +104,10 @@ export async function hamtaFlode(url, opts) {
 
 // ---------- registret: lagens poddar ----------
 
-// Poddens flöde hos Apple Podcasts, efter namn. → {namn, flode, apple} eller null.
-export async function sokPodd(namn, opts = {}) {
-  const url = `https://itunes.apple.com/search?media=podcast&entity=podcast&country=gb&limit=8&term=${encodeURIComponent(namn)}`;
+// Poddens flöde hos Apple Podcasts, efter namn. sprak: lagets språk, för rätt lands butik (config/sprak.js).
+// → {namn, flode, apple} eller null.
+export async function sokPodd(namn, { sprak = null, ...opts } = {}) {
+  const url = `https://itunes.apple.com/search?media=podcast&entity=podcast&country=${(sprakAv(sprak) || { land: 'gb' }).land}&limit=8&term=${encodeURIComponent(namn)}`;
   const j = JSON.parse(await hamtaText(url, opts));
   const vill = ren(namn).replace(/\b(the|podcast|pod|a|an)\b/g, ' ').replace(/\s+/g, ' ').trim();
   const lik = (r) => {
@@ -117,18 +123,19 @@ const vanta = (ms) => new Promise((ok) => setTimeout(ok, ms));
 // Poddarna som Apple Podcasts hittar på lagets namn och som lever: kandidaterna som Claude
 // väljer bland (fragaEfterPoddar). Apple tål ungefär tjugo sökningar i minuten, därav pausen.
 // → [{namn, av, flode, apple, senast}]
-export async function appleKandidater(lag, { now = Date.now(), paus = 3200, ...opts } = {}) {
+export async function appleKandidater(lag, { now = Date.now(), paus = 3200, sprak = null, ...opts } = {}) {
   const ut = new Map();
-  for (const term of [`${lag} podcast`, `${lag} fc`]) {
+  const sp = sprakAv(sprak);
+  for (const term of sp ? sp.sokPodd.map((ord) => `${lag} ${ord}`) : [`${lag} podcast`, `${lag} fc`]) {
     let j = null;
     for (let i = 0; i < 2 && !j; i++) {
       try {
-        j = JSON.parse(await hamtaText(`https://itunes.apple.com/search?media=podcast&entity=podcast&country=gb&limit=12&term=${encodeURIComponent(term)}`, opts));
+        j = JSON.parse(await hamtaText(`https://itunes.apple.com/search?media=podcast&entity=podcast&country=${sp ? sp.land : 'gb'}&limit=12&term=${encodeURIComponent(term)}`, opts));
       } catch { await vanta(paus * 4); }
     }
     await vanta(paus);
     for (const r of (j && j.results) || []) {
-      const sport = [r.primaryGenreName, ...(r.genres || [])].some((g) => /sport|soccer|football/i.test(String(g)));
+      const sport = [r.primaryGenreName, ...(r.genres || [])].some((g) => /sport|soccer|football|deport|f[uú]tbol|calcio|fu(?:ß|ss)ball/i.test(String(g)));
       const senast = Date.parse(r.releaseDate || '');
       if (!r.feedUrl || !sport || !(now - senast < pc.levandeDagar * DAG) || ut.has(r.feedUrl)) continue;
       ut.set(r.feedUrl, { namn: r.collectionName, av: r.artistName || null, flode: r.feedUrl, apple: r.collectionViewUrl || null, senast: new Date(senast).toISOString().slice(0, 10) });
@@ -139,12 +146,13 @@ export async function appleKandidater(lag, { now = Date.now(), paus = 3200, ...o
 }
 
 // Frågar Claude efter poddarnas namn för lagen. kandidater: {lag: [{namn, av, senast}]} ur
-// appleKandidater. → {lag: [namn, …]}
-export async function fragaEfterPoddar(lagen, { claude = claudeSvar, kandidater = {} } = {}) {
+// appleKandidater. sprak: lagens språk, samma för alla i frågan. → {lag: [namn, …]}
+export async function fragaEfterPoddar(lagen, { claude = claudeSvar, kandidater = {}, sprak = null } = {}) {
+  const sp = sprakAv(sprak);
   const rad = (l) => `- ${l}${(kandidater[l] || []).length ? `\n${kandidater[l].map((k) => `    · ${k.namn}${k.av ? ` (av ${k.av})` : ''}, senaste avsnitt ${k.senast}`).join('\n')}` : '\n    (inga träffar hos Apple Podcasts)'}`;
   const r = await claude({
-    system: pc.letaPrompt.replace('{sokningar}', pc.sokningar),
-    prompt: `Klubbarna, och under var och en poddarna som Apple Podcasts hittar på klubbens namn:\n${lagen.map(rad).join('\n')}`,
+    system: (sp ? pc.letaPrompt.replace('hitta engelska fotbollsklubbars', `hitta ${sp.klubbar} fotbollsklubbars`) : pc.letaPrompt).replace('{sokningar}', pc.sokningar),
+    prompt: `${sp ? `Poddarna ska vara på ${sp.namn}, av klubbens egna supportrar. Sök också på ${sp.namn}.\n\n` : ''}Klubbarna, och under var och en poddarna som Apple Podcasts hittar på klubbens namn:\n${lagen.map(rad).join('\n')}`,
     tools: ['WebSearch'], model: pc.model, effort: pc.letaEffort, timeoutMs: pc.timeoutMs,
   });
   const j = jsonOf(r.content);
@@ -158,13 +166,13 @@ export async function fragaEfterPoddar(lagen, { claude = claudeSvar, kandidater 
 
 // Poddarna med ett flöde som lever, av namnen. kandidater: lagets träffar hos Apple
 // (appleKandidater); står namnet där behövs ingen ny sökning. → [{namn, flode, apple}]
-export async function levandePoddar(namnLista, { now = Date.now(), logg = () => {}, kandidater = [], ...opts } = {}) {
+export async function levandePoddar(namnLista, { now = Date.now(), logg = () => {}, kandidater = [], sprak = null, ...opts } = {}) {
   const ut = [];
   for (const namn of namnLista) {
     if (ut.length >= pc.poddarPerLag) break;
     try {
       const k = kandidater.find((x) => ren(x.namn) === ren(namn));
-      const p = k ? { namn: k.namn, flode: k.flode, apple: k.apple } : await sokPodd(namn, opts);
+      const p = k ? { namn: k.namn, flode: k.flode, apple: k.apple } : await sokPodd(namn, { ...opts, sprak });
       if (!p) { logg(`  ${namn}: finns inte hos Apple Podcasts`); continue; }
       if (ut.some((x) => x.flode === p.flode)) continue;
       const f = await hamtaFlode(p.flode, opts);
@@ -191,21 +199,23 @@ export function skaLetas(post, now = Date.now(), kanda = null) {
 
 // Hur väl passar avsnittet inför matchen? Nämner rubriken motståndaren är det
 // förhandssnacket, och det är det bästa; annars vinner det nyaste.
-export function avsnittsPoang(a, { mot = null, now = Date.now() } = {}) {
+export function avsnittsPoang(a, { mot = null, now = Date.now(), sprak = null } = {}) {
   const alder = (now - Date.parse(a.datum)) / DAG;
   if (alder > pc.dagar || alder < -1) return -1;
   if (a.minuter != null && a.minuter < pc.minstMinuter) return -1;
   const t = ` ${ren(`${a.titel} ${a.text}`)} `;
   let p = 10 - alder;
-  if (mot && namnen(mot).some((n) => t.includes(` ${ren(n)} `))) p += 4;
+  if (mot && namnenPa(mot, sprak).some((n) => t.includes(` ${ren(n)} `))) p += 4;
+  const sp = sprakAv(sprak);
+  if (sp && new RegExp(`\\b(?:${sp.infor})\\b`).test(t)) p += 1;
   if (/\b(preview|pre match|prematch|ahead of|look ahead|other side)\b/.test(t)) p += 1;
   return p;
 }
 
 // Avsnitten att skriva ut för ett lag, de bästa först. floden: [{podd, avsnitt}].
-export function valjAvsnitt(floden, { mot = null, now = Date.now(), gjorda = new Set() } = {}) {
+export function valjAvsnitt(floden, { mot = null, now = Date.now(), gjorda = new Set(), sprak = null } = {}) {
   return floden
-    .flatMap((f) => f.avsnitt.slice(0, 8).map((a) => ({ ...a, podd: f.podd, p: avsnittsPoang(a, { mot, now }) })))
+    .flatMap((f) => f.avsnitt.slice(0, 8).map((a) => ({ ...a, podd: f.podd, p: avsnittsPoang(a, { mot, now, sprak }) })))
     .filter((a) => a.p >= 0 && !gjorda.has(a.id))
     .sort((a, b) => b.p - a.p);
 }
@@ -226,14 +236,16 @@ export function perMinut(srt) {
 }
 
 // Whisper stavar namn bättre om den har sett dem. spelare: namn ur matchens trupper.
-export function whisperLedtrad(lag, mot, spelare = []) {
+export function whisperLedtrad(lag, mot, spelare = [], sprak = null) {
+  const sp = sprakAv(sprak);
+  if (sp) return `${sp.ledtrad(lag, mot)}${spelare.length ? ` ${sp.spelare}: ${spelare.slice(0, 45).join(', ')}.` : ''}`;
   const s = `A football supporters' podcast about ${lag}${mot ? `, ahead of the match against ${mot}` : ''}.`;
   return spelare.length ? `${s} Players: ${spelare.slice(0, 45).join(', ')}.` : s;
 }
 
 // Hämtar ljudet, skriver ut de första pc.minuter minuterna och tar bort ljudet.
 // → utskriften, ett stycke per minut. Utskriften sparas i mapp/utskrifter/<id>.min.txt.
-export async function skrivUt(a, { mapp, ledtrad = '', logg = () => {} }) {
+export async function skrivUt(a, { mapp, ledtrad = '', sprak = null, logg = () => {} }) {
   const ut = path.join(mapp, 'utskrifter');
   const ljud = path.join(mapp, 'ljud');
   fs.mkdirSync(ut, { recursive: true });
@@ -248,7 +260,7 @@ export async function skrivUt(a, { mapp, ledtrad = '', logg = () => {} }) {
     await kor('curl', ['-sSL', '--fail', '--max-time', '900', '--max-filesize', '600000000', '-A', UA, '-o', mp3, a.ljud], { timeoutMs: 960000 });
     await kor('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', mp3, '-t', String(pc.minuter * 60), '-ar', '16000', '-ac', '1', wav], { timeoutMs: 600000 });
     fs.rmSync(mp3, { force: true });
-    const args = ['-m', path.join(mapp, pc.modell), '-f', wav, '-l', 'en', '-t', String(pc.tradar), '-osrt', '-of', bas];
+    const args = ['-m', path.join(mapp, pc.modell), '-f', wav, '-l', sprakAv(sprak) ? sprak : 'en', '-t', String(pc.tradar), '-osrt', '-of', bas];
     if (ledtrad) args.push('--prompt', ledtrad);
     await kor(pc.whisper, args, { timeoutMs: 90 * 60000 });
     const text = perMinut(fs.readFileSync(`${bas}.srt`, 'utf8'));
@@ -326,15 +338,17 @@ export function uppgifterAv(content, utskrift) {
 }
 
 // Tar ut det intressanta ur ett utskrivet avsnitt. → {handlarOm, uppgifter, strukna, sekunder}
-export async function taUt(a, utskrift, { lag, mot = null, avspark = null, spelare = [], now = () => new Date(), claude = claudeSvar } = {}) {
+export async function taUt(a, utskrift, { lag, mot = null, avspark = null, spelare = [], sprak = null, now = () => new Date(), claude = claudeSvar } = {}) {
+  const sp = sprakAv(sprak);
   const fraga = [
     `Idag är det ${nowFmt.format(now())}.`,
     `Laget: ${lag}.${mot ? ` Nästa match: mot ${mot}${avspark ? `, ${nowFmt.format(new Date(avspark))}` : ''}.` : ''}`,
     `Podden: ${a.podd}. Avsnittet: "${a.titel}", från ${nowFmt.format(new Date(a.datum))}.`,
     spelare.length ? `Spelare i de två lagens trupper (för stavningen): ${spelare.join(', ')}.` : '',
+    sp ? `Utskriften är på ${sp.namn}; citatet skrivs av därifrån på det språket.` : '',
     `\nUtskriften:\n${utskrift}`,
   ].filter(Boolean).join('\n');
-  const r = await claude({ system: pc.urvalPrompt.replace('{flest}', pc.uppgifterPerAvsnitt), prompt: fraga, tools: [], model: pc.model, effort: pc.effort, timeoutMs: pc.timeoutMs });
+  const r = await claude({ system: (sp ? pc.urvalPrompt.replace('ur en engelsk supporterpodd', `ur en ${sp.podd} supporterpodd`) : pc.urvalPrompt).replace('{flest}', pc.uppgifterPerAvsnitt), prompt: fraga, tools: [], model: pc.model, effort: pc.effort, timeoutMs: pc.timeoutMs });
   const u = r.refused ? null : uppgifterAv(r.content, utskrift);
   if (!u) throw new Error(r.refused ? 'Claude avböjde' : 'svaret gick inte att läsa');
   // Uppgiftens id: avsnittet och platsen i listan. Sidan hänvisar till dem.

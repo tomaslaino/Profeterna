@@ -10,6 +10,8 @@
 // media.js, lokal.js) är engelska källor till engelska klubbar. Ett landslag eller en klubb
 // utanför England (ett lag i sajtens data utan engelsk liga) läses i stället här, i samma
 // nattjobb (scripts/tidning/poddar.mjs) och på samma sätt (src/analyser/media.mjs):
+// (sedan 2027-01-02 läses klubbarna i de utländska ligorna på Stryktipset också i poddar och
+// forum på sitt språk, config/sprak.js)
 //
 //   forbundet  förbundets eller landslagets egen sajt: förbundskaptenens presskonferens,
 //              truppen, avbud och skadebesked,

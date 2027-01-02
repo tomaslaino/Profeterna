@@ -129,13 +129,13 @@ const LAND = 'finns inte för landslagen';
 const UTL = 'finns bara för de engelska lagen';
 const GAPS = {
   table: { cup: 'cuperna har ingen tabell', emk: 'EM-kvalets grupper lottas inför mars 2027', vsk: 'vänskapsmatcher har ingen tabell' },
-  stats: { cup: 'lagens ligadata används', intl: LAND, utland: UTL },
-  xg: { cup: 'lagens ligadata används', intl: LAND, utland: UTL },
+  stats: { cup: 'lagens ligadata används', intl: LAND },
+  xg: { cup: 'lagens ligadata används', intl: LAND },
   referee: { cup: 'finns inte för cuperna', intl: LAND, utland: UTL },
   squad: { intl: LAND, utland: UTL },
   lineups: { intl: LAND },
   players: { cup: 'lagens ligadata används', intl: LAND, utland: UTL },
-  history: { cup: 'hämtas inte', utland: 'hämtas inte' },
+  history: { cup: 'hämtas inte' },
   europe: { intl: 'gäller inte landslagen', utland: 'hämtas inte', default: 'inga lag i Europa' },
   video: { default: 'inga gratis sammandrag' },
   strength: { default: 'modellen räknar den själv' },

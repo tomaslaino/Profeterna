@@ -16,7 +16,7 @@ import crypto from 'node:crypto';
 import fc from '../../config/forum.js';
 import { jsonOf } from './kontroller.mjs';
 import { claudeSvar } from './claude.mjs';
-import { namnen, citatStar } from './poddar.mjs';
+import { namnenPa, sprakAv, citatStar } from './poddar.mjs';
 
 const DAG = 86400000;
 const UA = 'Matchfixarna/1.0 (forumlasare)';
@@ -39,8 +39,8 @@ export class Sparrad extends Error {}
 // (Cloudflares passiva skript, /cdn-cgi/challenge-platform/…, finns på många vanliga sidor och är ingen spärr.)
 const SPARR_RE = /cf-chl-|_cf_chl_opt|<title>\s*(?:just a moment|attention required|access denied|checking your browser|verifying you are human|login|log in|sign in)\b|id="challenge-form"|http-equiv=["']refresh["'][^>]*\/challenge\//i;
 
-export async function hamtaSida(url, { timeoutMs = 30000, fetchImpl = globalThis.fetch } = {}) {
-  const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs), headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml', 'accept-language': 'en-GB,en;q=0.8' }, redirect: 'follow' });
+export async function hamtaSida(url, { timeoutMs = 30000, fetchImpl = globalThis.fetch, sprak = null } = {}) {
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs), headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml', 'accept-language': sprakAv(sprak) ? `${sprak},en;q=0.5` : 'en-GB,en;q=0.8' }, redirect: 'follow' });
   if ([401, 403, 429, 503].includes(res.status)) throw new Sparrad(`HTTP ${res.status}`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = await res.text();
@@ -302,7 +302,7 @@ const LANK_RE = /<a\b([^>]*)\bhref=["']([^"'#][^"']*)["']([^>]*)>([\s\S]*?)<\/a>
 const TID_RE = /<time\b[^>]*\bdatetime=["']([^"']+)["']|data-timestamp=["'](\d{10}|\d{13})["']|data-time=["'](\d{10})["']|\btimestamp&quot;:(\d{10})/gi;
 
 // Tavlans trådar i sidans ordning (oftast den senast aktiva först). → [{nyckel, titel, adress, sista, tid}]
-export function tradarPaTavlan(html, bas) {
+export function tradarPaTavlan(html, bas, { sprak = null } = {}) {
   const tradar = new Map();
   let senast = null;
   const lankar = [];
@@ -329,7 +329,7 @@ export function tradarPaTavlan(html, bas) {
     if (l.a.slag === 'sida') t.sidor = Math.max(t.sidor, l.a.nr);
     // Titeln är den längsta länktexten som inte är ett sidnummer eller en tid.
     const text = l.text.replace(/\[\d{4}-\d\d-\d\d \d\d:\d\d\]/g, '').trim();
-    const duger = l.a.slag !== 'sida' && /[a-z]{3}/i.test(text) && !/^(?:go to|last|latest|new|unread|first|next|page|re:)\b/i.test(text) && !(tolkaTid(text) && text.length < 40);
+    const duger = l.a.slag !== 'sida' && /[a-z]{3}/i.test(text) && !/^(?:go to|last|latest|new|unread|first|next|page|re:)\b/i.test(text) && !(tolkaTid(text, Date.now(), sprak) && text.length < 40);
     const forsta = l.a.slag === 'forsta';
     if (duger && ((forsta && !t.titelForsta) || (forsta === t.titelForsta && text.length > t.titel.length))) { t.titel = text; t.titelForsta = forsta; }
   }
@@ -343,7 +343,7 @@ export function tradarPaTavlan(html, bas) {
       const t = m[1] ? Date.parse(m[1]) : Number(n) * (n.length === 13 ? 1 : 1000);
       if (Number.isFinite(t)) lista[k].tider.push(t);
     }
-    if (!lista[k].tider.length) lista[k].tider.push(...tiderIText(tillText(del)).map((t) => Date.parse(t)));
+    if (!lista[k].tider.length) lista[k].tider.push(...tiderIText(tillText(del), Date.now(), sprak).map((t) => Date.parse(t)));
   }
   return lista.map((t) => ({ nyckel: t.nyckel, titel: t.titel.slice(0, 160), adress: t.adress || t.sista, sista: t.sista, sidor: t.sidor || null, tid: t.tider.length ? new Date(Math.max(...t.tider)).toISOString() : null }));
 }
@@ -355,18 +355,22 @@ const MATCH_RE = /\b(?:match ?(?:day|thread)|pre.?match|post.?match|player ratin
 
 // Tavlans trådar inför matchen, de bästa först. Tråden om just den här matchen (motståndaren
 // i rubriken) går före allt; sedan det som är aktivt nu och har en rubrik om laget.
-export function valjTradar(tradar, { mot = null, now = Date.now(), dagar = fc.dagar } = {}) {
-  const motNamn = mot ? namnen(mot).map(ren).filter((n) => n.length >= 3) : [];
+// sprak: forumets språk när det inte är engelska (config/sprak.js); då gäller också orden på det språket.
+export function valjTradar(tradar, { mot = null, now = Date.now(), dagar = fc.dagar, sprak = null } = {}) {
+  const sp = sprakAv(sprak);
+  const ord = sp ? Object.fromEntries(['annat', 'match', 'viktigt'].map((k) => [k, new RegExp(`\\b(?:${sp[k]})\\b`)])) : null;
+  const motNamn = mot ? namnenPa(mot, sprak).map(ren).filter((n) => n.length >= (sp ? 2 : 3)) : [];
   const ut = [];
   tradar.forEach((t, i) => {
     if (t.tid && now - Date.parse(t.tid) > dagar * DAG) return;
     const titel = ` ${ren(t.titel)} `;
     const harMot = motNamn.some((n) => titel.includes(` ${n} `));
-    if (!harMot && ANNAT_RE.test(t.titel)) return;
+    // (på de andra språken också när motståndaren nämns: "Entradas para el Levante" är biljetter)
+    if ((!harMot && ANNAT_RE.test(t.titel)) || (ord && ord.annat.test(titel))) return;
     let p = 10 - Math.min(i, 30) * 0.4;
     if (harMot) p += 9;
-    if (MATCH_RE.test(t.titel)) p += harMot ? 3 : 1;
-    if (VIKTIGT_RE.test(t.titel)) p += 3;
+    if (MATCH_RE.test(t.titel) || (ord && ord.match.test(titel))) p += harMot ? 3 : 1;
+    if (VIKTIGT_RE.test(t.titel) || (ord && ord.viktigt.test(titel))) p += 3;
     if (t.tid && now - Date.parse(t.tid) < 2 * DAG) p += 2;
     if (!t.tid) p -= 1;
     ut.push({ ...t, p });
@@ -378,11 +382,30 @@ export function valjTradar(tradar, { mot = null, now = Date.now(), dagar = fc.da
 
 const MANAD = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
 
+// Datumen på ett annat språk (config/sprak.js) som engelska: "Hoy a las 12:30", "3 de enero de 2027, 09:15",
+// "Gestern, 21:04", "02.01.2027, 15:30", "le 2 janv. 2027, 15h30". Bara till tolkningen av tiden: texten
+// kommer tillbaka i gemener utan accenter. Siffror är alltid dag och månad, som i de länderna.
+const MAN_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export function datumPaEngelska(text, sprak = null) {
+  const sp = sprakAv(sprak);
+  if (!sp) return text;
+  let t = String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})\b(?![./-])/g, (m, d, k, a) => (+k >= 1 && +k <= 12 && +d <= 31 ? `${+d} ${MAN_EN[k - 1]} ${a.length === 2 ? `20${a}` : a}` : m))
+    .replace(/\b(\d{1,2})\s?h\s?(\d\d)\b/g, '$1:$2')
+    .replace(new RegExp(`(?<![a-z])(?:${sp.idag.join('|')})(?![a-z])`, 'g'), 'today')
+    .replace(new RegExp(`(?<![a-z])(?:${sp.igar.join('|')})(?![a-z])`, 'g'), 'yesterday');
+  sp.manader.forEach((m, i) => {
+    t = t.replace(new RegExp(`\\b(\\d{1,2})(?:\\.|er|º|°)?\\s*(?:de\\s+)?(?:${m})\\b\\.?(?:\\s*(?:de|del)\\b)?,?(?:\\s*(20\\d\\d))?`, 'g'), (x, d, a) => `${d} ${MAN_EN[i]}${a ? ` ${a}` : ''} `)
+      .replace(new RegExp(`(?<![a-z])(?:${m})\\.?\\s+(\\d{1,2})(?:\\s*,|\\s)\\s*(20\\d\\d)\\b`, 'g'), (x, d, a) => `${d} ${MAN_EN[i]} ${a} `);
+  });
+  return t.replace(/\b(today|yesterday|20\d\d)\s*,?\s*(?:a las?|um|alle(?: ore)?|ore|at|a|-|–|»|\|)?\s*,?\s*(\d{1,2}:\d\d)/g, '$1 $2').replace(/ {2,}/g, ' ').trim();
+}
+
 // En tid som forumet skriver den → ISO (brittisk tid räknas som UTC, det räcker för att se
 // hur gammalt ett inlägg är). "1794213191000", "Nov 9, 2026 8:33 GMT", "November 9, 2026, 2:04pm",
 // "Wed Sep 02 2026, 00:33", "08:02 - Jun 11", "Today at 09:14:00 pm". → ISO eller null
-export function tolkaTid(text, now = Date.now()) {
-  const t = String(text || '').trim();
+export function tolkaTid(text, now = Date.now(), sprak = null) {
+  const t = datumPaEngelska(String(text || '').trim(), sprak);
   if (/^\d{13}$/.test(t)) return new Date(+t).toISOString();
   if (/^\d{10}$/.test(t)) return new Date(+t * 1000).toISOString();
   if (/^\d{4}-\d\d-\d\dT/.test(t) && Number.isFinite(Date.parse(t))) return new Date(Date.parse(t)).toISOString();
@@ -412,8 +435,8 @@ export function tolkaTid(text, now = Date.now()) {
 // Tider som står som text ("Tue Nov 10, 2026 7:00 am", "Today at 09:14:00 PM", "9 November 2026"). → [ISO]
 const MAN = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
 const DATUM_RE = new RegExp(`\\b(?:\\d{1,2}:\\d\\d\\s*-\\s*${MAN}\\s+\\d{1,2}(?:,?\\s+20\\d\\d)?|\\d{1,2}\\s+${MAN}\\s+\\d{1,2}:\\d\\d|(?:today|yesterday)(?:\\s+at)?\\s+\\d{1,2}:\\d\\d(?::\\d\\d)?\\s*(?:[ap]\\.?m\\.?)?|(?:\\d{1,2}(?:st|nd|rd|th)?\\s+${MAN}|${MAN}\\s+\\d{1,2}(?:st|nd|rd|th)?),?\\s+20\\d\\d(?:,?\\s+(?:at\\s+)?\\d{1,2}:\\d\\d(?::\\d\\d)?\\s*(?:[ap]\\.?m\\.?)?)?)`, 'gi');
-export function tiderIText(text, now = Date.now()) {
-  return [...String(text || '').matchAll(DATUM_RE)].map((m) => tolkaTid(m[0], now)).filter((t) => t && Date.parse(t) <= now + 86400000);
+export function tiderIText(text, now = Date.now(), sprak = null) {
+  return [...datumPaEngelska(String(text || ''), sprak).matchAll(DATUM_RE)].map((m) => tolkaTid(m[0], now)).filter((t) => t && Date.parse(t) <= now + 86400000);
 }
 
 // Elementet som börjar vid i (dess öppningstagg) med allt i det, till den tagg som stänger det.
@@ -458,7 +481,7 @@ const ettInlagg = (text, flestTecken) => (text.length > flestTecken ? `${text.sl
 
 // Trådens sida → {motor, inlagg: [{vem, tid, text}]}. Känns motorn inte igen blir det hela
 // sidans text som ett enda stycke utan namn.
-export function inlaggen(html, { flestTecken = fc.teckenPerInlagg, now = Date.now() } = {}) {
+export function inlaggen(html, { flestTecken = fc.teckenPerInlagg, now = Date.now(), sprak = null } = {}) {
   const s = String(html);
   for (const mo of MOTORER) {
     const starter = [...s.matchAll(mo.start)].map((m) => m.index);
@@ -485,13 +508,13 @@ export function inlaggen(html, { flestTecken = fc.teckenPerInlagg, now = Date.no
       let tid = null;
       const tm = mo.tid && del.match(mo.tid);
       const tt = tm && tm.slice(1).find(Boolean);
-      if (tt) tid = tolkaTid(avkoda(tt.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '), now);
+      if (tt) tid = tolkaTid(avkoda(tt.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' '), now, sprak);
       if (!tid) {
         const ti = del.slice(0, Math.max(t0, 2000)).match(/<time\b[^>]*\bdatetime=["']([^"']+)["']|data-time=["'](\d{10})["']/i);
         const t = ti ? (ti[1] ? Date.parse(ti[1]) : Number(ti[2]) * 1000) : NaN;
         if (Number.isFinite(t)) tid = new Date(t).toISOString();
       }
-      if (!tid) tid = tiderIText(tillText(del.slice(0, t0)), now)[0] || null;
+      if (!tid) tid = tiderIText(tillText(del.slice(0, t0)), now, sprak)[0] || null;
       inlagg.push({ vem: vem && vem.length <= 40 ? vem : null, tid, text: ettInlagg(text, flestTecken) });
     }
     if (inlagg.length) return { motor: mo.namn, inlagg };
@@ -574,14 +597,15 @@ export async function lasTrad(t, { minstInlagg = fc.minstInlagg, ...opts } = {})
     const sist = l.filter((x) => x.nr > nu).pop();
     if (sist) sida = await lasSida(sist.adress, opts);
   }
-  let { motor, inlagg } = inlaggen(sida.html);
+  const { sprak = null } = opts;
+  let { motor, inlagg } = inlaggen(sida.html, { sprak });
   if (motor && inlagg.length < minstInlagg) {
     const nu = sidansNr(sida);
     const fore = sidlankar(sida.html, sida.url, t.nyckel).filter((x) => nu == null || x.nr < nu).pop();
     if (fore) {
       try {
         const sett = new Set(inlagg.map(inlaggsNyckel));
-        inlagg = [...inlaggen((await lasSida(fore.adress, opts)).html).inlagg.filter((x) => !sett.has(inlaggsNyckel(x))), ...inlagg];
+        inlagg = [...inlaggen((await lasSida(fore.adress, opts)).html, { sprak }).inlagg.filter((x) => !sett.has(inlaggsNyckel(x))), ...inlagg];
       } catch { /* sista sidan räcker */ }
     }
   }
@@ -591,7 +615,7 @@ export async function lasTrad(t, { minstInlagg = fc.minstInlagg, ...opts } = {})
 // Tavlans trådar, för alla motorer (Discourse via sitt JSON-gränssnitt).
 export async function tavlansTradar(adress, opts = {}) {
   const s = await lasSida(adress, opts);
-  if (!arDiscourse(s.html)) return tradarPaTavlan(s.html, s.url);
+  if (!arDiscourse(s.html)) return tradarPaTavlan(s.html, s.url, { sprak: opts.sprak });
   const u = new URL(s.url);
   const vag = u.pathname.replace(/\/$/, '') || '/latest';
   return discourseTradar(await hamtaJson(`${u.origin}${vag}.json${u.search}`, opts), s.url);
@@ -614,7 +638,7 @@ export async function lasForum(forum, { mot = null, now = Date.now(), logg = () 
   if (!alla.length) throw sparr || new Error('inga trådar på tavlan');
   // De bästa kandidaterna läses tills fc.tradar trådar har något nytt (en tråd med ett par
   // gamla inlägg på sista sidan är inte värd att skicka vidare).
-  const val = valjTradar(alla, { mot, now }).slice(0, fc.kandidater);
+  const val = valjTradar(alla, { mot, now, sprak: opts.sprak }).slice(0, fc.kandidater);
   const tradar = [];
   for (const t of val) {
     if (tradar.length >= fc.tradar) break;
@@ -705,7 +729,7 @@ export function forumUppgifterAv(content, inlagg) {
 
 // Tar ut det intressanta ur lagets forum, alla på en gång (ett anrop per lag, hur många forum det
 // än har). lasningar: en läsning per forum (lasForum). → {handlarOm, uppgifter, felForum, strukna, sekunder, rattKlubb}
-export async function taUtForum(lasningar, { lag, mot = null, avspark = null, spelare = [], now = () => new Date(), claude = claudeSvar } = {}) {
+export async function taUtForum(lasningar, { lag, mot = null, avspark = null, spelare = [], sprak = null, now = () => new Date(), claude = claudeSvar } = {}) {
   const lista = somLista(lasningar);
   const { text, inlagg } = forumText(lista);
   if (!inlagg.length) return { handlarOm: null, uppgifter: [], felForum: [], strukna: 0, sekunder: 0, rattKlubb: true };
@@ -715,6 +739,7 @@ export async function taUtForum(lasningar, { lag, mot = null, avspark = null, sp
     `Laget: ${lag}.${mot ? ` Nästa match: mot ${mot}${avspark ? `, ${nowFmt.format(new Date(avspark))}` : ''}.` : ''}`,
     namn.length > 1 ? `Forumen: ${namn.join(', ')}.` : `Forumet: ${namn[0]}.`,
     spelare.length ? `Spelare i de två lagens trupper (för stavningen): ${spelare.join(', ')}.` : '',
+    sprakAv(sprak) ? `Inläggen är på ${sprakAv(sprak).namn}; citatet skrivs av därifrån på det språket.` : '',
     `\nInläggen:\n\n${text}`,
   ].filter(Boolean).join('\n');
   const r = await claude({ system: fc.urvalPrompt.replace('{flest}', fc.uppgifter).replace('{dagar}', fc.dagar), prompt: fraga, tools: [], model: fc.model, effort: fc.effort, timeoutMs: fc.timeoutMs });
@@ -773,11 +798,12 @@ export async function provaForum(forum, { now = Date.now(), ...opts } = {}) {
 }
 
 // Frågar Claude efter forumen för lagen som inte står i config/forum.js: alla relevanta, det
-// viktigaste först. → {lag: [{namn, tavlor}] eller null}
-export async function fragaEfterForum(lagen, { claude = claudeSvar } = {}) {
+// viktigaste först. sprak: lagens språk, samma för alla i frågan. → {lag: [{namn, tavlor}] eller null}
+export async function fragaEfterForum(lagen, { claude = claudeSvar, sprak = null } = {}) {
+  const sp = sprakAv(sprak);
   const r = await claude({
     system: fc.letaPrompt.replace('{sokningar}', fc.sokningar).replace('{flest}', fc.flestForum),
-    prompt: `Klubbarna:\n${lagen.map((l) => `- ${l}`).join('\n')}`,
+    prompt: `${sp ? `Forumen ska vara på ${sp.namn}, med klubbens egna supportrar. Sök på ${sp.namn} (${sp.sokForum}).\n\n` : ''}Klubbarna:\n${lagen.map((l) => `- ${l}`).join('\n')}`,
     tools: ['WebSearch'], model: fc.model, effort: fc.letaEffort, timeoutMs: fc.timeoutMs,
   });
   const j = jsonOf(r.content);

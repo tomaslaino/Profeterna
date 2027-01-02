@@ -151,6 +151,45 @@ for (const c of UTLANDET) {
   });
 }
 
+// De utländska ligornas statistik (football-data.co.uk, samma filer som de
+// engelska divisionernas): årets skott, xG och kort per match, och resultaten de
+// senaste fem säsongerna för mötena. Lagens namn skiljer sig från ESPN:s och
+// knyts ihop på datum och resultat (fdLagen i src/matches.js).
+for (const c of UTLANDET) {
+  SOURCES.push({
+    id: `fdcouk_${c.fdcouk}`,
+    provider: 'football-data.co.uk',
+    short: 'football-data',
+    label: `Resultat, skott, kort och xG – ${c.name}`,
+    comps: [c.id],
+    kinds: ['stats', 'xg'],
+    maxAgeHours: 12,
+    staleAfterHours: 24 * 14,
+    verified: '2027-01-02',
+    fetch: () => fdcouk.fetchDivision(c.fdcouk, SEASON.fdcouk),
+    summarize: (d) => ({ n: d.rows.length, detail: `${d.rows.length} matcher, ${d.rows.filter((r) => r.HxG != null).length} med xG`, latestData: d.lastMatchDate }),
+  });
+  const { last } = HISTORY.fdcouk;
+  const codes = [];
+  for (let y = last - HISTORY.utland.seasons + 1; y <= last; y++) codes.push(fdSeasonCode(y));
+  SOURCES.push({
+    id: `fdcouk_moten_${c.fdcouk}`,
+    provider: 'football-data.co.uk',
+    short: 'football-data',
+    label: `Tidigare säsonger ${seasonLabel(last - HISTORY.utland.seasons + 1)}–${seasonLabel(last)} – ${c.name} (för mötena)`,
+    comps: [c.id],
+    kinds: ['history'],
+    maxAgeHours: 24 * 30,
+    staleAfterHours: 24 * 60,
+    verified: '2027-01-02',
+    fetch: () => fdcouk.fetchHistory(c.fdcouk, codes, ['Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG']),
+    summarize: (d) => {
+      const n = Object.values(d.seasons).reduce((s, rows) => s + rows.length, 0);
+      return { n, detail: `${Object.keys(d.seasons).length} säsonger, ${n} matcher` };
+    },
+  });
+}
+
 // De utländska ligamatcherna på Stryktipset: den öppna omgången ur
 // kupongtjänsten (GET …/stryktipset – Svenska Spel svarar den, inte bygget),
 // matcherna knutna till ESPN:s med tjänstens egna regler (linkDraw), och

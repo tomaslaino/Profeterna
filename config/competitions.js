@@ -54,11 +54,16 @@ const INTERNATIONAL = [
 // och går inte in i prognosjournalen, utvärderingen eller modellens underlag.
 // type 'utland'. En liga till är en rad till här.
 //
+// fdcouk: divisionen hos football-data.co.uk (skott, xG, kort och äldre möten).
+// sprak: språket i supportrarnas poddar och forum till Helgarderat (config/sprak.js).
+//
 // ESPN (verifierat 2027-01-02): lagen heter som hos Svenska Spel, och
 // DraftKings odds finns i matchsammanfattningen.
 const UTLANDET = [
-  { id: 'esp', name: 'La Liga', short: 'ESP', espn: 'esp.1', type: 'utland' },
-  { id: 'fra', name: 'Ligue 1', short: 'FRA', espn: 'fra.1', type: 'utland' },
+  { id: 'esp', name: 'La Liga', short: 'ESP', espn: 'esp.1', fdcouk: 'SP1', sprak: 'es', type: 'utland' },
+  { id: 'fra', name: 'Ligue 1', short: 'FRA', espn: 'fra.1', fdcouk: 'F1', sprak: 'fr', type: 'utland' },
+  { id: 'ita', name: 'Serie A', short: 'ITA', espn: 'ita.1', fdcouk: 'I1', sprak: 'it', type: 'utland' },
+  { id: 'ger', name: 'Bundesliga', short: 'GER', espn: 'ger.1', fdcouk: 'D1', sprak: 'de', type: 'utland' },
 ];
 
 // Landslagens tidigare matcher – formen, de senaste mötena och vilan inför
@@ -125,6 +130,8 @@ const HISTORY = {
   fdcouk: { first: { E0: 2000, E1: 2000, E2: 2000, E3: 2000, EC: 2005 }, last: 2025 },
   espnFaCup: { first: 2021, last: 2025, months: ['10', '11', '12', '01', '02', '03', '04', '05'] },
   referees: { seasons: 3 },
+  // De utländska ligorna: bara för mötena, så många avslutade säsonger.
+  utland: { seasons: 5 },
 };
 
 // Säsongskod hos football-data.co.uk: startår 2025 → "2526".

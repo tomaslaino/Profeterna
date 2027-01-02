@@ -294,7 +294,7 @@ window.RumTv = (() => {
   const ord = (n) => `${n}:${/1[12]$/.test(n) || !/[12]$/.test(n) ? 'e' : 'a'}`;
   const dec = (x, d = 2) => (x == null || !Number.isFinite(x) ? '-' : x.toFixed(d).replace('.', ','));
   const signed = (n) => (n > 0 ? `+${n}` : String(n));
-  const COMP = { pl: 'Premier League', ch: 'Championship', l1: 'League One', l2: 'League Two', fac: 'FA-cupen', lc: 'Ligacupen', unl: 'Nations League', emk: 'EM-kvalet', vsk: 'Vänskapsmatch', esp: 'La Liga', fra: 'Ligue 1' };
+  const COMP = { pl: 'Premier League', ch: 'Championship', l1: 'League One', l2: 'League Two', fac: 'FA-cupen', lc: 'Ligacupen', unl: 'Nations League', emk: 'EM-kvalet', vsk: 'Vänskapsmatch', esp: 'La Liga', fra: 'Ligue 1', ita: 'Serie A', ger: 'Bundesliga' };
   const LIGA = { pl: 'PL', ch: 'CH', l1: 'L1', l2: 'L2' };
 
   // Läget i en kort ruta (331) och i en mening (matchens sida).

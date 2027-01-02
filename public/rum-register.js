@@ -152,7 +152,7 @@ window.RumRegister = (() => {
   const LANDTAV = { unl: 'Nations League', emk: 'EM-kvalet', vsk: 'Vänskapslandskamp' };
   const isLand = (c) => Object.prototype.hasOwnProperty.call(LANDTAV, c);
   // De utländska ligorna på Stryktipset (type 'utland', sedan 2027-01-02)
-  const UTLTAV = { esp: 'La Liga', fra: 'Ligue 1' };
+  const UTLTAV = { esp: 'La Liga', fra: 'Ligue 1', ita: 'Serie A', ger: 'Bundesliga' };
   const REG = [...DIVS, 'nl'];
   const REGNAMN = { ...DIVNAME, nl: 'Nations League' };
   const REGK = { ...DIVK, nl: 'NL' };
@@ -1071,7 +1071,7 @@ window.RumRegister = (() => {
         ...(d.meetings || []).filter((x) => x.score).map((x) => ({ t: Date.parse(x.kickoff), x, when: x.kickoff, comp: x.compShort, hide: window.Spoiler && Spoiler.hidesDay(x.kickoff) })),
         ...((d.pastMeetings && d.pastMeetings.list) || []).filter((x) => x.score).map((x) => ({ t: Date.parse(x.date), x, when: x.date, comp: x.compShort, hide: false })),
       ].sort((a, b) => b.t - a.t);
-      if (!list.length) return [...r, spMitt(G, [[UTLTAV[m.comp] ? 'FINNS BARA FÖR DE ENGELSKA LAGEN' : 'HAR INTE MÖTTS PÅ FEM ÅR', '']])];
+      if (!list.length) return [...r, spMitt(G, [[UTLTAV[m.comp] ? (d && d.pastMeetings ? 'HAR INTE MÖTTS I LIGAN PÅ FEM ÅR' : 'OKÄNT') : 'HAR INTE MÖTTS PÅ FEM ÅR', '']])];
       const n = { V: 0, O: 0, F: 0 };
       const land = isLand(m.comp);
       // (raderna slutar som kupongens: i telefonen vid radens slut, på datorn vid spegelns kant)

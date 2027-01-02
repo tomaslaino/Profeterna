@@ -986,7 +986,7 @@ bara lokalt. Analyserna visas som de ligger i `data/analyser.json`; hur de skriv
 | Höjdpunkter (sammandrag) | Viaplays öppna innehålls-API (`content.viaplay.se/pcdash-se/sport/fotboll/<tävling>`) | PL, CH (sidorna för L1 och EFL-cupen svarar 404 sedan oktober 2026, FA-cupens sedan 11 december 2026; en borttagen sida hoppas över, så att de andra tävlingarnas klipp ändå kommer) | 30 min | Verifierat 2026-10-20: ingen nyckel, svarar även från USA (GitHub Actions). Viaplay har rättigheterna i Sverige och lägger ut sammandrag som spelas utloggad efter en kort reklamfilm. Listorna *Höjdpunkter* och *Utvalda klipp* per tävling, 40 klipp per sida; sammandragen känns igen på formatet (*Höjdpunkter från Premier League*, *Sporthöjdpunkter*). Premier Leagues femminutersklipp ligger ute en månad, övriga ett år; klipp som faller ur listorna behålls tills de går ut. Inget matchid – matchen hittas på tävling, båda lagen (alias eller ordens början, t.ex. *Bristol C*) och avspark 30 dagar före till 3 dagar efter att klippet lades ut: alla 212 sammandrag med två lag i titeln från säsongens start hittade exakt en match (170 matcher). League Two har inga. Länken går direkt till Viaplays spelare (`viaplay.se/player/default/sport/<guid>`, startar utan Börja titta) och öppnas i ett eget 16:9-fönster på datorn, i ny flik på telefonen – Viaplay tillåter inte att sidorna visas inuti andra sajter (`X-Frame-Options: DENY`, `frame-ancestors 'none'`), så klippen går inte att bädda in. Styr inte prognosen. |
 | Landskamperna: spelprogram, resultat och grupperna | ESPN:s öppna API (`uefa.nations`, `uefa.euroq`, `fifa.friendly`; tabellen i `standings` med en grupp per `children`) | Nations League, EM-kval, vänskapslandskamper | 30 min, tabellen 3 h | Verifierat 2026-11-13: Nations League 2026/27 har 52 matcher 12–17 november, gruppen i `competitions[0].group` ("Group B4") och tabellen i 14 grupper (A1–D2), lagen i id-ordning. Vänskapsmatcherna gäller hela världen – bara de med ett europeiskt landslag tas med. EM-kvalet är tomt till mars 2027. Se [Landskamperna](#landskamperna). |
 | Landskamperna: odds | ESPN matchsammanfattning (DraftKings) | landskamperna | 2 h, tre dagar bakåt till sju dagar fram, sparas; tidigare spelade matcher i Nations League och EM-kvalet frågas en gång | Verifierat 2026-11-13: odds för alla fem landskamperna på Stryktipset 14 november. Ger landskampernas prognos. Oddsen ligger kvar i sammanfattningen efter matchen: 2026-11-14 hade 117 av 122 spelade matcher i Nations League odds (de utan står i `utan` och frågas inte om). Ger också landslagens siffror mot oddsen. |
-| Utländska ligamatcher på Stryktipset | ESPN:s öppna API (`esp.1`, `fra.1`: spelprogram, tabell och DraftKings odds i matchsammanfattningen) och kupongtjänsten (`…/stryktipset`, vilka som står på kupongen) | La Liga, Ligue 1 | 30 min, tabellen 3 h | Verifierat 2027-01-02: lagen heter som hos Svenska Spel (*Levante*, *Brest*), och båda matcherna hade odds. Sajten visar bara matcherna på kupongen. |
+| Utländska ligamatcher på Stryktipset | ESPN:s öppna API (`esp.1`, `fra.1`, `ita.1`, `ger.1`: spelprogram, tabell och DraftKings odds i matchsammanfattningen), football-data.co.uk (`SP1`, `F1`, `I1`, `D1`: skott, xG och äldre möten) och kupongtjänsten (`…/stryktipset`, vilka som står på kupongen) | La Liga, Ligue 1, Serie A, Bundesliga | 30 min, tabellen 3 h, football-data 12 h | Verifierat 2027-01-02: lagen heter som hos Svenska Spel (*Levante*, *Brest*), och båda matcherna hade odds. Sajten visar bara matcherna på kupongen. |
 | Landslagens tidigare matcher | ESPN (`fifa.world` juni–juli 2026, `fifa.worldq.uefa` 2025–mars 2026, `uefa.nations` 2024/25, `fifa.friendly` 2025–2026) | landskamperna – formen och mötena | 7 d | Bara matcher med ett europeiskt landslag. |
 | Landslagens Elo-tal (motståndets styrka) | World Football Elo Ratings (`eloratings.net/World.tsv` och `en.teams.tsv`) | landskamperna – formen och de tio senaste i datorn | 24 h | Verifierat 2026-11-16: 243 landslag med plats i världen och Elo-tal (Spanien 1:a på 2258), namnen på engelska med andra stavningar i en egen fil; ingen nyckel. Filerna skrivs om efter varje landskamp. Ett ögonblick, ingen historik – styrkan är den just nu, som modellens för klubbarna. Styr inte prognosen. |
 | Landslagens flaggor | ESPN:s bildtjänst (`…/teamlogos/countries/500/<kod>.png`, koden ur lagets logo-adress) | landskamperna | när ett nytt lag kommer | Landslagen ligger inte bland klubbarnas sköldar. Sparas som sköldarna, under det svenska namnet. |
@@ -3796,7 +3796,8 @@ Europatipset av sig självt, *"som för Stryktipset, så att inget behöver skri
 [Tidningen](#tidningen)). Nu läses ett landslag eller en klubb utanför England (ett lag som inte har någon engelsk
 liga i sajtens matchdata, `ENGELSKA` i scripts/tidning/poddar.mjs) med samma kod som klubben och lokaltidningen men
 med [config/utland.js](config/utland.js) som `cfg`, och bara där: inga poddar, forum, insatta medier eller förra
-klubben, som alla är engelska källor. Claude söker efter förbundets eller klubbens egen sajt (`forbundet`,
+klubben, som alla är engelska källor (sedan 2027-01-02 läses klubbarna i La Liga, Ligue 1, Serie A och Bundesliga också i poddar och
+forum, se [Utländska ligor på Stryktipset](#utländska-ligor-på-stryktipset)). Claude söker efter förbundets eller klubbens egen sajt (`forbundet`,
 `klubben`) och landets sportpress (`pressen`), på lagets eget språk. WebSearch hittade i provet 2026-11-16 en enda
 artikel om Sverige inför Polen och gav inga datum, så jobbet ger Claude veckans nyheter ur Bing News på lagets språk,
 som för de engelska lagen: ett kort anrop utan verktyg (`sokordPrompt`, `bingSokord` i src/analyser/media.mjs) tar fram
@@ -4405,22 +4406,35 @@ matchlistan kommer från sköldarnas källa, som inte nås från molnmiljön –
 2027-01-02 (användarens fråga: "Varför är den inte ute på matchfixarna??", och valet att ta med alla tretton i stället för
 bara de engelska): Stryktipset vecka 53 hade Levante–Valencia (La Liga) och Brest–Marseille (Ligue 1). Omgången startar bara
 när alla tretton finns på sajten (`autoRound` i worker/samtal.mjs), så förra omgångens protokoll låg kvar på pulten i tre dygn.
-Nu finns de två ligorna som källor, och tjänsten behövde inte ändras.
+Nu finns ligorna som källor, och tjänsten behövde inte ändras. Senare samma dag kom också Serie A och Bundesliga, statistiken och
+supportrarnas poddar och forum (användarens önskemål: "Bara statistiken. Du får gärna lägga till forum och poddar till
+helgarderat oxå").
 
-- **Ligorna** (`UTLANDET` i [config/competitions.js](config/competitions.js), `type: 'utland'`): La Liga (`esp`, ESPN `esp.1`) och
-  Ligue 1 (`fra`, `fra.1`). En liga till är en rad till där (och namnet i `UTLTAV` i rum-register.js och `COMP` i rum-tv.js och
+- **Ligorna** (`UTLANDET` i [config/competitions.js](config/competitions.js), `type: 'utland'`): La Liga (`esp`), Ligue 1
+  (`fra`), Serie A (`ita`) och Bundesliga (`ger`). En liga till är en rad till där (och namnet i `UTLTAV` i rum-register.js och `COMP` i rum-tv.js och
   src/analyser/namn.mjs).
 - **Bara matcherna på kupongen** kommer ut på sajten, inte resten av ligan: källan `stryktips_utland` (src/sources.js) hämtar den
   öppna omgången ur kupongtjänsten var 30:e minut och knyter den till ESPN:s matcher med tjänstens egna regler (`linkDraw`). En match
   som har stått på en kupong står kvar, och de på gängets sparade kuponger också om källcachen börjar om (`utlandIds`).
 - **Prognosen är marknadens**, som för landskamperna (`predictLand`, `mk: 1`), och matcherna går inte in i journalen, utvärderingen
   eller modellens underlag. Lagens nyckel är `utl:<ESPN-id>`.
-- **Matchbladet** (`utlandDetail` i src/matches.js) har ligan hittills, tabellplatsen, formen i ligan, säsongens möten och oddsen. xG, skador,
-  vila, domare och äldre möten finns bara för de engelska lagen, och det står så. Fliken Tabellen har ingen tabell för dem.
+- **Statistiken** kommer ur football-data.co.uk, samma filer som de engelska divisionernas (`SP1`, `F1`, `I1`, `D1`): skott, xG och kort
+  per match i år (`fdcouk_<div>`) och resultaten de senaste fem säsongerna för mötena (`fdcouk_moten_<div>`). Lagen heter annorlunda där
+  (*Ath Madrid*, *Ein Frankfurt*), men ingen namnlista behövs: `fdLagen` i src/matches.js knyter dem till ESPN:s på datum och resultat.
+  Saknas xG i filen står V–O–F i stället.
+- **Matchbladet** (`utlandDetail` i src/matches.js) har ligan hittills, formen med xG, mötena i ligan, hela tabellen (`ligatabell` i matchens
+  fil) och oddsen. Skador, vila och domare finns bara för de engelska lagen, och det står så.
+- **Poddar och forum till Helgarderat** ([config/sprak.js](config/sprak.js)): nattjobbet läser klubbarna i de fyra ligorna som de engelska, på
+  deras språk. Poddarna söks i landets Apple Podcasts och skrivs ut på språket av Whisper; forumen söks på språket, och trådarnas rubriker
+  och datum tolkas på det (`datumPaEngelska` i src/analyser/forum.mjs). Claude letar upp dem första gången laget står på kupongen, och de
+  sparas i samma register. Klubbens egen sajt och landets sportpress (config/utland.js) läses som förut. Landslagen har varken poddar eller forum.
+  Ett lag på prov: `node scripts/tidning/poddar.mjs --lag Valencia --mot Levante --sprak es`.
 - **Analyserna** skrivs som för landskamperna, med egna ord till Claude (`utland` i config/analyser.js).
 
 Provat 2027-01-02 på en kopia med den riktiga kupongen och ligornas matchid: alla tretton hittades, tjänstens `getRound` startade
 `2027-01-02-st4986`, och kupongen och matchbladets flikar öppnades i headless Chrome. ESPN:s hela svar gick inte att hämta där.
+Statistiken, mötena och tabellen är provade med påhittade filer i football-datas format, och datumen, trådvalet och frågorna på de fyra språken
+med Node och ett påhittat forum. Poddarna och forumen är inte provade på iMacen.
 
 ### Ladda upp system
 

@@ -119,8 +119,8 @@ window.RumMatchblad = (() => {
   // gruppens tabell ur data/landslag.json.
   const LAND = new Set(['unl', 'emk', 'vsk']);
   const arLand = (m, d) => Boolean((d && d.match && d.match.type === 'intl') || (m && LAND.has(m.comp)));
-  // En ligamatch utanför England (type 'utland', UTLANDET i config/competitions.js): ligan hittills
-  // utan xG, marknadens prognos och inga möten från tidigare säsonger.
+  // En ligamatch utanför England (type 'utland', UTLANDET i config/competitions.js): marknadens prognos,
+  // ligans tabell ur matchens fil (ligatabell) och bara mötena i ligan.
   const arUtland = (d) => Boolean(d && d.match && d.match.type === 'utland');
   let landslag = null;
   const loadLandslag = () => {
@@ -238,7 +238,7 @@ window.RumMatchblad = (() => {
     const liga = lg[0] !== lg[1] ? rad('Liga', (t) => esc(t.league ? t.league.name : 'okänd')) : '';
     const src = T.map((t) => t.xg && t.xg.source && t.xg.source.provider).filter(Boolean);
     const title = src.length ? ` title="${esc(`xG: ${[...new Set(src)].join(' och ')}`)}"` : '';
-    if (arUtland(d)) return del(rubrad('Ligan hittills') + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad('V–O–F', vof)}</div>`);
+    if (arUtland(d) && !T.some((t) => t.xg && t.xg.n)) return del(rubrad('Ligan hittills') + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad('V–O–F', vof)}</div>`);
     if (land) return del(rubrad('Nations League hittills') + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad('V–O–F', vof)}</div>`, 'rl-landet');
     return del(rubrad('Ligan hittills', efter) + liga + `<div class="rl-halvor">${rad('Mål', mal)}${rad(`<span${title}>xG</span>`, xg)}</div>`);
   }
@@ -494,11 +494,12 @@ window.RumMatchblad = (() => {
   }
   async function tabellen(d) {
     if (arLand(null, d)) return gruppen(d);
-    const ids = g('tableDivs') ? tableDivs(d) : [];
+    const egen = arUtland(d) ? d.ligatabell : null;
+    const ids = egen ? [egen.comp] : g('tableDivs') ? tableDivs(d) : [];
     if (!ids.length) return tom('Lagen spelar inte i någon av ligorna som har en tabell här.');
     const keys = [d.teams.home.key, d.teams.away.key];
     try {
-      const files = await Promise.all(ids.map((id) => (g('loadTable') ? loadTable(id) : Promise.reject(new Error('saknas')))));
+      const files = egen ? [egen] : await Promise.all(ids.map((id) => (g('loadTable') ? loadTable(id) : Promise.reject(new Error('saknas')))));
       const ms = window.Spoiler && Spoiler.on() ? await Spoiler.matches() : null;
       return files.map((T, i) => {
         if (T.unknown || !T.teams) return `${rubrad(T.name || ids[i])}${tom('Tabellen är okänd.')}`;
@@ -527,7 +528,7 @@ window.RumMatchblad = (() => {
       ...(d.meetings || []).filter((x) => x.score).map((x) => ({ t: Date.parse(x.kickoff), x, when: x.kickoff.slice(0, 10), comp: x.compShort, hide: hides(x.kickoff.slice(0, 10)) })),
       ...((d.pastMeetings && d.pastMeetings.list) || []).filter((x) => x.score).map((x) => ({ t: Date.parse(x.date), x, when: x.date, comp: x.compShort, hide: false })),
     ].sort((a, b) => b.t - a.t);
-    if (!list.length && arUtland(d)) return tom('Lagen har inte mötts i ligan i år. Äldre möten finns bara för de engelska lagen.');
+    if (!list.length && arUtland(d)) return tom(d.pastMeetings ? 'Lagen har inte mötts i ligan de senaste fem åren.' : 'Lagen har inte mötts i ligan i år, och de äldre mötena är okända.');
     if (!list.length) return tom('Lagen har inte mötts de senaste fem åren.');
     const n = { V: 0, O: 0, F: 0 };
     const letter = (x) => {

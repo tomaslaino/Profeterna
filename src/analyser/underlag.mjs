@@ -226,8 +226,13 @@ function landPayloadOf(d) {
   }
   const okand = (s) => (s && !s.unknown ? squadOf(s) : `okänt – ${(s && s.reason) || 'ingen fri källa för lagens skador och avstängningar'}`);
   out['skador och avstängningar'] = { [H]: okand(d.squad && d.squad.home), [A]: okand(d.squad && d.squad.away) };
-  if (utland) out['tidigare möten'] = (d.meetings || []).length ? d.meetings.map((x) => `${x.kickoff.slice(0, 10)} ${x.compShort}: ${x.home} ${x.score.home}–${x.score.away} ${x.away}`) : 'okänt – bara säsongens möten finns i källorna, och lagen har inte mötts i år';
-  out.okänt = [...(d.unknowns || []), `xG och skott: finns inte för ${utland ? 'lagen utanför England' : 'landslagen'} i de fria källorna.`, 'Domaren: okänd.'];
+  if (utland) {
+    const moten = [...(d.meetings || []).filter((x) => x.score).map((x) => ({ ...x, date: x.kickoff.slice(0, 10) })), ...((pm && pm.list) || [])];
+    out['tidigare möten'] = moten.length ? moten.map((x) => `${x.date} ${x.compShort}: ${x.home} ${x.score.home}–${x.score.away} ${x.away}`)
+      : pm ? `inga möten i ligan sedan ${pm.first}` : 'okänt';
+  }
+  const harSkott = utland && [d.teams.home, d.teams.away].every((t) => t.stats && t.stats.n);
+  out.okänt = [...(d.unknowns || []), ...(harSkott ? [] : [`xG och skott: finns inte för ${utland ? 'lagen' : 'landslagen'} i de fria källorna.`]), 'Domaren: okänd.'];
   return out;
 }
 

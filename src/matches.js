@@ -194,8 +194,9 @@ function build() {
 // config/competitions.js) ligger i en egen lista, `utland`, utanför `matches`,
 // som landskamperna. Lagen har nyckeln `utl:<ESPN-id>`, så att de aldrig
 // blandas ihop med en engelsk klubb. utlandD är ligornas hela säsong i samma
-// form som den här inläsningen, så att lagens ligaresultat, tabell och form
-// räknas med samma funktioner som för de engelska (teamProfile).
+// form som den här inläsningen, så att lagens ligaresultat, tabell, form, skott
+// och xG räknas med samma funktioner som för de engelska (teamProfile). moten är
+// de tidigare säsongernas matcher mellan två av årets lag.
 function utlandData() {
   const ids = utlandIds();
   const matches = [];
@@ -203,6 +204,8 @@ function utlandData() {
   const teamLeague = new Map();
   const fixturesFetchedAt = {};
   const standings = {};
+  const fd = { nl: { rows: [], fetchedAt: null } };
+  const moten = {};
   for (const c of UTLANDET) {
     const cache = readCache(`espn_fixtures_${c.id}`);
     fixturesFetchedAt[c.id] = cache ? cache.fetchedAt : null;
@@ -216,6 +219,23 @@ function utlandData() {
     const st = readCache(`espn_standings_${c.id}`);
     const byTeam = new Map(((st && st.data && st.data.rows) || []).map((r) => [`utl:${r.espnId}`, r]));
     standings[c.id] = { byTeam, fetchedAt: st ? st.fetchedAt : null, size: byTeam.size };
+    const fc = readCache(`fdcouk_${c.fdcouk}`);
+    const rows = (fc && fc.data && fc.data.rows) || [];
+    const lagen = fdLagen(rows, matches.filter((m) => m.comp === c.id));
+    const byPair = new Map();
+    for (const r of rows) {
+      r.hk = lagen.get(r.HomeTeam) || null;
+      r.ak = lagen.get(r.AwayTeam) || null;
+      if (r.hk && r.ak) byPair.set(`${r.hk}|${r.ak}`, r);
+    }
+    fd[c.id] = { rows, byPair, fetchedAt: fc ? fc.fetchedAt : null, lastMatchDate: fc && fc.data ? fc.data.lastMatchDate : null };
+    const mc = readCache(`fdcouk_moten_${c.fdcouk}`);
+    moten[c.id] = {
+      fetchedAt: mc && mc.data ? mc.fetchedAt : null,
+      games: Object.entries((mc && mc.data && mc.data.seasons) || {}).flatMap(([season, rs]) => rs.map((r) => ({
+        season, date: r.date, hk: lagen.get(r.HomeTeam) || null, ak: lagen.get(r.AwayTeam) || null, hg: r.FTHG, ag: r.FTAG,
+      }))).filter((g) => g.hk && g.ak),
+    };
   }
   matches.sort((a, b) => a.kickoff.localeCompare(b.kickoff));
   const oc = readCache('stryktips_utland');
@@ -226,11 +246,48 @@ function utlandData() {
     utlandD: {
       matches, espnTeams, teamLeague, fixturesFetchedAt, standings, utlandOdds,
       europe: [], europeOdds: {}, europeFetchedAt: {},
-      fd: { nl: { rows: [], fetchedAt: null } },
+      fd,
+      moten,
       understat: { byPair: new Map(), matches: [], fetchedAt: null },
       odds: { byEvent: {}, fetchedAt: null },
     },
   };
+}
+
+// Lagen hos football-data.co.uk ("Ath Madrid", "Ein Frankfurt") → nyckeln här,
+// utan namnlista: samma lag spelar samma dagar och får samma resultat. Varje
+// spelad match röstar på ESPN-lagen i de matcher som slutade likadant den dagen
+// (eller dagen intill), och laget med klart flest röster är det rätta.
+function fdLagen(rows, matches) {
+  const dag = (iso, d) => new Date(Date.parse(`${iso.slice(0, 10)}T12:00Z`) + d * 86400000).toISOString().slice(0, 10);
+  const perDag = new Map();
+  for (const m of matches) {
+    if (!m.completed || !m.score) continue;
+    for (const d of [-1, 0, 1]) {
+      const k = `${dag(m.kickoff, d)}|${m.score.home}–${m.score.away}`;
+      if (!perDag.has(k)) perDag.set(k, []);
+      perDag.get(k).push(m);
+    }
+  }
+  const roster = new Map();
+  const rosta = (namn, nyckel) => {
+    if (!roster.has(namn)) roster.set(namn, new Map());
+    roster.get(namn).set(nyckel, (roster.get(namn).get(nyckel) || 0) + 1);
+  };
+  for (const r of rows) {
+    if (!r.date || r.FTHG == null || r.FTAG == null) continue;
+    for (const m of perDag.get(`${r.date}|${r.FTHG}–${r.FTAG}`) || []) { rosta(r.HomeTeam, m.hk); rosta(r.AwayTeam, m.ak); }
+  }
+  const ut = new Map();
+  const tagna = new Set();
+  const ordning = [...roster].map(([namn, v]) => ({ namn, v: [...v].sort((a, b) => b[1] - a[1]) })).sort((a, b) => b.v[0][1] - a.v[0][1]);
+  for (const { namn, v } of ordning) {
+    const [forst, sedan] = v;
+    if (forst[1] < 3 || (sedan && sedan[1] * 2 > forst[1]) || tagna.has(forst[0])) continue;
+    ut.set(namn, forst[0]);
+    tagna.add(forst[0]);
+  }
+  return ut;
 }
 
 // ---------- landskamperna ----------
@@ -1074,9 +1131,8 @@ function landDetail(D, m) {
 // ---------- de utländska ligorna: underlaget ----------
 
 // En utländsk ligamatch i samma form som matchDetail. Ligan hittills, tabellen,
-// och formen kommer ur ligans egen säsong (utlandD); skott, xG, skador, vila,
-// domare och möten från tidigare säsonger finns bara för de engelska lagen och
-// står som okända.
+// formen, skotten, xG och mötena kommer ur ligans egen säsong (utlandD); skador,
+// vila och domare finns bara för de engelska lagen och står som okända.
 function utlandDetail(D, m) {
   const U = D.utlandD;
   const c = competition(m.comp);
@@ -1106,9 +1162,45 @@ function utlandDetail(D, m) {
     squad: { home: ingen, away: ingen },
     referee: { unknown: true, reason: 'Domare finns bara för de engelska ligamatcherna i de fria källorna.' },
     meetings: seasonMeetings(U, m.hk, m.ak, m),
-    pastMeetings: null,
+    pastMeetings: utlandMeetings(U, m),
     lastMeeting: lastMeeting(U, m, U.matches),
+    ligatabell: ligatabell(U, m.comp),
     unknowns,
+  };
+}
+
+// Mötena i ligan de senaste MOTEN_AR åren före avspark (som pastMeetings för de
+// engelska lagen), senaste först. null när de tidigare säsongerna inte är hämtade.
+function utlandMeetings(U, m) {
+  const M = U.moten[m.comp];
+  if (!M || !M.fetchedAt) return null;
+  const fran = motenFran(m.kickoff);
+  const namn = new Map([[m.hk, m.home.name], [m.ak, m.away.name]]);
+  const list = M.games.filter((g) => ((g.hk === m.hk && g.ak === m.ak) || (g.hk === m.ak && g.ak === m.hk)) && g.date >= fran && g.date < m.kickoff.slice(0, 10))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((g) => ({
+      date: g.date,
+      season: `20${g.season.slice(0, 2)}/${g.season.slice(2)}`,
+      compShort: competition(m.comp).short,
+      home: namn.get(g.hk),
+      away: namn.get(g.ak),
+      score: { home: g.hg, away: g.ag },
+    }));
+  return { list, first: fran, years: MOTEN_AR, source: { provider: `football-data.co.uk (${competition(m.comp).name})`, fetchedAt: M.fetchedAt } };
+}
+
+// Hela ligatabellen till matchbladets flik Tabellen: de utländska ligorna har
+// ingen egen fil i data/teams/, som de engelska divisionerna.
+function ligatabell(U, comp) {
+  const st = U.standings[comp];
+  if (!st || !st.size) return null;
+  return {
+    comp,
+    name: competition(comp).name,
+    teams: [...st.byTeam].map(([key, r]) => ({
+      key, rank: r.rank, name: r.name, m: r.played, w: r.won, d: r.drawn, l: r.lost, gf: r.gf, ga: r.ga, gd: r.gd, pts: r.points, ded: r.deductions || 0,
+    })),
+    source: { provider: 'ESPN', fetchedAt: st.fetchedAt },
   };
 }
 

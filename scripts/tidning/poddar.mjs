@@ -26,6 +26,7 @@
 //   node scripts/tidning/poddar.mjs --visa               visar det som är uttaget för omgången
 //   node scripts/tidning/poddar.mjs --lag "Reading" --mot "Stockport County"
 //                                                        ett lag på prov (sparas i prov.json)
+//                                                        (med --sprak es för ett spanskt, config/sprak.js)
 //   node scripts/tidning/poddar.mjs --prov 401880745,401880747
 //                                                        en påhittad omgång av sajtens matcher (prov.json)
 //   node scripts/tidning/poddar.mjs --sidor              skriver bara om informationssidorna
@@ -56,6 +57,7 @@ import lc from '../../config/lokal.js';
 import uc from '../../config/utland.js';
 import fr from '../../config/forra.js';
 import kupongCfg from '../../config/kupong.js';
+import tavlingar from '../../config/competitions.js';
 import { betalvagar, inloggning, Stopp } from '../../src/analyser/claude.mjs';
 import { lasForum, taUtForum, lasningsNyckel, forumPoster, forumenAv, provaForum, fragaEfterForum, forumSkaLetas, Sparrad } from '../../src/analyser/forum.mjs';
 import { letaArtiklar, bingSokord, lasArtikel, nyaArtiklar, lastaAvAndra, renAdress, taUtMedia, mediaPoster, laggTill, Sparrad as MediaSparrad } from '../../src/analyser/media.mjs';
@@ -71,6 +73,7 @@ const TORRT = flagga('--torrt');
 const VISA = flagga('--visa');
 const ETT_LAG = varde('--lag');
 const MOT = varde('--mot');
+const ETT_SPRAK = varde('--sprak');
 const PROV = varde('--prov');
 const BARA_SIDOR = flagga('--sidor');
 const FIL_UT = varde('--fil');
@@ -181,7 +184,9 @@ const klockan = (ms) => (ms ? new Date(ms).toLocaleString('sv-SE', { timeZone: '
 const ENGELSKA = new Set(['pl', 'ch', 'l1', 'l2', 'nl']);
 
 // Lagen som har en match kvar i omgången. utland: ett landslag eller en klubb utanför England (laget har ingen
-// engelsk liga i sajtens data), som bara läses i config/utland.js. → [{lag, mot, avspark, spelare, match, utland}]
+// engelsk liga i sajtens data), som läses i config/utland.js. sprak: språket för en klubb i någon av de utländska
+// ligorna på Stryktipset (UTLANDET i config/competitions.js); den läses också i poddarna och forumen, på sitt språk
+// (config/sprak.js, 2027-01-02). → [{lag, mot, avspark, spelare, match, utland, sprak}]
 async function omgangensLag(round) {
   const ut = [];
   for (const x of round.matcher) {
@@ -191,18 +196,32 @@ async function omgangensLag(round) {
     // (2026-11-13) och bygger sedan 2026-11-16 på förbundet och landets sportpress (config/utland.js).
     const intl = Boolean(d && d.match && d.match.type === 'intl');
     const utland = (s) => intl || Boolean(d && d.teams && d.teams[s] && !(d.teams[s].league && ENGELSKA.has(d.teams[s].league.id)));
+    const sprak = (s) => {
+      const liga = !intl && d && d.teams && d.teams[s] && d.teams[s].league && d.teams[s].league.id;
+      return ((liga && (tavlingar.UTLANDET || []).find((c) => c.id === liga)) || {}).sprak || null;
+    };
     const par = d && d.match && d.match.home ? [d.match.home, d.match.away] : String(x.match || '').split(/\s+[–-]\s+/);
     if (par.length !== 2) continue;
     const trupp = (s) => (d && d.squads && d.squads[s] && Array.isArray(d.squads[s].players) ? d.squads[s].players.map((p) => p && p.name).filter(Boolean) : []);
     const spelare = [...trupp('home'), ...trupp('away')];
-    ut.push({ lag: par[0], mot: par[1], avspark: x.avspark, spelare, match: String(x.id), utland: utland('home') },
-      { lag: par[1], mot: par[0], avspark: x.avspark, spelare, match: String(x.id), utland: utland('away') });
+    ut.push({ lag: par[0], mot: par[1], avspark: x.avspark, spelare, match: String(x.id), utland: utland('home'), sprak: sprak('home') },
+      { lag: par[1], mot: par[0], avspark: x.avspark, spelare, match: String(x.id), utland: utland('away'), sprak: sprak('away') });
   }
   return ut;
 }
 
-// Registret fylls på för lagen som saknas eller är gamla: ett anrop till Claude för alla.
-async function fyllRegistret(register, lagen) {
+// Lagen i grupper om högst n, var grupp på ett språk (en fråga till Claude per grupp). → [{sprak, del}]
+function grupper(lagen, sprakAv, n) {
+  const ut = [];
+  for (const sprak of [...new Set(lagen.map((l) => sprakAv.get(l) || null))]) {
+    const samma = lagen.filter((l) => (sprakAv.get(l) || null) === sprak);
+    for (let i = 0; i < samma.length; i += n) ut.push({ sprak, del: samma.slice(i, i + n) });
+  }
+  return ut;
+}
+
+// Registret fylls på för lagen som saknas eller är gamla: ett anrop till Claude för alla (ett per språk).
+async function fyllRegistret(register, lagen, sprakAv = new Map()) {
   const nya = lagen.filter((l) => skaLetas(register[l], Date.now(), pc.kanda[l] || null));
   if (!nya.length) return;
   if (TORRT) { logg(`skulle leta upp poddar för ${nya.join(', ')}`); return; }
@@ -211,12 +230,11 @@ async function fyllRegistret(register, lagen) {
   const kandidater = {};
   if (okanda.length) {
     logg(`letar poddar för ${okanda.length} lag`);
-    for (const lag of okanda) kandidater[lag] = await appleKandidater(lag).catch(() => []);
+    for (const lag of okanda) kandidater[lag] = await appleKandidater(lag, { sprak: sprakAv.get(lag) || null }).catch(() => []);
     // Några lag i taget, så att vart och ett blir ordentligt genomgånget.
-    for (let i = 0; i < okanda.length; i += pc.letaPerAnrop) {
-      const del = okanda.slice(i, i + pc.letaPerAnrop);
+    for (const { sprak, del } of grupper(okanda, sprakAv, pc.letaPerAnrop)) {
       try {
-        Object.assign(svar, await fragaEfterPoddar(del, { kandidater }));
+        Object.assign(svar, await fragaEfterPoddar(del, { kandidater, sprak }));
       } catch (err) {
         if (err instanceof Stopp) throw err;
         logg(`poddarna gick inte att leta upp (${del.join(', ')}): ${err.message}`);
@@ -227,7 +245,7 @@ async function fyllRegistret(register, lagen) {
     // Gick frågan inte att ställa letas laget upp igen nästa natt.
     if (!pc.kanda[lag] && !svar[lag]) continue;
     const namn = pc.kanda[lag] || svar[lag] || [];
-    const poddar = await levandePoddar(namn, { logg, kandidater: kandidater[lag] || [] });
+    const poddar = await levandePoddar(namn, { logg, kandidater: kandidater[lag] || [], sprak: sprakAv.get(lag) || null });
     // Ett lag som hade en podd behåller den om ingen ny hittas (flödet kan ha varit nere).
     const gamla = (register[lag] && register[lag].poddar) || [];
     register[lag] = { poddar: poddar.length ? poddar : gamla, kollad: new Date().toISOString(), ...(pc.kanda[lag] ? { kanda: pc.kanda[lag] } : {}) };
@@ -239,17 +257,16 @@ async function fyllRegistret(register, lagen) {
 // Forumregistret: lagens forum i config/forum.js prövas (lever tavlan och går den att läsa?), lagen
 // som varken står där eller bland dem utan forum letas upp av Claude, några i taget. Registret har
 // en lista per lag: alla forum som gick att läsa, det viktigaste först.
-async function fyllForum(reg, lagen) {
+async function fyllForum(reg, lagen, sprakAv = new Map()) {
   const nya = lagen.filter((l) => !fc.utan.includes(l) && forumSkaLetas(reg[l], Date.now(), fc.kanda[l] || null));
   if (!nya.length) return;
   if (TORRT) { logg(`skulle pröva forumen för ${nya.join(', ')}`); return; }
   const okanda = nya.filter((l) => !fc.kanda[l]);
   const svar = {};
-  for (let i = 0; i < okanda.length; i += fc.letaPerAnrop) {
-    const del = okanda.slice(i, i + fc.letaPerAnrop);
+  for (const { sprak, del } of grupper(okanda, sprakAv, fc.letaPerAnrop)) {
     logg(`letar forum för ${del.join(', ')}`);
     try {
-      Object.assign(svar, await fragaEfterForum(del));
+      Object.assign(svar, await fragaEfterForum(del, { sprak }));
     } catch (err) {
       if (err instanceof Stopp) throw err;
       logg(`forumen gick inte att leta upp (${del.join(', ')}): ${err.message}`);
@@ -263,7 +280,7 @@ async function fyllForum(reg, lagen) {
     const forum = [];
     const fel = {};
     for (const f of prova.slice(0, fc.flestForum)) {
-      const p = await provaForum(f).catch((err) => ({ ok: false, orsak: err.message }));
+      const p = await provaForum(f, { sprak: sprakAv.get(lag) || null }).catch((err) => ({ ok: false, orsak: err.message }));
       // Ett känt forum som inte svarar just nu får stå kvar; det prövas igen nästa gång.
       if (p.ok || (kanda.length && forut.some((x) => x.namn === f.namn))) forum.push(f);
       if (!p.ok) fel[f.namn] = p.orsak;
@@ -290,7 +307,7 @@ async function lasForumen(fil, reg, lagen) {
     const lasningar = [];
     for (const forum of forumen) {
       try {
-        const lasning = await lasForum(forum, { mot: l.mot, logg });
+        const lasning = await lasForum(forum, { mot: l.mot, logg, sprak: l.sprak || null });
         if (lasning.tradar.length) lasningar.push(lasning);
         else logg(`${l.lag}: ${forum.namn} – inga nya inlägg i trådarna inför matchen`);
       } catch (err) {
@@ -305,7 +322,7 @@ async function lasForumen(fil, reg, lagen) {
       const forra = post.avsnitt.filter((a) => a.typ === 'forum').sort((a, b) => b.uttaget.localeCompare(a.uttaget))[0];
       if (forra && (forra.lasning || forra.nyckel) === nyckel && forra.version === fc.promptVersion) { logg(`${l.lag}: ${namn} – inget nytt sedan förra läsningen`); continue; }
       if (TORRT) { logg(`skulle läsa ${l.lag}: ${lasningar.map((x) => `${x.forum.namn} – ${x.tradar.map((t) => `"${t.titel}" (${t.inlagg.length})`).join(', ')}`).join('; ')}`); continue; }
-      const u = await taUtForum(lasningar, { lag: l.lag, mot: l.mot, avspark: l.avspark, spelare: l.spelare });
+      const u = await taUtForum(lasningar, { lag: l.lag, mot: l.mot, avspark: l.avspark, spelare: l.spelare, sprak: l.sprak || null });
       if (u.felForum.length) {
         logg(`${l.lag}: ${u.felForum.join(', ')} handlar om en annan klubb (${u.handlarOm || '–'}) och tas bort ur registret`);
         const kvar = forumenAv(reg[l.lag] && reg[l.lag].forum).filter((f) => !u.felForum.includes(f.namn));
@@ -551,7 +568,7 @@ async function main() {
   let round = null;
   let lagen;
   if (ETT_LAG) {
-    lagen = [{ lag: ETT_LAG, mot: MOT, avspark: null, spelare: [], match: 'prov' }];
+    lagen = [{ lag: ETT_LAG, mot: MOT, avspark: null, spelare: [], match: 'prov', utland: Boolean(ETT_SPRAK), sprak: ETT_SPRAK }];
   } else if (PROV) {
     const ids = PROV.split(',').map((x) => x.trim()).filter(Boolean);
     const matcher = [];
@@ -573,12 +590,15 @@ async function main() {
   const forumreg = lasJson(FORUMREG, {});
   const forrareg = lasJson(FORRAREG, {});
   // De engelska lagen läses i poddarna, forumen, de insatta medierna, lokaltidningen och förra klubben;
-  // landslagen och klubbarna utanför England bara i config/utland.js.
+  // landslagen och klubbarna utanför England i config/utland.js. Klubbarna i de utländska ligorna på Stryktipset
+  // läses också i poddarna och forumen, på sitt språk (medSupportrar, config/sprak.js).
   const engelska = lagen.filter((l) => !l.utland);
   const utlandet = lagen.filter((l) => l.utland);
+  const medSupportrar = lagen.filter((l) => !l.utland || l.sprak);
+  const sprakAv = new Map(lagen.filter((l) => l.sprak).map((l) => [l.lag, l.sprak]));
   try {
-    if (MED_FORUM && engelska.length) await fyllForum(forumreg, engelska.map((l) => l.lag));
-    if (MED_PODDAR && engelska.length) await fyllRegistret(register, engelska.map((l) => l.lag));
+    if (MED_FORUM && medSupportrar.length) await fyllForum(forumreg, medSupportrar.map((l) => l.lag), sprakAv);
+    if (MED_PODDAR && medSupportrar.length) await fyllRegistret(register, medSupportrar.map((l) => l.lag), sprakAv);
   } catch (err) {
     if (err instanceof Stopp) { logg(`STOPP (${err.slag}): ${err.message}`); process.exit(1); }
     throw err;
@@ -602,7 +622,7 @@ async function main() {
   let nyaForra = 0;
   let nyaUtland = 0;
   try {
-    if (MED_FORUM) nyaForum = await lasForumen(fil, forumreg, engelska);
+    if (MED_FORUM) nyaForum = await lasForumen(fil, forumreg, medSupportrar);
     if (MED_MEDIA) nyaMedia = await lasMedierna(fil, engelska);
     if (MED_LOKAL) nyaLokal = await lasMedierna(fil, engelska, { cfg: lc, vad: 'klubben och lokaltidningen' });
     if (MED_UTLAND) nyaUtland = await lasMedierna(fil, utlandet, { cfg: uc, vad: 'förbundet, klubben och landets sportpress' });
@@ -617,7 +637,7 @@ async function main() {
   // utskrivna, några timmar efter forumen och artiklarna, och inte alls när körningen stoppades på vägen.
   const attSkrivaUt = new Map(); // match → [{l, post, a}]
   let valda = 0;
-  for (const l of MED_PODDAR ? engelska : []) {
+  for (const l of MED_PODDAR ? medSupportrar : []) {
     const poddar = (register[l.lag] && register[l.lag].poddar) || [];
     if (!poddar.length) continue;
     const post = fil.lag[l.lag] || (fil.lag[l.lag] = { mot: l.mot, avsnitt: [] });
@@ -633,7 +653,7 @@ async function main() {
         logg(`${l.lag}: flödet för ${p.namn} gick inte att läsa (${err.message})`);
       }
     }
-    const val = valjAvsnitt(floden, { mot: l.mot, gjorda: new Set(post.avsnitt.filter((a) => a.version === pc.promptVersion).map((a) => a.id)) }).slice(0, pc.avsnittPerKorning);
+    const val = valjAvsnitt(floden, { mot: l.mot, sprak: l.sprak || null, gjorda: new Set(post.avsnitt.filter((a) => a.version === pc.promptVersion).map((a) => a.id)) }).slice(0, pc.avsnittPerKorning);
     for (const a of val) {
       if (valda >= pc.flestAvsnitt) break;
       if (TORRT) { logg(`skulle skriva ut ${l.lag}: ${a.podd} – "${a.titel}" (${a.datum.slice(0, 10)}, ${a.minuter || '?'} min)`); continue; }
@@ -662,8 +682,8 @@ async function main() {
       gjorda++;
       try {
         for (let i = 0; annanUtskrift() && i < 30; i++) await new Promise((ok) => setTimeout(ok, 60000));
-        const utskrift = await skrivUt(a, { mapp: MAPP, ledtrad: whisperLedtrad(l.lag, l.mot, l.spelare), logg });
-        const u = await taUt(a, utskrift, { lag: l.lag, mot: l.mot, avspark: l.avspark, spelare: l.spelare });
+        const utskrift = await skrivUt(a, { mapp: MAPP, ledtrad: whisperLedtrad(l.lag, l.mot, l.spelare, l.sprak || null), sprak: l.sprak || null, logg });
+        const u = await taUt(a, utskrift, { lag: l.lag, mot: l.mot, avspark: l.avspark, spelare: l.spelare, sprak: l.sprak || null });
         if (!u.rattKlubb) {
           // Fel podd i registret (en annan klubb med liknande namn): den tas bort och laget letas upp igen om en vecka.
           logg(`${l.lag}: ${a.podd} handlar om en annan klubb (${u.handlarOm || '–'}) och tas bort ur registret`);
