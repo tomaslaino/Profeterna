@@ -171,7 +171,7 @@ export function utanElement(html, bort) {
 
 const BRUS_TAGG = new Set(['script', 'style', 'noscript', 'svg', 'template', 'button', 'select', 'textarea', 'form', 'iframe', 'video', 'audio', 'head', 'nav', 'footer', 'menu', 'aside']);
 // Citat ur andra inlägg, signaturer och knappar: inget av det är inläggets egna ord.
-const BRUS_KLASS = /\b(?:bbCodeBlock--quote|bbCodeQuote|quote(?:header|footer|box|container|wrap|_container|content)?|bbc_standard_quote|bbcode_quote|bbcode_container|ipsQuote\w*|signature\w*|message-signature|memberSignature|message-footer|message-attribution\w*|reactionsBar|likesBar|ipsReact\w*|ipsComment_controls|ipsItemControls|post-buttons|postprofile|back2top|moderatorbar|under_message|reportlinks|quickbuttons|Reactions|editedBy|message-lastEdit|ipsType_reset ipsType_medium ipsType_light)\b/;
+const BRUS_KLASS = /\b(?:bbCodeBlock--quote|bbCodeQuote|quote(?:header|footer|box|container|wrap|_container|content|title)?|bbc_standard_quote|bbcode_quote|bbcode_container|ipsQuote\w*|signature\w*|message-signature|memberSignature|message-footer|message-attribution\w*|reactionsBar|likesBar|ipsReact\w*|ipsComment_controls|ipsItemControls|post-buttons|postprofile|back2top|moderatorbar|under_message|reportlinks|quickbuttons|Reactions|editedBy|message-lastEdit|ipsType_reset ipsType_medium ipsType_light)\b/;
 const BRUS_ROLL = /data-role="(?:memberSignature|commentControls|reactionList)"/;
 
 // Html till läsbar text, med radbrytningar där sidan bryter. Tiderna står kvar som [ÅÅÅÅ-MM-DD tt:mm].
@@ -285,6 +285,12 @@ export function tradAdress(href) {
     const st = q.match(/[?&]start=(\d+)/);
     return st && +st[1] > 0 ? { nyckel: `p${m[1]}`, slag: 'sida', nr: +st[1] } : { nyckel: `p${m[1]}`, slag: 'forsta' };
   }
+  // phpBB SEO: /titel-t123.html (Allez-Brest) och /tavla/topic123.html (MassaliaLive), -45.html är förskjutningen och
+  // #p567 ett inlägg
+  if ((m = v.match(/\/[^/]*-t(\d+)(?:-(\d+))?\.html$/) || v.match(/\/topic(\d+)(?:-(\d+))?\.html$/))) {
+    if (/^#p\d+$/.test(u.hash)) return { nyckel: `p${m[1]}`, slag: 'sista' };
+    return m[2] && +m[2] > 0 ? { nyckel: `p${m[1]}`, slag: 'sida', nr: +m[2] } : { nyckel: `p${m[1]}`, slag: 'forsta' };
+  }
   return null;
 }
 
@@ -301,8 +307,15 @@ export function adressAv(href, bas) {
 const LANK_RE = /<a\b([^>]*)\bhref=["']([^"'#][^"']*)["']([^>]*)>([\s\S]*?)<\/a>/gi;
 const TID_RE = /<time\b[^>]*\bdatetime=["']([^"']+)["']|data-timestamp=["'](\d{10}|\d{13})["']|data-time=["'](\d{10})["']|\btimestamp&quot;:(\d{10})/gi;
 
+// Sidans <base href>, som XenForo 1 (Le Phocéen) räknar sina länkar från. Utan den: sidans egen adress.
+function basAv(html, url) {
+  const m = String(html).slice(0, 6000).match(/<base\b[^>]*\bhref=["']([^"']+)["']/i);
+  try { return m ? new URL(avkoda(m[1]), url).href : url; } catch { return url; }
+}
+
 // Tavlans trådar i sidans ordning (oftast den senast aktiva först). → [{nyckel, titel, adress, sista, tid}]
-export function tradarPaTavlan(html, bas, { sprak = null } = {}) {
+export function tradarPaTavlan(html, url, { sprak = null } = {}) {
+  const bas = basAv(html, url);
   const tradar = new Map();
   let senast = null;
   const lankar = [];
@@ -329,7 +342,7 @@ export function tradarPaTavlan(html, bas, { sprak = null } = {}) {
     if (l.a.slag === 'sida') t.sidor = Math.max(t.sidor, l.a.nr);
     // Titeln är den längsta länktexten som inte är ett sidnummer eller en tid.
     const text = l.text.replace(/\[\d{4}-\d\d-\d\d \d\d:\d\d\]/g, '').trim();
-    const duger = l.a.slag !== 'sida' && /[a-z]{3}/i.test(text) && !/^(?:go to|last|latest|new|unread|first|next|page|re:)\b/i.test(text) && !(tolkaTid(text, Date.now(), sprak) && text.length < 40);
+    const duger = l.a.slag !== 'sida' && /[a-z]{3}/i.test(text) && !/^(?:go to|last|latest|new|unread|first|next|page|re:)\b/i.test(text) && !(tolkaTid(text, Date.now(), sprak) && text.length < (sprak ? 26 : 40));
     const forsta = l.a.slag === 'forsta';
     if (duger && ((forsta && !t.titelForsta) || (forsta === t.titelForsta && text.length > t.titel.length))) { t.titel = text; t.titelForsta = forsta; }
   }
@@ -464,6 +477,8 @@ const MOTORER = [
   { namn: 'xenforo1', start: /<li\b[^>]*\bid=["']post-\d+["'][^>]*\bclass=["'][^"']*\bmessage\b/gi, vem: /\bdata-author=["']([^"']+)["']/, tid: /class=["']DateTime["'][^>]*\bdata-time=["'](\d{10})["']|<span class=["']DateTime["'] title=["']([^"']+)["']/, text: /<blockquote\b[^>]*\bclass=["'][^"']*\bmessageText\b[^>]*>/i },
   { namn: 'ips', start: /<(?:div|article)\b[^>]*\bdata-quotedata=["']/gi, vem: /&quot;username&quot;:&quot;(.*?)&quot;/, tid: /&quot;timestamp&quot;:(\d{10})/, text: /<div\b[^>]*\bdata-role=["']commentContent["'][^>]*>/i },
   { namn: 'phpbb', start: /<div\b[^>]*\bid=["']p\d+["'][^>]*\bclass=["'][^"']*\bpost\b/gi, vem: /class=["']username(?:-coloured)?["'][^>]*>([^<]+)<|class=["']postprofile-name["'][^>]*>(?:\s*<[^>]+>)*\s*([^<]+)/, tid: /<p class=["']author["'][\s\S]*?(?:&raquo;|»|<\/span>)\s*([^<]{6,60})<|class=["']topic-date["'][^>]*>([^<]{6,60})</, text: /<div\b[^>]*\bclass=["']content["'][^>]*>/i },
+  // phpBB:s äldre utseende (subsilver2, Allez-Brest): tabeller, med datumet i inläggets huvud
+  { namn: 'phpbb2', start: /<a\b[^>]*\bname=["']p\d+["'][^>]*>/gi, vem: /class=["']postauthor["'][^>]*>(?:\s*<[^>]+>)*\s*([^<]+)/, text: /<div\b[^>]*\bclass=["']postbody["'][^>]*>/i },
   { namn: 'smf', start: /<div\b[^>]*\bclass=["']post_wrapper["']/gi, vem: /<div class=["']poster["']>[\s\S]*?<a\b[^>]*>([^<]+)<\/a>/, tid: /<div class=["']smalltext["']>[\s\S]{0,80}?(?:on:<\/strong>|»)\s*([^<»]{6,60})|\bclass=["']smalltext["']>([^<]{6,60}\d\d:\d\d[^<]{0,12})<\/a>/, text: /<div\b[^>]*\bclass=["']inner["'][^>]*\bid=["']msg_\d+["'][^>]*>|<div\b[^>]*\bid=["']msg_\d+["'][^>]*\bclass=["']inner["'][^>]*>/i },
   { namn: 'proboards', start: /<tr\b[^>]*\bid=["']post-\d+["'][^>]*\bclass=["'][^"']*\bpost\b/gi, vem: /<div class=["']mini-profile["']>\s*<a\b[^>]*>([^<]+)<\/a>/, tid: /\bdata-timestamp=["'](\d{13})["']/, text: /<div\b[^>]*\bclass=["']message["'][^>]*>/i },
   { namn: 'forumotion', start: /<div\b[^>]*\bclass=["']post post--\d+/gi, vem: /class=["']username["'][^>]*>(?:\s*<[^>]+>)*\s*([^<]+)/, tid: /<div\b[^>]*\bclass=["']posthead["'][\s\S]*?<\/a>\s*([^<]{6,60})</, text: /<div\b[^>]*\bclass=["']entry-content["'][^>]*>/i },
@@ -554,8 +569,32 @@ async function lasDiscourseTrad(t, opts) {
   return { titel: t.titel, adress: t.adress, motor: 'discourse', inlagg };
 }
 
+// ---------- NodeBB ----------
+// NodeBB (Granotas) har också ett öppet JSON-gränssnitt: kategorin är /api/category/<id>/<namn> och tråden
+// /api/topic/<id>/<namn>/<inlägg>, med inläggen runt det.
+
+const nodebbVag = (adress) => { const m = new URL(adress).pathname.match(/^\/category\/\d+(?:\/[^/]+)?/); return m ? m[0] : null; };
+
+export function nodebbTradar(j, bas) {
+  const u = new URL(bas);
+  return ((j && j.topics) || []).filter((t) => t && t.tid && !t.deleted && !t.scheduled).map((t) => ({
+    nyckel: `k${t.tid}`, titel: avkoda(t.titleRaw || t.title || '').slice(0, 160), adress: `${u.origin}/topic/${t.slug || t.tid}`, sista: null, sidor: null,
+    tid: t.lastposttimeISO || (t.lastposttime ? new Date(+t.lastposttime).toISOString() : null), nodebb: { vag: t.slug || String(t.tid), inlagg: +t.postcount || 1 },
+  }));
+}
+
+async function lasNodebbTrad(t, opts) {
+  const u = new URL(t.adress);
+  const j = await hamtaJson(`${u.origin}/api/topic/${t.nodebb.vag}/${Math.max(1, t.nodebb.inlagg - 8)}`, opts);
+  const inlagg = ((j && j.posts) || []).filter((p) => p && p.content && !p.deleted)
+    .map((p) => ({ vem: (p.user && (p.user.username || p.user.displayname)) || null, tid: p.timestampISO || (p.timestamp ? new Date(+p.timestamp).toISOString() : null), text: ettInlagg(tillText(p.content), fc.teckenPerInlagg) }))
+    .filter((p) => p.text).sort((a, b) => String(a.tid).localeCompare(String(b.tid)));
+  return { titel: t.titel, adress: t.adress, motor: 'nodebb', inlagg };
+}
+
 // Sidorna i tråden som sidan länkar till. → [{nr, adress}] (nr är sidnummer eller förskjutning)
-function sidlankar(html, bas, nyckel) {
+function sidlankar(html, url, nyckel) {
+  const bas = basAv(html, url);
   const ut = new Map();
   for (const m of String(html).matchAll(LANK_RE)) {
     let href;
@@ -590,6 +629,7 @@ const inlaggsNyckel = (x) => `${x.vem}|${x.tid}|${x.text.slice(0, 80)}`;
 // → {titel, adress, motor, inlagg: [{vem, tid, text}]}
 export async function lasTrad(t, { minstInlagg = fc.minstInlagg, ...opts } = {}) {
   if (t.discourse) return lasDiscourseTrad(t, opts);
+  if (t.nodebb) return lasNodebbTrad(t, opts);
   let sida = await lasSida(t.sista || t.adress, opts);
   if (!t.sista) {
     const l = sidlankar(sida.html, sida.url, t.nyckel);
@@ -612,9 +652,13 @@ export async function lasTrad(t, { minstInlagg = fc.minstInlagg, ...opts } = {})
   return { titel: t.titel, adress: t.adress, motor, inlagg };
 }
 
-// Tavlans trådar, för alla motorer (Discourse via sitt JSON-gränssnitt).
+// Tavlans trådar, för alla motorer (Discourse och NodeBB via sitt JSON-gränssnitt).
 export async function tavlansTradar(adress, opts = {}) {
   const s = await lasSida(adress, opts);
+  if (nodebbVag(s.url)) {
+    const j = await hamtaJson(`${new URL(s.url).origin}/api${nodebbVag(s.url)}`, opts).catch(() => null);
+    if (j && Array.isArray(j.topics)) return nodebbTradar(j, s.url);
+  }
   if (!arDiscourse(s.html)) return tradarPaTavlan(s.html, s.url, { sprak: opts.sprak });
   const u = new URL(s.url);
   const vag = u.pathname.replace(/\/$/, '') || '/latest';

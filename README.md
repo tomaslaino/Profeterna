@@ -3993,6 +3993,8 @@ mot 20 (z −1,0). Vila, otur och uppställning låg inom slumpen. Inget av det 
 ```bash
 node scripts/analyser/skriv.mjs --utvardering <omgångens id> --ut /tmp/prov   # prova en omgång utan git
 
+**Forumen.** Brest, Levante och Marseille har sina forum i `config/forum.js`; läsaren klarar sedan samma dag NodeBB (Granotas), phpBB:s äldre utseende och phpBB SEO (Allez-Brest, MassaliaLive) och XenForo 1 med `<base href>` (Le Phocéen). Övriga klubbar letas upp när de står på kupongen.
+
 **Sidojobbet (2027-01-02).** Poddjobbet för omgången `2027-01-02-y5uj5a` hade startat innan det kunde läsa de utländska klubbarna. `sidojobb` i `config/poddar.js` låter analysjobbet starta `poddar.mjs --bara-utlandsklubbar` bredvid, i mappen `Tidning/utland`, och `medSidojobbet` (`src/analyser/poddar.mjs`) för ihop resultatet med poddjobbets. Ett högre `varv` kör det en gång till. För andra omgångar händer inget.
 
 # --utan-lardomar: bara texterna, och lärdomarna som de är

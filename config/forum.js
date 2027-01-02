@@ -115,6 +115,11 @@ module.exports = {
     'Watford': [{ namn: 'WFC Forums', tavlor: ['https://www.wfcforums.com/index.php?forums/the-hornets-nest-watford-chat.128/'] }, { namn: 'NOT606', tavlor: ['https://not606.com/forums/watford.57/'] }],
     'West Ham United': [{ namn: 'KUMB', tavlor: ['https://www.kumb.com/forum/viewforum.php?f=2'] }, { namn: 'WHU606', tavlor: ['https://www.whu606.com/discussions'] }],
     'Wigan Athletic': [{ namn: 'Vital Latics Speyk', tavlor: ['https://forums.vitalfootball.co.uk/forums/latics-speyk.76/'] }],
+    // Klubbarna i de utländska ligorna på Stryktipset (config/sprak.js), uppslagna 2 januari 2027: forumen får läsas,
+    // och alla tre lagen hade en egen tråd om dagens match. Valencia letas upp som de andra.
+    'Brest': [{ namn: 'Allez-Brest', tavlor: ['https://www.allez-brest.com/forum-stade-brestois.html'] }],
+    'Levante': [{ namn: 'Granotas', tavlor: ['https://granotas.net/category/2/levante-ud'] }],
+    'Marseille': [{ namn: 'Le Phocéen', tavlor: ['https://forum.lephoceen.fr/forums/les-matchs.31/', 'https://forum.lephoceen.fr/forums/le-club-saison-2025-2026.19/'] }, { namn: 'MassaliaLive', tavlor: ['http://www.massalialive.com/forum/discussions-football/'] }],
     'Wycombe Wanderers': [{ namn: 'The Gasroom', tavlor: ['https://www.gasroom.org/latest'] }, { namn: 'NOT606', tavlor: ['https://not606.com/forums/wycombe.86/'] }],
   },
 

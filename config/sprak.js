@@ -58,7 +58,7 @@ module.exports = {
     annat: 'billets?|billetterie|abonnements?|deplacements?|covoiturage|pronos?|pronostics?|concours|feminines?|feminin|cfa|n3|reserve|u1\\d|formation|basket|rugby|handball|politique|vends?|achete|presentation des membres|presentez vous|regles|charte|hors sujet|musique|cinema|humour|histoire|anniversaires?|maillots?|paris sportifs|mpg|fantasy',
     match: 'match|journee|avant match|apres match',
     viktigt: 'compos?|composition|blesse\\w*|blessures?|groupe|entraineur|coach|direction|president|actionnaires?|mercato|transferts?|effectif|systeme|gardien|maintien|crise|vs',
-    kort: { Marseille: ['Marseille', 'OM'], 'Paris Saint-Germain': ['PSG', 'Paris'], Lyon: ['Lyon', 'OL'], 'AS Monaco': ['Monaco', 'ASM'], 'AJ Auxerre': ['Auxerre', 'AJA'], 'Saint-Étienne': ['Saint Etienne', 'Sainte', 'ASSE'], 'Stade Rennais': ['Rennes'], Nice: ['Nice', 'OGC Nice'], Brest: ['Brest', 'SB29'] },
+    kort: { Marseille: ['Marseille', 'OM'], 'Paris Saint-Germain': ['PSG', 'Paris'], Lyon: ['Lyon', 'OL'], 'AS Monaco': ['Monaco', 'ASM'], 'AJ Auxerre': ['Auxerre', 'AJA'], 'Saint-Étienne': ['Saint Etienne', 'Sainte', 'ASSE'], 'Stade Rennais': ['Rennes'], Nice: ['Nice', 'OGC Nice'], Brest: ['Brest', 'Stade Brestois', 'SB29'] },
   },
   it: {
     land: 'it',
