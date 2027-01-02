@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T11:20:24.978Z",
+ "uppdaterad": "2027-01-02T11:44:06.891Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1766,14 +1766,21 @@
     "Hull City"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:38:50.357Z",
-   "rubrik": "Sunderland fruktar ett lag som gärna låter dem anfalla",
+   "skriven": "2027-01-02T11:33:00.067Z",
+   "rubrik": "Sunderlands plan mot den låga muren: ett långt inkast",
    "ingress": null,
-   "summering": "Sunderland har svårt att göra mål och möter ett lag som gärna står lågt och väntar. Hull letar efter pressen som försvann med fyrbackslinjen.",
+   "summering": "Sunderland fruktar ett Hull som sitter lågt och hoppas på Dansos inkast. Hull måste hitta tillbaka till sin aggressiva press och har en anfallare som inte övertygar.",
    "delar": [
     {
      "lag": "Sunderland",
      "kallor": [
+      {
+       "podd": "Haway The Podcast – Sunderland AFC",
+       "avsnitt": "Match Preview: Sunderland v Hull - Can We Start 2027 With a Win?",
+       "datum": "2027-01-01",
+       "adress": "https://podcasts.apple.com/gb/podcast/haway-the-podcast-sunderland-afc/id1800684854?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "Ready To Go",
        "avsnitt": "Hull is massive · SoL surrounding area snar · HHHHHHHHHHAAAAAAAWWWWWAAAAY",
@@ -1791,45 +1798,51 @@
      ],
      "grupper": [
       {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Angulo är ojämn, men supportrarna tycker att laget är bättre med honom tillbaka. De tror också att laget kan växa under matchen när de återkomna spelarna kommer in.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
        "amne": "spel",
        "punkter": [
         {
-         "t": "Sunderland har bara gjort sex mål ur spel på 18 matcher, och tre av dem kom mot City. En annan supporter påpekar att de målen kom förra säsongen.",
-         "s": "h",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Wilson Isidor har varit håglös på sistone, nu när han är förste anfallare. Han måste visa att han vill mer.",
+         "t": "Eftersom kanterna har varit lagets stora svaghet i år tror Johnny Hawley att matchen avgörs på fasta situationer, långa inkast eller en omställning efter bolltapp, inte på kombinationsspel.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Haway The Podcast – Sunderland AFC"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Enzo Le Fée har saknats som den mittfältare som går upp bredvid centern utan boll, så att laget blir 4-4-2. Sadiki, Ahoka och Diarra är bra men inga naturliga anfallare. Värdarna tror att han också frigör Isidor.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Gav kallar Mukiele världsklass men menar att han gör mest nytta långt fram på högerkanten. Kan Ballard spela i mittlåset bör Mukiele flyttas ut på kanten, där han var bäst mot Manchester United.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Trots ett par mål på sistone tycker Gav att Wilson Isidor spelar dåligt. Det handlar inte om insatsen, utan om att han inte spelar som en center trots sin storlek och sin förmåga.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1837,43 +1850,32 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Supportrarna tycker att truppen är för tunn och saknar kvalitet. Laget behöver förstärkning, framför allt i anfallet och helst direkt, annars kan det vara i stora problem i slutet av januari.",
+         "t": "Andrew ser förlusten mot Manchester United som ett varningstecken. Det var första ligaförlusten utan otur som förklaring, och de gamla misstagen kom tillbaka: laget tappar fortfarande fokus ungefär var tredje match.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "Haway The Podcast – Sunderland AFC"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "En seger skulle ge andrum, men supportrarna litar inte på att laget tar vara på sådana lägen. Det brukar det inte göra.",
-         "s": "o",
-         "podd": [
-          "Ready To Go"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Det finns hopp om att sju eller åtta spelare är tillbaka inom några veckor. En supporter tror att bänken i dag kan bli den starkaste på flera månader.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "match",
        "punkter": [
+        {
+         "t": "Värdarna väntar sig att Hull sitter lågt och spelar precis som Sunderland helst vill spela själva. Den smala uppbyggnaden genom två forwards lär inte fungera, och det är en matchbild laget har haft svårt med.",
+         "s": "o",
+         "podd": [
+          "Haway The Podcast – Sunderland AFC"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna oroar sig för hur laget ska göra mål. Hull är bäst i ligan på att stå lågt och bjuda in motståndaren, och det är just det Sunderland har svårast mot. Det gick inte ens mot Port Vale.",
          "s": "o",
@@ -1886,39 +1888,48 @@
          "typ": "forum"
         },
         {
-         "t": "Supportrarna har respekt för Hull, som liksom Sunderland var dömt på förhand i augusti men har motbevisat alla. De skulle gärna ta en ful 1–0-seger.",
+         "t": "Gav varnar för att övervärdera Hulls skadelista. Laget har en så tydlig spelidé att det inte spelar någon roll vem som kommer in, och förlusten med 0–5 mot Leeds ser han som en engångshändelse.",
          "s": "o",
          "podd": [
-          "Ready To Go"
+          "Haway The Podcast – Sunderland AFC"
          ],
          "datum": [
-          "2027-01-02"
+          "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Ready To Go fruktar man inte Hulls anfall utan deras tålamod: ingen i ligan står lågt och bjuder in motståndaren bättre, och det är just vad Sunderland har svårast mot. Det gick inte ens mot Port Vale.",
-      "På NOT606 pekar man på Wilson Isidor, som varit ”väldigt slö på sistone” nu när han är förste anfallare. Truppen anses för tunn, och utan en ny anfallare snart kan laget sitta illa till i slutet av januari.",
-      "Hoppet är att sju, åtta spelare är tillbaka inom några veckor."
+      "Johnny Hawley i Haway The Podcast är ”brutalt ärlig”: mot ett Hull som står lågt ser han Sunderland vinna på en fast situation, inte på kombinationsspel. Kanterna har varit årets svaghet, men Kevin Danso har gått från säkerhetsrisk till ett vapen med sina långa inkast.",
+      "På forumet Ready To Go oroar man sig för målen, eftersom Hull är ”bäst i ligan på just det vi har svårast mot”. Det gick inte ens mot Port Vale.",
+      "Wilson Isidor, nu förste anfallare, beskrivs som håglös och spelar inte som en center trots sin storlek."
      ],
      "citat": {
-      "sagt": "Precis som oss trodde ingen på dem i augusti, men de har fått många att äta upp sina ord.",
-      "vem": "Alfa",
-      "podd": "Ready To Go",
-      "typ": "forum",
-      "datum": "2027-01-02"
+      "sagt": "Han måste kliva fram. Vi behöver se mer av honom. Han spelar inte bra.",
+      "vem": "Gav",
+      "podd": "Haway The Podcast – Sunderland AFC",
+      "typ": "podd",
+      "datum": "2027-01-01"
      },
      "namn": [
+      "Johnny Hawley",
+      "Kevin Danso",
       "Wilson Isidor"
      ],
-     "paSpel": "Andrum inför ett januarifönster där läktaren kräver en ny anfallare."
+     "paSpel": "Andrum inför januari, men supportrarna litar inte på att laget tar vara på det."
     },
     {
      "lag": "Hull City",
      "kallor": [
+      {
+       "podd": "To Hull and Back: A Hull City Podcast",
+       "avsnitt": "A John Egan Christmas",
+       "datum": "2026-12-27",
+       "adress": "https://podcasts.apple.com/gb/podcast/to-hull-and-back-a-hull-city-podcast/id1541784769?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Sunderland v Hull City · Mental Health Discussion Thread · Hull City v Leeds",
@@ -1939,53 +1950,15 @@
        "amne": "trupp",
        "punkter": [
         {
-         "t": "Lokaltidningen skriver att Lewie Coyle är tillbaka. Han missade matcherna mot Liverpool och Leeds på grund av hjärnskakningsprotokollet.",
-         "s": "b",
-         "podd": [
-          "Hull Live"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Enligt lokaltidningen är Brooke Norton-Cuffy och Lucas Gourna-Douath tillbaka efter avstängning och kan spela mot Sunderland.",
-         "s": "b",
-         "podd": [
-          "Hull Live"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Enligt en supporter hade Ryan Giles knappt tränat på två veckor och startade bara för att det inte fanns något annat alternativ.",
+         "t": "Värdarna räknar med att Giles, Coyle, Norton-Cuffey och Gourna-Douath kan vara tillbaka till Sunderlandmatchen. Då vore den svåraste perioden med nästan inga friska ytterbackar över efter en enda match.",
          "s": "h",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
-          "2026-12-31"
+          "2026-12-27"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Ilyas Ansah, som fått ersätta skadade Oliver McBurnie på topp, kan inte spela med ryggen mot mål. Matt Crooks eller Sorba Thomas anses bättre som target, och Ansah borde prövas på kanten.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
@@ -2004,32 +1977,65 @@
          "typ": "forum"
         },
         {
-         "t": "När Sorba Thomas flyttades ner till högerback mot Leeds visste varken Ryan Giles eller John Egan vad de skulle göra. Nödlösningarna i backlinjen ses som en stor del av förklaringen till raset.",
+         "t": "Supportrarna ser att motståndarna gång på gång missar lägen framför Hulls mål, som mot Brighton, Brentford, Spurs och Liverpool. De kallar det tur men menar också att laget skapar sin tur genom att försvara bra.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
-          "2026-12-31"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Ansah såg betydligt mer atletisk ut i Union. Några supportrar tror att ryggskadan, en fraktur, fortfarande håller tillbaka honom, medan andra inte tror att den påverkar.",
+         "t": "Sorba Thomas har varit en av de bästa sedan han togs tillbaka efter att ha petats före landslagsuppehållet. Med farten och högerfoten ställer han till problem för varje ytterback.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "To Hull and Back: A Hull City Podcast"
          ],
          "datum": [
-          "2026-12-31"
+          "2026-12-27"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Belloumi såg frustrerad ut när han inte fick bollen. En värd jämför honom med Kamil Grosicki och tror att han jagar mer av den hype han fick tidigare i säsongen.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Ilyas Ansah ser ringrostig ut och gör sig inte tillräckligt besvärlig på topp. En värd påpekar att han mest har spelat mot Manchester City och Liverpool och knappt fått några bollar.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "klubb",
        "punkter": [
+        {
+         "t": "Värdarna tycker att truppen är större än summan av delarna. De pekar på sammanhållningen, som när Herrington sprang längs linjen för att fira Egans mål, och menar att arbetsmoralen är det som bär klubben.",
+         "s": "o",
+         "podd": [
+          "To Hull and Back: A Hull City Podcast"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Trots att Leeds hittade lagets svaga punkt litar supportrarna på att tränarstaben ändrar och provar nytt, och de tror att laget klarar sig.",
          "s": "o",
@@ -2045,26 +2051,26 @@
       }
      ],
      "text": [
-      "Det är fyrbackslinjen som oroar på NOT606: med vingbackar kunde Hull pressa högt och dölja svagheterna hos Lewie Coyle och Ryan Giles, men utan dem försvann aggressiviteten och Leeds hittade ytan. Andra lag väntas göra samma läxa.",
-      "Ilyas Ansah, som ersatt Oliver McBurnie längst fram, kan inte spela med ryggen mot mål, och många vill hellre se Matt Crooks eller Sorba Thomas som uppspelspunkt.",
-      "Ändå litar supportrarna på att tränarstaben vågar ändra och experimentera."
+      "Efter raset mot Leeds är man på forumet NOT606 överens om var det brast. Utan vingbackar försvann pressen som byggde på Ajayis och Mendys aggressivitet, och andra lag lär ha sett samma lucka.",
+      "När Sorba Thomas fick gå ner som högerback hade varken Ryan Giles eller John Egan ”en aning om vad de skulle göra”. Ändå litar man på en tränarstab som är beredd att ändra och experimentera.",
+      "Större oro väcker Ilyas Ansah, som inte kan spela med ryggen mot mål, och även podden kräver en anfallare i januari."
      ],
      "citat": {
-      "sagt": "Giles hade knappt tränat på två veckor. Han hade inte startat om det funnits något annat rimligt alternativ.",
-      "vem": "Mckechnie Orange",
-      "podd": "NOT606",
-      "typ": "forum",
-      "datum": "2026-12-31"
+      "sagt": "Om den där arbetsamma andan kan sitta kvar i klubben, även när spelare kommer och går, då klarar vi oss.",
+      "vem": null,
+      "podd": "To Hull and Back: A Hull City Podcast",
+      "typ": "podd",
+      "datum": "2026-12-27"
      },
      "namn": [
-      "Lewie Coyle",
+      "Ajayi",
+      "Mendy",
+      "Sorba Thomas",
       "Ryan Giles",
-      "Ilyas Ansah",
-      "Oliver McBurnie",
-      "Matt Crooks",
-      "Sorba Thomas"
+      "John Egan",
+      "Ilyas Ansah"
      ],
-     "paSpel": "Första provet på om tränarstaben har täppt till hålet Leeds hittade."
+     "paSpel": "Första matchen med friska ytterbackar igen, och chansen att visa att Leeds var en engångshändelse."
     }
    ]
   },
