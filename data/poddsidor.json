@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T09:39:32.249Z",
+ "uppdaterad": "2027-01-02T09:58:08.011Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -2340,6 +2340,1241 @@
      "kallor": [],
      "grupper": [],
      "text": []
+    }
+   ]
+  },
+  {
+   "id": "401880016",
+   "nr": 9,
+   "match": "Stockport County – Burton Albion",
+   "lag": [
+    "Stockport County",
+    "Burton Albion"
+   ],
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "skriven": "2027-01-02T09:39:54.282Z",
+   "rubrik": "Reserven O'Connell har blivit Stockports hjärta",
+   "ingress": null,
+   "summering": "Stockport har fått en oväntad ledare bakåt i O'Connell, men supportrarna grubblar över bytet av Diamond och oroar sig för ryktena kring Norwood.",
+   "delar": [
+    {
+     "lag": "Stockport County",
+     "kallor": [
+      {
+       "podd": "The Scarf My Father Wore",
+       "avsnitt": "County 1 Huddersfield 1",
+       "datum": "2027-01-01",
+       "adress": "https://thescarfmyfatherwore.substack.com/p/county-1-huddersfield-1",
+       "typ": "media"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Kyron Gordon blev utvisad mot Huddersfield i tisdags. Det röda kortet vände matchen, och Gordon har efteråt bett om ursäkt i sociala medier.",
+         "s": "b",
+         "podd": [
+          "The Scarf My Father Wore"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Även Ryan Glover blev utvisad mot Huddersfield. Han byttes in som wingback och fick ett rött kort, så County slutade matchen med nio man.",
+         "s": "b",
+         "podd": [
+          "The Scarf My Father Wore"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Bland supportrarna går det rykten om Oliver Norwood, och skribenten är orolig för dem. Vad ryktena gäller sägs inte.",
+         "s": "h",
+         "podd": [
+          "The Scarf My Father Wore"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Eoghan O'Connell kom in som reserv men har blivit backlinjens hjärta och håller enligt skribenten minst betyget 8 av 10 varje vecka. Lewis Bate var också utmärkt igen.",
+         "s": "o",
+         "podd": [
+          "The Scarf My Father Wore"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Jack Diamond fortsätter att imponera och kallas lagets bästa bollförare. Att han byttes ut mot Benoný Andrésson när laget behövde hålla bollen ifrågasätts.",
+         "s": "o",
+         "podd": [
+          "The Scarf My Father Wore"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Eoghan O'Connell kom som reserv men har blivit hjärtat i Stockports backlinje, och på fansajten The Scarf My Father Wore anses han värd minst 8 av 10 varje vecka. Även Lewis Bate var utmärkt igen.",
+      "Mer omdiskuterat är att Jack Diamond, lagets bästa bollförare, byttes ut mot Benoný Andrésson i tisdags just när laget behövde hålla i bollen och flytta upp spelet. Det skedde mot Huddersfield, i en match som Stockport avslutade med nio man.",
+      "Sedan är det ryktena om Oliver Norwood: vad de gäller sägs inte, men skribenten ”gillar inte” dem."
+     ],
+     "citat": {
+      "sagt": "Det röda kortet vände matchen, men jag tycker synd om Gordon – han var dömd hur han än gjorde.",
+      "vem": "Dave Philbin",
+      "podd": "The Scarf My Father Wore",
+      "typ": "media",
+      "datum": "2027-01-01"
+     },
+     "namn": [
+      "Eoghan O'Connell",
+      "Lewis Bate",
+      "Jack Diamond",
+      "Benoný Andrésson",
+      "Oliver Norwood"
+     ]
+    },
+    {
+     "lag": "Burton Albion",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    }
+   ]
+  },
+  {
+   "id": "401880670",
+   "nr": 10,
+   "match": "Northampton Town – Bristol Rovers",
+   "lag": [
+    "Northampton Town",
+    "Bristol Rovers"
+   ],
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "skriven": "2027-01-02T09:40:23.010Z",
+   "rubrik": "Rovers har knappt mittbackar kvar – och Mola kan gå",
+   "ingress": null,
+   "summering": "Bristol Rovers lutar sig mot Clinton Mola i en sönderskadad backlinje, samtidigt som frågan om hans framtid skaver under hela januarifönstret.",
+   "delar": [
+    {
+     "lag": "Northampton Town",
+     "kallor": [],
+     "grupper": [],
+     "text": []
+    },
+    {
+     "lag": "Bristol Rovers",
+     "kallor": [
+      {
+       "podd": "Bristol Live",
+       "avsnitt": "Bristol Rovers predicted team vs Northampton Town in first game of 2027",
+       "datum": "2027-01-02",
+       "adress": "https://www.bristolpost.co.uk/sport/football/football-news/bristol-rovers-predicted-team-vs-11298160",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Bristol Live",
+       "avsnitt": "Bristol Rovers January transfer window checklist with busy month expected",
+       "datum": "2027-01-01",
+       "adress": "https://www.bristolpost.co.uk/sport/football/football-news/bristol-rovers-january-transfer-window-11280895",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Enligt lokaltidningen bekräftade tränaren Ian Evatt efter matchen att mittbackarna Alfie Kilgour och Ciarán Kelly är skadade. Keenan Gough och Riley Harbottle är fortfarande borta.",
+         "s": "b",
+         "podd": [
+          "Bristol Live"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Lokaltidningen skriver att mittbacken Ben Purrington är tveksam sedan han fick gå av strax före timmen mot Port Vale. Missar han matchen har laget väldigt få mittbackar kvar.",
+         "s": "h",
+         "podd": [
+          "Bristol Live"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Lokaltidningen tror på 3-1-4-2 med Clinton Mola som vänster mittback och Ryan De Havilland längst bak på mitten. Reiss Russell-Denny väntas komma in eftersom Richard Smallwood och Keenan Gough saknas. Fabrizio Cavegn tros starta på topp bredvid Ellis Harrison.",
+         "s": "h",
+         "podd": [
+          "Bristol Live"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Lokaltidningen skriver att laget bara har vunnit två av de senaste 17 ligamatcherna och gjort ett enda mål på de senaste 584 minuterna i alla tävlingar.",
+         "s": "b",
+         "podd": [
+          "Bristol Live"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Lokaltidningen såg ett bättre försvarsspel mot Port Vale. Mittfältstrion De Havilland, Shaqai Forde och Russell-Denny hade däremot svårt under matchens sista 25 minuter.",
+         "s": "h",
+         "podd": [
+          "Bristol Live"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Lokaltidningen kallar Clinton Mola säsongens bästa spelare i laget. Hans kontrakt går ut sommaren 2027, och tidningen frågar sig om han kan lämna redan i januarifönstret.",
+         "s": "o",
+         "podd": [
+          "Bristol Live"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Bristol Rovers kan bli av med sin bästa spelare redan den här månaden. Bristol Live kallar Clinton Mola säsongens bästa i laget och undrar öppet om han lämnar i januarifönstret, eftersom kontraktet går ut i sommar.",
+      "Just nu behövs han mer än någonsin. Med Alfie Kilgour och Ciarán Kelly skadade och Ben Purrington tveksam är mittbackarna nästan slut, och tidningen tror att Mola flyttar in som vänster mittback.",
+      "Försvaret höll bättre mot Port Vale, men mittfältet med Ryan De Havilland, Shaqai Forde och Reiss Russell-Denny orkade inte hela vägen."
+     ],
+     "namn": [
+      "Clinton Mola",
+      "Alfie Kilgour",
+      "Ciarán Kelly",
+      "Ben Purrington",
+      "Ryan De Havilland",
+      "Shaqai Forde",
+      "Reiss Russell-Denny"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401880673",
+   "nr": 11,
+   "match": "Gillingham – Exeter City",
+   "lag": [
+    "Gillingham",
+    "Exeter City"
+   ],
+   "avspark": "2027-01-02T15:00:00.000Z",
+   "skriven": "2027-01-02T09:40:57.049Z",
+   "rubrik": "Gillingham spelar sitt bästa, och litar inte på det",
+   "ingress": null,
+   "summering": "Gillinghams supportrar njuter av formen men väntar på bakslaget, och Ainsworths sena byten skaver. Exeter kommer med en tunnare ledarstab och en plan att hålla matchen mållös länge.",
+   "delar": [
+    {
+     "lag": "Gillingham",
+     "kallor": [
+      {
+       "podd": "Vital Gillingham",
+       "avsnitt": "Gills Vital 2026/2027 Prediction League - Match 25: Gillingham Vs Exeter City · January Transfer Window · Ski Thread 26-27 NG",
+       "datum": "2027-01-02",
+       "adress": "https://forums.vitalfootball.co.uk/threads/gills-vital-2026-2027-prediction-league-match-25-gillingham-vs-exeter-city.152942/",
+       "typ": "forum"
+      },
+      {
+       "podd": "NOT606",
+       "avsnitt": "Gillingham Vs Exeter City - patchy70 prediction league 2026/2027 · Star Player Vs Barnet (H) · Star Player Vs Crawley Town (A)",
+       "datum": "2027-01-02",
+       "adress": "https://not606.com/threads/gillingham-vs-exeter-city-patchy70-prediction-league-2026-2027.426193/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Gillingham Football Supporters' Club",
+       "avsnitt": "In it for life",
+       "datum": "2027-01-01",
+       "adress": "https://www.gfcsc.co.uk/post/in-it-for-life",
+       "typ": "media"
+      },
+      {
+       "podd": "Gillingham Football Club",
+       "avsnitt": "Preview | Gillingham v Exeter City | Gillingham F.C.",
+       "datum": "2027-01-01",
+       "adress": "https://www.gillinghamfootballclub.com/news/preview-gillingham-v-exeter-city",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Klubben meddelar att Armani Little fortfarande är borta. Han avtjänar den andra matchen av sin avstängning på tre matcher.",
+         "s": "b",
+         "podd": [
+          "Gillingham Football Club"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Klubben skriver att Lamin Sillah är tveksam. Han har ett benmärgsödem i fotleden och kommer att bedömas ända in i det sista.",
+         "s": "b",
+         "podd": [
+          "Gillingham Football Club"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Garath McCleary kan fylla platsen som högervingback, särskilt hemma, men supportrarna tror inte att han är lösningen på bortaplan. Högervingback är det de helst vill se värvat i januari.",
+         "s": "o",
+         "podd": [
+          "Vital Gillingham"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Omar Beckles kallades en ny Ehmer och fick kritik när han kom. Nu menar flera supportrar att mittbacken har varit brilliant större delen av säsongen och kanske är lagets bäste spelare hittills.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Ainsworth får kritik för att han byter in Bradley Dack och Tom Eaves med bara några minuter kvar, som mot Crawley. Är de matchvinnare ska de starta, menar en supporter, särskilt med de lönerna.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Gillinghams anfallare gör nu mål regelbundet: Will Goodwin gjorde två mål mot Barnet och Ronan Hale två mot Crawley. Dessutom kommer mål från mer tillbakadragna och breda positioner genom Jack Daley och Conor McManus.",
+         "s": "h",
+         "podd": [
+          "Gillingham Football Supporters' Club"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Tränarens framtid är oklar i supportrarnas ögon. Så länge klubben inte har bestämt vem som leder laget nästa säsong vill de inte se några permanenta värvningar i januari.",
+         "s": "o",
+         "podd": [
+          "Vital Gillingham"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Supportrarna gläds åt formen men litar inte på att den håller. Laget har inte varit stabilt på flera säsonger, och segern mot Barnet väcker frågan varför det inte går att spela så oftare.",
+         "s": "o",
+         "podd": [
+          "NOT606"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På NOT606 gläds man åt formen men litar inte på den, eftersom laget inte har varit stabilt på flera säsonger. Även Zane Albarus säger att segern mot Barnet inte betyder något om den inte följs upp.",
+      "Omar Beckles kallades en ny Ehmer när han kom. Nu ses mittbacken som kanske säsongens bäste spelare.",
+      "Gareth Ainsworth får däremot kritik för att han byter in Bradley Dack och Tom Eaves med bara några minuter kvar. Är de matchvinnare ska de starta, ”de har ju enorma löner”."
+     ],
+     "citat": {
+      "sagt": "Kanske det bästa vi har spelat under Ainsworth på Priestfield. Varenda en var lysande, trots den fruktansvärda första minuten.",
+      "vem": "The Changing Man",
+      "podd": "NOT606",
+      "typ": "forum",
+      "datum": "2026-12-30"
+     },
+     "namn": [
+      "Zane Albarus",
+      "Omar Beckles",
+      "Ehmer",
+      "Gareth Ainsworth",
+      "Bradley Dack",
+      "Tom Eaves"
+     ],
+     "paSpel": "Att visa att Barnetsegern inte var en engångsföreteelse, som så ofta förr."
+    },
+    {
+     "lag": "Exeter City",
+     "kallor": [
+      {
+       "podd": "Exeweb",
+       "avsnitt": "Gillingham vs Exeter City. Match day thread. 2 Jan 2027 · Gillingham vs Exeter City. Prediction and discussion thread · Man City at home arrangements",
+       "datum": "2027-01-02",
+       "adress": "https://www.exeweb.com/forums/threads/gillingham-vs-exeter-city-match-day-thread-2-jan-2027.66650/",
+       "typ": "forum"
+      },
+      {
+       "podd": "Exeweb",
+       "avsnitt": "Next Up: Gillingham vs Exeter City – Exeweb",
+       "datum": "2027-01-01",
+       "adress": "https://www.exeweb.com/2027/01/01/next-up-gillingham-vs-exeter-city/",
+       "typ": "media"
+      },
+      {
+       "podd": "Exeter City Football Club",
+       "avsnitt": "Kevin Nicholson departs Exeter City | Exeter City F.C.",
+       "datum": "2027-01-01",
+       "adress": "https://www.exetercityfc.co.uk/KevNicho",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Sonny Cox väntas saknas. Han hade hoppat in i tisdagens match mot Swindon men fick kliva av med en ljumskskada.",
+         "s": "h",
+         "podd": [
+          "Exeweb"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Lagkaptenen Jack Fitzwater reste med truppen till Swindon. Det väcker hopp om att han kan komma tillbaka tidigare än väntat.",
+         "s": "h",
+         "podd": [
+          "Exeweb"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Vincent Harper haltade av planen mot Swindon, men smällen verkar inte ha gett några bestående besvär.",
+         "s": "h",
+         "podd": [
+          "Exeweb"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Tränaren Matt Taylor missade bortamatchen mot Swindon på grund av sjukdom. Han är förhoppningsvis på bättringsvägen inför Gillingham.",
+         "s": "b",
+         "podd": [
+          "Exeweb"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        },
+        {
+         "t": "Klubben meddelade på nyårsdagen att assisterande tränaren Kevin Nicholson har lämnat Exeter för att bli manager i Torquay United. Kvar i ledarstaben bredvid Matt Taylor finns Dan Green, som höll klubbens matchförhandsintervju.",
+         "s": "b",
+         "podd": [
+          "Exeter City Football Club"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna tror att Gillingham blir ett helt annat hot framåt än Swindon och Newport var. Exeter måste försvara sig väl för att få med sig något.",
+         "s": "o",
+         "podd": [
+          "Exeweb"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Gillingham har vänt en svag period med sju poäng på de tre senaste matcherna, senast 3–1 mot Barnet. Skyttekungen Ronan Hale har nått tvåsiffrigt antal mål.",
+         "s": "h",
+         "podd": [
+          "Exeweb"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "media"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Exeter tappade sin assisterande tränare på nyårsdagen: klubben bekräftar att Kevin Nicholson har gått till Torquay United som manager. Det sker samma vecka som Matt Taylor var sjuk och Dan Green fick leda laget i Swindon.",
+      "Greens recept är att hålla nollan så länge som möjligt och avgöra sent med kondition och avbytare. På Exeweb tror man att det krävs mot ett Gillingham som har mycket mer att komma med framåt än Swindon och Newport.",
+      "Att lagkaptenen Jack Fitzwater reste med till Swindon har väckt hopp om en tidigare återkomst än väntat."
+     ],
+     "namn": [
+      "Kevin Nicholson",
+      "Matt Taylor",
+      "Dan Green",
+      "Jack Fitzwater"
+     ],
+     "paSpel": "Första matchen sedan Nicholson lämnade för Torquay, med en tunnare ledarstab."
+    }
+   ]
+  },
+  {
+   "id": "401882753",
+   "nr": 12,
+   "match": "Levante – Valencia",
+   "lag": [
+    "Levante",
+    "Valencia"
+   ],
+   "avspark": "2027-01-02T15:15:00.000Z",
+   "skriven": "2027-01-02T09:44:15.487Z",
+   "rubrik": "Levante möter grannen som helst slipper Mestalla",
+   "ingress": null,
+   "summering": "Levante går in i derbyt uppgivet, med ett sårbart försvar och Madrid nästa. Valencia är bättre på bortaplan och tänker gå på Levantes omflyttade ytterbackar.",
+   "delar": [
+    {
+     "lag": "Levante",
+     "kallor": [
+      {
+       "podd": "Granotas",
+       "avsnitt": "J18 Levante UD - Valencia CF (S. 2-1-2027, 16:15) · Planificación 26/27 · Fil nostàlgic",
+       "datum": "2027-01-02",
+       "adress": "https://granotas.net/topic/63969/j18-levante-ud-valencia-cf-s-2-1-2027-16-15",
+       "typ": "forum"
+      },
+      {
+       "podd": "mundolevanteud",
+       "avsnitt": "Levante UD - Valencia CF: No será un derbi más",
+       "datum": "2027-01-01",
+       "adress": "http://www.mundolevanteud.com/2027/01/levante-ud-valencia-cf-no-sera-derbi-mas.html",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Deportevalenciano",
+       "avsnitt": "Castro apela al corazón del Levante para frenar al Valencia en el derbi",
+       "datum": "2027-01-01",
+       "adress": "https://www.deportevalenciano.com/2027/01/01/castro-apela-corazon-levante-frenar-valencia-derbi",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Levante UD",
+       "avsnitt": "RUEDA DE PRENSA | Luís Castro: “Hay que estar con el corazón al 100% para darlo todo”",
+       "datum": "2026-12-31",
+       "adress": "https://www.levanteud.com/noticias/rueda-de-prensa-or-luis-castro-hay-que-estar-con-el-corazon-al-100percent-para-darlo-todo",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Levante saknar flera försvarare. Sajten Mundo Levante UD skriver att Manu Sánchez är borta, att Jeremy Toljan är tveksam och att Nacho Pérez är avstängd. Tränaren Luís Castro får därför pussla ihop backlinjen.",
+         "s": "h",
+         "podd": [
+          "mundolevanteud"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Luís Castro sa att Oriol Rey och Jeremy Toljan kan komma med i truppen men inte orkar spela hela matchen. Oriol tror han på, medan Toljan får bedömas. Båda körde hela det sista träningspasset.",
+         "s": "b",
+         "podd": [
+          "Deportevalenciano"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Nyförvärvet Dominik Prpić väntas bli registrerad i tid till derbyt, sa Luís Castro. Mundo Levante UD beskriver honom som mittback, vilket kan hjälpa en gles backlinje.",
+         "s": "b",
+         "podd": [
+          "Deportevalenciano"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Nacho Pérez är avstängd, och supportrarna räknar med att Toljan inte heller hinner bli klar. Det blir ett stort problem på högerbacken för tränaren Castro. Víctor García kan flyttas tillbaka till sin gamla position, annars kan Dela få platsen.",
+         "s": "h",
+         "podd": [
+          "Granotas"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Mundo Levante UD tippar den här startelvan i 4-3-3: Ryan; Víctor García, Dela, Mandi, Marc Santos; Olasagasti, Dani Requena, Bardeli; Brugué, Iván Romero och Ratkov.",
+         "s": "h",
+         "podd": [
+          "mundolevanteud"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Supportrarna ser ett lag som försvarar dåligt och som blir straffat när det drar sig tillbaka. Det hände efter 3–0 mot Racing och i Getafe, där laget bara försökte hålla undan för en poäng.",
+         "s": "o",
+         "podd": [
+          "Granotas"
+         ],
+         "datum": [
+          "2026-12-27"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna befarar att klubben tvingas sälja den ende anfallare som levererar, om ett bud kommer. Den ekonomiska pressen väger tyngre än det sportsliga, och en ersättare väntas bli en billig och oerfaren ung spelare.",
+         "s": "o",
+         "podd": [
+          "Granotas"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Stämningen inför derbyt är uppgiven. Laget är i kris och förtroendet är litet. Många ser matchen som avgörande, eftersom Real Madrid väntar direkt efteråt.",
+         "s": "o",
+         "podd": [
+          "Granotas"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På forumet Granotas är stämningen uppgiven inför derbyt, eftersom Real Madrid väntar direkt efteråt och då lär ”ha fest på vår bekostnad”.",
+      "Supportrarna ser ett lag som försvarar dåligt och blir straffat så fort det backar hem, som mot Racing och i Getafe, där laget bara försökte hålla undan för en poäng.",
+      "Dessutom oroar de sig för att den pressade ekonomin tvingar klubben att sälja den ende anfallare som levererar, och misstron mot ägarna är stor. Luís Castro lovar ändå att ge allt ”ända in i döden”."
+     ],
+     "citat": {
+      "sagt": "Så pank som vi är blir vi tvungna att sälja. Det jävliga är att han är den ende anfallaren som presterar bra.",
+      "vem": "Toni Granota",
+      "podd": "Granotas",
+      "typ": "forum",
+      "datum": "2026-12-30"
+     },
+     "namn": [
+      "Luís Castro"
+     ],
+     "paSpel": "Kanske hela säsongen: utan seger nu väntar Real Madrid och en lång vår."
+    },
+    {
+     "lag": "Valencia",
+     "kallor": [
+      {
+       "podd": "ElGolDigital",
+       "avsnitt": "La baja de Danjuma abre a Akhomach la banda del Valencia en el derbi ante el Levante",
+       "datum": "2027-01-02",
+       "adress": "https://www.elgoldigital.com/futbol/valencia-cf/danjuma-baja-valencia-akhomach-once-derbi-levante/",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Onda Cero",
+       "avsnitt": "Diakhaby, baja de última hora en el Valencia para el derbi ante el Levante",
+       "datum": "2027-01-01",
+       "adress": "https://www.ondacero.es/emisoras/comunidad-valenciana/valencia/diakhaby-baja-ultima-hora-valencia-derbi-levante_202701016b37ef0d187d0d4959c6c51e.html",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Arnaut Danjuma missar derbyt. ElGolDigital skriver att besvär i foten har hållit honom borta från träningarna hela veckan. Han har startat 13 av 17 ligamatcher, oftast till vänster.",
+         "s": "b",
+         "podd": [
+          "ElGolDigital"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Nyförvärvet Ilias Akhomach, lånad från Villarreal med köpplikt, är uttagen i truppen. Han får bara spela om LaLiga hinner registrera honom nu när fönstret har öppnat. Aguirre har sagt att han gärna vill ge honom speltid.",
+         "s": "b",
+         "podd": [
+          "ElGolDigital"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Mittbacken Mouctar Diakhaby blev ett sent avbud. Onda Cero skriver att han har feber och inte kan spela mot Levante.",
+         "s": "b",
+         "podd": [
+          "Onda Cero"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Anfallaren Hugo Duro är tillbaka efter sin avstängning. ElGolDigital skriver att han pressar på för en plats i anfallet.",
+         "s": "b",
+         "podd": [
+          "ElGolDigital"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Enligt Onda Cero saknar Javier Aguirre också de skadade Jesús Vázquez och Aliou Dieng. Diego López och Sergi Canós är inte registrerade och kan inte spela.",
+         "s": "b",
+         "podd": [
+          "Onda Cero"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "ElGolDigital tror att Luis Rioja tar Danjumas plats till vänster. Då blir högerkanten ledig för Akhomach. Blir han inte registrerad i tid är Dani Raba det troligaste alternativet.",
+         "s": "h",
+         "podd": [
+          "ElGolDigital"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "Onda Cero påpekar att Valencia presterar bättre borta än hemma. Laget har ännu inte vunnit en enda match på Mestalla den här säsongen.",
+         "s": "h",
+         "podd": [
+          "Onda Cero"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "ElGolDigital ser en chans för Valencia på Levantes kanter. Där spelar troligen mittbacken och lagkaptenen Dela till höger och 16-årige Marc Santos till vänster, eftersom Manu Sánchez har ett avslitet korsband.",
+         "s": "h",
+         "podd": [
+          "ElGolDigital"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "Valencia har ännu inte vunnit på Mestalla den här säsongen, och enligt Onda Cero spelar laget bättre på bortaplan.",
+      "ElGolDigital ser en öppning på Levantes kanter, där lagkaptenen Dela, i vanliga fall mittback, troligen får spela ytterback och en junior tar den andra sidan.",
+      "Med Arnaut Danjuma borta flyttar Luis Rioja över till vänster och möter då ”en mittback på fel plats”. På högerkanten hoppas man på nyförvärvet Ilias Akhomach, men han får bara spela om LaLiga hinner registrera honom, och annars står Dani Raba närmast."
+     ],
+     "namn": [
+      "Dela",
+      "Arnaut Danjuma",
+      "Luis Rioja",
+      "Ilias Akhomach",
+      "Dani Raba"
+     ],
+     "paSpel": "Ett derby, och ännu en chans att trivas långt från Mestalla."
+    }
+   ]
+  },
+  {
+   "id": "401876367",
+   "nr": 13,
+   "match": "Brest – Marseille",
+   "lag": [
+    "Brest",
+    "Marseille"
+   ],
+   "avspark": "2027-01-02T16:00:00.000Z",
+   "skriven": "2027-01-02T09:44:44.889Z",
+   "rubrik": "Brest vill hylla Lorenzi – och sedan slå honom",
+   "ingress": null,
+   "summering": "Brest har känslorna för Lorenzi och en tränare som ser blåsten som en fördel. Marseille landar samma morgon, med titeldrömmar och gammal misstro mot matcherna i januari.",
+   "delar": [
+    {
+     "lag": "Brest",
+     "kallor": [
+      {
+       "podd": "Allez-Brest",
+       "avsnitt": "J15 : Brest-OM: bien attaquer 2027 · [Grégory Lorenzi nous quitte 10 ans après....] · [Entraînement du...jour]",
+       "datum": "2027-01-02",
+       "adress": "https://www.allez-brest.com/j15-brest-bien-attaquer-2027-t28848.html",
+       "typ": "forum"
+      },
+      {
+       "podd": "Maxifoot",
+       "avsnitt": "L1 : Brest-Marseille, les compos probables",
+       "datum": "2027-01-02",
+       "adress": "https://news.maxifoot.fr/ligue-1/brest-marseille-les-compos-probables-foot-470576.htm",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Daily Mercato",
+       "avsnitt": "Brest - OM : vol annulé par la tempête, Marseille partira le jour du match",
+       "datum": "2027-01-01",
+       "adress": "https://www.dailymercato.com/news/brest-om-vol-annule-tempete-eric",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Brest saknar Pathé Mboup, som är avstängd efter ett rött kort i franska cupen och väntas tillbaka den 18 januari. Mamady Diambou är skadad och håller på att komma tillbaka.",
+         "s": "b",
+         "podd": [
+          "Maxifoot"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "En supporter som följer träningarna uppger att hela truppen är med utom Diambou och Poillon, som fortfarande går rehabilitering med lätt löpning.",
+         "s": "h",
+         "podd": [
+          "Allez-Brest"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Maxifoot tror att Brest startar med Selvik i mål, Lala, Tousart, Lloris och Locko i backlinjen, Magnetti och Chotard centralt, Edjouma, Doumbia och Baldé bakom samt Ajorque på topp.",
+         "s": "h",
+         "podd": [
+          "Maxifoot"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "spel",
+       "punkter": [
+        {
+         "t": "En supporter menar att lagets svaghet är truppens bredd, eftersom Lachuer sällan byter under matcherna. Laget kan vara mycket stabilt och tekniskt, särskilt på mittfältet och bakåt, men att nå topp fem vore att ta i.",
+         "s": "o",
+         "podd": [
+          "Allez-Brest"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Lorenzi, som nu är i Marseille, ses av många som en av arkitekterna bakom Brests framgångsår. Flera vill hylla honom på läktaren men ändå slå hans nya klubb, medan andra tycker att bara segern räknas.",
+         "s": "o",
+         "podd": [
+          "Allez-Brest"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Marseilles flyg till Brest ställdes in på fredagen på grund av stormen Éric. Laget ska i stället flyga på lördagsmorgonen och spelar alltså samma dag som det reser. Tågtrafiken i Bretagne var också inställd, skriver Daily Mercato.",
+         "s": "b",
+         "podd": [
+          "Daily Mercato"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Marseille kunde inte flyga till Brest dagen före matchen, men supportrarna tror inte att det stör motståndaren. De påminner om att Troyes slog Brest med halva laget borta.",
+         "s": "o",
+         "podd": [
+          "Allez-Brest"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Brests tränare Julien Lachuer sa till Ouest-France att vädret ingår i hans plan. Hans spelare tränar i regn och blåst hela året, till skillnad från Marseilles.",
+         "s": "b",
+         "podd": [
+          "Daily Mercato"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På forumet Allez-Brest vill många hylla Grégory Lorenzi, i dag sportchef i Marseille och en av ”arkitekterna bakom vår förtrollade parentes”. Sedan vill de slå hans nya klubb, medan andra menar att bara segern räknas.",
+      "Julien Lachuer sa till Ouest-France att vädret ingår i hans plan, eftersom hans spelare tränar i regn och blåst året runt. Stormen Éric tvingar Marseille att flyga upp samma morgon som matchen, men supportrarna tror inte att resestrulet stör.",
+      "Dessutom har Ludovic Ajorque den här veckan kopplats ihop med just Marseille, något Lorenzi förnekar."
+     ],
+     "citat": {
+      "sagt": "Troyes lyckades slå oss med halva laget borta, så Marseille lär inte störas av lite resestrul.",
+      "vem": "bert",
+      "podd": "Allez-Brest",
+      "typ": "forum",
+      "datum": "2027-01-02"
+     },
+     "namn": [
+      "Grégory Lorenzi",
+      "Julien Lachuer",
+      "Ludovic Ajorque",
+      "Lorenzi"
+     ],
+     "paSpel": "Att hylla Lorenzi på läktaren och ändå slå hans nya klubb."
+    },
+    {
+     "lag": "Marseille",
+     "kallor": [
+      {
+       "podd": "Le Phocéen",
+       "avsnitt": "[Brest - OM] - 02/01/27 - L1 - J15 - S’faire encadrer la présentation de match ! · Keyliane ABDALLAH - L'enfant de la bandelette · Derek CORNELIUS - Oh, Canadaaaa",
+       "datum": "2027-01-02",
+       "adress": "https://forum.lephoceen.fr/threads/brest-om-02-01-27-l1-j15-sfaire-encadrer-la-presentation-de-match.79440/",
+       "typ": "forum"
+      },
+      {
+       "podd": "MassaliaLive",
+       "avsnitt": "Medhi Benatia",
+       "datum": "2027-01-01",
+       "adress": "http://www.massalialive.com/forum/discussions-football/topic33571.html",
+       "typ": "forum"
+      },
+      {
+       "podd": "Made in Marseillais",
+       "avsnitt": "OM - La composition probable de Bruno Genesio pour le match contre le Stade Brestois",
+       "datum": "2027-01-02",
+       "adress": "https://madeinmarseillais.ouest-france.fr/infos/article-om-la-composition-probable-de-bruno-genesio-pour-le-match-contre-le-stade-brestois-550724.html",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Le Phocéen",
+       "avsnitt": "Brest/OM - Mercato, rotation... Comment Genesio compte gérer un mois de janvier infernal",
+       "datum": "2026-12-31",
+       "adress": "https://www.lephoceen.fr/infos-om/reaction/brest-om-mercato-rotation-comment-genesio-compte-gerer-un-mois-de-janvier-infernal-240681",
+       "typ": "lokal"
+      },
+      {
+       "podd": "Maxifoot",
+       "avsnitt": "OM : la r�ponse de Genesio sur Emerson",
+       "datum": "2026-12-31",
+       "adress": "https://news.maxifoot.fr/om/la-reponse-de-genesio-sur-emerson-foot-470517.htm",
+       "typ": "lokal"
+      }
+     ],
+     "grupper": [
+      {
+       "amne": "trupp",
+       "punkter": [
+        {
+         "t": "Mittbacken Derek Cornelius och vänsterbacken Ulisses Garcia tränade inte med laget. Genesio sa att båda är på väg tillbaka. Garcia väntas vara tillbaka först nästa vecka, och Cornelius kan komma tillbaka lite tidigare än beräknat.",
+         "s": "b",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "elva",
+       "punkter": [
+        {
+         "t": "Sajten Made in Marseillais tror att Marseille startar med de Lange i mål, Weah, CJ, Aguerd och Emerson i backlinjen, Højbjerg och Nnadi centralt, Harit, Abdelli och Paixão bakom Gouiri.",
+         "s": "h",
+         "podd": [
+          "Made in Marseillais"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "lokal"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Trots oron inför Brest drömmer supportrarna öppet om ligatiteln i år.",
+         "s": "o",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "En festvideo med Keyliane Abdallah och en lustgasballong har retat upp supportrarna. Flera vill att han plockas bort ur truppen eller säljs, även om andra påpekar att videon är från sommaren 2025.",
+         "s": "o",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "forum"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Supportrarna misstror matcher direkt efter uppehållet vid årsskiftet. Marseille har sällan vunnit dem de senaste åren.",
+         "s": "o",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2027-01-02"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Genesio varnade för Brests huvudspel och fasta situationer. Han sa också att Brest är ett av ligans mest pressande lag, som springer mycket och ställer stora fysiska krav på motståndaren.",
+         "s": "b",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "lokal"
+        },
+        {
+         "t": "Supportrarna väntar sig en mycket tung match. Brest är svårspelat och vill inte förlora årets första match på hemmaplan.",
+         "s": "o",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        },
+        {
+         "t": "Matchen skjuts inte upp trots stormen. Marseilles spelare kunde dock inte resa på fredagen och åker upp till Brest först på matchdagen.",
+         "s": "h",
+         "podd": [
+          "Le Phocéen"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "forum"
+        }
+       ]
+      }
+     ],
+     "text": [
+      "På Le Phocéen drömmer man öppet om ligatiteln, men just Brest skaver. Supportrarna litar aldrig på omstartsmatcherna efter årsskiftet, och de har Marseille sällan vunnit de senaste åren.",
+      "Genesio säger att truppen kom tillbaka i toppform efter juluppehållet och att spelarna till och med skötte vikten.",
+      "Samtidigt har en festvideo med Keyliane Abdallah och en lustgasballong retat upp supportrarna. Flera vill att han säljs, även om andra påpekar att videon är från sommaren 2025."
+     ],
+     "citat": {
+      "sagt": "Han måste petas ur truppen eller säljas så fort som möjligt. Återigen framstår vi som idioter.",
+      "vem": "ravanelli85",
+      "podd": "Le Phocéen",
+      "typ": "forum",
+      "datum": "2026-12-29"
+     },
+     "namn": [
+      "Genesio",
+      "Keyliane Abdallah"
+     ],
+     "paSpel": "Titeldrömmen, och att äntligen vinna en omstartsmatch efter årsskiftet."
     }
    ]
   }
