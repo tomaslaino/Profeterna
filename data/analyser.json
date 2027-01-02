@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:49:30.856Z",
+ "uppdaterad": "2027-01-02T08:50:25.245Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3668,6 +3668,72 @@
      {
       "id": "L10",
       "gallde": true
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": null,
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880673",
+   "match": "Gillingham – Exeter City",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T08:50:24.641Z",
+   "text": "Gillingham tog Barnet trots en minuts respit\n\nGillingham tar emot Exeter City på Priestfield med en fullsatt behandlingsbänk och en seger mot serieledaren i ryggen. Exeter har den snålaste försvarslinjen men också ett anfall som ofta tiger, och på bortaplan har det sällan blivit något.\n\nGillingham låg under efter en minut mot serieledaren Barnet i mitten av veckan och vann ändå med 3–1, skriver The Stats Zone [1]. Enligt samma sida har Gareth Ainsworths lag bara förlorat en av de sju senaste ligamatcherna och ligger en poäng utanför kvalplatserna. Det imponerar mer när man ser listan över frånvarande: Obiero, Harris, King, MacLorg, Sillah och Tabares är skadade, Little är avstängd och Gordon är osäker [1]. Sidan tror på en fyrbackslinje med Beckles och Daley som mittbackar och Goodwin som central anfallare. Att vända en match efter en sådan start beror på hur man står på fötterna de första sekunderna. Det ser du redan på uppvärmningen.\n\nExeter åkte ur League One förra säsongen och har på tjugotvå ligamatcher släppt in sjutton mål, vilket är ovanligt snålt på den här nivån. Framåt har det varit magrare med nitton gjorda, och borta har laget bara vunnit två gånger. Senast blev det ändå 1–0 i Swindon, där Ellis Sutherland gjorde målet i andra halvlek [1]. Doyle-Hayes, Oluwabori, Edwards och Fitzwater står som skadade och Cox som osäker, och startelvan väntas bli en 4-1-4-1 med Kite ensam framför backlinjen [1]. Så gjorde vi i Tjäderfors, och där regnade det in. Ett sådant lag tar bort mittfältet och väntar på en hörna, och då avgörs matchen av den som först tappar tålamodet.\n\nTipset: 1X (Hemmaplan bär)\n\nVår prognos ser Exeter som en aning starkare, medan spelbolagen har Gillingham före. Jag håller med spelbolagen. Exeter har tagit åtta förluster på femton bortamatcher, och laget har aldrig vunnit en match där det släppt in första målet. Dessutom saknas Doyle-Hayes och Fitzwater enligt förhandsartikeln [1]. Gillingham har skapat bättre chanser än motståndarna på senare tid och vände matchen mot Barnet [1]. Det som talar tydligast emot dem är målvakten, som har räddat klart färre skott än vanligt den senaste tiden, och den långa skadelistan [1]. Exeter släpper in få mål, så ett kryss ligger nära till hands. Jag ringar in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Gillingham tog Barnet trots en minuts respit",
+   "lead": "Gillingham tar emot Exeter City på Priestfield med en fullsatt behandlingsbänk och en seger mot serieledaren i ryggen. Exeter har den snålaste försvarslinjen men också ett anfall som ofta tiger, och på bortaplan har det sällan blivit något.",
+   "paragraphs": [
+    "Gillingham låg under efter en minut mot serieledaren Barnet i mitten av veckan och vann ändå med 3–1, skriver The Stats Zone [1]. Enligt samma sida har Gareth Ainsworths lag bara förlorat en av de sju senaste ligamatcherna och ligger en poäng utanför kvalplatserna. Det imponerar mer när man ser listan över frånvarande: Obiero, Harris, King, MacLorg, Sillah och Tabares är skadade, Little är avstängd och Gordon är osäker [1]. Sidan tror på en fyrbackslinje med Beckles och Daley som mittbackar och Goodwin som central anfallare. Att vända en match efter en sådan start beror på hur man står på fötterna de första sekunderna. Det ser du redan på uppvärmningen.",
+    "Exeter åkte ur League One förra säsongen och har på tjugotvå ligamatcher släppt in sjutton mål, vilket är ovanligt snålt på den här nivån. Framåt har det varit magrare med nitton gjorda, och borta har laget bara vunnit två gånger. Senast blev det ändå 1–0 i Swindon, där Ellis Sutherland gjorde målet i andra halvlek [1]. Doyle-Hayes, Oluwabori, Edwards och Fitzwater står som skadade och Cox som osäker, och startelvan väntas bli en 4-1-4-1 med Kite ensam framför backlinjen [1]. Så gjorde vi i Tjäderfors, och där regnade det in. Ett sådant lag tar bort mittfältet och väntar på en hörna, och då avgörs matchen av den som först tappar tålamodet."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The Stats Zone",
+     "title": "gillingham vs exeter preview team news prediction 258009",
+     "url": "https://www.thestatszone.com/gillingham-vs-exeter-preview-team-news-prediction-258009",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Vår prognos ser Exeter som en aning starkare, medan spelbolagen har Gillingham före. Jag håller med spelbolagen. Exeter har tagit åtta förluster på femton bortamatcher, och laget har aldrig vunnit en match där det släppt in första målet. Dessutom saknas Doyle-Hayes och Fitzwater enligt förhandsartikeln [1]. Gillingham har skapat bättre chanser än motståndarna på senare tid och vände matchen mot Barnet [1]. Det som talar tydligast emot dem är målvakten, som har räddat klart färre skott än vanligt den senaste tiden, och den långa skadelistan [1]. Exeter släpper in få mål, så ett kryss ligger nära till hands. Jag ringar in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Hemmaplan bär",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Stats Zone",
+      "title": "gillingham vs exeter preview team news prediction 258009",
+      "url": "https://www.thestatszone.com/gillingham-vs-exeter-preview-team-news-prediction-258009",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:50:24.641Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
      },
      {
       "id": "L13",
