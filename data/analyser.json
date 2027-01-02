@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T09:05:49.408Z",
+ "uppdaterad": "2027-01-02T09:07:08.810Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -4660,6 +4660,96 @@
     "version": "2026-11-16.1",
     "writtenAt": "2027-01-02T09:05:42.797Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401876367",
+   "match": "Brest – Marseille",
+   "avspark": "2027-01-02T16:00Z",
+   "writtenAt": "2027-01-02T09:06:37.513Z",
+   "text": "Marseille har ännu inte lärt sig spela oavgjort\n\nBrest tar emot Marseille på Stade Francis-Le Blé. Senast Marseille kom hit förlorade de med 2–0 och Éric Roy var så nöjd som en tränare kan bli. Nu kommer gästerna som tvåa i ligan, och de har inte spelat en enda oavgjord match på hela hösten.\n\nDen som vill förstå Marseille den här säsongen behöver bara titta på en siffra. Laget har spelat fjorton ligamatcher och vunnit nio och förlorat fem, och ingen av dem har slutat lika. Sedan förlusten mot Le Mans i november har det blivit tre raka segrar, den senaste med 2–1 borta mot Lyon. Ett lag som antingen vinner eller förlorar spelar alltid framåt. Så gjorde vi i Tjäderfors, och där regnade det in.\n\nBrest har haft en ojämnare höst. Laget vann tre raka matcher i november utan att släppa in ett enda mål, och sedan kom 3–4 borta mot Stade Rennais och 0–1 hemma mot Troyes. Hemma har det blivit tre segrar och tre förluster. Mot Marseille finns ändå ett minne att bygga på. I februari vann Brest med 2–0, och Éric Roy sade efteråt att det var ”den sortens match som gör en omklädningsrum, en stab och en tränare lyckliga”, enligt Made in Marseillais på Ouest-France [1]. Han lade till att ”att slå OM är aldrig en bisak, särskilt inte för en klubb som vår” och menade att matchen kunde ha varit avgjord redan i första halvlek [1].\n\nDen segern var ändå ett undantag. I de nio senaste mötena har Marseille vunnit fem, och två gånger har Brest släppt in fyra eller fem mål på hemmaplan. Bollen har aldrig läst en tabell, men den minns.\n\nTipset: 12 (Krysset får vila)\n\nSpelbolagen ger Marseille ungefär fyra chanser på tio, Brest drygt tre och oavgjort resten. Marseilles tabellplats vilar delvis på tur. Laget har gjort fler mål än chanserna var värda och framför allt släppt in betydligt färre, och sådant brukar jämna ut sig. Brest skapar mer än målen visar och slog Marseille senast hemma, i en match som Roy menade kunde ha varit avgjord redan i paus [1]. Samtidigt har Marseille inte spelat oavgjort en enda gång i höst. Jag stryker krysset och ringar in båda segrarna.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Marseille har ännu inte lärt sig spela oavgjort",
+   "lead": "Brest tar emot Marseille på Stade Francis-Le Blé. Senast Marseille kom hit förlorade de med 2–0 och Éric Roy var så nöjd som en tränare kan bli. Nu kommer gästerna som tvåa i ligan, och de har inte spelat en enda oavgjord match på hela hösten.",
+   "paragraphs": [
+    "Den som vill förstå Marseille den här säsongen behöver bara titta på en siffra. Laget har spelat fjorton ligamatcher och vunnit nio och förlorat fem, och ingen av dem har slutat lika. Sedan förlusten mot Le Mans i november har det blivit tre raka segrar, den senaste med 2–1 borta mot Lyon. Ett lag som antingen vinner eller förlorar spelar alltid framåt. Så gjorde vi i Tjäderfors, och där regnade det in.",
+    "Brest har haft en ojämnare höst. Laget vann tre raka matcher i november utan att släppa in ett enda mål, och sedan kom 3–4 borta mot Stade Rennais och 0–1 hemma mot Troyes. Hemma har det blivit tre segrar och tre förluster. Mot Marseille finns ändå ett minne att bygga på. I februari vann Brest med 2–0, och Éric Roy sade efteråt att det var ”den sortens match som gör en omklädningsrum, en stab och en tränare lyckliga”, enligt Made in Marseillais på Ouest-France [1]. Han lade till att ”att slå OM är aldrig en bisak, särskilt inte för en klubb som vår” och menade att matchen kunde ha varit avgjord redan i första halvlek [1].",
+    "Den segern var ändå ett undantag. I de nio senaste mötena har Marseille vunnit fem, och två gånger har Brest släppt in fyra eller fem mål på hemmaplan. Bollen har aldrig läst en tabell, men den minns."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Made in Marseillais (Ouest-France)",
+     "title": "Stade Brestois - Éric Roy savoure sa victoire face à l'OM",
+     "url": "https://madeinmarseillais.ouest-france.fr/infos/article-om-eric-roy-savoure-sa-victoire-face-a-l-om-513518.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Spelbolagen ger Marseille ungefär fyra chanser på tio, Brest drygt tre och oavgjort resten. Marseilles tabellplats vilar delvis på tur. Laget har gjort fler mål än chanserna var värda och framför allt släppt in betydligt färre, och sådant brukar jämna ut sig. Brest skapar mer än målen visar och slog Marseille senast hemma, i en match som Roy menade kunde ha varit avgjord redan i paus [1]. Samtidigt har Marseille inte spelat oavgjort en enda gång i höst. Jag stryker krysset och ringar in båda segrarna.",
+    "signs": [
+     0,
+     2
+    ],
+    "note": "Krysset får vila",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Made in Marseillais (Ouest-France)",
+      "title": "Stade Brestois - Éric Roy savoure sa victoire face à l'OM",
+      "url": "https://madeinmarseillais.ouest-france.fr/infos/article-om-eric-roy-savoure-sa-victoire-face-a-l-om-513518.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T09:06:37.513Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": true
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Marseille har spelat fjorton ligamatcher i höst, och inte en enda har slutat lika. De har nio segrar och fem förluster, och de kommer hit efter tre raka vinster, den senaste med 2–1 borta mot Lyon. Det är ett lag som spelar framåt hela tiden och inte bryr sig om att säkra en poäng.",
+     "Brest släppte in fyra mål borta mot Stade Rennais och förlorade sedan hemma mot Troyes. På hemmaplan har de tre segrar och tre förluster, och det är ingen organisation jag litar på över en hel match. Att Marseille har haft lite flyt framför mål vet jag, men man får flyt när man står rätt. Jag har ritat upp det på en servett, och servetten håller med mig. Det blir en tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2027-01-02T09:06:37.513Z",
+    "uppdrag": {
+     "fraser": [
+      "Det skriver jag under på",
+      "Det håller inte i nittio minuter"
+     ],
+     "krydda": "Jag har ritat upp det på en servett, och servetten håller med mig.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T09:07:08.071Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
