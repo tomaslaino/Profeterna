@@ -148,11 +148,19 @@
     if (!laddar) laddar = ladda().finally(() => { laddar = null; });
     return laddar;
   }
+  // Sidan hämtar matcherna en gång, när den öppnas, och kan stå öppen i dagar
+  // (appen i telefonen). En ny omgång kan då ha matcher som kom till sajten
+  // efteråt, och de föll bort från kupongen (2027-01-02: 11 rader av 13).
+  // Matcherna hämtas därför om innan en sådan omgång visas.
+  async function okandaMatcher(s) {
+    if (s && state.all && s.matcher.some((x) => !matchById(x.id))) await loadMatches();
+  }
   async function ladda() {
     try {
       const res = await fetch(`${info().endpoint}?t=${Date.now()}`, { cache: 'no-store' });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || !body.ok) throw new Error(body.error || `HTTP ${res.status}`);
+      await okandaMatcher(body.samtal);
       SM.data = body.samtal || null;
       SM.forra = body.forra || null;
       SM.error = null;

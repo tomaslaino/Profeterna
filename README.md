@@ -4441,6 +4441,13 @@ Provat 2027-01-02 på en kopia med den riktiga kupongen och ligornas matchid: al
 Statistiken, mötena och tabellen är provade med påhittade filer i football-datas format, och datumen, trådvalet och frågorna på de fyra språken
 med Node och ett påhittat forum. Poddarna och forumen är inte provade på iMacen.
 
+**Kupongen visade 11 av 13 matcher i appen** (2027-01-02, användarens fråga: "Varför ser jag inte de två sista matcherna?"): sidan
+hämtar `data/matches.json` en gång, när den öppnas, medan omgången hämtas varje minut. Appen hade stått öppen sedan före ändringen ovan,
+fick den nya omgången men kände inte igen Levante–Valencia och Brest–Marseille, och rader utan match hoppas över (`roundRows` i rum.js).
+Nu hämtar `okandaMatcher` i [public/samtal.js](public/samtal.js) om matcherna innan en omgång med okända matcher visas. Provat i headless
+Chrome med påhittade matcher och en omgång som byts medan sidan är öppen: 11 rader med den gamla koden, 13 med den nya, på pulten och i
+handen, och listan hämtas om en gång, inte varje minut.
+
 ### Ladda upp system
 
 I appen går det också att dela skärmbilden direkt från telefonens bilder eller skärmbildsvyn: *Dela →
