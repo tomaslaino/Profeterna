@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T09:07:08.810Z",
+ "uppdaterad": "2027-01-02T10:00:06.702Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3964,7 +3964,40 @@
      }
     ]
    },
-   "hasse": null,
+   "hasse": {
+    "stycken": [
+     "Gillingham vände mot serieledaren, och nu tror alla att det fortsätter av sig självt. Men skadelistan är lång, en spelare är avstängd och ett lag som lever på energi blir trött av att jaga en motståndare som inte bjuder på något. Exeter har släppt in sjutton mål på tjugotvå matcher, och det är ruskigt bra på den här nivån.",
+     "Exeter låter Kite städa framför backlinjen, och resten av laget står nära varandra och väntar. När Gillingham tappar tålamodet och skickar fram för mycket folk öppnas ytorna bakom dem, och deras målvakt har räddat klart färre skott än vanligt på sistone. Det räcker med en hörna. Senast vann Exeter med ett enda mål i Swindon, och det var precis den sortens match.",
+     "Här luktar det skräll. Jag ringar in tvåan, och den står ensam."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "0–1",
+    "tips": "2027-01-02T08:50:24.641Z",
+    "uppdrag": {
+     "fraser": [
+      "Ruskigt bra",
+      "Där har vi offret"
+     ],
+     "krydda": "Ikke noget at tale om, som man säger i Aalborg.",
+     "bielsa": [],
+     "bubblare": {
+      "tecken": 2,
+      "favorit": 0,
+      "lag": "Exeter City",
+      "mot": "Gillingham",
+      "odds": 2.9,
+      "favoritOdds": 2.23,
+      "skal": "Exeter ställer Kite ensam framför backlinjen, och resten av laget står tätt ihop framför honom. Gillingham har en skadelista lång som en kvittorulle, och när de får bollen hittar de ingen väg förbi Exeters mittfält. Exeter har inte bråttom.\n\nEfter en timme tappar Gillingham tålamodet och går upp med för många. Det håller inte i nittio minuter. Exeter springer i luckorna bakom, vinner en hörna, och Gillinghams målvakt har inte räddat mycket på sistone. Jag tror att Exeter hinner få in bollen en gång innan det blir mörkt.",
+      "rad": "Här luktar det skräll."
+     }
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T10:00:06.149Z",
+    "attempts": 3
+   },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
