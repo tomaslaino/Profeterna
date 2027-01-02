@@ -1,83 +1,86 @@
 {
- "omgang": "2026-12-29-et2637",
+ "omgang": "2027-01-02-y5uj5a",
  "matcher": [
-  "401879192",
-  "401879186",
-  "401879190",
-  "401879194",
-  "401879191",
-  "401879189",
-  "401879187",
-  "401879188",
-  "401878730",
-  "401879193",
-  "401879674",
-  "401879670",
-  "401879669"
+  "401878729",
+  "401879185",
+  "401879184",
+  "401879181",
+  "401879179",
+  "401879178",
+  "401880019",
+  "401880021",
+  "401880016",
+  "401880670",
+  "401880673",
+  "401882753",
+  "401876367"
  ],
- "skriven": "2026-12-29T05:43:11.470Z",
+ "skriven": "2027-01-02T09:43:36.966Z",
  "model": "claude-opus-5-5",
  "version": "2026-11-16.1",
  "kronika": {
   "av": "Hasse Backe",
-  "rubrik": "Donnarumma är den pålitligaste spelaren i Manchester City",
+  "rubrik": "Avstängningar ska man få boka som tvättstugan",
   "stycken": [
-   "Manchester Citys tränare Enzo Maresca funderar på att peta målvakten Gianluigi Donnarumma efter ännu ett misstag mot Newcastle. Hela England skäller på honom. Jag tänker försvara honom, för han är den ende i truppen som aldrig har lurat någon.",
-   "Det sägs att han gör samma misstag i City som han gjorde i Milan. Det är det finaste man kan säga om en anställd. Han har inte bytt stil, inte tappat bort sig och inte kommit med några nyheter. Försvararna vet exakt vilken sorts boll han kommer att missa, och då kan de springa dit i förväg.",
-   "Jag har själv fått sparken av styrelser som sa att de aldrig visste vad de skulle få av mig. Det kan ingen säga om Donnarumma. City vet precis vad de får, och de har fått det varje vecka.",
-   "Det finns dessutom de som är övertygade om att klubben tog honom gratis just för att han inte skulle bråka om speltiden. Sätter Maresca honom på bänken håller Donnarumma alltså fortfarande sin del av avtalet. Det är fan mer än jag kan säga om de flesta spelare jag har haft.",
-   "Att peta en man för ett misstag som han gör varenda gång, det köper jag aldrig. Sätt in reservmålvakten Gerónimo Rulli, så vet ingen någonting längre. På bänken har Donnarumma aldrig släppt in ett mål."
+   "En Aston Villa-supporter vill vila mittfältaren João Gomes mot Bournemouth. Gomes är tillbaka från en avstängning, ett gult kort till ger honom en ny, och efter omgång 19 nollställs korten. Man ska alltså rädda sin spelare genom att inte använda honom. Jag har löst det: den som står ett kort från avstängning får avtjäna den i förskott, i en match han väljer själv.",
+   "Han ringer förbundet på tisdagen och bokar matchen som en tvättid. Sedan sitter han på läktaren i kostym, får en stämpel och kan för fan gå in i närkamperna som en karl igen.",
+   "Ipswich har fyra spelare på fyra gula kort: Diop, Lukić, Enciso och Fatawu. Laget ska till Arsenal i en match som inte ens de egna supportrarna väntar sig något av, och på onsdag kommer Coventry på besök. Tränaren Aluko bokar alla fyra mot Arsenal och tar emot Coventry utan ett enda kort hängande över sig.",
+   "Jag hade själv tagit ut min sparken i förskott, en tisdag i juli när ingen var på kontoret, och haft en hel säsong tillgodo. Att ingen har kommit på det förut gör mig förbannad.",
+   "Jag ser inte vem som skulle ha något emot det. Diop, Lukić, Enciso och Fatawu skulle sitta bredvid varandra på läktaren med varsin stämpel, och det vore första gången den här säsongen som fyra spelare i Ipswich höll ihop en hel match."
   ],
-  "vinkel": "forsvarstal",
+  "vinkel": "forslag",
   "version": "2026-12-29.1"
  },
  "sidan": [
   {
-   "lag": "Hull City",
-   "text": "I augusti 2013 ville ägaren Assem Allam döpa om klubben till Hull Tigers, eftersom namnet Hull City enligt honom var ”vanligt”. Supportrarna bildade gruppen City Till We Die, och i april 2014 sa det engelska fotbollsförbundet nej.",
+   "lag": "Luton Town",
+   "text": "Luton Town spelade sin första match på Kenilworth Road den 4 september 1905, och motståndaren var Plymouth Argyle. Det slutade 0–0. Till Oak Road-läktaren tar man sig än i dag genom en ingång som är inbyggd i en rad bostadshus och sedan uppför trappor.",
    "kalla": {
     "source": "Wikipedia",
-    "title": "Assem Allam",
-    "url": "https://en.wikipedia.org/wiki/Assem_Allam",
+    "title": "Kenilworth Road",
+    "url": "https://en.wikipedia.org/wiki/Kenilworth_Road",
     "publishedAt": null
    }
   },
   {
-   "lag": "Coventry City",
-   "text": "Coventrys klubbsång går på melodin till Eton Boating Song, roddvisan från internatskolan Eton. Jimmy Hill och styrelseledamoten John Camkin skrev nya ord till den 1962, och läktaren sjunger den fortfarande. På hemmamatcherna har ett storbandsarrangemang länge spelats i högtalarna.",
+   "lag": "Bristol Rovers",
+   "text": "Bristol Rovers heter officiellt The Pirates, men i Bristol säger man The Gas. Namnet kommer från gasverket bredvid gamla Eastville och var från början ett glåpord från Bristol City-supportrarna. Rovers-fansen tog det till sig och kallar sig Gasheads.",
    "kalla": {
     "source": "Wikipedia",
-    "title": "Eton Boating Song",
-    "url": "https://en.wikipedia.org/wiki/Eton_Boating_Song",
+    "title": "Bristol Rovers F.C.",
+    "url": "https://en.wikipedia.org/wiki/Bristol_Rovers_F.C.",
     "publishedAt": null
    }
   },
   {
-   "lag": "Derby County",
-   "text": "Baseball Ground fick sitt namn för att industrimannen Francis Ley tog med sig basebollen hem efter en resa till USA 1889. Sporten slog aldrig igenom i Derby, men 1897 vann Derby County den engelska cupen i baseboll, med Steve Bloomer på andrabasen.",
+   "lag": "Exeter City",
+   "text": "Exeter City var på turné i Sydamerika när laget den 21 juli 1914 mötte Brasilien på Fluminenses plan i Rio de Janeiro. Brasilien vann med 2–0, och matchen räknas som landets allra första landskamp.",
    "kalla": {
-    "source": "Derby County (dcfc.co.uk)",
-    "title": "The Baseball Ground, 1895 to 1997",
-    "url": "https://dcfc.co.uk/page/the-baseball-ground",
+    "source": "Exeter City FC",
+    "title": "On this day: July 21 1914",
+    "url": "https://exetercityfc.co.uk/news/day-july-21-1914-brazil-vs-exeter-city",
     "publishedAt": null
    }
   }
  ],
  "kaseri": {
-  "av": "Siv Hedlund",
-  "om": "mormor och Evertonsupporter, Sandviken",
-  "rubrik": "Ett knä som kommer och går",
+  "av": "Maria Lindroth",
+  "om": "skolbibliotekarie, Kristinehamn",
+  "rubrik": "Tänk om det regnar i Plymouth",
   "stycken": [
-   "Torsdag, 07.15. Julafton. Dukar för elva. Har flyttat tv:n till sovrummet så att den inte står i vägen för granen, säger jag.",
-   "Torsdag, 15.10. Kalle Anka. Barnbarnen undrar varför mormor har en Evertonhalsduk i lådan med juldukarna. Svarar att den är blå.",
-   "Fredag, 10.30. Juldagen. Svärsonen föreslår en lång promenad till sjön i morgon efter lunch. Säger att det låter fint. Nämner i förbigående att knät har börjat kännas.",
-   "Fredag, 21.40. Alla sover. Kontrollerar att fjärrkontrollen har batterier. Det har den. Byter ändå.",
-   "Lördag, 13.20. Knät har blivit sämre. De går utan mig. Sovrumsdörren går att stänga helt, visar det sig.",
-   "Lördag, 22.05. Disken står kvar. Knät är bra igen."
+   "Tänk om det regnar i Plymouth. Det regnar alltid där, säger folk, och om det regnar så regnar det på Luton som har rest långt, och tänk om bussen blev stående vid en rondell och de fick värma upp i en korridor. Då blir man stel. Stel blir man redan i januari.",
+   "Och målvakterna. Någon står i Sunderland i eftermiddag, och tänk om han fryser om händerna, om handskarna är för tunna, om ingen kom ihåg de tjocka. Jag har sett det hända. Inte på riktigt, men i huvudet, många gånger.",
+   "Sedan är det appen. Jag tryckte på skicka vid nio och fick en bekräftelse, men tänk om raden inte gick fram ändå och Bengt tror att jag har glömt. Jag har tittat sju gånger. Den ligger där.",
+   "I Valencia är det i alla fall ingen som fryser om händerna. Det är skönt att veta att någon har det bra i dag."
   ],
-  "form": "dagbok"
+  "form": "orolig"
  },
  "kasorer": [
+  {
+   "av": "Maria Lindroth",
+   "om": "skolbibliotekarie, Kristinehamn",
+   "form": "orolig"
+  },
   {
    "av": "Siv Hedlund",
    "om": "mormor och Evertonsupporter, Sandviken",
@@ -128,6 +131,12 @@
  ],
  "kronikor": [
   {
+   "rubrik": "Avstängningar ska man få boka som tvättstugan",
+   "vinkel": "forslag",
+   "forsta": "En Aston Villa-supporter vill vila mittfältaren João Gomes mot Bournemouth.",
+   "sista": "Diop, Lukić, Enciso och Fatawu skulle sitta bredvid varandra på läktaren med varsin stämpel, och det vore första gången den här säsongen som fyra spelare i Ipswich höll ihop en hel match."
+  },
+  {
    "rubrik": "Donnarumma är den pålitligaste spelaren i Manchester City",
    "vinkel": "forsvarstal",
    "forsta": "Manchester Citys tränare Enzo Maresca funderar på att peta målvakten Gianluigi Donnarumma efter ännu ett misstag mot Newcastle.",
@@ -168,12 +177,6 @@
    "vinkel": null,
    "forsta": "Det som syns på planen en lördag tränades in flera veckor tidigare.",
    "sista": "De ljuger mer sällan än tränarna, och det vet jag, för jag har skrivit båda."
-  },
-  {
-   "rubrik": "En final kräver en pokal",
-   "vinkel": null,
-   "forsta": "Den här veckan spelas det finaler överallt.",
-   "sista": "Det är så jag vill ha mina finaler."
   }
  ]
 }
