@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:47:00.388Z",
+ "uppdaterad": "2027-01-02T08:48:20.230Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3659,6 +3659,86 @@
      {
       "id": "L13",
       "gallde": true
+     }
+    ]
+   },
+   "hasse": null,
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880019",
+   "match": "Plymouth Argyle – Luton Town",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T08:48:19.667Z",
+   "text": "Plymouth har tappat vanan att vinna hemma\n\nPlymouth Argyle börjar 2027 med en tillfällig tränare som fått rycka in för tredje gången och en hemmaplan som slutat skrämma någon. Till Home Park kommer Luton med seriens skyttekung och två raka segrar i ryggen.\n\nTom Cleverley lämnade Plymouth för Rosenborg den 20 december, och därför står Kevin Nancekivell återigen vid sidlinjen. Det är tredje gången han är tillfällig tränare, skriver Yahoo Sports [1]. Han började med 2–0 borta mot Oxford [2] och förlorade sedan 1–2 hemma mot MK Dons. Efter den matchen sa han ärligt att ”probably a draw was a fair result” och att han ”was desperate to get it turned around today” [1]. Hemmaformen är det som svider. Klubben har enligt honom varit stolt över den i tre–fyra säsonger, men laget har bara vunnit tre av sina elva ligamatcher hemma och senast den 24 oktober [1]. Nancekivell ska leda laget i den här matchen, och en ny huvudtränare väntas veckan efter [1]. Han har alltså en enda match på sig att visa något.\n\nLuton har Jack Wilshere som tränare och Nahki Wells i anfallet. Wells har gjort 18 mål på 21 ligamatcher, och Luton har gjort flest mål i serien, 23 av dem på elva bortamatcher [2]. Sjukstugan är ändå full. Josh Keeley, Kal Naismith, Teden Mengi och Shandon Baptiste är några av de skadade, och Liam Walsh togs av i första halvlek mot AFC Wimbledon och väntas missa matchen [2]. Plymouth saknar Julio Pleguezuelo och Michael Baidoo, och det är oklart om Alex Mitchell, Joe Edwards och Ronan Curtis kan spela [2]. Så gjorde vi i Tjäderfors, och där regnade det in: man ställer upp med de som kan gå, och resten får stå och titta vid kiosken.\n\nTipset: X2 (Luton, inte bombsäkert)\n\nSpelbolagen har Luton som klar favorit, medan prognosen ger Plymouth betydligt större chans. Luton har varit mycket starkt med högst fyra dagars vila, och nu har laget vilat just fyra dagar. Lagets spel har dessutom blivit bättre på senare tid. Plymouth har inte vunnit hemma sedan oktober [1]. Det som talar tydligast emot Luton är mötena mellan lagen, där Plymouth har vunnit tre av de fyra senaste. Det gör också Lutons långa skadelista med Walsh borta [2], och att Alex Mitchell kan vara tillbaka hos Plymouth. Laget tar mycket fler poäng med honom än utan. Bollen har aldrig läst en tabell, så jag lägger till krysset.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Plymouth har tappat vanan att vinna hemma",
+   "lead": "Plymouth Argyle börjar 2027 med en tillfällig tränare som fått rycka in för tredje gången och en hemmaplan som slutat skrämma någon. Till Home Park kommer Luton med seriens skyttekung och två raka segrar i ryggen.",
+   "paragraphs": [
+    "Tom Cleverley lämnade Plymouth för Rosenborg den 20 december, och därför står Kevin Nancekivell återigen vid sidlinjen. Det är tredje gången han är tillfällig tränare, skriver Yahoo Sports [1]. Han började med 2–0 borta mot Oxford [2] och förlorade sedan 1–2 hemma mot MK Dons. Efter den matchen sa han ärligt att ”probably a draw was a fair result” och att han ”was desperate to get it turned around today” [1]. Hemmaformen är det som svider. Klubben har enligt honom varit stolt över den i tre–fyra säsonger, men laget har bara vunnit tre av sina elva ligamatcher hemma och senast den 24 oktober [1]. Nancekivell ska leda laget i den här matchen, och en ny huvudtränare väntas veckan efter [1]. Han har alltså en enda match på sig att visa något.",
+    "Luton har Jack Wilshere som tränare och Nahki Wells i anfallet. Wells har gjort 18 mål på 21 ligamatcher, och Luton har gjort flest mål i serien, 23 av dem på elva bortamatcher [2]. Sjukstugan är ändå full. Josh Keeley, Kal Naismith, Teden Mengi och Shandon Baptiste är några av de skadade, och Liam Walsh togs av i första halvlek mot AFC Wimbledon och väntas missa matchen [2]. Plymouth saknar Julio Pleguezuelo och Michael Baidoo, och det är oklart om Alex Mitchell, Joe Edwards och Ronan Curtis kan spela [2]. Så gjorde vi i Tjäderfors, och där regnade det in: man ställer upp med de som kan gå, och resten får stå och titta vid kiosken."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Yahoo Sports",
+     "title": "Plymouth Argyle did not deserve MK Dons defeat says Kevin Nancekivell",
+     "url": "https://uk.sports.yahoo.com/news/plymouth-argyle-did-not-deserve-005538466.html",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Sports Mole",
+     "title": "League One Gameweek 23",
+     "url": "https://www.sportsmole.co.uk/football/plymouth-argyle/preview/plymouth-vs-luton-prediction-team-news-lineups_612179.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Spelbolagen har Luton som klar favorit, medan prognosen ger Plymouth betydligt större chans. Luton har varit mycket starkt med högst fyra dagars vila, och nu har laget vilat just fyra dagar. Lagets spel har dessutom blivit bättre på senare tid. Plymouth har inte vunnit hemma sedan oktober [1]. Det som talar tydligast emot Luton är mötena mellan lagen, där Plymouth har vunnit tre av de fyra senaste. Det gör också Lutons långa skadelista med Walsh borta [2], och att Alex Mitchell kan vara tillbaka hos Plymouth. Laget tar mycket fler poäng med honom än utan. Bollen har aldrig läst en tabell, så jag lägger till krysset.",
+    "signs": [
+     1,
+     2
+    ],
+    "note": "Luton, inte bombsäkert",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Yahoo Sports",
+      "title": "Plymouth Argyle did not deserve MK Dons defeat says Kevin Nancekivell",
+      "url": "https://uk.sports.yahoo.com/news/plymouth-argyle-did-not-deserve-005538466.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Sports Mole",
+      "title": "League One Gameweek 23",
+      "url": "https://www.sportsmole.co.uk/football/plymouth-argyle/preview/plymouth-vs-luton-prediction-team-news-lineups_612179.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:48:19.667Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
      }
     ]
    },
