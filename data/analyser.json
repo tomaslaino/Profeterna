@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T09:03:04.454Z",
+ "uppdaterad": "2027-01-02T09:04:30.497Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -4074,6 +4074,97 @@
     "version": "2026-11-16.1",
     "writtenAt": "2027-01-02T09:00:18.513Z",
     "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880670",
+   "match": "Northampton Town – Bristol Rovers",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T09:03:56.719Z",
+   "text": "Två nya tränare, en vinst mellan dem\n\nStuart Maynard och Ian Evatt har haft sina lag i ungefär en månad var. Maynard har redan en seger att visa upp på Sixfields. Evatt väntar fortfarande på sin första, och hans Bristol Rovers har en ovana att släppa in mål när matchen nästan är slut.\n\nDet här är en match mellan två lag som bytte tränare i december och ännu inte hunnit lära sig gå åt samma håll. Ian Evatt ersatte Steve Evans i Bristol Rovers för ungefär en månad sedan och har inte tagit en poäng. Enligt The Stats Zone [1] har Rovers spelat en oavgjord och förlorat sex av sina sju senaste matcher i alla tävlingar. Senast förlorade de med 0–1 borta mot Port Vale, där Liverpools utlånade Keyrol Figueroa avgjorde sent. Säsongen igenom har Rovers släppt in tretton mål under den sista kvarten. Det löser man med en hink bollar och en lång torsdag, men det gör man inte på en månad.\n\nNorthampton åkte ur League One i våras och ligger nu i bottenstriden i League Two, skriver The Stats Zone [1]. Maynard fick ändå sin första seger i tisdags, 1–0 mot Cheltenham. Owen Dale gjorde målet i 74:e minuten, sedan Cheltenhams Shaun McWilliams blivit utvisad i den 57:e. I The Stats Zones trolig elva [1] ställer Maynard upp med tre mittbackar och Zach Jeacock i mål, medan Warhurst, Perkins, Shaw och Burroughs står på skadelistan.\n\nRovers saknar ännu fler spelare. Harbottle, Aitchison, Kilgour, Purrington, Kelly och Gough är alla borta enligt samma förhandsartikel [1]. Evatt väntas spela 4-2-3-1 med Brad Young i mål och Kofi Balmer tillbaka i backlinjen. Borta har Rovers bara vunnit två ligamatcher hela hösten. Så ser det ut när man reser tjugofem mil för att förlora.\n\nTipset: 1X (Inte med råge)\n\nPrognosen tror lite mer på Northampton än marknaden gör, och det jag har läst drar åt samma håll. Rovers har förlorat allt under Evatt, saknar sex spelare och tappar mål under sista kvarten [1]. Det som talar tydligast emot Northampton är att laget aldrig har vunnit en match där motståndaren gjort första målet. Dessutom har Rovers skapat chanser värda nästan nio mål mer än de har gjort, och sådant kommer ikapp förr eller senare. Ett tidigt mål av Rovers kan därför avgöra matchen. Northampton spelar ofta oavgjort och gör sällan många mål, så jag ringar in etta och kryss.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Två nya tränare, en vinst mellan dem",
+   "lead": "Stuart Maynard och Ian Evatt har haft sina lag i ungefär en månad var. Maynard har redan en seger att visa upp på Sixfields. Evatt väntar fortfarande på sin första, och hans Bristol Rovers har en ovana att släppa in mål när matchen nästan är slut.",
+   "paragraphs": [
+    "Det här är en match mellan två lag som bytte tränare i december och ännu inte hunnit lära sig gå åt samma håll. Ian Evatt ersatte Steve Evans i Bristol Rovers för ungefär en månad sedan och har inte tagit en poäng. Enligt The Stats Zone [1] har Rovers spelat en oavgjord och förlorat sex av sina sju senaste matcher i alla tävlingar. Senast förlorade de med 0–1 borta mot Port Vale, där Liverpools utlånade Keyrol Figueroa avgjorde sent. Säsongen igenom har Rovers släppt in tretton mål under den sista kvarten. Det löser man med en hink bollar och en lång torsdag, men det gör man inte på en månad.",
+    "Northampton åkte ur League One i våras och ligger nu i bottenstriden i League Two, skriver The Stats Zone [1]. Maynard fick ändå sin första seger i tisdags, 1–0 mot Cheltenham. Owen Dale gjorde målet i 74:e minuten, sedan Cheltenhams Shaun McWilliams blivit utvisad i den 57:e. I The Stats Zones trolig elva [1] ställer Maynard upp med tre mittbackar och Zach Jeacock i mål, medan Warhurst, Perkins, Shaw och Burroughs står på skadelistan.",
+    "Rovers saknar ännu fler spelare. Harbottle, Aitchison, Kilgour, Purrington, Kelly och Gough är alla borta enligt samma förhandsartikel [1]. Evatt väntas spela 4-2-3-1 med Brad Young i mål och Kofi Balmer tillbaka i backlinjen. Borta har Rovers bara vunnit två ligamatcher hela hösten. Så ser det ut när man reser tjugofem mil för att förlora."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The Stats Zone",
+     "title": "northampton vs bristol rovers preview team news prediction 258010",
+     "url": "https://www.thestatszone.com/northampton-vs-bristol-rovers-preview-team-news-prediction-258010",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen tror lite mer på Northampton än marknaden gör, och det jag har läst drar åt samma håll. Rovers har förlorat allt under Evatt, saknar sex spelare och tappar mål under sista kvarten [1]. Det som talar tydligast emot Northampton är att laget aldrig har vunnit en match där motståndaren gjort första målet. Dessutom har Rovers skapat chanser värda nästan nio mål mer än de har gjort, och sådant kommer ikapp förr eller senare. Ett tidigt mål av Rovers kan därför avgöra matchen. Northampton spelar ofta oavgjort och gör sällan många mål, så jag ringar in etta och kryss.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "Inte med råge",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Stats Zone",
+      "title": "northampton vs bristol rovers preview team news prediction 258010",
+      "url": "https://www.thestatszone.com/northampton-vs-bristol-rovers-preview-team-news-prediction-258010",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T09:03:56.719Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": true
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Två tränare har haft sina lag i ungefär en månad, och bara den ena har vunnit en match. Maynard tog sin första seger sent i matchen mot Cheltenham. Evatt har inte tagit en enda poäng, och Rovers har förlorat sex av sina sju senaste matcher.",
+     "Det som avgör är sista kvarten. Rovers har släppt in tretton mål där under säsongen, och nu saknar de dessutom sex spelare. Att hålla ihop laget när matchen nästan är slut är ingen konst. Det där lär man ut på den första träningen. Orsak och verkan.",
+     "Northampton gör inte många mål, men de behöver bara ett, och det kommer sent. Jag spikar ettan och ingenting annat."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "1–0",
+    "tips": "2027-01-02T09:03:56.719Z",
+    "uppdrag": {
+     "fraser": [
+      "Orsak och verkan",
+      "Äsch"
+     ],
+     "krydda": "Det där lär man ut på den första träningen.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T09:04:29.953Z",
+    "attempts": 3
    },
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
