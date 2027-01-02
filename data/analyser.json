@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T09:01:57.717Z",
+ "uppdaterad": "2027-01-02T09:03:04.454Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -4285,6 +4285,95 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2027-01-02T08:53:44.532Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401880016",
+   "match": "Stockport County – Burton Albion",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T09:02:46.966Z",
+   "text": "Stockport tar emot Burton med två spelare för lite\n\nStockport County ligger tvåa och tar emot Burton Albion på Edgeley Park. Båda mittbacken Kyron Gordon och Ryan Glover är avstängda efter röda kort mot Huddersfield. Burtons förstemålvakt får inte spela alls, eftersom klubben som äger honom är motståndaren.\n\nMot Huddersfield slutade det 1–1, och Stockport fick också två spelare utvisade. Kyron Gordon fick rött kort tidigt i andra halvlek och Ryan Glover under slutminuterna, skriver Sports Mole [1]. Gordon har startat 20 matcher i mittlåset och Glover har tre mål från vänsterkanten. Jimmy McNulty spelar nästan alltid med tre mittbackar, och nu måste han laga linjen mitt i säsongen. Enligt Sports Mole [1] blir det troligen Jobe, O'Connell och Pye där bak, med Wootton och hans tolv ligamål längst fram. Adama Sidibeh och Brad Hills är fortfarande skadade. Man sätter inte ihop en backlinje på en torsdagsträning, men det är ändå där man får börja.\n\nBurton har ett besvärligare problem. Corey Addai är lånad från Stockport och får inte spela mot sin moderklubb [1]. Därmed sätts Gary Bowyers förstemålvakt på läktaren. Enligt Sports Mole [1] väntas Dudek stå i målet. Hos Burton saknas också Charlie Webster, Jack Armer och flera andra, och Kegs Chauke missade förlusten med 1–4 i Barnsley. Burton har släppt in 40 mål, varav 21 borta [1], och har fem poäng ner till nedflyttningsstrecket. Stockport har å sin sida gjort 21 mål och släppt in 5 under den sista kvarten av matcherna. Det har jag aldrig varit med om i Tjäderfors, där var det vi som tappade i slutet. En reservmålvakt som står i motvind på Edgeley Park den sista kvarten får jobba för lönen.\n\nTipset: 1 (Lugnt, trots luckorna)\n\nPrognosen ger Stockport ungefär två chanser av tre, och spelbolagen tror ännu mer på hemmasegern. Det som talar tydligast mot Stockport är att backlinjen har spruckit. Gordon och Glover är avstängda och Norwood saknas också [1]. Laget har dessutom haft det tyngre när matcherna kommer tätt, och nu har det gått fyra dagar sedan förra matchen. Burton har ändå större problem. Addai får inte spela och ersätts av en reservmålvakt, och de senaste matcherna har Burtons målvakter räddat för få skott. Laget har också tappat mycket under den sista kvarten, och det är just då Stockport brukar avgöra. Jag ringar in en etta.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Stockport tar emot Burton med två spelare för lite",
+   "lead": "Stockport County ligger tvåa och tar emot Burton Albion på Edgeley Park. Båda mittbacken Kyron Gordon och Ryan Glover är avstängda efter röda kort mot Huddersfield. Burtons förstemålvakt får inte spela alls, eftersom klubben som äger honom är motståndaren.",
+   "paragraphs": [
+    "Mot Huddersfield slutade det 1–1, och Stockport fick också två spelare utvisade. Kyron Gordon fick rött kort tidigt i andra halvlek och Ryan Glover under slutminuterna, skriver Sports Mole [1]. Gordon har startat 20 matcher i mittlåset och Glover har tre mål från vänsterkanten. Jimmy McNulty spelar nästan alltid med tre mittbackar, och nu måste han laga linjen mitt i säsongen. Enligt Sports Mole [1] blir det troligen Jobe, O'Connell och Pye där bak, med Wootton och hans tolv ligamål längst fram. Adama Sidibeh och Brad Hills är fortfarande skadade. Man sätter inte ihop en backlinje på en torsdagsträning, men det är ändå där man får börja.",
+    "Burton har ett besvärligare problem. Corey Addai är lånad från Stockport och får inte spela mot sin moderklubb [1]. Därmed sätts Gary Bowyers förstemålvakt på läktaren. Enligt Sports Mole [1] väntas Dudek stå i målet. Hos Burton saknas också Charlie Webster, Jack Armer och flera andra, och Kegs Chauke missade förlusten med 1–4 i Barnsley. Burton har släppt in 40 mål, varav 21 borta [1], och har fem poäng ner till nedflyttningsstrecket. Stockport har å sin sida gjort 21 mål och släppt in 5 under den sista kvarten av matcherna. Det har jag aldrig varit med om i Tjäderfors, där var det vi som tappade i slutet. En reservmålvakt som står i motvind på Edgeley Park den sista kvarten får jobba för lönen."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sports Mole",
+     "title": "League One Gameweek 23",
+     "url": "https://www.sportsmole.co.uk/football/stockport-county/preview/stockport-vs-burton-albion-prediction-team-news-lineups_612180.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Stockport ungefär två chanser av tre, och spelbolagen tror ännu mer på hemmasegern. Det som talar tydligast mot Stockport är att backlinjen har spruckit. Gordon och Glover är avstängda och Norwood saknas också [1]. Laget har dessutom haft det tyngre när matcherna kommer tätt, och nu har det gått fyra dagar sedan förra matchen. Burton har ändå större problem. Addai får inte spela och ersätts av en reservmålvakt, och de senaste matcherna har Burtons målvakter räddat för få skott. Laget har också tappat mycket under den sista kvarten, och det är just då Stockport brukar avgöra. Jag ringar in en etta.",
+    "signs": [
+     0
+    ],
+    "note": "Lugnt, trots luckorna",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sports Mole",
+      "title": "League One Gameweek 23",
+      "url": "https://www.sportsmole.co.uk/football/stockport-county/preview/stockport-vs-burton-albion-prediction-team-news-lineups_612180.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T09:02:46.966Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Stockport tappar båda mittbackarna Gordon och Glover på avstängning efter de röda korten, och då måste tränaren bygga om en trebackslinje mitt i säsongen. Det kommer att skaka där bak, och jag räknar med att Burton får in ett mål på någon slarvig situation.",
+     "Men Burton har det värre. Förstemålvakten Addai är lånad från just Stockport och får inte spela, så det står en reserv i målet. Laget har släppt in 40 mål och tappar i slutet av matcherna. Stockport har gjort 21 mål under den sista kvarten. Där avgörs det här, när reservmålvakten blir trött och Burton inte orkar försvara sig.",
+     "Det är ingen konst att se vart det lutar. En etta."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–1",
+    "tips": "2027-01-02T09:02:46.966Z",
+    "uppdrag": {
+     "fraser": [
+      "Det är ingen konst",
+      "Glöm det"
+     ],
+     "krydda": null,
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T09:02:55.096Z",
     "attempts": 1
    },
    "model": "claude-opus-5-5",
