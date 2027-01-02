@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:56:08.583Z",
+ "uppdaterad": "2027-01-02T08:57:26.407Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3594,6 +3594,109 @@
     "model": "claude-opus-5-5",
     "version": "2026-11-16.1",
     "writtenAt": "2026-12-28T16:22:06.924Z",
+    "attempts": 2
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 1
+  },
+  {
+   "id": "401879185",
+   "match": "Arsenal – Ipswich Town",
+   "avspark": "2027-01-02T15:00Z",
+   "writtenAt": "2027-01-02T08:56:51.748Z",
+   "text": "Akpom kommer hem och får troligen sitta bänk\n\nIpswich kommer till Emirates med en tillfällig tränare, en styrelse som letar efter en ny och ett enda mål på de senaste 540 minuterna. Den som har mest att bevisa är ändå en 31-åring som en gång gick i Arsenals egen akademi.\n\nChuba Akpom är uppvuxen i Arsenals akademi. Mot Chelsea gjorde han till slut sin första start från början i Premier League, 31 år gammal. Det blev 56 minuter, inga skott, 12 bollkontakter och fem felpassningar av åtta, enligt Sports Mole [1]. Samma sajt tror att han petas till förmån för Emersonn just när han ska möta sin gamla klubb. Så kan det gå. I Tjäderfors hade vi en anfallare som väntade en hel säsong på en plats i elvan och sedan fick den på en plan där det regnade in. Han pratar fortfarande om den matchen.\n\nI Ipswich håller Sone Aluko i laget medan styrelsen försöker få Carlos Corberan som efterträdare till Gary O'Neil [2]. Laget har inte vunnit på tolv matcher och har inte gjort mål på fyra. Borta har de släppt in 23 mål, fler än något annat lag i serien [2]. Att det stod 0–0 mot Brentford betydde ändå något, för då tog en svit på 35 ligamatcher utan nolla slut [2]. Sasa Lukic skadade baksidan av låret mot Chelsea, och Aluko sa om skadan att ”it didn't look great” [1].\n\nHos Arsenal är Bukayo Saka fortfarande mycket osäker efter sin lårskada, och Lewis-Skelly och Mosquera var inte med i truppen senast [2]. Arsenal har inte hållit nollan på tio matcher och senast det hände var 1–0 mot Hull den 7 november [2]. En sådan sak löser man med en hink bollar.\n\nTipset: 1 (stadigt, utan nolla)\n\nPrognosen ger Arsenal ungefär fem chanser av sex, och inget jag har läst talar emot den. Ipswich har gjort ett mål på 540 minuter och släpper in mest på bortaplan i ligan [1], och Lukic kan saknas på mittfältet [2]. Det som talar tydligast mot Arsenal är målvakten. David Raya har räddat bara drygt hälften av skotten på mål i de åtta senaste matcherna, och laget har inte hållit nollan på tio matcher [1]. Dessutom har Ipswich alla ordinarie tillgängliga utom Palacios. Det gör att Ipswich kan få in ett mål, men det räcker knappast för att ta poäng. Jag ringar in en etta.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Akpom kommer hem och får troligen sitta bänk",
+   "lead": "Ipswich kommer till Emirates med en tillfällig tränare, en styrelse som letar efter en ny och ett enda mål på de senaste 540 minuterna. Den som har mest att bevisa är ändå en 31-åring som en gång gick i Arsenals egen akademi.",
+   "paragraphs": [
+    "Chuba Akpom är uppvuxen i Arsenals akademi. Mot Chelsea gjorde han till slut sin första start från början i Premier League, 31 år gammal. Det blev 56 minuter, inga skott, 12 bollkontakter och fem felpassningar av åtta, enligt Sports Mole [1]. Samma sajt tror att han petas till förmån för Emersonn just när han ska möta sin gamla klubb. Så kan det gå. I Tjäderfors hade vi en anfallare som väntade en hel säsong på en plats i elvan och sedan fick den på en plan där det regnade in. Han pratar fortfarande om den matchen.",
+    "I Ipswich håller Sone Aluko i laget medan styrelsen försöker få Carlos Corberan som efterträdare till Gary O'Neil [2]. Laget har inte vunnit på tolv matcher och har inte gjort mål på fyra. Borta har de släppt in 23 mål, fler än något annat lag i serien [2]. Att det stod 0–0 mot Brentford betydde ändå något, för då tog en svit på 35 ligamatcher utan nolla slut [2]. Sasa Lukic skadade baksidan av låret mot Chelsea, och Aluko sa om skadan att ”it didn't look great” [1].",
+    "Hos Arsenal är Bukayo Saka fortfarande mycket osäker efter sin lårskada, och Lewis-Skelly och Mosquera var inte med i truppen senast [2]. Arsenal har inte hållit nollan på tio matcher och senast det hände var 1–0 mot Hull den 7 november [2]. En sådan sak löser man med en hink bollar."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "Sports Mole",
+     "title": "Premier League Gameweek 19",
+     "url": "https://www.sportsmole.co.uk/football/ipswich-town/predicted-lineups/akpom-axed-against-old-club-ipswich-predicted-xi-vs-arsenal_612165.html",
+     "publishedAt": null
+    },
+    {
+     "n": 2,
+     "source": "Sports Mole",
+     "title": "Premier League Gameweek 19",
+     "url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-ipswich-prediction-team-news-lineups_612161.html",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Prognosen ger Arsenal ungefär fem chanser av sex, och inget jag har läst talar emot den. Ipswich har gjort ett mål på 540 minuter och släpper in mest på bortaplan i ligan [1], och Lukic kan saknas på mittfältet [2]. Det som talar tydligast mot Arsenal är målvakten. David Raya har räddat bara drygt hälften av skotten på mål i de åtta senaste matcherna, och laget har inte hållit nollan på tio matcher [1]. Dessutom har Ipswich alla ordinarie tillgängliga utom Palacios. Det gör att Ipswich kan få in ett mål, men det räcker knappast för att ta poäng. Jag ringar in en etta.",
+    "signs": [
+     0
+    ],
+    "note": "stadigt, utan nolla",
+    "sources": [
+     {
+      "n": 1,
+      "source": "Sports Mole",
+      "title": "Premier League Gameweek 19",
+      "url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-ipswich-prediction-team-news-lineups_612161.html",
+      "publishedAt": null
+     },
+     {
+      "n": 2,
+      "source": "Sports Mole",
+      "title": "Premier League Gameweek 19",
+      "url": "https://www.sportsmole.co.uk/football/ipswich-town/predicted-lineups/akpom-axed-against-old-club-ipswich-predicted-xi-vs-arsenal_612165.html",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:56:51.748Z",
+    "attempts": 1,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": false
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Ipswich har en tillfällig tränare, en styrelse som letar efter en ny och inga mål på fyra matcher. Ett lag i det läget vet inte vad det ska göra, och det märks på bortaplan, där de har släppt in 23 mål, mest i hela serien. Min kaffekopp står stadigare än den backlinjen.",
+     "Arsenal har inte hållit nollan på tio matcher, och målvakten räddar för lite just nu. Det stämmer, men då måste motståndaren kunna skjuta in bollen också. Ipswich har gjort ett mål på 540 minuter och kan dessutom sakna Lukic på mittfältet. Att Saka troligen står över gör ingen skillnad mot ett sådant lag. Jag spikar en etta och sover gott i natt."
+    ],
+    "tecken": [
+     0
+    ],
+    "resultat": "3–0",
+    "tips": "2027-01-02T08:56:51.748Z",
+    "uppdrag": {
+     "fraser": [
+      "Så får det inte se ut",
+      "Jag blir spyfärdig"
+     ],
+     "krydda": "Min kaffekopp står stadigare än den backlinjen.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T08:57:19.346Z",
     "attempts": 2
    },
    "model": "claude-opus-5-5",
