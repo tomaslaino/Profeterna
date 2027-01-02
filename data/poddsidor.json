@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T09:58:08.011Z",
+ "uppdaterad": "2027-01-02T10:13:57.914Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -103,14 +103,21 @@
     "Aston Villa"
    ],
    "avspark": "2027-01-02T17:30:00.000Z",
-   "skriven": "2027-01-02T09:36:08.898Z",
-   "rubrik": "Bournemouth har bara slagit Leeds, om man räknar snålt",
+   "skriven": "2027-01-02T10:02:37.235Z",
+   "rubrik": "Bournemouth jagar en skalp som faktiskt räknas",
    "ingress": null,
-   "summering": "Bournemouth grälar om vilka segrar som räknas och väntar på en som ingen kan bortförklara. Villa kommer med osäkra ytterbackar och ett internt bråk om vem som bär skulden för de fem insläppta.",
+   "summering": "Bournemouth vill äntligen slå ett lag som räknas men fruktar Emerys förberedelser. Villa har slutat se sig som underlägsna men undrar om kanterna håller när det blåser.",
    "delar": [
     {
      "lag": "AFC Bournemouth",
      "kallor": [
+      {
+       "podd": "Back Of The Net - The AFC Bournemouth Podcast",
+       "avsnitt": "449 - How Does Unai Emery Keep Getting Aston Villa SO Right?",
+       "datum": "2027-01-01",
+       "adress": "https://www.afcbpodcast.com/podcasts/449-how-does-unai-emery-keep-getting-aston-villa-so-right",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Bournemouth",
        "avsnitt": "Do you remember when we beat that top 4 side? · Vitals First Goal Scorer 2026/27 · Premier League 26/27",
@@ -121,18 +128,29 @@
      ],
      "grupper": [
       {
-       "amne": "spel",
+       "amne": "elva",
        "punkter": [
         {
-         "t": "En supporter menar att Bournemouth en tid var ett topp 4-lag men sedan började slå sig självt. Problemet ligger enligt honom i det egna laget och inte i motståndet.",
+         "t": "Värdarna vill se Justin Kluivert som tia i stället för Junior Kroupi. De förstår inte hur Kroupi skulle kunna behålla platsen igen. De väntar sig också att Marcus Tavernier kommer tillbaka efter en vilomatch.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Julio Soler var lysande mot Palace, men värdarna tror att Adrien Truffert kommer tillbaka som vänsterback. Soler sattes aldrig på prov på det sätt som Villa kommer att pröva honom.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -160,28 +178,6 @@
           "2027-01-02"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Supportrarna ser segern mot Leeds som ett bevis på vad laget klarar. De beskriver Leeds som en maskin med skyhögt självförtroende och menar att Bournemouth ändå slog dem ganska bekvämt.",
-         "s": "o",
-         "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "The Athletic, som supportrarna citerar, beskriver Bournemouths säsong som en konsekvent inkonsekvens: sex raka förluster- eller kryssmatcher, sex raka segrar och sedan fem matcher utan seger. Mot Palace dominerade laget stort på xG, 3,1 mot 0,7.",
-         "s": "b",
-         "podd": [
-          "Vital Bournemouth"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "forum"
         }
        ]
       },
@@ -189,23 +185,55 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Den supporter som driver statistiken om de svaga motståndarna tror själv att Villa blir nästa lag i övre halvan som Bournemouth slår. Han lovar att sluta tjata om saken om laget vinner en match till efter det.",
+         "t": "Värdarna ser Unai Emery som ligans bästa tränare och en noggrann taktiker. De räknar med att han har studerat Bournemouths problem den senaste tiden och kommer med en plan för att utnyttja dem.",
          "s": "o",
          "podd": [
-          "Vital Bournemouth"
+          "Back Of The Net - The AFC Bournemouth Podcast"
          ],
          "datum": [
           "2027-01-01"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna vann Bournemouth cupmatchen mot Villa främst för att Nicolas Jackson inte spelade. Han ger försvaret ingen tid att andas och liknar Evanilson i spelstil. Jackson underkändes en gång i läkarundersökningen hos Bournemouth.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna tror att Villa kan vara för starka och att Ryan Christies avstängning kommer att märkas. De skulle vara nöjda med oavgjort, även om laget har vänt en aning.",
+         "s": "o",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Cupsegern mildrade bara något av en lång rad tunga möten. Villa har i regel varit bättre än Bournemouth, och särskilt Emery har ett bra facit mot laget.",
+         "s": "h",
+         "podd": [
+          "Back Of The Net - The AFC Bournemouth Podcast"
+         ],
+         "datum": [
+          "2027-01-01"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Vital Bournemouth grälar man om en enda tes: laget har den här säsongen bara slagit ett lag utanför de åtta sämsta, och det var Leeds. En annan supporter tycker att gränsen flyttas för att passa den negativa berättelsen och pekar på Manchester United, Ipswich och Forest.",
-      "Tesens upphovsman tror ändå själv att Villa blir nästa lag på listan, och han har lovat att sluta tjata om saken om laget vinner en match till efter det.",
-      "En tredje letar inte hos motståndet utan menar att felet sitter i det egna laget."
+      "På Vital Bournemouth grälar man om en lista: Leeds ska vara det enda lag utanför de åtta sämsta som Bournemouth har slagit på hela säsongen. En annan supporter menar att gränsen bara flyttas för att passa den negativa berättelsen. Listans upphovsman tror själv att Villa läggs till och lovar att sluta tjata om ytterligare en seger följer.",
+      "I podden Back Of The Net är man försiktigare: Unai Emery kallas ligans bästa tränare och antas ha läst på om lagets problem. Cupsegern mot Villa förklarar värdarna främst med att Nicolas Jackson, som ”ger en helt enkelt ingen tid att andas”, inte spelade."
      ],
      "citat": {
       "sagt": "VI var ett topp 4-lag ett tag … sedan började vi slå oss själva.",
@@ -214,11 +242,22 @@
       "typ": "forum",
       "datum": "2027-01-01"
      },
-     "paSpel": "Chansen att tysta forumets statistiker med en seger som inte går att bortförklara."
+     "namn": [
+      "Unai Emery",
+      "Nicolas Jackson"
+     ],
+     "paSpel": "En seger som räknas, och slutet på forumets tjat om svaga motståndare."
     },
     {
      "lag": "Aston Villa",
      "kallor": [
+      {
+       "podd": "My Old Man Said — An Aston Villa Podcast",
+       "avsnitt": "Aston Villa 2-0 Leeds and Liverpool Preview. A Shot at the Top Four",
+       "datum": "2026-12-30",
+       "adress": "https://shows.acast.com/myoldmansaid/episodes/aston-villa-2-0-leeds-liverpool-preview-a-shot-at-top-four",
+       "typ": "podd"
+      },
       {
        "podd": "Vital Villa",
        "avsnitt": "Bournemouth v Aston Villa - Saturday 2nd January 2027 - 5.30pm · Aston Villa vs. Liverpool Wed 12/30/26 15:15 Eastern Standard Time *8:15 GMT ;-) · Other Clubs News Discussion Thread",
@@ -250,22 +289,6 @@
      ],
      "grupper": [
       {
-       "amne": "trupp",
-       "punkter": [
-        {
-         "t": "Tyrone Mings är avstängd efter det röda kortet mot Liverpool. Taylor Harwood-Bellis väntas flytta över och bilda mittbackspar med Pau Torres.",
-         "s": "h",
-         "podd": [
-          "Aston Villa News"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
-        }
-       ]
-      },
-      {
        "amne": "elva",
        "punkter": [
         {
@@ -278,17 +301,6 @@
           "2027-01-01"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Aston Villa Review tror på 4-2-3-1. João Gomes är tillbaka från avstängning och bildar mittfältspar med Kamara, och Alysson startar i anfallet tillsammans med McGinn, Manzambi och Jackson.",
-         "s": "h",
-         "podd": [
-          "Aston Villa Review"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "media"
         }
        ]
       },
@@ -307,37 +319,64 @@
          "typ": "forum"
         },
         {
-         "t": "Att Amadou Onana är tillgänglig ses som avgörande. Han ger luftstyrkan som annars kräver Mings, så Emery slipper ändra i backlinjen och både försvaret och mittfältet blir stabilare.",
+         "t": "Nicolas Jackson har tio ligamål men anses långt ifrån färdig. Både Emery och supportrarna ser brister i timingen i löpningarna och i hungern efter bollen, och därmed mer att hämta.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "My Old Man Said — An Aston Villa Podcast"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
         },
         {
-         "t": "Alla lägger inte skulden på Mings. Enligt en supporter var det försvarsspelet efter utvisningen som var förfärligt, med Pau Torres och Harwood-Bellis bakom och en osäker målvakt.",
+         "t": "Johan Manzambi leder ligan i målgivande passningar med åtta, fyra av dem till Jackson. I uppspelet kan han vara rörig, men den sista passningen blir ofta utsökt.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "My Old Man Said — An Aston Villa Podcast"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Supportrarna tycker inte längre att Villa är underdogs mot någon. De ser Liverpool som jämlikar och räknar Villa till ligans övre skikt, inte bara tabellmässigt utan som klubb.",
+         "s": "o",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         },
         {
-         "t": "Emerys ovanliga uppställning mot Liverpool fungerade tills utvisningen. Supportrarna väntar sig fler udda lösningar när matcherna kommer tätt och han får använda den trupp han har.",
+         "t": "Laget ligger före tidsplanen för ett år av ombyggnad. Värdarna räknade med att det skulle lossna först fram mot våren när spelarna känner varandra, och menar att laget har en växel kvar.",
          "s": "o",
          "podd": [
-          "Vital Villa"
+          "My Old Man Said — An Aston Villa Podcast"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Värdarna tror att Emery skällde på spelarna efter poäng som tappats i ledning, bland annat mot Manchester United. Laget har varit helt fokuserat över jul och förvaltar nu ledningar lugnt i stället för att öppna upp.",
+         "s": "h",
+         "podd": [
+          "My Old Man Said — An Aston Villa Podcast"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -359,9 +398,8 @@
       }
      ],
      "text": [
-      "På Vital Villa oroar man sig mest för kanterna: när motståndaren går på tappar både Maatsen och Cash självförtroendet, och laget trycks bakåt, precis som när Liverpool vann kanterna. Om skulden för raset är man oense.",
-      "Några vill att Mings ersätts redan i januarifönstret, andra påpekar att det var Pau Torres och Harwood-Bellis som släppte in fem på en timme efter utvisningen. För första gången tvivlar supportrarna också på den nye målvakten, som de tycker fortfarande håller på att lära sig yrket.",
-      "Emery kallar själv förlusten en olyckshändelse med tio man och vill bygga upp självförtroendet snabbt."
+      "I podden My Old Man Said känner man inte längre att Villa är i underläge mot någon. Värdarna menar dessutom att laget ligger före tidsplanen och har en växel kvar.",
+      "På Vital Villa har raset mot Liverpool väckt oron för kanterna: när motståndaren går på tappar Matty Cash och Ian Maatsen självförtroendet och laget trycks bakåt. Tyrone Mings får en del av skulden, men andra påminner om att Pau Torres och Taylor Harwood-Bellis släppte in fem på en timme efter utvisningen. Bournemouth ses där som provet på vad laget egentligen går för."
      ],
      "citat": {
       "sagt": "Räkna med fler ”bisarra” uppställningar framöver, så blir du inte besviken. Eller så kan du bara beundra vår tränare i arbete.",
@@ -371,14 +409,13 @@
       "datum": "2027-01-01"
      },
      "namn": [
-      "Maatsen",
-      "Cash",
-      "Mings",
+      "Matty Cash",
+      "Ian Maatsen",
+      "Tyrone Mings",
       "Pau Torres",
-      "Harwood-Bellis",
-      "Emery"
+      "Taylor Harwood-Bellis"
      ],
-     "paSpel": "Ett besked om vad laget går för efter raset mot Liverpool."
+     "paSpel": "Ett första besked om laget tål ett ras som det mot Liverpool."
     }
    ]
   },
@@ -2922,14 +2959,21 @@
     "Valencia"
    ],
    "avspark": "2027-01-02T15:15:00.000Z",
-   "skriven": "2027-01-02T09:44:15.487Z",
-   "rubrik": "Levante möter grannen som helst slipper Mestalla",
+   "skriven": "2027-01-02T10:13:57.914Z",
+   "rubrik": "Levante darrar i ledning, Valencia reser sig i underläge",
    "ingress": null,
-   "summering": "Levante går in i derbyt uppgivet, med ett sårbart försvar och Madrid nästa. Valencia är bättre på bortaplan och tänker gå på Levantes omflyttade ytterbackar.",
+   "summering": "Levante bär på en nervositet som kostar ledningar och har Real Madrid i nacken. Valencia har hittat kampviljan under Aguirre men trivs bäst utan bollen, borta från Mestalla.",
    "delar": [
     {
      "lag": "Levante",
      "kallor": [
+      {
+       "podd": "La Voz de Orriols",
+       "avsnitt": "ESPECIAL DERBI: Levante UD vs Valencia CF - Última hora equipos, mercado de enero y TODA LA PREVIA",
+       "datum": "2026-12-30",
+       "adress": "https://www.ivoox.com/especial-derbi-levante-ud-vs-valencia-cf-audios-mp3_rf_186079897_1.html",
+       "typ": "podd"
+      },
       {
        "podd": "Granotas",
        "avsnitt": "J18 Levante UD - Valencia CF (S. 2-1-2027, 16:15) · Planificación 26/27 · Fil nostàlgic",
@@ -2973,28 +3017,6 @@
           "2027-01-01"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Luís Castro sa att Oriol Rey och Jeremy Toljan kan komma med i truppen men inte orkar spela hela matchen. Oriol tror han på, medan Toljan får bedömas. Båda körde hela det sista träningspasset.",
-         "s": "b",
-         "podd": [
-          "Deportevalenciano"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Nyförvärvet Dominik Prpić väntas bli registrerad i tid till derbyt, sa Luís Castro. Mundo Levante UD beskriver honom som mittback, vilket kan hjälpa en gles backlinje.",
-         "s": "b",
-         "podd": [
-          "Deportevalenciano"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
         }
        ]
       },
@@ -3011,23 +3033,56 @@
           "2026-12-27"
          ],
          "typ": "forum"
-        },
-        {
-         "t": "Mundo Levante UD tippar den här startelvan i 4-3-3: Ryan; Víctor García, Dela, Mandi, Marc Santos; Olasagasti, Dani Requena, Bardeli; Brugué, Iván Romero och Ratkov.",
-         "s": "h",
-         "podd": [
-          "mundolevanteud"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Xavi menar att Levantes brist på självförtroende har blivit så djup att laget inte ens vid 3–0 mot Alavés kände sig tryggt. Nervositeten syntes på planen och till slut tappade laget ledningen.",
+         "s": "o",
+         "podd": [
+          "La Voz de Orriols"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Alonso anser att Luis Castro den senaste tiden har läst slutskedena av matcherna dåligt. Han vill se ett modigare Levante på bortaplan och ett lag som kan kontrollera matcherna hemma.",
+         "s": "o",
+         "podd": [
+          "La Voz de Orriols"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Levante under Luis Castro brukade aldrig ge upp efter ett baklängesmål och levde alltid in i slutminuterna på Ciutat. Den egenskapen har laget tappat, och värdarna anser att Castro måste få tillbaka den.",
+         "s": "o",
+         "podd": [
+          "La Voz de Orriols"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt Xavi saknar Levante spelare som kan avgöra med en enda gnista. Iván Romero skapar en del, men framför mål tycks målet krympa för honom.",
+         "s": "o",
+         "podd": [
+          "La Voz de Orriols"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna ser ett lag som försvarar dåligt och som blir straffat när det drar sig tillbaka. Det hände efter 3–0 mot Racing och i Getafe, där laget bara försökte hålla undan för en poäng.",
          "s": "o",
@@ -3042,58 +3097,48 @@
        ]
       },
       {
-       "amne": "klubb",
+       "amne": "match",
        "punkter": [
         {
-         "t": "Supportrarna befarar att klubben tvingas sälja den ende anfallare som levererar, om ett bud kommer. Den ekonomiska pressen väger tyngre än det sportsliga, och en ersättare väntas bli en billig och oerfaren ung spelare.",
+         "t": "Alonso tror att det gynnar Levante om Valencia kommer ut offensivt. Levante har svårt att föra spelet själva, men i en öppen match kan de pressa högt.",
          "s": "o",
          "podd": [
-          "Granotas"
+          "La Voz de Orriols"
          ],
          "datum": [
           "2026-12-30"
          ],
-         "typ": "forum"
-        }
-       ]
-      },
-      {
-       "amne": "match",
-       "punkter": [
-        {
-         "t": "Stämningen inför derbyt är uppgiven. Laget är i kris och förtroendet är litet. Många ser matchen som avgörande, eftersom Real Madrid väntar direkt efteråt.",
-         "s": "o",
-         "podd": [
-          "Granotas"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På forumet Granotas är stämningen uppgiven inför derbyt, eftersom Real Madrid väntar direkt efteråt och då lär ”ha fest på vår bekostnad”.",
-      "Supportrarna ser ett lag som försvarar dåligt och blir straffat så fort det backar hem, som mot Racing och i Getafe, där laget bara försökte hålla undan för en poäng.",
-      "Dessutom oroar de sig för att den pressade ekonomin tvingar klubben att sälja den ende anfallare som levererar, och misstron mot ägarna är stor. Luís Castro lovar ändå att ge allt ”ända in i döden”."
+      "Levante kände sig inte ens tryggt vid 3–0 mot Alavés, menar Xavi i podden La Voz de Orriols, och till slut rann ledningen iväg. Alonso lägger en del av skulden på Luis Castro, som enligt honom har slutat läsa slutskedena av matcherna. Laget som förr alltid levde in i slutminuterna på Ciutat finns inte längre.",
+      "På forumet Granotas är stämningen inför derbyt uppgiven, och med Real Madrid direkt efteråt kallas lördagen avgörande. Alonso ser ändå en öppning: går Valencia fram modigt blir det slag hit och dit, och då kan Levante pressa högt."
      ],
      "citat": {
-      "sagt": "Så pank som vi är blir vi tvungna att sälja. Det jävliga är att han är den ende anfallaren som presterar bra.",
+      "sagt": "Vinner vi inte på lördag blir det en väldigt lång säsong, för sedan kommer Madrid att ha fest på vår bekostnad.",
       "vem": "Toni Granota",
       "podd": "Granotas",
       "typ": "forum",
-      "datum": "2026-12-30"
+      "datum": "2026-12-31"
      },
      "namn": [
-      "Luís Castro"
+      "Luis Castro"
      ],
-     "paSpel": "Kanske hela säsongen: utan seger nu väntar Real Madrid och en lång vår."
+     "paSpel": "Ett derby med Real Madrid runt hörnet, och risken för en väldigt lång säsong."
     },
     {
      "lag": "Valencia",
      "kallor": [
+      {
+       "podd": "Comando Che",
+       "avsnitt": "ESPECIAL DERBI: Levante UD vs Valencia CF - Última hora equipos, mercado de enero y TODA LA PREVIA",
+       "datum": "2026-12-30",
+       "adress": "https://www.ivoox.com/especial-derbi-levante-ud-vs-valencia-cf-audios-mp3_rf_186079939_1.html",
+       "typ": "podd"
+      },
       {
        "podd": "ElGolDigital",
        "avsnitt": "La baja de Danjuma abre a Akhomach la banda del Valencia en el derbi ante el Levante",
@@ -3125,48 +3170,15 @@
          "typ": "lokal"
         },
         {
-         "t": "Nyförvärvet Ilias Akhomach, lånad från Villarreal med köpplikt, är uttagen i truppen. Han får bara spela om LaLiga hinner registrera honom nu när fönstret har öppnat. Aguirre har sagt att han gärna vill ge honom speltid.",
-         "s": "b",
+         "t": "Enligt ligan hinner Ilias Akhomach registreras fram till avspark klockan 16.15 om papperen från Villarreal godkänns i tid. Inte ens Aguirre vet förrän på matchdagen om han kan använda honom.",
+         "s": "h",
          "podd": [
-          "ElGolDigital"
+          "Comando Che"
          ],
          "datum": [
-          "2027-01-02"
+          "2026-12-30"
          ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Mittbacken Mouctar Diakhaby blev ett sent avbud. Onda Cero skriver att han har feber och inte kan spela mot Levante.",
-         "s": "b",
-         "podd": [
-          "Onda Cero"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Anfallaren Hugo Duro är tillbaka efter sin avstängning. ElGolDigital skriver att han pressar på för en plats i anfallet.",
-         "s": "b",
-         "podd": [
-          "ElGolDigital"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Enligt Onda Cero saknar Javier Aguirre också de skadade Jesús Vázquez och Aliou Dieng. Diego López och Sergi Canós är inte registrerade och kan inte spela.",
-         "s": "b",
-         "podd": [
-          "Onda Cero"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -3174,15 +3186,15 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "ElGolDigital tror att Luis Rioja tar Danjumas plats till vänster. Då blir högerkanten ledig för Akhomach. Blir han inte registrerad i tid är Dani Raba det troligaste alternativet.",
-         "s": "h",
+         "t": "Programledaren kritiserar Aguirre för att han håller fast vid omklädningsrummets hierarki. Den som är bäst ska spela, även om han bara har tränat en eller två dagar med laget.",
+         "s": "o",
          "podd": [
-          "ElGolDigital"
+          "Comando Che"
          ],
          "datum": [
-          "2027-01-02"
+          "2026-12-30"
          ],
-         "typ": "lokal"
+         "typ": "podd"
         }
        ]
       },
@@ -3190,15 +3202,42 @@
        "amne": "spel",
        "punkter": [
         {
-         "t": "Onda Cero påpekar att Valencia presterar bättre borta än hemma. Laget har ännu inte vunnit en enda match på Mestalla den här säsongen.",
-         "s": "h",
+         "t": "Under Aguirre ger Valencia inte längre upp efter ett baklängesmål. Med Corberán var matchen över så fort laget släppt in, men på Metropolitano kom laget tillbaka två gånger.",
+         "s": "o",
          "podd": [
-          "Onda Cero"
+          "Comando Che"
          ],
          "datum": [
-          "2027-01-01"
+          "2026-12-30"
          ],
-         "typ": "lokal"
+         "typ": "podd"
+        },
+        {
+         "t": "Valencia är två helt olika lag. Hemma för laget inte spelet och skapar knappt chanser. Borta fungerar Aguirres upplägg med lågt försvarsblock och kontringar.",
+         "s": "o",
+         "podd": [
+          "Comando Che"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "klubb",
+       "punkter": [
+        {
+         "t": "Förlusten hemma mot Espanyol beskrivs som Valencias sämsta match på flera år. Värdarna tycker att det ska pratas fotboll och inte bara om nyförvärv, eftersom laget bara ligger fyra poäng över nedflyttningsstrecket.",
+         "s": "o",
+         "podd": [
+          "Comando Che"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -3206,32 +3245,47 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "ElGolDigital ser en chans för Valencia på Levantes kanter. Där spelar troligen mittbacken och lagkaptenen Dela till höger och 16-årige Marc Santos till vänster, eftersom Manu Sánchez har ett avslitet korsband.",
-         "s": "h",
+         "t": "Martín Serrano väntar sig och hoppas på ett modigt Valencia i derbyt, som går på motståndaren direkt som mot Atlético i stället för att ligga lågt. Han menar att glädjen över nyförvärven ger laget medvind.",
+         "s": "o",
          "podd": [
-          "ElGolDigital"
+          "Comando Che"
          ],
          "datum": [
-          "2027-01-02"
+          "2026-12-30"
          ],
-         "typ": "lokal"
+         "typ": "podd"
+        },
+        {
+         "t": "Levantesupportern Alonso tror tvärtom att ett offensivt Valencia gynnar Levante. Levante har svårt att föra spelet och trivs bättre när det kan pressa högt i en öppen match på Ciutat.",
+         "s": "o",
+         "podd": [
+          "Comando Che"
+         ],
+         "datum": [
+          "2026-12-30"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "Valencia har ännu inte vunnit på Mestalla den här säsongen, och enligt Onda Cero spelar laget bättre på bortaplan.",
-      "ElGolDigital ser en öppning på Levantes kanter, där lagkaptenen Dela, i vanliga fall mittback, troligen får spela ytterback och en junior tar den andra sidan.",
-      "Med Arnaut Danjuma borta flyttar Luis Rioja över till vänster och möter då ”en mittback på fel plats”. På högerkanten hoppas man på nyförvärvet Ilias Akhomach, men han får bara spela om LaLiga hinner registrera honom, och annars står Dani Raba närmast."
+      "Under Javier Aguirre faller Valencia inte längre ihop av ett baklängesmål, säger man i podden Comando Che. Med Corberán kunde man ”stänga av tv:n” direkt. Hemma och borta är det dock olika lag: på Mestalla skapas knappt något, medan det låga blocket och kontringarna fungerar på bortaplan.",
+      "Martín Serrano hoppas ändå på ett modigt Valencia som går på från start, buret av glädjen över nyförvärven. Lokalpressen ser en öppning på Levantes hoplappade kanter, där Ilias Akhomach kan ställas mot en junior. Först måste ligan hinna registrera honom före avspark."
      ],
+     "citat": {
+      "sagt": "Valencias bästa värvning är för mig helt klart Braulio. Han kan fotboll och han kan sköta ekonomin.",
+      "vem": "Martín Serrano",
+      "podd": "Comando Che",
+      "typ": "podd",
+      "datum": "2026-12-30"
+     },
      "namn": [
-      "Dela",
-      "Arnaut Danjuma",
-      "Luis Rioja",
-      "Ilias Akhomach",
-      "Dani Raba"
+      "Javier Aguirre",
+      "Corberán",
+      "Ilias Akhomach"
      ],
-     "paSpel": "Ett derby, och ännu en chans att trivas långt från Mestalla."
+     "paSpel": "En möjlig premiär för Akhomach och chansen att sudda ut Espanyolfiaskot."
     }
    ]
   },
