@@ -5,7 +5,7 @@
   "namn": "Stryktipset",
   "nr": 4986
  },
- "uppdaterad": "2027-01-02T10:52:45.186Z",
+ "uppdaterad": "2027-01-02T11:09:27.445Z",
  "amnen": {
   "trupp": "Skador och trupp",
   "elva": "Väntad uppställning",
@@ -1097,14 +1097,21 @@
     "Coventry City"
    ],
    "avspark": "2027-01-02T15:00:00.000Z",
-   "skriven": "2027-01-02T09:37:47.695Z",
+   "skriven": "2027-01-02T11:05:54.545Z",
    "rubrik": "Coventrys supportrar har redan åkt vidare till Ipswich",
    "ingress": null,
-   "summering": "Liverpools supportrar hyllar Nyoni men fruktar kaoset när det blir stökigt. I Coventry väntar man sig en lång eftermiddag och tänker redan på onsdagens match mot Ipswich.",
+   "summering": "Liverpool lutar sig mot tonåringen Nyoni och väntar på att Isak ska vakna. Coventrys supportrar ser Anfield som en transportsträcka före Ipswich, med Sakamoto som enda säkra ljuspunkt.",
    "delar": [
     {
      "lag": "Liverpool",
      "kallor": [
+      {
+       "podd": "The Anfield Wrap",
+       "avsnitt": "Liverpool v Coventry City | Pre-Match Warm Up",
+       "datum": "2026-12-31",
+       "adress": "https://podcasts.apple.com/gb/podcast/the-anfield-wrap/id456906266?uo=4",
+       "typ": "podd"
+      },
       {
        "podd": "NOT606",
        "avsnitt": "Aston Villa v Liverpool · Transfer Rumours thread · The SIR Kenny Dalglish Public House",
@@ -1148,61 +1155,23 @@
           "2027-01-01"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Ett magvirus har gått genom truppen, och enligt supportrarna är flera spelare fortfarande tröga i benen efter det.",
-         "s": "h",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-31"
-         ],
-         "typ": "forum"
-        },
-        {
-         "t": "Bradley Barcola haltade av planen mot Aston Villa. Iraola tror att det var kramp i vaderna och inte en skada, men lokaltidningen skriver att det kan bli jämnt om han hinner bli spelklar.",
-         "s": "b",
-         "podd": [
-          "Liverpool FC"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Iraola sa att många spelare har varit sjuka de senaste veckorna. Víctor Muñoz hade feber och kunde inte spela mot Villa, och Federico Chiesa missade ett träningspass. Tränaren hoppas att Muñoz och Cody Gakpo blir spelklara, men lovar inget.",
-         "s": "b",
-         "podd": [
-          "Liverpool FC"
-         ],
-         "datum": [
-          "2027-01-01"
-         ],
-         "typ": "lokal"
-        }
-       ]
-      },
-      {
-       "amne": "elva",
-       "punkter": [
-        {
-         "t": "Supportrarna tror att Alexander Isak, som är ur form, petas mot Coventry. De undrar varför det tog så lång tid att ge Federico Chiesa chansen, eftersom han alltid får till avslut på mål.",
-         "s": "o",
-         "podd": [
-          "NOT606"
-         ],
-         "datum": [
-          "2026-12-30"
-         ],
-         "typ": "forum"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Nittonårige Trey Nyoni blev rasande när två rutinerade lagkamrater lämnade bollen åt varandra. Supportrarna älskade det: han ställer krav på världsmästare och är nu den första man skriver in i laget när det gäller att slåss.",
+         "s": "h",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna ser den unge Trey Nyoni ta befälet på mittfältet. Han dirigerar lagkamraterna som en lagkapten, eftersom han läser spelet bäst, och de tror att han kan bära mittfältet i ett decennium.",
          "s": "o",
@@ -1215,15 +1184,37 @@
          "typ": "forum"
         },
         {
-         "t": "Trots segern oroar det supportrarna att laget tappar all struktur när det blir stökigt. Spelarna springer mot bollen i stället för att hålla positionerna, vilket de kallar självmord.",
+         "t": "Efter lång tid utan balans på mitten ser supportrarna Mac Allister och Nyoni som snuten och skurken: Mac Allister eldar upp laget när det behövs och Nyoni lugnar ner alla.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The Anfield Wrap"
          ],
          "datum": [
           "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        },
+        {
+         "t": "Liverpool lyckas sällan gå från 1–0 till 2–0, men hamnar de under ger de motståndarna hopp. Som exempel nämns Szoboszlai, som dribblade tvärs över sitt eget straffområde strax före straffen mot Villa. Det handlar om bristande lugn och ledarskap.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Supportrarna ser en Isak som står ute vid kanten eller utanför straffområdet i stället för i farliga ytor. Inhopparna Koumas och Chiesa fick båda enkla mål vid bortre stolpen mot Villa.",
+         "s": "h",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
         }
        ]
       },
@@ -1231,29 +1222,45 @@
        "amne": "klubb",
        "punkter": [
         {
-         "t": "Segern ändrar inte helhetsbilden för supportrarna. De tycker att laget har spelat på ungefär 60 procent i en månad och hoppas att det nu ska se ut som ett lag igen.",
+         "t": "Med Van Dijk borta var Alisson den rutinerade spelare som klev fram. Supportrarna vill att han får ett eller två års förlängning, eftersom de inte tycker att Mamardashvili är redo.",
          "s": "o",
          "podd": [
-          "NOT606"
+          "The Anfield Wrap"
          ],
          "datum": [
-          "2026-12-30"
+          "2026-12-31"
          ],
-         "typ": "forum"
+         "typ": "podd"
+        }
+       ]
+      },
+      {
+       "amne": "match",
+       "punkter": [
+        {
+         "t": "Isak har bara ett ligamål på åtta matcher, och Coventry ses som en stor match för honom. Att petas för Muñoz ses inte som lösningen, och uppgivenheten börjar sprida sig.",
+         "s": "o",
+         "podd": [
+          "The Anfield Wrap"
+         ],
+         "datum": [
+          "2026-12-31"
+         ],
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På forumet NOT606 ser man unge Trey Nyoni dirigera mittfältet som en lagkapten, och många tror att han kan bära det i ett decennium.",
-      "Samma supportrar oroas av vad som händer när det blir stökigt. Då försvinner strukturen, spelarna springer mot bollen i stället för att hålla positionerna och laget spelar ”som ett tolvårslag”. Segern ändrar inte känslan av att laget har gått på 60 procent i en månad.",
-      "Man tror också att formsvage Alexander Isak petas och undrar varför det har dröjt så länge innan Federico Chiesa fick chansen."
+      "Nittonårige Trey Nyoni dirigerar Liverpools mittfält som en lagkapten och blev rasande när två rutinerade lagkamrater lämnade bollen åt varandra. I The Anfield Wrap är han nu den förste man skriver in i laget.",
+      "Alexander Isak är motsatsen: han står vid kanten i stället för i de farliga ytorna och tros ha blivit bekväm när ingen utmanar honom om platsen. Vissa vill redan se Federico Chiesa i stället.",
+      "Mest av allt längtar man efter en hemmamatch där laget ”bara blåser bort ett lag”, efter ett helt år av tung form på Anfield."
      ],
      "citat": {
-      "sagt": "Hoppas att viruset inte sitter i så länge, för en del av spelarna ser ut som om de springer i sirap.",
-      "vem": "Solid Air",
-      "podd": "NOT606",
-      "typ": "forum",
+      "sagt": "Kanske väcker ett mål mot Coventry liv i honom igen, men just nu är jag faktiskt lite desillusionerad över honom.",
+      "vem": "Conor",
+      "podd": "The Anfield Wrap",
+      "typ": "podd",
       "datum": "2026-12-31"
      },
      "namn": [
@@ -1261,11 +1268,18 @@
       "Alexander Isak",
       "Federico Chiesa"
      ],
-     "paSpel": "Starten på en svit supportrarna vill vinna rakt av, före United och Everton."
+     "paSpel": "Chansen att äntligen köra över någon på Anfield efter ett tungt hemmaår."
     },
     {
      "lag": "Coventry City",
      "kallor": [
+      {
+       "podd": "Sky Blue Fans TV",
+       "avsnitt": "Coventry City FC LIVE Podcast | Chelsea are GUFF?",
+       "datum": "2026-12-29",
+       "adress": "https://podcasters.spotify.com/pod/show/skybluefanstv/episodes/Coventry-City-FC-LIVE-Podcast--Chelsea-are-GUFF-e3vab2h",
+       "typ": "podd"
+      },
       {
        "podd": "Sky Blues Talk",
        "avsnitt": "Liverpool vs Coventry City (A) - Anfield - Sat 2nd January (3pm KO) · Frank Lampard Pre-Match Press Conference | Liverpool vs Coventry City | Premier League · Ipswich Town vs Coventry City (A) - Portman Road - Wed 6th January (7.30pm KO)",
@@ -1302,17 +1316,6 @@
           "2027-01-02"
          ],
          "typ": "lokal"
-        },
-        {
-         "t": "Mittfältaren Frank Onyeka är avstängd mot Liverpool. Han blev utvisad efter två gula kort mot Brentford och är tillbaka till matchen mot Ipswich, skriver lokaltidningen.",
-         "s": "b",
-         "podd": [
-          "CoventryLive"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "lokal"
         }
        ]
       },
@@ -1320,32 +1323,54 @@
        "amne": "elva",
        "punkter": [
         {
-         "t": "Caleb Yirenkyi har avtjänat sin avstängning. Lokaltidningen skriver att han kan gå direkt in i startelvan bredvid formstarke Gustavo Hamer, som vilade i veckan.",
-         "s": "h",
-         "podd": [
-          "CoventryLive"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "lokal"
-        },
-        {
-         "t": "Supportrarna hoppas att Frank Lampard tar ut laget med Ipswich-matchen på onsdag i tankarna. Många lägger alla sina förhoppningar på den matchen.",
+         "t": "Will vill se Sidiki Cherif på topp. Brandon Thomas-Asante är enligt honom inget riktigt anfallsalternativ. Ellis Simms verkar helt utanför tränarens planer, och en av värdarna tycker att han borde spela.",
          "s": "o",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
-          "2027-01-02"
+          "2026-12-29"
          ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       },
       {
        "amne": "spel",
        "punkter": [
+        {
+         "t": "Tatsuhiro Sakamoto beskrivs som lagets bäste spelare i nästan varje match. Samma värd trodde inte att han skulle duga i Premier League. Kontraktet går ut om ett halvår och måste förlängas snarast.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Enligt värdarna har Bobby Thomas tappat självförtroendet och fått skulden för flera insläppta mål. De är oense om han ska vila. Han brukar behöva tid på planen för att hitta formen, och flera vill hellre se Aurèle Amenda.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
+        {
+         "t": "Femmannaförsvaret gör att laget hamnar fel i positionerna, menar Will. Han vill se en 4-3-3 med riktiga yttrar och Sakamoto på kanten. Mot Villa lämnade Sakamoto ett hål i mitten när han drog sig ut.",
+         "s": "o",
+         "podd": [
+          "Sky Blue Fans TV"
+         ],
+         "datum": [
+          "2026-12-29"
+         ],
+         "typ": "podd"
+        },
         {
          "t": "Supportrarna tycker inte att laget har lärt sig något av 0–6-förlusten hemma. Försvaret höll tätt en enda match och släpper sedan in mål i samma takt igen.",
          "s": "o",
@@ -1379,49 +1404,37 @@
        "amne": "match",
        "punkter": [
         {
-         "t": "Enligt supportrarna betyder resultatet på Anfield lite för säsongen. Det är de tre följande matcherna som avgör om laget har en verklig chans att hålla sig kvar.",
+         "t": "Värdarna är oense om Anfield. En av dem tror att Coventry blir överkört, en annan skulle gärna ta en poäng. En tredje påminner om att Palace och Bournemouth har tagit poäng där och att laget borde ha fått något mot City.",
          "s": "o",
          "podd": [
-          "Sky Blues Talk"
+          "Sky Blue Fans TV"
          ],
          "datum": [
-          "2027-01-02"
+          "2026-12-29"
          ],
-         "typ": "forum"
-        },
-        {
-         "t": "Supportrarna är rädda att Bobby Thomas lägger offsidelinjen för högt mot Alexander Isak, som de anser är mycket snabbare än han.",
-         "s": "o",
-         "podd": [
-          "Sky Blues Talk"
-         ],
-         "datum": [
-          "2027-01-02"
-         ],
-         "typ": "forum"
+         "typ": "podd"
         }
        ]
       }
      ],
      "text": [
-      "På Sky Blues Talk har man redan skrivit av Anfield: spelarna ”faller ihop mentalt på de stora arenorna”, och förhoppningarna ligger på matchen mot Ipswich på onsdag. Man hoppas att Frank Lampard tar ut laget med ena ögat på den.",
-      "En bön går ändå till Bobby Thomas: lägg inte offsidelinjen högt mot Alexander Isak, som anses vara betydligt snabbare.",
-      "Lampards vädjan om tålamod, eftersom flera spelare aldrig har spelat i Premier League, möttes med sarkasm. Då hoppas man att de inte fick löneförhöjningar."
+      "På Sky Blues Talk har man redan skrivit av eftermiddagen på Anfield och tänker på onsdagens match mot Ipswich. Spelarna ”faller ihop mentalt på de stora arenorna”, och många hoppas att Frank Lampard tar ut laget med ena ögat på Ipswich.",
+      "Ljuspunkten är Tatsuhiro Sakamoto, bäst på plan i de flesta matcher och ett billigt köp som har lyckats där de dyra har slagit fel.",
+      "Oron gäller mittbacken Bobby Thomas, som enligt supportrarna har tappat självförtroendet och fått skulden för flera insläppta mål."
      ],
      "citat": {
-      "sagt": "Jag tror inte på det. King kommer att lägga tre veckor på att bjuda småpengar för bra spelare.",
-      "vem": "The General CCFC",
+      "sagt": "Och Bobby, spela inte offsidefälla 35 meter från eget mål mot Isak, som är dubbelt så snabb som du.",
+      "vem": "gspotgaz",
       "podd": "Sky Blues Talk",
       "typ": "forum",
-      "datum": "2027-01-01"
+      "datum": "2027-01-02"
      },
      "namn": [
       "Frank Lampard",
-      "Bobby Thomas",
-      "Alexander Isak",
-      "Lampards"
+      "Tatsuhiro Sakamoto",
+      "Bobby Thomas"
      ],
-     "paSpel": "Lite: det är de tre följande matcherna som avgör om laget klarar sig kvar."
+     "paSpel": "Inte mycket: hoppet hänger på onsdagens match mot Ipswich."
     }
    ]
   },
