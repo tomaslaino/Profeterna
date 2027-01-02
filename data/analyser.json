@@ -1,5 +1,5 @@
 {
- "uppdaterad": "2027-01-02T08:54:53.791Z",
+ "uppdaterad": "2027-01-02T08:56:08.583Z",
  "omgang": {
   "id": "2027-01-02-y5uj5a",
   "matcher": [
@@ -3980,6 +3980,97 @@
    "model": "claude-opus-5-5",
    "version": "2026-11-04.1",
    "attempts": 1
+  },
+  {
+   "id": "401878729",
+   "match": "AFC Bournemouth – Aston Villa",
+   "avspark": "2027-01-02T17:30Z",
+   "writtenAt": "2027-01-02T08:55:51.373Z",
+   "text": "Bournemouth har vunnit cupmötet men inte ligamötena\n\nI oktober slog Bournemouth ut Aston Villa ur ligacupen med 3–0. I ligan har Villa inte förlorat mot sydkustlaget på sju matcher, och nu kommer de till Vitality Stadium med en omgjord backlinje efter Tyrone Mings röda kort mot Liverpool.\n\nDet finns två sanningar om det här mötet, och båda stämmer. I ligacupen i oktober vann Bournemouth med 3–0. I ligan är Villa obesegrade i sju raka matcher mot Bournemouth, som har tre oavgjorda och fyra förluster på den sträckan, enligt The Analyst [1]. Samma sida skriver att Villa inte har förlorat på sju bortamatcher i ligan, medan Bournemouth bara har förlorat fyra av sina senaste 29 ligamatcher hemma [1]. Bollen har aldrig läst en tabell, men den har tydligen läst sitt eget turneringsprogram.\n\nUnai Emery måste bygga om mittförsvaret. Mings är avstängd efter det röda kortet i 2–5-förlusten mot Liverpool, en match där Villa ledde med 2–0 genom Pau Torres och John McGinn. Victor Lindelöf är tillbaka och väntas ta hans plats, och João Gomes har avtjänat sin avstängning efter utvisningen mot Chelsea [1]. Leon Goretzka och Amadou Onana är fortfarande borta. Att släppa in fem mål hemma är något Villa har råkat ut för bara tre gånger i ligan [1]. Det ser du redan på uppvärmningen om en backlinje har fått sova.\n\nHos Marco Rose i Bournemouth är det målen som saknas. Evanilson inledde med elva mål och assist på tolv ligamatcher och har sedan gått sex matcher utan något av dem [1]. Under tiden har Justin Kluivert gjort tre mål på sju ligamatcher, lika många som på de 36 innan, och David Brooks avgjorde mot Crystal Palace [1]. Ryan Christie är avstängd efter fem gula kort och James Hills huvudskada gör honom tveksam, men Adrien Truffert är tillbaka [1]. På andra sidan har Alysson gjort mål i fyra raka bortamatcher i ligan [1].\n\nTipset: 1X (hemma, med bävan)\n\nSajtens prognos ger Bournemouth något större chans än marknaden gör, och Opta ger dem 43,2 procent [1]. Bournemouth skapar mer än de gör mål på, så det borde vända förr eller senare. Det som talar tydligast emot dem är målvakten, som har räddat bara 53 procent av skotten på mål de senaste åtta matcherna, och Villa som inte har förlorat på sju bortamatcher i ligan [1]. Evanilsons torka [1] gör inte saken bättre. Villa saknar däremot Mings och har fått ett nytt mittlås. Jag ringar in etta och kryss, för Villa som går framåt har ofta lämnat luckor bakom sig.",
+   "author": "Sixten Bråvall (påhittad)",
+   "title": "Bournemouth har vunnit cupmötet men inte ligamötena",
+   "lead": "I oktober slog Bournemouth ut Aston Villa ur ligacupen med 3–0. I ligan har Villa inte förlorat mot sydkustlaget på sju matcher, och nu kommer de till Vitality Stadium med en omgjord backlinje efter Tyrone Mings röda kort mot Liverpool.",
+   "paragraphs": [
+    "Det finns två sanningar om det här mötet, och båda stämmer. I ligacupen i oktober vann Bournemouth med 3–0. I ligan är Villa obesegrade i sju raka matcher mot Bournemouth, som har tre oavgjorda och fyra förluster på den sträckan, enligt The Analyst [1]. Samma sida skriver att Villa inte har förlorat på sju bortamatcher i ligan, medan Bournemouth bara har förlorat fyra av sina senaste 29 ligamatcher hemma [1]. Bollen har aldrig läst en tabell, men den har tydligen läst sitt eget turneringsprogram.",
+    "Unai Emery måste bygga om mittförsvaret. Mings är avstängd efter det röda kortet i 2–5-förlusten mot Liverpool, en match där Villa ledde med 2–0 genom Pau Torres och John McGinn. Victor Lindelöf är tillbaka och väntas ta hans plats, och João Gomes har avtjänat sin avstängning efter utvisningen mot Chelsea [1]. Leon Goretzka och Amadou Onana är fortfarande borta. Att släppa in fem mål hemma är något Villa har råkat ut för bara tre gånger i ligan [1]. Det ser du redan på uppvärmningen om en backlinje har fått sova.",
+    "Hos Marco Rose i Bournemouth är det målen som saknas. Evanilson inledde med elva mål och assist på tolv ligamatcher och har sedan gått sex matcher utan något av dem [1]. Under tiden har Justin Kluivert gjort tre mål på sju ligamatcher, lika många som på de 36 innan, och David Brooks avgjorde mot Crystal Palace [1]. Ryan Christie är avstängd efter fem gula kort och James Hills huvudskada gör honom tveksam, men Adrien Truffert är tillbaka [1]. På andra sidan har Alysson gjort mål i fyra raka bortamatcher i ligan [1]."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "source": "The Analyst",
+     "title": "bournemouth vs aston villa prediction premier league preview 01 2027",
+     "url": "https://theanalyst.com/articles/bournemouth-vs-aston-villa-prediction-premier-league-preview-01-2027",
+     "publishedAt": null
+    }
+   ],
+   "tip": {
+    "text": "Sajtens prognos ger Bournemouth något större chans än marknaden gör, och Opta ger dem 43,2 procent [1]. Bournemouth skapar mer än de gör mål på, så det borde vända förr eller senare. Det som talar tydligast emot dem är målvakten, som har räddat bara 53 procent av skotten på mål de senaste åtta matcherna, och Villa som inte har förlorat på sju bortamatcher i ligan [1]. Evanilsons torka [1] gör inte saken bättre. Villa saknar däremot Mings och har fått ett nytt mittlås. Jag ringar in etta och kryss, för Villa som går framåt har ofta lämnat luckor bakom sig.",
+    "signs": [
+     0,
+     1
+    ],
+    "note": "hemma, med bävan",
+    "sources": [
+     {
+      "n": 1,
+      "source": "The Analyst",
+      "title": "bournemouth vs aston villa prediction premier league preview 01 2027",
+      "url": "https://theanalyst.com/articles/bournemouth-vs-aston-villa-prediction-premier-league-preview-01-2027",
+      "publishedAt": null
+     }
+    ],
+    "model": "claude-opus-5-5",
+    "version": "2026-11-04.1",
+    "writtenAt": "2027-01-02T08:55:51.373Z",
+    "attempts": 2,
+    "lardomar": [
+     {
+      "id": "L7",
+      "gallde": false
+     },
+     {
+      "id": "L9",
+      "gallde": false
+     },
+     {
+      "id": "L10",
+      "gallde": false
+     },
+     {
+      "id": "L13",
+      "gallde": true
+     }
+    ]
+   },
+   "hasse": {
+    "stycken": [
+     "Villa har inte förlorat på sju bortamatcher i ligan, och mot Bournemouth har de inte förlorat i ligan på sju matcher. Mings är avstängd och Lindelöf kommer in i mittförsvaret. Det gör mig inte nervös, för Lindelöf har spelat den rollen förr och vet vad han ska göra.",
+     "Bournemouth skapar lägen, men deras bästa anfallare Evanilson har gått sex matcher utan mål eller assist. Dessutom har målvakten räddat bara 53 procent av skotten på mål de senaste åtta matcherna. Ett lag som inte gör mål och samtidigt släpper in det mesta vinner inte matcher, hur fint det än ser ut. Det är inget som talar för det.",
+     "Jag kunde ha hållit tyst om det, men då hade jag fått ha rätt alldeles ensam. Jag tippar en tvåa."
+    ],
+    "tecken": [
+     2
+    ],
+    "resultat": "1–2",
+    "tips": "2027-01-02T08:55:51.373Z",
+    "uppdrag": {
+     "fraser": [
+      "Det är inget som talar för det",
+      "Det skriver jag under på"
+     ],
+     "krydda": "Jag kunde ha hållit tyst om det, men då hade jag fått ha rätt alldeles ensam.",
+     "bielsa": [],
+     "bubblare": null
+    },
+    "model": "claude-opus-5-5",
+    "version": "2026-11-16.1",
+    "writtenAt": "2027-01-02T08:56:00.677Z",
+    "attempts": 1
+   },
+   "model": "claude-opus-5-5",
+   "version": "2026-11-04.1",
+   "attempts": 2
   }
  ]
 }
